@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Play, experiment, and learn how music works in an interactive sound academy.">
+    <title>Overtone — Music Academy</title>
+    <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-view">Skip to lab</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Academy"></aside>
+      <button class="sidebar-backdrop" type="button" data-action="nav-hide" aria-label="Close navigation"></button>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main id="main-view" class="dashboard" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript>Enable JavaScript to play Overtone.</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
