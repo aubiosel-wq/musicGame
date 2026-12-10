@@ -1,0 +1,40 @@
+# Overtone Music Academy
+
+Overtone is a browser game for learning how music works by making it. Open the Campaign map to follow the guided lessons or choose any of the seven labs for free practice.
+
+## Play locally
+
+Run `npm run dev` with Node.js 20 or newer and open [Overtone](http://127.0.0.1:4173/). The game uses browser-native audio and has no package dependencies. Use the sound control in the top bar to mute playback.
+
+| Lab | Playable activities |
+| --- | --- |
+| Rhythm Lab | Program four percussion voices, change meter and swing, compare grid and circular views, and tap through four timing challenges. |
+| Pitch & Melody | Play a two-octave keyboard, map scales in semitones and on a staff, echo a melody, and write a motif for the Studio lead. |
+| Harmony | Build triads and seventh chords, change inversions, explore the circle of fifths, and write a four-bar chord progression. |
+| Sound Physics | Change wave shape, frequency, and amplitude. Hear interference and compare resonant modes on a fixed string. |
+| Ear Training | Identify intervals, chord qualities, timbres, and rhythms. Compare samples to explore missing fundamentals and auditory masking. |
+| Musicianship | Read notes and durations, shape an expressive phrase, and listen to playable examples of son clave, aksak meter, and ternary form. |
+| Studio | Arrange four bars, set track levels and panning, mute or solo parts, and export a 44.1 kHz stereo WAV. |
+
+## Campaign
+
+1. **Foundations** starts with a drum loop, score reading, and writing a melody.
+2. **Technique** connects pitch to frequency, trains interval recognition, introduces chord inversions, and asks you to make space for a lead in a stereo mix.
+3. **Advanced Writing** adds two studies each in counterpoint, orchestration, and musical form. Play each voice or instrument separately, then hear how it works in the whole piece.
+4. **Final Composition** brings those skills together. Write two voices for contrasting themes, instrument the score, and arrange it in ternary or five-part rondo form. Finish the campaign lessons, review the score, and listen through it to submit. You can draft and export a recording before submission.
+
+The final score editor keeps the piano roll and notation in sync. Click to add a note, drag a piano-roll note to move it, or drag its right edge to change its length. Both views share pitch, start, and duration controls and follow the theme during full-score playback. Each voice is monophonic and snaps to sixteenth notes within its four-beat theme. The bass follows the counterline.
+
+Export the full arrangement as stereo WAV, multitrack MIDI, printable PDF, or editable MusicXML. The sheet music is in concert pitch. Earlier drafts open with their original pitches and rhythms.
+
+Progress, lab settings, and the current arrangement save in the browser. Press `?` for keyboard shortcuts.
+
+## Checks
+
+Run `npm test` to verify timing, pitch, arrangement, WAV encoding, and campaign grading.
+
+## Artwork
+
+The built-in image generator created the [Rhythm Lab hero](assets/rhythm-wave.jpg).
+
+> Use case: stylized-concept. Asset type: hero background for a premium, dark-mode music education game, wide 3:2 crop-safe composition. A single abstract audio waveform rendered as dozens of extremely fine luminous acid-chartreuse filaments, layered into a twisting three-dimensional oscilloscope ribbon. Strong clear waveform silhouette, one dramatic crest toward center-right, one low trough, filaments sweep from low left to high right. Intricate point-grid perspective and very faint dark olive signal traces in the background. Color palette exclusively near-black graphite (#111411) and electric lime (#dffd73), with subdued moss green for depth. Sharp high-end motion graphics and restrained photographic bloom, detailed but minimal, no diffuse fog. Keep the left third very dark and empty so the image can fade naturally into the dark hero background behind HTML text; use the right two-thirds for the art and keep the main crest near the horizontal center-line vertically for a shallow banner crop. No text, no numbers, no glyphs, no logo, no UI, no border, no watermark.
