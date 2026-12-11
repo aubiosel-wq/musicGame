@@ -1,6 +1,8 @@
 import { noteName, pitchClass, PIANO_KEYS } from './music.js';
 
 const paths = {
+  graduation: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v5c4 3 8 3 12 0v-5m4-3v7"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18m0-18c5 4 5 14 0 18"/>',
   rhythm: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8v8m5-8v8m5-8v8m-12-5h4m1 3h4m1-4h4"/>',
   pitch: '<path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/>',
   harmony: '<path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5m-9 5v8m-4.5-15.5 9 5"/>',

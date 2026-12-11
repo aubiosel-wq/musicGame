@@ -3,6 +3,9 @@ import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaig
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
 import { createEar } from './ear.js';
 import { createFinale } from './finale.js';
+import { GRADUATE_AWARDS } from './graduate-courses.js';
+import { restoreGraduate } from './graduate-model.js';
+import { createGraduate, GRADUATE } from './graduate.js';
 import { createLibrary } from './library.js';
 import { createHarmony, createPitch } from './melodic.js';
 import { LESSONS, PIANO_KEYS, rhythmFromPreset } from './music.js';
@@ -14,7 +17,8 @@ import { createCounterpoint, createFormWorkshop, createOrchestration } from './w
 
 const STORAGE = 'overtone-academy-v1';
 const LEVEL_XP = 150;
-const screens = { ...LABS, campaign: CAMPAIGN };
+const screens = { ...LABS, campaign: CAMPAIGN, graduate: GRADUATE };
+const screenIcon = (id) => ({ campaign: 'route', graduate: 'graduation' })[id] ?? id;
 const curriculum = {
   rhythm: LESSONS.flatMap((lesson, index) => lesson.labels.map((label, task) => ({
     key: `rhythm-${index}-${task}`, title: `${lesson.title} · ${label}`, xp: task === 2 ? 80 : 10,
@@ -47,6 +51,7 @@ const curriculum = {
     { key: 'orchestration-balance', title: 'Balance the ensemble', xp: 75 },
     { key: 'campaign-finale', title: 'Submit a final composition', xp: 200 },
   ],
+  graduate: GRADUATE_AWARDS,
 };
 const awards = Object.values(curriculum).flat();
 const awardMap = new Map(awards.map((award) => [award.key, award]));
@@ -64,6 +69,7 @@ function load() {
     library: { dynamics: 'Steady', articulation: 'Legato', tempo: 96, example: 'clave', alternate: false },
     studio: initStudio(),
     campaign: initCampaign(),
+    graduate: restoreGraduate(),
   };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE));
@@ -77,6 +83,7 @@ function load() {
       defaults.campaign.finale.sections = sections;
     }
     defaults.muted = saved.muted === true;
+    defaults.graduate = restoreGraduate(saved.graduate);
     defaults.earned = Array.isArray(saved.earned) ? [...new Set(saved.earned.filter((key) => awardMap.has(key)))] : [];
   } catch {
     // A blocked or unavailable store still permits a full play session.
@@ -93,17 +100,18 @@ const main = document.querySelector('#main-view');
 const dialogElement = document.querySelector('#dialog');
 const shell = document.querySelector('.app-shell');
 const toast = document.querySelector('#toast');
-let { route, lesson } = getLocation();
+let { route, lesson, graduateActivity } = getLocation();
 let toastTimer;
 let handleClose;
 let restoreDialogFocus;
 let drawerOpen = false;
 
 function getLocation() {
-  const [page, activity] = location.hash.slice(1).split('/');
+  const [page, activity, mission] = location.hash.slice(1).split('/');
   const route = own(screens, page) ? page : 'campaign';
   const lesson = CAMPAIGN_LESSONS.find((item) => item.lab === route && item.id === activity);
-  return { route, lesson };
+  const graduateActivity = route === 'graduate' ? [activity, mission].filter(Boolean).join('/') : undefined;
+  return { route, lesson, graduateActivity };
 }
 
 function store() {
@@ -144,14 +152,14 @@ function renderChrome() {
   const xpInLevel = xp % LEVEL_XP;
   const ranks = ['Apprentice', 'Beatmaker', 'Player', 'Arranger', 'Producer', 'Sound Designer'];
   const navItem = (key) => `<a class="nav-item ${route === key ? 'selected' : ''}" href="#${key}" ${route === key ? 'aria-current="page"' : ''}>
-    ${icon(key === 'campaign' ? 'route' : key, 18)}<span>${screens[key].name}</span>${route === key ? '<i></i>' : ''}</a>`;
+    ${icon(screenIcon(key), 18)}<span ${key === 'graduate' ? 'lang="zh-CN"' : ''}>${screens[key].name}</span>${route === key ? '<i></i>' : ''}</a>`;
 
   sidebar.innerHTML = `<a href="#campaign" class="brand" aria-label="Overtone Music Academy">
       <img src="./assets/overtone.svg" alt="" width="36" height="36">
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
     <nav class="navigation" aria-label="Labs">
-      <div class="nav-group campaign-nav">${navItem('campaign')}</div>
+      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}</div>
       <div class="nav-group">
         <h2>LEARNING LABS</h2>
         ${['rhythm', 'pitch', 'harmony', 'physics', 'ear', 'library'].map(navItem).join('')}
@@ -225,15 +233,15 @@ function navigate() {
   const next = getLocation();
   const fromDrawer = drawerOpen;
   setDrawer(false);
-  if (route === next.route && lesson === next.lesson) {
+  if (route === next.route && lesson === next.lesson && graduateActivity === next.graduateActivity) {
     if (fromDrawer) main.focus({ preventScroll: true });
     return;
   }
   closeDialog();
   activeView().stop?.();
   sound.stopPreview();
-  ({ route, lesson } = next);
-  activeView().enter?.(lesson?.id);
+  ({ route, lesson, graduateActivity } = next);
+  activeView().enter?.(graduateActivity ?? lesson?.id);
   document.title = `${lesson?.title ?? screens[route].name} — Overtone`;
   renderChrome();
   refresh(false);
@@ -288,7 +296,7 @@ function showProgress() {
   </div>
   <div class="progress-list">${Object.entries(curriculum).map(([key, tasks]) => {
     const complete = tasks.filter((task) => hasAward(task.key)).length;
-    return `<a href="#${key}" class="progress-row" data-progress-link><span>${icon(key, 18)}${LABS[key].name}</span>
+    return `<a href="#${key}" class="progress-row" data-progress-link><span>${icon(screenIcon(key), 18)}${screens[key].name}</span>
       <span class="xp-track"><i style="width:${complete / tasks.length * 100}%"></i></span><b>${complete}/${tasks.length}</b>${icon('chevron', 14)}</a>`;
   }).join('')}</div>`, { label: 'Academy record' });
 }
@@ -314,6 +322,7 @@ const app = {
 
 const labs = {
   campaign: createCampaign(app),
+  graduate: createGraduate(app),
   rhythm: createRhythm(app), pitch: createPitch(app), harmony: createHarmony(app), physics: createPhysics(app),
   ear: createEar(app), library: createLibrary(app), studio: createStudio(app),
 };
@@ -364,7 +373,7 @@ for (const type of ['input', 'change']) document.addEventListener(type, (event) 
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select, textarea, [contenteditable]')) return;
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select, textarea, [contenteditable]')) return;
   if (event.key === 'Escape' && drawerOpen) {
     setDrawer(false);
     topbar.querySelector('[data-action="nav-toggle"]').focus();
@@ -401,6 +410,6 @@ dialogElement.addEventListener('click', (event) => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
 });
 window.addEventListener('hashchange', navigate);
-activeView().enter?.(lesson?.id);
+activeView().enter?.(graduateActivity ?? lesson?.id);
 renderChrome();
 refresh(false);

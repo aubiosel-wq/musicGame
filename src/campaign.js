@@ -66,7 +66,8 @@ export function createCampaign(app) {
       heroClass: 'campaign-hero',
       actions: `<a class="button primary campaign-start" href="${lessonHref(next)}">
         ${icon(graduated ? 'trophy' : 'play', 17)} ${graduated ? 'Open your composition' : completed ? 'Continue campaign' : 'Start campaign'} ${icon('arrow', 17)}
-      </a><span class="campaign-next-title">${graduated ? 'Final Composition' : next.title}</span>`,
+      </a><span class="campaign-next-title">${graduated ? 'Final Composition' : next.title}</span>
+      <a class="button grad-campaign-entry" href="#graduate" lang="zh-CN">${icon('graduation', 16)} 研究生研修 ${icon('arrow', 15)}</a>`,
       aside: `<div class="hero-record">
         <div class="hero-record-label">${icon('route', 15)} CAMPAIGN PROGRESS</div>
         <strong>${percent}<span>%</span></strong>
