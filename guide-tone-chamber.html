@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#22333c">
+<title>导向音室 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/guide-tone-chamber.css">
+<script type="module" src="/src/guide-tone-chamber-game.js"></script>
+</head>
+<body class="gt-page">
+<a class="gt-skip" href="#gt-editor">跳到双声部编辑台</a>
+<header class="gt-bar"><a href="/">← Overtone Music Academy</a><span>C04.07 · GUIDE-TONE CHAMBER</span></header>
+<main class="gt-main">
+<header class="gt-intro"><p class="gt-tag">爵士和声 / LISTEN BETWEEN THE BASS NOTES</p><h1>导向音室</h1>
+<p>低音负责给出 ii–V–I。把每个和弦的三音和七音连成两条各自能唱出的旋律线：能保持的保持，该移动的只走必要的一步。</p></header>
+
+<div class="gt-layout">
+  <section class="gt-stage" aria-labelledby="gt-stage-head">
+    <div class="gt-stage-head"><h2 id="gt-stage-head">双轨共鸣室</h2><span id="gt-title"></span></div>
+    <canvas id="gt-canvas" aria-hidden="true"></canvas>
+    <p class="gt-detail" id="gt-fallback" hidden>立体场景不可用。六个声部格、音高选择和试听都可以用原生控件操作。</p>
+    <p class="gt-detail">近轨是低声部，远轨是高声部；点一下选中，上下拖动可改音高。两个轨道独立，不会自动互换。也可用下方原生控件。</p>
+    <div class="gt-chart" id="gt-chart" aria-label="给定和弦与低音"></div>
+  </section>
+  <section class="gt-desk" aria-labelledby="gt-desk-head">
+    <p class="gt-tag" id="gt-mode"></p><h2 id="gt-desk-head">先听，再连接</h2>
+    <p class="gt-detail" id="gt-brief"></p>
+    <div class="gt-actions" role="group" aria-label="选择练习">
+      <button type="button" id="gt-guided" aria-pressed="true">C 大调导练</button>
+      <button type="button" id="gt-transfer" aria-pressed="false">E♭ 大调迁移</button>
+    </div>
+    <div class="gt-actions" role="group" aria-label="分层试听">
+      <button type="button" data-play="bass">低音独听</button>
+      <button type="button" data-play="low">我的低声部</button>
+      <button type="button" data-play="high">我的高声部</button>
+      <button type="button" data-play="together" class="gt-primary">听我的合奏</button>
+      <button type="button" id="gt-stop">停止声音</button>
+    </div>
+    <p class="gt-status" id="gt-audio" role="status" aria-atomic="true">合成声部可分别听，也可叠在给定低音上。</p>
+    <section id="gt-teach" class="gt-listen" aria-label="导练比较">
+      <p>听两种正确用音的写法，只改变内声部的八度安排，比较哪一条更省移动。</p>
+      <div class="gt-actions">
+        <button type="button" data-play="guideClose">听近距离示例</button>
+        <button type="button" data-play="guideWide">听大跳示例</button>
+      </div>
+      <label><input type="checkbox" id="gt-hints"> 显示 C 大调的声部角色候选</label>
+    </section>
+    <section id="gt-compare" class="gt-listen" aria-labelledby="gt-compare-title" hidden>
+      <h3 id="gt-compare-title">不看音高，比较 A / B</h3>
+      <p>两段低音、和弦种类和时值都相同。完整听完 A 和 B，再选择两条内声部总移动较少的一段。</p>
+      <div class="gt-actions">
+        <button type="button" data-play="A">听 A</button><button type="button" data-play="B">听 B</button>
+      </div>
+      <fieldset class="gt-options"><legend>哪段移动较少？</legend>
+        <label><input type="radio" name="gt-ear" value="A"> A</label>
+        <label><input type="radio" name="gt-ear" value="B"> B</label>
+      </fieldset>
+      <button type="button" id="gt-ear-submit">核对听辨</button>
+      <p class="gt-status" id="gt-ear" role="status" aria-atomic="true"></p>
+    </section>
+  </section>
+</div>
+
+<section class="gt-editor" id="gt-editor" tabindex="-1" aria-labelledby="gt-editor-title">
+  <div class="gt-editor-head"><h2 id="gt-editor-title">双声部编辑台</h2><p id="gt-selection"></p></div>
+  <div class="gt-cells" id="gt-cells"></div>
+  <div class="gt-actions">
+    <label class="gt-pitch-label" for="gt-pitch">写入选中声部</label><select id="gt-pitch"></select>
+    <button type="button" id="gt-down">− 半音</button><button type="button" id="gt-up">＋ 半音</button>
+    <button type="button" id="gt-clear">清除本格</button><button type="button" id="gt-submit" class="gt-primary">核对声部</button>
+  </div>
+  <p class="gt-detail">音域限定 D3–D5，两个内声部不交叉、不重叠，同时保持 3 至 12 个半音的距离。可用方向键在六格间移动。</p>
+  <p class="gt-status" id="gt-result" role="status" aria-atomic="true">结果会分别检查和弦音、声部连接与实际移动距离。</p>
+  <ul id="gt-feedback"></ul>
+</section>
+<details class="gt-notes">
+  <summary>为什么爵士导向音能这样连接？</summary>
+  <p>本室限定大调 ii⁷–V⁷–Imaj⁷ 的三音、七音交替模型。从前三音接到下一和弦的七音，从前七音接到下一和弦的三音。比如 C 大调里，G7 的 B 可以留作 Cmaj7 的大七音；这是所选爵士壳式配音的做法，不等同于古典四部里的导音处理。</p>
+  <p>这里的 V⁷ 通向本调的 I，不是通向别级的副属和弦。只给定根音和两条内声部，不是完整四部写作，也不评判钢琴指法、摇摆律动或艺术水平。</p>
+  <p>原理参考：<a href="https://online.berklee.edu/takenote/basic-piano-voicing-techniques/" rel="noreferrer">Berklee Online：Piano Voicing Techniques</a>。练习及声音原创；音域、间距与「总半音数最少」是本关计算约束，不是爵士编曲的通用标准。</p>
+</details>
+<noscript><p>此练习需要 JavaScript 才能编辑和试听。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

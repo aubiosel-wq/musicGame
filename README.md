@@ -172,6 +172,10 @@ Choose **分谱拼写工坊**. Write clarinet and horn parts whose spelling fits
 
 Choose **无声续句排练廊**. Hear the reference, continue across a genuinely silent gap, and submit pitches and octaves. The unassisted transfer changes key, motif, rhythm and order.
 
+## 3D Guide Tone Chamber
+
+Choose **导向音室**. Move two independent guide-tone lines through a major ii–V–I. Compare octave-only voicings and find a minimum-motion answer in a new key.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

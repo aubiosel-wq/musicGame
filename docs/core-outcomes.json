@@ -1012,16 +1012,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在 ii–V–I 中让导向音以最小移动解决。",
-      "mechanism": "安排三音和七音的两条独立色带。",
-      "status": "practice",
+      "mechanism": "在可拖动的双轨里让三音、七音各自移动；新调先听只改八度的 A/B，再制作满足题目约束的近距离写法。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/tonality/guide-tones",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "guide-tone-chamber",
+        "entry": "guide-tone-chamber.html"
       },
       "evidence": {
-        "criterion": "现有选槽演示/练习，对全部爵士和声不作代表。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "分别写两个导向音声部，在指定音域与声部角色下验证最小总移动；不是全部爵士配音的规则。",
+        "unit": {
+          "file": "test/guide-tone-chamber.test.js",
+          "testName": "wider renditions preserve correct thirds, sevenths and register but fail the stated closest-motion objective"
+        },
+        "browser": {
+          "file": "qa/guide-tone-chamber.cjs",
+          "probe": "minimumTransferSolutions:2"
+        },
         "external": null
       }
     },
