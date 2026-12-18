@@ -20,7 +20,8 @@
  <label>目标格<select id="frd-lane" autocomplete="off"><option value="upper">上声</option><option value="bass">低音</option></select></label>
 </div>
 <label class="frd-dock-source">原谱事件<select id="frd-source-event" autocomplete="off"></select></label>
-<button id="frd-commit" type="button" class="frd-primary" aria-label="固定所选原谱事件到当前格">固定引用</button>
+<button id="frd-commit" type="button" class="frd-primary" aria-label="固定所选原谱事件到当前格" aria-describedby="frd-selection">固定引用</button>
+<p id="frd-selection" class="frd-dock-selected" role="status">未选择原谱事件。</p>
 </div>
 <div class="frd-work">
 <section class="frd-card frd-score-card" aria-labelledby="frd-title">
@@ -36,7 +37,7 @@
 <canvas id="frd-canvas" tabindex="0" aria-label="三条声部时间轨。中间有五个窗口，每个窗口有上声与低音两个目标格。底部用左右翻看源窗，浏览不改变目标；点选原谱事件，上方固定才会写入。方向键浏览画面选项，回车确认所选操作。全部选项也可用原生表单。" aria-describedby="frd-stage-key"></canvas>
 <p id="frd-fallback" hidden>三维轨台不可用。上方原生控件仍列出全部窗口、两个角色和实际原谱事件；谱面、试听与检查也保留。</p>
 <p id="frd-stage-key" class="frd-small">横轨上的位置和线长来自真实起止。下面的源窗放大事件，能翻到别的原谱时段，不会替你换目标格或固定。</p>
-<p id="frd-selection" class="frd-status" aria-live="polite">未选择原谱事件。</p>
+
 <p id="frd-state" class="frd-status" role="status">画面选择不是写入。取舍后必须明确固定。</p>
 <div class="frd-controls"><button id="frd-remove" type="button" disabled>移除本格引用</button><button id="frd-reset" type="button">清空我的还原</button></div>
 </section>

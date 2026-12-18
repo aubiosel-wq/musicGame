@@ -18,7 +18,7 @@ function reflect(){
  $('transfer').setAttribute('aria-pressed',String(id==='transfer'));$('transfer').disabled=!unlocked;
  $('frame').value=frame;$('lane').value=lane;$('source-event').value=sourceId;$('stem').value=route;
  const w=windowAt(frame),e=source(sourceId);
- set('selection',(w?.label??'当前窗口')+' · 计划角色 '+voiceLabel[lane]+' · '+(e?token(e):'未选原谱事件')+'。明确写入后才改变草稿。');
+ set('selection',e?'原谱 '+e.id+' · '+voiceLabel[e.voice]+' '+e.note+' · 第 '+e.bar+' 小节第 '+e.beat+' 拍':'尚未选择原谱事件；固定键不会自行写入。');
  $('commit').disabled=!e||!w;$('remove').disabled=!row(frame,lane);
  if(lastDrawnDraft!==draft){
   const cage=$('reduction'),before=cage.querySelector('.frd-tray');

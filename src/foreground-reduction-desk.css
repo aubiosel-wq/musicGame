@@ -28,3 +28,7 @@ footer{font-size:.87rem;margin:1.08rem 0 2.18rem}
 @media(max-width:700px){:root{--frd-fence:7.05rem}.frd-dock{grid-template-columns:minmax(0,1fr) auto;gap:.32rem .38rem;padding:.27rem .38rem}.frd-dock-plan{grid-column:1/-1}.frd-dock label{gap:.26rem;font-size:.81rem}.frd-dock>button{padding-inline:.44rem}}
 @media(max-width:450px){#frd-canvas{height:483px}.frd-kicker{font-size:.70rem;letter-spacing:.072em}.frd-controls{gap:.36rem}}
 @media(forced-colors:active){.frd-card,.frd-paper,.frd-dock{border-color:CanvasText}.frd-dock,.frd-dock label,.frd-paper,.frd-tray svg{background:Canvas;color:CanvasText}#frd-canvas{display:none}button[aria-pressed=true]{border:2px solid Highlight}button:disabled{color:GrayText}:focus-visible{outline-color:Highlight}}
+
+.frd-dock-selected{grid-column:1/-1;margin:0;color:var(--light);font-size:.79rem;line-height:1.35;overflow-wrap:anywhere;min-block-size:1.35em}
+@media(max-width:700px){:root{--frd-fence:8.50rem}}
+@media(forced-colors:active){.frd-dock-selected{color:CanvasText}}
