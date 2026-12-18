@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a343f">
+<title>前景还原台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/foreground-reduction-desk.css">
+<script type="module" src="./src/foreground-reduction-desk-game.js"></script>
+</head><body>
+<a class="frd-skip" href="#frd-stage">跳到原谱轨台</a>
+<header class="frd-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#foreground-reduction-desk">返回学院图谱</a></header>
+<main>
+<header class="frd-hero">
+<p class="frd-kicker">ANALYSIS WORKSHOP / KEEP THE SOURCE</p><h1>前景还原台</h1>
+<p>在原谱发生的时点保留真正支撑外声的音。你可以留下少量事件，但不能把它移早、延长或换声部。</p>
+<div class="frd-controls" role="group" aria-label="选择原创谱例"><button id="frd-guide" type="button" aria-pressed="true">四拍导练</button><button id="frd-transfer" type="button" aria-pressed="false" disabled>三拍换例</button></div>
+</header>
+<div class="frd-dock" role="group" aria-label="计划格、原谱事件和固定">
+<div class="frd-dock-plan">
+ <label>目标窗<select id="frd-frame" autocomplete="off"></select></label>
+ <label>目标格<select id="frd-lane" autocomplete="off"><option value="upper">上声</option><option value="bass">低音</option></select></label>
+</div>
+<label class="frd-dock-source">原谱事件<select id="frd-source-event" autocomplete="off"></select></label>
+<button id="frd-commit" type="button" class="frd-primary" aria-label="固定所选原谱事件到当前格">固定引用</button>
+</div>
+<div class="frd-work">
+<section class="frd-card frd-score-card" aria-labelledby="frd-title">
+<p class="frd-kicker">01 / KEEP THE PRINT UNCHANGED</p><h2 id="frd-title">三行固定原谱</h2>
+<p id="frd-brief"></p>
+<div class="frd-paper"><div id="frd-score"></div></div>
+<p class="frd-small">每页一个小节，可横滑或聚焦后按左右箭头。三行按上声、内声、低音排列；本练习的内声部用低音谱号单列。</p>
+<details class="frd-read"><summary>按声部文字读原谱</summary><ol id="frd-score-text"></ol></details>
+<a class="frd-link" href="#frd-stage">到三轨事件台</a>
+</section>
+<section id="frd-stage" class="frd-card" aria-labelledby="frd-stage-title">
+<p class="frd-kicker">02 / SELECT A REAL SOURCE EVENT</p><h2 id="frd-stage-title">时间轨、目标格与源窗</h2>
+<canvas id="frd-canvas" tabindex="0" aria-label="三条声部时间轨。中间有五个窗口，每个窗口有上声与低音两个目标格。底部用左右翻看源窗，浏览不改变目标；点选原谱事件，上方固定才会写入。方向键浏览画面选项，回车确认所选操作。全部选项也可用原生表单。" aria-describedby="frd-stage-key"></canvas>
+<p id="frd-fallback" hidden>三维轨台不可用。上方原生控件仍列出全部窗口、两个角色和实际原谱事件；谱面、试听与检查也保留。</p>
+<p id="frd-stage-key" class="frd-small">横轨上的位置和线长来自真实起止。下面的源窗放大事件，能翻到别的原谱时段，不会替你换目标格或固定。</p>
+<p id="frd-selection" class="frd-status" aria-live="polite">未选择原谱事件。</p>
+<p id="frd-state" class="frd-status" role="status">画面选择不是写入。取舍后必须明确固定。</p>
+<div class="frd-controls"><button id="frd-remove" type="button" disabled>移除本格引用</button><button id="frd-reset" type="button">清空我的还原</button></div>
+</section>
+<section class="frd-card frd-reduction-card" aria-labelledby="frd-reduction-title">
+<p class="frd-kicker">03 / READ THE SPARSE RESULT</p><h2 id="frd-reduction-title">保留在原时点的还原</h2>
+<div class="frd-paper"><div id="frd-reduction"></div></div>
+<p class="frd-small">传统休止符＝原谱已有的休止。斜纹区域＝还原中省去了原谱材料；仍占原来的时间，不是缩短小节。即使选错角色，事件仍由原声部显示。</p>
+<details class="frd-read"><summary>文字读还原：区分休止和省去</summary><ol id="frd-reduction-text"></ol></details>
+<a class="frd-link" href="#frd-stage">回到三轨事件台</a>
+</section>
+<section class="frd-card frd-monitor-card" aria-labelledby="frd-listen-title">
+<p class="frd-kicker">04 / HEAR OR CHECK</p><h2 id="frd-listen-title">原谱与还原试听</h2>
+<div class="frd-controls"><label>试听声部<select id="frd-stem" autocomplete="off"><option value="all">全部声部</option><option value="upper">只听上声部</option><option value="inner">只听内声部</option><option value="bass">只听低音</option></select></label><label class="frd-check"><input id="frd-muted" type="checkbox">静音</label></div>
+<div class="frd-controls"><button id="frd-play-source" type="button">听完整原谱</button><button id="frd-play-draft" type="button">听我的还原</button><button id="frd-stop" type="button" disabled>停止</button></div>
+<p id="frd-audio" class="frd-status" role="status">主动试听前不会发声。</p>
+<div class="frd-controls"><button id="frd-check" type="button" class="frd-primary">检查外声引用</button></div>
+<p id="frd-result" class="frd-status" role="status"></p><ul id="frd-errors"></ul>
+</section>
+</div>
+<footer>原创合成作品。本室检查一段谱里的指定前景选择，不评定实际听辨、演奏能力或正式申克分析水平。</footer>
+</main></body></html>
