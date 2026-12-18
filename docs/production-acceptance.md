@@ -20,6 +20,7 @@ npm run build
 BROWSER_EXECUTABLE=/path/to/chromium node qa/run-all.cjs
 BROWSER_EXECUTABLE=/path/to/chromium node qa/atlas-quality.cjs
 node qa/core-outcomes.cjs --scope OVT-CORE-2026.12-v1
+node qa/specialist-acceptance.cjs
 ```
 
 可选的跨引擎烟测：`BROWSER_EXECUTABLE=/path/to/chromium node qa/cross-engine-campus.cjs`（需本机安装 Playwright Chromium 和 WebKit，或用 `CAMPUS_ENGINES` 选择）。在 Linux 检查实际 Canvas 绘制、窄屏横向布局、原生键盘搜索与 Web Audio 离线采样；不宣称 Safari/iOS 实机或所有玩法双引擎验收。

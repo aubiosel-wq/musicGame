@@ -1,0 +1,498 @@
+{
+  "scopeId": "OVT-SPECIALIST-2026.12-v1",
+  "sourceCheckedOn": "2026-12-18",
+  "claim": "本项目选择的首批专业验收单元，不是完整学位、院校认可、实机或学效证明。",
+  "degreeCoverage": null,
+  "sources": {
+    "juilliard-piano": {
+      "label": "Juilliard · Piano",
+      "url": "https://www.juilliard.edu/music/instruments/piano",
+      "scope": "主项课、独奏、室内乐与协奏实践；不是技术动作评分细目。"
+    },
+    "juilliard-voice": {
+      "label": "Juilliard · Vocal Arts",
+      "url": "https://www.juilliard.edu/music/vocal-arts",
+      "scope": "语音、角色、文本、舞台协作和真实演出；未提供统一自动评分标准。"
+    },
+    "juilliard-composition": {
+      "label": "Juilliard · Composition",
+      "url": "https://www.juilliard.edu/music/composition",
+      "scope": "原创作品、室内乐与乐队试读、跨学科合作与演出；下列具体作曲练习为游戏自行设计。"
+    },
+    "geidai-traditional": {
+      "label": "东京艺大 · 邦乐科本科介绍",
+      "url": "https://www.geidai.ac.jp/department/music/traditional_japanese_music",
+      "scope": "个人实技、综合实习、演出和副主项；不把某一流派的谱式等同全部邦乐。"
+    },
+    "geidai-musicology": {
+      "label": "东京艺大 · Musicology curriculum policy",
+      "url": "https://musicology.geidai.ac.jp/wp/en/curriculum/",
+      "scope": "六类研究方向与独立研究支持；听辨实验设计是项目补充，不指称该校要求。"
+    },
+    "berklee-screen": {
+      "label": "Berklee · Film and Media Scoring",
+      "url": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-film-and-media-scoring",
+      "scope": "影视与媒体配乐、制作角色及不同媒介；不等同整个专业。"
+    },
+    "berklee-post": {
+      "label": "Berklee · Creating Sound for Audio Visual Media",
+      "url": "https://college.berklee.edu/creating-sound-audio-visual-media",
+      "scope": "高阶课程含声音素材、同步、混音和数字资产；不声称所有学生必须修此课。"
+    },
+    "berklee-education": {
+      "label": "Berklee · Music Education",
+      "url": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-music-education",
+      "scope": "本科音乐教育与督导实践；游戏不能认证教师。"
+    },
+    "berklee-therapy": {
+      "label": "Berklee · Music Therapy",
+      "url": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-music-therapy",
+      "scope": "独立临床专业；临床评估、负责人与实习不计入模拟达标。"
+    },
+    "berklee-business": {
+      "label": "Berklee · Music Business/Management",
+      "url": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-music-businessmanagement",
+      "scope": "运营、创业、版权与伦理；真实权益审查或成交不从游戏推断。"
+    },
+    "geidai-policy": {
+      "label": "东京艺大 · 音乐学部课程方针",
+      "url": "https://www.geidai.ac.jp/english/music/m_curriculum_policy",
+      "scope": "毕业演出、项目、论文或制作按专业分列，不可由同一游戏正解替代。"
+    }
+  },
+  "tracks": [
+    {
+      "id": "S01",
+      "title": "器乐、键盘与合奏",
+      "sourceRefs": [
+        "juilliard-piano",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S01.keyboard-lines",
+          "outcome": "三声部时序与独立性",
+          "state": "pilot",
+          "evidenceRoute": "keyboard-voicelab",
+          "acceptance": "在空间键盘上分层演奏陌生三声部谱；判分分别显示起音、时长和漏音。",
+          "notEvidence": "合成 MIDI 事件与浏览器输入不是实体键盘、踏板或演奏水平。"
+        },
+        {
+          "id": "S01.ensemble-entry",
+          "outcome": "长段合奏中的提示、进入与退出",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "同一传输时钟中按谱完成进入／退出，分开排练与新配器；连续检查声音尾部。",
+          "notEvidence": "真实乐手对视、反应和长期耐力仍须另验。"
+        },
+        {
+          "id": "S01.score-interpretation",
+          "outcome": "器乐诠释与变化控制",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "同一短谱在两个新声学／编制场景中比较节奏、重音与乐句，提交选择依据。",
+          "notEvidence": "判分只能确认谱面决策和音频输出，不自动判美感。"
+        },
+        {
+          "id": "S01.instrument-primary",
+          "outcome": "主项演奏技术与合作排练",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "教师现场观察、试奏与合作者反馈。",
+          "notEvidence": "空间模拟只能准备，不能确认动作、音色或真人协作。"
+        },
+        {
+          "id": "S01.recital",
+          "outcome": "独奏或室内乐公开呈现",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "保留节目录音及导师量规，审阅完整作品与舞台表达。",
+          "notEvidence": "软件测试、练习通关与公开演出独立。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "声乐、语言与舞台",
+      "sourceRefs": [
+        "juilliard-voice",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S02.voice-phrasing",
+          "outcome": "声乐乐句与合奏让位",
+          "state": "pilot",
+          "evidenceRoute": "phrase-gallery",
+          "acceptance": "用原创新谱核对进入、句末与力度，保护合奏回应。",
+          "notEvidence": "仅合成乐句决策；不评实唱、呼吸技术或嗓音健康。"
+        },
+        {
+          "id": "S02.text-underlay",
+          "outcome": "固定旋律的唱词分组与语意焦点",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "在两套读法中更换实际音节边界和重心，维持原音高及起音；转入新歌词、旋律和速度。",
+          "notEvidence": "原作文本合成示范，不判断实际发音、跨语言语音准确度、口音或实唱。"
+        },
+        {
+          "id": "S02.lyric-diction",
+          "outcome": "歌词、语音与谱面关系",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "在舞台按语言约定对齐歌词重音、元音和句法，与具名来源和受审录音比较。",
+          "notEvidence": "不得将合成示范用作真实发音评估。"
+        },
+        {
+          "id": "S02.character-and-ensemble",
+          "outcome": "角色意图与重唱调度",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "换一段未见戏剧情境，空间换位、标注对话关系并比较多种不挡词的调度。",
+          "notEvidence": "戏剧可信度和真实演唱须由导师判断。"
+        },
+        {
+          "id": "S02.voice-technique",
+          "outcome": "健康、发声及个别声乐技巧",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "由声乐教师现场指导；健康问题由专业人员处理。",
+          "notEvidence": "不自动诊断，不以单阈值推断发声技术。"
+        },
+        {
+          "id": "S02.stage-performance",
+          "outcome": "真实舞台与长篇曲目演出",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "记录真人排练、受评演出和教师评语。",
+          "notEvidence": "不把虚拟走位、合成播放或私人自评写作舞台已验。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "作曲、配器与作品修订",
+      "sourceRefs": [
+        "juilliard-composition",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S03.suspension",
+          "outcome": "条件化对位：延留与解决",
+          "state": "pilot",
+          "evidenceRoute": "suspension-workshop",
+          "acceptance": "在固定声部上写实际延音和解决；新定旋律和拍号接受合规变化，拒绝同音重起。",
+          "notEvidence": "不是完整种对位课程，未评艺术性。"
+        },
+        {
+          "id": "S03.quartet-notation",
+          "outcome": "写室内乐分谱与演奏符号",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "同一排练台修订四个独立谱部，试听实际不同的起音／延音并导出规范分谱。",
+          "notEvidence": "合成器差异是助练，不代表弦乐技法或真人演奏结果。"
+        },
+        {
+          "id": "S03.motif-revision",
+          "outcome": "八小节内保持动机身份并复听两版",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "写可交换次序的移调和增值、音高不变的再现及限定正格落点；对未见短谱保存 A/B 比较与可检查实音。",
+          "notEvidence": "只评写出八小节的明确约束，不能取代较长曲式、审美或作品集验收。"
+        },
+        {
+          "id": "S03.large-form",
+          "outcome": "较长曲式、多次修订与多版对照",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "依据不同编制重写一个 8–16 小节片段，保留 A/B 版本、时间索引和决策说明。",
+          "notEvidence": "结构、原创性与审美需要导师复审。"
+        },
+        {
+          "id": "S03.orchestration-reading",
+          "outcome": "真实试读及制作反馈",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "收集授权的试读音频、改谱前后版本与演奏者反馈。",
+          "notEvidence": "游戏能够导出准备材料，不能替代乐队试读。"
+        },
+        {
+          "id": "S03.composition-portfolio",
+          "outcome": "原创作品集与合作项目呈现",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "提交多件作品、真实演出或制作，以及有身份的评审反馈。",
+          "notEvidence": "固定短例软件评分不等于作品集被认可。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "邦乐、传统谱式与实践",
+      "sourceRefs": [
+        "geidai-traditional",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S04.shakuhachi-reading",
+          "outcome": "一个具名传统的尺八基础谱式",
+          "state": "pilot",
+          "evidenceRoute": "shakuhachi-notation-room",
+          "acceptance": "用五孔位置读取第二套原创竖谱，分开休止、续音与重新起音。",
+          "notEvidence": "限定版本、合成音；不代表所有流派、谱式或实吹。"
+        },
+        {
+          "id": "S04.instrument-notation-concordance",
+          "outcome": "不同记谱与定弦下建立同实音关系",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "在两套原创节奏中用十三弦和五孔动作重建时间线，在新定弦区分完全同音、不同八度、差半音和固定空弦无对应。",
+          "notEvidence": "只核对所列定弦、约定和音域，不能代表流派谱本史或真人演奏技法。"
+        },
+        {
+          "id": "S04.genre-comparison",
+          "outcome": "两类传统谱式与表演文献对读",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "切换具名谱本、授权视听与空间分工，在新例中标示差异与不确定性。",
+          "notEvidence": "未见教师或传承者复核不得宣称文化准确覆盖。"
+        },
+        {
+          "id": "S04.historical-context",
+          "outcome": "传承语境、命名与出处",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "为两个带来源的资料重建版本与演奏语境，并标记不能跨流派推断的结论。",
+          "notEvidence": "单一学习材料不代表整个文化。"
+        },
+        {
+          "id": "S04.traditional-practice",
+          "outcome": "主项实技、口传及流派技术",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "由具名教师或传承者进行实体指导与口传反馈。",
+          "notEvidence": "虚拟指孔不能验证气息、手法、音色或默会规范。"
+        },
+        {
+          "id": "S04.traditional-ensemble",
+          "outcome": "器种与流派相关的真实合奏",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "按实际流派要求准备合奏、共同排练与演出。",
+          "notEvidence": "游戏房间或入门谱测试不能代替参与。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "音乐学、史料、实验与论证",
+      "sourceRefs": [
+        "geidai-musicology",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S05.experiment-design",
+          "outcome": "控制干扰项与配平试听顺序",
+          "state": "pilot",
+          "evidenceRoute": "listening-experiment",
+          "acceptance": "在未见比较中校核合成 A/B 的真实 PCM 量值，配平四个虚拟席位。",
+          "notEvidence": "未招募真人，不推断处理效应或研究伦理合规。"
+        },
+        {
+          "id": "S05.critical-sources",
+          "outcome": "史料对读与可追溯反证",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "对照不同版本、录音与原文，在新材料指出出处、缺漏与反证。",
+          "notEvidence": "软件核对引用锚点，而非结论价值。"
+        },
+        {
+          "id": "S05.research-argument",
+          "outcome": "方法选择、反例与可重复论证",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "为两个互斥解释建立可复查证据链，标记缺失资料并写最小复现实验。",
+          "notEvidence": "事实性、方法合理性及书面论证须由导师评审。"
+        },
+        {
+          "id": "S05.real-research",
+          "outcome": "田野／访谈与真实研究伦理",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "按研究规范征得同意，保留必要的审查和最小化记录。",
+          "notEvidence": "虚拟情境不是同意书、伦理批准或田野证据。"
+        },
+        {
+          "id": "S05.research-capstone",
+          "outcome": "论文、档案研究或口头答辩",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "提交研究档案与论文，接受导师评阅和答辩。",
+          "notEvidence": "游戏内结论正确不等于学术论证已经合格。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "制作、媒体配乐与环境",
+      "sourceRefs": [
+        "berklee-screen",
+        "berklee-post",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S06.cue-spotting",
+          "outcome": "分镜音乐命中、留白与配器",
+          "state": "pilot",
+          "evidenceRoute": "spotting-room",
+          "acceptance": "为两个三维片段安排音乐；导出音频，对照对白窗零采样及明确命中边界。",
+          "notEvidence": "不认证真实电影后期、信号规范或商业交付。"
+        },
+        {
+          "id": "S06.acoustic-reflections",
+          "outcome": "早期反射、干湿声与房间对比",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "移动声源和听点，换一间房找有效反射路径并核对实际产生的脉冲。",
+          "notEvidence": "学习用合成模型不是房间实测或声学工程认证。"
+        },
+        {
+          "id": "S06.clock-conform",
+          "outcome": "双源时钟：固定偏移、漂移与跳变",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "两条独立记录先对齐两个标记，再交叉检查分布在时间轴上的其他锚点。",
+          "notEvidence": "虚构标记不认证实际剪辑软件、码率、时码或商业标准。"
+        },
+        {
+          "id": "S06.picture-conducting",
+          "outcome": "按画面在新拍号与速度中实时交接",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "用分组和速度生成累计绝对节拍，对照新短片定位三次应响提示；隔离仓促、错误和静默提示，独立验真实发声时间。",
+          "notEvidence": "不测真实指挥手势、实体乐团、延迟标定或跨设备听感。"
+        },
+        {
+          "id": "S06.production-pipeline",
+          "outcome": "录音到实际媒体交付",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "使用实录／编辑／中间件交付和设备回放证据，保留客户或导师回执。",
+          "notEvidence": "合成音和虚拟项目不能代替实体录音、审片及成品验收。"
+        },
+        {
+          "id": "S06.creative-collaboration",
+          "outcome": "与导演、设计或现场团队协作",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "按真实修订意见交接，核对分工、版本和使用许可。",
+          "notEvidence": "游戏角色反馈不是真实外部专业合作。"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "音乐教育、社区与临床边界",
+      "sourceRefs": [
+        "berklee-education",
+        "berklee-therapy"
+      ],
+      "criteria": [
+        {
+          "id": "S07.evidence-feedback",
+          "outcome": "基于音乐证据的再教与复查",
+          "state": "pilot",
+          "evidenceRoute": "evidence-rehearsal-desk",
+          "acceptance": "从虚构学习片段定位错因，再选可及版本与陌生等价复核。",
+          "notEvidence": "不用于诊断或推断真人进步。"
+        },
+        {
+          "id": "S07.lesson-adaptation",
+          "outcome": "多目标课堂与教学路径改编",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "在不同小组配置中重排示范、练习、反馈与再评估，保留各组公平选项。",
+          "notEvidence": "可模仿流程，不认证真实班级有效性。"
+        },
+        {
+          "id": "S07.community-design",
+          "outcome": "社区协作、无障碍参与和反馈设计",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "对两个模拟参加情境区分访问障碍与学习目标，明确谁可以作决定。",
+          "notEvidence": "真实需求、同意和社区影响由参与者验证。"
+        },
+        {
+          "id": "S07.student-teaching",
+          "outcome": "有督导的真实教学实习",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "由合作教师及导师审阅真实备课、授课和反馈。",
+          "notEvidence": "虚拟案例不等于真实课时或执照资格。"
+        },
+        {
+          "id": "S07.clinical-practice",
+          "outcome": "临床治疗、诊断及督导",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "仅按专业培养与督导流程；不由游戏施行。",
+          "notEvidence": "临床专业与音乐教学分开，不给诊断、疗程或资格建议。"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "产业、运营、策展与权利",
+      "sourceRefs": [
+        "berklee-business",
+        "geidai-policy"
+      ],
+      "criteria": [
+        {
+          "id": "S08.release-constraints",
+          "outcome": "录音交付、预算和授权清单",
+          "state": "pilot",
+          "evidenceRoute": "release-handoff",
+          "acceptance": "在新停场条件下重排母带、分轨、署名和校读，导出审查清单。",
+          "notEvidence": "不签约、付款、授权或发布。"
+        },
+        {
+          "id": "S08.label-publishing",
+          "outcome": "厂牌、出版和版税对账",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "使用两个模拟账期核对录音与作品的账目、归属和缺失数据。",
+          "notEvidence": "虚拟分成不替代合同或特定地区法律判断。"
+        },
+        {
+          "id": "S08.curation",
+          "outcome": "策展、观众可及性与突发备选",
+          "state": "next",
+          "evidenceRoute": null,
+          "acceptance": "用同一场地在两份预算与访问约束下重排演出，并保留失败备选。",
+          "notEvidence": "不把模拟观众变成真实票房、需求或反馈。"
+        },
+        {
+          "id": "S08.legal-clearance",
+          "outcome": "真实权利链及合同审批",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "由相关权利人、专业人士和项目团队确认真实条款及跨地域使用。",
+          "notEvidence": "虚拟清单不是许可或法律意见。"
+        },
+        {
+          "id": "S08.live-production",
+          "outcome": "真实活动履约与商业结果",
+          "state": "external",
+          "evidenceRoute": null,
+          "acceptance": "收集真实活动的交付、结算、授权与对方验收。",
+          "notEvidence": "软件成功不计作营业、发布或真实影响。"
+        }
+      ]
+    }
+  ]
+}
