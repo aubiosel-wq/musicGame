@@ -24,6 +24,33 @@ let selected=byId.has(location.hash.slice(1))?location.hash.slice(1):state.last?
 const announce=(message)=>{el.status.textContent=message;};
 const scene=mountLearningAtlas(document.querySelector('.atlas-canvas'),(id)=>select(id));
 const two=(number)=>String(number).padStart(2,'0');
+const departure=document.createElement('div');
+departure.className='atlas-departure';
+departure.setAttribute('role','status');
+departure.setAttribute('aria-atomic','true');
+document.body.append(departure);
+let departureLink,departureTimer;
+function clearDeparture(){
+  clearTimeout(departureTimer);
+  if(departureLink)departureLink.removeAttribute('data-atlas-departing');
+  departureLink=null;
+  departure.removeAttribute('data-state');
+  departure.textContent='';
+}
+function announceDeparture(link,room,event){
+  // Do not imply this tab is leaving for new-tab/window, download, or modifier activation.
+  const target=(link.target||document.querySelector('base[target]')?.target||'_self').toLowerCase();
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||target!=='_self'||link.hasAttribute('download'))return;
+  const dest=new URL(link.href);
+  if(dest.origin!==location.origin||dest.pathname!=='/'+room.file)return;
+  clearDeparture();
+  departureLink=link;
+  departureLink.dataset.atlasDeparting='true';
+  departure.dataset.state='opening';
+  departure.textContent='正在进入「'+room.title+'」…';
+  // If navigation was canceled or the server never replied, leave every link usable.
+  departureTimer=setTimeout(clearDeparture,6500);
+}
 
 function makeLink(room,text){
   const a=document.createElement('a');
@@ -224,11 +251,14 @@ document.addEventListener('click',(event)=>{
   const open=event.target.closest?.('a[data-open]');
   if(open&&byId.has(open.dataset.open)&&!event.defaultPrevented){
     persist('opened',open.dataset.open);
-    // Keep the current link in the DOM until the browser performs navigation.
+    announceDeparture(open,byId.get(open.dataset.open),event);
+    // Keep the current link in the DOM and let native navigation start immediately.
   }
 });
 window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
+window.addEventListener('pagehide',clearDeparture);
 window.addEventListener('pageshow',(event)=>{
+  clearDeparture();
   if(!event.persisted)return;
   try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
   render();
