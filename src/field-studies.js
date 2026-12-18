@@ -31,6 +31,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'two-hand-lab', file: 'two-hand-lab.html', title: '双手读谱实验室', icon: 'pitch' }),
   Object.freeze({ id: 'tempo-trajectory', file: 'tempo-trajectory.html', title: '速度航道', icon: 'rhythm' }),
   Object.freeze({ id: 'historical-phrase-lab', file: 'historical-phrase-lab.html', title: '历史奏法实验室', icon: 'library' }),
+  Object.freeze({ id: 'dominant-lab', file: 'dominant-lab.html', title: '副属和弦实验台', icon: 'harmony' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

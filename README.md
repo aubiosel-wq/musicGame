@@ -152,6 +152,10 @@ Choose **速度航道** to enter three phrases while accompaniment accelerates o
 
 Choose **历史奏法实验室**. Read the cited historical source and try unequal versus equal timing on an original classroom phrase. Submit a score-position example and the boundary of the source's evidence, then try a different phrase. Timing proportions and audio are modern experiments; the app does not score artistic taste or universal historical correctness.
 
+## 3D Dominant Lab
+
+Choose **副属和弦实验台**. Resolve an applied dominant on a 3D voice rail. Listen to matched local arrivals with different continuations, then resolve tendencies and return home in a different key.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

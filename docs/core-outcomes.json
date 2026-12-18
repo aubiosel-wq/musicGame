@@ -947,16 +947,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在给定调性短句选出一个副属的解决方向。",
-      "mechanism": "在和声列车上摆放两个有声和弦并核对去向。",
-      "status": "practice",
+      "mechanism": "搭建四声部临时属和弦，对照主音化与继续转调，并在新调性工单中修复声部解决。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/tonality/secondary",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "dominant-lab",
+        "entry": "dominant-lab.html"
       },
       "evidence": {
-        "criterion": "已有固定选项练习，不等同转调写作。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "选择目标并修正临时导音和七音方向，独立检查返回主调；不等于完整转调写作。",
+        "unit": {
+          "file": "test/dominant-lab.test.js",
+          "testName": "same chords with reassigned voices do not count as resolving the tendencies"
+        },
+        "browser": {
+          "file": "qa/dominant-lab.cjs",
+          "probe": "临时导音应上行半音"
+        },
         "external": null
       }
     },
