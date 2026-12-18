@@ -3,5 +3,10 @@
   "framework": null,
   "buildCommand": "npm run build",
   "installCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "review-musicgame-3d-01": false
+    }
+  }
 }
