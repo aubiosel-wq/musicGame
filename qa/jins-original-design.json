@@ -1,0 +1,18 @@
+{
+  "kind":"design fixtures only; exact settings invented for a deliberately bounded listening exercise; no source material imported",
+  "units":{"durationTicks":12,"secondsPerTick":0.42,"centAxis":"relative to a shared calibration tone, not necessarily the local jins tonic","event":"[onsetTick,durationTicks,relativeCents]"},
+  "axisHz":{"C4":261.6255653005986,"F3":174.61411571650194,"F4":349.2282314330039},
+  "templates":{
+    "Rast":{"publishedName":"Jins Rast on C (MaqamWorld five-note root exemplar)","axisCents":[0,204,356,498,702],"tonicCents":0,"ghammazCents":702,"neutralCents":356},
+    "Bayati":{"publishedName":"Jins Bayati on D (MaqamWorld four-note root exemplar)","axisCents":[204,330,498,702],"tonicCents":204,"ghammazCents":702,"neutralCents":330}
+  },
+  "guided":[
+    {"id":"G-R","family":"Rast","axis":"C4","events":[[0,2,0],[2,1,356],[3,1,204],[4,1,356],[5,1,498],[6,2,702],[8,1,498],[9,1,204],[10,2,0]],"neutralEvidence":[2,4],"returnTick":10},
+    {"id":"G-B","family":"Bayati","axis":"C4","events":[[0,2,204],[2,1,498],[3,1,330],[4,2,702],[6,1,498],[7,1,330],[8,2,204]],"neutralEvidence":[3,7],"returnTick":8}
+  ],
+  "transfers":[
+    {"id":"T1","family":"Rast","workedAxis":"F4","allowedAxes":["F3","F4"],"events":[[0,1,498],[1,1,702],[2,1,498],[3,1,356],[4,1,204],[5,2,0],[8,1,204],[9,1,498],[10,1,702]],"neutralEvidence":[3],"returnTick":5,"swapPitchAt":[4,5]},
+    {"id":"T2","family":"Bayati","workedAxis":"F3","allowedAxes":["F3","F4"],"events":[[0,1,498],[1,1,330],[2,1,0],[3,1,204],[4,1,498],[5,1,330],[6,2,204],[9,1,498],[10,1,702]],"neutralEvidence":[1,5],"returnTick":6,"swapPitchAt":[5,6],"surroundingNote":{"tick":2,"cents":0,"role":"F below Bayati on G; surrounding/baggage, not tonic or a third jins"}}
+  ],
+  "localSyntheticRubric":{"tuningSliderStartCents":343,"acceptedToleranceCents":4,"neutralEvidenceScored":true,"returnTimeAndPitchScoredIndependently":true,"identityOnlyCannotPass":true,"notesDraftedByPlayerOnly":true,"neverUsedAsPerformedIntonationRubric":true}
+}

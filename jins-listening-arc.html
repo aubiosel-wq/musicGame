@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#23313b">
+<title>Jins 旋律语境室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/jins-listening-arc.css">
+<script type="module" src="./src/jins-listening-arc-game.js"></script>
+</head><body>
+<a class="ja-skip" href="#ja-editor">跳到原生草稿编辑</a>
+<header class="ja-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
+<main>
+<header class="ja-hero">
+<p class="ja-kicker">JINS LISTENING ARC / CONTEXT AND RETURN</p><h1>Jins 旋律语境室</h1>
+<p>同一个音放进不同的乐句，听感未必一样。听完整原型，再修一个局部音高，标出你听到的回中心时点和音高。</p>
+<div class="ja-actions" role="group" aria-label="试听材料">
+<button id="ja-guide" type="button" aria-pressed="true">01 · 导练示例</button>
+<button id="ja-transfer" type="button" aria-pressed="false">02 · 独立听辨</button>
+<button id="ja-next" type="button" hidden>换下一份独立例</button>
+</div>
+</header>
+<div class="ja-deck">
+<section id="ja-stage" class="ja-card ja-stage" tabindex="-1" aria-labelledby="ja-title">
+<div class="ja-stage-top"><div><p class="ja-kicker">ONE ROOM / TWO DRAFT LISTENING POSITIONS</p><h2 id="ja-title">听辨阶廊</h2></div><p id="ja-position">固定视角 · 等待试听</p></div>
+<div class="ja-actions ja-reference-actions" role="group" aria-label="参考试听">
+<button id="ja-reference" type="button" class="ja-primary">听完整原型</button><button id="ja-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<canvas id="ja-canvas" tabindex="0" aria-describedby="ja-stage-key" aria-label="两个草稿听位和空格架。原型试听不显示音高或时点。打开自己的草稿后可点格，或按左右键换格；同等原生工具在下方。"></canvas>
+<p id="ja-fallback" class="ja-subtle" hidden>无法绘制听辨阶廊。下方有完整的原型试听、两种草稿试听、修音与回中心标记。</p>
+<p class="ja-forced-note ja-subtle">高对比模式使用下方完整的原生试听与编辑工具。</p>
+<p id="ja-stage-key" class="ja-subtle">空槽只是草稿容量，并不代表原型音数。原型不会点亮音位；只有你写下的修音与回中心标夹才会出现在架上。</p>
+<a class="ja-jump" href="#ja-editor">到我的草稿 ↓</a>
+</section>
+<section class="ja-card ja-hear" aria-labelledby="ja-hear-title">
+<p class="ja-kicker">AUDITION / KEEP THE REFERENCE NEUTRAL</p><h2 id="ja-hear-title">听原型，比较自己的草稿</h2>
+<p id="ja-info">原型在两个听位都相同。听位只决定试听自己的相邻两格，还是整段草稿。</p>
+<div class="ja-actions ja-stations" role="group" aria-label="草稿听位">
+<button id="ja-station-span" type="button" aria-pressed="false">相邻两格听位</button><button id="ja-station-full" type="button" aria-pressed="true">整段草稿听位</button>
+</div>
+<div class="ja-actions" role="group" aria-label="按自己的草稿试听">
+<button id="ja-span-audio" type="button">试听所选相邻段</button><button id="ja-draft-audio" type="button">试听整段草稿</button>
+</div>
+<label class="ja-mute"><input id="ja-muted" type="checkbox"> 本页静音</label>
+<p id="ja-audio" class="ja-status" role="status">未试听。不会自动发声。</p>
+<details id="ja-reveal"><summary>展开数值校对（本次标为已查看）</summary>
+<p>这是一条独立的静音核对路径。查看后，本回合不再作为未看答案的听辨记录。</p>
+<div id="ja-evidence"></div><p id="ja-reveal-status" class="ja-status" role="status"></p>
+</details>
+</section>
+</div>
+<section id="ja-editor" class="ja-card ja-work" tabindex="-1" aria-labelledby="ja-editor-title">
+<p class="ja-kicker">ONE LOCAL REPAIR / ONE RETURN MARKER</p><h2 id="ja-editor-title">修一个局部音高，留下回中心标夹</h2>
+<p>只编辑自己的草稿。修音的时间格和回中心的时间格可以不同；回中心还要标明你听到的音高。</p>
+<button type="button" id="ja-edit-open" aria-pressed="false">在架上显示我的草稿</button>
+<div class="ja-editor-grid">
+<fieldset class="ja-field"><legend>局部修音</legend>
+<div class="ja-fields"><label>要修的草稿格<select id="ja-slot"></select></label>
+<label>相对调整（音分）<input id="ja-repair-cents" type="number" inputmode="decimal" step="any"></label></div>
+<div class="ja-actions"><button id="ja-repair-apply" type="button" class="ja-primary">留下修音标记</button><button id="ja-repair-clear" type="button">撤下修音</button></div>
+</fieldset>
+<fieldset class="ja-field"><legend>回中心标记</legend>
+<div class="ja-fields"><label>你听到的回中心时点<select id="ja-return-slot"></select></label>
+<label>你听到的回中心音高<select id="ja-return-pitch"></select></label></div>
+<div class="ja-actions"><button id="ja-return-apply" type="button" class="ja-primary">夹入回中心标记</button><button id="ja-return-clear" type="button">撤下标夹</button></div>
+</fieldset>
+</div>
+<fieldset class="ja-field ja-span"><legend>只试听草稿的相邻段（不计分）</legend>
+<div class="ja-fields"><label>从草稿格<select id="ja-span-first"></select></label><label>结束边界（不含）<select id="ja-span-last"></select></label></div>
+</fieldset>
+<p id="ja-draft-text" class="ja-subtle"></p><p id="ja-state" class="ja-status" role="status"></p>
+<a class="ja-jump" href="#ja-stage">返回听辨阶廊 ↑</a>
+<label class="ja-choice">把原型归入哪一个课堂例？<select id="ja-choice"><option value="">比较后再选名称</option></select></label>
+<div class="ja-actions"><button id="ja-grade" type="button" class="ja-primary">核对当前作答</button><button id="ja-reset" type="button">清空本回合草稿</button></div>
+<p id="ja-result" class="ja-status" role="status"></p><ul id="ja-errors"></ul>
+</section>
+<footer><p id="ja-source-note"></p><p>场景只检验两种明确声明的课堂构造，不把这份合成音当作标准录音、跨地区固定音分、真实演奏或传统认证。</p></footer>
+</main>
+</body></html>

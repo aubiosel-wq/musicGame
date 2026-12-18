@@ -94,6 +94,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'clef-listening-passage', file: 'clef-listening-passage.html', title: '多谱号听写廊', icon: 'ear' }),
   Object.freeze({ id: 'orchestral-part-prep', file: 'orchestral-part-prep.html', title: '木管分谱准备室', icon: 'library' }),
   Object.freeze({ id: 'iqa-cycle-courtyard', file: 'iqa-cycle-courtyard.html', title: '伊卡节奏中庭', icon: 'rhythm' }),
+  Object.freeze({ id: 'jins-listening-arc', file: 'jins-listening-arc.html', title: 'Jins 旋律语境室', icon: 'ear' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
