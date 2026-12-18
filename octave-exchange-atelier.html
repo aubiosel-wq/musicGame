@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263845">
+<title>两声部八度互换 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/octave-exchange-atelier.css">
+<script type="module" src="./src/octave-exchange-atelier-game.js"></script>
+</head><body>
+<a class="oea-skip" href="#oea-stage">跳到换位轨</a>
+<header class="oea-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#octave-exchange-atelier">返回学院图谱</a></header>
+<main>
+<header class="oea-hero">
+ <p class="oea-kicker">COUNTERPOINT / SAME TIME, NEW BASS</p><h1>两声部八度互换</h1>
+ <p>写出 A 声部，再实际抬高或降低一条线。音符的原谱时点和两条线的身份不变；比较换位以后谁在下方、纵向音程怎样改变。</p>
+ <details id="oea-scaffold">
+  <summary>先读本题的写法与例子</summary>
+  <p>本题采用八度内的两个不同音高：原位以三度、五度、六度为协和，避免平行五度和同向进入五度。换位后重新从实际低音数起。例：C4 在下、G4 在上是纯五度；只把 C4 升到 C5，就成为 G4 在下、C5 在上的纯四度。两个音的时点完全不动。</p>
+  <p>本题只允许两种四度写法：弱半拍在保持的低音上方级进出去并原路回来；或已预备的音真正持续跨过低音变化，随后向下级进到三度。两个相同的音名若各自起音，不算保持。</p>
+ </details>
+ <div class="oea-actions" role="group" aria-label="选择原创谱"><button id="oea-guide" type="button" aria-pressed="true">原谱导练</button><button id="oea-transfer" type="button" aria-pressed="false" disabled>新拍独立题</button></div>
+</header>
+<div class="oea-dock" role="group" aria-label="唯一草稿编辑与两版试听">
+ <div class="oea-selects"><label>操作<select id="oea-tool" autocomplete="off"><option value="ink">写 A 声部</option><option value="placement">试八度摆位</option><option value="witness">标局部证据</option></select></label>
+ <label>原谱位置<select id="oea-slot" autocomplete="off"><option value="">选音位</option></select></label>
+ <label>A 写入音高<select id="oea-pitch" autocomplete="off"><option value="">选音或清除</option></select></label>
+ <label>此音向后<select id="oea-tie" autocomplete="off"><option value="false">分开／另起</option><option value="true">连到下一音</option></select></label>
+ <label>八度方向<select id="oea-placement" autocomplete="off"><option value="">选方向</option></select></label>
+ <label>证据原谱格<select id="oea-witness" autocomplete="off"><option value="">选时点</option></select></label></div>
+ <div class="oea-transport"><button class="oea-primary" type="button" id="oea-commit">写入</button><button type="button" id="oea-play-original" aria-label="试听原位">听原位</button><button type="button" id="oea-play-exchanged" aria-label="试听换位">听换位</button><select id="oea-part" autocomplete="off" aria-label="试听声部"><option value="both">双部</option><option value="a">A 线</option><option value="b">B 线</option></select><button type="button" id="oea-stop" disabled>停止</button></div>
+ <p id="oea-selection" class="oea-readout" aria-live="polite"></p><p id="oea-preview" class="oea-readout oea-preview" role="status"></p>
+</div>
+<div class="oea-grid">
+<section class="oea-card oea-stage-card" id="oea-stage" aria-labelledby="oea-stage-title">
+ <p class="oea-kicker">01 / REGISTER &amp; ATTACK RAILS</p><h2 id="oea-stage-title">同一个时钟，两个高度</h2>
+ <div class="oea-actions" role="group" aria-label="只改变观看的版本"><button type="button" id="oea-original" aria-pressed="true">看原位</button><button type="button" id="oea-exchanged" aria-pressed="false">看八度摆位</button></div>
+ <p id="oea-stage-key" class="oea-small">A 是你写的原低声部，B 是固定的原高声部。横向是原谱时格，纵向是实际音高。换位只移动指定声部一个八度；看图不试听，也不写入。</p>
+ <canvas id="oea-canvas" tabindex="0" aria-label="显示固定 B 声部和自写 A 声部的真实音高。可选音位、音高、连接、八度摆位或证据格。舞台只选择，上方写入才改草稿。" aria-describedby="oea-stage-key oea-keys"></canvas>
+ <p id="oea-fallback" hidden>立体轨不可用。上方原生控件仍可做全部编辑、试听、标记和检查。</p>
+ <p id="oea-keys" class="oea-small">舞台键盘：写 A 声部时，1 选时格、2 选音高、3 选连接；方向键浏览，Page Up／Down 翻窗，回车只选择。上方「写入」才提交。在摆位或证据模式，方向键浏览相应选择。</p>
+ <div class="oea-actions"><label class="oea-mute"><input type="checkbox" id="oea-muted">静音</label><button type="button" id="oea-reset">还原空草稿</button></div>
+ <p id="oea-audio" class="oea-status" role="status">主动选择试听前没有声音。</p>
+</section>
+<section class="oea-card oea-score-card" aria-labelledby="oea-title">
+ <p class="oea-kicker">02 / SAME BARS, VERIFIED PITCHES</p><h2 id="oea-title">原始两声部谱</h2><p id="oea-brief"></p>
+ <div id="oea-score" class="oea-paper" role="img" aria-label="当前观看版本的真实音高、原谱时格及已经接住的延音"></div>
+ <p class="oea-small">音头示意实际音高，条带记录原谱时格。跨界的连续夹表示同音实际延续；两个端帽表示各有起音。</p>
+ <details><summary>按原谱格阅读当前版本</summary><ol id="oea-score-text"></ol></details><a class="oea-link" href="#oea-stage">到换位轨</a>
+</section>
+<section class="oea-card oea-check-card" aria-labelledby="oea-check-title">
+ <p class="oea-kicker">03 / COMPARE UNDER THE NEW BASS</p><h2 id="oea-check-title">核对两版及局部证据</h2>
+ <p>这里练的是局部音程与声部运动，不是说四度在所有音乐里都不允许。现有音高与连结先照实呈现，检查才判断是否满足本轮规则。</p>
+ <ul id="oea-rows" aria-label="已写入的 A 音与连结证据"></ul>
+ <div class="oea-actions"><button type="button" id="oea-check" class="oea-primary">检查两版与证据</button></div><p id="oea-result" role="status" class="oea-status"></p><ul id="oea-errors"></ul>
+</section>
+</div>
+<footer>仅使用原创合成谱例。检查针对这里明示的课堂规则，不评艺术质量、真实演奏或全部历史对位风格。</footer>
+</main></body></html>

@@ -122,6 +122,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'japanese-genre-cue-archive', file: 'japanese-genre-cue-archive.html', title: '雅乐与地歌对读台', icon: 'library' }),
   Object.freeze({ id: 'large-form-rehearsal', file: 'large-form-rehearsal.html', title: '长曲式双版排练舱', icon: 'layers' }),
   Object.freeze({ id: 'collaborative-piano-cue-room', file: 'collaborative-piano-cue-room.html', title: '钢琴伴奏交接台', icon: 'pitch', area: 'stage' }),
+  Object.freeze({ id: 'octave-exchange-atelier', file: 'octave-exchange-atelier.html', title: '两声部八度互换', icon: 'layers', area: 'score' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
