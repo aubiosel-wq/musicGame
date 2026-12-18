@@ -284,6 +284,10 @@ Choose **听辨证据台**. Compare aggregate and stratified evidence, then calc
 
 Choose **延留音对位工坊**. Write 4–3 and 7–6 suspensions with an actual tie while the bass remains fixed. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Keyboard Voicelab
+
+Choose **三声部键盘工坊**. Hold three independent keyboard lines and compare their attack and release evidence. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

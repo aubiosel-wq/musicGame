@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c314f"><meta name="description" content="三声部键盘训练：独立读出起音和按键时值，可试听各声部，以键盘、触屏或可选 MIDI 输入演练。">
+<title>三声部键盘工坊 · Overtone Music Academy</title><link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/keyboard-voicelab.css"><script type="module" src="./src/keyboard-voicelab-game.js"></script></head><body class="kv-page">
+<a href="#kv-main" class="kv-skip">跳到工坊</a><header class="kv-nav"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>KEYBOARD SPECIALIST / <b>71</b></span></header>
+<main id="kv-main"><header class="kv-head"><p class="kv-kicker">VOICELAB / THREE INDEPENDENT LINES</p><h1>三声部键盘工坊</h1><p>上声部保持长音时，中声部重新触键，低音仍可独立换气。这里不只数你打到几个音，也分开核对每条线的松键与休止。</p></header>
+<section class="kv-case"><div class="kv-buttons" role="group" aria-label="练习谱面"><button id="kv-guide" type="button" aria-pressed="true">01 雪杉室 · 引导</button><button id="kv-transfer" type="button" disabled aria-pressed="false">02 白铜室 · 迁移</button></div><div><p id="kv-clock" class="kv-kicker"></p><h2 id="kv-title"></h2><p id="kv-brief"></p></div></section>
+<div class="kv-layout"><section class="kv-stage" aria-labelledby="kv-stage-title"><div class="kv-caption"><h2 id="kv-stage-title">三层共鸣台</h2><p>上声部 · 中声部 · 低音</p></div>
+<canvas id="kv-canvas" aria-hidden="true"></canvas><p id="kv-fallback" class="kv-note" hidden>绘图不可用，仍可用原生琴键与谱面练习。</p>
+<div id="kv-keys" class="kv-keys" aria-label="可同时按住多个音的琴键"></div>
+<p class="kv-note">按住发声，放开断音。可多指触碰，或按标出的电脑键。重复按键必须先松开。不使用踏板；电脑键盘组合键受硬件限制。</p>
+</section><section class="kv-console" aria-labelledby="kv-player-title">
+<p class="kv-kicker">REHEARSAL / 本地练习</p><h2 id="kv-player-title">试听与实奏</h2>
+<label for="kv-stem">示范声部<select id="kv-stem"><option value="all">三声部合奏</option><option value="high">只听上声部</option><option value="inner">只听中声部</option><option value="bass">只听低音</option></select></label>
+<div class="kv-buttons"><button id="kv-demo" type="button">试听示范</button><button id="kv-start" class="kv-primary" type="button">开始实奏 · 两拍预备</button><button id="kv-stop" type="button" disabled>停止</button></div>
+<p class="kv-note">实奏只有节拍器，不播放示范旋律。迁移谱可阅读与试听，不自动提示该按哪一个音。</p>
+<p id="kv-status" class="kv-note" role="status"></p>
+<details class="kv-midi"><summary>可选：连接 MIDI 输入</summary><p>只有点连接后才请求浏览器许可，不发送 MIDI、不请求 SysEx、不录音。仅从你选定的端口接收音符按下和松开，忽略踏板。</p>
+<div class="kv-buttons"><button id="kv-connect" type="button">连接 MIDI 输入</button><button id="kv-disconnect" type="button" disabled>断开</button></div>
+<label for="kv-port">输入端口<select id="kv-port" disabled></select></label><p class="kv-note" id="kv-midi-status" role="status"></p></details>
+</section></div>
+<section class="kv-paper" aria-labelledby="kv-score-title"><div class="kv-scorehead"><div><p class="kv-kicker">PRINTED PARTS / 4⁄4 · 两小节</p><h2 id="kv-score-title">三声部谱</h2></div><p id="kv-beat-text" class="kv-note">尚未播放</p></div>
+<div id="kv-score"></div><details id="kv-score-text"><summary>逐声部文本谱：音名、拍位、时值与休止</summary><div id="kv-score-data"></div></details></section>
+<section class="kv-paper" aria-labelledby="kv-verdict-title"><p class="kv-kicker">TAKE REPORT / 分声部诊断</p><h2 id="kv-verdict-title">实奏回执</h2><p id="kv-verdict" role="status" class="kv-note">尚未完成实奏。</p><div id="kv-results"></div></section>
+<details class="kv-paper"><summary> 本练习与 MIDI 输入的范围 </summary><p>使用合成的固定音高和浏览器接收时间。按错音、漏音、早松、晚松与未松都单独诊断。电脑与屏幕不是实体钢琴；软件没有评估指法、踏板、动态、硬件时延或音乐表现。</p><p>接口参考：<a href="https://www.w3.org/TR/webmidi/">W3C Web MIDI API</a>。</p></details>
+</main><noscript><p>需要 JavaScript 调用本地合成音并记录实奏。</p></noscript></body></html>
