@@ -42,6 +42,12 @@ The option separately captures fixed live buffer source counts at real Home navi
 
 学院图谱另外验证不可见画布不做多余绘制，揭示后立即使用最新的投影和点击位置；狭屏真实输入和桌面可见画面分别记录。只有 Canvas 工作量变化可复现，不把可能更慢的总体页面跳转改写成性能提升。
 
+### Audio start diagnostic
+
+`BROWSER_EXECUTABLE=/path/to/chromium node qa/early-field-cold-audio.cjs` pairs the first trusted audition gesture in a fresh process with a second warm click, real room vs a native-context-only control, and a regular-room run without native instrumentation. Timing here is software observation; the measure stops at application playback state, not audible output or latency from hardware. Optional `QA_COLD_CAPTURE_DIR` is a new private output directory; the default writes no local evidence files. To compare a specific archived commit, use `QA_SOURCE_ROOT` and the operator-checked `QA_SOURCE_COMMIT`.
+
+A matched cloud Linux run found 22.8–81.1 ms in the first AudioContext constructor and just 2.7–4.7 ms for room graph preparation; the native-only control also showed a first-use long task. These are finite cold examples, not thresholds or a diagnosis of any particular Mac. The application continues opening audio only on explicit, valid input, not pre-warming audio automatically.
+
 ## Lifecycle, provenance, and limits
 
 - A separate Tempo pass avoids adding audio or scheduling wrappers to the performance trials. It starts audio, clicks the real Academy navigation link, goes Back, verifies idle state, then performs a manual restart. Only genuine trusted hidden/pagehide events are observed. A fresh in-memory same-origin browser channel relays fixed numeric/boolean lifecycle data to a fixture-owned receiver; no page console harvesting or storage is used. If the browser does not deliver hidden, the result is null; no synthetic substitution is made. Compare the reported pagehide persistence and same-document identity instead of treating any Back as a BFCache hit. Instrumented and headless contexts can alter cache eligibility.
