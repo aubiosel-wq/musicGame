@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242b32">
+<title>传习堂双舞台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/transmission-stages.css">
+<script type="module" src="./src/transmission-stages-game.js"></script>
+</head><body>
+<a class="ts-skip" href="#ts-controls">跳到原生行走与试听</a>
+<header class="ts-bar"><nav aria-label="学院导航"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#transmission-stages">返回学院图谱</a></nav><span>传习堂 / 两座教学台</span></header>
+<main>
+<header class="ts-hero">
+<p class="ts-kicker">OVERTONE / TWO STAGES · ONE HALL</p>
+<h1>传习堂双舞台</h1>
+<p>先到雅乐三管台听三条声部如何加入和持续，再从木门穿到能乐囃子双案，听同一个局部拍点改变后，两种发音与参照的关系。两座台在一个空间里，两种传统不混在一起。</p>
+</header>
+<div class="ts-deck">
+<section id="ts-stage" class="ts-card ts-stage" tabindex="-1" aria-labelledby="ts-title">
+<div class="ts-stage-head"><div><p class="ts-kicker">WOOD THRESHOLD / LISTENING ROOMS</p><h2 id="ts-title">真正穿过中隔门</h2></div><p id="ts-location">传习堂入口</p></div>
+<canvas id="ts-scene" tabindex="0" aria-describedby="ts-key" aria-label="一条连通两座教学台的透视走道。点击当前可到的编号，或按左右箭头一步步往返。未经门洞不能穿过隔墙。下方有相同实体路线的原生按钮。"></canvas>
+<p id="ts-fallback" class="ts-subtle" hidden>透视图不可用。原生步行仍经过同一扇门，在同样的到站条件下可试听。</p>
+<p class="ts-force-note ts-subtle">高对比模式使用下方原生路线及试听工具。</p>
+<p id="ts-key" class="ts-subtle">亮环是下一步可到的地面站位。两侧都可以返回；到门边不会自动放音乐。框边的方向牌仅在可到站位超出镜头时指向它。</p>
+<a class="ts-link" href="#ts-controls">去原生走道和试听 ↓</a>
+</section>
+<section id="ts-controls" class="ts-card ts-controls" tabindex="-1" aria-labelledby="ts-controls-title">
+<p class="ts-kicker">WALK / ARRIVE / CHOOSE TO LISTEN</p>
+<h2 id="ts-controls-title">按站位走到试听地点</h2>
+<p id="ts-walk">从入口出发。先到三管台，再经过门西、门东前往双案。</p>
+<div class="ts-actions" role="group" aria-label="沿通道前后一步">
+<button id="ts-previous" type="button" aria-disabled="true">← 返回上一站</button>
+<button id="ts-next" type="button">去下一站 →</button>
+<button id="ts-skip-motion" type="button" hidden>直接到达本段终点</button>
+</div>
+<ol id="ts-waypoints" aria-label="两座台之间的五个站位">
+<li><button id="ts-mark-arrival" data-waypoint="arrival" type="button" aria-current="location">01 · 入口</button></li>
+<li><button id="ts-mark-gagaku" data-waypoint="gagaku" type="button" aria-current="false">02 · 雅乐三管台</button></li>
+<li><button id="ts-mark-west" data-waypoint="west" type="button" aria-current="false" aria-disabled="true">03 · 门西</button></li>
+<li><button id="ts-mark-east" data-waypoint="east" type="button" aria-current="false" aria-disabled="true">04 · 门东</button></li>
+<li><button id="ts-mark-noh" data-waypoint="noh" type="button" aria-current="false" aria-disabled="true">05 · 能乐双案台</button></li>
+</ol>
+<p id="ts-state" class="ts-status" role="status">站在传习堂入口。</p>
+<div class="ts-audition">
+<p id="ts-station-prompt">到达一座教学台后，再选择试听。沿途安静，不自动播放。</p>
+<div class="ts-actions" role="group" aria-label="本站教学试听">
+<button id="ts-gagaku" class="ts-primary" type="button" hidden>听雅乐三管合成示例</button>
+<button id="ts-noh-before" class="ts-primary" type="button" hidden>听能乐双案 · 原态</button>
+<button id="ts-noh-probe" type="button" hidden>听能乐双案 · 局部变化</button>
+<button id="ts-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<label class="ts-mute"><input id="ts-muted" type="checkbox"> 本页静音</label>
+<p id="ts-sound" class="ts-status" role="status">尚未试听。</p>
+<a id="ts-room-gagaku" class="ts-link" href="./kangen-winds.html" hidden>进入完整的雅乐三管听辨</a>
+<a id="ts-room-noh" class="ts-link" href="./noh-phrase-weave.html" hidden>进入完整的能乐局部拍点比较</a>
+</div>
+<a class="ts-link" href="#ts-stage">返回门厅透视图 ↑</a>
+</section>
+</div>
+<footer><p>这里是原创的学院空间，不是历史场馆或真实乐队座次。到站试听只复用两门原课各自的原创合成导练，不含独立换例；不是实际雅乐或能乐演奏。本厅没有评分，不记录厅内行走与试听。</p></footer>
+</main>
+</body></html>

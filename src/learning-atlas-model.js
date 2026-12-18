@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'transmission-stages': { area:'culture', focus:'沿走廊穿门分别就座，比较雅乐三管与能乐随拍的独立教学模型；两室预览不计分。', before:[] },
   'concert-hall': { area:'pulse', focus:'通过两组打击乐练双声部节奏，再用预备拍指挥七拍子。', before:[] },
   'rhythm-crossroads': { area:'pulse', focus:'探索不同循环和分组，看节奏如何变化并在同一周期相遇。', before:['concert-hall'] },
   'score-pavilion': { area:'score', focus:'读高低音五线谱，弹响空间琴键，分别核对音高和相对起音。', before:[] },

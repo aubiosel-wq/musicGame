@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ink:#f4e7d8;--quiet:#d9cec2;--gold:#efc998;--jade:#c8eadd;--base:#222d35;background:var(--base);color:var(--ink);font:16px/1.56 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 34% 0,#4f413d 0,transparent 47rem),var(--base)}
+a{color:var(--gold);text-underline-offset:.18em;overflow-wrap:anywhere}button,input{font:inherit;color:inherit;accent-color:var(--jade)}
+button{min-height:44px;max-width:100%;border:1px solid #a19185;border-radius:.49rem;padding:.49rem .66rem;background:#3b4c55;color:var(--ink);cursor:pointer;line-height:1.22}
+button:is([aria-pressed=true],[aria-current=location],.ts-primary){background:#edca97;color:#302931;border-color:#fbe1b7;font-weight:790}
+button:is(:disabled,[aria-disabled=true]){background:#343e49;color:#c9bdb4;border-color:#89807c;cursor:default}
+button:is([aria-pressed=true],[aria-current=location])[aria-disabled=true]{color:#f2e3c9;border-color:#ccac87}
+button:not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.08)}:focus-visible{outline:3px solid #ffe1ab;outline-offset:3px}
+main,.ts-bar{width:min(1170px,calc(100% - 1.38rem));margin:auto}.ts-bar{min-height:54px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.23rem .57rem;border-bottom:1px solid #8b7568;font-size:.85rem}
+.ts-bar nav{display:flex;align-items:center;flex-wrap:wrap;gap:.29rem .89rem}.ts-bar nav a{display:inline-flex;align-items:center;min-height:44px}
+.ts-skip{position:fixed;inset:.45rem auto auto .45rem;z-index:9;transform:translateY(-155%);background:#38434b;padding:.63rem}.ts-skip:focus{transform:none}
+.ts-hero{padding:clamp(1rem,3vw,2.48rem) 0 clamp(.75rem,1.84vw,1.21rem)}
+.ts-hero h1{font:750 clamp(1.99rem,4.85vw,4rem)/1.13 Georgia,serif;letter-spacing:.044em;margin:.17em 0 .3em}
+.ts-hero p:not(.ts-kicker){max-width:49em;color:#f1dfcb;margin:.4rem 0 .34rem}
+.ts-kicker{margin:0;color:#f2c69d;font:740 .74rem/1.43 ui-monospace,monospace;letter-spacing:.103em}
+.ts-deck{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(0,1fr);gap:.86rem;align-items:start}
+.ts-card{min-width:0;padding:clamp(.67rem,1.69vw,1.13rem);background:linear-gradient(145deg,#3b383d,#273a46);border:1px solid #8e8e86;border-radius:.83rem;box-shadow:0 .37rem 1.21rem #111a246d}.ts-card p:not(.ts-kicker),footer{color:var(--quiet)}
+h2{font-size:clamp(1.24rem,2.39vw,1.71rem);line-height:1.24;margin:.23rem 0 .6rem}
+.ts-stage-head,.ts-actions{display:flex;align-items:end;flex-wrap:wrap;gap:.48rem}.ts-stage-head{justify-content:space-between}
+.ts-stage-head #ts-location{color:var(--jade);font-size:.88rem;margin:.18rem 0 .55rem}
+canvas{display:block;width:100%;height:clamp(404px,43vw,530px);border:1px solid #9e9285;border-radius:.66rem;background:#293943;touch-action:manipulation}
+.ts-force-note{display:none}.ts-subtle{font-size:.89rem;margin:.55rem 0 0}.ts-link{display:inline-flex;min-height:44px;align-items:center;font-size:.92rem;font-weight:720}
+#ts-waypoints{padding:0;margin:.61rem 0 .57rem;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem}
+#ts-waypoints button{width:100%;font-size:.88rem;text-align:left}
+.ts-audition{border:1px solid #887e77;border-radius:.56rem;padding:.52rem .62rem .36rem;background:#2e414b}
+#ts-station-prompt{margin:.1rem 0 .47rem}.ts-mute{display:inline-flex;min-height:44px;align-items:center;gap:.45rem;margin-top:.24rem}.ts-mute input{width:17px;height:17px}
+.ts-status{min-height:1.46em;margin:.48rem 0}
+#ts-stage,#ts-controls{scroll-margin-top:.57rem}footer{font-size:.89rem;margin:1.24rem 0 2.48rem}
+@media(max-width:866px){.ts-deck{grid-template-columns:minmax(0,1fr);gap:.67rem}}
+@media(max-width:450px){canvas{height:416px}.ts-kicker{font-size:.71rem;letter-spacing:.076em}.ts-bar span{display:none}.ts-actions{gap:.37rem}}
+@media(forced-colors:active){canvas{display:none}.ts-force-note{display:block}.ts-card,.ts-audition{border-color:CanvasText}button:is([aria-pressed=true],[aria-current=location]){border:2px solid Highlight}button[aria-disabled=true]{color:GrayText}:focus-visible{outline-color:Highlight}}
