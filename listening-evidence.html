@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111f24">
+<meta name="description" content="在三维证据台比较两组模拟音乐听辨研究：重配层权重，检查漏记，写出数据能够支持的结论。">
+<title>听辨证据台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/listening-evidence.css">
+<script type="module" src="./src/listening-evidence-game.js"></script>
+</head>
+<body class="le-page">
+<a class="le-skip" href="#le-main">跳到听辨证据台</a>
+<header class="le-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>RESEARCH WING / LISTENING EVIDENCE</span></header>
+<main id="le-main" class="le-main">
+<header class="le-intro">
+<p class="le-kicker">MUSIC RESEARCH STUDIO / 01</p><h1>听辨证据台</h1>
+<p>两种音乐听辨条件，哪一种更常答对？换一个分母，或问清谁没有留下结果，再决定你能说多远。</p>
+<p class="le-tag">合成研究演练 · 不采集参与者数据</p>
+</header>
+<nav class="le-nav" aria-label="选择研究试次">
+<button type="button" id="le-guide" aria-pressed="true">01 · 节拍提示</button>
+<button type="button" id="le-transfer" aria-pressed="false">02 · 终止预听</button>
+</nav>
+<div class="le-layout">
+<section class="le-room" aria-labelledby="le-scene-title">
+<div class="le-room-head"><div><p class="le-kicker" id="le-dispatch"></p><h2 id="le-scene-title">比较室</h2></div><span>数据景 / LIVE</span></div>
+<canvas id="le-canvas" aria-hidden="true" hidden></canvas>
+<p id="le-fallback" class="le-notice" hidden>三维绘图不可用。下方原生控件、图表数值和原始计数可完成同一份任务。</p>
+<div class="le-interaction">
+<div class="le-switch" id="le-views" role="group" aria-label="比较视图"></div>
+<div class="le-adjust" id="le-adjust" hidden>
+<label for="le-weight">两组共同使用的初学层比重</label>
+<input type="range" id="le-weight" min="25" max="75" step="25" value="50">
+<output id="le-weight-label" for="le-weight"></output></div>
+<div class="le-numbers" id="le-numbers" aria-label="当前比较值" aria-live="polite" aria-atomic="true"></div><p id="le-view-note" class="le-muted"></p>
+<button type="button" id="le-pin" class="le-accent">附上当前证据</button>
+<p id="le-pin-status" class="le-status" role="status"></p>
+</div>
+<details id="le-source">
+<summary>原始计数表与合成数据来源</summary>
+<p id="le-provenance"></p><p id="le-metric"></p>
+<div class="le-table-wrap"><table id="le-table">
+<caption>每一层、每一组使用的模拟计数</caption>
+<thead><tr><th scope="col">层 · 组</th><th scope="col">已分配</th><th scope="col">已记录</th><th scope="col">命中</th><th scope="col">漏记</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</details>
+<details id="le-examples">
+<summary>试听 A、B 条件示例（自选，不计分）</summary>
+<p id="le-stimulus"></p>
+<div class="le-switch" id="le-audios" role="group" aria-label="试听两组条件">
+<button type="button" data-hear="A" aria-pressed="false">试听 A</button><button type="button" data-hear="B" aria-pressed="false">试听 B</button><button type="button" id="le-stop">停止</button></div>
+<p class="le-status" id="le-audio-status" role="status">无需麦克风。可静音完成。</p>
+</details>
+</section>
+<section class="le-report" aria-labelledby="le-report-title">
+<p class="le-kicker">RESEARCH DISPATCH / 报告板</p><h2 id="le-report-title"></h2><p id="le-task"></p>
+<p class="le-notice" id="le-coach"></p>
+<div class="le-files"><h3>已附的证据</h3><ul id="le-captures"></ul></div>
+<form id="le-form" novalidate>
+<fieldset><legend>01 · 总体已记录的差值</legend>
+<label for="le-aggregate">A − B（百分点，保留 1 位小数）</label>
+<input id="le-aggregate" name="aggregate" type="text" autocomplete="off" spellcheck="false" maxlength="8" placeholder="如 -3.0">
+</fieldset>
+<fieldset id="le-guide-fields"><legend>02 · 使用共同权重后的差值</legend>
+<label for="le-other">A − B（百分点，保留 1 位小数）</label>
+<input id="le-other" name="other" type="text" autocomplete="off" spellcheck="false" maxlength="8" placeholder="如 1.5">
+</fieldset>
+<fieldset id="le-held-fields" hidden><legend>02 · 全部已分配的边界</legend>
+<div class="le-fields">
+<label>A 已分配 <input name="aAssigned" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<label>B 已分配 <input name="bAssigned" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<label>A 漏记 <input name="aMissing" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<label>B 漏记 <input name="bMissing" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<label>A−B 下界（百分点）<input name="lower" type="text" maxlength="8" autocomplete="off"></label>
+<label>A−B 上界（百分点）<input name="upper" type="text" maxlength="8" autocomplete="off"></label>
+</div></fieldset>
+<fieldset><legend>03 · 结论的边界</legend>
+<label for="le-claim">交接用的判断</label><select id="le-claim" name="claim"></select>
+<label for="le-reflection">自己的表述（选填，不计分）</label>
+<textarea id="le-reflection" name="reflection" maxlength="160" rows="2"></textarea></fieldset>
+<div class="le-switch"><button type="submit" class="le-primary">复核报告</button><button type="button" id="le-clear">清空本轮</button></div>
+</form>
+<section class="le-result" id="le-result" role="status" hidden></section>
+</section>
+</div>
+<footer class="le-foot"><p>合成研究练习。此处的百分比不是任何真实教学效果或人群的统计推断；本页不收集、不提交、不保存你的分析。</p></footer>
+</main>
+<noscript>请启用 JavaScript 使用听辨证据台。</noscript>
+</body>
+</html>

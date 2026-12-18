@@ -2227,16 +2227,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "从两组模拟研究数据中选择只在证据范围内的论断。",
-      "mechanism": "在档案室查看原始数据及受限结论。",
-      "status": "practice",
+      "mechanism": "在 3D 证据台调共同权重、钉选分母与可能差值，新工单核对两组缺失记录。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/research/interpret-data",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "listening-evidence",
+        "entry": "listening-evidence.html"
       },
       "evidence": {
-        "criterion": "原研修固定数据；研究方法与长文论证不在本项。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "用两组合成听辨数据区分总体、分层和分母缺失，选择仅在数据范围内的描述性结论，不能冒称因果。",
+        "unit": {
+          "file": "test/listening-evidence.test.js",
+          "testName": "held-out fails wrong denominators, range extrapolation, unpinned evidence and causal shortcut"
+        },
+        "browser": {
+          "file": "qa/listening-evidence.cjs",
+          "probe": "listeningEvidenceBoundedComparison"
+        },
         "external": null
       }
     },
