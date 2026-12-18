@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181722">
+<title>合唱音准阁楼 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/choir-tuning-loft.css">
+<script type="module" src="./src/choir-tuning-loft-game.js"></script>
+</head><body>
+<a class="ct-skip" href="#ct-native">跳到座位与声部控制</a>
+<header class="ct-bar"><a href="./index.html">← Overtone 音乐学院</a><span>S02 · 合唱排练</span></header>
+<main>
+<header class="ct-hero"><p class="ct-kicker">THE OVERTONE CHOIR LOFT · 05</p><h1>合唱音准阁楼</h1>
+<p>持续音一会儿变响、一会儿变弱，是大家在摆动音量，还是两个音高还没对齐？在排练厅换座、分组试听，再把一条声部带回参考音。</p>
+<div class="ct-rows" aria-label="排练场次" role="group"><button id="ct-guide" aria-pressed="true">晨排 · 同度</button><button id="ct-transfer" aria-pressed="false" disabled>夜排 · 八度</button></div></header>
+<div class="ct-stage"><section aria-labelledby="ct-title">
+<p class="ct-kicker">STAGE FLOOR / MONITOR POSITION</p><h2 id="ct-title"></h2>
+<canvas id="ct-canvas" role="img" aria-label="排练厅透视图：上方甲乙丙实为三条声部，下方一二三为试听席。点亮声部会加入试听；下方有相同功能的键盘控件。"></canvas>
+<p id="ct-fallback" hidden>场景不可绘制。下列座位和分组操作不会改变试听或书面检查的规则。</p>
+<p class="ct-subtle">点台上的甲、乙、丙选择发声者，点地面编号换座。换座改变远近与左右声像，不会修正音高。播放时连线只表示正在听谁。</p>
+<div id="ct-native" tabindex="-1">
+<fieldset><legend>试听位置</legend><div id="ct-seats" class="ct-rows"></div></fieldset>
+<fieldset><legend>同时发声的声部</legend><div id="ct-voices" class="ct-rows"></div></fieldset>
+</div>
+</section>
+<section aria-labelledby="ct-brief"><p class="ct-kicker">REHEARSAL CALL / THE BRIEF</p><h2 id="ct-brief">固定谱面与参考</h2>
+<p id="ct-info"></p><ol id="ct-score"></ol><p id="ct-coach" class="ct-note"></p>
+<p class="ct-subtle">这里的音分是小于半音的音高改变量：100 音分是一半音。只能给一条声部补偿，不能移动参考音，也不能通过关掉一个人来交卷。</p>
+</section></div>
+<section aria-labelledby="ct-play-title"><p class="ct-kicker">COMPARISON / TAKE A–B</p><h2 id="ct-play-title">先换座找到线索，再对照原样与补偿</h2>
+<div class="ct-rows">
+<button id="ct-before">听原始排练</button><button id="ct-after">听当前补偿</button><button id="ct-stop" disabled>停止试听（Esc）</button></div>
+<label class="ct-mute"><input id="ct-muted" type="checkbox"> 静音，仅做概念和数值练习</label>
+<p id="ct-status" role="status"></p>
+<details id="ct-numeric"><summary>另做数值练习（展开会显示原始频率）</summary><p>用相同声部的基音比较。补偿音分 = 1200 × log₂(谱面频率 ÷ 测得频率)。对照保留的参考与原谱，不要把低声部直接移高八度。</p>
+<table><caption>原始排练的数字模型测量，不需要播放</caption><thead><tr><th scope="col">声部</th><th scope="col">原谱 Hz</th><th scope="col">基音 Hz</th></tr></thead><tbody id="ct-measure"></tbody></table>
+</details>
+</section>
+<section aria-labelledby="ct-edit-title"><p class="ct-kicker">REHEARSAL NOTE / ONE ADJUSTMENT</p><h2 id="ct-edit-title">留一张声部校正条</h2>
+<div class="ct-editor"><label>这次只调整<select id="ct-target"></select></label>
+<label>音分补偿（−40 到 +40）<input id="ct-cents" type="number" min="-40" max="40" step="1" inputmode="text" value="0"></label></div>
+<fieldset><legend>原试听中的波动应怎样解释？</legend><div class="ct-choices">
+<label><input type="radio" name="reason" value="gap"> 接近的同频段分音互相叠加，出现缓慢的响度起伏</label>
+<label><input type="radio" name="reason" value="seat"> 换到另一侧座位会改掉两条声部的音高差</label>
+<label><input type="radio" name="reason" value="withdraw"> 只听一条声部不再起伏，就证明两条声部已对齐</label>
+</div></fieldset>
+<div class="ct-rows"><button id="ct-grade" class="ct-accent">检查校正条</button><button id="ct-reset">清除校正</button></div>
+<p id="ct-result" role="status"></p><p id="ct-proof"></p>
+</section>
+<footer><p>声学背景：<a href="https://phys.unsw.edu.au/jw/musFAQ.html">UNSW 音乐声学组：接近频率叠加产生的拍</a>。两场均为合成持续音；本关只检查给定谱面、频差和单一补偿，不评合唱音色、人体发声、风格、听觉能力或真实场地声学，也不会使用麦克风。</p></footer>
+</main></body></html>
