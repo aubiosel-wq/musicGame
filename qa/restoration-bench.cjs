@@ -74,6 +74,7 @@ const {pathToFileURL}=require('node:url');
       await p.waitForFunction(()=>Boolean(document.querySelector('#rb-result').dataset.passed));
       assert.equal(await result.getAttribute('data-passed'),String(doesPass));
       assert.equal(await p.locator('#rb-export').isEnabled(),doesPass);
+      assert.equal(await p.locator('#rb-provenance').isEnabled(),doesPass);
       if(knownMetric)assert.equal(await p.locator('#rb-scores [data-metric='+knownMetric+']').getAttribute('data-pass'),'false');
       return currentMetrics();
     }
@@ -87,7 +88,18 @@ const {pathToFileURL}=require('node:url');
       assert.equal(score.passed,true);
       assert.deepEqual([decoded.sampleRate,decoded.frames,decoded.channelCount,decoded.bits],[24000,180000,2,16]);
       assert.match(await p.locator('#rb-download').textContent(),/720,044 字节/);
-      return {bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+      const sha256=createHash('sha256').update(bytes).digest('hex');
+      const [sidecar]=await Promise.all([p.waitForEvent('download'),p.locator('#rb-provenance').click()]);
+      assert.equal(sidecar.suggestedFilename(),'overtone-restored-'+room.id+'.provenance.json');
+      const data=JSON.parse(readFileSync(await sidecar.path(),'utf8'));
+      assert.equal(data.audio.sha256,sha256);
+      assert.equal(data.audio.bytes,bytes.length);
+      assert.equal(data.origin.cleanExcerptWavSha256,room.sha256);
+      assert.equal(data.origin.performer,'Kimiko Ishizaka');
+      assert.equal(data.origin.license.id,'CC0-1.0');
+      assert.equal(data.alterations.originalRecordingFaultsAsserted,false);
+      assert.deepEqual(data.alterations.attemptedProcessing.windows,room.id==='guided'?[2,6,11]:[1,5,9,10]);
+      return {bytes:bytes.length,sha256};
     }
 
     const guided=model.ROOMS.guided,originGuide=source(guided);
@@ -154,7 +166,7 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await altered.locator('#rb-run').isDisabled(),true);
     assert.ok(network.every(([_,status,mime])=>status===200&&/^audio\/(x-)?wav\b/i.test(mime)));
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({actualArchiveAudio:true,actualBufferPlayback:true,sourceHashesVerified:true,alteredAssetRejected:true,
+    console.log(JSON.stringify({actualArchiveAudio:true,actualBufferPlayback:true,portableExportProvenanceHashesMatch:true,sourceHashesVerified:true,alteredAssetRejected:true,
       guided:{metrics:g,...gWave},transfer:{metrics:t,...tWave},wideAndMuffledRejected:true,wrongHumRejected:true,missingClickRejected:true,
       canvasTouch:true,nativeKeyboardAndNoCanvas:true,widths:[1440,390,320],errors}));
   }finally{await browser?.close();server.kill();}

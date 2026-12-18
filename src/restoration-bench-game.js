@@ -1,4 +1,5 @@
 import {RATE,FRAMES,WINDOWS,WINDOW_SECONDS,ROOMS,METRICS,decodePCM16,exportWave,distort,restore,evaluateRestoration,outline,spectrum,spot} from './restoration-bench-model.js';
+import {restoredName,restorationManifest} from './restoration-bench-manifest.js';
 import {restorationAudio} from './restoration-bench-audio.js';
 import {mountRestoration} from './restoration-bench-scene.js';
 
@@ -38,7 +39,7 @@ function paint(){
 function refresh(){
   const available=!!state.raw;
   $('run').disabled=$('mark').disabled=$('clear').disabled=!available;
-  $('export').disabled=!state.stats?.passed;
+  $('export').disabled=$('provenance').disabled=!state.stats?.passed;
   for(const key of settings)$(key).disabled=!available;
   $('mark').setAttribute('aria-pressed',String(state.marked.includes(state.selected)));
   for(const button of playControls){
@@ -73,7 +74,7 @@ function graphs(){
 }
 function invalidate(message='修改后需重新处理；旧结果未导出。'){
   operation++;
-  state.wet=state.stats=state.wetWave=state.wetSpectrum=null;
+  state.wet=state.stats=state.wetWave=state.wetSpectrum=state.processing=null;
   result.textContent=message;delete result.dataset.passed;scores.replaceChildren();$('download').textContent='';
 }
 function stop(msg){
@@ -154,21 +155,34 @@ function process(){
     try{
       const {audio,patched}=restore(state.raw,options);
       state.stats=evaluateRestoration(state.room,state.clean,state.raw,audio);
-      state.wet=audio;state.wetWave=outline(audio);state.wetSpectrum=spectrum(audio);
+      state.processing={options,patches:patched};state.wet=audio;state.wetWave=outline(audio);state.wetSpectrum=spectrum(audio);
       outcome(state.stats,patched.length);status.textContent='已生成新样本。试听前后版本，再按指标判断。';paint();refresh();
     }catch{invalidate('处理失败，未生成或核对音频。');refresh();}
   });
 }
-function deliver(){
-  if(!state.wet||!state.stats?.passed)return;
+function download(item,name){
+  const url=URL.createObjectURL(item),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+async function deliver(sidecar=false){
+  if(!state.wet||!state.stats?.passed||!state.processing)return;
+  const ticket=operation,room=state.room,processing=state.processing;
   try{
     const bytes=exportWave(state.wet),verified=decodePCM16(bytes);
-    if(!evaluateRestoration(state.room,state.clean,state.raw,verified.channels).passed)throw new Error('Encoded PCM failed quality threshold');
-    const item=new Blob([bytes],{type:'audio/wav'}),url=URL.createObjectURL(item),a=document.createElement('a');
-    a.href=url;a.download='overtone-restored-'+state.room.id+'.wav';document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    const score=evaluateRestoration(room,state.clean,state.raw,verified.channels);
+    if(!score.passed)throw new Error('Encoded PCM failed quality threshold');
+    if(sidecar){
+      const sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+      if(ticket!==operation)return;
+      const data=restorationManifest({room,...processing,rawBytes:bytes.byteLength,sha256,score});
+      download(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),restoredName(room).replace(/\.wav$/,'.provenance.json'));
+      $('download').textContent='已生成出处与处理记录；两份文件可用 SHA-256 对应。';
+      return;
+    }
+    download(new Blob([bytes],{type:'audio/wav'}),restoredName(room));
     $('download').textContent='已生成并复核：24 kHz、16 位 PCM、双声道、180,000 帧，'+bytes.byteLength.toLocaleString('en-US')+' 字节。';
-  }catch{$('download').textContent='WAV 校验失败，没有发起下载。';}
+  }catch{$('download').textContent='未能核验这份导出，没有发起下载。';}
 }
 $('guided').addEventListener('click',()=>{if(state.room!==ROOMS.guided||!state.raw)load(ROOMS.guided);});
 $('transfer').addEventListener('click',()=>{if(state.room!==ROOMS.transfer||!state.raw)load(ROOMS.transfer);});
@@ -177,7 +191,8 @@ $('clear').addEventListener('click',()=>{stop();invalidate();state.marked=[];pai
 $('stop').addEventListener('click',()=>stop('已停止试听。'));
 for(const input of settings)$(input).addEventListener('change',()=>{stop();invalidate();paint();refresh();});
 for(const button of playControls)button.addEventListener('click',()=>listen(button.dataset.play));
-$('run').addEventListener('click',process);$('export').addEventListener('click',deliver);
+$('run').addEventListener('click',process);$('export').addEventListener('click',()=>deliver());
+$('provenance').addEventListener('click',()=>deliver(true));
 $('segments').addEventListener('keydown',(e)=>{
   const n=Number(e.target.dataset.window),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key];
   if(!Number.isInteger(n)||!d||e.altKey||e.ctrlKey||e.metaKey)return;
