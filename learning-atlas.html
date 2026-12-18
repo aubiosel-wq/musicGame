@@ -16,7 +16,7 @@
 <header class="atlas-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / FIELD STUDIES ATLAS</span></header>
 <main class="atlas-main">
   <section class="atlas-intro" aria-labelledby="atlas-title">
-    <p class="atlas-kicker">学院 14 · EXPLORATION MAP</p>
+    <p class="atlas-kicker">学院门廊 · EXPLORATION MAP</p>
     <h1 id="atlas-title">学院图谱</h1>
     <p>选择一处庭院，在地图上预览练习场景；也可搜索教学动作或按名称直达开放门廊。</p>
   </section>
@@ -40,6 +40,14 @@
       <ul class="atlas-search-results" id="atlas-search-results" hidden></ul>
       <button class="atlas-button" id="atlas-search-more" type="button" hidden>显示更多场景</button>
     </div>
+    <details class="atlas-specialist-panel" id="atlas-specialist-panel">
+      <summary>八个专业分支 · 查看可玩的试点</summary>
+      <p class="atlas-note">这里是专题训练，不是学位完整课程、成绩或先修锁定。</p>
+      <div class="atlas-jump"><label for="atlas-specialist-select">按专业方向选择</label>
+        <select id="atlas-specialist-select"><option value="">请选择方向</option></select></div>
+      <p id="atlas-specialist-aim" aria-live="polite"></p>
+      <ul id="atlas-specialist-links" hidden></ul>
+    </details>
   </section>
   <div class="atlas-layout">
     <section class="atlas-court" aria-label="学院中庭透视地图">

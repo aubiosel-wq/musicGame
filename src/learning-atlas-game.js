@@ -1,6 +1,7 @@
 import { FIELD_STUDIES } from './field-studies.js';
 import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, searchAtlas, updateAtlas } from './learning-atlas-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
+import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const el={
@@ -196,7 +197,7 @@ function render(){
     displayedSelection=selected;
     districtSelection.set(district.id,room.id);
     el.jump.value=room.id;
-    el.sector.textContent=two(room.rank)+' / '+district.name;
+    el.sector.textContent=two(room.rank)+' / '+district.name+(room.specialist?' / '+room.specialist.id+' 专业试点':'');
     el.sector.style.color=district.color;
     el.room.textContent=room.title;el.objective.textContent=room.focus;
     el.enter.href='/'+room.file;el.enter.dataset.open=room.id;
@@ -246,7 +247,7 @@ document.addEventListener('click',(event)=>{
   if(preview){
     const moved=el.prereq.contains(preview);
     const changed=select(preview.dataset.preview);
-    if((changed&&moved)||preview.dataset.searchPreview)el.room.focus();
+    if((changed&&moved)||preview.dataset.searchPreview||preview.dataset.specialistPreview)el.room.focus();
   }
   const open=event.target.closest?.('a[data-open]');
   if(open&&byId.has(open.dataset.open)&&!event.defaultPrevented){
@@ -263,4 +264,4 @@ window.addEventListener('pageshow',(event)=>{
   try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
   render();
 });
-createPicker();render();
+createPicker();mountSpecialistPanel([...byId.values()]);render();

@@ -1,0 +1,56 @@
+// Discovery labels for playable rooms. This index never supplies an award.
+const f=Object.freeze;
+const path=(id,title,aim,rooms)=>f({id,title,aim,rooms:f(rooms.map(([id,focus,terms])=>f({id,focus,terms})))});
+export const SPECIALIST_PATHS=f([
+ path('S01','键盘与合奏','先分辨各声部，再在不中断的排练中处理不同入口。',[
+  ['keyboard-voicelab','听三声部并分别核对实音、起音与时长。','三声部 功能键盘 键盘演奏 Web MIDI'],
+  ['figured-bass-workshop','冻结两条外声，在实际四声部中写多解的内声。','数字低音 四声部 键盘 和声 导音'],
+  ['damper-pedal-rail','写触点来辨别手仍按住的音与踏板余音。','钢琴 延音 踏板 和声污染 触点'],
+  ['temperament-tribunal','实际调节赫兹并对照纯比和平均律产生的分音。','调律 分音 拍频 纯律 平均律'],
+  ['jazz-comping-stand','写实际爵士伴奏声部并给固定主奏保留安静窗口。','爵士 配音 伴奏 切分 独奏 合奏'],
+  ['ensemble-residency','同一首排练中辨别候选入口和实际入场。','驻场 合奏 持续排练 单一传输'],
+ ]),
+ path('S02','声乐与舞台','把歌词、谱上动作和合作者的发声时机分开。',[
+  ['phrase-gallery','顺着原创谱处理三句进出，给其他声部留下空间。','声乐 乐句 唱词 句末 力度'],
+  ['lyric-prosody-stage','不改变原旋律，比较不同音节边界和词义重心。','唱词 重音 延展 语意 重读 melisma'],
+  ['duet-blocking-studio','保持原谱，对照两种不能遮词或挡道的走位。','二重唱 走位 视线 舞台 合作'],
+ ]),
+ path('S03','作曲与配器','用新材料写声部与结构，再听改稿为什么产生差别。',[
+  ['suspension-workshop','写真的延留与逐级解决，拒绝同音重起。','延留 延音 对位 四种对位 解决'],
+  ['quartet-expression-room','为四条分谱选演奏符号并试听，导出四个真实谱部。','配器 四重奏 断奏 连奏 MusicXML'],
+  ['development-editor','发展并再现一个八小节动机，保留两个可比较的版本。','动机 作曲 曲式 移调 增值 相对节奏'],
+ ]),
+ path('S04','邦乐与传习','分清具名传统、记谱约定与同样的音高；虚拟乐器不替代实技。',[
+  ['shakuhachi-notation-room','在限定的具名入门惯例中读竖谱、按五孔并区分重新起音。','日本音乐 尺八 竖谱 五孔 邦乐'],
+  ['string-bamboo-exchange','对照不同乐器的符号和实际音高，标出无法对音的例子。','箏 筝 尺八 调弦 对音 弦号 五孔'],
+ ]),
+ path('S05','音乐学与研究','把材料、比较条件、研究结论和未知项分开。',[
+  ['listening-experiment','把目标线索同干扰项分开，建立试听顺序并核对实际样本。','音乐学 实验设计 试听 配平 随机 对照'],
+  ['historical-argument','在谱位和录音时间中留下反证；没有记录的部分保留未知。','历史论证 音乐学 谱位 对证 反证 截尾'],
+  ['goldberg-return','对齐两次归来的相同谱段，不把全曲时长直接当局部速度。','哥德堡 巴赫 配对 速度 同曲 版本'],
+ ]),
+ path('S06','制作与影视配乐','在画面、声音和空间之间留可重放的证据。',[
+  ['spotting-room','配分镜、定命中点，并让对白窗口真的安静。','影视 配乐 画面 台词 对白 命中 spotting'],
+  ['early-field','移动听位与墙面，核对一阶反射和有效试听。','声学 反射 滤波 前后对比 干声 湿声'],
+  ['sync-conform-lab','用两个时钟的板点区分固定偏移、漂移和跳变。','双源同步 漂移 时码 校正 conform'],
+  ['stem-null-studio','精确到采样地重建分轨与总轨，检查互相抵消掩盖的错误。','合轨 分轨 静默 极性 采样 null test'],
+  ['picture-conducting-stage','贴画面设计换拍和速度，再真实触发允许的三次入场。','影视 指挥 换拍 速度图 拍点 tempo-map'],
+  ['s06-production-handoff','在锁画版本上核对帧位和静默，分清可接力与暂停。','锁画 交接 版本 帧位 暂停'],
+  ['branch-score-studio','编配乐事件的量化和优先级，验证转场、取消与一次性短句。','互动 选择 动态配乐 分支 短句 量化'],
+ ]),
+ path('S07','音乐教育与社区','反馈从实际音乐片段出发，复核不能让学习者只记答案。',[
+  ['evidence-rehearsal-desk','判读虚构乐句的错误证据，选等价的新复核。','教学 反馈 无障碍 证据 再教'],
+  ['rehearsal-equity','制作两套等价谱并分配给不同小组，保留未确认偏好。','教学 等价材料 双谱 多组 无障碍'],
+ ]),
+ path('S08','产业与交付','模拟署名、版本、依赖和成本决策，不进行真实发布。',[
+  ['release-handoff','在新停场和预算约束下重排母带、分轨及署名校读。','产业 交付 母带 录音 分轨 排程 预算'],
+  ['royalty-reconciliation-room','分开核对作品和录音两种台账，保留待证或重复记录。','版权 版税 对账 凭证 对照 待证'],
+ ]),
+]);
+export const SPECIALIST_BY_ROOM=new Map(SPECIALIST_PATHS.flatMap(path=>path.rooms.map(room=>[room.id,
+ f({...room,track:path.id,trackTitle:path.title})])));
+export function openSpecialistPaths(registry){
+ const known=new Set(registry.map(({id})=>id));
+ return SPECIALIST_PATHS.map(({rooms,...path})=>({...path,rooms:rooms.filter(({id})=>known.has(id))}))
+  .filter(path=>path.rooms.length>0);
+}

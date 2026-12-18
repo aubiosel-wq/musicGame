@@ -1,3 +1,4 @@
+import {SPECIALIST_BY_ROOM} from './atlas-specialist-paths.js';
 export const ATLAS_STORAGE = 'overtone-atlas-v1';
 export const DISTRICTS = Object.freeze([
   Object.freeze({ id:'pulse', name:'节奏庭', color:'#edc08d' }),
@@ -82,10 +83,11 @@ export function atlasRooms(manifest) {
     ids.add(entry.id); files.add(entry.file); raw.push(entry);
   }
   return raw.map(({id,file,title,area})=>{
-    const meta = Object.hasOwn(DESCRIPTIONS,id) ? DESCRIPTIONS[id] : null;
+    const meta = Object.hasOwn(DESCRIPTIONS,id) ? DESCRIPTIONS[id] : null, specialized=SPECIALIST_BY_ROOM.get(id);
     return { id,file,title,area:meta?.area ?? (AREA_IDS.has(area) ? area : 'field'),
-      focus:meta?.focus ?? '打开这间已登记的工作室，查看练习及其评估说明。',
-      before:(meta?.before ?? []).filter((candidate)=>ids.has(candidate)) };
+      focus:meta?.focus ?? specialized?.focus ?? '打开这间已登记的工作室，查看练习及其评估说明。',
+      before:(meta?.before ?? []).filter((candidate)=>ids.has(candidate)),
+      ...(specialized ? {specialist:{id:specialized.track,title:specialized.trackTitle,terms:specialized.terms}} : {}) };
   });
 }
 
@@ -98,7 +100,7 @@ export function searchAtlas(rooms,query) {
   if(!terms.length)return [];
   return rooms.flatMap(room=>{
     const title=searchText(room.title),id=searchText(room.id);
-    const text=searchText([title,id,room.focus,names.get(room.area),String(room.rank??'').padStart(2,'0')].join(' '));
+    const text=searchText([title,id,room.focus,names.get(room.area),room.specialist?.id,room.specialist?.title,room.specialist?.terms,String(room.rank??'').padStart(2,'0')].join(' '));
     if(!terms.every(term=>text.includes(term)))return [];
     const score=terms.reduce((n,t)=>n+(title.startsWith(t)?5:title.includes(t)?4:id.includes(t)?3:1),0);
     return [{room,score}];
