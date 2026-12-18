@@ -40,6 +40,8 @@ Add `--early-field` to the same command. For each requested trial, a fresh room 
 
 The option separately captures fixed live buffer source counts at real Home navigation/pagehide, quiet Back, and explicit restart. A cold return may have a first scene paint pending: `initialBackSample` and `backPaint` distinguish whether visual settling was observed, independently of audio staying off. This does not exercise physical backgrounding, prove installed Safari behavior, or qualify device frames. A real operator should use the same listening position/wall-material sequence in the actual installed browser, with permission to allocate a visible window, and record device differences and whether the short pulses ring after leaving. Keep hearing and built-in/physical browser results untested when not witnessed.
 
+学院图谱另外验证不可见画布不做多余绘制，揭示后立即使用最新的投影和点击位置；狭屏真实输入和桌面可见画面分别记录。只有 Canvas 工作量变化可复现，不把可能更慢的总体页面跳转改写成性能提升。
+
 ## Lifecycle, provenance, and limits
 
 - A separate Tempo pass avoids adding audio or scheduling wrappers to the performance trials. It starts audio, clicks the real Academy navigation link, goes Back, verifies idle state, then performs a manual restart. Only genuine trusted hidden/pagehide events are observed. A fresh in-memory same-origin browser channel relays fixed numeric/boolean lifecycle data to a fixture-owned receiver; no page console harvesting or storage is used. If the browser does not deliver hidden, the result is null; no synthetic substitution is made. Compare the reported pagehide persistence and same-document identity instead of treating any Back as a BFCache hit. Instrumented and headless contexts can alter cache eligibility.

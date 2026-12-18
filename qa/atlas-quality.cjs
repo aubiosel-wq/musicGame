@@ -57,6 +57,10 @@ const round=(n)=>Number(n.toFixed(3));
       return {p,errors};
     }
     async function measure(p){
+      // This fixture measures the visible renderer, not a hidden map.
+      await p.locator('.atlas-canvas').scrollIntoViewIfNeeded();
+      await p.waitForFunction(()=>window.atlasFixtureDraws>0);
+      await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const m=await p.evaluate(()=>{
         const next=document.querySelector('#atlas-next');
         for(let i=0;i<15;i++)next.click();

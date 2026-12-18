@@ -185,19 +185,23 @@ export function mountLearningAtlas(canvas,choose){
   try{ctx=canvas.getContext('2d',{alpha:false});}catch{/* mirrored links remain usable */}
   if(!ctx){canvas.dataset.atlasRenderer='unavailable';return{render(){},dispose(){}};}
   canvas.dataset.atlasRenderer='perspective';
-  const win=canvas.ownerDocument.defaultView;
+  const doc=canvas.ownerDocument,win=doc.defaultView;
   const highContrast=win.matchMedia?.('(forced-colors: active)');
   const buffer=canvas.ownerDocument.createElement('canvas');
   let cache;
   try{cache=buffer.getContext('2d',{alpha:false});}catch{/* main canvas can draw the court directly */}
-  let model,project,geometry,dims='',dead=false,targets=[];
-  function measure(){
-    const box=canvas.getBoundingClientRect();
+  const watchesViewport=typeof win.IntersectionObserver==='function';
+  let model,project,geometry,dims='',dead=false,targets=[],dirty=false,inViewport=!watchesViewport;
+  function measure(box=canvas.getBoundingClientRect()){
     const w=Math.max(1,Math.round(box.width)),h=Math.max(1,Math.round(box.height));
     return {w,h,px:Math.min(win.devicePixelRatio||1,2,1680/w)};
   }
-  function redraw(){
-    if(!model||dead)return;
+  function updateGeometry(next){
+    if(!geometry||geometry.w!==next.w||geometry.h!==next.h||geometry.px!==next.px)dirty=true;
+    geometry=next;
+  }
+  function redraw(demand=false){
+    if(!model||dead||doc.hidden||!dirty||(!inViewport&&!demand))return;
     const {rooms,selected,state,suggestions,color='#8dc8c5'}=model;
     // Changing a room does not need to synchronously remeasure the native UI.
     const {w,h,px}=geometry??=measure(),size=[w,h,px,color].join('/');
@@ -231,22 +235,45 @@ export function mountLearningAtlas(canvas,choose){
         state.bookmarks.includes(room.id),state.visits.includes(room.id));
       return target;
     }).reverse();
+    dirty=false;
   }
   function pointer(event){
     const bounds=canvas.getBoundingClientRect();
+    // A first pointer may arrive in the same frame as scrolling, before the
+    // observer notified us. Activate against the current spread and geometry.
+    updateGeometry(measure(bounds));
+    if(bounds.bottom>0&&bounds.top<win.innerHeight&&bounds.right>0&&bounds.left<win.innerWidth)redraw(true);
     const x=(event.clientX-bounds.left)*Math.round(bounds.width)/bounds.width;
     const y=(event.clientY-bounds.top)*Math.round(bounds.height)/bounds.height;
     const target=targets.find((hit)=>x>=hit.left&&x<=hit.left+hit.width&&y>=hit.top&&y<=hit.top+hit.height);
     if(target)choose(target.id);
   }
   canvas.addEventListener('click',pointer);
-  const resizeCanvas=()=>{geometry=measure();redraw();};
+  function resizeCanvas(){
+    if(!inViewport||doc.hidden){geometry=null;dirty=true;return;}
+    updateGeometry(measure());
+    redraw();
+  }
   const resize=win.ResizeObserver?new win.ResizeObserver(resizeCanvas):null;
+  const viewport=watchesViewport?new win.IntersectionObserver(([entry])=>{
+    if(!entry)return;
+    inViewport=entry.isIntersecting;
+    if(inViewport)resizeCanvas();
+  }):null;
   if(resize)resize.observe(canvas);
   else win.addEventListener('resize',resizeCanvas);
-  highContrast?.addEventListener?.('change',redraw);
+  viewport?.observe(canvas);
+  function invalidate(){dirty=true;redraw();}
+  highContrast?.addEventListener?.('change',invalidate);
+  doc.addEventListener('visibilitychange',resizeCanvas);
   return {
-    render(next){model=next;redraw();},
-    dispose(){dead=true;highContrast?.removeEventListener?.('change',redraw);resize?.disconnect();if(!resize)win.removeEventListener('resize',resizeCanvas);canvas.removeEventListener('click',pointer);},
+    render(next){model=next;invalidate();},
+    dispose(){
+      dead=true;highContrast?.removeEventListener?.('change',invalidate);
+      viewport?.disconnect();resize?.disconnect();
+      if(!resize)win.removeEventListener('resize',resizeCanvas);
+      doc.removeEventListener('visibilitychange',resizeCanvas);
+      canvas.removeEventListener('click',pointer);
+    },
   };
 }
