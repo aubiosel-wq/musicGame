@@ -188,6 +188,10 @@ Choose **五拍闸桥**. Switch a mechanical five-tile bridge between 2+3 and 3+
 
 Choose **指挥入场观谱厅**. Read a three-staff score in perspective, distinguish ties and rests from new attacks, and mark the assigned instrument's entrance beyond the cue line.
 
+## 3D Arrangement Atelier
+
+Choose **改编接力工坊**. Reorchestrate an unchanged fourteen-note melody into a different trio, hand off phrases and write support that respects each player's range.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

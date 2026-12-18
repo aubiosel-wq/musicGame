@@ -1467,16 +1467,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "将给定短主题改编为不同小编制且保留主旋律。",
-      "mechanism": "更换乐组并试听各版，核对保留的旋律事件。",
-      "status": "practice",
+      "mechanism": "在 3D 音轨间交接同一主题并编写伴奏，以新编制完整保留旋律；独听或合听检验。",
+      "status": "software-assessed",
       "route": {
         "kind": "field-study",
-        "id": "orchestration-desk",
-        "entry": "orchestration-desk.html"
+        "id": "arrangement-atelier",
+        "entry": "arrangement-atelier.html"
       },
       "evidence": {
-        "criterion": "能将给定三声部改配并保留主题轮廓；尚未从短主题独立写新编制的全部分谱，记为练习。",
-        "sourceFile": "src/orchestration-desk-model.js",
+        "criterion": "改换小编制仍完整保留十四个主旋律事件的实音、起音与时值，支持多种合格声部交接和伴奏。",
+        "unit": {
+          "file": "test/arrangement-atelier.test.js",
+          "testName": "guide and at least two held-out solutions independently pass with identical original sounding events"
+        },
+        "browser": {
+          "file": "qa/arrangement-atelier.cjs",
+          "probe": "exactMelodyEvents:ref.measured.length"
+        },
         "external": null
       }
     },

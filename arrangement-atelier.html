@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#293846">
+<title>改编接力工坊 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/arrangement-atelier.css">
+<script type="module" src="/src/arrangement-atelier-game.js"></script>
+</head>
+<body class="aa-page">
+<a href="#aa-edit" class="aa-skip">跳到配器编辑台</a>
+<header class="aa-bar"><a href="/">← Overtone Music Academy</a><span>C06.07 · MELODY HANDOFF / ARRANGEMENT</span></header>
+<main class="aa-main">
+<header class="aa-intro"><p class="aa-tag">室内乐改编 / SAME MELODY, DIFFERENT PLAYERS</p><h1>改编接力工坊</h1>
+<p>把同一段旋律交给两位演奏员接力，再写一条独立的伴奏。换人可以改变声音的颜色，实音、起音和时值都不能变。</p></header>
+<div class="aa-layout">
+<section class="aa-stage" aria-labelledby="aa-stage-title">
+  <div class="aa-stage-head"><h2 id="aa-stage-title">接力配器台</h2><span id="aa-show"></span></div>
+  <canvas id="aa-canvas" aria-hidden="true"></canvas>
+  <p class="aa-detail" id="aa-fallback" hidden>立体台不可用。下方乐句分配、支撑声部和全部试听功能仍可操作。</p>
+  <p class="aa-detail">点后排乐句牌为该演奏员加入或移除整句；点前排格选择要写的支撑音。两者可独立编辑。</p>
+  <div class="aa-players" id="aa-players" aria-label="三重奏演奏员与本关实音音域"></div>
+</section>
+<section class="aa-desk" aria-labelledby="aa-brief-title">
+  <p class="aa-tag" id="aa-mode"></p><h2 id="aa-brief-title">改编工单</h2>
+  <p class="aa-detail" id="aa-brief"></p>
+  <div class="aa-actions" role="group" aria-label="选择编制">
+    <button type="button" id="aa-guided" aria-pressed="true">侧光三重奏</button>
+    <button type="button" id="aa-transfer" aria-pressed="false">暮色三重奏</button>
+  </div>
+  <h3>分层试听</h3>
+  <div class="aa-actions" role="group" aria-label="分层试听">
+    <button type="button" data-play="reference">原旋律</button>
+    <button type="button" data-play="melody">我的旋律分配</button>
+    <button type="button" data-play="support">我的支撑声部</button>
+    <button type="button" data-play="together" class="aa-primary">听完整改编</button>
+    <button type="button" id="aa-stop">停止声音</button>
+  </div>
+  <p class="aa-status" id="aa-audio" role="status" aria-atomic="true">不同演奏员使用不同合成音色，并非原声乐器录音。</p>
+  <p class="aa-detail">每小节第 1 拍写一个支撑音，第 3 拍至少用两次。支撑选该小节和弦的三和弦音，且至少比同响的原旋律低三个半音。</p>
+  <p class="aa-detail">每人只演奏一条单音线。若同一位演奏员正在吹奏或拉奏旋律，不可同时让他奏支撑音。</p>
+</section>
+</div>
+
+<section class="aa-ledger" aria-labelledby="aa-ledger-title">
+  <h2 id="aa-ledger-title">锁定旋律 · 实音事件谱</h2>
+  <p class="aa-detail">两编制使用同一旋律。格内按「小节内起拍 / 实音 / 持续拍数」列出事件；空档就是休止。</p>
+  <div id="aa-score"></div>
+  <label id="aa-transpose-block"><input type="checkbox" id="aa-transpose"> 对照 B♭ 单簧管记谱音（不改变实音）</label>
+  <p class="aa-detail" id="aa-written" hidden></p>
+</section>
+
+<section class="aa-edit" id="aa-edit" tabindex="-1" aria-labelledby="aa-edit-title">
+  <h2 id="aa-edit-title">配器编辑台</h2>
+  <div id="aa-owners" class="aa-owners"></div>
+  <p class="aa-detail">试移八度或给两人同一乐句，能听到不同效果；本工单会把它们分别判为改动音高或重复旋律。</p>
+  <h3>独立支撑声部</h3>
+  <div id="aa-slots" class="aa-slots"></div>
+  <div class="aa-support">
+    <p class="aa-detail" id="aa-focus"></p>
+    <label>演奏员<select id="aa-player"></select></label>
+    <label>实音<select id="aa-pitch"></select></label>
+    <button type="button" id="aa-clear">清除本格</button>
+  </div>
+  <div class="aa-actions">
+    <button type="button" id="aa-submit" class="aa-primary">核对改编</button>
+    <button type="button" id="aa-reset">清空本编制</button>
+  </div>
+  <p class="aa-status" id="aa-result" role="status" aria-atomic="true">核对会区分实音事件、交接、音域与支撑的可奏性。</p>
+  <ul id="aa-feedback"></ul>
+</section>
+
+<details class="aa-notes">
+  <summary>排练限制与乐器参考</summary>
+  <p>这里的音域是本关为三重奏设定的保守实音窗口，不是乐器的极限音域，也不判断指法、气息或者真实的合奏平衡。相邻两拍内同一人的两个支撑音，限定不跳过八度；手稿不同不代表质量高低。</p>
+  <p>真实 B♭ 单簧管的实音比记谱音低大二度；此处可对照记谱音，试听始终以实音为准。见 <a href="https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html" rel="noreferrer">Yamaha：单簧管的移调</a>，以及 <a href="https://philharmonia.co.uk/resources/instruments/" rel="noreferrer">Philharmonia：乐器介绍</a>。旋律与声音在本关原创。</p>
+</details>
+<noscript><p>此练习需要 JavaScript 才能编辑和试听。<a href="/">回到学院</a></p></noscript>
+</main></body></html>
