@@ -55,12 +55,12 @@ const { resolve } = require('node:path');
     assert.notEqual(initial, await canvas.evaluate((c) => c.toDataURL()));
     assert.ok(await p.locator('#obs-transfer').isDisabled());
 
-    async function writeWork(notes) {
+    async function writeWork(notes,page=p) {
       for (const { at, pitch, length } of notes) {
-        await p.locator('#obs-timeline [data-at="' + at + '"]').tap();
-        await p.locator('#obs-pitch').fill(pitchName(pitch));
-        await p.locator('#obs-duration').selectOption(String(length));
-        await p.locator('#obs-place').tap();
+        await page.locator('#obs-timeline [data-at="' + at + '"]').tap();
+        await page.locator('#obs-pitch').fill(pitchName(pitch));
+        await page.locator('#obs-duration').selectOption(String(length));
+        await page.locator('#obs-place').tap();
       }
     }
     await p.locator('#obs-coach-show').tap();
@@ -94,7 +94,7 @@ const { resolve } = require('node:path');
     await p.getByText('正在试听你的答案。', { exact: true }).waitFor();
     await p.locator('#obs-submit').tap();
     assert.equal(await p.locator('#obs-result-title').textContent(), '全部对齐');
-    assert.match(await p.locator('#obs-result-summary').textContent(), /起音 7\/7，音高 7\/7，时值 7\/7；多写 0/);
+    assert.match(await p.locator('#obs-result-summary').textContent(), /起音 7\/7，音高顺序 7\/7，时值顺序 7\/7；非目标起点 0/);
     assert.ok(await p.locator('#obs-place').isDisabled());
     assert.ok(await p.locator('#obs-next').isVisible());
     await p.locator('#obs-next').tap();
@@ -105,15 +105,30 @@ const { resolve } = require('node:path');
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
     assert.deepEqual(errors, []);
 
+    const negative=await browser.newPage({viewport:{width:390,height:840},hasTouch:true,reducedMotion:'reduce'});
+    negative.on('pageerror',e=>errors.push(e.message));
+    await negative.goto(origin+'/ear-observatory.html');
+    await negative.locator('#obs-coach-show').tap();
+    await writeWork(COACHED.notes,negative);
+    await negative.locator('#obs-submit').tap();
+    await negative.locator('#obs-transfer').tap();
+    await negative.locator('#obs-target').tap();
+    await negative.getByText('原句已播放完。可以开始写入或重听。',{exact:true}).waitFor({timeout:12000});
+    await writeWork(TRANSFER[0].notes.map(note=>note.at===13?{...note,at:12}:note),negative);
+    await negative.locator('#obs-submit').tap();
+    assert.equal(await negative.locator('#obs-result-title').textContent(),'逐项对照');
+    assert.match(await negative.locator('#obs-result-summary').textContent(),/起音 6\/7，音高顺序 7\/7，时值顺序 7\/7；非目标起点 1/);
+    await negative.close();
     const fallback = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await fallback.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
     await fallback.goto(origin + '/ear-observatory.html');
     assert.equal(await fallback.locator('#obs-canvas').isVisible(), false);
     assert.ok(await fallback.locator('#obs-fallback').isVisible());
     assert.ok(await fallback.locator('#obs-place').isEnabled());
+    assert.deepEqual(errors, []);
     console.log(JSON.stringify({
       canvasTouchAndKeyboard: true, audioScheduledVerified: true, transferVisualSignatureUnchanged: true,
-      transferExactSubmissionAndNext: true, mobile320WithoutOverflow: true, noCanvasFallback: true, pageErrors: errors,
+      transferExactSubmissionAndNext: true, shiftedOnsetKeepsPitchAndDurationCredit: true, mobile320WithoutOverflow: true, noCanvasFallback: true, pageErrors: errors,
     }));
   } finally {
     await browser?.close();

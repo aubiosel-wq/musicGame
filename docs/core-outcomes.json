@@ -449,14 +449,14 @@
         "entry": "ear-observatory.html"
       },
       "evidence": {
-        "criterion": "同一评估有分别报告的音高指标；非听唱录音。",
+        "criterion": "测独立音高顺序；与起音不共享扣分。音数相同按序号，音数不同使用保序匹配。",
         "unit": {
           "file": "test/ear-observatory.test.js",
-          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+          "testName": "a legally shifted onset does not lose the independent pitch or duration sequence"
         },
         "browser": {
           "file": "qa/ear-observatory.cjs",
-          "probe": "transferExactSubmissionAndNext"
+          "probe": "shiftedOnsetKeepsPitchAndDurationCredit: true"
         },
         "external": null
       }
@@ -478,14 +478,14 @@
         "entry": "ear-observatory.html"
       },
       "evidence": {
-        "criterion": "独立时值错误与错音分列。",
+        "criterion": "测独立时值顺序；与起音不共享扣分。音数相同按序号，音数不同使用保序匹配。",
         "unit": {
           "file": "test/ear-observatory.test.js",
-          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+          "testName": "a legally shifted onset does not lose the independent pitch or duration sequence"
         },
         "browser": {
           "file": "qa/ear-observatory.cjs",
-          "probe": "transferExactSubmissionAndNext"
+          "probe": "shiftedOnsetKeepsPitchAndDurationCredit: true"
         },
         "external": null
       }
@@ -507,14 +507,14 @@
         "entry": "ear-observatory.html"
       },
       "evidence": {
-        "criterion": "软件计分区分错起音；纯视觉不泄漏原序列。",
+        "criterion": "逐格测实际相对起音，时间的错位不能由音高和时值正确替代。",
         "unit": {
           "file": "test/ear-observatory.test.js",
-          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+          "testName": "a legally shifted onset does not lose the independent pitch or duration sequence"
         },
         "browser": {
           "file": "qa/ear-observatory.cjs",
-          "probe": "transferExactSubmissionAndNext"
+          "probe": "shiftedOnsetKeepsPitchAndDurationCredit: true"
         },
         "external": null
       }

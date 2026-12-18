@@ -79,3 +79,17 @@ test('the audio clock supplies four regular count-ins then sounds written durati
   assert.equal(sparse.duration, plan.duration);
   assert.equal(audioPlan(COACHED, false).phraseStart, 0);
 });
+
+test('a legally shifted onset does not lose the independent pitch or duration sequence',()=>{
+  const target=TRANSFER[0].notes,answer=target.map(x=>x.at===13?{...x,at:12}:x);
+  let draft=[];
+  for(const note of answer){
+    const result=placeNote(draft,note);assert.equal(result.error,'');draft=result.notes;
+  }
+  const grade=gradeDictation(target,draft);
+  assert.equal(grade.counts.onset,6);assert.equal(grade.counts.extra,1);assert.equal(grade.passed,false);
+  assert.deepEqual(grade.sequence,{pitch:7,duration:7,mode:'ordinal'});
+  assert.deepEqual(gradeDictation(target,answer.filter(x=>x.at!==12)).sequence,{pitch:6,duration:6,mode:'ordered-subsequence'});
+  const wrongPitch=answer.map(x=>x.at===12?{...x,pitch:x.pitch+1}:x);
+  assert.deepEqual(gradeDictation(target,wrongPitch).sequence,{pitch:6,duration:7,mode:'ordinal'});
+});

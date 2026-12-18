@@ -53,6 +53,19 @@ export function placeNote(notes, event) {
   return { notes: [...rests, { at, pitch, length }].sort((a, b) => a.at - b.at), error: '' };
 }
 
+function sequenceMatches(target,response,field){
+  const ideal=[...target].sort((a,b)=>a.at-b.at).map(event=>event[field]);
+  const answer=[...response].sort((a,b)=>a.at-b.at).map(event=>event[field]);
+  if(ideal.length===answer.length)return ideal.filter((value,i)=>value===answer[i]).length;
+  // If the player inserts or omits a note, allow ordered matches while
+  // retaining separate count and exact-position diagnostics.
+  const matrix=Array.from({length:ideal.length+1},()=>Array(answer.length+1).fill(0));
+  for(let i=1;i<=ideal.length;i++)for(let j=1;j<=answer.length;j++){
+    matrix[i][j]=ideal[i-1]===answer[j-1]?matrix[i-1][j-1]+1:Math.max(matrix[i-1][j],matrix[i][j-1]);
+  }
+  return matrix[ideal.length][answer.length];
+}
+
 export function gradeDictation(target, response) {
   const expected = new Map(target.map((note) => [note.at, note]));
   const actual = new Map(response.map((note) => [note.at, note]));
@@ -71,7 +84,10 @@ export function gradeDictation(target, response) {
     onset: tally('onset'), pitch: tally('pitch'), duration: tally('duration'),
     extra: response.length - tally('onset'), total: target.length,
   };
-  return { counts, rows, passed: counts.extra === 0 && counts.pitch === counts.total && counts.duration === counts.total };
+  const sequence={pitch:sequenceMatches(target,response,'pitch'),duration:sequenceMatches(target,response,'length'),
+    mode:target.length===response.length?'ordinal':'ordered-subsequence'};
+  return { counts, sequence, rows, passed: counts.extra === 0 && counts.onset===counts.total &&
+    counts.pitch === counts.total && counts.duration === counts.total };
 }
 
 /** Pickup is public meter context. Transfer never makes note data available to the scene before submit. */

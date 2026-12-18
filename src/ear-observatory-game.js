@@ -170,10 +170,12 @@ function review() {
   submitted = true;
   if (mode === 'coached' && result.passed) coachedPassed = true;
   if (mode === 'transfer') reviewedTransfers.add(phrase.id);
-  const { counts } = result;
+  const { counts, sequence } = result;
   $('result-title').textContent = result.passed ? '全部对齐' : '逐项对照';
-  $('result-summary').textContent = '起音 ' + counts.onset + '/' + counts.total + '，音高 ' + counts.pitch + '/' + counts.total +
-    '，时值 ' + counts.duration + '/' + counts.total + '；多写 ' + counts.extra + ' 个音。原句：' +
+  $('result-summary').textContent = '起音 ' + counts.onset + '/' + counts.total + '，音高顺序 ' + sequence.pitch + '/' + counts.total +
+    '，时值顺序 ' + sequence.duration + '/' + counts.total + '；非目标起点 ' + counts.extra + ' 个。' +
+    (sequence.mode==='ordinal'?'音数相同，顺序按每一音核对。':'音数不同，分别核对保序匹配。')+
+    '起点和该点上的音高、时值都须对齐才算通过。原句：' +
     phrase.key + ' · ' + timbreNames[phrase.timbre] + '音色。' +
     (mode === 'coached' && result.passed ? '独立听写已解锁。' :
       mode === 'transfer' && nextTransfer() < 0 ? '本套三段已全部作答。' : '');
@@ -182,7 +184,7 @@ function review() {
     li.dataset.pass = String(onset && matchedPitch && duration);
     const describe = (event) => pitchName(event.pitch) + ' · ' + event.length + ' 格';
     li.textContent = slotName(at) + '：' + (!played ? '漏写，应为 ' + describe(wanted) :
-      !wanted ? '多写了 ' + describe(played) :
+      !wanted ? '这里不是原句起点：' + describe(played) :
       matchedPitch && duration ? describe(played) + '，正确' :
       '写了 ' + describe(played) + '；应为 ' + describe(wanted) + '。' +
       (!matchedPitch ? ' 音高有误。' : '') + (!duration ? ' 时值有误。' : ''));
