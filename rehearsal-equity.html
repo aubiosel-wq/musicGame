@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171e28">
+  <title>双谱排练庭 · Overtone Music Academy</title>
+  <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/rehearsal-equity.css">
+  <script type="module" src="./src/rehearsal-equity-game.js"></script>
+</head>
+<body class="eq-page">
+  <a class="eq-skip" href="#eq-editor">跳到双谱编辑</a>
+  <header class="eq-header"><a href="./">← Overtone Music Academy</a><span>STUDY COURT / MUSIC EDUCATION</span></header>
+  <main class="eq-main">
+    <header class="eq-intro">
+      <p class="eq-kicker">教学与社区 · S07 / MATERIALS AND ACCESS</p>
+      <h1>双谱排练庭</h1>
+      <p>同一个乐句，两种读法。修复文字与图形谱，给每组排进能到场的轮次。休止、音高和跨线保持不能因换材料而变。</p>
+    </header>
+    <nav class="eq-modes" aria-label="排练委托"><button id="eq-guide" type="button" aria-pressed="true">01 回声回廊</button><button id="eq-transfer" type="button" aria-pressed="false" disabled>02 雾灯小径</button></nav>
+    <div class="eq-layout">
+      <section class="eq-court" aria-labelledby="eq-title">
+        <header class="eq-courthead"><div><p class="eq-kicker">REHEARSAL COURT / 席位分配</p><h2 id="eq-title"></h2></div><p id="eq-meter"></p></header>
+        <canvas id="eq-canvas" aria-hidden="true"></canvas>
+        <p id="eq-nocanvas" hidden>无法显示排练庭。下方席位按钮和材料编辑均可完成同样的操作。</p>
+        <section class="eq-allocation" aria-labelledby="eq-book-title">
+          <h3 id="eq-book-title">给每组安排材料与时段</h3>
+          <div class="eq-seat-buttons" id="eq-seats" role="group" aria-label="班组席位"></div>
+          <p id="eq-need"></p>
+          <div class="eq-two">
+            <label for="eq-format">该席材料<select id="eq-format"><option value="">未安排</option><option value="text">文字时间谱</option><option value="board">高对比图形谱</option><option value="both">同时预留两种</option></select></label>
+            <label for="eq-slot">该席时段<select id="eq-slot"><option value="0">未安排</option><option value="1">上半轮</option><option value="2">下半轮</option></select></label>
+          </div>
+          <p id="eq-resources"></p>
+          <p class="eq-quiet">每轮可供两组拿文字谱，只能供一组用大谱板。预留两种会同时占用两个资源。没有确认的需求不能替人猜测。</p>
+        </section>
+      </section>
+      <section class="eq-editor" id="eq-editor" aria-labelledby="eq-edit-title">
+        <h2 id="eq-edit-title">编两套等价材料</h2>
+        <p id="eq-brief"></p>
+        <div class="eq-audio" aria-label="声音比对">
+          <button type="button" id="eq-play-ref">听原稿</button>
+          <button type="button" id="eq-play-text">听文字稿</button>
+          <button type="button" id="eq-play-board">听图形稿</button>
+          <button type="button" id="eq-stop" disabled>停止</button>
+        </div>
+        <p id="eq-audio-state" class="eq-quiet" role="status">三稿以相同速度、音色试听。未接上的保持不自动补音。</p>
+        <details class="eq-source"><summary>读原稿事件表（无声音方式）</summary><p>原稿就是授权改编材料。每格半拍：休止 = 无声，起音 = 新发声，保持 = 沿用前一格同一个音，即使跨小节也不重起。</p><ol id="eq-original"></ol></details>
+        <div class="eq-forms" role="group" aria-label="选择独立的待编辑材料">
+          <button id="eq-text" type="button" aria-pressed="true">文字时间谱</button>
+          <button id="eq-board" type="button" aria-pressed="false">高对比图形谱</button>
+        </div>
+        <p class="eq-quiet eq-legend">图形稿：● 起音　▬ 保持（不重发）　· 休止。两稿都逐格写动作和音名，不靠颜色区分。</p>
+        <div id="eq-grid" class="eq-grid" role="group" aria-label="待编辑的半拍格"></div>
+        <p id="eq-position" class="eq-position"></p>
+        <div class="eq-two">
+          <label for="eq-kind">这格的动作<select id="eq-kind"><option value="rest">休止</option><option value="attack">起音</option><option value="hold">沿用上一音（不重发）</option></select></label>
+          <label for="eq-pitch">这格的音高<select id="eq-pitch"></select></label>
+        </div>
+        <div class="eq-actions"><button class="eq-primary" id="eq-save" type="button">写入这一格</button><button type="button" id="eq-grade">检查两稿与全部席位</button></div>
+        <p id="eq-status" class="eq-status" role="status">先任选一套待修材料。写入一稿不改变另一稿。</p>
+        <section id="eq-feedback" class="eq-feedback" aria-labelledby="eq-result-title" hidden>
+          <h3 id="eq-result-title" tabindex="-1"></h3><ul id="eq-result-rows"></ul>
+        </section>
+        <footer class="eq-quiet">这里只审核原创谱稿和虚构的资源说明，不收集学习者数据，也不判断理解、进步、个人能力或实际可及性。 设计参考：<a href="https://udlguidelines.cast.org/representation/perception/" target="_blank" rel="noopener noreferrer">CAST UDL 3.0：信息感知方式</a>，只借鉴多种方式传递同样信息的思路。</footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

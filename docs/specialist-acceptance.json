@@ -413,8 +413,8 @@
         {
           "id": "S07.lesson-adaptation",
           "outcome": "多目标课堂与教学路径改编",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "rehearsal-equity",
           "acceptance": "在不同小组配置中重排示范、练习、反馈与再评估，保留各组公平选项。",
           "notEvidence": "可模仿流程，不认证真实班级有效性。"
         },
