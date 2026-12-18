@@ -5,6 +5,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'harmony-forge', file: 'harmony-forge.html', title: '和声铸造室', icon: 'harmony' }),
   Object.freeze({ id: 'acoustics-lab', file: 'acoustics-lab.html', title: '驻波实验室', icon: 'physics' }),
   Object.freeze({ id: 'ear-observatory', file: 'ear-observatory.html', title: '听觉观测台', icon: 'ear' }),
+  Object.freeze({ id: 'score-pavilion', file: 'score-pavilion.html', title: '阅谱琴阁', icon: 'pitch' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

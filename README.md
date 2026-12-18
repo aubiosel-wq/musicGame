@@ -40,6 +40,10 @@ Choose **驻波实验室**. Excite an ideal fixed string, drag the point pickup 
 
 Choose **听觉观测台**. Listen and reconstruct a short phrase in the pitch/time grid. Enter pitch, onset, and duration freely; preview your own response, then inspect distinct scoring feedback. New key/timbre challenges conceal reference notes until submission.
 
+## 3D Score Pavilion
+
+Choose **阅谱琴阁**. Read a treble/bass score and play the corresponding 3D piano or keyboard controls. The score evaluates pitch order and relative timing separately; the G-major transfer hides the guided cue. This does not yet assess two-hand technique or use an external MIDI device.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

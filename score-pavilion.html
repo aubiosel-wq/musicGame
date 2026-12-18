@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151d2b">
+  <title>阅谱琴阁 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/score-pavilion.css">
+  <script type="module" src="/src/score-pavilion-game.js"></script>
+</head>
+<body class="sp-page">
+<a class="sp-skip" href="#sp-play">跳到演奏控件</a>
+<header class="sp-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / SCORE &amp; KEYBOARD</span></header>
+<main class="sp-main">
+  <section class="sp-intro" aria-labelledby="sp-title">
+    <p class="sp-kicker">琴阁 06 · SIGHT-READING</p>
+    <h1 id="sp-title">阅谱琴阁</h1>
+    <p>读高音谱表和低音谱表，再把落点弹到键上。音准和相对节奏分别计分。</p>
+  </section>
+  <div class="sp-layout">
+    <section class="sp-leaf" aria-labelledby="sp-piece">
+      <div class="sp-leaf-head"><h2 id="sp-piece"></h2><span id="sp-tempo"></span></div>
+      <div id="sp-score" class="sp-score" role="img"></div>
+      <details class="sp-alternative">
+        <summary>五线谱位置列表</summary>
+        <p id="sp-key-context"></p>
+        <ol id="sp-score-description"></ol>
+      </details>
+      <div class="sp-computer" aria-label="3D 钢琴">
+        <canvas aria-hidden="true" class="sp-canvas"></canvas>
+        <p class="sp-fallback">3D 钢琴不可用，触控和物理键盘仍可演奏。</p>
+        <p>点按立体琴键可发声。也可以使用右侧或下方的触控键。</p>
+      </div>
+    </section>
+    <section class="sp-console" id="sp-play" aria-label="视奏与键盘">
+      <nav class="sp-tools" aria-label="曲目">
+        <button type="button" class="sp-button" data-mode="guided" aria-pressed="true">01 引导</button>
+        <button type="button" class="sp-button" data-mode="transfer" aria-pressed="false" disabled>02 新谱挑战</button>
+      </nav>
+      <p id="sp-instruction"></p>
+      <div class="sp-tools" aria-label="演奏模式">
+        <button type="button" class="sp-button sp-primary" id="sp-start">开始演奏</button>
+        <button type="button" class="sp-button" id="sp-demo">试听示范</button>
+        <button type="button" class="sp-button" id="sp-reset">重置本轮</button>
+      </div>
+      <div class="sp-tools" aria-label="物理键盘八度">
+        <button type="button" class="sp-button" data-octave="3" aria-keyshortcuts="1" aria-pressed="false">低音区 <kbd>1</kbd></button>
+        <button type="button" class="sp-button" data-octave="4" aria-keyshortcuts="2" aria-pressed="true">高音区 <kbd>2</kbd></button>
+        <label class="sp-mute"><input type="checkbox" id="sp-mute"> 本琴阁静音</label>
+      </div>
+      <p class="sp-keys-help">A、S、D、F、G、H、J 对应白键；W、E、T、Y、U 对应黑键。按 1 或 2 换区。</p>
+      <div id="sp-keys" class="sp-keys" aria-label="可演奏触控琴键"></div>
+      <p class="sp-status" id="sp-status" role="status">准备就绪。</p>
+      <section class="sp-results" id="sp-results" aria-labelledby="sp-result-title" hidden>
+        <h3 id="sp-result-title" tabindex="-1">视奏结果</h3>
+        <p id="sp-summary"></p><ol id="sp-detail"></ol>
+      </section>
+      <p class="sp-fine">首音作为计时基准，不评分起步快慢。音高按演奏顺序匹配，不借用节奏得分；漏弹不计为正确；请使用带声设备来核对节奏。</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
