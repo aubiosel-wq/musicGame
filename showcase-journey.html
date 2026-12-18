@@ -5,9 +5,9 @@
 </head><body class="sj"><header><a href="/learning-atlas.html">← 学院图谱</a><span>OVERTONE · SHOWCASE JOURNEY</span></header>
 <main><section class="sj-intro"><p class="sj-kicker">听辨席 → 排谱席 → 合奏席</p><h1>音乐会登台路线</h1>
 <p>用同一条登台准备路线，把听轮廓、写跨小节延音、改编不变主题三项操作串起来。原教室可单独打开，路线只在本浏览器标签页的会话内记录。</p></section>
-<div class="sj-layout"><section class="sj-panel" aria-label="登台路线 3D 场馆"><canvas id="sj-canvas" aria-hidden="true"></canvas>
-<p id="sj-fallback" hidden>本浏览器无法绘制场馆，仍可用下方路线检视并继续。</p><div id="sj-steps" class="sj-steps" role="group" aria-label="路线的三个席位"></div></section>
-<section class="sj-panel" aria-labelledby="sj-title"><p class="sj-kicker" id="sj-context">当前席位</p><h2 id="sj-title"></h2><p id="sj-detail"></p>
-<p id="sj-progress" role="status"></p><div class="sj-actions"><button id="sj-start" type="button">开始登台路线</button><a id="sj-enter" hidden>进入当前教室</a></div>
+<div class="sj-layout"><section class="sj-panel sj-current" aria-labelledby="sj-title"><p class="sj-kicker" id="sj-context">当前席位</p><h2 id="sj-title"></h2><p id="sj-detail"></p>
+<p id="sj-progress" role="status" aria-atomic="true"></p><div class="sj-actions"><button id="sj-start" type="button">开始登台路线</button><a id="sj-enter" hidden>进入当前教室</a></div>
 <details><summary>路线、本地记录与限制</summary><p>进入房间不会自动记完成。必须通过该房间的独立练习；引导、自记排练或直接输入 URL 都不计。记录不上传、不是证书，不会封锁任何普通教室。</p>
-<button id="sj-reset" type="button" disabled>清除此标签页的路线</button></details></section></div></main></body></html>
+<button id="sj-reset" type="button" disabled>清除此标签页的路线</button></details></section>
+<section class="sj-panel sj-map" aria-label="登台路线 3D 场馆"><canvas id="sj-canvas" aria-hidden="true"></canvas>
+<p id="sj-fallback" hidden>本浏览器无法绘制场馆，仍可用下方路线检视并继续。</p><div id="sj-steps" class="sj-steps" role="group" aria-label="路线的三个席位"></div></section></div></main></body></html>

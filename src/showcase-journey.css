@@ -7,4 +7,4 @@ body.sj{margin:0;padding:clamp(12px,2.9vw,40px);background:radial-gradient(ellip
 .sj canvas[data-sj-renderer=unavailable]{display:none}.sj h2{font-size:clamp(19px,2.7vw,28px)}.sj button,.sj-actions a{display:inline-flex;min-height:44px;align-items:center;border:1px solid #a59e84;border-radius:7px;padding:5px 9px;background:#385767;color:#f7efdc;font:700 .86rem/1.38 system-ui;text-align:left;max-width:100%}
 .sj button:disabled{opacity:.55}.sj button:not(:disabled){cursor:pointer}.sj button[aria-pressed=true],.sj-actions a{background:#e9cc9e;color:#263743}.sj-actions,.sj-steps{display:flex;gap:6px;flex-wrap:wrap}
 .sj :focus-visible{outline:2px solid #ffdfae;outline-offset:3px}.sj summary{color:#d8e9dd;min-height:44px;align-content:center;cursor:pointer}.sj details p{font-size:.86rem}
-@media(min-width:900px){.sj-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(min-width:900px){.sj-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"map current"}.sj-map{grid-area:map}.sj-current{grid-area:current}}
