@@ -1930,16 +1930,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "按题示阈值和比率调节理想压缩曲线。",
-      "mechanism": "比较斜率、阈值与处理后短样本。",
-      "status": "practice",
+      "mechanism": "移动三维曲线的阈值和比率手柄，换信号与工单后验证多档输入。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/audio/compress",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "compressor-studio",
+        "entry": "compressor-studio.html"
       },
       "evidence": {
-        "criterion": "既有旋钮例题，未做独立录音迁移。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "按工单调整理想硬拐点阈值和比率；实际 PCM 分别核对阈值前后，拒绝单一补偿增益。",
+        "unit": {
+          "file": "test/compressor-studio.test.js",
+          "testName": "measured PCM verifies knee, slope, below, boundary and all above points on two independently different signals"
+        },
+        "browser": {
+          "file": "qa/compressor-studio.cjs",
+          "probe": "measureHardKneeAndAboveRatio"
+        },
         "external": null
       }
     },

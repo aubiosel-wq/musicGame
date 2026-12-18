@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3d4555"><meta name="description" content="拖动 3D 理想硬拐点压缩器的阈值与比率，实际测量合成 PCM 的稳态电平。">
+<title>压缩曲线工坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/compressor-studio.css">
+<script type="module" src="./src/compressor-studio-game.js"></script>
+</head>
+<body class="cs-page"><a class="cs-skip" href="#cs-main">跳到压缩曲线工作台</a>
+<header class="cs-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>信号处理 / HARD-KNEE COMPRESSION <b>56</b></span></header>
+<main class="cs-main" id="cs-main">
+<header class="cs-intro"><p class="cs-kicker">DYNAMICS BENCH / TRANSFER CURVE</p><h1>压缩曲线工坊</h1><p>压缩不等于把音量调小。设置硬拐点与新斜率，让阈值下的信号不变，然后用真实的数字采样检验阈值上的变化。</p></header>
+<section class="cs-case" aria-label="选择测试工单">
+ <div class="cs-tools" role="group" aria-label="测试工单"><button id="cs-guide" type="button" aria-pressed="true">01 · 正弦 / 引导</button><button id="cs-transfer" type="button" aria-pressed="false">02 · 复合音 / 迁移</button></div>
+ <div><p class="cs-kicker" id="cs-code"></p><h2 id="cs-title"></h2><p id="cs-brief"></p></div>
+</section>
+<div class="cs-layout">
+<section class="cs-stage" aria-labelledby="cs-stage-title">
+ <div class="cs-bar"><h2 id="cs-stage-title">三维曲线台 / INPUT → OUTPUT</h2><span id="cs-state"></span></div>
+ <canvas id="cs-canvas" aria-hidden="true"></canvas><p id="cs-fallback" class="cs-note" hidden>绘图不可用。原生阈值、比率、补偿控件与采样表可完成工单。</p>
+ <div class="cs-tools cs-transport" role="group" aria-label="短声对比试听">
+  <button id="cs-dry" type="button">试听 A · 未处理</button><button id="cs-wet" type="button" class="cs-primary">试听 B · 当前处理</button><button id="cs-stop" type="button">停止</button>
+ </div>
+ <p class="cs-note cs-live" id="cs-audio" role="status"></p>
+ <p class="cs-note cs-legend">平面横轴是输入，纵轴是输出。拖动金色拐点改阈值，拖动浅蓝终点改比率。曲线旁的圆点来自测量，不是输入旋钮文字。</p>
+</section>
+<section class="cs-console" aria-labelledby="cs-control-title">
+ <p class="cs-kicker">CONTROL BANK / 参数</p><h2 id="cs-control-title">设定再实测</h2>
+ <label for="cs-threshold">阈值 <output id="cs-threshold-value"></output><input type="range" id="cs-threshold" min="-38" max="-16" step="1"></label>
+ <label for="cs-ratio">比率<select id="cs-ratio"></select></label>
+ <label for="cs-makeup">独立输出增益 <output id="cs-makeup-value"></output><input type="range" id="cs-makeup" min="-8" max="3" step="1"></label>
+ <p class="cs-note" id="cs-coach"></p>
+ <div class="cs-tools cs-actions"><button id="cs-probe" class="cs-primary" type="button">运行 PCM 扫描</button><button id="cs-submit" type="button">验收工单</button><button id="cs-reset" type="button">重置</button></div>
+ <p class="cs-note cs-live" id="cs-status" role="status"></p>
+</section>
+</div>
+<div class="cs-grid">
+<section class="cs-paper" aria-labelledby="cs-measure-title">
+ <h2 id="cs-measure-title">扫描采样表</h2><p id="cs-metrics"></p>
+ <div class="cs-table-wrap"><table><thead><tr><th scope="col">输入峰值</th><th scope="col">输出峰值</th><th scope="col">实测改变量</th><th scope="col" id="cs-target-header" hidden>工单目标</th></tr></thead><tbody id="cs-data"></tbody></table></div>
+</section>
+<section class="cs-paper" aria-labelledby="cs-result-title">
+ <h2 id="cs-result-title">曲线验收</h2><p id="cs-result"></p><ul id="cs-checks"></ul>
+</section>
+</div>
+<details class="cs-paper cs-notes"><summary>本实验的处理方式和边界</summary>
+ <p>每个短声是独立的有包络数字样本。处理器在稳态区间求采样峰值，为整段求一个增益并乘回原始 PCM，再读取实际输出采样峰值。不是对每一个瞬时采样做非线性波形整形。</p>
+ <p>在这个理想硬拐点模型中，输入不超过阈值时，压缩不改变数字峰值；超过阈值时，只有超出部分除以比率。独立输出增益作用在压缩之后，也会改动阈值以下的段。所有测量在试听的固定衰减之前，不是 RMS、LUFS、真实峰值或声压。</p>
+ <p>这里不模拟起音、释放、侧链、前瞻、软拐点或自动补偿，不是母带处理建议、设备测量或插件认证。<a href="https://www.w3.org/TR/webaudio-1.0/#DynamicsCompressorNode">W3C Web Audio · DynamicsCompressorNode</a> 可对照常见参数；本台使用自己的离线 PCM 模型，不是浏览器内置压缩节点。</p>
+</details>
+</main><noscript><p>需要 JavaScript 处理 PCM 并记录试音与验收。</p></noscript>
+</body></html>

@@ -226,6 +226,10 @@ Choose **延音制谱台**. Engrave one continuous note under two different beat
 
 [Production acceptance and device/learner limits](docs/production-acceptance.md).
 
+## 3D Compressor Studio
+
+Choose **压缩曲线工坊**. Set the threshold and ratio and check actual PCM on both sides of the hard knee.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
