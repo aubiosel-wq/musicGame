@@ -22,6 +22,8 @@ BROWSER_EXECUTABLE=/path/to/chromium node qa/atlas-quality.cjs
 node qa/core-outcomes.cjs --scope OVT-CORE-2026.12-v1
 ```
 
+可选的跨引擎烟测：`BROWSER_EXECUTABLE=/path/to/chromium node qa/cross-engine-campus.cjs`（需本机安装 Playwright Chromium 和 WebKit，或用 `CAMPUS_ENGINES` 选择）。在 Linux 检查实际 Canvas 绘制、窄屏横向布局、原生键盘搜索与 Web Audio 离线采样；不宣称 Safari/iOS 实机或所有玩法双引擎验收。
+
 Playwright 由质检环境提供，不列入玩家端依赖。测试建议在干净的待提交快照复跑，独立保存软件版本、命令、失败输入和修订结果。合成负载永远标注为合成。查看某一关时可传给 `qa/run-all.cjs` 一个场景 ID；不传则跑注册列表。
 
 ## 尚无的证据

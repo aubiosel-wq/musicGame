@@ -5,7 +5,7 @@ a{color:var(--hp-gold)}p{margin:0}button,select{font:inherit;color:inherit;min-h
 button{cursor:pointer;background:#5d4650;border:1px solid #cfaa9c;border-radius:6px;padding:.46rem .64rem}button:hover{background:#725560}
 button[aria-pressed=true]{background:#7d584f;border-color:#ffdaae}
 button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fce4a9;outline-offset:3px}
-select{display:block;width:100%;background:#46343e;border:1px solid #b9958d;border-radius:6px;padding:.41rem .52rem;margin-top:.15rem}
+select{display:block;width:100%;max-width:100%;min-width:0;white-space:normal;overflow:hidden;background:#46343e;border:1px solid #b9958d;border-radius:6px;padding:.41rem .52rem;margin-top:.15rem}
 [hidden]{display:none!important}
 .hp-skip{position:fixed;top:.7rem;left:1rem;z-index:10;background:#4c3b42;padding:.63rem .9rem;opacity:0;transform:translateY(-180%);pointer-events:none}.hp-skip:focus{opacity:1;transform:none;pointer-events:auto}
 .hp-top,.hp-main{width:min(1390px,100%);margin-inline:auto;padding-inline:clamp(.73rem,3.3vw,3.4rem)}
