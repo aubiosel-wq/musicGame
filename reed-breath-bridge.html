@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2233">
+<title>木管换气连桥 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/reed-breath-bridge.css">
+<script type="module" src="./src/reed-breath-bridge-game.js"></script>
+</head><body>
+<a class="rb-skip" href="#rb-edit">跳到换气编辑器</a>
+<header class="rb-top"><a href="./index.html">← Overtone 音乐学院</a><span>S01 · 木管合奏</span></header>
+<main>
+<header class="rb-hero"><div><p class="rb-kicker">REED BRIDGE / ROOM 08</p><h1>木管换气连桥</h1><p>两位木管手接力维持同一条旋律。把合奏中不该听到的换气交错开，同时保留谱上两人应当一起停止的那一处空白。</p></div>
+<div class="rb-row" role="group" aria-label="排练案例"><button id="rb-guide" aria-pressed="true">01 · 晨排导练</button><button id="rb-transfer" aria-pressed="false" disabled>02 · 夜排换场</button></div></header>
+<div class="rb-deck">
+<section id="rb-stage" tabindex="-1" aria-labelledby="rb-title">
+<p class="rb-kicker">TWO PARALLEL PARTS / FIXED TIMELINE</p><h2 id="rb-title"></h2>
+<div class="rb-row">
+<button id="rb-prev" aria-disabled="true">← 上一段画面</button><span id="rb-view"></span><button id="rb-next" aria-disabled="false">下一段画面 →</button>
+</div>
+<canvas id="rb-canvas" role="img" aria-label="接力桥上的两条时间轨：甲在后、乙在前。点击实际格子只选择，不会立即写入；下方有相同的键盘控制。"></canvas>
+<p id="rb-fallback" hidden>场景不可绘制。原生控件仍可选择每一格、编辑、回放与检查。</p>
+<p id="rb-cursor"></p><a href="#rb-edit">到这条声部的换气编辑器 ↓</a>
+</section>
+<section aria-labelledby="rb-score-title">
+<p class="rb-kicker">FIXED PARTS / THE BRIEF</p><h2 id="rb-score-title">固定谱和空白</h2>
+<ol id="rb-rules"></ol>
+<details><summary>读两条一致的实音谱（按格列出）</summary><ul id="rb-score"></ul></details>
+<p class="rb-note" id="rb-coach"></p>
+<button id="rb-exercise">把导练里的错误换气装进草稿</button>
+</section>
+</div>
+<section id="rb-edit" tabindex="-1" aria-labelledby="rb-edit-title">
+<p class="rb-kicker">ANNOTATE / COVER THE TAIL</p><h2 id="rb-edit-title">标出两位的换气</h2>
+<div class="rb-editors">
+<label>要编辑的声部<select id="rb-part"><option value="0">甲（后轨）</option><option value="1">乙（前轨）</option></select></label>
+<label>换气起始格<select id="rb-tick"></select></label>
+</div>
+<div class="rb-row"><button id="rb-place" class="rb-prime">写入 2 格换气</button><button id="rb-reset">清空本场草稿</button></div>
+<p id="rb-draft" role="status"></p><p><a href="#rb-stage">回到接力桥 ↑</a></p>
+</section>
+<section aria-labelledby="rb-audition-title">
+<p class="rb-kicker">REHEARSE / LIVE A–B</p><h2 id="rb-audition-title">听连续的线，也听应当存在的休止</h2>
+<label>监听的声部<select id="rb-solo"><option value="both">两人</option><option value="0">仅甲</option><option value="1">仅乙</option></select></label>
+<div class="rb-row"><button id="rb-play">试听这份草稿</button><button id="rb-save-a">把这份存为 A</button><button id="rb-play-a" disabled>试听 A</button><button id="rb-stop" disabled>停止（Esc）</button></div>
+<label class="rb-mute"><input id="rb-muted" type="checkbox"> 静音，仅做谱面与连续性检查</label>
+<p id="rb-status" role="status">试听不等于评分。只有你按播放，声音才会开始。</p>
+<div class="rb-row"><button id="rb-grade" class="rb-prime">检查合奏计划</button></div>
+<p id="rb-result" role="status"></p><ul id="rb-details"></ul>
+</section>
+<footer><p>来源与限定：<a href="https://www.margaretthornhill.com/clarinetchoirarticles/rehearsalstrategies">Margaret Thornhill：单簧管合奏中的共同与错开换气</a>。两首旋律、分段和约束都是本游戏原创。两格换气和持续格数是用于计划比较的虚拟限制，不是演奏者应当维持的肺活量、时间或呼吸建议；不采集麦克风，不评价真实体能或主项技能。</p></footer>
+</main></body></html>
