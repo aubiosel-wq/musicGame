@@ -64,6 +64,10 @@ Choose **动机工坊**. Write two short phrases by placing notes on a spatial t
 
 The Concert Hall and Score Pavilion offer a voluntary tap-count check. Hall scoring applies the estimated signed tap bias only after explicit opt-in and for the same time source. Pavilion timing is relative to the first note and already cancels a fixed offset, so calibration there is diagnostic only. This checks combined browser and tapping behavior; it is not a physical-device latency measurement.
 
+## 3D Rhythm Crossroads
+
+Choose **节奏十字路口**. Listen to separate roles at three seats, reconstruct Cuban son-clave orientation and a documented Bulgarian Răcenica grouping, then compare your own timing with the reference. The in-app sources distinguish tradition from its synthetic teaching examples and distinguish the modern contrast pattern from the cited dance form.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

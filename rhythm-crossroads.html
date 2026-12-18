@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171e23">
+  <title>节奏十字路口 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/rhythm-crossroads.css">
+  <script type="module" src="/src/rhythm-crossroads-game.js"></script>
+</head>
+<body class="roads-page">
+<a class="roads-skip" href="#roads-editor">跳到节奏工作台</a>
+<header class="roads-top"><a href="/">← Overtone Music Academy</a><span>CROSSROADS / RHYTHM STUDIES</span></header>
+<main class="roads-main">
+  <header class="roads-intro"><span>交汇室 12 · C09 · COMPARE THE ROLES</span><h1>节奏十字路口</h1>
+    <p>坐进不同的声部，听一个节奏怎样组织乐队，另一个怎样带动舞步。先拆开听，再把击点放回时间轴。</p></header>
+  <div class="roads-layout">
+    <section class="roads-view" aria-labelledby="roads-view-title">
+      <header><h2 id="roads-view-title">围桌排练台</h2><span id="roads-metric">2 × 4/4 · 八分音符格</span></header>
+      <canvas id="roads-canvas" tabindex="0" aria-label="三维排练台。点时间轴写入击点，点座位选择监听声部。左右键移动，回车写入。"></canvas>
+      <p id="roads-fallback" class="roads-note" hidden>空间画面不可用，座位和所有节奏格仍可用下方按钮操作。</p>
+      <div class="roads-seats" id="roads-seats" aria-label="监听座位"></div>
+      <p id="roads-role" class="roads-note"></p>
+      <div class="roads-actions roads-audio">
+        <button id="roads-hear" class="roads-primary">听本轮示例</button>
+        <button id="roads-preview" disabled>试听我的版本</button>
+        <label><input type="checkbox" id="roads-mute"> 排练台静音</label>
+      </div>
+      <p id="roads-audio-status" class="roads-note" role="status">选择座位，听声部怎样衔接。</p>
+    </section>
+    <section class="roads-editor" id="roads-editor" aria-labelledby="roads-task">
+      <nav class="roads-actions" aria-label="文化节奏研究">
+        <button type="button" data-station="son" aria-pressed="true">古巴 Son</button>
+        <button type="button" data-station="bulgarian" aria-pressed="false">保加利亚 Răcenica</button>
+      </nav>
+      <nav class="roads-actions" aria-label="指导与迁移">
+        <button id="roads-guide" aria-pressed="true">01 指导</button>
+        <button id="roads-transfer" aria-pressed="false" disabled>02 独立重建</button>
+        <button id="roads-next" hidden>下一组听例</button>
+      </nav>
+      <h2 id="roads-task">标出木棒声部的击点</h2>
+      <p id="roads-context"></p><p id="roads-instruction"></p>
+      <div class="roads-actions"><button id="roads-reveal" aria-pressed="false">显示指导参考</button></div>
+      <fieldset class="roads-grid">
+        <legend id="roads-grid-title">时间轴 · 选择听到的击点</legend>
+        <div id="roads-pattern"></div>
+      </fieldset>
+      <div class="roads-actions">
+        <button id="roads-submit" class="roads-primary" disabled>核对重建</button>
+        <button id="roads-clear" disabled>清空我的击点</button>
+      </div>
+      <p id="roads-status" class="roads-note" role="status"></p>
+      <section id="roads-feedback" class="roads-feedback" aria-labelledby="roads-result-title" hidden>
+        <h3 id="roads-result-title" tabindex="-1">重建结果</h3><p id="roads-summary"></p>
+      </section>
+      <footer>
+        <p>声音是辨识角色用的数字近似，不是实录，也不教授舞步、演奏传统或文化掌握。</p>
+        <p>来源：<a href="https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf#page=14" target="_blank" rel="noopener noreferrer">Smithsonian Folkways · Son 教师指南</a>，
+          <a href="https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html" target="_blank" rel="noopener noreferrer">Puget Sound · Son Clave 记谱</a>；
+          <a href="https://socalfolkdance.org/dances/R/Rucenica_na_Horo_C_Bulgarian.pdf#page=1" target="_blank" rel="noopener noreferrer">Dimîtăr Dojčinov → Jaap Leegwater · Răcenica na Horo 舞谱</a>。</p>
+      </footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>
