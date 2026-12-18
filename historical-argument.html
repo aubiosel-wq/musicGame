@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对证翻案台 · Overtone</title>
+<meta name="theme-color" content="#102127">
+<meta name="description" content="在三维谱件和录次台上核对两个竞争解释，提出反证，说明哪项仍无法判断。">
+<link rel="icon" href="./assets/overtone.svg"><link rel="stylesheet" href="./src/historical-argument.css">
+<script type="module" src="./src/historical-argument-game.js"></script>
+</head><body>
+<a class="ha-skip" href="#ha-evidence">跳到原生证据控件</a>
+<header class="ha-nav"><a href="./index.html">← Overtone Music Academy</a><a href="./learning-atlas.html">学习图谱</a></header>
+<main class="ha-main">
+<header class="ha-intro">
+ <p class="ha-tag">S05 · RESEARCH ATELIER</p><h1>对证翻案台</h1>
+ <p>一处听起来变了。是两份谱在这个位置不一样，还是两份录次之间可用一个固定的移调差解释？让两个说法都接受核对。</p>
+ <p class="ha-note">全部资料为本项目原创教学仿件和合成录次，不是任何真实年代、地点、表演者或馆藏的历史证据。</p>
+</header>
+<nav class="ha-actions" aria-label="卷宗">
+ <button type="button" id="ha-guide" aria-pressed="true">01 · 青铜卷</button>
+ <button type="button" id="ha-transfer" aria-pressed="false" disabled>02 · 云母卷 · 独立复核</button>
+</nav>
+<section class="ha-card" aria-labelledby="ha-stage-title">
+ <div class="ha-bar"><div><p class="ha-tag">ALIGN / AUDIT / CHALLENGE</p><h2 id="ha-stage-title">四件资料，一张对读台</h2></div><div id="ha-case" class="ha-badge"></div></div>
+ <p id="ha-task"></p>
+ <canvas id="ha-canvas" aria-hidden="true"></canvas>
+ <p id="ha-fallback" hidden class="ha-note">空间绘图不可用。下方原生原件、定位格和记录控件可完成相同任务。</p>
+ <p class="ha-note">在空间台点选资料上的定位格，或者用下方原生按钮。连线表示当前读取的资料，不揭示答案。</p>
+</section>
+<div class="ha-layout">
+<section class="ha-card" id="ha-evidence" aria-labelledby="ha-reader-title">
+ <p class="ha-tag">READER / SOURCE WITNESS</p><h2 id="ha-reader-title">读一件资料</h2>
+ <div class="ha-actions" id="ha-sources" role="group" aria-label="资料"></div>
+ <div class="ha-slots" id="ha-cells" role="group" aria-label="小节与拍位"></div>
+ <h3 id="ha-artifact"></h3>
+ <p id="ha-readable"></p>
+ <div id="ha-score" aria-hidden="true"></div>
+ <div id="ha-player" hidden>
+  <div class="ha-actions"><button type="button" id="ha-listen">播放整段录次</button><button type="button" id="ha-window">试听定位附近</button><button type="button" id="ha-stop">停止声音</button></div>
+  <div id="ha-wave" aria-hidden="true"></div>
+  <p class="ha-note" id="ha-window-note"></p>
+  <p class="ha-note" id="ha-media" role="status"></p>
+ </div>
+ <label for="ha-kind">观测类型</label><select id="ha-kind"><option value="">请选择</option><option value="note">有音符</option><option value="rest">可读取范围内的休止</option><option value="crop">录次已截止，该位置不可观察</option></select>
+ <div class="ha-data"><label>实音或记谱音高（MIDI）<input type="number" inputmode="numeric" id="ha-midi" min="0" max="127"></label>
+ <label id="ha-time-label">录次时间或实际截口（毫秒）<input type="number" inputmode="numeric" id="ha-time" min="0" max="6000"></label></div>
+ <button type="button" id="ha-pin" class="ha-accent">将这条观察放入所选证据格</button>
+ <p id="ha-pin-status" role="status"></p>
+</section>
+<section class="ha-card" aria-labelledby="ha-claims">
+ <p class="ha-tag">CLAIMS / TWO INDEPENDENT TESTS</p><h2 id="ha-claims">两条说法分别核对</h2>
+ <div id="ha-ledger"></div>
+ <div class="ha-selects">
+  <label for="ha-notation">说法一：目标处写法变了？</label>
+  <select id="ha-notation"><option value="">请选择</option><option value="changed">目标处确有记谱音高差</option><option value="same">目标处两份谱的音高相同</option><option value="unknown">两个原件都缺失，无从判断</option></select>
+  <label for="ha-shift">说法二：先记录目标处录乙相对录甲的半音差</label>
+  <input type="number" inputmode="numeric" id="ha-shift" min="-12" max="12">
+  <label for="ha-audio">可以说整段都统一移调吗？</label>
+  <select id="ha-audio"><option value="">请选择</option><option value="refuted">不能；另一个完整定位点反驳同一差量</option><option value="unknown">尚未知；反证窗口越过真实截口</option><option value="local-only">两处差量一致；也只覆盖已核的定位点</option></select>
+  <label for="ha-boundary">结论边界</label>
+  <select id="ha-boundary"><option value="">请选择</option><option value="limited">只说定位得到的差异，不推定演奏者或编辑的意图</option><option value="cause">已证明演奏者故意改变了整首作品</option></select>
+ </div>
+ <div class="ha-actions"><button type="button" id="ha-submit" class="ha-accent">核对两条说法</button><button type="button" id="ha-reset">清空本卷证据</button></div>
+ <p id="ha-result" role="status">先分别填写两条说法的定位与反证。</p>
+ <ol id="ha-feedback"></ol>
+</section></div>
+<section class="ha-card ha-notes"><h2>这间训练室的边界</h2>
+ <p>同一个谱位只说明对齐了位置，不证明演奏意图或历史因果。实有休止在录次范围之内；超出实测录次截口不能当成休止或音高不变。本练习不评历史论文、真人听觉或文献出处资格。</p>
+</section>
+</main></body></html>

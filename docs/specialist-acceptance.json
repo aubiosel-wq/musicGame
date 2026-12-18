@@ -312,8 +312,8 @@
         {
           "id": "S05.research-argument",
           "outcome": "方法选择、反例与可重复论证",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "historical-argument",
           "acceptance": "为两个互斥解释建立可复查证据链，标记缺失资料并写最小复现实验。",
           "notEvidence": "事实性、方法合理性及书面论证须由导师评审。"
         },
