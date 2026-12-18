@@ -216,6 +216,10 @@ Choose **录音修复台**. Restore controlled hum and clicks added to two docum
 
 Choose **作品技法观测厅**. Mark both audible technique and exact score location in four traceable historical excerpts.
 
+## 3D Piping Provenance
+
+Choose **风笛档案转运厅**. Route four named uilleann piping recordings by original event context and attach the supporting archive proof.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

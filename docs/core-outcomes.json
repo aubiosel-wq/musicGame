@@ -2107,11 +2107,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在具名传统的两项材料间为表演场合找到正确出处。",
-      "mechanism": "将乐器、文本和活动场合卡与可引用来源关联。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "拖放具名录制箱到正确场合并挂接 ITMA 证据，独立题换一组材料。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "piping-provenance",
+        "entry": "piping-provenance.html"
+      },
       "evidence": {
-        "criterion": "听一个节奏不证明了解文化场合。",
+        "criterion": "以四份具名馆藏记录匹配爱尔兰 uilleann 风笛录制场合与出处，区分演出日及网页发布日期。",
+        "unit": {
+          "file": "test/piping-provenance.test.js",
+          "testName": "placing both items correctly is not sufficient when a named primary evidence card is missing or unread"
+        },
+        "browser": {
+          "file": "qa/piping-provenance.cjs",
+          "probe": "matchDocumentaryContextAndSource"
+        },
         "external": null
       }
     },

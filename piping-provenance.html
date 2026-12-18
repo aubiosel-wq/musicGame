@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#394f59"><meta name="description" content="根据爱尔兰传统音乐档案馆的真实记录，在三维档案转运厅为具名风笛录制注明原场合与出处。">
+<title>风笛档案转运厅 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/piping-provenance.css">
+<script type="module" src="./src/piping-provenance-game.js"></script>
+</head>
+<body class="pp-page"><a class="pp-skip" href="#pp-main">跳到档案工作台</a>
+<header class="pp-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>音乐传统与出处 / UILLEANN PIPING <b>53</b></span></header>
+<main class="pp-main" id="pp-main">
+<header class="pp-intro"><p class="pp-kicker">THE DISPATCH ARCHIVE / PERFORMANCE CONTEXT</p><h1>风笛档案转运厅</h1><p>同属爱尔兰 uilleann 风笛传统，几段录制却不来自同一种场合。查 Irish Traditional Music Archive（ITMA）的具名记录，再把每只档案箱送到它实际录制的场合。</p></header>
+<section class="pp-case" aria-label="选择档案工单">
+ <div class="pp-tools" role="group" aria-label="工单"><button id="pp-guide" type="button" aria-pressed="true">01 · 引导档案</button><button id="pp-transfer" type="button" aria-pressed="false">02 · 新批档案</button></div>
+ <div><p class="pp-kicker" id="pp-case-code"></p><h2 id="pp-case-title"></h2><p id="pp-brief"></p></div>
+</section>
+<div class="pp-layout">
+<section class="pp-stage" aria-labelledby="pp-stage-title">
+ <div class="pp-bar"><h2 id="pp-stage-title">三维转运台 / DISPATCH</h2><span id="pp-stage-state"></span></div>
+ <canvas id="pp-canvas" aria-hidden="true"></canvas><p id="pp-fallback" class="pp-note" hidden>绘图不可用。选档案卡和右侧原生表单即可完成转运与验收。</p>
+ <div id="pp-crates" class="pp-crates" role="group" aria-label="档案箱"></div>
+ <p class="pp-note pp-legend">选中档案箱，再点击目的地台座，或直接把档案卡拖到台座。也可在表单更改场合。画面是档案模型，不是历史场馆复原。</p>
+</section>
+<section class="pp-console" aria-labelledby="pp-editor-title">
+ <p class="pp-kicker">MANIFEST / 出处工单</p><h2 id="pp-editor-title"></h2>
+ <p id="pp-credit" class="pp-note"></p>
+ <label for="pp-venue">这段录制来自哪个场合？<select id="pp-venue"></select></label>
+ <label for="pp-source">用哪份你已查阅的资料来证明？<select id="pp-source"></select></label>
+ <label for="pp-field">哪条证据真正指向这个录制场合？<select id="pp-field"></select></label>
+ <div class="pp-tools pp-actions"><button id="pp-submit" type="button" class="pp-primary">验收整批档案</button><button id="pp-reset" type="button">清空填写</button></div>
+ <p class="pp-note pp-live" id="pp-status" role="status"></p>
+</section>
+</div>
+<div class="pp-grid">
+<section class="pp-paper" aria-labelledby="pp-sources-title">
+ <h2 id="pp-sources-title">查阅原始档案依据</h2><div id="pp-plates" class="pp-tools" role="group" aria-label="打开档案依据"></div>
+ <p id="pp-intake"></p>
+ <div id="pp-dossier" hidden><p class="pp-kicker pp-type" id="pp-source-type"></p><h3 id="pp-source-title"></h3><p id="pp-source-notes"></p><p id="pp-rights"></p>
+  <p class="pp-links"><a id="pp-external">前往馆方资料</a><a id="pp-catalogue" hidden>查看原始编目条目</a></p>
+ </div>
+</section>
+<section class="pp-paper" aria-labelledby="pp-result-title"><h2 id="pp-result-title">转运回执</h2><p id="pp-result"></p><ul id="pp-issues"></ul></section>
+</div>
+<details class="pp-paper pp-notes"><summary>同一传统不等于同一场合；开放查看不等于再用许可</summary>
+ <p>这四项是具名记录，不是 uilleann 风笛实践的普遍样式。曲种是曲种，具体演出或记录是另一回事；网页策展或发布日期也不是录制日期。背景参见 <a href="https://ich.unesco.org/en/RL/uilleann-piping-01264">UNESCO · Uilleann piping</a>。它不能替代 ITMA 对这些记录的编目。</p>
+ <p>本游戏仅显示自写摘要、出处链接和虚拟档案箱。不托管、模仿、嵌入或播放来源的音视频，不使用来源图片。可在馆方资料页选择试看馆方发布的摘录。馆方得到在线呈现许可，不等于任何人都能下载、重发或把录音并入项目。</p>
+</details>
+</main>
+<noscript><p>这关需要 JavaScript 转运档案卡和核对出处。</p></noscript>
+</body></html>
