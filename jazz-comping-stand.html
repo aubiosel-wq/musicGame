@@ -17,14 +17,15 @@
 <div class="jc-mode" role="group" aria-label="练习场次"><button id="jc-guide" aria-pressed="true">01 · 导练</button><button id="jc-transfer" aria-pressed="false">02 · 独立换场</button></div>
 </header>
 <div class="jc-deck">
-<section class="jc-stage" aria-labelledby="jc-title">
+<section class="jc-stage" id="jc-stage" tabindex="-1" aria-labelledby="jc-title">
 <div class="jc-title"><div><div class="jc-label">灯光排练 / RUN SHEET</div><h2 id="jc-title"></h2></div><div id="jc-meter" class="jc-meter"></div></div>
 <div class="jc-nav">
-<button id="jc-prev" type="button">← 小节</button><span id="jc-bar"></span><button id="jc-next" type="button">小节 →</button>
+<button id="jc-prev" type="button" aria-disabled="true">← 小节</button><span id="jc-bar"></span><button id="jc-next" type="button" aria-disabled="false">小节 →</button>
 </div>
 <canvas id="jc-canvas" aria-label="三维伴奏台：点击上方时间轨选起音，点击下方半音垫修改正在编辑的和弦；键盘可用左右箭头定位，或使用下方原生控件" tabindex="0"></canvas>
 <p hidden id="jc-fallback">三维画面不可用。可用下列完整谱和原生写谱控件完成同一题。</p>
 <p id="jc-scene-caption">紫色轨段是独奏专用，金色是你写的钢琴。半音垫全亮只是可用按键，未标和弦答案。</p>
+<a class="jc-jump" href="#jc-edit">去编辑当前起音</a>
 </section>
 <section class="jc-score" aria-labelledby="jc-sheet-title">
 <div class="jc-label">固定主奏谱 / LEAD SHEET</div><h2 id="jc-sheet-title">和声与让位窗口</h2>
@@ -59,6 +60,7 @@
 <div class="jc-actions">
 <button id="jc-write" type="button" class="jc-green">写入这格</button><button id="jc-remove" type="button">清除这格</button><button id="jc-reset" type="button">清空草稿</button>
 </div>
+<a class="jc-jump" href="#jc-stage">返回伴奏台</a>
 <h3>钢琴已写的起音</h3><div id="jc-list"></div>
 </section>
 <section class="jc-panel" aria-labelledby="jc-hear-title">

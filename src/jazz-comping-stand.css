@@ -7,8 +7,9 @@ main{padding-bottom:6rem}
 a{color:var(--mint);text-underline-offset:.18em;overflow-wrap:anywhere}
 button,select{font:inherit;color:var(--ink);background:#202e3a;border:1px solid #5b7182;min-height:42px;border-radius:8px;padding:.45rem .7rem;max-width:100%;font-weight:630}
 button{cursor:pointer}
-button:hover:not(:disabled){background:#304650}
+button:hover:not(:disabled):not([aria-disabled="true"]){background:#304650}
 button:disabled{opacity:.56;cursor:default}
+.jc-nav button[aria-disabled="true"]{color:#bac6ce;background:#17222b;border-color:#5b7182;cursor:default}
 button[aria-pressed="true"],.jc-green{background:var(--mint);color:#132720;border-color:var(--mint)}
 button[aria-pressed="true"]:hover:not(:disabled),.jc-green:hover:not(:disabled){background:#b0f7d9}
 :focus-visible{outline:3px solid #ffce8f;outline-offset:3px}
@@ -53,10 +54,13 @@ canvas{display:block;width:100%;height:clamp(300px,73vw,434px);background:#0c111
 .jc-entries{margin:.25rem 0}
 .jc-entries li{margin:.24rem 0}
 .jc-entries button{margin-left:.42rem;padding:.26rem .45rem;font-size:.8rem}
-#jc-edit h3{margin:1rem 0 .3rem;font-size:1rem}
+#jc-stage,#jc-edit{scroll-margin-block-start:.75rem}
+.jc-jump{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:650}
+#jc-edit h3{margin:.55rem 0 .3rem;font-size:1rem}
 footer{margin-top:1.5rem;font-size:.88rem}
 .jc-transport{position:fixed;z-index:4;inset:auto max(8px,calc((100vw - 1160px)/2)) max(8px,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;gap:.6rem;border:1px solid #e2ac6f;background:#2a2526;padding:.45rem .55rem;border-radius:10px;box-shadow:0 5px 28px #0009}
 .jc-transport span{font:.7rem ui-monospace,monospace;color:#ffcd91}
 .jc-transport button{background:#fed69d;color:#332415}
+@media(forced-colors:active){.jc-nav button[aria-disabled="true"]{color:GrayText;border-color:GrayText}:focus-visible{outline-color:Highlight}}
 @media(max-width:740px){.jc-deck{grid-template-columns:minmax(0,1fr)}#jc-keys{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:500px){main,.jc-bar{width:calc(100% - 20px)}.jc-bar{font-size:.72rem}.jc-nav button{padding:.35rem .57rem}#jc-keys{grid-template-columns:repeat(6,minmax(0,1fr))}.jc-transport span{display:none}}

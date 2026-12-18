@@ -33,7 +33,8 @@ function renderScore(){
 function editing(){
  const brief=c(),st=s(),old=st.draft.find(e=>e.at===st.at),pb=baseTick(brief,st.at);
  $('bar').textContent='小节 '+(tickBar(brief,st.at)+1)+'/4 · 格 '+range(pb,pb+brief.beats*2);
- $('prev').disabled=pb===0;$('next').disabled=pb+brief.beats*2>=brief.end;
+ $('prev').setAttribute('aria-disabled',String(pb===0));
+ $('next').setAttribute('aria-disabled',String(pb+brief.beats*2>=brief.end));
  $('selection').textContent='起音格 '+st.at+' · '+locate(brief,st.at)+' · '+chordAt(brief,st.at).symbol;
  $('tick').value=String(st.at);$('len').value=String(st.len);$('bank').value=String(st.bank);
  for(const [midi,k] of buttons)k.setAttribute('aria-pressed',String(st.pitches.includes(midi)));
@@ -168,7 +169,11 @@ for(let p=LOW;p<=HIGH;p++){
 $('tick').addEventListener('change',e=>selectTick(Number(e.target.value)));
 $('len').addEventListener('change',e=>{s().len=Number(e.target.value);editing();});
 $('bank').addEventListener('change',e=>{s().bank=Number(e.target.value);editing();});
-$('prev').addEventListener('click',()=>sceneKey('PageUp'));$('next').addEventListener('click',()=>sceneKey('PageDown'));
+for(const [id,key] of [['prev','PageUp'],['next','PageDown']]){
+ const control=$(id);
+ // Keep the same control focused at the edge; the aria-disabled action is inert.
+ control.addEventListener('click',()=>{if(control.getAttribute('aria-disabled')==='false')sceneKey(key);});
+}
 $('write').addEventListener('click',()=>commit());$('remove').addEventListener('click',()=>commit(true));
 $('load').addEventListener('click',()=>{
  if(current!=='guide')return;
