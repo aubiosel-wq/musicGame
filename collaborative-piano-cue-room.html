@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263843">
+<title>合作钢琴接句台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/collaborative-piano-cue-room.css">
+<script type="module" src="./src/collaborative-piano-cue-room-game.js"></script>
+</head><body>
+<a class="cpc-skip" href="#cpc-stage">跳到接句台</a>
+<header class="cpc-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#collaborative-piano-cue-room">返回学院图谱</a></header>
+<main>
+<header class="cpc-hero">
+ <p class="cpc-kicker">VOICE &amp; PIANO / TWO FIXED TAKES</p><h1>合作钢琴接句台</h1>
+ <p>把同一份钢琴接法放进两条固定的合成歌唱声部。先接回唱句，再让钢琴持续跨过拾音，最后共同收口。歌唱声部不会被钢琴触发或改写。</p>
+ <div class="cpc-actions" aria-label="选择原创短句" role="group">
+  <button type="button" id="cpc-guide" aria-pressed="true">双轨导练</button>
+  <button type="button" id="cpc-transfer" aria-pressed="false" disabled>独立换谱</button>
+ </div>
+</header>
+<div class="cpc-dock" role="group" aria-label="钢琴草稿与实际试听">
+ <div class="cpc-operands">
+  <label>接句任务<select id="cpc-panel" autocomplete="off"><option value="return">接回唱句</option><option value="carry">跨过拾音</option><option value="close">共同收口</option></select></label>
+  <label>编辑位置<select id="cpc-edge" autocomplete="off"><option value="start">起音</option><option value="end">收键</option><option value="pitch">和声音</option></select></label>
+ </div>
+ <div class="cpc-values">
+  <label>原谱锚点<select id="cpc-anchor" autocomplete="off"><option value="">选择锚点</option></select></label>
+  <label>相对毫秒<select id="cpc-offset" autocomplete="off"><option value="">选择偏移</option></select></label>
+  <label>和声音槽<select id="cpc-pitch-slot" autocomplete="off"><option value="0">上方音 1</option><option value="1">上方音 2</option></select></label>
+  <label>钢琴音高<select id="cpc-pitch" autocomplete="off"><option value="">选择音高</option></select></label>
+ </div>
+ <div class="cpc-live-controls">
+  <button type="button" id="cpc-commit" class="cpc-primary">写入</button>
+  <select id="cpc-take" aria-label="固定合成版本" autocomplete="off"><option value="a">A 版</option><option value="b">B 版</option></select>
+  <select id="cpc-part" aria-label="试听声部" autocomplete="off"><option value="mix">合听</option><option value="voice">唱线</option><option value="piano">钢琴</option></select>
+  <button type="button" id="cpc-play">试听</button><button type="button" id="cpc-stop" disabled>停止</button>
+ </div>
+ <p id="cpc-selection" class="cpc-preview cpc-selected-readout" aria-live="polite"></p>
+ <p id="cpc-preview" class="cpc-preview" role="status"></p>
+</div>
+<div class="cpc-layout">
+<section id="cpc-stage" class="cpc-card cpc-stage-card" aria-labelledby="cpc-stage-title">
+ <p class="cpc-kicker">01 / ANCHORS ON THE PRINTED SCORE</p><h2 id="cpc-stage-title">双谱架与琴键</h2>
+ <p id="cpc-stage-key" class="cpc-small">上方是固定的原谱，下方是自己的钢琴接法。时间轴标原谱格；加减毫秒是相对所选锚点的量，不是 A 版或 B 版的绝对秒数。</p>
+ <canvas id="cpc-canvas" tabindex="0" aria-label="在同一原谱时轴选择钢琴接句任务、起音或收键锚点，或选和声音槽。舞台只选择，写入才改草稿。" aria-describedby="cpc-stage-key cpc-keys"></canvas>
+ <p id="cpc-fallback" hidden>立体谱台不可用。上方原生控件仍可完成全部选择、写入和试听。</p>
+ <p id="cpc-keys" class="cpc-small">聚焦舞台：1 选任务、2 选编辑位置、3 选锚点或音槽；左右键浏览。Page Up／Down 翻锚点页。回车只选择，上方「写入」才更改草稿。</p>
+ <div class="cpc-actions"><label class="cpc-mute"><input id="cpc-muted" type="checkbox">静音</label><button id="cpc-reset" type="button">还原空草稿</button></div>
+ <p id="cpc-audio" class="cpc-status" role="status">主动选择试听前没有声音。</p>
+</section>
+<section class="cpc-card cpc-score-card" aria-labelledby="cpc-title">
+ <p class="cpc-kicker">02 / ONE UNCHANGED SCORE</p><h2 id="cpc-title">固定原谱</h2><p id="cpc-brief"></p>
+ <div id="cpc-score" class="cpc-paper" role="img" aria-label="合成歌唱声部的固定原谱音高和时格"></div>
+ <p class="cpc-small">音头标原谱音高，下方长度标原谱时格；不是录音测量。</p>
+ <details><summary>按时格读原谱</summary><ol id="cpc-score-text"></ol></details>
+ <a class="cpc-link" href="#cpc-stage">到双谱架</a>
+</section>
+<section class="cpc-card cpc-trace-card" aria-labelledby="cpc-draft-title">
+ <p class="cpc-kicker">03 / REHEARSE TWO TAKES</p><h2 id="cpc-draft-title">检查同一份钢琴草稿</h2>
+ <p>起音、持续和收键是不同的证据。切换版本并不试听，也不替你移动相对偏移。练习不会改写原唱线。</p>
+ <ul id="cpc-panels" class="cpc-rows" aria-label="任务及当前钢琴接法"></ul>
+ <button type="button" id="cpc-evidence-toggle" aria-controls="cpc-evidence-panel" aria-expanded="false">展开两版时点证据</button>
+ <div id="cpc-evidence-panel" class="cpc-evidence" hidden><p>主动查看合成版本实际时点可作数字对照，并不验证听辨。</p><ul id="cpc-evidence-data"></ul></div>
+ <div class="cpc-actions"><button type="button" id="cpc-check" class="cpc-primary">检查同一接法的两版结果</button></div>
+ <p id="cpc-result" class="cpc-status" role="status"></p><ul id="cpc-errors"></ul>
+</section>
+</div>
+<footer>两版都是原创固定合成声部，不是真人录音、不模拟真实排练回应，也不认证合作钢琴或声乐演出能力。</footer>
+</main></body></html>
