@@ -1,0 +1,15 @@
+.te{color-scheme:dark;margin:0;padding:clamp(12px,2.4vw,34px);color:#f6eddd;background:radial-gradient(ellipse at top,#42536b,#1b2738 68%);min-height:100svh}
+.te main,.te header{width:min(100%,1250px);margin-inline:auto}.te header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:9px 12px;border:1px solid #7c8a9d;border-radius:9px}
+.te header a{color:#f9dda6;text-decoration:underline;text-underline-offset:.2em}.te header span,.te-kicker{color:#f8d5a1;font:700 .74rem/1.4 var(--mono,monospace);letter-spacing:.14em}
+.te-skip{position:absolute;top:0;left:0;translate:0 -130%;padding:10px;background:#304765;z-index:5}.te-skip:focus{translate:0}
+.te [hidden]{display:none!important}.te :focus-visible{outline:2px solid #fff2bb;outline-offset:3px}
+.te-intro{padding-block:20px 14px}.te h1{font-size:clamp(27px,5vw,54px);line-height:1.13;margin-block:3px 6px}
+.te p{line-height:1.53;color:#e0e7ec}.te .te-kicker{color:#f6d496}
+.te-layout{display:grid;gap:12px}.te-panel{min-width:0;display:grid;align-content:start;gap:8px;padding:clamp(8px,1.8vw,17px);border:1px solid #758aa0;border-radius:12px;background:linear-gradient(153deg,#374862,#27384d);overflow-wrap:anywhere}
+.te-panel h2{font-size:clamp(16px,2vw,25px)}.te canvas{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:8px;background:#21364b;min-height:166px;touch-action:manipulation}
+.te canvas[data-te-renderer=unavailable]{display:none}.te-fields,.te-actions{display:flex;flex-wrap:wrap;gap:7px}.te-fields label:not(.te-tie){display:grid;flex:1 1 130px;min-width:0;gap:5px}
+.te button,.te select{color:#f5efe4;border:1px solid #9ab0bf;border-radius:7px;background:#203b54;padding:5px 8px;min-height:44px;font:inherit;max-width:100%;min-width:0}
+.te button:disabled{opacity:.65}.te button:not(:disabled){cursor:pointer}.te-tie{display:flex;min-height:44px;align-items:center;gap:5px;width:100%}
+.te button#te-submit{background:#e9c88f;color:#263246}#te-result[data-state=pass]{color:#bef1d1}#te-result[data-state=retry]{color:#ffdaa9}
+#te-score svg{width:100%;display:block;border-radius:7px;background:#efeddd;color:#1c3445}
+@media(min-width:900px){.te-layout{grid-template-columns:minmax(0,1.66fr) minmax(0,1fr)}}

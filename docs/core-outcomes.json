@@ -1728,16 +1728,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "对跨弱拍长音使用恰当连音与标准拍内记谱。",
-      "mechanism": "移动音符，观察它如何在两个拍点连结。",
-      "status": "demo",
+      "mechanism": "在 3D 谱带放置时值及连音，比较未拆、拆而未连和正确写法，独立关换拍号。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#studio/finale",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "tie-engraving",
+        "entry": "tie-engraving.html"
       },
       "evidence": {
-        "criterion": "既有自动连结展示，不是玩家独立写谱评分。",
-        "sourceFile": "src/score-notation.js",
+        "criterion": "在指定拍组规范下，分别核对总时值、分割与连音；独立题以复合拍跨小节。",
+        "unit": {
+          "file": "test/tie-engraving.test.js",
+          "testName": "a weak attack exposes the assigned middle beat or barline and not a spurious reattack"
+        },
+        "browser": {
+          "file": "qa/tie-engraving.cjs",
+          "probe": "heldOutCrossBarOneAttack:true"
+        },
         "external": null
       }
     },

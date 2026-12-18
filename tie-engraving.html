@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#283447"><title>延音制谱台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/tie-engraving.css"><script type="module" src="/src/tie-engraving-game.js"></script></head>
+<body class="te"><a class="te-skip" href="#te-controls">跳过台架</a>
+<header><a href="/learning-atlas.html">← 学院图谱</a><span>OVERTONE · THE ENGRAVING LOOM</span></header>
+<main><section class="te-intro"><p class="te-kicker">SUSTAIN · ENGRAVING</p><h1>延音制谱台</h1>
+<p>相同的声音不一定是合适的谱面。把一段不重起的长音写成读者能看清拍组的符号，只有跨接的同音才不再起音。</p></section>
+<div class="te-layout"><section class="te-panel" aria-labelledby="te-title"><h2 id="te-title"></h2><p id="te-dispatch"></p>
+<canvas id="te-canvas" aria-hidden="true"></canvas><p id="te-fallback" hidden>无法绘制空间制谱台；下面可直接编辑各格并查看谱面。</p>
+<div id="te-score" aria-label="你的记谱谱面"></div>
+</section><section class="te-panel" id="te-controls" aria-labelledby="te-control-title">
+<h2 id="te-control-title">符号与跨接</h2><p>一个格等于一个八分音符。本工单要求保留标出的拍界；不把这条练习规则推广到一切作品。</p>
+<div class="te-fields"><label>起音格 <select id="te-slot"></select></label><label>长度 <select id="te-length">
+<option value="1">八分音符 · 1 格</option><option value="2">四分音符 · 2 格</option><option value="3">附点四分音符 · 3 格</option><option value="4">二分音符 · 4 格</option></select></label>
+<label class="te-tie"><input id="te-tie" type="checkbox"> 连到下一个同音符</label></div>
+<div class="te-actions"><button type="button" id="te-write">写入 / 替换</button><button type="button" id="te-remove">删除此格</button></div>
+<div class="te-actions"><button type="button" id="te-reference">听目标长音</button><button type="button" id="te-play">听草稿</button><button type="button" id="te-stop">停止</button></div>
+<p id="te-audio" role="status"></p>
+<div class="te-actions"><button type="button" id="te-submit">检查谱面</button><button type="button" id="te-transfer" disabled>独立迁移单</button></div>
+<p id="te-result" role="status"></p>
+</section></div></main></body></html>

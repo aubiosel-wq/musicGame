@@ -220,6 +220,10 @@ Choose **作品技法观测厅**. Mark both audible technique and exact score lo
 
 Choose **风笛档案转运厅**. Route four named uilleann piping recordings by original event context and attach the supporting archive proof.
 
+## 3D Tie Engraving
+
+Choose **延音制谱台**. Engrave one continuous note under two different beat-grouping rules and hear the effect of a missing tie.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
