@@ -188,8 +188,8 @@
         {
           "id": "S03.quartet-notation",
           "outcome": "写室内乐分谱与演奏符号",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "quartet-expression-room",
           "acceptance": "同一排练台修订四个独立谱部，试听实际不同的起音／延音并导出规范分谱。",
           "notEvidence": "合成器差异是助练，不代表弦乐技法或真人演奏结果。"
         },

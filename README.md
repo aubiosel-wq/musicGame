@@ -320,6 +320,10 @@ Choose **录音交付调度台**. Plan a virtual recording handoff with resource
 
 Open **Local Save** from the Academy or the Atlas local-record settings to copy supported browser progress and drafts privately. Export first, close other Academy tabs, and preview destination replacement. Browser state does not travel with GitHub code. The tool does not transfer device calibration, showcase session tokens, recordings, or unsaved room work.
 
+## 3D Quartet Expression Room
+
+Choose **弦乐四重奏记谱台**. Notate articulations in two original quartets and export the four parts as MusicXML. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
