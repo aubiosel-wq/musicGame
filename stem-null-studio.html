@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172024"><meta name="description" content="同一画轨上的分轨、偏移、极性及电平复核，导出实际逐采样核对的 WAV。">
+<title>合轨验收舱 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/stem-null-studio.css"><script type="module" src="./src/stem-null-studio-game.js"></script>
+</head>
+<body class="sn-page"><a class="sn-skip" href="#sn-main">跳到合轨验收舱</a>
+<header class="sn-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>SOUND FOR PICTURE / S06</span></header>
+<main class="sn-main" id="sn-main">
+<header class="sn-hero"><p class="sn-kicker">DUB STAGE / 分轨重建</p><h1>合轨验收舱</h1><p>画面已锁。把素材盒接到正确轨道，校对起点、极性与电平。合起来对还不够：每条交付轨也必须单独对。</p></header>
+<div class="sn-tabs" role="group" aria-label="原始镜头试题">
+<button type="button" data-case="guide" aria-pressed="true">01 琥珀舱 · 引导</button><button type="button" data-case="transfer" aria-pressed="false" disabled>02 穿梭舱 · 独立迁移</button></div>
+<div class="sn-grid">
+<section class="sn-stage" aria-labelledby="sn-stage-title">
+<header class="sn-bar"><div><p class="sn-kicker" id="sn-code"></p><h2 id="sn-stage-title"></h2></div><span>24 帧/s · 2,000 样本/帧</span></header>
+<canvas id="sn-scene" aria-hidden="true"></canvas><p id="sn-fallback" hidden class="sn-small">画布不可用。下方镜头、分轨控件与听音可完成全程。</p>
+<div class="sn-layer">
+ <label for="sn-focus">画面定位<select id="sn-focus"></select></label>
+ <div class="sn-buttons"><button id="sn-reference" type="button">听参考</button><button id="sn-candidate" type="button">听重建</button>
+ <button id="sn-difference" type="button">听带符号差轨</button><button id="sn-stop" type="button">停止</button></div>
+ <p id="sn-now" class="sn-small" role="status">试听不会自动开始。</p>
+</div>
+</section>
+<section class="sn-console" aria-labelledby="sn-io">
+<p class="sn-kicker">PATCH BAY / 素材与角色</p><h2 id="sn-io">接线、对齐、比对</h2>
+<p class="sn-small">画布里先点素材盒再点轨道插座，或用下方选择框。用 ±1 帧按钮快速推移，直接编辑有正负号的样本数，或用 ±1 样本精调。</p>
+<div id="sn-routing"></div>
+<p class="sn-small" id="sn-route-status" role="status"></p>
+</section>
+</div>
+<div class="sn-grid sn-lower">
+<section class="sn-card" aria-labelledby="sn-check-title">
+<p class="sn-kicker">NULL TEST / 压住静场</p><h2 id="sn-check-title">验收不只听总轨</h2>
+<p id="sn-guard-note"></p>
+<div class="sn-buttons"><button id="sn-cancel-demo" type="button" aria-pressed="false">检看反极性抵消反例</button><button id="sn-demo-solo" type="button" hidden>听反例的单轨</button><button id="sn-demo-master" type="button" hidden>听抵消后的总轨</button></div>
+<p id="sn-demo-result" class="sn-small" hidden></p>
+<div class="sn-buttons"><button id="sn-check" type="button" class="sn-primary">验收与封存本地 WAV</button></div>
+<p id="sn-verdict" data-state="ready" role="status"></p><ul id="sn-audit"></ul>
+</section>
+<section class="sn-card" aria-labelledby="sn-files-title">
+<p class="sn-kicker">LOCAL DELIVERABLES / 本地交付</p><h2 id="sn-files-title">已核对的文件</h2>
+<p id="sn-file-note" class="sn-small">对每条 WAV 复读采样和时间轴，通过后才可下载。改动接线会令本交付失效。</p>
+<div id="sn-file-list"></div>
+</section>
+</div>
+<details class="sn-card sn-source"><summary>课程背景、原始素材与技术界限</summary>
+<p><a href="https://college.berklee.edu/courses/mp-321" rel="noopener noreferrer">伯克利音乐学院 MP-321</a> 的官方说明涉及声画同步、背景、拟音与给画面添加音乐。本关借用该宽泛方向，不是课程替代或行业资格标准。</p>
+<p>画面、配乐、动作拟音及环境纹理均为本项目原创教学素材。两段画面固定为 24 帧/秒；项目本地交付以 48 kHz 单声道 PCM16 为固定条件。不读麦克风，不导入用户文件，不上传或发布。原始样本是在可整除的格上构造的，×½ 仍为整数；文件不会自动增益、抖动或限幅。越界或量化不合法不可能通过。试听为设备保留音量余量，不会变更文件。</p></details>
+</main><noscript>合轨验收需要 JavaScript 操作本地声音与逐样本复核。</noscript></body></html>
