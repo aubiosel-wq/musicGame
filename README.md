@@ -108,6 +108,10 @@ Choose **教学排练室**. Observe a fictional learner, design a rehearsal inte
 
 Choose **双声部听写室** and reconstruct the upper and lower voices on separate timelines. Guided mode can isolate a voice; independent transfer presents only the complete unmarked mix. Pitch, onset and duration are scored separately for both parts, with the first attempt distinguished from later review.
 
+## Undergraduate evidence baseline
+
+See [the versioned core outcomes](docs/core-outcomes.md). Run `node qa/core-outcomes.cjs --scope OVT-CORE-2026.12-v1` to reproduce the evidence count for this specific scope. The result separates automated software assessment, practice, demonstrations and gaps. It does not include specialist tracks or replace physical/educator acceptance.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

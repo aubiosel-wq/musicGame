@@ -1,0 +1,2059 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "id": "OVT-CORE-2026.12-v1",
+    "version": "1.0.0",
+    "frozenAt": "2026-12-18",
+    "type": "product-game-assessable-core",
+    "title": "Overtone · 三校对照下的可游戏化共修原子成果 v1",
+    "sourceModel": "Juilliard 公布课堂领域/BM 介绍；Berklee 本科 BM 核心网页；东京艺大 2026 入学便览及院系政策。工作选集，不是三校交集、三校并集或学位等价。",
+    "evidenceCheckpoint": "M01–M22 registered field-studies manifest, named source tests and QA fixtures at the M23 reference freeze; no live learner or site-wide physical-device evidence.",
+    "fixedOutcomeCount": 72,
+    "countRule": "在同一 scope 的 72 个稳定 ID 中，状态为 software-assessed 或 physical-or-expert-checked 的不重复项计入软件分子。练习、展示、缺口、专业、实技都不计入。"
+  },
+  "statusOrder": [
+    "not-present",
+    "demo",
+    "practice",
+    "software-assessed",
+    "physical-or-expert-checked"
+  ],
+  "statusDefinitions": {
+    "not-present": "本范围没有符合成果的当前已登记活动；实施提案或未注册候选不是覆盖。",
+    "demo": "展示或可试听，不要求玩家完成并提交此项独立操作。",
+    "practice": "可操练或固定例可评分，但无此范围要求的独立软件验收组合。",
+    "software-assessed": "已登记 3D 路由，有与本成果相连的独立变体判分与命名测试；浏览器探针验证功能，非真人测量。",
+    "physical-or-expert-checked": "在软件验收之外，有真实设备、人类学习或相应专家审阅的有范围原始报告；不得用合成夹具替代。"
+  },
+  "domains": {
+    "C01": "节拍、细分与复节奏",
+    "C02": "听觉、听写与内听任务",
+    "C03": "读谱、视奏与功能键盘",
+    "C04": "和声、声部进行与对位",
+    "C05": "曲式、分析与史料",
+    "C06": "编曲、配器与模拟排练",
+    "C07": "即兴、作曲与记谱",
+    "C08": "技术、声学与数字制作",
+    "C09": "世界音乐、研究、伦理与安全"
+  },
+  "officialSources": {
+    "J-ET": {
+      "institution": "The Juilliard School",
+      "courseOrSection": "Classroom Departments / Ear Training",
+      "url": "https://www.juilliard.edu/music/classroom-departments",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "J-KB": {
+      "institution": "The Juilliard School",
+      "courseOrSection": "Classroom Departments / Secondary Piano and Keyboard Skills",
+      "url": "https://www.juilliard.edu/music/classroom-departments",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "J-TH": {
+      "institution": "The Juilliard School",
+      "courseOrSection": "Classroom Departments / Music Theory and Analysis",
+      "url": "https://www.juilliard.edu/music/classroom-departments",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "J-HI": {
+      "institution": "The Juilliard School",
+      "courseOrSection": "Classroom Departments / Music History, MHMUS 111, 211, 311",
+      "url": "https://www.juilliard.edu/music/classroom-departments",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "J-BM": {
+      "institution": "The Juilliard School",
+      "courseOrSection": "College / Composition / Bachelor of Music",
+      "url": "https://www.juilliard.edu/arm/music/college/composition/bachelor-music",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-ET": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Ear Training Core / BM and Professional Diploma",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/ear-training-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-CO": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Conducting Core / COND-211 or COND-216; major-specific exceptions",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/conducting-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-PE": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Performance Core",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/performance-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-AR": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Arranging Core",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/arranging-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-HA": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Harmony Core",
+      "url": "https://college.berklee.edu/academics/academic-divisions/professional-writing-and-music-technology-division/harmony-and-jazz-composition/harmony-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-TH": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Tonal Harmony and Counterpoint Core / incl. CM-211",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/tonal-harmony-and-counterpoint-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "B-TEC": {
+      "institution": "Berklee College of Music",
+      "courseOrSection": "Music Technology Core / MTEC-111",
+      "url": "https://college.berklee.edu/academics/undergraduate/core-music-curriculum/music-technology-core",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-SOL": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "2026 音楽学部履修便覧 §4-4 ソルフェージュ（印刷 p.8）",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf",
+      "publishedCohort": 2026,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-HAR": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "2026 音楽学部履修便覧 §4-5 和声（印刷 p.9）",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf",
+      "publishedCohort": 2026,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-ENS": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "2026 音楽学部履修便覧 §4-1–4-3 管弦楽、吹奏楽、室内楽（印刷 pp.6–7）",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf",
+      "publishedCohort": 2026,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-HLT": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "2026 音楽学部履修便覧 §5-3 保健体育（印刷 p.16）；听力安全为产品推导",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf",
+      "publishedCohort": 2026,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-MUS": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "楽理科 / 学部の紹介・履修概要",
+      "url": "https://musicology.geidai.ac.jp/wp/about/undergraduate/",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "G-POL": {
+      "institution": "Tokyo University of the Arts",
+      "courseOrSection": "Faculty of Music / Curriculum Policy; program-specific creative and environmental work",
+      "url": "https://www.geidai.ac.jp/english/music/m_curriculum_policy",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "official-curriculum"
+    },
+    "X-SON": {
+      "institution": "Smithsonian Folkways",
+      "courseOrSection": "Son teaching guide / song and pattern source (not a college requirement)",
+      "url": "https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf#page=14",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "activity-source"
+    },
+    "X-RAC": {
+      "institution": "Dimîtăr Dojčinov / Jaap Leegwater",
+      "courseOrSection": "Răcenica na Horo dance chart, named pattern source (not a college requirement)",
+      "url": "https://socalfolkdance.org/dances/R/Rucenica_na_Horo_C_Bulgarian.pdf#page=1",
+      "publishedCohort": null,
+      "snapshot": "2026-12-18",
+      "kind": "activity-source"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "C01.01",
+      "domain": "C01",
+      "sourceIds": [
+        "J-ET",
+        "B-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在同一周期分别击出 3:2 的两个等间距声部。",
+      "mechanism": "在分座打击乐舞台分别触发两条节奏轨。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "concert-hall",
+        "entry": "concert-hall.html"
+      },
+      "evidence": {
+        "criterion": "评分分别核对 A/B、重复和同步会合；不评演奏姿势。",
+        "unit": {
+          "file": "test/concert-hall.test.js",
+          "testName": "3:2 grade requires both hands to meet, in addition to independent timing and counting duplicates"
+        },
+        "browser": {
+          "file": "qa/concert-hall-poly.cjs",
+          "probe": "合拍 2\\/2"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C01.02",
+      "domain": "C01",
+      "sourceIds": [
+        "J-ET",
+        "B-CO"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "听过预备小节后，在新的 7/8 分组强位入拍。",
+      "mechanism": "根据换位乐手与共享拍钟，在无高亮模式入拍。",
+      "status": "practice",
+      "route": {
+        "kind": "field-study",
+        "id": "concert-hall",
+        "entry": "concert-hall.html"
+      },
+      "evidence": {
+        "criterion": "有换组与速度的数字评分及单测；当前仓内浏览器烟测只打开 7/8 界面，未独立执行 7/8 迁移，不计软件分子。",
+        "sourceFile": "src/concert-hall-game.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.03",
+      "domain": "C01",
+      "sourceIds": [
+        "B-ET",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "把指定拍组写成等时的四拍循环。",
+      "mechanism": "四拍跑道各有节拍坐标，提交脉冲位置。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#rhythm",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "既有节奏工作台练拍点；未取得独立转移验收。",
+        "sourceFile": "src/rhythm.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.04",
+      "domain": "C01",
+      "sourceIds": [
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在一小节 6/8 中点出两个附点四分音符级的主拍。",
+      "mechanism": "用双轨显示主拍与三等分；去掉提示再入拍。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/time/conduct-six",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "原研修关固定入拍，未列作新版 3D 迁移。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.05",
+      "domain": "C01",
+      "sourceIds": [
+        "J-ET",
+        "B-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在保持基本拍的前提下重建给定切分起音。",
+      "mechanism": "在步进台中让弱拍轨与地板脉冲相对照。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "既有循环工具可试拍；没有专门的盲听重建与切分评分流程。",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.06",
+      "domain": "C01",
+      "sourceIds": [
+        "B-ET",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按所给速度写出近似 2:1 的 swing 八分起音，而不改变小节总长。",
+      "mechanism": "听直八与摆动的路轨间距，再放置两次起音。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/time/swing",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "固定节奏格；真实风格随速度和表演变化。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.07",
+      "domain": "C01",
+      "sourceIds": [
+        "J-ET",
+        "B-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在给定的 5/8 替换分组切换后维持主拍入拍。",
+      "mechanism": "按 2+3 或 3+2 重铺短道并跟随新节拍。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "现有 7/8 不代替 5/8。",
+        "external": null
+      }
+    },
+    {
+      "id": "C01.08",
+      "domain": "C01",
+      "sourceIds": [
+        "B-CO",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "随连续速度变化保持长句入口关系。",
+      "mechanism": "随虚拟指挥渐快/渐慢后重返基准拍速。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "定速迁移与跟拍诊断不等于持续变速。",
+        "external": null
+      }
+    },
+    {
+      "id": "C02.01",
+      "domain": "C02",
+      "sourceIds": [
+        "J-ET",
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "听后独立写出未显示的单声部音高序列。",
+      "mechanism": "按回听在空间音高轨放置音符。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "ear-observatory",
+        "entry": "ear-observatory.html"
+      },
+      "evidence": {
+        "criterion": "同一评估有分别报告的音高指标；非听唱录音。",
+        "unit": {
+          "file": "test/ear-observatory.test.js",
+          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+        },
+        "browser": {
+          "file": "qa/ear-observatory.cjs",
+          "probe": "transferExactSubmissionAndNext"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C02.02",
+      "domain": "C02",
+      "sourceIds": [
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "听后为指定单声部写出音符时值。",
+      "mechanism": "调节空间音符的物理长度，按谱听其持续。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "ear-observatory",
+        "entry": "ear-observatory.html"
+      },
+      "evidence": {
+        "criterion": "独立时值错误与错音分列。",
+        "unit": {
+          "file": "test/ear-observatory.test.js",
+          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+        },
+        "browser": {
+          "file": "qa/ear-observatory.cjs",
+          "probe": "transferExactSubmissionAndNext"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C02.03",
+      "domain": "C02",
+      "sourceIds": [
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "听后定位单声部各音的相对起音。",
+      "mechanism": "在留给输入的时间坐标处发声而非勾选答案。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "ear-observatory",
+        "entry": "ear-observatory.html"
+      },
+      "evidence": {
+        "criterion": "软件计分区分错起音；纯视觉不泄漏原序列。",
+        "unit": {
+          "file": "test/ear-observatory.test.js",
+          "testName": "grading distinguishes incorrect pitch and length from misplaced onset and extra notes"
+        },
+        "browser": {
+          "file": "qa/ear-observatory.cjs",
+          "probe": "transferExactSubmissionAndNext"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C02.04",
+      "domain": "C02",
+      "sourceIds": [
+        "J-ET",
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "从双声部全奏中独立听写低声部音高。",
+      "mechanism": "听同音色织体后在低空间轨输入并合奏核对。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "inner-voice-chamber",
+        "entry": "inner-voice-chamber.html"
+      },
+      "evidence": {
+        "criterion": "单高线正确不能遮蔽低线错音；独立高低声部判分，不属于双手视奏。",
+        "unit": {
+          "file": "test/inner-voice-chamber.test.js",
+          "testName": "correct high line cannot hide a lower-line missing entrance, wrong pitch, or wrong duration"
+        },
+        "browser": {
+          "file": "qa/inner-voice-chamber.cjs",
+          "probe": "transferFirstAttemptAndReview"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C02.05",
+      "domain": "C02",
+      "sourceIds": [
+        "J-ET",
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在两个独立时间轨听写双声部的起音。",
+      "mechanism": "按所听把高低声部各自放到空间时间格。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "inner-voice-chamber",
+        "entry": "inner-voice-chamber.html"
+      },
+      "evidence": {
+        "criterion": "新调和速度银行；显示高低声部各自起音证据。",
+        "unit": {
+          "file": "test/inner-voice-chamber.test.js",
+          "testName": "correct high line cannot hide a lower-line missing entrance, wrong pitch, or wrong duration"
+        },
+        "browser": {
+          "file": "qa/inner-voice-chamber.cjs",
+          "probe": "twoSpatialEditableStrata"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C02.06",
+      "domain": "C02",
+      "sourceIds": [
+        "J-ET",
+        "B-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "听辨不同起始音高下的旋律轮廓是否相同。",
+      "mechanism": "ABX 控制台只显示播放状态，提交 A 或 B。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/ear/contour",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "固定示例可练；不当成开放性听写。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C02.07",
+      "domain": "C02",
+      "sourceIds": [
+        "B-ET",
+        "J-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "凭听觉识别三和弦的调式或品质。",
+      "mechanism": "从未知和弦回声标出品质，不用视觉形状。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#ear",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "既有和弦类别活动；缺本 scope 的独立双路径验收。",
+        "sourceFile": "src/ear.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C02.08",
+      "domain": "C02",
+      "sourceIds": [
+        "B-ET",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在参考音后完成一段静默续听，再给出缺失音高。",
+      "mechanism": "让声源暂时退出，由玩家输入其内听假设再回声比对。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "只能判断任务输出，不能直接测量主观内听过程。",
+        "external": null
+      }
+    },
+    {
+      "id": "C03.01",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-PE",
+        "G-SOL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按陌生高低音谱表输入一段单声部的正确音高顺序。",
+      "mechanism": "直接点按 3D 琴键，或用等价键盘。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "score-pavilion",
+        "entry": "score-pavilion.html"
+      },
+      "evidence": {
+        "criterion": "独立音高计数；不等于双手钢琴技巧。",
+        "unit": {
+          "file": "test/score-pavilion.test.js",
+          "testName": "pitch-order credit survives a performance at the wrong speed"
+        },
+        "browser": {
+          "file": "qa/score-pavilion.cjs",
+          "probe": "音高 8\\/8 · 相对节奏 7\\/7"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C03.02",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按陌生谱例输入各起音的相对间隔。",
+      "mechanism": "随长短音符或休止弹奏；首音锚定。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "score-pavilion",
+        "entry": "score-pavilion.html"
+      },
+      "evidence": {
+        "criterion": "相对节奏与音高分别回报；设备绝对时延未校验。",
+        "unit": {
+          "file": "test/score-pavilion.test.js",
+          "testName": "relative-onset grading anchors the first note, does not grade start delay"
+        },
+        "browser": {
+          "file": "qa/score-pavilion.cjs",
+          "probe": "音高 8\\/8 · 相对节奏 7\\/7"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C03.03",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-AR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "将陌生 B♭ 单簧管写谱映射到正确实际音高。",
+      "mechanism": "在单簧管席写谱，再独听实际发声核对。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "transposition-theatre",
+        "entry": "transposition-theatre.html"
+      },
+      "evidence": {
+        "criterion": "笔记检查大二度差并可浏览器回放；不考吹奏。",
+        "unit": {
+          "file": "test/transposition-theatre.test.js",
+          "testName": "clarinet and horn sound a major second and perfect fifth below treble written pitch"
+        },
+        "browser": {
+          "file": "qa/transposition-theatre.cjs",
+          "probe": "correctTransferAndNext"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C03.04",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-AR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "将陌生 F 圆号写谱映射到正确实际音高。",
+      "mechanism": "在圆号独奏席填音、试听对比真实合成频率。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "transposition-theatre",
+        "entry": "transposition-theatre.html"
+      },
+      "evidence": {
+        "criterion": "纯五度向下；不考真实音色与乐器技巧。",
+        "unit": {
+          "file": "test/transposition-theatre.test.js",
+          "testName": "clarinet and horn sound a major second and perfect fifth below treble written pitch"
+        },
+        "browser": {
+          "file": "qa/transposition-theatre.cjs",
+          "probe": "correctTransferAndNext"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C03.05",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-AR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按题意为移调分谱选择与当前调性相符的等音拼写。",
+      "mechanism": "把谱字放入同音发声的两类记谱席并反馈。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "移调剧场容许等音以考实际音高，不能反推拼写验收。",
+        "external": null
+      }
+    },
+    {
+      "id": "C03.06",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-HA"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "将给定和弦功能配成可用的键盘低音伴奏。",
+      "mechanism": "工作台实时试听左手织体和弦功能。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "钢琴伴奏未有独立评分。",
+        "external": null
+      }
+    },
+    {
+      "id": "C03.07",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "保持左手节奏时独立读奏右手未知节奏。",
+      "mechanism": "独立声部输入与手部通道，隔离并合奏。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "现有单声部视奏与双声部听写均不代替双手读奏。",
+        "external": null
+      }
+    },
+    {
+      "id": "C03.08",
+      "domain": "C03",
+      "sourceIds": [
+        "J-KB",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "从短总谱中定位指定乐器的下一次入口。",
+      "mechanism": "翻阅多个立体谱架，选择实际到位的小节和声部。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "实际全谱阅读暂未具备。",
+        "external": null
+      }
+    },
+    {
+      "id": "C04.01",
+      "domain": "C04",
+      "sourceIds": [
+        "J-TH",
+        "B-TH",
+        "G-HAR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "把给定属七和弦的导音上行半音解决。",
+      "mechanism": "可听四声部路径中选择目标音高。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "harmony-forge",
+        "entry": "harmony-forge.html"
+      },
+      "evidence": {
+        "criterion": "C/G 调分别作答，检查导音解析。",
+        "unit": {
+          "file": "test/harmony-forge.test.js",
+          "testName": "guidance identifies independently unresolved leading tone and chordal seventh"
+        },
+        "browser": {
+          "file": "qa/harmony-forge.cjs",
+          "probe": "transferContraryPassed"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C04.02",
+      "domain": "C04",
+      "sourceIds": [
+        "J-TH",
+        "B-TH",
+        "G-HAR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "把给定属七和弦的七音下行半音解决。",
+      "mechanism": "移动七音的音轨并试听张力释放。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "harmony-forge",
+        "entry": "harmony-forge.html"
+      },
+      "evidence": {
+        "criterion": "与导音错误独立检查，非所有语境的一般规定。",
+        "unit": {
+          "file": "test/harmony-forge.test.js",
+          "testName": "guidance identifies independently unresolved leading tone and chordal seventh"
+        },
+        "browser": {
+          "file": "qa/harmony-forge.cjs",
+          "probe": "transferContraryPassed"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C04.03",
+      "domain": "C04",
+      "sourceIds": [
+        "J-TH",
+        "B-TH",
+        "G-HAR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在四声部终止中避免结构性平行五度。",
+      "mechanism": "比较两种可发声的低音/高音运动组合。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "harmony-forge",
+        "entry": "harmony-forge.html"
+      },
+      "evidence": {
+        "criterion": "相同目标和弦可出现合格和不合格两个版本。",
+        "unit": {
+          "file": "test/harmony-forge.test.js",
+          "testName": "the held-out cadence distinguishes a complete tonic with parallel fifths from contrary motion"
+        },
+        "browser": {
+          "file": "qa/harmony-forge.cjs",
+          "probe": "transferParallelRejected"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C04.04",
+      "domain": "C04",
+      "sourceIds": [
+        "B-TH",
+        "J-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在二对一对位的弱位写出合规不协和经过音。",
+      "mechanism": "在 3D 固定声部上方放置前后级进的音符。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "counterpoint-gallery",
+        "entry": "counterpoint-gallery.html"
+      },
+      "evidence": {
+        "criterion": "只考当前风格和弱位通过条件，不把对位规则通用化。",
+        "unit": {
+          "file": "test/counterpoint-gallery.test.js",
+          "testName": "same dissonance is not acceptable on a downbeat; weak passing must be stepwise and continuous"
+        },
+        "browser": {
+          "file": "qa/counterpoint-gallery.cjs",
+          "probe": "blindNewCantusPass"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C04.05",
+      "domain": "C04",
+      "sourceIds": [
+        "B-TH",
+        "J-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在二对一对位的强位保持要求的协和。",
+      "mechanism": "对照同一非协和位置放弱拍与强拍时的判别。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "counterpoint-gallery",
+        "entry": "counterpoint-gallery.html"
+      },
+      "evidence": {
+        "criterion": "强位反例与弱位通过独立。",
+        "unit": {
+          "file": "test/counterpoint-gallery.test.js",
+          "testName": "same dissonance is not acceptable on a downbeat; weak passing must be stepwise and continuous"
+        },
+        "browser": {
+          "file": "qa/counterpoint-gallery.cjs",
+          "probe": "blindNewCantusPass"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C04.06",
+      "domain": "C04",
+      "sourceIds": [
+        "J-TH",
+        "B-HA"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在给定调性短句选出一个副属的解决方向。",
+      "mechanism": "在和声列车上摆放两个有声和弦并核对去向。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/tonality/secondary",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "已有固定选项练习，不等同转调写作。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C04.07",
+      "domain": "C04",
+      "sourceIds": [
+        "B-HA",
+        "B-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在 ii–V–I 中让导向音以最小移动解决。",
+      "mechanism": "安排三音和七音的两条独立色带。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/tonality/guide-tones",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "现有选槽演示/练习，对全部爵士和声不作代表。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C04.08",
+      "domain": "C04",
+      "sourceIds": [
+        "J-TH",
+        "B-TH",
+        "G-HAR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在陌生低音背景中写出以枢纽和弦支持的新调。",
+      "mechanism": "切换两调重心，核对共同和弦和变调终止。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "局部副属与两调分开的终止不代替调区转换。",
+        "external": null
+      }
+    },
+    {
+      "id": "C05.01",
+      "domain": "C05",
+      "sourceIds": [
+        "J-TH",
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "定位陌生短曲的正式段落边界。",
+      "mechanism": "在 3D 时间廊落边界，复听相邻切片。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "form-archive",
+        "entry": "form-archive.html"
+      },
+      "evidence": {
+        "criterion": "原创新曲 ±半拍边界；不当作历史曲库。",
+        "unit": {
+          "file": "test/form-archive.test.js",
+          "testName": "all three narrow half-beat choices at each entrance qualify; marks outside fail"
+        },
+        "browser": {
+          "file": "qa/form-archive.cjs",
+          "probe": "rondoAndAuditoryEvidence"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C05.02",
+      "domain": "C05",
+      "sourceIds": [
+        "J-TH",
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "区分短曲中的主题重现与新主题。",
+      "mechanism": "把不同颜色的主题身份关联，不预给字母答案。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "form-archive",
+        "entry": "form-archive.html"
+      },
+      "evidence": {
+        "criterion": "准确认关系，不按标签字母打分。",
+        "unit": {
+          "file": "test/form-archive.test.js",
+          "testName": "listening grades identity relations, not a predetermined choice of label letters"
+        },
+        "browser": {
+          "file": "qa/form-archive.cjs",
+          "probe": "rondoAndAuditoryEvidence"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C05.03",
+      "domain": "C05",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "把一个可听证据正确绑定到其录音的时间窗。",
+      "mechanism": "在档案光匣引用实际录音片段。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "evidence-vault",
+        "entry": "evidence-vault.html"
+      },
+      "evidence": {
+        "criterion": "原创模拟档案，识别时间寻址而非历实考据。",
+        "unit": {
+          "file": "test/evidence-vault.test.js",
+          "testName": "a timestamp is tied to its own recording and cannot support a retrospective re-recording"
+        },
+        "browser": {
+          "file": "qa/evidence-vault.cjs",
+          "probe": "originalTimestampBound"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C05.04",
+      "domain": "C05",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "为历史式主张区分独立旁证与后世重录。",
+      "mechanism": "把来源卡拖到证据槽，核对原记录与后录。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "evidence-vault",
+        "entry": "evidence-vault.html"
+      },
+      "evidence": {
+        "criterion": "对模拟材料检验来源规则，不评分历史解释质量。",
+        "unit": {
+          "file": "test/evidence-vault.test.js",
+          "testName": "a timestamp is tied to its own recording and cannot support a retrospective re-recording"
+        },
+        "browser": {
+          "file": "qa/evidence-vault.cjs",
+          "probe": "retroAudioFails"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C05.05",
+      "domain": "C05",
+      "sourceIds": [
+        "J-TH",
+        "J-HI"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在模拟奏鸣片段里识别呈示或再现的材料功能。",
+      "mechanism": "在短段和调区路径上定位角色。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/history/sonata",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "已有虚构片段选槽，不把固定情境当作长曲式。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C05.06",
+      "domain": "C05",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "为实际历史作品的一次特定版本差异指认可信材料。",
+      "mechanism": "对照有合法授权的真实谱本和录音，两档并列。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "当前原创档案不能被称作史料，授权及导师核实另验。",
+        "external": null
+      }
+    },
+    {
+      "id": "C05.07",
+      "domain": "C05",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "用可识别的音乐手段区分两段带明确时代标签的曲目。",
+      "mechanism": "给有出处的录音和谱面设置可核对的比较题。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "不用无来源片段概括整个时期或地域。",
+        "external": null
+      }
+    },
+    {
+      "id": "C05.08",
+      "domain": "C05",
+      "sourceIds": [
+        "J-HI",
+        "J-ET"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "比较同一旋律中两个有意改变的速度轮廓。",
+      "mechanism": "盲听两种呼吸方式再说明听到的位置。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/history/interpretation",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "ABX 视觉等时已校验；不以辨认短句代替史学诠释。",
+        "sourceFile": "src/graduate-audio.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C06.01",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "为简化乐组选择本任务各乐器可奏的音区。",
+      "mechanism": "试听不同八度并提交各组位置参数。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "orchestra-stage",
+        "entry": "orchestra-stage.html"
+      },
+      "evidence": {
+        "criterion": "模拟范围与职责检查，真实技法不在本项。",
+        "unit": {
+          "file": "test/orchestra-stage.test.js",
+          "testName": "jumbling register or piling up players on one seat each triggers its rubric"
+        },
+        "browser": {
+          "file": "qa/orchestra-stage.cjs",
+          "probe": "transferPassed"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C06.02",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "B-PE",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "调配简化声部，使主奏超过明示声学模型的合成伴奏门槛。",
+      "mechanism": "选座、推子、独奏和合奏 A/B。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "orchestra-stage",
+        "entry": "orchestra-stage.html"
+      },
+      "evidence": {
+        "criterion": "录得实际 Web Audio 声像，模型平衡不等于实地混音。",
+        "unit": {
+          "file": "test/orchestra-stage.test.js",
+          "testName": "guided arrangement accepts more than one seat, row and fader choice"
+        },
+        "browser": {
+          "file": "qa/orchestra-stage.cjs",
+          "probe": "transferPassed"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C06.03",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "安排左右展开且不重占座位的虚拟乐团。",
+      "mechanism": "在透视舞台落座，检查强弱位置。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "orchestra-stage",
+        "entry": "orchestra-stage.html"
+      },
+      "evidence": {
+        "criterion": "本关定义二维声场座位，不代表真实乐团定式。",
+        "unit": {
+          "file": "test/orchestra-stage.test.js",
+          "testName": "jumbling register or piling up players on one seat each triggers its rubric"
+        },
+        "browser": {
+          "file": "qa/orchestra-stage.cjs",
+          "probe": "transferPassed"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C06.04",
+      "domain": "C06",
+      "sourceIds": [
+        "B-CO",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按限定的 4/4 手势图形连续走完各拍的方向次序。",
+      "mechanism": "用 3D 指挥轨迹驱动合奏而非简单打拍。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "conducting-lab",
+        "entry": "conducting-lab.html"
+      },
+      "evidence": {
+        "criterion": "触控路径和错误方向能区分；键盘替代不认证动作。",
+        "unit": {
+          "file": "test/conducting-lab.test.js",
+          "testName": "jumps, repeats, shortcuts and wrong orders cannot masquerade as technique"
+        },
+        "browser": {
+          "file": "qa/conducting-lab.cjs",
+          "probe": "guidedContinuousPointer"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C06.05",
+      "domain": "C06",
+      "sourceIds": [
+        "B-CO",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在换入口的指挥模拟中给出正确放音时刻。",
+      "mechanism": "让模拟合奏在指定拍位释放，不依赖辅助灯。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "conducting-lab",
+        "entry": "conducting-lab.html"
+      },
+      "evidence": {
+        "criterion": "率领真人合奏所需手势表达另列，不等于该数字任务。",
+        "unit": {
+          "file": "test/conducting-lab.test.js",
+          "testName": "ordering, timing, and release are separate checks"
+        },
+        "browser": {
+          "file": "qa/conducting-lab.cjs",
+          "probe": "transferKeys:summary"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C06.06",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "B-PE",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在给定铜管短句指出可留气且不改变入口的分句位置。",
+      "mechanism": "对照停顿、短奏及整体回放。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/ensemble/articulation",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "固定选项，不测演奏呼吸。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C06.07",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "将给定短主题改编为不同小编制且保留主旋律。",
+      "mechanism": "更换乐组并试听各版，核对保留的旋律事件。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "四组换座和音区操作未编辑实际配器材料。",
+        "external": null
+      }
+    },
+    {
+      "id": "C06.08",
+      "domain": "C06",
+      "sourceIds": [
+        "B-AR",
+        "G-ENS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在小型配器谱中定位一个与持弓、换气或延音冲突的位置。",
+      "mechanism": "输入同步全谱和角色时间表，检查明确冲突。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "模拟范围或响度不等于乐器演奏约束分析。",
+        "external": null
+      }
+    },
+    {
+      "id": "C07.01",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-TH",
+        "B-AR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在短动机移调时保留其给定起音和时值。",
+      "mechanism": "在 3D 时间轨复制节奏并移音高。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "motif-studio",
+        "entry": "motif-studio.html"
+      },
+      "evidence": {
+        "criterion": "节奏与音高错误独立判定。",
+        "unit": {
+          "file": "test/motif-studio.test.js",
+          "testName": "same rubric accepts multiple original authored motifs and detects pitch versus duration failures separately"
+        },
+        "browser": {
+          "file": "qa/motif-studio.cjs",
+          "probe": "transferIncorrectThenCorrect"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C07.02",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "J-TH",
+        "B-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "围绕指定音高轴反转短动机音程方向。",
+      "mechanism": "镜面轨改音高而不反转时间。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "motif-studio",
+        "entry": "motif-studio.html"
+      },
+      "evidence": {
+        "criterion": "镜像验证为有限音域，不等于完整序列技巧。",
+        "unit": {
+          "file": "test/motif-studio.test.js",
+          "testName": "pitch inversion is an involution, reverses pitch direction, and never reverses time or octave-wraps"
+        },
+        "browser": {
+          "file": "qa/motif-studio.cjs",
+          "probe": "transferIncorrectThenCorrect"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C07.03",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-HA",
+        "B-PE"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在新和声背景的短应答中完成所给导向音解决。",
+      "mechanism": "听问句；编辑自己的旋律，合奏复检。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "improv-session",
+        "entry": "improv-session.html"
+      },
+      "evidence": {
+        "criterion": "接纳不同应答；不评分即兴创意或真人实时能力。",
+        "unit": {
+          "file": "test/improv-session.test.js",
+          "testName": "rubric isolates changed motif, late entry and incorrect harmonic resolution"
+        },
+        "browser": {
+          "file": "qa/improv-session.cjs",
+          "probe": "guideSeventhAndTransferLeadingPaths"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C07.04",
+      "domain": "C07",
+      "sourceIds": [
+        "B-PE",
+        "B-ET",
+        "J-BM"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在短应答中让指定动机的入口与伴奏拍网对齐。",
+      "mechanism": "沿 3D 乐队轨写入起音，听回放并改错。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "improv-session",
+        "entry": "improv-session.html"
+      },
+      "evidence": {
+        "criterion": "自动验证入口，不声称自然爵士时感。",
+        "unit": {
+          "file": "test/improv-session.test.js",
+          "testName": "rubric isolates changed motif, late entry and incorrect harmonic resolution"
+        },
+        "browser": {
+          "file": "qa/improv-session.cjs",
+          "probe": "guideSeventhAndTransferLeadingPaths"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C07.05",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-AR",
+        "B-TEC"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "将原创短动机含休止与时值信息的事件保存为有效 MIDI。",
+      "mechanism": "完成两句，在 3D 写作台提交出谱。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "motif-studio",
+        "entry": "motif-studio.html"
+      },
+      "evidence": {
+        "criterion": "检查时值不填平休止；不评专业谱面排版。",
+        "unit": {
+          "file": "test/motif-studio.test.js",
+          "testName": "playback and MIDI preserve measured bar boundaries and duration without filling rests"
+        },
+        "browser": {
+          "file": "qa/motif-studio.cjs",
+          "probe": "midiHeader"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C07.06",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在原动机之外写一个对比性 B 段，通过主题回归规则检查。",
+      "mechanism": "在终章编辑两段并用 A–B–A 检查材料回归。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#studio/finale",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "已有终章固定判分，不替代大曲式作品及审美审阅。",
+        "sourceFile": "src/score-model.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C07.07",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-AR"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "对跨弱拍长音使用恰当连音与标准拍内记谱。",
+      "mechanism": "移动音符，观察它如何在两个拍点连结。",
+      "status": "demo",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#studio/finale",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "既有自动连结展示，不是玩家独立写谱评分。",
+        "sourceFile": "src/score-notation.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C07.08",
+      "domain": "C07",
+      "sourceIds": [
+        "J-BM",
+        "B-TH"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在更长发展段中按任务约束保留一处可追踪的动机变形。",
+      "mechanism": "在 3D 片段串上标出来源与转化路径。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "目前短动机与固定终章不够支持长段发展评分。",
+        "external": null
+      }
+    },
+    {
+      "id": "C08.01",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在理想固定端弦的指定模式中定位内部静止节点。",
+      "mechanism": "移动拾音器，并在空间振幅回馈中找到目标。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "acoustics-lab",
+        "entry": "acoustics-lab.html"
+      },
+      "evidence": {
+        "criterion": "条件含指定模式及节点编号，不是随便静音。",
+        "unit": {
+          "file": "test/acoustics-lab.test.js",
+          "testName": "assessment checks both the harmonic and the specified interior node, not just any silent point"
+        },
+        "browser": {
+          "file": "qa/acoustics-lab.cjs",
+          "probe": "passingAndFailingBlindTrials"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.02",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "把固定端弦调整到题示谐波阶数。",
+      "mechanism": "切换激振任务，用可听频率和空间波形并查。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "acoustics-lab",
+        "entry": "acoustics-lab.html"
+      },
+      "evidence": {
+        "criterion": "实际生成弦模型倍频；不声称现实测器精度。",
+        "unit": {
+          "file": "test/acoustics-lab.test.js",
+          "testName": "assessment checks both the harmonic and the specified interior node, not just any silent point"
+        },
+        "browser": {
+          "file": "qa/acoustics-lab.cjs",
+          "probe": "passingAndFailingBlindTrials"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.03",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在模拟房间用高通压低低频杂音而保留目标细节。",
+      "mechanism": "调整滤波器并 A/B 比较移动拾音后的输出。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "mix-control-room",
+        "entry": "mix-control-room.html"
+      },
+      "evidence": {
+        "criterion": "滤波器估算与数字音频采样均有夹具；非实录。",
+        "unit": {
+          "file": "test/mix-control-room.test.js",
+          "testName": "Butterworth estimate is −3 dB at cutoff and EQ selectively suppresses low rumble"
+        },
+        "browser": {
+          "file": "qa/mix-control-room.cjs",
+          "probe": "digitalFilterAndDelay"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.04",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在模拟房间选择让反射路径低于题定门槛的拾音布置。",
+      "mechanism": "移动音源或拾音器，在 3D 查看直达与反射路线。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "mix-control-room",
+        "entry": "mix-control-room.html"
+      },
+      "evidence": {
+        "criterion": "多配置通过，设备检测与声学测量不在本项。",
+        "unit": {
+          "file": "test/mix-control-room.test.js",
+          "testName": "multiple settings meet each justified plateau; passing practice settings do not imply transfer pass"
+        },
+        "browser": {
+          "file": "qa/mix-control-room.cjs",
+          "probe": "practiceAndNewRoomPass"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.05",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在模拟场景把数字峰值留在工单所需的增益余量内。",
+      "mechanism": "在同一房间调整电平，用数字表比较前后。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "mix-control-room",
+        "entry": "mix-control-room.html"
+      },
+      "evidence": {
+        "criterion": "数字峰值与 dB SPL 分开；不能校验物理安全响度。",
+        "unit": {
+          "file": "test/mix-control-room.test.js",
+          "testName": "changing the processing chain does not change estimated raw geometry or reflection"
+        },
+        "browser": {
+          "file": "qa/mix-control-room.cjs",
+          "probe": "practiceAndNewRoomPass"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.06",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按题示阈值和比率调节理想压缩曲线。",
+      "mechanism": "比较斜率、阈值与处理后短样本。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/audio/compress",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "既有旋钮例题，未做独立录音迁移。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C08.07",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在游戏状态改变时保持小节同步并执行要求的淡变。",
+      "mechanism": "在 3D 旅程进入不同区段；听纵向叠层与横向换段。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "adaptive-score",
+        "entry": "adaptive-score.html"
+      },
+      "evidence": {
+        "criterion": "测共同 AudioContext 小节相位与合成淡变；不是中间件项目。",
+        "unit": {
+          "file": "test/adaptive-score.test.js",
+          "testName": "a queued switch skips already-scheduled audio and remains on the same global phase"
+        },
+        "browser": {
+          "file": "qa/adaptive-score.cjs",
+          "probe": "actualCrossfadeAtBar"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C08.08",
+      "domain": "C08",
+      "sourceIds": [
+        "B-TEC",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "从带有底噪及爆音的授权实录恢复到规定交付格式。",
+      "mechanism": "在多轨录音间修复、比较动态和导出。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "合成波形试听或 MIDI 导出不证明实录修复。",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.01",
+      "domain": "C09",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS",
+        "X-SON"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "按具名来源重建两小节 son clave 的节奏方向。",
+      "mechanism": "在 3D 循环台靠耳朵分辨并填入各起音。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "rhythm-crossroads",
+        "entry": "rhythm-crossroads.html"
+      },
+      "evidence": {
+        "criterion": "只对本来源与合成模式，不代表古巴音乐整体或现场实践。",
+        "unit": {
+          "file": "test/rhythm-crossroads.test.js",
+          "testName": "3–2 and 2–3 son clave are measured as two successive 4/4 bars"
+        },
+        "browser": {
+          "file": "qa/rhythm-crossroads.cjs",
+          "probe": "son2to3AudioAndGrade"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C09.02",
+      "domain": "C09",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS",
+        "X-RAC"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "重建具名 Răčenica 舞谱中指定的 7/8 分组。",
+      "mechanism": "在场景中分角色监听、盲填分组与起音。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "rhythm-crossroads",
+        "entry": "rhythm-crossroads.html"
+      },
+      "evidence": {
+        "criterion": "原舞谱分组和现代比较材料分列，非保加利亚体系全貌。",
+        "unit": {
+          "file": "test/rhythm-crossroads.test.js",
+          "testName": "the documented 7/8 reference is 2+2+3, unlike the marked modern teaching contrast"
+        },
+        "browser": {
+          "file": "qa/rhythm-crossroads.cjs",
+          "probe": "rachenitsaAudioAndGrade"
+        },
+        "external": null
+      }
+    },
+    {
+      "id": "C09.03",
+      "domain": "C09",
+      "sourceIds": [
+        "G-MUS",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "为模拟田野录音选择与参与者同意相符的公开决定。",
+      "mechanism": "查看互不相同的录音权限卡，标注能否公开。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/world/fieldwork",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "已有虚构案例，真实同意文字由训练有素的人核实。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.04",
+      "domain": "C09",
+      "sourceIds": [
+        "G-MUS",
+        "B-TEC"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "区分一份示例资料中的作品权利与具体录音权利。",
+      "mechanism": "把素材和许可落入两个并列档案槽。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/business/rights",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "只考概念，不提供地区法律结论或实际权利链。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.05",
+      "domain": "C09",
+      "sourceIds": [
+        "J-HI",
+        "G-MUS"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "在具名传统的两项材料间为表演场合找到正确出处。",
+      "mechanism": "将乐器、文本和活动场合卡与可引用来源关联。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "听一个节奏不证明了解文化场合。",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.06",
+      "domain": "C09",
+      "sourceIds": [
+        "G-MUS",
+        "G-POL"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "从两组模拟研究数据中选择只在证据范围内的论断。",
+      "mechanism": "在档案室查看原始数据及受限结论。",
+      "status": "practice",
+      "route": {
+        "kind": "legacy",
+        "anchor": "#graduate/research/interpret-data",
+        "entry": "index.html"
+      },
+      "evidence": {
+        "criterion": "原研修固定数据；研究方法与长文论证不在本项。",
+        "sourceFile": "src/graduate-courses.js",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.07",
+      "domain": "C09",
+      "sourceIds": [
+        "G-HLT",
+        "B-TEC"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "区分数字峰值与实际声压，以免从数字刻度推断听力安全。",
+      "mechanism": "在模拟调音厅选择正确单位、指出未知物理声压。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "录音控制室只显示数字与距离模型，未做听力安全任务。",
+        "external": null
+      }
+    },
+    {
+      "id": "C09.08",
+      "domain": "C09",
+      "sourceIds": [
+        "G-MUS",
+        "J-HI"
+      ],
+      "mapping": "inferred-game-atom",
+      "goal": "给授权材料制作可复核的出处、演者与再使用许可记录。",
+      "mechanism": "把来源标识、版本和许可绑定到公开前检查单。",
+      "status": "not-present",
+      "route": null,
+      "evidence": {
+        "criterion": "虚构档案来源关联不代表真实公开授权审核。",
+        "external": null
+      }
+    }
+  ],
+  "outsideDenominator": {
+    "specialistTracks": [
+      {
+        "id": "S01",
+        "track": "键盘、器乐、室内乐及爵士演奏",
+        "sources": [
+          "J-KB",
+          "B-PE",
+          "G-ENS"
+        ],
+        "humanOrFurtherWork": "真实演奏、乐器技法、合奏评审。移调与问答软件局部另归已定义核心项。"
+      },
+      {
+        "id": "S02",
+        "track": "声乐、合唱、歌剧与舞台",
+        "sources": [
+          "J-BM",
+          "G-ENS"
+        ],
+        "humanOrFurtherWork": "vocal-stage 只模拟文本设置。演唱、语音、呼吸、形体需真人导师。"
+      },
+      {
+        "id": "S03",
+        "track": "作曲、指挥、配器及古乐",
+        "sources": [
+          "J-BM",
+          "B-CO",
+          "G-HAR"
+        ],
+        "humanOrFurtherWork": "conducting-lab 只测项目模型内的手势和时点；实际领奏、历史风格须独立核验。"
+      },
+      {
+        "id": "S04",
+        "track": "邦乐及跨文化实践",
+        "sources": [
+          "G-ENS",
+          "G-MUS"
+        ],
+        "humanOrFurtherWork": "真实指法、流派传习、文化代表性及资料授权须专人核验。"
+      },
+      {
+        "id": "S05",
+        "track": "音乐学、史学、美学与民族音乐学",
+        "sources": [
+          "J-HI",
+          "G-MUS"
+        ],
+        "humanOrFurtherWork": "evidence-vault 为虚构资料；学术研究、论证及答辩不以选择题替代。"
+      },
+      {
+        "id": "S06",
+        "track": "制作、交互配乐与环境",
+        "sources": [
+          "B-TEC",
+          "G-POL"
+        ],
+        "humanOrFurtherWork": "adaptive-score 与 mix-control-room 仅含有限软件场景；中间件、实录和专业交付另验。"
+      },
+      {
+        "id": "S07",
+        "track": "音乐教育、社区与治疗导论",
+        "sources": [
+          "B-CO",
+          "G-POL"
+        ],
+        "humanOrFurtherWork": "teaching-studio 使用合成案例；实践、临床、师训认证另验。"
+      },
+      {
+        "id": "S08",
+        "track": "产业、策展、项目与权利",
+        "sources": [
+          "B-TEC",
+          "G-MUS"
+        ],
+        "humanOrFurtherWork": "合约、关注义务、收益模型和真实版权审核按地区及专业另验。"
+      }
+    ],
+    "requiredHumanOrExternal": [
+      "真人歌唱、器乐动作、双手技术、现场中互听与指挥响应。",
+      "创意、风格、诠释、论文或排练决策的导师／同行评阅。",
+      "真实场所录音、物理声压、设备延迟、MIDI 硬件、实机性能与人类学习效果。",
+      "校方学分、通识、语言、学位或临床资格，及真实版权同意与合同。"
+    ],
+    "reason": "专业路线与外部评价各自有不同分母、评价方式与授权；不能叠加到核心分子。"
+  }
+}
