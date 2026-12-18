@@ -254,6 +254,10 @@ Choose **切分重构台**. Reconstruct syncopated attacks and sustains over a f
 
 Choose **六八拍潮汐室**. Mark two dotted-quarter beats per bar on a tidal grid and compare them with 3/4 and six ungrouped eighths.
 
+## 3D Pulse Chamber
+
+Choose **四拍组装室**. Patch four equal quarter-note modules with new subdivisions, then hear the seam stay in time.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

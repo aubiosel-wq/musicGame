@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e202c"><meta name="description" content="在四拍组装室铺设等时脉冲，在固定四分音符网格中构建拍内的二、三、四等分。">
+<title>四拍组装室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pulse-chamber.css">
+<script type="module" src="./src/pulse-chamber-game.js"></script>
+</head><body class="pc-page">
+<a href="#pc-main" class="pc-skip">跳到组装室</a>
+<header class="pc-nav"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>RHYTHM WORKSHOP / <strong>64</strong></span></header>
+<main id="pc-main" class="pc-main">
+ <div class="pc-intro"><p class="pc-kicker">PULSE CHAMBER / CLOCKWORK ENSEMBLE</p><h1>四拍组装室</h1><p>固定四个等长的四分音符拍。给每拍装上不同的击片，再试听线路跨过小节接缝。击点越多，不代表那一拍越长。</p></div>
+ <section class="pc-brief" aria-labelledby="pc-title">
+  <div class="pc-buttons" role="group" aria-label="委托"><button type="button" id="pc-guide" aria-pressed="true">01 木梁厅 · 引导</button><button type="button" id="pc-transfer" aria-pressed="false" disabled>02 铜穹顶 · 迁移</button></div>
+  <div><p class="pc-kicker" id="pc-code"></p><h2 id="pc-title"></h2><p id="pc-request"></p></div>
+ </section>
+ <div class="pc-layout">
+  <section class="pc-stage" aria-labelledby="pc-stage-title">
+   <div class="pc-caption"><h2 id="pc-stage-title">三维节拍线路</h2><span id="pc-clock"></span></div>
+   <canvas id="pc-canvas" aria-hidden="true"></canvas>
+   <p id="pc-fallback" hidden>绘图不可用。下方的原生表单、拍内位置清单、试听与验收仍可使用。</p>
+   <div class="pc-buttons pc-transport" role="group" aria-label="试听线路">
+    <button type="button" id="pc-reference">A · 只听四分拍</button><button type="button" id="pc-layered" class="pc-primary">B · 听我的线路与四分拍</button><button type="button" id="pc-line">独听我的线路</button><button type="button" id="pc-stop" disabled>停止</button>
+   </div>
+   <p class="pc-note" id="pc-audio" role="status"></p>
+   <p class="pc-note">浅青边线是等时拍轨。点击同一模块上的 1–4 纹刻装配击片；点击轨上的击点放置铜色重音。试听只播放你的排布。</p>
+  </section>
+  <section class="pc-console" aria-labelledby="pc-console-title">
+   <p class="pc-kicker">PATCH PANEL / 四个等长槽位</p><h2 id="pc-console-title">线路编组</h2>
+   <div id="pc-tools" class="pc-tools"></div>
+   <label class="pc-accent" for="pc-accent">线路重音（只选一个） <select id="pc-accent"></select></label>
+   <div class="pc-buttons pc-actions"><button type="button" id="pc-check" class="pc-primary">验收我的线路</button><button type="button" id="pc-reset">清空本次组装</button></div>
+   <p id="pc-verdict" class="pc-note" role="status"></p>
+  </section>
+ </div>
+ <section class="pc-sheet" aria-labelledby="pc-sheet-title">
+  <p class="pc-kicker">TIMING LEDGER / 核对排布与拍长</p><h2 id="pc-sheet-title">固定拍轨 · 当前线路</h2>
+  <div id="pc-ledger" class="pc-ledger"></div>
+  <p id="pc-total" class="pc-note"></p>
+ </section>
+ <details class="pc-sheet pc-details"><summary>如何听、如何写，以及本关的范围</summary>
+  <p>低击音 A 是每拍一次的参照。B 的高击音可在每拍内装上 1、2、3 或 4 个等距起音：例如三等分是拍头、从拍头算 1/3 拍和 2/3 拍。上一拍的结束时刻就是下一拍的拍头，不额外计一次。</p>
+  <p>此处把每拍写成相同的四分音符时值；各拍的密度可以独立变化。三等分并非延长一拍，无须同时演奏 3:2 的两条循环，也不是 swing 的长短八分音。铜色重音只改这个起音的力度，不改位置或拍长。</p>
+  <p>验收核对编组、重音位置和固定时间网格。这里评的是构建出来的节奏，不衡量演奏、设备延迟、绝对音量或听觉灵敏度。不使用麦克风。</p>
+ </details>
+</main><noscript><p>需要 JavaScript 装配节拍和试听。</p></noscript></body></html>

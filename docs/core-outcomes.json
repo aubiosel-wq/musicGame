@@ -266,16 +266,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "把指定拍组写成等时的四拍循环。",
-      "mechanism": "四拍跑道各有节拍坐标，提交脉冲位置。",
-      "status": "practice",
+      "mechanism": "在空间工作台为每个四分拍独立接插分组模块，换速度、组数次序和重音位置。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#rhythm",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "pulse-chamber",
+        "entry": "pulse-chamber.html"
       },
       "evidence": {
-        "criterion": "既有节奏工作台练拍点；未取得独立转移验收。",
-        "sourceFile": "src/rhythm.js",
+        "criterion": "用指定的拍内编组装成四个等长四分拍；重音另判，循环不得改拍长或在接缝重击。",
+        "unit": {
+          "file": "test/pulse-chamber.test.js",
+          "testName": "independent timing audit rejects beat stretching, duplicate seam and shifted subdivision"
+        },
+        "browser": {
+          "file": "qa/pulse-chamber.cjs",
+          "probe": "oldRouteRejected:true"
+        },
         "external": null
       }
     },
