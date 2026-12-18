@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171f29"><title>教学排练室 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/teaching-studio.css">
+<script type="module" src="/src/teaching-studio-game.js"></script>
+</head>
+<body class="teach-page">
+<a class="teach-skip" href="#teach-desk">跳到教学工作台</a>
+<header class="teach-top"><a href="/">← Overtone Music Academy</a><span>STUDIO / FORMATIVE MUSIC TEACHING</span></header>
+<main class="teach-main">
+  <header class="teach-intro"><span>排练室 21 · S07 · OBSERVE, ADAPT, VERIFY</span><h1>教学排练室</h1>
+    <p>先听练习生怎样敲，再写一条他能执行的反馈。带着辅助练习后，撤开提示，用原速度复测。</p></header>
+  <div class="teach-layout">
+    <section class="teach-view" aria-labelledby="teach-view-title">
+      <header><h2 id="teach-view-title">三维练习室</h2><span id="teach-scope">指导案例</span></header>
+      <canvas id="teach-canvas" tabindex="0" aria-label="三维排练桌，左右键选择分组位置，回车切换分组。可用右侧等效按钮。"></canvas>
+      <p id="teach-fallback" class="teach-caption" hidden>此设备无法绘制三维室，右侧分组、声音与复测仍可用。</p>
+      <p class="teach-caption"><span>左：教师示范</span><span>右：虚构练习生</span><span>前排短墩：你的分组辅助</span></p>
+      <p class="teach-status" id="teach-audio" role="status">先听目标与练习生的第一次尝试。</p>
+    </section>
+    <section class="teach-desk" id="teach-desk" aria-labelledby="teach-case">
+      <nav class="teach-actions" aria-label="选择案例">
+        <button id="teach-guide" aria-pressed="true">01 指导案例</button>
+        <button id="teach-transfer" aria-pressed="false" disabled>02 另一个案例</button>
+        <button id="teach-next" hidden>下一案例</button>
+      </nav>
+      <h2 id="teach-case"></h2><p id="teach-target-desc" class="teach-note"></p>
+      <fieldset>
+        <legend>1 · 观察错误</legend>
+        <div class="teach-actions">
+          <button id="teach-reference">听目标</button><button id="teach-baseline" class="teach-primary">听第一次尝试</button>
+          <label><input type="checkbox" id="teach-mute"> 排练室静音</label>
+        </div>
+        <p id="teach-baseline-report" class="teach-report" hidden></p>
+        <label for="teach-observe">我听到的现象 <small>任选写，不自动评判</small></label>
+        <textarea id="teach-observe" maxlength="220" rows="2" placeholder="例如：练习生在进入长拍前多敲了一个点。"></textarea>
+      </fieldset>
+      <fieldset id="teach-plan">
+        <legend>2 · 给出可操作的反馈并试练</legend>
+        <p class="teach-note">点选新的拍组入口。第一格固定，前景的小墩会跟随你的选择。</p>
+        <div id="teach-cuts" aria-label="分组辅助位置"></div>
+        <p id="teach-current-groups" class="teach-note"></p>
+        <div class="teach-settings">
+          <label for="teach-tempo">试练速度 <output id="teach-rate">100%</output>
+            <input id="teach-tempo" type="range" min="65" max="100" step="1" value="100"></label>
+          <label for="teach-demo">示范方式<select id="teach-demo">
+            <option value="none">不示范</option><option value="model">先听教师完整示范</option>
+            <option value="echo">教师问一句，练习生回一句</option></select></label>
+        </div>
+        <label for="teach-feedback">给练习生的一条行动建议 <small>仅保存在本页，不评分措辞</small></label>
+        <textarea id="teach-feedback" rows="2" maxlength="250" placeholder="例如：先数出两小组，再在第三组开头敲一击。"></textarea>
+        <div class="teach-actions"><button id="teach-practice" class="teach-primary" disabled>听辅助试练</button></div>
+        <p id="teach-practice-report" class="teach-report" hidden></p>
+      </fieldset>
+      <fieldset>
+        <legend>3 · 同条件复测</legend>
+        <p class="teach-note">与第一次相同的速度、没有分组提示。命中增加或多击减少，且另一项不变差，才标为改善；毫秒均值只供观察。</p>
+        <div class="teach-actions"><button id="teach-retest" class="teach-primary" disabled>听第二次尝试</button></div>
+        <p id="teach-verify-report" class="teach-report" hidden></p>
+      </fieldset>
+      <p id="teach-status" class="teach-status" role="status"></p>
+      <footer>参考：<a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/Feedback" target="_blank" rel="noopener noreferrer">EEF · Feedback</a>。全为原创合成音与虚构数据；模拟结果不是对真人学习的预测，也不构成诊断、教学资格或设备延迟评估。</footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>

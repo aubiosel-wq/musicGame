@@ -100,6 +100,10 @@ Choose **指挥手势台** to trace a continuous projected four-beat baton path 
 
 Choose **旅途配乐台**. Trigger zones along a 3D route and compare vertical layering with horizontal section changes, then combine both techniques for a new timing brief. Original synthesized layers share an audio clock and switch at musical boundaries with a crossfade. This is a teaching model, not a substitute for shipping with audio middleware.
 
+## 3D Teaching Studio
+
+Choose **教学排练室**. Observe a fictional learner, design a rehearsal intervention, and retest at the original tempo without guidance. Better results during slower practice are not treated as proof of transfer. The examples are deterministic simulations, not real student or clinical data.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
