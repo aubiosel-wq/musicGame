@@ -292,6 +292,10 @@ Choose **三声部键盘工坊**. Hold three independent keyboard lines and comp
 
 Choose **声乐乐句廊**. Read and shape three singing phrases without masking a protected ensemble reply. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Shakuhachi Notation Room
+
+Choose **尺八谱读谱室**. Read an original vertical score and use five virtual shakuhachi holes under one documented beginner convention. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
