@@ -129,5 +129,13 @@ $('transfer').addEventListener('click',()=>select('transfer'));
 launch.addEventListener('click',start);
 $('demo').addEventListener('click',demo);
 cancelButton.addEventListener('click',()=>stop('已停止。未将未完成的轮次计分。'));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')frameKey='';});
+function pauseForExit(){
+  if(cancelButton.disabled)return;
+  stop('离开页面时排练已停止，本轮未计分。');$('count').textContent='';
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)pauseForExit();
+  else frameKey='';
+});
+window.addEventListener('pagehide',pauseForExit);
 configure();paint();

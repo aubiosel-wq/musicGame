@@ -180,4 +180,10 @@ document.addEventListener('keydown',(event)=>{
     writeNote(Number($('octave').value)+i);
   }
 });
+function pauseForExit(){
+  const wasPlaying=Boolean(playing||lastNote!==null);
+  silence(wasPlaying?'离开页面时试听已停止。':undefined);paint();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForExit();});
+window.addEventListener('pagehide',pauseForExit);
 setupNative();setupExercise();paint();
