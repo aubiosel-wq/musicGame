@@ -1,0 +1,46 @@
+.er-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 7% 0%,#475b6d,transparent 37rem),#243246;color:#fbf0df;font-family:ui-sans-serif,system-ui,"PingFang SC",sans-serif}
+.er-page *{box-sizing:border-box}
+.er-page [hidden]{display:none!important}
+.er-page :focus-visible{outline:3px solid #bdebd8;outline-offset:2px}
+.er-page a{color:#ffe1aa;text-underline-offset:.22em}
+.er-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.52rem 1rem;padding:1rem max(1rem,4vw);border-bottom:1px solid #a29a89;background:#2a3c50}
+.er-top span,.er-intro span{font:700 .75rem ui-monospace,monospace;letter-spacing:.13em;color:#ffdfaf}
+.er-main{max-width:1520px;margin:auto;padding:clamp(.74rem,3.4vw,3rem)}
+.er-intro h1{font-size:clamp(1.92rem,5.8vw,4.65rem);line-height:1.08;margin:.29em 0;letter-spacing:-.04em}
+.er-intro p{max-width:60em;line-height:1.6;color:#ece4df;margin:1rem 0 1.4rem}
+.er-layout{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:start;gap:clamp(.74rem,2vw,1.6rem)}
+.er-stage,.er-desk{min-width:0;background:#354557;border:1px solid #9da4a3;border-radius:.69rem;padding:clamp(.65rem,1.6vw,1.28rem);box-shadow:0 .7rem 2rem #111a2868}
+.er-page h2,.er-page h3,.er-page h4{margin:.4rem 0 .63rem;line-height:1.31}
+.er-page h2{font-size:clamp(1.2rem,2.4vw,1.64rem)}
+.er-page h3{font-size:1.04rem}
+#er-canvas{width:100%;height:clamp(16.35rem,40vw,29rem);display:block;border:1px solid #a2a49e;border-radius:.45rem;background:#30465a;cursor:pointer;touch-action:manipulation}
+.er-note,.er-page footer{color:#ede6db;font-size:.87rem;line-height:1.58}
+.er-actions{display:flex;flex-wrap:wrap;gap:.39rem;align-items:center;margin:.53rem 0}
+.er-actions label{display:flex;gap:.46rem;align-items:center;min-height:44px}
+.er-page input{accent-color:#c8edda;min-width:1.12rem;min-height:1.12rem}
+.er-page button,.er-page select{font:inherit;font-size:.86rem;color:#fff7ec;background:#506074;border:1px solid #aaabb1;border-radius:.37rem;min-height:44px;padding:.43rem .58rem}
+.er-page button{cursor:pointer}
+.er-page button:disabled{opacity:.46;cursor:default}
+.er-page button:not(:disabled):hover{border-color:#ffe8b7}
+.er-page button[aria-pressed="true"]{color:#1d3244;background:#fcdfaa;border-color:#fff0c5}
+.er-page button.er-primary{color:#233a3b;background:#c4e8d6;font-weight:800}
+.er-page blockquote{margin:.55rem 0;padding:.65rem .74rem;border-left:3px solid #facfa3;background:#465068;color:#ffeccf;line-height:1.57;font-size:.9rem}
+.er-page details{font-size:.84rem;line-height:1.55}
+.er-page summary{cursor:pointer;color:#ffe4ba;padding-block:.38rem}
+.er-page ul,.er-page ol{margin:.3rem 0 .63rem;padding-left:1.2rem}
+#er-base-sample,#er-format-preview:not(:empty),#er-retry-sample{border-left:2px solid #a4bcc9;background:#3d5063;padding:.45rem .56rem;font-size:.81rem;line-height:1.53}
+#er-base-sample p,#er-format-preview p,#er-retry-sample p{margin:.28rem 0}
+#er-marks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem;margin:.53rem 0}
+#er-marks button{padding:.4rem .11rem}
+.er-desk>label{display:grid;gap:.25rem;margin:.67rem 0;font-size:.88rem}
+.er-desk select{width:100%;min-width:0}
+.er-token{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .45rem;list-style-position:inside;padding-left:0!important}
+.er-token li{border:1px solid #9cabb3;border-radius:.28rem;padding:.25rem .35rem}
+.er-live{color:#d5f4dd;min-height:1.23rem;margin:.61rem 0;font-size:.88rem}
+#er-result{border-left:3px solid #c0e9d3;border-radius:.35rem;padding:.57rem .67rem;background:#3d5161;font-size:.87rem;line-height:1.53}
+.er-page footer{border-top:1px solid #99a3a8;margin-top:.79rem;padding-top:.64rem}
+.er-skip{position:absolute;top:.52rem;left:.6rem;transform:translateY(-155%);z-index:3;background:#263850;padding:.56rem .74rem}
+.er-skip:focus{transform:none}
+@media(max-width:865px){.er-layout{grid-template-columns:1fr}}
+@media(max-width:425px){#er-marks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.er-page *{animation:none!important;transition:none!important}}

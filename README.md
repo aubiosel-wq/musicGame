@@ -308,6 +308,10 @@ Choose **听辨实验设计舱**. Design a controlled, counterbalanced listening
 
 Choose **分镜配乐台**. Score two original fixed-shot scenes while keeping protected dialogue windows genuinely silent. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Evidence Rehearsal Desk
+
+Choose **排练证据调度台**. Choose evidence-based feedback and a genuinely new retry for a fictional rehearsal sample. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

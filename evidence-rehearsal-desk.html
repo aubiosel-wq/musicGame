@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263b4c"><title>排练证据调度台 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/evidence-rehearsal-desk.css"><script type="module" src="/src/evidence-rehearsal-desk-game.js"></script></head>
+<body class="er-page"><a class="er-skip" href="#er-desk">跳到原生证据与反馈单</a><header class="er-top"><a href="/">← Overtone Music Academy</a><span>SPECIALIST PILOT / 77</span></header>
+<main class="er-main"><header class="er-intro"><span>S07 音乐教育专项试点</span><h1>排练证据调度台</h1><p>先看清或听出一处具体差异，再给一个能做的反馈步骤。更换证据呈现方式不能删减音乐要求；真正的重试不能由老师同步代奏。</p></header>
+<div class="er-layout"><section class="er-stage" aria-labelledby="er-stage-title"><h2 id="er-stage-title">两层记录与三个方案槽</h2><canvas id="er-canvas" aria-hidden="true"></canvas><p id="er-fallback" class="er-note" hidden>绘图不可用；使用右方拍点按钮、方案选单和试听可做同样的检查。</p>
+<p class="er-note">远层是谱面，近层是第一次录音事件。点前排拍格标出问题发生的位置；三个方案槽也可点按切换，文字选单可直接选择整项。</p>
+<div class="er-actions"><button id="er-play-score">听谱面目标</button><button id="er-play-base">听第一次录音</button><button id="er-play-retry" disabled>听我的重试结果</button><button id="er-stop" disabled>停止</button><label><input type="checkbox" id="er-mute"> 静音</label></div><p id="er-audio" class="er-live" role="status"></p></section>
+<section class="er-desk" id="er-desk" aria-labelledby="er-title"><nav class="er-actions"><button id="er-guide" aria-pressed="true">01 引导案卷</button><button id="er-transfer" aria-pressed="false" disabled>02 独立案卷</button><button id="er-next" hidden>下一案卷</button></nav>
+<h2 id="er-title" tabindex="-1"></h2><blockquote id="er-peer"></blockquote><p id="er-task" class="er-note"></p>
+<details id="er-before" open><summary>原谱和第一次尝试的事件数据</summary><div id="er-base-sample"></div></details>
+<p class="er-note">标注变化应发生的谱上拍点，不是去猜原因或给学习者贴标签。拍格从 1 开始，「+」表示该拍后半。</p>
+<div id="er-marks" role="group" aria-label="谱上发生问题的拍点"></div>
+<label>针对性反馈动作<select id="er-focus"></select></label><label>给学习者的等效记录方式<select id="er-format"></select></label><div id="er-format-preview"></div><label>验证用的重试方式<select id="er-probe"></select></label>
+<div class="er-actions"><button id="er-run" class="er-primary">运行模拟重试并核对证据</button><button id="er-clear">清空方案</button></div><p id="er-progress" class="er-live" role="status"></p>
+<section id="er-result" hidden><h3 id="er-head" tabindex="-1"></h3><ul id="er-proof"></ul><div id="er-retry-sample"></div></section>
+<footer>参考：<a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback/" target="_blank" rel="noopener noreferrer">EEF：反馈与形成性评估</a>；<a href="https://udlguidelines.cast.org/action-expression/interaction/response-navigation-movement/" target="_blank" rel="noopener noreferrer">CAST：可选择的响应和操作方式</a>。所有角色、演奏和改进规则均为虚构；只评练习的证据链，不推断真实学习者、临床情况或资格，不计入基础 72 项。</footer></section></div></main></body></html>
