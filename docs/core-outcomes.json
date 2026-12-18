@@ -830,11 +830,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "从短总谱中定位指定乐器的下一次入口。",
-      "mechanism": "翻阅多个立体谱架，选择实际到位的小节和声部。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在 3D 三声部总谱定位指定乐器的下一次入口，区分延续与新起音；再换拍号、声部和定位线。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "entrance-gallery",
+        "entry": "entrance-gallery.html"
+      },
       "evidence": {
-        "criterion": "实际全谱阅读暂未具备。",
+        "criterion": "指出定位线后指定乐器的第一次新起音；连线延续、休止和其他乐器同拍起音均不计为答案。",
+        "unit": {
+          "file": "test/entrance-gallery.test.js",
+          "testName": "ties, sustains, rests, later entrance and simultaneous wrong instruments yield distinct errors"
+        },
+        "browser": {
+          "file": "qa/entrance-gallery.cjs",
+          "probe": "ties vs rests vs simultaneous wrong staff"
+        },
         "external": null
       }
     },

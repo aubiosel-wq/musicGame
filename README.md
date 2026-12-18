@@ -184,6 +184,10 @@ Choose **演奏约束排练室**. Find the first conflicting half-beat on a scor
 
 Choose **五拍闸桥**. Switch a mechanical five-tile bridge between 2+3 and 3+2, then strike the new main beats without a target cue after the regrouping.
 
+## 3D Entrance Gallery
+
+Choose **指挥入场观谱厅**. Read a three-staff score in perspective, distinguish ties and rests from new attacks, and mark the assigned instrument's entrance beyond the cue line.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

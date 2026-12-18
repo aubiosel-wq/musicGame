@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19253e"><title>指挥入场观谱厅 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/entrance-gallery.css">
+<script type="module" src="/src/entrance-gallery-game.js"></script>
+</head><body class="eg-page">
+<a class="eg-skip" href="#eg-desk">跳到入口标记台</a>
+<header class="eg-top"><a href="/">← Overtone Music Academy</a><span>GALLERY 43 <i></i> CONDUCTOR VIEW</span></header>
+<main class="eg-main">
+  <header class="eg-intro"><span>C03.08 / READ ACROSS THE STAVES</span><h1>指挥入场观谱厅</h1><p>指挥线后的下一声，不一定来自你要提示的乐器。对照三行总谱，圈出指定乐器第一次真正重新起音的位置。</p></header>
+  <div class="eg-layout">
+    <section class="eg-room" aria-labelledby="eg-room-title">
+      <header><h2 id="eg-room-title">三谱架 · 指挥定位线</h2><span id="eg-meter"></span></header>
+      <canvas id="eg-canvas" aria-hidden="true"></canvas>
+      <p id="eg-fallback" class="eg-caption" hidden>空间谱架无法显示；总谱、等效文字、试听与入口标记台仍能完整使用。</p>
+      <p class="eg-caption">三条谱架从后至前为长笛、单簧管、大提琴。点击该架前缘的拍格，或在标记台选择声部与时间。金线是题目的当前定位线，不会跟着试听移动。</p>
+      <div class="eg-actions eg-transport"><button id="eg-mix" class="eg-primary">从头听三声部</button><button id="eg-solo">只听指定声部</button><button id="eg-stop" disabled>停止</button><label><input type="checkbox" id="eg-mute"> 本厅静音</label></div>
+      <p class="eg-caption" id="eg-audio-note"></p><p class="eg-live" id="eg-audio" role="status">试听没有倒数、光标移动或入口提示。</p>
+      <figure class="eg-score"><figcaption>三声部实音总谱 · 所有乐器都用实音记谱</figcaption><div id="eg-score"></div></figure>
+      <details class="eg-readable"><summary>等效文字总谱（逐声部）</summary><div id="eg-text"></div></details>
+    </section>
+    <section class="eg-desk" id="eg-desk" aria-labelledby="eg-case">
+      <nav class="eg-actions" aria-label="练习模式"><button id="eg-coach" aria-pressed="true">01 指导跟谱</button><button id="eg-transfer" aria-pressed="false" disabled>02 独立定位</button><button id="eg-next" hidden>下一段总谱</button></nav>
+      <h2 id="eg-case" tabindex="-1"></h2>
+      <div class="eg-order"><span>指定声部</span><strong id="eg-target"></strong><span>定位线</span><strong id="eg-marker"></strong></div>
+      <p id="eg-instruction" class="eg-caption"></p>
+      <fieldset>
+        <legend>标记第一枚重新起音</legend>
+        <div class="eg-selects"><label for="eg-part">选声部谱架 <select id="eg-part"></select></label><label for="eg-tick">选拍内位置 <select id="eg-tick"></select></label></div>
+        <p class="eg-caption">定位线所在拍格已经过去，须严格在线后。延音线后端沿用原声，不算起音。不要把同一拍别的乐器当成指定声部。</p>
+      </fieldset>
+      <div class="eg-actions"><button id="eg-submit" class="eg-primary" disabled>核对入口标记</button><button id="eg-reset">清除标记</button></div>
+      <p id="eg-progress" class="eg-live" role="status"></p>
+      <section id="eg-feedback" class="eg-feedback" hidden aria-labelledby="eg-result"><h3 id="eg-result" tabindex="-1"></h3><p id="eg-diagnosis"></p></section>
+      <footer>休止与延音线规则：<a href="https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.08%3A_Notating_Rhythm" target="_blank" rel="noopener noreferrer">Open Music Theory · Notating Rhythm</a>。6/8 按两个附点四分大拍划格。示范为原创合成音；只练读谱与入口定位，不是乐器技术或实际指挥资格评估。</footer>
+    </section>
+  </div>
+</main>
+</body></html>
