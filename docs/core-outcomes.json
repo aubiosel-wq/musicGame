@@ -1109,15 +1109,22 @@
       "mapping": "inferred-game-atom",
       "goal": "在模拟奏鸣片段里识别呈示或再现的材料功能。",
       "mechanism": "在短段和调区路径上定位角色。",
-      "status": "practice",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/history/sonata",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "sonata-gallery",
+        "entry": "sonata-gallery.html"
       },
       "evidence": {
-        "criterion": "已有虚构片段选槽，不把固定情境当作长曲式。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在换主调、动机和卡片顺序的独立任务中判别主题功能；浏览器用主题正确而调性版本错误的反例证实分开计分。",
+        "unit": {
+          "file": "test/sonata-gallery.test.js",
+          "testName": "theme identity, tonal version and explicit labels are independently scored"
+        },
+        "browser": {
+          "file": "qa/sonata-gallery.cjs",
+          "probe": "independentThemeVsKey"
+        },
         "external": null
       }
     },

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21333c"><meta name="description" content="在三维奏鸣曲长廊试听原创乐句，重建呈示、展开和再现，找出同一副部从属调回归主调的证据。">
+<title>奏鸣曲长廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/sonata-gallery.css">
+<script type="module" src="./src/sonata-gallery-game.js"></script>
+</head>
+<body class="sg-page"><a class="sg-skip" href="#sg-main">跳到三厅长廊</a>
+<header class="sg-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>音乐分析 / SONATA FORM <b>31</b></span></header>
+<main class="sg-main" id="sg-main">
+<header class="sg-intro"><p class="sg-kicker">FORM &amp; TONAL JOURNEY / THE THREE ROOMS</p><h1>奏鸣曲长廊</h1><p>一段旋律回来了，它也回到主调了吗？试听拆散的原创片段，在三厅长廊铺好乐谱，再把整段接起来听。</p></header>
+<section class="sg-case" aria-label="选择乐章">
+ <div class="sg-case-tabs" role="group" aria-label="乐章">
+  <button type="button" id="sg-guide" aria-pressed="true">01 · 晨光 / 引导</button><button type="button" id="sg-transfer" aria-pressed="false">02 · 向海 / 迁移</button>
+ </div>
+ <div><p id="sg-source-code" class="sg-kicker"></p><h2 id="sg-source-title"></h2><p id="sg-case-text"></p></div>
+</section>
+<div class="sg-layout">
+<section class="sg-stage" aria-labelledby="sg-stage-title">
+ <div class="sg-bar"><h2 id="sg-stage-title">三厅工作谱 / RECONSTRUCTION</h2><span id="sg-current">当前谱位 01</span></div>
+ <canvas id="sg-canvas" aria-hidden="true"></canvas><p id="sg-fallback" class="sg-note" hidden>绘图不可用。下方谱位按钮和右侧原生表单支持完整拼接、试听与验收。</p>
+ <div class="sg-slots" id="sg-slots" role="group" aria-label="谱位"></div>
+ <p class="sg-note">点选谱位再放入卡片，也可以把卡片拖到展台。每张卡都是八拍；同一张卡可以使用多次。</p>
+ <div class="sg-transport" role="group" aria-label="乐句试听">
+  <button type="button" id="sg-anchor">听主调参考</button>
+  <button type="button" id="sg-source" class="sg-primary">听完整原稿</button>
+  <button type="button" id="sg-board">听当前拼接</button><button type="button" id="sg-stop">停止</button>
+ </div>
+ <p class="sg-live" id="sg-audio-status" role="status"></p>
+</section>
+<section class="sg-console" aria-labelledby="sg-editor">
+ <p class="sg-kicker">FRAGMENT ARCHIVE / 片段库</p><h2 id="sg-editor">试听并放入</h2>
+ <div class="sg-clips" id="sg-clips" role="group" aria-label="片段卡"></div>
+ <p id="sg-clip-info" class="sg-note"></p>
+ <div class="sg-transport">
+  <button type="button" id="sg-audition">试听已选卡</button><button type="button" id="sg-place" class="sg-primary">把卡放入当前谱位</button>
+ </div>
+ <label for="sg-native-slot">当前谱位<select id="sg-native-slot"></select></label>
+ <label for="sg-native-card">该位置的片段<select id="sg-native-card"></select></label>
+ <fieldset><legend>填写听到的调性</legend>
+  <label for="sg-first-label">呈示最后一句落在哪个调？<select id="sg-first-label"></select></label>
+  <label for="sg-last-label">再现最后一句落在哪个调？<select id="sg-last-label"></select></label>
+ </fieldset>
+ <div class="sg-transport">
+  <button type="button" id="sg-grade" class="sg-primary">验收重建</button><button type="button" id="sg-reset">清空拼接</button>
+ </div>
+ <p class="sg-live" id="sg-status" role="status"></p>
+</section>
+</div>
+<div class="sg-grid">
+<section class="sg-paper" id="sg-guide-panel" aria-labelledby="sg-guide-title">
+ <h2 id="sg-guide-title">同一副部，两种调性</h2>
+ <p id="sg-guide-explain">先听去掉伴奏的副部轮廓，再加上实音和声比较终点。辨认主题不是只听最后一个音；辨认调性也要听低音和终止式。</p>
+ <div class="sg-transport" role="group" aria-label="副部对照">
+  <button type="button" id="sg-guide-away">听 S · 属调</button><button type="button" id="sg-guide-home">听 S · 主调</button>
+  <label class="sg-check"><input type="checkbox" id="sg-melody-only">只听旋律</label>
+ </div>
+ <details><summary>看本练习的七格模型</summary><ol id="sg-guide-map"></ol></details>
+</section>
+<section class="sg-paper" aria-labelledby="sg-result-title"><h2 id="sg-result-title">听辨回执</h2><p id="sg-result"></p><ol id="sg-issues" aria-label="各谱位结果"></ol></section>
+</div>
+<details class="sg-paper sg-reading"><summary>为什么是这个调？本示例的音乐史边界</summary>
+ <p id="sg-example-model">这是一个缩短、原创的大调教学模型，体现常见奏鸣曲式里从主调离开、再在主调解决的过程。P 是主部，TR 是连接，S 是副部。呈示中的 S 及其终止在属调；展开把 P 的短材料放进两个小调语境，转回主调属和声作返场准备；再现改写 TR，使同一个 S 在主调完结。</p>
+ <p>这个例子不包含常见的呈示反复、闭部或尾声，也不是历史曲目分析模板。展开发生什么、再现怎样开始、主题怎样对比、是否采用这个调性计划，都随作品与时代变化。</p>
+ <p>音频为原创合成，不需要录音、装置或外部账户。迁移工单不显示调名、卡片主题或原稿的位置线索；对音乐音高的听辨需要听到音频，无 Canvas 路线并不改变这一点。</p>
+ <p>阅读：<a href="https://musictheory.pugetsound.edu/mt21c/SonataIntroduction.html">University of Puget Sound · Sonata Form</a>，<a href="https://openmusictheory.github.io/SonataTheory-exposition.html">Open Music Theory · Exposition types</a>，<a href="https://openmusictheory.github.io/sonataDevelopment.html">Open Music Theory · Development</a>。</p>
+</details>
+</main>
+<noscript><p>本关需要 JavaScript 播放片段和检查重建。</p></noscript>
+</body></html>

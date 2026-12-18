@@ -136,6 +136,10 @@ Choose **织声小剧场**. Learn by isolating lines and comparing illustrative 
 
 Choose **节拍构型台**. Compare two meter grids over exactly the same melodic onsets, distinguish a surface offbeat accent from a syncopation sustained across the next beat, and mark the appropriate notes under a new tempo and hearing reference.
 
+## 3D Sonata Gallery
+
+Choose **奏鸣曲长廊**. Reconstruct a deliberately bounded major-mode sonata model across three rooms, after hearing an original full example. A new tonic and new motives separately test theme identity and the tonal version that belongs in each slot. The model is not a rule for every historical sonata.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
