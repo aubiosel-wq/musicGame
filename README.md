@@ -104,6 +104,10 @@ Choose **旅途配乐台**. Trigger zones along a 3D route and compare vertical 
 
 Choose **教学排练室**. Observe a fictional learner, design a rehearsal intervention, and retest at the original tempo without guidance. Better results during slower practice are not treated as proof of transfer. The examples are deterministic simulations, not real student or clinical data.
 
+## 3D Two-Part Dictation Chamber
+
+Choose **双声部听写室** and reconstruct the upper and lower voices on separate timelines. Guided mode can isolate a voice; independent transfer presents only the complete unmarked mix. Pitch, onset and duration are scored separately for both parts, with the first attempt distinguished from later review.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

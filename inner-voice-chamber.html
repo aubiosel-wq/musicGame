@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242039">
+<meta name="description" content="听两条独立旋律并在三维声道中写回起音、音高和时值；完成无视觉提示的双声部听写。">
+<title>双声部听写室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/inner-voice-chamber.css">
+<script type="module" src="./src/inner-voice-chamber-game.js"></script>
+</head>
+<body class="iv-page"><a class="iv-skip" href="#iv-main">跳到双声部听写</a>
+<header class="iv-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>听辨与音乐技能 <b>22</b></p></header>
+<main id="iv-main" class="iv-main">
+<header class="iv-intro"><p class="iv-kicker">AURAL SKILLS ATELIER / TWO-PART DICTATION</p><h1>双声部听写室</h1><p>同一个拍框里，两条旋律可以各自停顿、持续和进入。不要只记最亮的那条线。</p></header>
+<nav class="iv-modes" aria-label="听写条件"><button type="button" data-mode="guided" aria-pressed="true">01 导引听写</button><button type="button" data-mode="transfer" id="iv-transfer" aria-pressed="false" disabled>02 双声部盲听</button></nav>
+<div class="iv-layout">
+<section class="iv-stage" aria-label="三维双声部听写台">
+ <div class="iv-stage-bar"><span>TWO-PART CHAMBER / 4:4</span><span id="iv-key"></span></div>
+ <canvas id="iv-canvas" aria-hidden="true"></canvas><p id="iv-fallback" class="iv-fallback" hidden>绘图不可用。可从下方原生音高、时值选择框完成双声部听写。</p>
+ <div class="iv-legend"><span>■ 高声部</span><span>■ 低声部</span><span>点击音高/时间轨放音；长度对应时值。</span></div>
+ <div class="iv-actions iv-transport" role="group" aria-label="试听原句">
+  <button type="button" data-source="both" aria-pressed="false">听原句双声部</button>
+  <button type="button" data-source="upper" aria-pressed="false">只听原高声部</button>
+  <button type="button" data-source="lower" aria-pressed="false">只听原低声部</button>
+ </div>
+ <div class="iv-actions iv-transport" role="group" aria-label="试听自己的听写">
+  <button type="button" data-draft="both" aria-pressed="false">听我写的双声部</button>
+  <button type="button" data-draft="upper" aria-pressed="false">听我写的高声部</button>
+  <button type="button" data-draft="lower" aria-pressed="false">听我写的低声部</button>
+  <button type="button" id="iv-stop" disabled>停止</button>
+ </div>
+ <p id="iv-audio-status" class="iv-status" role="status">音频只在你点按播放后启动。</p>
+</section>
+<aside class="iv-console" aria-labelledby="iv-title">
+ <p id="iv-ticket" class="iv-kicker">练习 / LANTERN</p><h2 id="iv-title">两根线，各自落拍</h2>
+ <p id="iv-brief"></p><p id="iv-hint" class="iv-hint"></p>
+ <div class="iv-actions" role="group" aria-label="当前编辑声部">
+  <button type="button" data-voice="upper" aria-pressed="true">写高声部</button><button type="button" data-voice="lower" aria-pressed="false">写低声部</button>
+ </div>
+ <p id="iv-inspect" class="iv-inspect"></p>
+ <div class="iv-actions"><button type="button" id="iv-grade" class="iv-primary">验收听写</button><button type="button" id="iv-next" class="iv-primary" hidden>下一组未知原句</button><button type="button" id="iv-clear">清空当前声部</button></div>
+ <p id="iv-status" class="iv-status" role="status"></p>
+ <section id="iv-result" class="iv-result" aria-labelledby="iv-result-title" hidden><h3 id="iv-result-title" tabindex="-1">两条声部的反馈</h3><div id="iv-feedback"></div></section>
+</aside>
+</div>
+<section class="iv-editor" aria-labelledby="iv-editor-title">
+ <h2 id="iv-editor-title">双声部工作台 <span>当前 4/4：八个八分格</span></h2><p>保留原句的空隙。一个声部内不重叠；两个声部可在同一时间重合。可直接用键盘调整音高和时值。</p>
+ <div id="iv-steps" class="iv-steps"></div>
+</section>
+<details class="iv-notes" open><summary>导引与盲听有何不同？</summary>
+ <p>导引可分声部听并查看起音列；独立盲听只播放同音色、居中混音的完整原句，原句无逐音视觉提示。可以任意回放自己的答案，不会混入原句。重做已看过反馈的原句只记复盘。</p>
+ <p>这里只评给定片段的声部归属、音高、起音和时值。两声部教材范围参考 <a href="https://college.berklee.edu/courses/et-212" target="_blank" rel="noopener noreferrer">Berklee · Ear Training 4</a>；这不是完整本科听觉训练认证。所有听写片段原创合成，不使用麦克风或外部音频。</p>
+</details>
+</main><noscript>请开启 JavaScript 使用双声部听写室。</noscript></body></html>
