@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c262b">
+<meta name="description" content="在三维监听室摆放听者、修改墙面并试听直达声和早期反射。">
+<title>近距声场台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/early-field.css">
+<script type="module" src="./src/early-field-game.js"></script>
+</head>
+<body class="ef-page">
+<a class="ef-skip" href="#ef-main">跳到近距声场台</a>
+<header class="ef-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>PRODUCTION STUDIES / EARLY FIELD</span></header>
+<main id="ef-main" class="ef-main">
+<header class="ef-intro"><p class="ef-kicker">ACOUSTIC STUDIO / SPECIALIST PILOT</p><h1>近距声场台</h1><p>直达声到达听者后，哪面墙先把声音送回来？移动听位、替换墙面，中途不丢掉原有的直达起点。</p><p class="ef-scope">二维等高路径置于三维教室中 · 无麦克风 · 不估算现实声压</p></header>
+<nav class="ef-buttons" aria-label="切换监听室"><button type="button" id="ef-guide" aria-pressed="true">01 · 松影监听台</button><button type="button" id="ef-transfer" aria-pressed="false">02 · 海港监听台</button></nav>
+<div class="ef-grid">
+<section class="ef-stage" aria-labelledby="ef-room">
+<header class="ef-bar"><div><p id="ef-tag" class="ef-kicker"></p><h2 id="ef-room"></h2></div><p id="ef-size"></p></header>
+<canvas id="ef-canvas" aria-hidden="true" hidden></canvas>
+<p id="ef-fallback" class="ef-note" hidden>三维绘图不可用。可用下方听位、墙面控件与路径数值完成同一练习。</p>
+<div class="ef-panel">
+<p class="ef-legend">实线是直达声，虚线是一阶反射。点房间边缘墙牌更换该墙处理，或点听位编号。下方编辑器提供同样的操作。</p>
+<div id="ef-seats" class="ef-buttons" role="group" aria-label="选择听者位置"></div>
+<div id="ef-audio-buttons" class="ef-buttons" role="group" aria-label="试听直达声与反射">
+<button type="button" data-play="direct" aria-pressed="false">只听直达</button><button type="button" data-play="wet" aria-pressed="false">只听反射</button>
+<button type="button" data-play="mix" aria-pressed="false">听当前混合</button><button type="button" id="ef-stop">停止</button></div>
+<label class="ef-check"><input type="checkbox" id="ef-slow"> 将到达时间差放大 8 倍（只用于辨听）</label>
+<p id="ef-audio" class="ef-status" role="status">已有原创短脉冲，可不播放完成任务。</p>
+<div class="ef-buttons" id="ef-demo"><button type="button" id="ef-reference" data-play="reference" aria-pressed="false">听原始硬墙作对照</button></div>
+</div>
+</section>
+<section class="ef-editor" aria-labelledby="ef-mission">
+<p class="ef-kicker">TREATMENT &amp; MEASUREMENT / 工作单</p><h2 id="ef-mission">先保留直达，再拆反射</h2>
+<p id="ef-brief"></p><p id="ef-targets" class="ef-note"></p>
+<div class="ef-readings" id="ef-readings" aria-label="当前模拟指标" aria-live="polite" aria-atomic="true"></div>
+<form id="ef-work" novalidate>
+<fieldset><legend>一阶反射 · 改变墙面</legend><div id="ef-wall-controls" class="ef-wall-controls"></div></fieldset>
+<div class="ef-buttons"><button type="submit" class="ef-primary">复核监听工单</button><button type="button" id="ef-reset">重置本房</button></div>
+</form>
+<section id="ef-result" class="ef-result" role="status" hidden></section>
+<details open><summary>路径表（以直达声为 0 ms）</summary>
+<div class="ef-tabular"><table><caption>只看一阶路径；相对幅度不是声压或听感响度。</caption>
+<thead><tr><th scope="col">路径</th><th scope="col">长 m</th><th scope="col">延后 ms</th><th scope="col">幅度比</th></tr></thead><tbody id="ef-paths"></tbody></table></div>
+<div class="ef-buttons" id="ef-traces" role="group" aria-label="突出显示路径"></div>
+</details>
+<details><summary>为什么相加后不只是更响？</summary><p id="ef-phases"></p><p>这三处频率只用于查看同相与反相相加；它不是宽频响应测量，也不是工单计分项。</p></details>
+</section>
+</div>
+<footer class="ef-foot"><p>此处的近距是摆位任务的名称，不代表严格的物理近场。模型只含矩形的四个侧墙、点声源、343 m/s、按距离衰减和简化反射系数，不模拟低频模态、混响尾或人体耳部。声像只是帮助区分路径。</p><p>方法背景：<a href="https://pubs.aip.org/asa/jasa/article/65/4/943/765693/Image-method-for-efficiently-simulating-small-room" rel="noopener noreferrer" target="_blank">Allen 与 Berkley 的镜像声源法</a>。本页仅取更窄的一阶几何演示，不作录音棚测量或听力安全判断。</p></footer>
+</main>
+<noscript>请开启 JavaScript 使用近距声场台。</noscript>
+</body>
+</html>

@@ -355,8 +355,8 @@
         {
           "id": "S06.acoustic-reflections",
           "outcome": "早期反射、干湿声与房间对比",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "early-field",
           "acceptance": "移动声源和听点，换一间房找有效反射路径并核对实际产生的脉冲。",
           "notEvidence": "学习用合成模型不是房间实测或声学工程认证。"
         },

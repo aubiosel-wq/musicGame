@@ -324,6 +324,10 @@ Open **Local Save** from the Academy or the Atlas local-record settings to copy 
 
 Choose **弦乐四重奏记谱台**. Notate articulations in two original quartets and export the four parts as MusicXML. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Early Field
+
+Choose **早期反射测绘室**. Trace valid first-order reflection paths and listen to dry and wet signals in two virtual rooms. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
