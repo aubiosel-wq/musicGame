@@ -223,5 +223,6 @@ $('segments').addEventListener('keydown',(e)=>{
   if(!Number.isInteger(n)||!d||e.altKey||e.ctrlKey||e.metaKey)return;
   e.preventDefault();const next=Math.max(0,Math.min(WINDOWS-1,n+d));select(next);cells[next].button.focus();
 });
-window.addEventListener('pagehide',(e)=>{if(!e.persisted)worker.reset();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('切出页面，试听已停止。');});
+window.addEventListener('pagehide',(e)=>{stop('离开教室，试听已停止。');if(!e.persisted)worker.reset();});
 build();load(ROOMS.guided);
