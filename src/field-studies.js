@@ -38,6 +38,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'inner-hearing-lab', file: 'inner-hearing-lab.html', title: '无声续句排练廊', icon: 'ear' }),
   Object.freeze({ id: 'guide-tone-chamber', file: 'guide-tone-chamber.html', title: '导向音室', icon: 'harmony' }),
   Object.freeze({ id: 'breathing-score', file: 'breathing-score.html', title: '演奏约束排练室', icon: 'layers' }),
+  Object.freeze({ id: 'meter-lock', file: 'meter-lock.html', title: '五拍闸桥', icon: 'rhythm' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

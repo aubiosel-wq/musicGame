@@ -347,11 +347,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在给定的 5/8 替换分组切换后维持主拍入拍。",
-      "mechanism": "按 2+3 或 3+2 重铺短道并跟随新节拍。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "操作五格闸桥改变 2+3／3+2 分组，按听到的旧分组与不泄露答案的底脉冲维持新主拍。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "meter-lock",
+        "entry": "meter-lock.html"
+      },
       "evidence": {
-        "criterion": "现有 7/8 不代替 5/8。",
+        "criterion": "在分组切换后按新主拍持续入拍；重复、漏打、额外及提前击打独立拒绝，非设备延迟认证。",
+        "unit": {
+          "file": "test/meter-lock.test.js",
+          "testName": "duplicate windows receive zero credit and old-group, premature, or stray strikes never rescue the round"
+        },
+        "browser": {
+          "file": "qa/meter-lock.cjs",
+          "probe": "independentTransferMatched:6"
+        },
         "external": null
       }
     },

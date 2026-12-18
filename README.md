@@ -180,6 +180,10 @@ Choose **导向音室**. Move two independent guide-tone lines through a major i
 
 Choose **演奏约束排练室**. Find the first conflicting half-beat on a scored timeline. Fix breath, bow or held-note conflicts while keeping pitches and protected entrances intact.
 
+## 3D Meter Lock
+
+Choose **五拍闸桥**. Switch a mechanical five-tile bridge between 2+3 and 3+2, then strike the new main beats without a target cue after the regrouping.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

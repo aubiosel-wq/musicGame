@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#273e48"><meta name="description" content="重铺 5/8 的两段浮桥，在换组后用听觉维持新的主拍，适时扣合闸门。">
+<title>五拍闸桥 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/meter-lock.css">
+<script type="module" src="./src/meter-lock-game.js"></script>
+</head>
+<body class="ml-page"><a class="ml-skip" href="#ml-main">跳到闸桥控制</a>
+<header class="ml-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>节拍与入拍 / 5/8 INTERLOCK <b>42</b></span></header>
+<main class="ml-main" id="ml-main">
+<header class="ml-intro"><p class="ml-kicker">FIVE-EIGHTH METER / SHIFT THE GATE</p><h1>五拍闸桥</h1><p>每小节仍是五个八分音符，只有两段的先后变了。换好闸桥的接缝，听过旧分组，再用新分组的主拍扣上闸门。</p></header>
+<section class="ml-case" aria-label="选择联锁工单">
+ <div class="ml-tools" role="group" aria-label="工单"><button id="ml-guide" type="button" aria-pressed="true">01 · 日间 / 引导</button><button id="ml-transfer" type="button" aria-pressed="false">02 · 夜间 / 迁移</button></div>
+ <div><p id="ml-code" class="ml-kicker"></p><h2 id="ml-title"></h2><p id="ml-brief"></p></div>
+</section>
+<div class="ml-layout">
+<section class="ml-stage" aria-labelledby="ml-stage-title">
+ <div class="ml-bar"><h2 id="ml-stage-title">机械互锁 / LOCK BRIDGE</h2><span id="ml-stage-note"></span></div>
+ <canvas id="ml-canvas" aria-hidden="true"></canvas><p id="ml-fallback" class="ml-note" hidden>绘图不可用。下方接缝与闸柄按钮可独立完成全套排练。</p>
+ <div class="ml-tools ml-picks" role="group" aria-label="设置五格分组">
+  <button id="ml-split-2" type="button" aria-pressed="true">接缝 2+3</button><button id="ml-split-3" type="button" aria-pressed="false">接缝 3+2</button>
+ </div>
+ <p class="ml-note ml-legend">点击浮桥下的接缝，或用按钮改组。近处的闸柄接收你的输入，但没有按拍闪灯或即时正确提示。</p>
+</section>
+<section class="ml-console" aria-labelledby="ml-console-title">
+ <p class="ml-kicker">CONTROL DECK / 闸柄操作台</p><h2 id="ml-console-title">找准新主拍</h2>
+ <ol class="ml-checklist">
+  <li>把接缝改成工单指定的新分组。开始后分组锁定。</li>
+  <li>两小节旧分组给你速度；短金属声宣布下一小节更换分组。</li>
+  <li>换组后每个轻响都在细分中点，每次主拍在轻响前半格。按工单的首个主拍进入，此后在每小节的两个主拍各扣一次。</li>
+ </ol>
+ <div class="ml-tools ml-samples"><button type="button" id="ml-preview-old">听旧组示范</button><button type="button" id="ml-preview-new">听新组示范</button></div>
+ <div class="ml-tools ml-actions"><button type="button" id="ml-start" class="ml-primary">开始计时联锁</button><button type="button" id="ml-stop">停止</button></div>
+ <button id="ml-hit" type="button" aria-disabled="true" aria-describedby="ml-key-help">扣动闸柄</button>
+ <p id="ml-key-help" class="ml-note">闸柄获得焦点后用空格或回车；也可以鼠标点击或直接触按。换组前按、漏按或多按都不能开启闸门。</p>
+ <p id="ml-status" class="ml-note ml-live" role="status"></p><p id="ml-count" class="ml-note"></p>
+</section>
+</div>
+<div class="ml-grid">
+<section class="ml-paper" aria-labelledby="ml-report-title"><h2 id="ml-report-title">逐拍联锁回执</h2><p id="ml-report"></p><ol id="ml-events"></ol><p id="ml-reference"></p></section>
+<section class="ml-paper" aria-labelledby="ml-review-title"><h2 id="ml-review-title">分组核对</h2><p>短–长时是 2+3，长–短时是 3+2。两拍的时长不同，起点都不是轻响的时刻。回放参考不计分。</p>
+ <button type="button" id="ml-review" hidden>回放带目标闸响的复盘版</button><p id="ml-review-note" class="ml-note"></p>
+</section>
+</div>
+<details class="ml-paper ml-notes"><summary>计算口径、听觉参照与边界</summary>
+ <p>两种分组每小节长度都不变，分别在第 1、3 个细分或第 1、4 个细分开始主拍。两个虚拟闸桥任务改变分组、八分音符速度与首个合法扣闸位置。正式联锁的目标窗没有对应声音、不播放正确闸响，也不会显示移动时针。</p>
+ <p>改组后的轻声始终等距，落在细分中点。判分采用浏览器音频时钟与触发时间戳，只接受在每个目标窗内出现一次的记录。重复落在同一个窗内，该窗没有得分；空窗与窗口外的输入也分别记录。它未量过设备的实际扬声器延迟，不是演奏姿势或真人合奏评估。</p>
+ <p>节拍参照：<a href="https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/08%3A_20th-_and_21st-Century_Techniques/8.01%3A_Twentieth-Century_Rhythmic_Techniques">Open Music Theory · Asymmetrical Meter（含 5/8）</a>。</p>
+</details>
+</main><noscript><p>这关需要 JavaScript 播放伴奏并记录闸柄输入。</p></noscript>
+</body></html>
