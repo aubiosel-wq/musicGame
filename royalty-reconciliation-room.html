@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c2934">
+<title>版税核账室 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/royalty-reconciliation-room.css"><script type="module" src="/src/royalty-reconciliation-room-game.js"></script>
+</head><body class="rr">
+<a class="rr-skip" href="#rr-editor">跳到凭条编辑</a>
+<nav class="rr-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="rr-main">
+<header class="rr-intro"><p class="rr-kicker">MUSIC BUSINESS / STATEMENT RECONCILIATION</p><h1>版税核账室</h1>
+<p>作品池和母带池分别记账。先分清这是不是实际入账，再决定该记在哪一期、如何分账，或为什么还不能分配。</p></header>
+<div class="rr-layout">
+<section class="rr-card" aria-labelledby="rr-room-title">
+ <div class="rr-head"><h2 id="rr-room-title">双期入账档案库</h2><p id="rr-raw"></p></div>
+ <canvas id="rr-canvas" aria-hidden="true"></canvas>
+ <p id="rr-fallback" class="rr-small" hidden>立体档案库不可用。凭条、分格和整数拆分均可通过原生控件操作。</p>
+ <p class="rr-small">点击后排凭条选中，然后点柜格；也可以直接拖入柜格。柜上的数字来自当前草稿，不是核账答案。作品和母带各自有两期柜；待证和重复件不交给收款人。</p>
+ <div class="rr-actions rr-source-buttons" id="rr-source-buttons" aria-label="选择待核凭条"></div>
+</section>
+<section class="rr-card" aria-labelledby="rr-case">
+ <p class="rr-kicker">FICTIONAL CONTROL / TWO PERIODS</p><h2 id="rr-case"></h2>
+ <div class="rr-actions" aria-label="更换练习账套"><button type="button" id="rr-guide" aria-pressed="true">灯港导练</button><button type="button" id="rr-transfer" aria-pressed="false">雾岛独立复核</button></div>
+ <p id="rr-note"></p>
+ <div id="rr-policy"></div>
+ <details id="rr-bank" open><summary>独立收款控制与原始行</summary><div id="rr-bank-doc"></div></details>
+</section>
+</div>
+<section class="rr-card rr-editor" id="rr-editor" tabindex="-1" aria-labelledby="rr-editor-title">
+ <div class="rr-head"><h2 id="rr-editor-title">逐行分格与拆分</h2><p id="rr-selection"></p></div>
+ <div class="rr-actions rr-editor-buttons" id="rr-editor-buttons" aria-label="选择要编辑的凭条"></div>
+ <p id="rr-line"></p>
+ <div class="rr-actions">
+  <label class="rr-field">柜格 <select id="rr-vault"></select></label>
+  <button id="rr-place" type="button">将此行置入柜格</button>
+  <button id="rr-remove" type="button">撤回至待整理</button>
+ </div>
+ <div id="rr-share-panel" class="rr-actions" hidden>
+  <label class="rr-field"><span id="rr-party-0"></span><input type="number" id="rr-share-0" min="0" max="100000" step="1" inputmode="numeric"></label>
+  <label class="rr-field"><span id="rr-party-1"></span><input type="number" id="rr-share-1" min="0" max="100000" step="1" inputmode="numeric"></label>
+ </div>
+ <p class="rr-small" id="rr-share-note"></p>
+ <details id="rr-statement"><summary>查看原始导入凭条</summary><div id="rr-raw-statement"></div></details>
+</section>
+<section class="rr-card rr-proof" aria-labelledby="rr-proof-title">
+ <h2 id="rr-proof-title">期末控制与待证单</h2>
+ <div id="rr-balances"></div>
+ <p class="rr-small">为收到但仍无法配到目录的款项保留一行待证单。可能是目录还没关联，也可能是原报表的标识不完整；两种都尚未证实。选择可查证的下一步，不猜收款对象。</p>
+ <div class="rr-actions">
+  <label class="rr-field">正在待证的原始行 <select id="rr-witness-row"></select></label>
+  <label class="rr-field">核验请求 <select id="rr-request"></select></label>
+ </div>
+ <div class="rr-actions"><button type="button" id="rr-check" class="rr-primary">核对两期账册</button><button type="button" id="rr-export" disabled>下载本地练习回执</button><button type="button" id="rr-reset">清空本账套草稿</button></div>
+ <p id="rr-result" role="status"></p>
+ <ul id="rr-feedback"></ul>
+</section>
+<footer class="rr-small rr-limits">
+ <p>账套、名称、凭条、份额和整数单位全部虚构；没有实际币种、业务地区、付款、法律判断或应得版税建议。回执仅在当前浏览器下载，不发送，且待证状态仍未解决。</p>
+ <p>本科业务背景：<a href="https://college.berklee.edu/music-publishing">Berklee MB-335 · Music Publishing</a>／<a href="https://college.berklee.edu/courses/mb-431">MB-431 · Advanced Music Publishing Administration</a>。此处不是院校练习、课程背书或行业结算准则。</p>
+</footer>
+</main></body></html>

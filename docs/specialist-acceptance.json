@@ -463,8 +463,8 @@
         {
           "id": "S08.label-publishing",
           "outcome": "厂牌、出版和版税对账",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "royalty-reconciliation-room",
           "acceptance": "使用两个模拟账期核对录音与作品的账目、归属和缺失数据。",
           "notEvidence": "虚拟分成不替代合同或特定地区法律判断。"
         },
