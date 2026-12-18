@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "id": "JUILLIARD-PIANO-BM-CATALOG-2026-27",
+  "catalogEdition": "2026–2027",
+  "admissionCohort": null,
+  "checkedOn": "2026-12-18",
+  "track": "College Division / Piano, BM",
+  "sources": {
+    "program": "https://catalog.juilliard.edu/preview_program.php?catoid=75&poid=6855&returnto=8696",
+    "catalogIndex": "https://catalog.juilliard.edu/index.php?catoid=75",
+    "pianoDepartment": "https://www.juilliard.edu/music/instruments/piano",
+    "classroomDepartments": "https://www.juilliard.edu/music/classroom-departments",
+    "liberalArts": "https://www.juilliard.edu/school/academics/liberal-arts"
+  },
+  "accounting": {
+    "printedDegreeCredits": 152,
+    "printedYearTotals": [
+      33,
+      42,
+      42,
+      35
+    ],
+    "visibleLineYearTotals": [
+      33,
+      42,
+      40,
+      33
+    ],
+    "visibleLineTotal": 148,
+    "unreconciledCreditsByYear": [
+      0,
+      0,
+      2,
+      2
+    ],
+    "reconciliation": "unresolved-from-visible-program-page",
+    "printedCreditsAreGameDenominator": false
+  },
+  "degreeCoverage": null,
+  "creditsAwardedByGame": 0,
+  "officialProgramAtomDenominator": null,
+  "gameEvidenceScope": "仅引用 OVT-CORE-2026.12-v1 的定界软件样本和少数已登记专业试点；不追加共修分子、课程完成、师资认证或学分。",
+  "annualRequirements": [
+    {
+      "id": "APPLIED",
+      "code": "PNKMU 100",
+      "group": "applied",
+      "years": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "listedCreditsPerTerm": 5,
+      "privateLessonsPerTerm": 15,
+      "minutesPerLesson": 60
+    },
+    {
+      "id": "JURY",
+      "code": null,
+      "group": "jury",
+      "years": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "listedCreditsPerTerm": null,
+      "frequency": "each-residency-year-end-of-spring"
+    },
+    {
+      "id": "FORUM",
+      "code": "MSMUS 533R-534R",
+      "group": "piano-forum",
+      "years": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "listedCreditsPerTerm": 0
+    }
+  ],
+  "yearPlan": [
+    {
+      "year": 1,
+      "printedTotal": 33,
+      "lines": [
+        {
+          "id": "Y1-FIRST-YEAR",
+          "code": "JUILL 101",
+          "group": "first-year",
+          "titleZh": "新生课程",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-ARTS-ENTERPRISE",
+          "code": "JUILL 102",
+          "group": "first-year",
+          "titleZh": "艺术创业基础",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-EAR-I",
+          "code": "ETMUS 111-112",
+          "group": "ear-training",
+          "titleZh": "练耳 I",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-THEORY-I",
+          "code": "THMUS 111",
+          "group": "theory",
+          "titleZh": "自然音和声",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-THEORY-II",
+          "code": "THMUS 211",
+          "group": "theory",
+          "titleZh": "曲式原理",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-HISTORY-I",
+          "code": "MHMUS 111",
+          "group": "history",
+          "titleZh": "古代至 1700 年",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-PIANO-TOPICS",
+          "code": "MSMUS 100",
+          "group": "piano-topics",
+          "titleZh": "钢琴专题",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-PIANO-CLASS-I",
+          "code": "MSMUS 110",
+          "group": "piano-performance",
+          "titleZh": "钢琴表演班 I",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-WRITING",
+          "code": "LARTS 102",
+          "group": "liberal-arts",
+          "titleZh": "大学写作",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y1-KNOWLEDGE",
+          "code": "LARTS 111",
+          "group": "liberal-arts",
+          "titleZh": "知识基础",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        }
+      ]
+    },
+    {
+      "year": 2,
+      "printedTotal": 42,
+      "lines": [
+        {
+          "id": "Y2-EAR-II",
+          "code": "ETMUS 211-212",
+          "group": "ear-training",
+          "titleZh": "练耳 II",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-THEORY-III",
+          "code": "THMUS 311",
+          "group": "theory",
+          "titleZh": "半音化和声与分析",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-THEORY-IV",
+          "code": "THMUS 411",
+          "group": "theory",
+          "titleZh": "调性的边缘",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-HISTORY-II",
+          "code": "MHMUS 211",
+          "group": "history",
+          "titleZh": "1700 至 1850 年",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-HISTORY-III",
+          "code": "MHMUS 311",
+          "group": "history",
+          "titleZh": "1850 年至今",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-KEYBOARD-I",
+          "code": "KSMUS 111-112",
+          "group": "keyboard-skills",
+          "titleZh": "键盘技能 I",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-LITERATURE-I",
+          "code": "MLMUS 133-134",
+          "group": "piano-literature",
+          "titleZh": "钢琴文献 I",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-PIANO-CLASS-II",
+          "code": "MSMUS 221-222",
+          "group": "piano-performance",
+          "titleZh": "钢琴表演班 II",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-SOCIETY",
+          "code": "LARTS 112",
+          "group": "liberal-arts",
+          "titleZh": "社会、政治与文化",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y2-LARTS-CHOICE",
+          "code": "LARTS 000",
+          "group": "liberal-arts",
+          "titleZh": "文理选修额度",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        }
+      ]
+    },
+    {
+      "year": 3,
+      "printedTotal": 42,
+      "lines": [
+        {
+          "id": "Y3-CHAMBER",
+          "code": "CMENS 500-0",
+          "group": "chamber",
+          "titleZh": "室内乐",
+          "listedCredits": 4,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y3-THEORY-V",
+          "code": "THMUS 511",
+          "group": "theory",
+          "titleZh": "20 世纪及以后",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y3-THEORY-CHOICE",
+          "code": "THMUS E500",
+          "group": "theory-choice",
+          "titleZh": "理论选修额度",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        },
+        {
+          "id": "Y3-HISTORY-CHOICE",
+          "code": "MHMUS 000",
+          "group": "history-choice",
+          "titleZh": "音乐史选修额度",
+          "listedCredits": 6,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        },
+        {
+          "id": "Y3-KEYBOARD-II",
+          "code": "KSMUS 211",
+          "group": "keyboard-skills",
+          "titleZh": "键盘技能 II",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y3-LITERATURE-II",
+          "code": "MLMUS 233-234",
+          "group": "piano-literature",
+          "titleZh": "钢琴文献 II",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y3-PIANO-CLASS-III",
+          "code": "MSMUS 321-322",
+          "group": "piano-performance",
+          "titleZh": "钢琴表演班 III",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y3-LARTS-CHOICE",
+          "code": "LARTS 000-0",
+          "group": "liberal-arts",
+          "titleZh": "文理选修额度",
+          "listedCredits": 6,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        }
+      ]
+    },
+    {
+      "year": 4,
+      "printedTotal": 35,
+      "lines": [
+        {
+          "id": "Y4-CHAMBER",
+          "code": "CMENS 500-0",
+          "group": "chamber",
+          "titleZh": "室内乐",
+          "listedCredits": 4,
+          "termsForVisibleArithmetic": 1,
+          "kind": "course"
+        },
+        {
+          "id": "Y4-THEORY-CHOICE",
+          "code": "THMUS 500E",
+          "group": "theory-choice",
+          "titleZh": "理论选修额度",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        },
+        {
+          "id": "Y4-HISTORY-CHOICE",
+          "code": "MHMUS 000",
+          "group": "history-choice",
+          "titleZh": "音乐史选修额度",
+          "listedCredits": 3,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        },
+        {
+          "id": "Y4-RECITAL",
+          "code": null,
+          "group": "recital",
+          "titleZh": "毕业独奏会",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 1,
+          "kind": "performance-event"
+        },
+        {
+          "id": "Y4-LITERATURE-III",
+          "code": "MLMUS 333-334",
+          "group": "piano-literature",
+          "titleZh": "钢琴文献 III",
+          "listedCredits": 2,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y4-PIANO-CLASS-IV",
+          "code": "MSMUS 421-422",
+          "group": "piano-performance",
+          "titleZh": "钢琴表演班 IV",
+          "listedCredits": 1,
+          "termsForVisibleArithmetic": 2,
+          "kind": "course"
+        },
+        {
+          "id": "Y4-LARTS-CHOICE",
+          "code": "LARTS 000-0",
+          "group": "liberal-arts",
+          "titleZh": "文理选修额度",
+          "listedCredits": 6,
+          "termsForVisibleArithmetic": 1,
+          "kind": "choice-slot"
+        }
+      ]
+    }
+  ],
+  "chamberRule": {
+    "requiredCredits": 8,
+    "yearCredits": {
+      "3": 4,
+      "4": 4
+    },
+    "optionalDuoChamberMaxYears": 1,
+    "optionalDuoPianoMaxSemestersWithinDuo": 1,
+    "duoPianoCatalogReference": "CMENS 561-562",
+    "substitutionAddsCredits": false
+  },
+  "opportunitiesNotDegreeRequirements": [
+    {
+      "id": "OPP-CONCERTO",
+      "type": "department-opportunity",
+      "note": "钢琴系介绍协奏曲与乐团合作机会；未列为每名学生必做项目。"
+    },
+    {
+      "id": "OPP-ADDITIONAL-RECITAL",
+      "type": "department-opportunity",
+      "note": "钢琴系另有独奏与公开演出机会；不能并入唯一列明的毕业独奏会要求。"
+    },
+    {
+      "id": "OPP-DUO-OPTION",
+      "type": "conditional-substitution",
+      "note": "双人室内乐或其中双钢琴只是规定额度内的选择，不额外计学分，不视作普遍必修。"
+    }
+  ],
+  "projectMappings": [
+    {
+      "group": "first-year",
+      "state": "sample-only",
+      "evidence": [
+        {
+          "kind": "specialist-sample",
+          "room": "release-handoff",
+          "verificationFile": "qa/release-handoff.cjs"
+        }
+      ],
+      "boundary": "艺术运营交付仅与创业训练的一小面相邻；不替代学院新生课、商业务实或真实投递。"
+    },
+    {
+      "group": "applied",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "个别导师课须按真人演奏发展动作效率、触键、指法、踏板、音色和曲目；浏览器模型无法验这些能力。"
+    },
+    {
+      "group": "jury",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "每个驻校年度春季末的评委考核应由校方真人办理；不把软件成绩当 jury。"
+    },
+    {
+      "group": "recital",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "实际毕业独奏会；舞台行走、演奏连续性、音乐厅声学与表现由人评。"
+    },
+    {
+      "group": "chamber",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "真正的呼吸、对视、速度协商、排练迭代与同伴适应依赖真人；虚拟乐手不证明室内乐毕业要求。"
+    },
+    {
+      "group": "ear-training",
+      "state": "sample-only",
+      "evidence": [
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C02.01",
+          "room": "ear-observatory"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C02.05",
+          "room": "inner-voice-chamber"
+        }
+      ],
+      "boundary": "有边界的单声部与双声部听写；没有多学期全课程、持续视唱或真人声音评审。"
+    },
+    {
+      "group": "theory",
+      "state": "sample-only",
+      "evidence": [
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C04.01",
+          "room": "harmony-forge"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C04.08",
+          "room": "pivot-composition"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C05.01",
+          "room": "form-archive"
+        }
+      ],
+      "boundary": "属和弦解决、调性确认和段落判定是独立小任务；不是静态全谱、多学期分析或理论 V 全域。"
+    },
+    {
+      "group": "theory-choice",
+      "state": "institution-choice",
+      "evidence": [],
+      "boundary": "明示需用选修满足额度；不从槽位推定某一方向或每门课具体目标。"
+    },
+    {
+      "group": "history",
+      "state": "sample-only",
+      "evidence": [
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C05.06",
+          "room": "version-scanner"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C05.07",
+          "room": "technique-gallery"
+        }
+      ],
+      "boundary": "少量具名作品的时代手段和版本证据；不能代替完整时间线、阅读、证据写作或讨论。"
+    },
+    {
+      "group": "history-choice",
+      "state": "institution-choice",
+      "evidence": [],
+      "boundary": "选修额度有限定领域，实际选题和每节课目标并未查证。"
+    },
+    {
+      "group": "keyboard-skills",
+      "state": "sample-only",
+      "evidence": [
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C03.06",
+          "room": "functional-keyboard"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C03.07",
+          "room": "two-hand-lab"
+        },
+        {
+          "kind": "scoped-core-sample",
+          "outcomeId": "C03.03",
+          "room": "transposition-theatre"
+        },
+        {
+          "kind": "specialist-sample",
+          "room": "keyboard-voicelab",
+          "verificationFile": "qa/keyboard-voicelab.cjs"
+        }
+      ],
+      "boundary": "开设功能低音、双手节奏、移调和给定三线演奏；没有完整数字低音实现、混合 C 谱号缩编或十九世纪歌曲伴奏移调。"
+    },
+    {
+      "group": "piano-topics",
+      "state": "gap",
+      "evidence": [],
+      "boundary": "只查证目录列出钢琴专题；未逐项查证最新分班教学内容，不凭邻近关卡填补。"
+    },
+    {
+      "group": "piano-performance",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "表演班属于主体训练；动作、风格、长期发展和导师同伴反馈不是校验作品按钮功能。"
+    },
+    {
+      "group": "piano-forum",
+      "state": "human-required",
+      "evidence": [],
+      "boundary": "四年课程表列有零学分 Piano Forum；出席和参与细则未单独核对，不能用模拟论坛冒充。"
+    },
+    {
+      "group": "piano-literature",
+      "state": "gap",
+      "evidence": [],
+      "boundary": "项目未形成贯穿文献 I–III 的键盘曲库、历史演奏实践、文献论证或分期课程。"
+    },
+    {
+      "group": "liberal-arts",
+      "state": "out-of-product",
+      "evidence": [],
+      "boundary": "文理写作、知识基础、社会文化与选修为校方要求；不归入可游戏化音乐共修。"
+    }
+  ],
+  "nextPlayableGap": {
+    "state": "proposal-only",
+    "sourceCourse": "KSMUS 111-112",
+    "titleZh": "数字低音内声实现台",
+    "unregistered": true,
+    "relatedButNotEquivalent": [
+      "functional-keyboard",
+      "harmony-forge",
+      "keyboard-voicelab"
+    ],
+    "coreCountDelta": 0,
+    "gameCredits": 0
+  }
+}
