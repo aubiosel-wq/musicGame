@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#222c39">
+<title>延音踏板轨道台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/damper-pedal-rail.css"><script type="module" src="/src/damper-pedal-rail-game.js"></script>
+</head><body class="dp">
+<a class="dp-skip" href="#dp-edit">跳到踏板编辑</a>
+<nav class="dp-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="dp-main">
+<header class="dp-intro"><p class="dp-kicker">KEYBOARD / DAMPER AND HARMONY</p><h1>延音踏板轨道台</h1>
+<p>手已经离键，为什么还能听见这个音？把止音踏板的起落单独写进时间轴：让该连的低音连起来，又不把旧和声拖进下一处。</p></header>
+<div class="dp-layout">
+<section class="dp-card" aria-labelledby="dp-stage-title">
+ <div class="dp-head"><h2 id="dp-stage-title">止音与琴弦剖视</h2><p id="dp-window"></p></div>
+ <canvas id="dp-canvas" aria-hidden="true"></canvas>
+ <p id="dp-fallback" class="dp-small" hidden>立体剖视不可用。原生时间格、踏板写入、音符追踪表和试听仍能使用。</p>
+ <p class="dp-small">木色轨是规定的手按区间；青色轨表示手离键后因踏板而留下的同一个音。点前排时间节点定位；切换下踏／抬踏工具可直接写入。</p>
+ <div class="dp-actions" aria-label="沿时间轴查看"><button type="button" id="dp-prev">前一段</button><button type="button" id="dp-next">后一段</button></div>
+ <div class="dp-actions" aria-label="踏板试听">
+  <button type="button" id="dp-dry">听无踏板</button><button type="button" id="dp-draft" class="dp-primary">听我的踏板</button>
+  <button type="button" id="dp-a" disabled>听保留 A 案</button><button type="button" id="dp-example">听一个导练方案</button><button type="button" id="dp-stop" aria-disabled="true">停止声音</button>
+ </div>
+ <p id="dp-audio" role="status">未播放。</p>
+</section>
+<section class="dp-card">
+ <p class="dp-kicker">FIXED KEY EVENTS / EDIT PEDAL ONLY</p><h2 id="dp-title"></h2>
+ <div class="dp-actions" aria-label="切换两条练习短句"><button type="button" id="dp-guide" aria-pressed="true">玻璃灯盒导练</button><button type="button" id="dp-transfer" aria-pressed="false">夜径独立短句</button></div>
+ <p id="dp-task"></p>
+ <div id="dp-rules"></div>
+ <p id="dp-coach" class="dp-small">导练可试第 1 格踩下、第 11 格抬起，下一次第 13 格踩下、第 22 格抬起。不是唯一方法；比较“琴键仍按着”和“踏板替手留声”。</p>
+ <details><summary>本模型的同时事件与重弹规则</summary>
+  <p>同一格先处理踏板接点，再处理离键。若恰好同格抬踏，该刚离键的音不会获得新尾音，其他仍按着的琴键继续发声。已制止的音不会因重新踩踏再出现；同一音高重弹，之前那一次发音在新起音处截止，不叠加成两层。</p>
+ </details>
+</section>
+</div>
+<section class="dp-card dp-edit" id="dp-edit" tabindex="-1" aria-labelledby="dp-edit-title">
+ <div class="dp-head"><h2 id="dp-edit-title">编辑踏板接点</h2><p id="dp-selection"></p></div>
+ <div class="dp-actions" aria-label="投影时间轴工具"><button type="button" id="dp-tool-pick" aria-pressed="true">只定位</button><button type="button" id="dp-tool-down" aria-pressed="false">点轨下踏</button><button type="button" id="dp-tool-up" aria-pressed="false">点轨抬踏</button></div>
+ <div class="dp-actions"><label class="dp-field">直接定位时间格 <select id="dp-tick"></select></label><button type="button" id="dp-down">此格下踏</button><button type="button" id="dp-up">此格抬踏</button><button type="button" id="dp-remove">删除此格接点</button></div>
+ <p id="dp-marks"></p>
+ <div class="dp-actions"><button type="button" id="dp-check" class="dp-primary">核对延音</button><button type="button" id="dp-save">保留为 A 案</button><button type="button" id="dp-compare">检查两套清楚的踏法</button><button type="button" id="dp-reset">清空踏板接点</button></div>
+ <p id="dp-result" role="status"></p><ul id="dp-feedback"></ul>
+</section>
+<section class="dp-card dp-notes" aria-labelledby="dp-notes-title">
+ <h2 id="dp-notes-title">键放开以后还响多久</h2>
+ <p>时间以四分之一拍为一格，从 0 开始。表中的“发声截止”与合成试听使用同一份事件；空格和尾音都可以用文字核对。</p>
+ <div id="dp-ledger"></div>
+</section>
+<footer class="dp-small dp-limits">
+ <p>这里仅模拟二态右踏板和本练习明确指定的和声/留白，不比较半踏、声场、弦间共振、琴的实际衰减、脚的速度/姿势或身体技法。所有谱例、图形和合成音均为原创，不读取 MIDI、麦克风或硬件踏板。真实演奏需用实际琴与导师评估，软件记录不是认证。</p>
+ <p>机制来源：<a href="https://www.yamaha.com/en/musical_instrument_guide/piano/selection/">Yamaha · 钢琴右踏板与选择性延音之别</a>；学科背景：<a href="https://www.juilliard.edu/music/classroom-departments">Juilliard · Keyboard Studies</a>、<a href="https://www.juilliard.edu/sites/default/files/technical_standards.pdf#page=40">Piano Technical Standards（真实演奏要求）</a>。本厅不是院校课程或考试。</p>
+</footer>
+</main></body></html>
