@@ -27,6 +27,18 @@ const { pathToFileURL } = require('node:url');
     const p = await browser.newPage({ viewport: { width: 1440, height: 950 }, hasTouch: true, reducedMotion: 'reduce' });
     const errors = [];
     p.on('pageerror', (error) => errors.push(error.message));
+    await p.addInitScript(()=>{
+      window.atlasPaints={main:0,decor:0};
+      const draw=CanvasRenderingContext2D.prototype.drawImage,grad=CanvasRenderingContext2D.prototype.createLinearGradient;
+      CanvasRenderingContext2D.prototype.drawImage=function(...args){
+        if(this.canvas.matches('.atlas-canvas'))atlasPaints.main++;
+        return draw.apply(this,args);
+      };
+      CanvasRenderingContext2D.prototype.createLinearGradient=function(...args){
+        if(!this.canvas.isConnected)atlasPaints.decor++;
+        return grad.apply(this,args);
+      };
+    });
     await p.goto(url);
     const canvas = p.locator('canvas[data-atlas-renderer=perspective]');
     await canvas.waitFor();
@@ -34,10 +46,18 @@ const { pathToFileURL } = require('node:url');
     assert.deepEqual(new Set(visible), new Set(rooms.map(({ id }) => id)));
     assert.equal(visible.length, rooms.length);
     assert.ok(!visible.includes('learning-atlas'));
+    await p.waitForFunction(()=>window.atlasPaints.main>0&&window.atlasPaints.decor>0);
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const materialPaint=await p.evaluate(()=>({...atlasPaints}));
+    await p.waitForTimeout(120);
+    assert.deepEqual(await p.evaluate(()=>atlasPaints),materialPaint);
     const before = await p.locator('#atlas-room').textContent();
     await p.locator('#atlas-next').focus();
     await p.keyboard.press('ArrowRight');
     assert.notEqual(await p.locator('#atlas-room').textContent(), before);
+    const nextPaint=await p.evaluate(()=>({...atlasPaints}));
+    assert.ok(nextPaint.main>materialPaint.main);
+    assert.equal(nextPaint.decor,materialPaint.decor);
     const pick = async (spread, room, touch=false) => {
       const bounds = await canvas.boundingBox();
       const target=atlasPortalTargets(Math.round(bounds.width),Math.round(bounds.height),spread).find((hit)=>hit.id===room.id);
@@ -133,7 +153,7 @@ const { pathToFileURL } = require('node:url');
       search.locator('#atlas-search-results [data-open=tempo-trajectory]').tap()]);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ rooms: rooms.length, manifestOnly: true, canvasPick: true, keyboard: true,
-      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, topicSearchNoCanvas: true, searchPreviewDoesNotRecordVisit: true, searchResultPagination: true, touch: true, errors }));
+      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, topicSearchNoCanvas: true, searchPreviewDoesNotRecordVisit: true, searchResultPagination: true, cachedMaterialPassAndNoIdlePaint:true, touch: true, errors }));
   } finally {
     await browser?.close();
     server.kill();
