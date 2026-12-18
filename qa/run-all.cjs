@@ -14,7 +14,7 @@ const { pathToFileURL } = require('node:url');
   }
   const selected = FIELD_STUDIES.filter(({ id }) => !filters.length || filters.includes(id));
   const scripts = selected.map(({ id }) => (id === 'concert-hall' ? 'concert-hall-poly' : id) + '.cjs');
-  for (const name of ['smoke-field-studies.cjs', ...scripts]) {
+  for (const name of ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs'])]) {
     const entry = resolve(__dirname, name);
     await access(entry);
     console.log('');

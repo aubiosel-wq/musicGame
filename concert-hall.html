@@ -7,6 +7,7 @@
   <title>合奏排练厅 · Overtone Music Academy</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/src/concert-hall.css">
+  <link rel="stylesheet" href="/src/timing-calibration.css">
   <script type="module" src="/src/concert-hall-game.js"></script>
 </head>
 <body class="hall-page">
@@ -68,6 +69,7 @@
       <div class="hall-controls hall-audio-settings">
         <label><input type="checkbox" id="hall-mute"> 排练厅静音</label>
       </div>
+      <div id="hall-calibration"></div>
       <p id="hall-status" class="hall-status" role="status">准备就绪。排练需要开启声音。</p>
       <section class="hall-feedback" id="hall-feedback" aria-labelledby="hall-results-title" hidden>
         <h3 id="hall-results-title" tabindex="-1">击拍回放</h3>

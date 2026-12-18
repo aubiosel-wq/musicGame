@@ -1,6 +1,8 @@
 import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visibleBeat } from './concert-hall-model.js';
 import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
+import { createAudioEventClock, correctedTaps } from './timing-calibration-model.js';
+import { mountTimingCalibration } from './timing-calibration.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -44,6 +46,11 @@ const formatError = (value) => value === null ? '漏拍' : value === 0 ? '正拍
 
 let mode = 'listen';
 let context;
+const audioClock = createAudioEventClock(() => context);
+const calibration = mountTimingCalibration($('hall-calibration'), {
+  clock: audioClock, ensureAudio: audioContext, isMuted: () => el.mute.checked,
+  onStart: () => { stop(); el.feedback.hidden = true; status('跟拍测量中，排练已暂停。'); },
+});
 let active;
 let generation = 0;
 let frame = 0;
@@ -108,6 +115,7 @@ function stop({ finished = false } = {}) {
 }
 
 function select(next) {
+  calibration.cancel('测量停止。');
   if (!Object.hasOwn(copy, next) || (next === 'transfer' && !transferOpen) ||
     (next === 'poly-transfer' && !polyTransferOpen)) return;
   stop();
@@ -128,7 +136,10 @@ async function audioContext() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) throw new Error('Web Audio unavailable');
   context ??= new Audio({ latencyHint: 'interactive' });
-  if (context.state !== 'running') await context.resume();
+  if (context.state !== 'running') {
+    await context.resume();
+    audioClock.markResume();
+  }
   if (context.state !== 'running') throw new Error('Web Audio not started');
   return context;
 }
@@ -198,16 +209,23 @@ function schedulePoly(round) {
   }
 }
 
-// Map browser event time to the audio sample currently reaching the output when supported.
-function eventAudioTime(event) {
-  const clock = context.getOutputTimestamp?.();
-  const now = performance.now();
-  const eventTime = event?.timeStamp;
-  const t = Number.isFinite(eventTime) && Math.abs(eventTime - now) < 1000 ? eventTime : now;
-  if (clock && clock.contextTime > 0 && clock.performanceTime > 0 && Math.abs(now - clock.performanceTime) < 1000) {
-    return clock.contextTime + (t - clock.performanceTime) / 1000;
-  }
-  return context.currentTime + (t - now) / 1000;
+// Calibration changes judged input only, not score windows or visual playheads.
+const calibrationAllowed = (round) => Boolean(round.calibrationProfile && !round.clockChanged);
+const insideTimingWindow = (value, start, end) => value >= start && value < end;
+const judgedTimes = (round, raw, start, end) =>
+  correctedTaps(raw, round.calibrationProfile, calibrationAllowed(round))
+    .filter((value) => insideTimingWindow(value, start, end));
+function readInput(round, event) {
+  const sample = audioClock.read(event);
+  const raw = sample.seconds - round.start;
+  const compatible = sample.source === round.calibrationProfile?.source;
+  return { raw, compatible, input: raw - (compatible ? round.calibrationProfile.offsetMs / 1000 : 0) };
+}
+function timingNote(round) {
+  if (!round.calibrationProfile) return '';
+  if (round.clockChanged) return ' 本轮计时来源变化，全部使用未修正击拍。';
+  return ' 本轮应用跟拍偏移 ' +
+    (round.calibrationProfile.offsetMs > 0 ? '+' : '') + round.calibrationProfile.offsetMs + ' ms。';
 }
 
 function flash(phaseWithinStep, on) {
@@ -215,7 +233,8 @@ function flash(phaseWithinStep, on) {
 }
 
 function showFeedback(round) {
-  const { hits, extras, meanError, matched, passed } = scoreRound(round.plan.targets, round.taps);
+  const { hits, extras, meanError, matched, passed } = scoreRound(round.plan.targets,
+    judgedTimes(round, round.taps, round.plan.barSeconds - .13, round.plan.duration));
   if (passed && round.mode === 'guided' && !transferOpen) {
     transferOpen = true;
     modeButtons.find((button) => button.dataset.mode === 'transfer').disabled = false;
@@ -225,7 +244,7 @@ function showFeedback(round) {
   el.resultsTitle.textContent = '击拍回放 · ' + outcome;
   el.summary.textContent = '命中 ' + matched + '/' + hits.length + '；多击 ' + extras + ' 次；平均绝对误差 ' +
     (meanError === null ? '—' : meanError + ' 毫秒') + grouping +
-    (passed && round.mode === 'guided' ? '。已解锁迁移测验。' : '。');
+    (passed && round.mode === 'guided' ? '。已解锁迁移测验。' : '。') + timingNote(round);
   el.results.replaceChildren(...hits.map((error, i) => {
     const item = document.createElement('li');
     item.dataset.result = error === null ? 'miss' : 'hit';
@@ -241,7 +260,9 @@ function showFeedback(round) {
 
 function showPolyFeedback(round) {
   const { poly, polyTaps } = round;
-  const score = scorePoly(poly, polyTaps);
+  const corrected = Object.fromEntries(['a', 'b'].map((voice) => [voice,
+    judgedTimes(round, polyTaps[voice], poly.start - poly.tolerance, poly.duration)]));
+  const score = scorePoly(poly, corrected);
   const unlock = score.passed && round.mode === 'poly-guided' && poly.voices.length === 2 && !polyTransferOpen;
   if (unlock) {
     polyTransferOpen = true;
@@ -256,7 +277,7 @@ function showPolyFeedback(round) {
   });
   if (score.entrances.length) statistics.push('合拍 ' + score.together + '/' + score.entrances.length + '（两声部相差不超过 80 毫秒）');
   el.summary.textContent = statistics.join('；') + '。' +
-    (unlock ? '已解锁复节奏迁移。' : poly.voices.length === 1 ? '选双声部练习后可解锁迁移。' : '');
+    (unlock ? '已解锁复节奏迁移。' : poly.voices.length === 1 ? '选双声部练习后可解锁迁移。' : '') + timingNote(round);
   const item = (text, pass) => {
     const li = document.createElement('li');
     li.dataset.result = pass ? 'hit' : 'miss';
@@ -316,7 +337,7 @@ function animatePoly(round, elapsed) {
 
 function animate(round) {
   if (active !== round) return;
-  const elapsed = eventAudioTime() - round.start;
+  const elapsed = audioClock.read().seconds - round.start;
   if (elapsed >= round.duration) {
     stop({ finished: true });
     if (round.poly) showPolyFeedback(round);
@@ -357,6 +378,7 @@ function animate(round) {
 }
 
 async function start() {
+  calibration.cancel('测量停止。');
   if (active) {
     stop();
     status(patternName[mode] + '已停止。可随时重来。');
@@ -400,6 +422,7 @@ async function start() {
     }
     const round = {
       mode: current, plan, poly, master, a, b, sources: [], taps: [], polyTaps: { a: [], b: [] },
+      calibrationProfile: calibration.profile(), clockChanged: false,
       start: audio.currentTime + .16, duration: poly?.duration ?? plan?.duration ?? POLYRHYTHM.step * 36,
     };
     active = round;
@@ -434,21 +457,27 @@ async function start() {
 function tap(event) {
   const round = active;
   if (!round?.plan) return;
-  const time = eventAudioTime(event) - round.start;
-  if (time >= round.plan.barSeconds - .13 && time < round.plan.duration && round.taps.length < 60) round.taps.push(time);
+  const { raw, input, compatible } = readInput(round, event);
+  const start = round.plan.barSeconds - .13, end = round.plan.duration;
+  if ((insideTimingWindow(input, start, end) || insideTimingWindow(raw, start, end)) && round.taps.length < 60) {
+    if (round.calibrationProfile && !compatible) round.clockChanged = true;
+    round.taps.push(raw);
+  }
 }
 
 function playPolyPad(event, pad) {
   const round = active;
   if (!round?.poly) return;
   const { poly, polyTaps } = round;
-  const time = eventAudioTime(event) - round.start;
-  if (time < poly.start - poly.tolerance || time >= poly.duration) return;
+  const { raw, input, compatible } = readInput(round, event);
+  if (!insideTimingWindow(input, poly.start - poly.tolerance, poly.duration) &&
+      !insideTimingWindow(raw, poly.start - poly.tolerance, poly.duration)) return;
   const voices = pad === 'both' ? ['a', 'b'] : [pad];
   if (voices.some((voice) => !poly.voices.includes(voice) || polyTaps[voice].length >= 60)) return;
+  if (round.calibrationProfile && !compatible) round.clockChanged = true;
   const when = context.currentTime + .007;
   for (const voice of voices) {
-    polyTaps[voice].push(time);
+    polyTaps[voice].push(raw);
     addVoice(round, round[voice], when, voice === 'a' ? wood : bell, .82);
   }
 }
@@ -469,6 +498,7 @@ el.polyStart.addEventListener('click', start);
 el.voiceA.addEventListener('change', mix);
 el.voiceB.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
+  if (el.mute.checked) calibration.cancel('测量因静音停止。');
   if (el.mute.checked && testMode(active?.mode)) {
     stop();
     status('迁移测验已暂停。取消静音后可以重来。');
@@ -497,12 +527,14 @@ document.addEventListener('keydown', (event) => {
   if (!event.repeat) tap(event);
 });
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) calibration.cancel('测量因离开页面停止。');
   if (document.hidden && active) {
     stop();
     status('离开页面时已停止排练。返回后可重来。');
   }
 });
 window.addEventListener('pagehide', () => {
+  calibration.cancel();
   stop();
   scene?.dispose?.();
 });

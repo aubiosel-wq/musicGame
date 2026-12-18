@@ -1,0 +1,23 @@
+.timing-cal {
+  border: 1px solid #89738a; border-radius: 8px;
+  background: #222b3a; color: #f3e9db; padding-inline: 9px;
+  font-size: .78rem; line-height: 1.48;
+}
+.timing-cal summary {
+  display: list-item; align-content: center; min-height: 44px;
+  padding-inline: 4px; font-weight: 700; cursor: pointer; color: #f1cca0;
+}
+.timing-cal-body { display: grid; gap: 6px; padding: 0 4px 10px; }
+.timing-cal-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.timing-cal-button {
+  appearance: none; color: #f3e9db; background: #3c4055; border: 1px solid #8e839a;
+  border-radius: 7px; padding: 3px 8px; min-height: 44px; font: 700 .78rem/1.32 system-ui,sans-serif;
+  cursor: pointer; touch-action: manipulation;
+}
+.timing-cal-button:disabled { opacity: .63; cursor: not-allowed; }
+.timing-cal-button:focus-visible, .timing-cal summary:focus-visible { outline: 2px solid #ffe0a6; outline-offset: 2px; }
+.timing-cal-button kbd { font: .69rem var(--mono,monospace); }
+.timing-cal-use { display: inline-flex; align-items: center; min-height: 36px; gap: 7px; }
+.timing-cal-use input { accent-color: #f4c998; }
+.timing-cal-status { color: #c2ebd4 !important; font-weight: 660; font-variant-numeric: tabular-nums; }
+.timing-cal-note { color: #ddd1ca !important; font-size: .72rem; }

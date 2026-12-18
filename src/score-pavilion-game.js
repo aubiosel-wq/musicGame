@@ -1,6 +1,8 @@
 import { PHRASES, KEYBOARD, noteName, hz, beatLength, isBlack, scoreReading } from './score-pavilion-model.js';
 import { notationMarkup, descriptionOf } from './score-pavilion-notation.js';
 import { mountPianoStage } from './score-pavilion-scene.js';
+import { createAudioEventClock } from './timing-calibration-model.js';
+import { mountTimingCalibration } from './timing-calibration.js';
 
 const $ = (name) => document.getElementById('sp-' + name);
 const el = {
@@ -14,6 +16,11 @@ let mode='guided',phrase=PHRASES.guided,octave=4,unlocked=false;
 let phase='idle',attempts=[],anchor=null,guideIndex=-1,lit=null;
 let generation=0,litTimer=0,timers=[];
 let context,master;
+const audioClock=createAudioEventClock(()=>context,{timestampToleranceMs:1300});
+const calibration=mountTimingCalibration($('calibration'),{
+  clock:audioClock,canApply:false,ensureAudio:async()=>await audio()?context:null,isMuted:()=>el.mute.checked,
+  onStart:()=>{clearRun();setPhase('idle');redraw();announce('跟拍测量中，视奏已暂停。');},
+});
 const sources=new Set();
 try{ el.mute.checked=JSON.parse(localStorage.getItem('overtone-academy-v1'))?.muted===true; }catch{ /* session only */ }
 const scene=mountPianoStage(document.querySelector('.sp-canvas'),press);
@@ -61,7 +68,7 @@ async function audio(){
   if(!Audio)return false;
   try{
     if(!context){ context=new Audio({latencyHint:'interactive'});master=context.createGain();master.gain.value=.67;master.connect(context.destination); }
-    if(context.state!=='running')await context.resume();
+    if(context.state!=='running'){await context.resume();audioClock.markResume();}
     return context.state==='running'&&!el.mute.checked;
   }catch{return false;}
 }
@@ -107,6 +114,7 @@ function setPhase(next){
 }
 function clearResults(){ el.results.hidden=true;el.detail.replaceChildren(); }
 function select(next){
+  calibration.cancel('测量停止。');
   if(!Object.hasOwn(PHRASES,next)|| (next==='transfer'&&!unlocked))return;
   clearRun();clearResults();mode=next;phrase=PHRASES[next];attempts=[];anchor=null;setPhase('idle');
   for(const button of modeButtons)button.setAttribute('aria-pressed',String(button.dataset.mode===next));
@@ -135,7 +143,7 @@ function anchorAt(time){
   later(finish, (8*beat+.45)*1000);
   audio().then((enabled)=>{
     if(!enabled||version!==generation||phase!=='playing')return;
-    const current=context.currentTime,elapsed=(performance.now()/1000-anchor);
+    const current=context.currentTime,elapsed=(audioClock.read().performanceMs/1000-anchor);
     for(let tick=1;tick<8;tick++){
       const at=current+tick*beat-elapsed;
       if(at>current+.035)sound(0,at,.043,tick===4?.16:.105,true);
@@ -145,10 +153,10 @@ function anchorAt(time){
 }
 
 function press(pitch,event){
-  if(!Number.isInteger(pitch)||pitch<48||pitch>71)return;
-  const timestamp=event?.timeStamp;
-  const now=performance.now();
-  const at=(Number.isFinite(timestamp)&&Math.abs(timestamp-now)<1300?timestamp:now)/1000;
+  if(calibration.busy()||!Number.isInteger(pitch)||pitch<48||pitch>71)return;
+  // Relative-to-first-note measures deliberately stay in performance time.
+  // Subtracting a device offset from already anchored intervals would bias them.
+  const at=audioClock.read(event).performanceMs/1000;
   if(phase==='demo'){clearRun();setPhase('idle');}
   if(phase==='armed')anchorAt(at);
   if(phase==='playing')attempts.push({pitch,at});
@@ -158,6 +166,7 @@ function press(pitch,event){
 }
 
 function startOrFinish(){
+  calibration.cancel('测量停止。');
   if(phase==='playing'||phase==='armed'){finish();return;}
   clearRun();clearResults();attempts=[];anchor=null;guideIndex=phrase.guided?0:-1;
   setPhase('armed');redraw();audio();
@@ -165,6 +174,7 @@ function startOrFinish(){
 }
 
 async function demo(){
+  calibration.cancel('测量停止。');
   if(phase==='demo'){clearRun();setPhase('idle');redraw();announce('试听已停止。');return;}
   if(!phrase.guided||phase!=='idle')return;
   clearRun();const version=generation;
@@ -206,7 +216,7 @@ function finish(){
 el.start.addEventListener('click',startOrFinish);
 el.demo.addEventListener('click',demo);
 el.reset.addEventListener('click',()=>select(mode));
-el.mute.addEventListener('change',()=>{if(el.mute.checked)stopSounds();announce(el.mute.checked?'已静音。仍可练习。':'已取消静音。');});
+el.mute.addEventListener('change',()=>{if(el.mute.checked){stopSounds();calibration.cancel('测量因静音停止。');}announce(el.mute.checked?'已静音。仍可练习。':'已取消静音。');});
 for(const b of modeButtons)b.addEventListener('click',()=>select(b.dataset.mode));
 for(const b of octaves)b.addEventListener('click',()=>setBank(Number(b.dataset.octave)));
 document.addEventListener('keydown',(event)=>{
@@ -217,5 +227,6 @@ document.addEventListener('keydown',(event)=>{
   const offset=KEYBOARD[event.code];
   if(offset!==undefined){event.preventDefault();press(12*(octave+1)+offset,event);}
 });
-window.addEventListener('pagehide',clearRun);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)calibration.cancel('测量因离开页面停止。');});
+window.addEventListener('pagehide',()=>{calibration.cancel();clearRun();});
 setupKeys();select('guided');

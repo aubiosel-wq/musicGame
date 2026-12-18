@@ -60,6 +60,10 @@ Choose **乐团音像厅** to seat four simulated instrument sections on a 3D st
 
 Choose **动机工坊**. Write two short phrases by placing notes on a spatial timeline, listen to either or both, and export your own MIDI. Transformation drills test precise transposition and inversion separately from free composition. Free writing receives descriptive feedback, not an artistic score.
 
+## Optional timing calibration
+
+The Concert Hall and Score Pavilion offer a voluntary tap-count check. Hall scoring applies the estimated signed tap bias only after explicit opt-in and for the same time source. Pavilion timing is relative to the first note and already cancels a fixed offset, so calibration there is diagnostic only. This checks combined browser and tapping behavior; it is not a physical-device latency measurement.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
