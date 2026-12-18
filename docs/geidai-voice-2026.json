@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "GEIDAI-UG-VOICE-2026R8",
+  "program": {
+    "institution": "東京藝術大学",
+    "division": "音楽学部",
+    "name": "声楽科",
+    "level": "undergraduate",
+    "entryYear": 2026,
+    "referenceYear": 2026,
+    "normalYears": 4,
+    "excluded": [
+      "大学院音楽研究科・声楽専攻",
+      "大学院音楽研究科・オペラ専攻",
+      "別科",
+      "教職課程所属資格",
+      "入学試験・選抜対策",
+      "2025年度以前・2027年度以降の入学者",
+      "他大学・別学科・全音楽学部集計"
+    ]
+  },
+  "policy": {
+    "baseline": "2026 undergraduate handbook controls the credit table; timetable controls the observed offering, not the credit table or assignments.",
+    "creditUnit": "published curriculum credits, not learning outcomes or game credits",
+    "officialLearningOutcomeListInferred": false,
+    "degreeCompletionMeasured": false,
+    "studentPerformanceMeasured": false,
+    "coveragePercentage": null,
+    "coverageDenominator": null,
+    "localCasesNeverSubstituteForFacultyOrRecital": true,
+    "atomsAreProjectLocal": true
+  },
+  "snapshot": {
+    "commit": "bb6b6389200d3ab0785260cb849667a821fed78c",
+    "lastMilestone": "M198",
+    "registryPath": "src/field-studies.js",
+    "scope": "pinned canonical review source, not the moving queue, deployment or proof of real learning"
+  },
+  "sources": [
+    {
+      "id": "G26",
+      "kind": "official-handbook",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf#page=25",
+      "locator": "令和8（2026）表紙；§9 声楽科印刷 p.21 / PDF p.25，注1–6；同冊の規程第14・17–19条は別アンカー。",
+      "sha256": "1a066bfabda11c9c68658e20ec69f23c93a8bc41d882bf4159d4ab66d6d0ecb9"
+    },
+    {
+      "id": "CINDEX",
+      "kind": "official-index",
+      "url": "https://www.geidai.ac.jp/life/courses/curriculum",
+      "locator": "音楽：2026年度→音楽学部；2025年度→音楽学部。"
+    },
+    {
+      "id": "G25",
+      "kind": "official-earlier-handbook",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2025/03/cur_b2025.pdf#page=25",
+      "locator": "令和7年度 声楽科 PDF p.25，注2・5；旧版比較専用。",
+      "sha256": "b06eef4c2dbdf1832c040c1b6c287ad8ce23705a44ab9a840d371f66acfe02c8"
+    },
+    {
+      "id": "REG",
+      "kind": "official-regulations",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf#page=72",
+      "locator": "音楽学部規則 印刷 p.69 / PDF p.72，第14・17–20条；教員評価・卒業演奏試験・卒業単位。",
+      "sha256": "1a066bfabda11c9c68658e20ec69f23c93a8bc41d882bf4159d4ab66d6d0ecb9"
+    },
+    {
+      "id": "APP",
+      "kind": "official-admissions-summary",
+      "url": "https://admissions.geidai.ac.jp/wp/wp-content/uploads/2025/09/75c0e0edc05292f192ef64203c3c0784.pdf#page=40",
+      "locator": "2026年度入学者選抜要項，表紙2025-08-19更新；PDF p.40「主な専門科目」は概要のみ。",
+      "sha256": "7fbb360fa9c7df5afb529fd45d1a715b30c7fb755b75ec6b1f0a322e2d68fd47"
+    },
+    {
+      "id": "DEPT",
+      "kind": "official-department-overview",
+      "url": "https://www.geidai.ac.jp/department/music/vocal_music",
+      "locator": "学部教育の節のみ参照；その下の大学院声楽・オペラは除外。"
+    },
+    {
+      "id": "TIME",
+      "kind": "official-timetable",
+      "url": "https://www.geidai.ac.jp/wp-content/uploads/2023/04/2026timetable_music20261008.pdf",
+      "locator": "表紙2026-10-08更新；PDF p.2（Chorus I–III、Ensemble A/B），pp.10–11（舞台語発音法、フランス歌曲）。",
+      "sha256": "ef527b3ae31a870edba08a1d9fd5aa7188d4a30b762c81525be53075b5468de4"
+    },
+    {
+      "id": "SINDEX",
+      "kind": "official-syllabus-index",
+      "url": "https://www.geidai.ac.jp/life/courses/syllabus",
+      "locator": "2026 syllabus index labels the academic year; class-level access is separate."
+    },
+    {
+      "id": "LIB",
+      "kind": "official-language-center",
+      "url": "https://www.geidai.ac.jp/department/center/foreign_languages",
+      "locator": "個人指導：声楽・オペラ等で使う言語の発音とリズムのサポート。"
+    },
+    {
+      "id": "ACA",
+      "kind": "primary-language-rule",
+      "url": "https://www.academie-francaise.fr/lharceleur-ou-le-harceleur",
+      "locator": "Académie française, 2026-06-11: explicitly illustrates les [z] hommes; ordinary wording/liaison, not sung pedagogy."
+    },
+    {
+      "id": "ACAHARPE",
+      "kind": "primary-language-rule",
+      "url": "https://www.dictionnaire-academie.fr/article/A9H0216",
+      "locator": "9e éd. musical harpe: initial h aspiré."
+    },
+    {
+      "id": "ACAHANCHE",
+      "kind": "primary-language-rule",
+      "url": "https://www.dictionnaire-academie.fr/article/A9H0136",
+      "locator": "9e éd. hanche: initial h aspiré."
+    },
+    {
+      "id": "OQLF",
+      "kind": "primary-language-rule",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23549/la-prononciation/liaisons/contextes-de-liaisons-obligatoires",
+      "locator": "Basic pronunciation in a noun phrase with a determiner, not a statement about all sung French."
+    },
+    {
+      "id": "OQLFH",
+      "kind": "primary-language-rule",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22203/la-prononciation/prononciation-de-certaines-lettres/la-prononciation-du-h-aspire",
+      "locator": "h aspiré does not require an [h] sound and prevents liaison under the stated convention."
+    },
+    {
+      "id": "ACAHIBOU",
+      "kind": "primary-language-rule",
+      "url": "https://www.dictionnaire-academie.fr/article/A9H0658",
+      "locator": "9e éd. hibou/hiboux: initial h aspiré."
+    },
+    {
+      "id": "OQLFHMUET",
+      "kind": "primary-language-rule",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26559533/h-muet",
+      "locator": "hiver listed with silent h."
+    }
+  ],
+  "syllabusDetail": {
+    "year": 2026,
+    "status": "not-verified",
+    "officialIndexRef": "SINDEX",
+    "linkedPublicSearch": "https://cplan-web.off.geidai.ac.jp/public/web/Syllabus/WebSyllabusKensaku/UI/WSL_TUASyllabusKensaku.aspx",
+    "observed": [
+      "web tool could not open the linked search",
+      "ordinary public HTTPS GET returned HTTP 503"
+    ],
+    "verifiedOfferingOnly": [
+      "stage-diction",
+      "vocal-repertoire-studies"
+    ],
+    "institutionAssignmentKnown": false
+  },
+  "credits": {
+    "required": 64,
+    "specialtyChoiceBudget": 28,
+    "common": 32,
+    "total": 124,
+    "commonBreakdown": {
+      "educationAndFoundations": 16,
+      "languageI": 12,
+      "languageII": 4
+    },
+    "specialtyChoiceSourceRef": "G26"
+  },
+  "required": [
+    {
+      "id": "voice-applied",
+      "printedTitle": "声楽実技",
+      "credits": 32,
+      "sequence": [
+        8,
+        8,
+        4,
+        4,
+        4,
+        4
+      ],
+      "yearBand": "Y1 annual, Y2 annual, Y3 spring/autumn, Y4 spring/autumn",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "chorus",
+      "printedTitle": "合唱",
+      "credits": 12,
+      "sequence": [
+        4,
+        4,
+        4
+      ],
+      "yearBand": "Y1–Y3",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "graduation-performance",
+      "printedTitle": "卒業演奏",
+      "credits": 4,
+      "sequence": [
+        4
+      ],
+      "yearBand": "Y4; note 1 early exception",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "internal-performance",
+      "printedTitle": "学内演奏",
+      "credits": 2,
+      "sequence": [
+        2
+      ],
+      "yearBand": "Y4; note 1 early exception",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "solfege-a",
+      "printedTitle": "ソルフェージュA",
+      "credits": 8,
+      "sequence": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "yearBand": "Y1 and Y2, both semesters",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "secondary-piano-i",
+      "printedTitle": "副科ピアノⅠ",
+      "credits": 2,
+      "sequence": [
+        1,
+        1
+      ],
+      "yearBand": "Y1, both semesters",
+      "sourceRef": "G26"
+    },
+    {
+      "id": "theory-i",
+      "printedTitle": "理論Ⅰ（和声初級）",
+      "credits": 4,
+      "sequence": [
+        4
+      ],
+      "yearBand": "Y1 annual",
+      "sourceRef": "G26"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ensemble-a",
+      "label": "声楽アンサンブルA／室内合唱A",
+      "printedCredits": [
+        4
+      ],
+      "observed": "2026 timetable: A Y3"
+    },
+    {
+      "id": "ensemble-b",
+      "label": "声楽アンサンブルB／室内合唱B",
+      "printedCredits": [
+        4
+      ],
+      "observed": "2026 timetable: B Y4"
+    },
+    {
+      "id": "opera-fundamentals",
+      "label": "オペラ基礎演技",
+      "printedCredits": [
+        4
+      ]
+    },
+    {
+      "id": "opera-practicum",
+      "label": "オペラ実習Ⅰ・Ⅱ",
+      "printedCredits": [
+        4,
+        4
+      ],
+      "observed": "G26 note 2: I Y3; II Y4; Opera Fundamentals acting credit is prerequisite."
+    },
+    {
+      "id": "vocal-repertoire-studies",
+      "label": "声楽演習Ⅰ–Ⅳ",
+      "printedCreditRange": [
+        2,
+        16
+      ],
+      "families": [
+        "French art song",
+        "Spanish art song",
+        "Russian art song",
+        "German art song"
+      ],
+      "observed": "French song shown in 2026 timetable; G26 note 3 cautions offering years and allows the same class to count twice."
+    },
+    {
+      "id": "body-technique",
+      "label": "ボディ・テクニック",
+      "printedCredits": [
+        2
+      ]
+    },
+    {
+      "id": "stage-diction",
+      "label": "舞台語発音",
+      "printedCredits": [
+        4
+      ],
+      "observed": "2026 timetable same-family offering is 舞台語発音法, Voice Y3–4, yearlong; no syllabus subject inferred."
+    },
+    {
+      "id": "theory-ii",
+      "label": "理論Ⅱ",
+      "printedCredits": [
+        8
+      ],
+      "families": [
+        "intermediate harmony",
+        "advanced harmony",
+        "survey of orchestration",
+        "counterpoint"
+      ]
+    },
+    {
+      "id": "classical-dance",
+      "label": "古典舞踏",
+      "printedCredits": [
+        2
+      ]
+    },
+    {
+      "id": "secondary-practical",
+      "label": "副科実技",
+      "printedCredits": [
+        8
+      ]
+    },
+    {
+      "id": "solfege-b",
+      "label": "ソルフェージュB",
+      "printedCredits": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "recommendation": {
+    "sourceRef": "G26",
+    "note": 6,
+    "mandatory": false,
+    "families": [
+      "Western music history I–II",
+      "Japanese / East Asian music history I–II",
+      "opera history I–II",
+      "vocal music history I–II"
+    ]
+  },
+  "conditions": {
+    "earlyGraduation": {
+      "sourceRef": "G26",
+      "note": 1,
+      "automatic": false,
+      "doesNotWaivePerformance": true,
+      "boundary": "Approved early cases replace Y4 voice practical with 8 credits of vocal study in Y3 under teacher instruction; graduation and internal performances shift to Y3."
+    },
+    "graduationExam": {
+      "sourceRef": "REG",
+      "chapterArticle": 14,
+      "medium": "real-performance"
+    },
+    "exclusions": {
+      "sourceRef": "G26",
+      "note": 5,
+      "items": [
+        "classical dance",
+        "survey of orchestration",
+        "counterpoint"
+      ],
+      "notCountedIn": "common education category"
+    }
+  },
+  "editionFindings": [
+    {
+      "id": "old-instrument",
+      "kind": "catalog-change",
+      "refs": [
+        "G25",
+        "G26"
+      ],
+      "prior": "2025 two-credit compulsory instrumental practice; its note 2 allowed named minor instrumental categories or secondary piano II.",
+      "current": "2026 two-credit compulsory secondary piano I.",
+      "decision": "Only 2026 row enters this checklist. No carry-forward of 2025 substitution."
+    },
+    {
+      "id": "old-coaching",
+      "kind": "catalog-change",
+      "refs": [
+        "G25",
+        "G26"
+      ],
+      "prior": "2025 named a separate 2–8-credit vocal practicum family I–IV defined as Korrepetition coaching.",
+      "current": "The separately named family is not printed in the 2026 voice-choice grid.",
+      "decision": "No assertion that coaching was discontinued, prohibited, or absent from current instruction."
+    },
+    {
+      "id": "chorus-years",
+      "kind": "scope-conflict",
+      "refs": [
+        "APP",
+        "G26",
+        "DEPT",
+        "TIME"
+      ],
+      "prior": "The 2026 intake overview describes chorus in Y1–Y4.",
+      "current": "The 2026 credit grid requires chorus I–III; department undergraduate summary and current timetable corroborate Y1–Y3.",
+      "decision": "Retain discrepancy. Use the exact 2026 grid for credit requirements and do not assert no Y4 ensemble work."
+    },
+    {
+      "id": "oratorio-summary",
+      "kind": "non-comparable-source",
+      "refs": [
+        "APP",
+        "G26",
+        "DEPT"
+      ],
+      "prior": "The intake overview mentions oratorio and descriptions aggregate several examples.",
+      "current": "No separate compulsory oratorio row appears on p.21; the department separately discusses oratorio in its graduate voice section.",
+      "decision": "Do not draw an admissions/graduate line into the compulsory undergraduate grid; no absence-of-teaching claim."
+    },
+    {
+      "id": "oral-diction-names",
+      "kind": "naming-scope",
+      "refs": [
+        "G26",
+        "TIME",
+        "SINDEX"
+      ],
+      "prior": "Curriculum label stage diction; actual scheduling uses a related stage pronunciation title.",
+      "current": "The annual offering and eligibility listing are verified. Detailed assignment/syllabus unavailable.",
+      "decision": "No assumption about the syllabus languages, technique, weekly topic or teacher assessment criteria."
+    }
+  ],
+  "project": [
+    {
+      "id": "phrase-gallery",
+      "milestone": "M72",
+      "state": "pinned-local",
+      "witness": "Adjust digital vocal phrase entry/closure/dynamics, preserving ensemble reply."
+    },
+    {
+      "id": "choir-tuning-loft",
+      "milestone": "M170",
+      "state": "pinned-local",
+      "witness": "Adjust synthetic unison/octave offsets and isolate the targeted two voices."
+    },
+    {
+      "id": "duet-blocking-studio",
+      "milestone": "M121",
+      "state": "pinned-local",
+      "witness": "Route two chairs/performers across fixed score cues, sightline and modeled audibility."
+    },
+    {
+      "id": "ear-observatory",
+      "milestone": "M05",
+      "state": "pinned-local",
+      "witness": "Auditory draft with separate pitch, onset and duration checks."
+    },
+    {
+      "id": "clef-listening-passage",
+      "milestone": "M178",
+      "state": "pinned-local",
+      "witness": "Two parts plus clef and functional anchors; distinct transfer material."
+    },
+    {
+      "id": "release-keys",
+      "milestone": "M196",
+      "state": "pinned-local",
+      "witness": "Digital held/releases for two staffs, unlike a keyboard technique examination."
+    },
+    {
+      "id": "functional-keyboard",
+      "milestone": "M37",
+      "state": "pinned-local",
+      "witness": "Correct functional bass/inversion in original keyboard tasks."
+    },
+    {
+      "id": "harmony-forge",
+      "milestone": "M03",
+      "state": "pinned-local",
+      "witness": "Edit four voices and verify selected written harmonic and voice-leading constraints."
+    },
+    {
+      "id": "lyric-prosody-stage",
+      "milestone": "M101",
+      "state": "pinned-local",
+      "witness": "Digital word grouping and emphasis while preserving pitches/onsets."
+    },
+    {
+      "id": "species-counterpoint",
+      "milestone": "M182",
+      "state": "pinned-local",
+      "witness": "Bounded 1:1 and 4:1 original counterpoint realization."
+    },
+    {
+      "id": "orchestration-desk",
+      "milestone": "M27",
+      "state": "pinned-local",
+      "witness": "Bounded role, practical range and transposition controls on an original score."
+    },
+    {
+      "id": "technique-gallery",
+      "milestone": "M52",
+      "state": "pinned-local",
+      "witness": "Pin listening and score evidence for selected Western music examples, not an opera survey."
+    },
+    {
+      "id": "version-scanner",
+      "milestone": "M46",
+      "state": "pinned-local",
+      "witness": "Locate two bounded primary score-version differences, not vocal survey/repertoire."
+    },
+    {
+      "id": "italian-diction-gate",
+      "milestone": "M149",
+      "state": "pending-at-pin",
+      "witness": "Synthetic Italian single/double stop timing; not a French boundary task."
+    },
+    {
+      "id": "vowel-resonance-bridge",
+      "milestone": "M199",
+      "state": "pending-at-pin",
+      "witness": "Synthetic pitch/filter separation; not correct language or human pronunciation."
+    }
+  ],
+  "atoms": [
+    {
+      "id": "V01-phrase-intent",
+      "rows": [
+        "voice-applied"
+      ],
+      "observable": "Schedule a vocal phrase entry, strength and closing without overwriting the partner reply.",
+      "state": "local-slice",
+      "routes": [
+        "phrase-gallery"
+      ],
+      "human": "Faculty listens to a real soloist and coaches technique/expression.",
+      "sourceRef": "DEPT",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V02-live-voice",
+      "rows": [
+        "voice-applied"
+      ],
+      "observable": "Produce and adjust a real individual vocal line under an instructor.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Individual instruction and live evidence. No health diagnosis.",
+      "sourceRef": "DEPT",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V03-paired-pitch",
+      "rows": [
+        "chorus",
+        "ensemble-a",
+        "ensemble-b"
+      ],
+      "observable": "Isolate two scheduled synthetic voices and adjust the one off pitch while keeping the reference fixed.",
+      "state": "local-slice",
+      "routes": [
+        "choir-tuning-loft"
+      ],
+      "human": "Real ensemble intonation, mutual adjustment and shared tone must be heard by a person.",
+      "sourceRef": "DEPT",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V04-shared-stage-cue",
+      "rows": [
+        "ensemble-a",
+        "ensemble-b",
+        "opera-fundamentals",
+        "opera-practicum"
+      ],
+      "observable": "Route a partner cue and one movement without changing the other written voice or impairing the corresponding sightline.",
+      "state": "local-slice",
+      "routes": [
+        "duet-blocking-studio"
+      ],
+      "human": "Human group rehearsal, stage action and interactions remain instructor-observed.",
+      "sourceRef": "DEPT",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V05-live-ensemble",
+      "rows": [
+        "chorus",
+        "ensemble-a",
+        "ensemble-b",
+        "opera-practicum"
+      ],
+      "observable": "Sustain and respond in a real ensemble across an actual performance.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Record genuine participation, music and instruction; no synthetic mock credit.",
+      "sourceRef": "DEPT",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V06-internal-performance",
+      "rows": [
+        "internal-performance"
+      ],
+      "observable": "Present an assessed performance in the school’s own setting.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Actual performer and institutional assessment.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V07-graduation-performance",
+      "rows": [
+        "graduation-performance"
+      ],
+      "observable": "Perform the institution’s graduation examination.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Authentic performance and authorized faculty assessment.",
+      "sourceRef": "REG",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V08-heard-notation",
+      "rows": [
+        "solfege-a",
+        "solfege-b"
+      ],
+      "observable": "Write pitch, onset and duration from a short aural example and verify a separate source voice or functional anchor.",
+      "state": "local-slice",
+      "routes": [
+        "ear-observatory",
+        "clef-listening-passage"
+      ],
+      "human": "Actual class-specific level, vocal reading and faculty assessment are not inferred.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V09-sung-solfege",
+      "rows": [
+        "solfege-a",
+        "solfege-b"
+      ],
+      "observable": "Give reproducible real vocal pitch/rhythm in a course-appropriate setting.",
+      "state": "human-only",
+      "routes": [],
+      "human": "An instructor, not digital answers, judges actual singing; specifics of class syllabi unverified.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V10-key-score",
+      "rows": [
+        "secondary-piano-i"
+      ],
+      "observable": "Use actual software-held and released notes to follow two original piano staves and real written rests.",
+      "state": "local-slice",
+      "routes": [
+        "release-keys"
+      ],
+      "human": "Keyboard-specific technique and real proficiency remain instructed externally.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V11-basic-harmony",
+      "rows": [
+        "theory-i"
+      ],
+      "observable": "Identify/realize an inversion and audibly check a constrained cadence for actual chosen notes.",
+      "state": "local-slice",
+      "routes": [
+        "functional-keyboard",
+        "harmony-forge"
+      ],
+      "human": "Standardized coursework evidence and faculty grading remain outside this local check.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V12-later-theory",
+      "rows": [
+        "theory-ii"
+      ],
+      "observable": "Build short audible counterpoint or register-constrained instrument choices under explicitly limited rubrics.",
+      "state": "local-slice",
+      "routes": [
+        "species-counterpoint",
+        "orchestration-desk"
+      ],
+      "human": "No substitute for intermediate/advanced harmony, orchestral survey or counterpoint course.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V13-lyric-placement",
+      "rows": [
+        "stage-diction",
+        "vocal-repertoire-studies"
+      ],
+      "observable": "On a fixed original melody, vary digital lyric timing and demarcation without moving the notes.",
+      "state": "local-slice",
+      "routes": [
+        "lyric-prosody-stage"
+      ],
+      "human": "Independent of correct diction, timbre, language, and repertory certification.",
+      "sourceRef": "LIB",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V14-consonant-or-filter",
+      "rows": [
+        "stage-diction"
+      ],
+      "observable": "Operate a simulated Italian stop or independently modify digital spectral profile while holding pitches fixed.",
+      "state": "pending-slice",
+      "routes": [
+        "italian-diction-gate",
+        "vowel-resonance-bridge"
+      ],
+      "human": "These controlled models do not verify any language or a human voice; separate from priority French action.",
+      "sourceRef": "LIB",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V15-french-lexical-boundary",
+      "rows": [
+        "stage-diction",
+        "vocal-repertoire-studies"
+      ],
+      "observable": "Patch present vs blocked French /z/ liaison in an original two-note pair without changing either pitched attack.",
+      "state": "missing-software",
+      "routes": [],
+      "human": "A language/voice instructor verifies actual diction; institution has no published assignment for this proposal.",
+      "sourceRef": "TIME",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V16-language-repertoire",
+      "rows": [
+        "vocal-repertoire-studies"
+      ],
+      "observable": "Prepare an actual text-and-music performance in one of the documented language-specific elective families.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Selected repertory, context, musical expression and pronunciation reviewed by staff.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V17-body-dance",
+      "rows": [
+        "body-technique",
+        "classical-dance"
+      ],
+      "observable": "Execute bodily or dance technique in a supervised session.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Actual movement and faculty observation; no biomechanics/health assessment.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V18-opera-sequence",
+      "rows": [
+        "opera-fundamentals",
+        "opera-practicum"
+      ],
+      "observable": "Complete the studied progression from preparatory acting credit to both performance practicum levels.",
+      "state": "human-only",
+      "routes": [],
+      "human": "Prerequisite and year allocation are curricular facts; room access and mock actions are no physical equivalence.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V19-history-source",
+      "rows": [
+        "recommended-history"
+      ],
+      "observable": "Attach a specific score or performance observation to a historical claim and retain uncertainty.",
+      "state": "local-slice",
+      "routes": [
+        "technique-gallery",
+        "version-scanner"
+      ],
+      "human": "Only selected historical methods; not an opera/vocal history curriculum or a compulsory item.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    },
+    {
+      "id": "V20-remaining-categories",
+      "rows": [
+        "common-education",
+        "language-i",
+        "language-ii",
+        "secondary-practical"
+      ],
+      "observable": "Discipline-general category credit and other minor practical choices do not have a verified equivalent software examination.",
+      "state": "not-comparable",
+      "routes": [],
+      "human": "Registered course-specific work and institutional credit allocations; keep out of any game coverage measure.",
+      "sourceRef": "G26",
+      "assignmentVerified": false,
+      "degreeCredit": false
+    }
+  ],
+  "proposedNext": {
+    "milestone": "M202",
+    "status": "proposal-only",
+    "id": "french-word-boundary-route",
+    "evidenceRoute": null,
+    "sourceRows": [
+      "stage-diction",
+      "vocal-repertoire-studies"
+    ],
+    "programRefs": [
+      "G26",
+      "TIME",
+      "LIB"
+    ],
+    "languageRefs": [
+      "ACA",
+      "ACAHARPE",
+      "ACAHIBOU",
+      "OQLF",
+      "OQLFH",
+      "OQLFHMUET"
+    ],
+    "institutionalAssignmentKnown": false,
+    "usesHumanAudio": false,
+    "validatesPronunciation": false,
+    "action": "Two 3D rails for the same short fixed score: move a real synthetic /z/ bridging marker into the permitted word-boundary window or deliberately leave the protected boundary silent. Compare word families without modifying the carrier vowels, piano anchors or score duration.",
+    "guide": {
+      "use": "les hommes",
+      "protect": "les harpes",
+      "pitchMidi": [
+        60,
+        64
+      ],
+      "vowelOnsetsMs": [
+        180,
+        780
+      ],
+      "allowedNoiseMs": [
+        [
+          708,
+          768
+        ],
+        [
+          716,
+          776
+        ]
+      ],
+      "lengthMs": 1350
+    },
+    "transfer": {
+      "use": "les hivers",
+      "protect": "les hiboux",
+      "pitchMidi": [
+        67,
+        65,
+        69
+      ],
+      "vowelOnsetsMs": [
+        200,
+        700,
+        990
+      ],
+      "allowedNoiseMs": [
+        [
+          631,
+          691
+        ],
+        [
+          636,
+          696
+        ]
+      ],
+      "lengthMs": 1400
+    },
+    "negative": "Swap the only 60-ms /z/ marker onto the forbidden lexical boundary. Exactly one consonant marker in the pair, same piano/stem/score timestamps, wrong branch and failed silence. An extra H is not desired on either branch.",
+    "evidenceBoundary": "A curriculum-linked proposal, not Geidai’s exact assigned text, timing norm, IPA examination, human singing/voice assessment or any course credit; native notation/silent check separately labeled."
+  }
+}
