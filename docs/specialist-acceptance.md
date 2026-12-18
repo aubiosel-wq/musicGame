@@ -2,7 +2,7 @@
 
 这是 [专业实玩试点](specialist-pilots.md) 之后的验收基线，与 72 项本科共修独立。各院校有不同专业、入学届与实习门槛，没有一个可从官网概述反推出的总分母。这里冻结的是**首批游戏验收卡**，不是学位课程目录。来源页说明了训练或成果方向；每张卡的验收动作是 Overtone 的设计，不是校方量规。详细边界、官方链接与逐卡验收规则在 [JSON 台账](specialist-acceptance.json)。
 
-单个正式培养方案的细化对照：[Berklee 影视与媒体配乐 2026F](berklee-screen-2026f.md)。
+单个正式培养方案的细化对照：[Berklee 影视与媒体配乐 2026F](berklee-screen-2026f.md)、[东京艺术大学乐理科 2026](geidai-musicology-2026.md)。
 
 另见 [Juilliard 钢琴官方 2026–27 计划对照](juilliard-piano-bm-2026-27.md)，保留校方刊载和可见行项的未解释差别。
 

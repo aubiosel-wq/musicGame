@@ -1,0 +1,200 @@
+{
+  "id": "TUA-MUSICOLOGY-2026",
+  "catalog": "2026",
+  "sourcePages": {
+    "printed": 42,
+    "pdfOneBased": 46
+  },
+  "sources": {
+    "curriculum": "https://www.geidai.ac.jp/wp-content/uploads/2026/03/cur_b2026.pdf#page=46",
+    "department": "https://musicology.geidai.ac.jp/wp/about/undergraduate/",
+    "policy": "https://musicology.geidai.ac.jp/wp/en/curriculum/"
+  },
+  "scope": "2026年度东京艺术大学音乐学部乐理科，不代表该校全院、统一学位等价或校方审核。",
+  "completeDegreeCoverage": null,
+  "gameCredit": 0,
+  "credits": {
+    "requiredSpecialist": 66,
+    "electiveSpecialist": 28,
+    "generalEducation": 16,
+    "language": 14,
+    "total": 124
+  },
+  "required": [
+    {
+      "id": "intro",
+      "credits": 24,
+      "skill": "六方向的音乐学导论",
+      "status": "partial",
+      "room": "piping-provenance",
+      "unverified": "只能对应部分文献动作，不能把一个传统档案当作六方向的系统导论。"
+    },
+    {
+      "id": "guided-research",
+      "credits": 4,
+      "skill": "音乐学实习：个别论文指导",
+      "status": "external",
+      "room": null,
+      "unverified": "学生提交研究过程、导师面谈与修订回执；不是合成试听实验。"
+    },
+    {
+      "id": "thesis",
+      "credits": 4,
+      "skill": "毕业论文",
+      "status": "external",
+      "room": null,
+      "unverified": "研究性长文、证据材料、修改过程和正式评阅；软件记录无论文认证。"
+    },
+    {
+      "id": "read-english",
+      "credits": 2,
+      "skill": "英语乐书阅读",
+      "status": "gap",
+      "room": null,
+      "unverified": "在合法获得且获审的英文短文中标明原文位置、术语、语义和证据与主张的区别；语言能力和论证另行人工复核。"
+    },
+    {
+      "id": "intro-seminar",
+      "credits": 4,
+      "skill": "初级专题研讨",
+      "status": "partial",
+      "room": "listening-experiment",
+      "unverified": "仅训练限定方法决策，研讨中的批评、讨论和报告尚需教师与同伴。"
+    },
+    {
+      "id": "musicology-lecture",
+      "credits": 12,
+      "skill": "音乐学专题讲义",
+      "status": "partial",
+      "room": "technique-gallery",
+      "unverified": "取限定史料示例；没有逐主题、每位教师或历年开题分母。"
+    },
+    {
+      "id": "musicology-seminar",
+      "credits": 4,
+      "skill": "论文与讨论型演习",
+      "status": "gap",
+      "room": null,
+      "unverified": "针对同一听谱资料提交两个有依据的解释并回应反证；判断引用是否支持结论，质量需人工评。"
+    },
+    {
+      "id": "intermediate-harmony",
+      "credits": 4,
+      "skill": "中级和声",
+      "status": "partial",
+      "room": "harmony-forge",
+      "unverified": "仅对应实际四声部组合样本，不认定学校中级和声课程全域。"
+    },
+    {
+      "id": "solfege-a",
+      "credits": 8,
+      "skill": "视唱练耳 A",
+      "status": "partial",
+      "room": "inner-voice-chamber",
+      "unverified": "有听辨与声部样本；真人视唱、连续听写、难度及考核不视同。"
+    }
+  ],
+  "specialistElectiveGroups": [
+    {
+      "id": "advanced-harmony",
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "research-related-foundations",
+      "range": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "study-trip",
+      "range": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "non-english-reading",
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "secondary-performance",
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "department-performance",
+      "range": [
+        4,
+        4
+      ]
+    }
+  ],
+  "commonBreakdown": {
+    "generalChoiceRange": [
+      8,
+      16
+    ],
+    "foundationsOptionCredits": 8,
+    "languageI": 10,
+    "languageII": 4
+  },
+  "areas": [
+    {
+      "id": "western-history",
+      "focus": "西洋音乐史",
+      "status": "partial",
+      "room": "version-scanner",
+      "unverified": "在实际谱本检索差异，不代表全部时期、风格与资料。"
+    },
+    {
+      "id": "japan-history",
+      "focus": "日本音乐史",
+      "status": "gap",
+      "room": null,
+      "unverified": "有入门虚拟器乐不等于日本音乐史；需指定年代、地区、谱本传承与具名来源。"
+    },
+    {
+      "id": "asia-history",
+      "focus": "东方音乐史",
+      "status": "gap",
+      "room": null,
+      "unverified": "需具体传统原件、历史语境和同名异物的例证，不能以国别标签归纳。"
+    },
+    {
+      "id": "aesthetics",
+      "focus": "音乐美学",
+      "status": "gap",
+      "room": null,
+      "unverified": "以两个解释框架比较同一录音；自动辨别提供的证据是否足够，不判审美观点对错。"
+    },
+    {
+      "id": "theory",
+      "focus": "音乐理论",
+      "status": "partial",
+      "room": "development-editor",
+      "unverified": "原创动机写作与改稿有软件证据，不代表音乐学理论研究的完整论证。"
+    },
+    {
+      "id": "ethnomusicology",
+      "focus": "民族音乐学",
+      "status": "partial",
+      "room": "piping-provenance",
+      "unverified": "对应具名档案、地点和时间，不代替参与、访谈、田野伦理与对照分析。"
+    }
+  ],
+  "notes": [
+    "专项选修是共同满足 28 学分的选择，不把六组的上下限当成每人全部必修。",
+    "通识表中的一般教养与专业基础要按规则组合至 16；相关专业基础不得跨区重复计。",
+    "题目、各学年开课与实际论文流程须查当期细则，专业研究与教员资历不相互替代。",
+    "未认定提前毕业，只记录实习与论文在获认定后可以提前安排；无学校审批行为。"
+  ]
+}
