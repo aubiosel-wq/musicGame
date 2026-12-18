@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d2733">
+<meta name="description" content="在三维排练台上用连续的指挥棒手势引导虚拟合奏，练习四拍、预备、入拍和收拍。">
+<title>指挥手势台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/conducting-lab.css">
+<script type="module" src="./src/conducting-lab-game.js"></script>
+</head>
+<body class="cd-page">
+<a class="cd-skip" href="#cd-main">跳到指挥控制台</a>
+<header class="cd-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>合奏 / APPLIED CONDUCTING <b>19</b></p></header>
+<main id="cd-main" class="cd-main">
+<header class="cd-intro"><p class="cd-kicker">PERFORMANCE ATELIER / CONDUCTOR'S PODIUM</p><h1>指挥手势台</h1><p>把手势变成乐团可听的预备、入拍与截音。这里练的是一套有明确落点的示例，不是指挥认证。</p></header>
+<nav class="cd-modes" aria-label="排练难度"><button type="button" data-mode="guided" aria-pressed="true">01 四拍排练</button><button type="button" data-mode="transfer" id="cd-transfer" aria-pressed="false" disabled>02 弱起挑战</button></nav>
+<div class="cd-grid">
+<section class="cd-stage" aria-label="三维指挥台">
+ <div class="cd-stage-head"><span>CONDUCTING PLANE / 4:4</span><span id="cd-phase">待命</span></div>
+ <canvas id="cd-canvas" aria-hidden="true"></canvas>
+ <p id="cd-fallback" class="cd-fallback" hidden>无可用绘图环境。切换到了键盘概念练习；不会把按键判断为手势技巧。</p>
+ <div class="cd-legend"><span>◆ 起棒环</span><span>○ 排练时的拍点</span><span id="cd-visual-note">持续按住拖动，不要在拍点间跳跃。</span></div>
+</section>
+<section class="cd-console" aria-labelledby="cd-title">
+ <p class="cd-kicker" id="cd-ticket">排练工单 / 72 BPM</p><h2 id="cd-title">四拍入场与收束</h2><p id="cd-brief">从准备环出发，听四次参考脉冲，随后进入两个 4/4 小节并给出截音。</p>
+ <div class="cd-actions" role="group" aria-label="输入方式"><button type="button" data-input="pointer" aria-pressed="true">连续手势</button><button type="button" data-input="keys" aria-pressed="false">键盘概念</button></div>
+ <p class="cd-hint" id="cd-instruction">按住起棒环后，以一次连续拖动完成所有拍点。预备时先向上托起。</p>
+ <div class="cd-actions"><button type="button" class="cd-primary" id="cd-start" aria-pressed="false">启动排练</button><button type="button" id="cd-quiet" aria-pressed="false">静音</button></div>
+ <div class="cd-keys" id="cd-keys" role="group" aria-label="概念按键" hidden>
+  <button data-key="prep" type="button" aria-keyshortcuts="P">P 预备</button><button data-key="one" type="button" aria-keyshortcuts="1">1 下</button><button data-key="two" type="button" aria-keyshortcuts="2">2 内</button><button data-key="three" type="button" aria-keyshortcuts="3">3 外</button><button data-key="four" type="button" aria-keyshortcuts="4">4 上</button><button data-key="R" type="button" aria-keyshortcuts="R">R 收拍预备</button><button data-key="C" type="button" aria-keyshortcuts="X">X 截音</button>
+ </div>
+ <p id="cd-status" class="cd-status" role="status">待命。静音模式可用预备时间文字；听感不参与评定。</p>
+ <section id="cd-result" class="cd-result" aria-labelledby="cd-result-title" hidden><h3 id="cd-result-title" tabindex="-1">排练回放</h3><p id="cd-summary"></p><ol id="cd-hits"></ol></section>
+</section>
+</div>
+<details class="cd-notes" open><summary>这套练习怎样理解？</summary>
+ <p>从指挥者视角，本关对右手四拍采用「下、向内（左）、向外（右）、上」。真正指挥的拍点、反弹、呼吸和身体协同远不止这几个检查区；预备拍传递速度、力度和性格，截音要给乐团准备时间。本关把收拍简化为先回收、再短促截音。</p>
+ <p>键盘模式只验收概念顺序和时间；手势模式检查同一指挥棒轨迹的连续移动及方向。两者都不测量实际手势或听觉设备延迟。<a href="https://www.sjsu.edu/people/jeffrey.benson/courses/conducting/s0/Green-Expressive-Gestures.pdf" target="_blank" rel="noopener noreferrer">San José State University 课上参考：Elizabeth A. H. Green，《The Expressive Gestures》</a>。</p>
+</details>
+</main>
+<noscript>请开启 JavaScript，使用指挥手势台。</noscript>
+</body>
+</html>

@@ -92,6 +92,10 @@ Choose **唱词剧场** to shape the stress, length, and breath space of two ori
 
 Choose **即兴问答舞台**, listen to an original call, and enter a response against straight-eighth accompaniment. Preview it as a solo or play A/B with the band. Three changed-key challenges allow multiple passing responses. The feedback checks only stated motivic and harmonic constraints, not creativity.
 
+## 3D Conducting Lab
+
+Choose **指挥手势台** to trace a continuous projected four-beat baton path and cue or release a virtual ensemble. The transfer changes the tempo and pickup. The keyboard option evaluates conceptual order, not spatial technique; neither option certifies conducting skill.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
