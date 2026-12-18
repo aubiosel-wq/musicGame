@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#293947">
+<title>共用和弦写作台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/pivot-composition.css">
+<script type="module" src="/src/pivot-composition-game.js"></script>
+</head>
+<body class="pc-page">
+<a class="pc-skip" href="#pc-editor">跳到和声写作台</a>
+<header class="pc-bar"><a href="/">← Overtone Music Academy</a><span>C04.08 · COMPOSE A PIVOT-CHORD MODULATION</span></header>
+<main class="pc-main">
+<header class="pc-intro"><p class="pc-tag">配写转调 / TWO KEYS, ONE SHARED CHORD</p><h1>共用和弦写作台</h1>
+<p>低音已写好，三条上方声部由你决定。用一个在两调都成立的和弦转向，再把新调的落点写成听得见的终止。</p></header>
+<div class="pc-layout">
+<section class="pc-stage" aria-labelledby="pc-stage-title">
+  <div class="pc-stage-head"><h2 id="pc-stage-title">三声部调度台</h2><span id="pc-work"></span></div>
+  <canvas id="pc-canvas" aria-hidden="true"></canvas>
+  <p id="pc-fallback" class="pc-detail" hidden>立体台不可用。原生声部格、音高、级数和全部试听仍可使用。</p>
+  <p class="pc-detail">远排为第 1–3 格，近排为第 4–6 格。点音柱选声部，上下拖动改音高；低音不能改。显示的和弦名称来自你当下的音高，不是目标答案。</p>
+  <div id="pc-bass" class="pc-bass" aria-label="给定的实音低音"></div>
+</section>
+<section class="pc-desk" aria-labelledby="pc-desk-title">
+  <p id="pc-mode" class="pc-tag"></p><h2 id="pc-desk-title">写作工单</h2>
+  <p id="pc-brief" class="pc-detail"></p>
+  <div class="pc-actions" role="group" aria-label="调性场次">
+    <button type="button" id="pc-guided" aria-pressed="true">侧湾导练</button>
+    <button type="button" id="pc-transfer" aria-pressed="false">雾港写作</button>
+  </div>
+  <div class="pc-actions" role="group" aria-label="试听实音">
+    <button type="button" data-play="bass">只听给定低音</button>
+    <button type="button" data-play="combined" class="pc-primary">听我写的转调</button>
+    <button type="button" id="pc-stop">停止声音</button>
+  </div>
+  <div class="pc-actions" id="pc-comparison">
+    <button type="button" data-play="secure">听两次到达的导练</button>
+    <button type="button" data-play="brief">听第二次不成立的导练</button>
+  </div>
+  <p id="pc-audio" class="pc-status" role="status" aria-atomic="true">合成音色用于听清固定低音与三个独立上声部。</p>
+  <ol class="pc-rules">
+    <li>第 1 格：同一组三和弦音在原调和新调都成立；本关从原调 I 或 vi 重新听成新调 IV 或 ii。写出两边的根音级数。</li>
+    <li>第 2–3 格：新调独有的属七和弦以三音作低音，接新调原位 I。导音与属七音分别上行、下行一个半音。</li>
+    <li>第 4–6 格：用新调 ii 或 IV 再准备，写原位 V⁷→I。两条倾向音仍分别上行、下行一个半音。</li>
+  </ol>
+</section>
+</div>
+<section id="pc-editor" class="pc-editor" tabindex="-1" aria-labelledby="pc-editor-title">
+  <div class="pc-editor-head"><h2 id="pc-editor-title">独立声部写作板</h2><p id="pc-picked"></p></div>
+  <div id="pc-board" class="pc-board"></div>
+  <div class="pc-actions">
+    <label>选中声部的实音 <select id="pc-pitch"></select></label>
+    <button type="button" id="pc-down">− 半音</button><button type="button" id="pc-up">＋ 半音</button>
+    <button type="button" id="pc-erase">清除本音</button>
+  </div>
+  <p class="pc-detail">方向键可在原生格间移动。上方三声部限 F3–A5，不能交叉；最宽 19 半音。每格必须写全完整三和弦或属七和弦，低音也计入。</p>
+  <div class="pc-actions pc-roles">
+    <label id="pc-old-label">转轴在原调的根音级数 <select id="pc-old"></select></label>
+    <label id="pc-new-label">转轴在新调的根音级数 <select id="pc-new"></select></label>
+  </div>
+  <div class="pc-actions"><button type="button" id="pc-submit" class="pc-primary">核对三个条件</button><button type="button" id="pc-reset">清空本轮写作</button></div>
+  <p id="pc-result" class="pc-status" role="status" aria-atomic="true">核对实音和低音、共用和弦身份、新调是否确认。</p>
+  <ul id="pc-details" class="pc-details"></ul>
+</section>
+<details class="pc-notes">
+  <summary>共用和弦、短暂主音化与本关限制</summary>
+  <p>共用和弦不是两个和弦碰巧共享一枚音，而是同一个根音和性质的和弦在两调都有解释。转位改变低音，不改变该解释。只有第一次属到主还不够，本工单要求再用新调的属前功能走到第二次终止。</p>
+  <p>现实乐曲并没有「一定两次才转调」的硬规则。本关以第二次确认消除短场景里的歧义，只核对大调近关系转调和两条指定倾向音，不评价审美，不检查全部四声部规则。参考 University of Puget Sound 的 <a href="https://musictheory.pugetsound.edu/mt21c/ModulationsWithDiatonicPivotChords.html" rel="noreferrer">Diatonic Pivot Chords</a> 和 <a href="https://musictheory.pugetsound.edu/mt21c/TonicizationVersusModulation.html" rel="noreferrer">Tonicization versus Modulation</a>。</p>
+</details>
+<noscript><p>写作、试听和核对需要 JavaScript。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

@@ -234,6 +234,10 @@ Choose **压缩曲线工坊**. Set the threshold and ratio and check actual PCM 
 
 Choose **旋律轮廓中继站**. Reconstruct melodic direction through a 3D cable relay and distinguish contour from exact transposition.
 
+## 3D Pivot Composition
+
+Choose **共用和弦写作台**. Harmonize a new bass line by composing with a true shared chord and a confirming cadence in the target key.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

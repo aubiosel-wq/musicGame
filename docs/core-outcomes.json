@@ -1080,16 +1080,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在陌生低音背景中写出以枢纽和弦支持的新调。",
-      "mechanism": "切换两调重心，核对共同和弦和变调终止。",
-      "status": "practice",
+      "mechanism": "在 3D 和声台整段写三条高声部；迁移接受原位和转位的两种共用和弦。",
+      "status": "software-assessed",
       "route": {
         "kind": "field-study",
-        "id": "modulation-station",
-        "entry": "modulation-station.html"
+        "id": "pivot-composition",
+        "entry": "pivot-composition.html"
       },
       "evidence": {
-        "criterion": "已可在新调对中选共同三和弦并搭建终止，但未由给定低音独立写和声；保守记为练习。",
-        "sourceFile": "src/modulation-station-model.js",
+        "criterion": "给固定低音写共同和弦与新调终止；独立核对低音、两调和弦身份以及第二次确认。",
+        "unit": {
+          "file": "test/pivot-composition.test.js",
+          "testName": "an exact first target cadence plus tonic final root does not waive second confirmation"
+        },
+        "browser": {
+          "file": "qa/pivot-composition.cjs",
+          "probe": "firstArrivalOnlyRejected:true"
+        },
         "external": null
       }
     },
