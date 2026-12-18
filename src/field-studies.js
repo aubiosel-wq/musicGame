@@ -18,6 +18,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'vocal-stage', file: 'vocal-stage.html', title: '唱词剧场', icon: 'pitch' }),
   Object.freeze({ id: 'improv-session', file: 'improv-session.html', title: '即兴问答舞台', icon: 'studio' }),
   Object.freeze({ id: 'conducting-lab', file: 'conducting-lab.html', title: '指挥手势台', icon: 'rhythm' }),
+  Object.freeze({ id: 'adaptive-score', file: 'adaptive-score.html', title: '旅途配乐台', icon: 'studio' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2936">
+  <title>旅途配乐台 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/adaptive-score.css">
+  <script type="module" src="/src/adaptive-score-game.js"></script>
+</head>
+<body class="as-page">
+<a class="as-skip" href="#as-console">跳到声音编排</a>
+<header class="as-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / ADAPTIVE SCORING</span></header>
+<main class="as-main">
+  <section class="as-intro" aria-labelledby="as-title">
+    <p class="as-kicker">旅程 20 · HORIZONTAL &amp; VERTICAL SCORING</p>
+    <h1 id="as-title">旅途配乐台</h1>
+    <p>走进平静或紧张地带，听同一节拍下的叠层与换段怎样改变旅程。</p>
+  </section>
+  <div class="as-layout">
+    <section class="as-view" aria-labelledby="as-map">
+      <div class="as-view-head"><span id="as-map">山谷 · 声音路线</span><span id="as-clock">待出发</span></div>
+      <canvas aria-hidden="true" class="as-canvas"></canvas>
+      <p class="as-fallback">无法绘制 3D 山谷。下方地点按钮与所有配乐控件仍可用。</p>
+      <p id="as-sounding" class="as-note">当前发声层：尚未播放。</p>
+      <div id="as-zones" class="as-zones" aria-label="选择旅程地点"></div>
+      <p class="as-note">实线到达当前地点；虚线表示排队，下个尚未安排的小节才交接。也可用上方地点按钮。</p>
+      <div class="as-transport">
+        <button type="button" class="as-button as-primary" id="as-start">启动音乐旅程</button>
+        <label for="as-mode">试听方式
+          <select id="as-mode">
+            <option value="full">完整任务</option>
+            <option value="vertical">只比较叠层</option>
+            <option value="horizontal">只比较换段</option>
+          </select>
+        </label>
+        <label class="as-mute"><input type="checkbox" id="as-mute"> 本地点静音</label>
+      </div>
+      <p class="as-note">声音为原创合成配乐。对照试听不计分；锁定一种手法，可以听清另一种手法真正改变了什么。</p>
+    </section>
+    <section class="as-console" id="as-console" aria-labelledby="as-brief">
+      <nav class="as-tools" aria-label="旅程任务">
+        <button class="as-button" type="button" data-case="guided" aria-pressed="true">01 山道折返</button>
+        <button class="as-button" type="button" data-case="transfer" aria-pressed="false" disabled>02 夜行逆序</button>
+      </nav>
+      <div class="as-brief">
+        <h2 id="as-brief"></h2><p id="as-task"></p>
+        <p id="as-guidance">纵向叠层：底拍和段落相位不变，只改声部。横向换段：在小节边界切换乐句，公共脉冲继续。</p>
+      </div>
+      <fieldset class="as-config" id="as-policy">
+        <legend>状态配乐</legend>
+        <div id="as-matrix" class="as-matrix"></div>
+        <label for="as-fade">交接时长
+          <select id="as-fade"><option value="0">直接切换</option><option value=".5">半拍</option>
+            <option value="1">一拍</option><option value="2">两拍</option></select>
+        </label>
+      </fieldset>
+      <div class="as-tools">
+        <button class="as-button as-primary" type="button" id="as-submit" disabled>检验旅程</button>
+        <button class="as-button" type="button" id="as-reset">重置任务</button>
+      </div>
+      <p id="as-status" class="as-status" role="status">准备就绪。</p>
+      <div class="as-trace"><h3>已听到的转场</h3><p id="as-log">未开始。</p></div>
+      <section class="as-results" id="as-feedback" aria-labelledby="as-result" hidden>
+        <h3 id="as-result" tabindex="-1">旅程评价</h3><ul id="as-checks"></ul>
+      </section>
+      <p class="as-note">这里只评估任务指定的段落、层、状态顺序和时间约束。不评音乐风格、偏好或创意。</p>
+      <noscript>本场景需要启用 JavaScript。</noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>

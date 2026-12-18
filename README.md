@@ -96,6 +96,10 @@ Choose **即兴问答舞台**, listen to an original call, and enter a response 
 
 Choose **指挥手势台** to trace a continuous projected four-beat baton path and cue or release a virtual ensemble. The transfer changes the tempo and pickup. The keyboard option evaluates conceptual order, not spatial technique; neither option certifies conducting skill.
 
+## 3D Adaptive Score Journey
+
+Choose **旅途配乐台**. Trigger zones along a 3D route and compare vertical layering with horizontal section changes, then combine both techniques for a new timing brief. Original synthesized layers share an audio clock and switch at musical boundaries with a crossfade. This is a teaching model, not a substitute for shipping with audio middleware.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
