@@ -2169,16 +2169,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "区分一份示例资料中的作品权利与具体录音权利。",
-      "mechanism": "把素材和许可落入两个并列档案槽。",
-      "status": "practice",
+      "mechanism": "在 3D 两组档案柜选择作品和录音证据，定向核对另外三种虚构材料。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/business/rights",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "rights-routing-desk",
+        "entry": "rights-routing-desk.html"
       },
       "evidence": {
-        "criterion": "只考概念，不提供地区法律结论或实际权利链。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "独立核对作品和特定录音授权，任一层用途、地域、日期或版本不符就暂缓。",
+        "unit": {
+          "file": "test/rights-routing-desk.test.js",
+          "testName": "works and master permissions stay independent in four counterbalanced scenarios"
+        },
+        "browser": {
+          "file": "qa/rights-routing-desk.cjs",
+          "probe": "three independent scope transfers"
+        },
         "external": null
       }
     },

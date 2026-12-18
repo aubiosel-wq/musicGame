@@ -270,6 +270,10 @@ Choose **对比段工坊**. Compose a contrasting B between two exact A statemen
 
 Choose **田野同意调度站**. Route fictional field-recording excerpts by documented consent, scope and evidence rather than the most permissive form.
 
+## 3D Rights Routing Desk
+
+Choose **双层权利调度台**. Clear two separate evidence layers for a fictional reuse: the work and the exact recorded take.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

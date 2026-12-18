@@ -60,6 +60,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'brass-breath-studio', file: 'brass-breath-studio.html', title: '铜管分句排练室', icon: 'layers' }),
   Object.freeze({ id: 'contrast-workshop', file: 'contrast-workshop.html', title: '对比段工坊', icon: 'studio' }),
   Object.freeze({ id: 'consent-switchboard', file: 'consent-switchboard.html', title: '田野同意调度站', icon: 'library' }),
+  Object.freeze({ id: 'rights-routing-desk', file: 'rights-routing-desk.html', title: '双层权利调度台', icon: 'library' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#212a35"><title>双层权利调度台 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/rights-routing-desk.css"><script type="module" src="/src/rights-routing-desk-game.js"></script></head>
+<body class="rr-page"><a class="rr-skip" href="#rr-panel">跳到卷宗与调度单</a><header class="rr-top"><a href="/">← Overtone Music Academy</a><span>PERMISSIONS DESK / 68</span></header>
+<main class="rr-main"><header class="rr-intro"><p class="rr-kicker">C09.04 / TWO DISTINCT LAYERS</p><h1>双层权利调度台</h1><p>同一旋律可以有两份录音，同一个作者也可以写两份不同授权。检查作品与指定母带，请勿把署名、文件交付或另一版本的许可当成这里的权限。</p></header>
+<div class="rr-layout"><section class="rr-scene" aria-labelledby="rr-room"><div class="rr-stage-head"><h2 id="rr-room">双轨资料室</h2><span>04 卷宗位 · 02 调度槽</span></div>
+<canvas id="rr-canvas" aria-hidden="true"></canvas><p id="rr-fallback" class="rr-note" hidden>绘图不可用。下方四个卷宗按钮和两个调度选项功能相同。</p>
+<p class="rr-note">点铜色台面的卷宗可开档，各一层；前方调度槽只记录你的草稿，不会发布音频。</p>
+<div class="rr-actions"><button id="rr-take-a">示例录音 A</button><button id="rr-take-b">示例录音 B</button><button id="rr-stop" disabled>停止</button><label><input type="checkbox" id="rr-mute"> 静音</label></div><p id="rr-audio" class="rr-note" role="status"></p>
+<p class="rr-note">A/B 是同一段原创旋律的两份游戏合成；以卷宗编号而非耳朵判断哪份证据适用。试听不创建或转移任何权利。</p></section>
+<section class="rr-panel" id="rr-panel" aria-labelledby="rr-title"><nav class="rr-actions"><button id="rr-guide" aria-pressed="true">01 引导</button><button id="rr-transfer" aria-pressed="false" disabled>02 独立调度</button><button id="rr-next" hidden>下一份申请</button></nav>
+<h2 id="rr-title" tabindex="-1"></h2><section id="rr-request" aria-labelledby="rr-req-head"><h3 id="rr-req-head">待处理申请</h3><dl id="rr-request-data"></dl></section>
+<p id="rr-task" class="rr-note"></p>
+<div id="rr-drawers" role="group" aria-label="打开四份卷宗"></div>
+<section id="rr-open" aria-labelledby="rr-doc-id" hidden><h3 id="rr-doc-id"></h3><p id="rr-doc-meta" class="rr-note"></p><p id="rr-doc-text"></p><button id="rr-file">采用此卷宗作为本层依据</button></section>
+<form id="rr-form"><div id="rr-layers"></div><fieldset id="rr-route"><legend>整案调度</legend><label><input type="radio" name="route" value="hold"> 暂缓，补齐缺口</label><label><input type="radio" name="route" value="advance"> 两层均齐，进入演练下一步</label></fieldset>
+<div class="rr-actions"><button id="rr-check" type="submit" class="rr-primary">核对演练调度单</button><button id="rr-clear" type="button">清空调度单</button></div></form>
+<section id="rr-feedback" hidden><h3 id="rr-result" tabindex="-1"></h3><ul id="rr-proof"></ul></section>
+<footer>概念来源：<a href="https://www.copyright.gov/circs/circ56a.pdf#page=1" target="_blank" rel="noopener noreferrer">美国版权局 Circular 56A · 作品与录音是两项不同对象</a>。全部人名、作品、录音、地名与许可均为虚构。练习只比较模拟文本的范围，不判断任何地区的版权状态、例外、登记或第三方权利，不构成法律意见或发布许可。</footer>
+</section></div></main></body></html>
