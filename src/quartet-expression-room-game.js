@@ -64,7 +64,7 @@ $('export').addEventListener('click',()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([musicXML(c(),draft())],{type:'application/vnd.recordare.musicxml+xml'}));
  a.href=url;a.download='overtone-'+c().id+'-quartet.musicxml';document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),2500);
- $('audio').textContent='已请求本地保存四份分谱的 MusicXML。';
+ $('audio').textContent='已请求在本地下载一个 MusicXML 总谱，内含四个声部。';
 });
 try{$('mute').checked=JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true;}catch{/* optional storage */}
 function stop(msg){

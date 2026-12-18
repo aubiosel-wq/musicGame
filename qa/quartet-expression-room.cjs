@@ -1,5 +1,5 @@
 // Chromium verification. QA_STATIC=1 before registry registration.
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{resolve}=require('node:path');
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),{spawn,spawnSync}=require('node:child_process'),{resolve}=require('node:path');
 (async()=>{
  const root=resolve(__dirname,'..'),M=await import(root+'/src/quartet-expression-room-model.js'),R=await import(root+'/src/quartet-expression-room-scene.js');
  const port=Number(process.env.QA_PORT||4383),origin='http://127.0.0.1:'+port,direct=process.env.QA_STATIC==='1';
@@ -60,23 +60,61 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{spa
   await aud('solo',0,3);
   await q('score').locator('summary').tap();assert.ok(await q('staff').locator('svg').isVisible());
   assert.match(await q('score-text').textContent(),/小节 4/);
-  const dlFuture=p.waitForEvent('download');await q('export').tap();const dl=await dlFuture;
-  assert.match(dl.suggestedFilename(),/paper-moon-quartet\.musicxml$/);
-  const stream=await dl.createReadStream(),chunks=[];for await(const v of stream)chunks.push(v);
-  const xml=Buffer.concat(chunks).toString();assert.equal(xml,M.musicXML(M.PIECES[0],d));
-  const exportProof=await p.evaluate(txt=>{
-   const doc=new DOMParser().parseFromString(txt,'application/xml');
-   return {error:!!doc.querySelector('parsererror'),clefs:[...doc.querySelectorAll('clef sign')].map(n=>n.textContent),
-    budgets:[...doc.querySelectorAll('measure')].map(m=>[...m.querySelectorAll('note > duration')].reduce((a,b)=>a+Number(b.textContent),0)),marks:[...doc.querySelectorAll('staccato,tenuto,slur')].length};
-  },xml);
-  assert.deepEqual(exportProof.clefs,['G','G','C','F']);assert.equal(exportProof.budgets.length,16);assert.ok(exportProof.budgets.every(n=>n===8));
-  assert.equal(exportProof.error,false);assert.ok(exportProof.marks>4);
+  async function exportScore(i,draft,meter,key){
+   const dlFuture=p.waitForEvent('download');await q('export').tap();const dl=await dlFuture;
+   assert.equal(dl.suggestedFilename(),'overtone-'+M.PIECES[i].id+'-quartet.musicxml');
+   assert.match(await q('audio').textContent(),/一个 MusicXML 总谱，内含四个声部/);
+   const stream=await dl.createReadStream(),chunks=[];for await(const v of stream)chunks.push(v);
+   const bytes=Buffer.concat(chunks),xml=bytes.toString();
+   assert.equal(xml,M.musicXML(M.PIECES[i],draft));
+   const proof=await p.evaluate(txt=>{
+    const doc=new DOMParser().parseFromString(txt,'application/xml');
+    return {error:!!doc.querySelector('parsererror'),root:doc.documentElement.localName,names:[...doc.querySelectorAll('part-name')].map(n=>n.textContent),
+     clefs:[...doc.querySelectorAll('clef sign')].map(n=>n.textContent),keys:[...doc.querySelectorAll('fifths')].map(n=>Number(n.textContent)),
+     meters:[...doc.querySelectorAll('time > beats')].map(n=>Number(n.textContent)),
+     budgets:[...doc.querySelectorAll('measure')].map(m=>[...m.querySelectorAll('note > duration')].reduce((a,b)=>a+Number(b.textContent),0)),
+     marks:[...doc.querySelectorAll('staccato,tenuto,slur')].length,rests:doc.querySelectorAll('rest').length,dynamics:doc.querySelectorAll('dynamics,wedge').length};
+   },xml);
+   assert.equal(proof.error,false);assert.equal(proof.root,'score-partwise');
+   assert.deepEqual(proof.names,['Violin I','Violin II','Viola','Cello']);
+   assert.deepEqual(proof.clefs,['G','G','C','F']);
+   assert.deepEqual(proof.keys,Array(4).fill(key));assert.deepEqual(proof.meters,Array(4).fill(meter));
+   assert.deepEqual(proof.budgets,Array(16).fill(meter*2));
+   assert.ok(proof.marks>4);assert.ok(proof.rests>0);assert.equal(proof.dynamics,0);
+   if(process.env.QA_MUSICXML_XSD){
+    const check=spawnSync('python3',['-c',`
+import sys
+from pathlib import Path
+from lxml import etree
+source=Path(sys.argv[1]).resolve()
+assert source.name=='musicxml.xsd'
+class LocalImports(etree.Resolver):
+    def resolve(self,url,public_id,context):
+        name=url.rsplit('/',1)[-1]
+        if name in {'xlink.xsd','xml.xsd'}:
+            return self.resolve_filename(str(source.with_name(name)),context)
+        return None
+parser=etree.XMLParser(resolve_entities=False,no_network=True)
+parser.resolvers.add(LocalImports())
+validator=etree.XMLSchema(etree.parse(str(source),parser))
+doc=etree.fromstring(sys.stdin.buffer.read(),parser)
+validator.assertValid(doc)
+print('official MusicXML 4.0 XSD: valid')
+`,process.env.QA_MUSICXML_XSD],{input:bytes,encoding:'utf8'});
+    assert.equal(check.status,0,check.stderr||check.error?.message);assert.match(check.stdout,/XSD: valid/);
+   }
+   return {meter,key,marks:proof.marks,rests:proof.rests,validatedWithXSD:Boolean(process.env.QA_MUSICXML_XSD)};
+  }
+  const deposits=[await exportScore(0,d,4,2)];
   await q('transfer').tap();assert.match(await q('title').textContent(),/G 大调 3\/4/);assert.match(await q('theme').textContent(),/A 句 大提琴；B 句 第二小提琴/);assert.equal(await q('brief').inputValue(),'');
   await q('brief').selectOption('singing');
   await select(3,0).focus();await p.keyboard.press('Enter');
   assert.equal(await select(3,0).getAttribute('aria-pressed'),'true');await q('art').selectOption('slur');await select(0,0).tap();await q('art').selectOption('short');
   await select(1,1).tap();await q('art').selectOption('full');await select(2,1).tap();await q('art').selectOption('short');
   await q('check').tap();assert.match(await q('result').textContent(),/两句都满足/);assert.deepEqual(errors,[]);
+  const transfer=M.blank();
+  for(const [a,b,art] of [[3,0,'slur'],[0,0,'short'],[1,1,'full'],[2,1,'short']])transfer[a][b].art=art;
+  deposits.push(await exportScore(1,transfer,3,1));console.log(JSON.stringify({quartetDownloads:deposits}));
   const fb=await browser.newPage({viewport:{width:320,height:820},hasTouch:true,reducedMotion:'reduce'});
   await fb.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;localStorage.setItem('overtone-academy-v1','{"muted":true}');});
   await fb.goto(origin+'/quartet-expression-room.html');assert.ok(await fb.locator('#qe-fallback').isVisible());
