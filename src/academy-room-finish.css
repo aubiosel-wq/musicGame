@@ -1,0 +1,33 @@
+/* Academy bronze and patina, limited to the physical room frames.
+   Scene pixels, playable controls, and each room's semantic accent stay local. */
+@media (forced-colors: none) {
+  :is(.hall-page, .ear-obs-page) {
+    --room-bevel: #8b8069;
+    --room-rim: #b49a70;
+    --room-plate: linear-gradient(117deg, #303d3b, #213034 78%);
+    --room-glint: #ffdd9b4f;
+  }
+  .hall-page > .hall-header,
+  .ear-obs-page > .obs-top {
+    border-color: var(--room-bevel);
+    background: var(--room-plate);
+    box-shadow: inset 0 1px var(--room-glint);
+  }
+  .hall-header .hall-brand,
+  .obs-top a { color: #ffe6ba; }
+
+  .hall-page .hall-stage,
+  .ear-obs-page .obs-view {
+    border-color: var(--room-rim) var(--room-bevel) var(--room-bevel);
+    box-shadow: 0 12px 32px #090f188f;
+  }
+  .hall-stage .hall-legend,
+  .obs-view .obs-view-head {
+    background: var(--room-plate);
+    box-shadow: inset 0 1px var(--room-glint);
+  }
+  .hall-stage .hall-legend { border-top-color: #8b8069; }
+  .hall-stage .hall-legend #hall-phase { color: #ffe6ba; }
+  .hall-page .hall-console,
+  .ear-obs-page .obs-workbench { border-color: #69746d; }
+}
