@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25263a">
+<meta name="description" content="在三维配乐剪辑台为两段原创短片布置音乐命中、避让对白、处理节拍边界并导出 WAV。">
+<title>分镜配乐台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/spotting-room.css">
+<script type="module" src="./src/spotting-room-game.js"></script>
+</head>
+<body class="sr-page">
+<a href="#sr-main" class="sr-skip">跳到分镜配乐</a>
+<header class="sr-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>MEDIA MUSIC / SCREEN SCORING</span></header>
+<main id="sr-main" class="sr-main">
+<header class="sr-intro"><p class="sr-kicker">SCREEN SCORING / SPECIALIST PILOT</p><h1>分镜配乐台</h1><p>给已经剪好的短片配两段音乐。决定音乐何时出现、哪一瞬该着色，以及什么时候完全安静。</p><p class="sr-tag">固定线性短片 · 不用外部素材 · 本地导出音乐干声</p></header>
+<nav class="sr-buttons" aria-label="选择分镜"><button type="button" id="sr-guide" aria-pressed="true">01 · 寒夜寄信</button><button type="button" id="sr-transfer" aria-pressed="false">02 · 晨雾渡台</button></nav>
+<div class="sr-grid">
+<section class="sr-player" aria-labelledby="sr-scene-title">
+<header class="sr-bar"><div><p class="sr-kicker" id="sr-place"></p><h2 id="sr-scene-title"></h2></div><p id="sr-clock"></p></header>
+<canvas id="sr-canvas" aria-hidden="true" hidden></canvas>
+<p id="sr-fallback" class="sr-notice" hidden>三维绘图不可用。可用下方分镜文字、拖动播放头及原生配乐编辑器完成同一任务。</p>
+<div class="sr-panel">
+<p class="sr-legend">投影时间线：点上沿预览固定画面；点 A 或 B 轨可移动该段的声音标记。段落起止、淡化和配器在编辑台操作。</p>
+<p id="sr-caption" class="sr-caption" aria-hidden="true"></p>
+<label for="sr-playhead">预览播放头 <output id="sr-position" for="sr-playhead"></output></label>
+<input type="range" id="sr-playhead" min="0" max="32" step=".05" value="0">
+<div class="sr-buttons">
+<button type="button" id="sr-picture" data-play="picture" aria-pressed="false">播放无配乐画面</button>
+<button type="button" id="sr-mix" data-play="mix" aria-pressed="false">播放我的配乐</button>
+<button type="button" id="sr-stop">停止播放</button></div>
+<div id="sr-demos" class="sr-buttons" role="group" aria-label="引导对照">
+<button type="button" data-play="wide" aria-pressed="false">听较宽段落</button><button type="button" data-play="tight" aria-pressed="false">听较短段落</button>
+</div>
+<p class="sr-status" id="sr-player-status" role="status">画面原创，只有视觉对白。配乐是播放器中唯一的音轨。</p>
+<details id="sr-script" open><summary>分镜及时间（固定，不随配乐改变）</summary><ul id="sr-script-items"></ul></details>
+</div>
+</section>
+<section class="sr-editor" aria-labelledby="sr-work">
+<p class="sr-kicker">CUE SHEET / 剪辑工作台</p><h2 id="sr-work">两段音乐，三个隔离区</h2>
+<p id="sr-brief"></p>
+<p id="sr-grid-note" class="sr-notice"></p>
+<div id="sr-tracks" class="sr-buttons" role="group" aria-label="编辑段落">
+<button type="button" data-cue="0" aria-pressed="true">A · 前段</button><button type="button" data-cue="1" aria-pressed="false">B · 后段</button></div>
+<form id="sr-form" novalidate>
+<fieldset>
+<legend id="sr-edit-label"></legend>
+<div class="sr-fields">
+<label>入点<select id="sr-start" name="start"></select></label>
+<label>出点<select id="sr-end" name="end"></select></label>
+<label>声音标记<select id="sr-hit" name="hit"></select></label>
+<label>首尾各淡化<select id="sr-fade" name="fade"><option value="0">无淡化</option><option value="1">1 格</option><option value="2">2 格</option></select></label>
+</div>
+<label for="sr-palette">配器材质</label><select id="sr-palette" name="palette"></select>
+</fieldset>
+<div class="sr-active" id="sr-active-status" aria-live="polite"></div>
+<div class="sr-buttons"><button type="submit" class="sr-primary">复核剪辑</button><button type="button" id="sr-reset">重置本片</button><button type="button" id="sr-export">导出配乐 WAV</button></div>
+</form>
+<p class="sr-status" id="sr-export-status" role="status"></p>
+<section class="sr-result" id="sr-result" role="status" hidden></section>
+</section>
+</div>
+<footer class="sr-foot"><p>只评分镜命中、留白、转场与本次约定的编制，不评情绪、音色审美或人声混音。此页不会录音；导出的文件只有你的合成配乐，无对白或画面。</p><p>课程背景：<a href="https://online.berklee.edu/takenote/film-scoring-tips-from-5-classic-movies/" rel="noopener noreferrer" target="_blank">Berklee Online：配乐进出、画面时点与对白</a>。本页强制对白窗全静音，是这两份交付约束，不是适用于所有电影的规则。</p></footer>
+</main>
+<noscript>请启用 JavaScript 使用分镜配乐台。</noscript>
+</body>
+</html>

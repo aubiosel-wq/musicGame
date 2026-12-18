@@ -304,6 +304,10 @@ Choose **音乐会登台路线** to connect contour, engraving and small-ensembl
 
 Choose **听辨实验设计舱**. Design a controlled, counterbalanced listening comparison with measured nuisance cues. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Spotting Room
+
+Choose **分镜配乐台**. Score two original fixed-shot scenes while keeping protected dialogue windows genuinely silent. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
