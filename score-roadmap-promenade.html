@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#23323c">
+<title>反复谱廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/score-roadmap-promenade.css">
+<script type="module" src="./src/score-roadmap-promenade-game.js"></script>
+</head><body>
+<a class="srp-skip" href="#srp-editor">跳到当前乐谱与路线</a>
+<header class="srp-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#score-roadmap-promenade">返回学院图谱</a></header>
+<main>
+<header class="srp-hero">
+<p class="srp-kicker">OVERTONE / SCORE ROADMAP</p><h1>反复谱廊</h1>
+<p>读当前的小节和印刷路标，再决定从哪一扇门走。走过一处不计入路线，抵达所选谱台才记下一次演奏访问。</p>
+<div class="srp-actions" role="group" aria-label="练习素材">
+<button id="srp-guide" type="button" aria-pressed="true">导练</button>
+<button id="srp-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="srp-deck">
+<section id="srp-editor" class="srp-card srp-editor" tabindex="-1" aria-labelledby="srp-title">
+<div class="srp-reading-head"><div><p class="srp-kicker">READ THE PRINT / CHOOSE AN EXIT</p><h2 id="srp-title">正在读的谱台</h2></div><p id="srp-count">尚未装入谱面</p></div>
+<p id="srp-place" class="srp-place" tabindex="-1">当前谱台</p>
+<div class="srp-sheet">
+<div id="srp-score" role="img" aria-label="当前高、低两行谱"></div>
+<ul id="srp-marks" class="srp-mark-list" aria-label="当前谱面印刷标志"></ul>
+</div>
+<h3 id="srp-doors-title">这座谱台可走的门</h3>
+<div id="srp-doors" class="srp-actions srp-doors" role="group" aria-labelledby="srp-doors-title"></div>
+<div class="srp-actions">
+<button id="srp-skip-motion" type="button" hidden>直接到达所选谱台</button>
+<button id="srp-undo" type="button" disabled>撤回上一次抵达</button>
+</div>
+<p id="srp-state" class="srp-status" role="status">先读谱，再选择。</p>
+<details class="srp-reading-text"><summary>文字读谱：两行音符与休止</summary><ol id="srp-score-text"></ol></details>
+<p id="srp-brief" class="srp-subtle">门牌是可走的去向，不标哪扇才符合印刷指令。</p>
+<a class="srp-link" href="#srp-stage">查看立体谱廊 ↓</a>
+</section>
+<section id="srp-stage" class="srp-card srp-stage" tabindex="-1" aria-labelledby="srp-stage-title">
+<p class="srp-kicker">A REAL ROUTE THROUGH THE PRINT</p><h2 id="srp-stage-title">沿这张谱的实体支路走</h2>
+<canvas id="srp-canvas" tabindex="0" aria-describedby="srp-stage-key" aria-label="立体反复谱廊。当前谱台有铜框，邻接门牌可选择。点击一扇门，或用左右箭头轮换候选门再按回车确认；不会自动选路。上方原生按钮用同一组门。"></canvas>
+<p id="srp-fallback" class="srp-subtle" hidden>立体图不可用。上方两行乐谱、印刷标志和可走的门保持相同。</p>
+<p class="srp-force-note srp-subtle">高对比模式使用原生谱台按钮、乐谱与文字说明。</p>
+<p id="srp-stage-key" class="srp-subtle">每扇可走的门用相同样式。出发时仍显示已到达的谱台；中途经过的案台不写入访问序列。</p>
+<a class="srp-link" href="#srp-editor">回当前乐谱与门牌 ↑</a>
+</section>
+</div>
+<section class="srp-card srp-run" aria-labelledby="srp-run-title">
+<p class="srp-kicker">HEAR THE ROUTE YOU ACTUALLY WALKED</p><h2 id="srp-run-title">听自己记录的两条声部</h2>
+<p>试听只按你记下的实际小节次序演奏，不替你纠正。走路耗时与乐谱拍点独立；即使走错也可以先试听，再检查。</p>
+<ol id="srp-trace" aria-label="实际抵达的演奏小节记录"></ol>
+<div class="srp-fields">
+<label>复听哪条声部<select id="srp-voice" autocomplete="off"><option value="both">两条声部</option><option value="upper">只听高声部</option><option value="lower">只听低声部</option></select></label>
+<label class="srp-check-label"><input id="srp-click" type="checkbox" autocomplete="off"> 带中性的拍点声</label>
+</div>
+<div class="srp-actions">
+<button id="srp-play" class="srp-primary" type="button">试听实际走过的路线</button>
+<button id="srp-stop" type="button" disabled>停止试听（Esc）</button>
+<label class="srp-check-label"><input id="srp-muted" type="checkbox"> 本页静音</label>
+</div>
+<p id="srp-audio" class="srp-status" role="status">尚未试听。</p>
+<div class="srp-actions">
+<button id="srp-check" class="srp-primary" type="button">检查路线是否符合这张谱</button>
+<button id="srp-reset" type="button">从首个谱台重新开始</button>
+</div>
+<p id="srp-result" class="srp-status" role="status"></p><ul id="srp-errors"></ul>
+</section>
+<footer><p>原创建模谱例与合成音。本室只检查该谱明确印刷的反复、结尾与返行约定，不衡量真实乐器视奏速度或演奏能力。</p></footer>
+</main>
+</body></html>
