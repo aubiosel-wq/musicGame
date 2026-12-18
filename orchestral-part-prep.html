@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22262d">
+<title>木管分谱准备室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/orchestral-part-prep.css">
+<script type="module" src="./src/orchestral-part-prep-game.js"></script>
+</head><body>
+<a class="opp-skip" href="#opp-edit">跳到分谱编辑</a>
+<header class="opp-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
+<main>
+<header class="opp-hero">
+<div><p class="opp-kicker">OVERTONE · ORCHESTRAL LIBRARY</p><h1>木管分谱准备室</h1>
+<p>打开总谱，再把属于这个谱架的材料夹进分谱。从弱起算格，合并真正空白的小节；排练提示只是路标，不是自己回场的第一声。</p></div>
+<div class="opp-cases" role="group" aria-label="排练总谱">
+<button type="button" id="opp-mode-guide" aria-pressed="true">01 · 导练总谱</button>
+<button type="button" id="opp-mode-transfer" aria-pressed="false">02 · 独立换谱</button>
+</div>
+</header>
+<section class="opp-card opp-stage" id="opp-stage" tabindex="-1" aria-labelledby="opp-stage-title">
+<div class="opp-stage-top"><div><p class="opp-kicker">LOCKED SCORE / PLAYER PART</p><h2 id="opp-stage-title">总谱架与个人谱夹</h2></div>
+<p id="opp-case-summary"></p></div>
+<div class="opp-paging" role="group" aria-label="总谱翻小节">
+<button type="button" id="opp-prev-bar" aria-disabled="true">← 前一小节</button>
+<p id="opp-focus-bar" aria-live="polite">等待装入总谱</p>
+<button type="button" id="opp-next-bar" aria-disabled="true">后一小节 →</button>
+</div>
+<canvas id="opp-scene" tabindex="0" aria-describedby="opp-scene-key" aria-label="两个透视谱架。点总谱上方的分段标签翻小节，依工具点时间格或有来源的提示音；左、右箭头翻小节。下方可用原生控件完成相同动作。"></canvas>
+<p hidden id="opp-fallback">无法绘制双谱架。可使用下方完整总谱与原生分谱控件。</p>
+<p class="opp-force-note">高对比状态使用下方完整总谱与原生分谱控件。</p>
+<p id="opp-scene-key" class="opp-subtle">左／上是固定总谱，右／下是你的谱夹。每小节的格线从 +0 起；绝对起格要回看时间图。实线切口标拍号变化与排练字母，虚线连接已选的来源提示，不会加入本席声音。</p>
+<a class="opp-jump" href="#opp-edit">编辑当前分谱</a>
+</section>
+<div class="opp-deck">
+<section class="opp-card opp-source" aria-labelledby="opp-source-title">
+<p class="opp-kicker">ORIGINAL / LOCKED</p><h2 id="opp-source-title">不可改动的总谱</h2>
+<p id="opp-brief">以一个八分音符为一格，从弱起的第一格算起。区间包括开头、不包括终点；正好在边界结束不算跨入下一段。</p>
+<details id="opp-printed" open><summary>小节、拍号与排练字母</summary>
+<div class="opp-table">
+<table><thead><tr><th scope="col">小节</th><th scope="col">拍号</th><th scope="col">长度</th><th scope="col">标记</th></tr></thead><tbody id="opp-master-bars"></tbody></table>
+</div></details>
+<details><summary>本席的原始发声：实音、起止和原乐器</summary><div class="opp-table">
+<table><thead><tr><th scope="col">原小节内</th><th scope="col">实音</th><th scope="col">乐器</th></tr></thead><tbody id="opp-master-own"></tbody></table>
+</div></details>
+<details><summary>他声部实际出现的音：提示来源工作表</summary><div class="opp-table">
+<table><thead><tr><th scope="col">来源</th><th scope="col">原小节内</th><th scope="col">实音</th></tr></thead><tbody id="opp-master-sources"></tbody></table>
+</div></details>
+<p id="opp-coach" class="opp-coach"></p>
+</section>
+<section class="opp-card opp-work" id="opp-edit" tabindex="-1" aria-labelledby="opp-edit-title">
+<p class="opp-kicker">ASSEMBLE THE PLAYER PART</p><h2 id="opp-edit-title">把材料夹进谱页</h2>
+<div id="opp-tools" class="opp-tools" role="group" aria-label="分谱工具">
+<button type="button" id="opp-tool-map" data-tool="map" aria-pressed="true">① 时间图</button>
+<button type="button" id="opp-tool-rest" data-tool="rest" aria-pressed="false">② 休止夹</button>
+<button type="button" id="opp-tool-cue" data-tool="cue" aria-pressed="false">③ 来源提示</button>
+<button type="button" id="opp-tool-switch" data-tool="switch" aria-pressed="false">④ 换管</button>
+<button type="button" id="opp-tool-entry" data-tool="entry" aria-pressed="false">⑤ 回场起音</button>
+</div>
+<section id="opp-panel-map" class="opp-tool" aria-labelledby="opp-map-title">
+<h3 id="opp-map-title">① 拼回小节时间图</h3>
+<p>弱起只占实际长度。给每个小节填绝对起格、长度与拍号，再夹入自己的时间图。</p>
+<div class="opp-fields">
+<label>小节<select id="opp-map-bar" aria-label="时间图小节"></select></label>
+<label>绝对起格<input id="opp-map-start" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>长度（八分格）<input id="opp-map-length" type="number" inputmode="numeric" min="1" max="16" step="1"></label>
+<label>拍号／弱起<select id="opp-map-meter"><option value="">请选择</option><option value="pickup">弱起</option><option>4/4</option><option>3/4</option><option>2/4</option><option value="5/8=2+3">5/8（2+3）</option></select></label>
+</div>
+<div class="opp-actions"><button type="button" id="opp-map-apply" class="opp-primary">夹入小节</button><button type="button" id="opp-map-clear">撤下此小节</button></div>
+<ol id="opp-map-list" aria-label="当前时间图"></ol>
+</section>
+<section id="opp-panel-rest" class="opp-tool" aria-labelledby="opp-rest-title" hidden>
+<h3 id="opp-rest-title">② 给完整空小节加休止夹</h3>
+<p>只夹完整空小节，标记与拍号改变处必须分开。同一小节不能夹两次。</p>
+<div class="opp-fields"><label>第一小节<select id="opp-rest-first"></select></label><label>最后小节<select id="opp-rest-last"></select></label></div>
+<div class="opp-actions"><button type="button" id="opp-rest-apply" class="opp-primary">夹入休止</button><button type="button" id="opp-rest-clear">清空休止夹</button></div>
+<ol id="opp-rest-list" aria-label="已夹入的休止范围"></ol>
+</section>
+<section id="opp-panel-cue" class="opp-tool" aria-labelledby="opp-cue-title" hidden>
+<h3 id="opp-cue-title">③ 复制他声部的提示</h3>
+<p>引用总谱上实际发过声的来源。小字提示留在分谱上，但不会成为本席的起音。</p>
+<div class="opp-fields"><label>源声部与原音<select id="opp-cue-source"></select></label></div>
+<div class="opp-actions"><button type="button" id="opp-cue-apply" class="opp-primary">夹入来源提示</button><button type="button" id="opp-cue-clear">清空来源提示</button></div>
+<ol id="opp-cue-list" aria-label="已夹入的来源提示"></ol>
+</section>
+<section id="opp-panel-switch" class="opp-tool" aria-labelledby="opp-switch-title" hidden>
+<h3 id="opp-switch-title">④ 标出虚拟换管窗口</h3>
+<p id="opp-switch-brief">按本场工作单的约束标注；这不是实体乐器换管的时长估计。</p>
+<div class="opp-fields">
+<label>从绝对格开始<input id="opp-switch-start" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>长度（八分格）<input id="opp-switch-length" type="number" inputmode="numeric" min="1" max="16" step="1"></label>
+<label>新乐器<select id="opp-switch-instrument"><option value="">请选择</option><option value="Bb">B♭ 单簧管</option><option value="bassBb">低音 B♭ 单簧管</option><option value="A">A 单簧管</option></select></label>
+</div>
+<div class="opp-actions"><button type="button" id="opp-switch-apply" class="opp-primary">夹入换管</button><button type="button" id="opp-switch-clear">撤下换管</button></div>
+<p id="opp-switch-summary"></p>
+</section>
+<section id="opp-panel-entry" class="opp-tool" aria-labelledby="opp-entry-title" hidden>
+<h3 id="opp-entry-title">⑤ 标出换管后的回场首音并写两音</h3>
+<p>先从总谱找到新乐器的第一声，再按新乐器写下两音。起格、持续格数和记谱音名都要填写；不是把提示音吹出来。</p>
+<div class="opp-fields"><label>回场首音的绝对格<input id="opp-entry-tick" type="number" inputmode="numeric" min="0" step="1"></label></div>
+<fieldset><legend>第一音</legend><div class="opp-fields">
+<label>绝对起格<input id="opp-entry-at-0" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>长度（八分格）<input id="opp-entry-length-0" type="number" inputmode="numeric" min="1" max="16" step="1"></label>
+<label>记谱音（含八度）<select id="opp-entry-pitch-0"></select></label></div></fieldset>
+<fieldset><legend>第二音</legend><div class="opp-fields">
+<label>绝对起格<input id="opp-entry-at-1" type="number" inputmode="numeric" min="0" step="1"></label>
+<label>长度（八分格）<input id="opp-entry-length-1" type="number" inputmode="numeric" min="1" max="16" step="1"></label>
+<label>记谱音（含八度）<select id="opp-entry-pitch-1"></select></label></div></fieldset>
+<div class="opp-actions"><button type="button" id="opp-entry-apply" class="opp-primary">夹入上场记谱</button><button type="button" id="opp-entry-clear">撤下上场记谱</button></div>
+<p id="opp-entry-summary"></p>
+</section>
+<p id="opp-draft-status" class="opp-status" role="status"></p>
+<a class="opp-jump" href="#opp-stage">返回双谱架</a>
+</section>
+</div>
+<section class="opp-card opp-listen" aria-labelledby="opp-hear">
+<p class="opp-kicker">AUDITION / CHECK SEPARATELY</p><h2 id="opp-hear">分轨试听，再检查谱夹</h2>
+<p>听固定总谱、按草稿记谱换算的本席发声，或单听已引用的原声部。提示小字绝不串进本席轨；按播放不等于完成检查。</p>
+<div class="opp-actions" role="group" aria-label="试听轨道">
+<button type="button" id="opp-play-master">固定总谱</button>
+<button type="button" id="opp-play-part">我的发声部分</button>
+<button type="button" id="opp-play-cue">所引提示来源</button>
+<button type="button" id="opp-stop" aria-disabled="true">停止试听</button>
+</div>
+<label class="opp-mute"><input type="checkbox" id="opp-muted"> 本页静音</label>
+<p id="opp-audio" class="opp-status" role="status">未试听。</p>
+<button type="button" id="opp-check" class="opp-primary">检查当前谱夹</button>
+<p id="opp-result" class="opp-status" role="status"></p><ul id="opp-feedback"></ul>
+</section>
+<footer><p>本科课程背景：<a href="https://catalog.juilliard.edu/preview_course_nopop.php?catoid=75&amp;coid=47897">Juilliard PFENS 531R–532R · Orchestral Repertory</a>。这里的两份总谱、压缩规则和换管时长是原创虚拟练习，不是学校曲目、乐团试奏、实物指法或专业认证。</p></footer>
+</main></body></html>

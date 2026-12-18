@@ -92,6 +92,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'reed-breath-bridge', file: 'reed-breath-bridge.html', title: '木管换气连桥', icon: 'harmony' }),
   Object.freeze({ id: 'rehearsal-annex', file: 'rehearsal-annex.html', title: '排练侧廊', icon: 'pitch' }),
   Object.freeze({ id: 'clef-listening-passage', file: 'clef-listening-passage.html', title: '多谱号听写廊', icon: 'ear' }),
+  Object.freeze({ id: 'orchestral-part-prep', file: 'orchestral-part-prep.html', title: '木管分谱准备室', icon: 'library' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
