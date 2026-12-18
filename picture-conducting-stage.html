@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172431">
+<title>指挥对画台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/picture-conducting-stage.css"><script type="module" src="/src/picture-conducting-stage-game.js"></script>
+</head>
+<body class="pc">
+<a href="#pc-map" class="pc-skip">跳到拍点图</a>
+<nav class="pc-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="pc-main">
+<header class="pc-intro"><p class="pc-tag">FILM / A CONDUCTOR'S CUE</p><h1>指挥对画台</h1>
+<p>画面剪辑不能移动。先让三小节的速度与拍号交界对上镜头，再跟着新拍点把三段材料递进去。</p></header>
+<div class="pc-layout">
+<section class="pc-card pc-film" aria-labelledby="pc-film-title">
+ <div class="pc-head"><h2 id="pc-film-title"></h2><p id="pc-clock" aria-hidden="true"></p></div>
+ <canvas id="pc-canvas" aria-hidden="true"></canvas>
+ <p id="pc-moment" class="pc-moment" aria-live="polite">停在片头。</p>
+ <p class="pc-small" id="pc-fallback" hidden>立体画面不可用。这里的镜头与动作文字仍跟随播放时钟；可用键盘/触控或下方非实时谱表。</p>
+ <div class="pc-actions"><button type="button" id="pc-preview">预览原画（无声）</button><button type="button" id="pc-click">听我的拍点图</button><button type="button" id="pc-live" class="pc-primary">开始实时交接</button><button type="button" id="pc-stop" aria-disabled="true">停止</button></div>
+ <div class="pc-pads" id="pc-pads" aria-label="实时材料交接钮"></div>
+ <p id="pc-status" role="status">未开始。片中没有原声；实时交接使用浏览器合成音。</p>
+</section>
+<section class="pc-card pc-map" id="pc-map" tabindex="-1" aria-labelledby="pc-map-title">
+ <p class="pc-tag">TEMPO MAP / FIRST PASS</p><h2 id="pc-map-title">三段拍点图</h2>
+ <div class="pc-actions" aria-label="短片选择"><button type="button" id="pc-guide" aria-pressed="true">灯闸导练</button><button type="button" id="pc-transfer" aria-pressed="false">纸鸢独立场</button></div>
+ <p id="pc-brief"></p>
+ <p class="pc-small">每个镜头配一个完整小节。三个区间都以四分音符为一拍：可用 3/4、4/4、5/4。固定剪辑秒数不由工单调整。</p>
+ <div id="pc-map-rows"></div>
+ <p class="pc-small" id="pc-hint">导练提示：用 60 × 四分拍数 ÷ 镜头长度（秒）求速度。小节必须按次序衔接；把两段错位互相抵消仍不算。</p>
+ <div class="pc-actions"><button type="button" id="pc-check" class="pc-primary">核对拍点图</button></div>
+ <p id="pc-map-result" role="status"></p>
+</section>
+</div>
+<section class="pc-card pc-evidence" aria-labelledby="pc-result-title">
+ <h2 id="pc-result-title">排练记录</h2>
+ <p id="pc-live-result">未完成实时交接。只有实际发声的实时接受项才记为交接；按得太晚、抢拍或重复的尝试不会播放材料。</p>
+ <details id="pc-paper"><summary>打开事件谱（不做实时计时）</summary>
+  <p class="pc-small">可按画面时间与当前拍点图选择拍号位置。此模式只核对规划，不记录任何实时命中，也不要求有声。</p>
+  <div id="pc-events"></div><div id="pc-paper-fields"></div>
+  <div class="pc-actions"><button id="pc-paper-check" type="button">检查非实时谱表</button></div>
+  <p id="pc-paper-result" role="status"></p>
+ </details>
+</section>
+<footer class="pc-small pc-limits">
+ <p>原创程序化短片和示意合成材料。这个试点练的是按画面调整拍号/速度并发出时点指令，不追踪手势、声学/设备延时，也不验证真人现场指挥能力。真实成果还需要完整配乐、排练录像和导师评审。</p>
+ <p>本科背景：<a href="https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-film-and-media-scoring">Berklee · Film and Media Scoring（2026 秋目录）</a>；<a href="https://college.berklee.edu/courses/cond-217">COND-217 · Conducting 2 with Live Keyboard Ensemble</a>。此活动并非该课程或合格认证。</p>
+</footer>
+</main></body></html>

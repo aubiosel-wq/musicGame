@@ -10,7 +10,7 @@ test('official grid crosswalk resolves the guided room references without award 
  const report=await checker.run();
  assert.equal(report.distinctRequiredCourses,14);
  assert.equal(report.electiveSlots,2);
- assert.deepEqual(report.programOutcomes,{sample:5,gap:3,field:1});
+ assert.deepEqual(report.programOutcomes,{sample:6,gap:2,field:1});
  assert.equal(report.degreeCoverage,null);
  assert.equal(report.gameCredits,0);
 });

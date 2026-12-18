@@ -371,8 +371,8 @@
         {
           "id": "S06.picture-conducting",
           "outcome": "按画面在新拍号与速度中实时交接",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "picture-conducting-stage",
           "acceptance": "用分组和速度生成累计绝对节拍，对照新短片定位三次应响提示；隔离仓促、错误和静默提示，独立验真实发声时间。",
           "notEvidence": "不测真实指挥手势、实体乐团、延迟标定或跨设备听感。"
         },

@@ -187,10 +187,10 @@
     {
       "id": "FILM-O03",
       "skill": "随画面和电子拍点指挥变拍和变速",
-      "state": "gap",
+      "state": "sample",
       "courseAnchor": "COND-217",
-      "room": null,
-      "requiredEvidence": "同一原创短片内同时改拍号和拍速，耳手同步跟随，并独立检验第三个画面线索；真实动作另验。"
+      "room": "picture-conducting-stage",
+      "requiredEvidence": "现有软件检查新短片拍号、速度、入场与禁止发声。实体手势、实时乐团、设备听感与第三方复核仍未核。"
     },
     {
       "id": "FILM-O04",
