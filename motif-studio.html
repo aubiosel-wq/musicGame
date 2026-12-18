@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b202f">
+<meta name="description" content="在三维动机工坊写一问一答，听出同一动机如何移调和镜像，再导出你自己的 MIDI。">
+<title>动机工坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/motif-studio.css">
+<script type="module" src="./src/motif-studio-game.js"></script>
+</head>
+<body class="ms-page">
+<a class="ms-skip" href="#ms-main">跳到作曲工作台</a>
+<header class="ms-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>创作与发展 / MOTIF LAB <strong>10</strong></p></header>
+<main id="ms-main" class="ms-main">
+<header class="ms-intro"><p class="ms-kicker">COMPOSITION ATELIER / MOTIVIC DEVELOPMENT</p><h1>动机工坊</h1><p>写出能被记住的开头，再让下一句回答它。沿三维时间轨放置音符，用时值、移调或镜像塑造两句之间的关系。</p></header>
+<nav class="ms-modebar" aria-label="创作流程">
+ <button type="button" data-mode="compose" aria-pressed="true">01 自由写作</button>
+ <button type="button" data-mode="practice" aria-pressed="false" id="ms-practice" disabled>02 变换练习</button>
+ <button type="button" data-mode="transfer" aria-pressed="false" id="ms-transfer" disabled>03 独立迁移</button>
+</nav>
+<div class="ms-grid">
+<section class="ms-stage" aria-label="三维动机时间轨">
+ <div class="ms-stage-head"><span>SEQUENCE DECK / 4 : 4</span><span id="ms-layer">开头 A · 可编辑</span></div>
+ <canvas id="ms-canvas" aria-hidden="true"></canvas>
+ <p class="ms-fallback" id="ms-fallback" hidden>此浏览器无法绘制场景，下方音符工作台和音频仍可使用。</p>
+ <div class="ms-legend" id="ms-legend"><span>● 当前编辑</span><span>◇ 对照乐句</span><span>横向时间 · 竖向音高 · 卷轴长度是时值</span></div>
+ <div class="ms-transport" role="group" aria-label="试听">
+  <button type="button" data-play="source" aria-pressed="false">听开头</button>
+  <button type="button" data-play="answer" aria-pressed="false">听回应</button>
+  <button type="button" data-play="both" aria-pressed="false">连听 A → B</button>
+  <button type="button" id="ms-stop" disabled>停止</button>
+ </div>
+ <p id="ms-play-status" class="ms-read" role="status">音频需要点按后开启。</p>
+</section>
+<aside class="ms-card" aria-labelledby="ms-title">
+ <p class="ms-kicker" id="ms-ticket">创作工单 / TWO PHRASES</p><h2 id="ms-title">一问一答</h2>
+ <p id="ms-brief">开头与回应各写一小节，每句至少 3 个起音、2 个不同音高。你可以重用节奏、重用旋律轮廓，或刻意改变它们。</p>
+ <div class="ms-trackbar" id="ms-tracks" role="group" aria-label="编辑乐句">
+  <button type="button" data-track="A" aria-pressed="true">编辑 A</button>
+  <button type="button" data-track="B" aria-pressed="false">编辑 B</button>
+  <button type="button" id="ms-demo">装入示范 A</button>
+ </div>
+ <label class="ms-intent" id="ms-intent-label" for="ms-intent">回应意图 <select id="ms-intent"><option value="related">延续与呼应</option><option value="contrast">形成对比</option></select></label>
+ <p id="ms-hint" class="ms-hint">尝试保持节奏、改变音高，或保留两个音的方向后换一个不同的尾音。</p>
+ <p id="ms-inspect" class="ms-inspect"></p>
+ <div class="ms-actions">
+  <button type="button" id="ms-grade" class="ms-primary">查看两句关系</button>
+  <button type="button" id="ms-next" class="ms-primary" hidden>下一独立工单</button>
+  <button type="button" id="ms-clear">清空当前句</button>
+  <button type="button" id="ms-export">导出 MIDI</button>
+ </div>
+ <p id="ms-status" class="ms-status" role="status">开始写第一句。场景和下方音符工作台都可编辑。</p>
+ <section class="ms-result" id="ms-result" aria-labelledby="ms-result-title" hidden>
+  <h3 id="ms-result-title" tabindex="-1">回听报告</h3><ul id="ms-results"></ul>
+ </section>
+</aside>
+</div>
+<section class="ms-editor" aria-labelledby="ms-editor-title">
+ <h2 id="ms-editor-title">音符工作台 <span>八个八分音符位置 · 4/4</span></h2>
+ <p>点时间轨上的音高格，或从下表选择音高、时值。每格可空出。两个相邻音不会重叠。</p>
+ <div id="ms-steps" class="ms-steps"></div>
+</section>
+<details class="ms-notes" open><summary>听什么？如何评分？</summary>
+ <p><b>自由写作：</b>用相似度指标观察动机关系，不判定审美好坏。即使两句节奏与走向都不同，也可以是有意的对比。</p>
+ <p><b>变换：</b>严格移调给每个音加相同半音数；这里的镜像以一个实际音高为轴，让原音到轴的距离等大反向。两种练习都保留起音和时值，不把八度等同，也不是倒读时间顺序。</p>
+ <p>参考：<a target="_blank" rel="noopener noreferrer" href="https://viva.pressbooks.pub/app/uploads/sites/12/2023/08/omt_workbook_2023_08_01-Part2.pdf#page=90">Open Music Theory：作曲准备与相关动机</a>。原资料包含音级集合方法，本工坊使用不折回八度的实际音高。</p>
+</details>
+</main>
+<noscript>请开启 JavaScript，使用三维动机工坊。</noscript>
+</body>
+</html>

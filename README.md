@@ -56,6 +56,10 @@ Choose **曲式档案馆**. Place section boundaries and label thematic returns 
 
 Choose **乐团音像厅** to seat four simulated instrument sections on a 3D stage. Adjust their register and level, solo each part, and compare the initial sound with your arrangement. Two briefs vary the lead instrument and seating constraints; several solutions can pass. The instrument and room responses are teaching models.
 
+## 3D Motif Studio
+
+Choose **动机工坊**. Write two short phrases by placing notes on a spatial timeline, listen to either or both, and export your own MIDI. Transformation drills test precise transposition and inversion separately from free composition. Free writing receives descriptive feedback, not an artistic score.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

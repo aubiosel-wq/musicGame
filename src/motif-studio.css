@@ -1,0 +1,37 @@
+:root{color-scheme:dark;--ink:#fff1e4;--quiet:#d0c5bb;--line:#695950;--muted:#2d2738;--gold:#ffd39b;--sage:#baf5d6;--ref:#b0bbf4;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body.ms-page{min-height:100vh;margin:0;color:var(--ink);font:400 15px/1.55 var(--sans);background:radial-gradient(ellipse at 15% 0%,#493631,transparent 63%),radial-gradient(ellipse at 89% 45%,#2a3249,transparent 63%),#1b1d2b}
+.ms-top,.ms-main{width:min(calc(100% - clamp(24px,7vw,100px)),1400px);margin-inline:auto}
+.ms-top{min-height:58px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .9rem;border-bottom:1px solid #514453;padding:.55rem 0}
+.ms-top a{color:var(--ink);font:720 .9rem/1.5 var(--mono);letter-spacing:.1em;text-decoration:none}
+.ms-top a span{color:var(--quiet);letter-spacing:0;font:500 .77rem/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;margin-left:.35rem}
+.ms-top p{margin:0;color:var(--gold);font:640 .73rem/1.55 var(--mono);letter-spacing:.055em}.ms-top strong{margin-left:.55rem;color:var(--sage)}
+.ms-main{padding-block:clamp(1.1rem,3vw,2.6rem)}.ms-intro{margin:0 0 .92rem}.ms-intro h1{font-size:clamp(2.18rem,5.5vw,4.54rem);line-height:1.02;letter-spacing:-.048em;margin:.1rem 0 .3rem}
+.ms-intro p:last-child{color:var(--quiet);max-width:66ch;margin:.5rem 0 0}.ms-kicker{color:var(--gold);font:650 clamp(.66rem,1.3vw,.77rem)/1.5 var(--mono);letter-spacing:.135em;margin:.05rem 0 .34rem}
+.ms-modebar,.ms-trackbar,.ms-transport,.ms-actions{display:flex;flex-wrap:wrap;gap:.41rem}
+.ms-modebar{margin-bottom:.73rem}
+button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid #806b69;border-radius:7px;padding:.4rem .7rem;background:#413448;cursor:pointer}
+button:not(:disabled):hover,select:hover{border-color:var(--gold)}button:disabled,select:disabled{opacity:.52;cursor:not-allowed}
+button[aria-pressed=true]{color:#2b211f;background:linear-gradient(135deg,#ffe4a7,#e4b189);border-color:#ffdc9a;font-weight:720}
+button.ms-primary{color:#1e2a24;background:linear-gradient(135deg,#c7f9dc,#92d8be);border-color:#a3e7cc;font-weight:730}
+:where(button,a,select,summary):focus-visible,#ms-result-title:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ms-skip{position:absolute;left:-10000px}.ms-skip:focus{left:12px;top:9px;z-index:4;background:var(--gold);color:#2f242b;padding:.55rem .8rem}
+.ms-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:.85rem;align-items:start}
+.ms-stage,.ms-card,.ms-editor,.ms-notes{min-width:0;border-radius:13px;border:1px solid var(--line);background:linear-gradient(148deg,#352c3c,#252535)}
+.ms-stage{overflow:hidden;box-shadow:0 17px 42px #100f1d59}
+.ms-stage-head,.ms-legend{display:flex;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;align-items:center;padding:.64rem .81rem;background:#382e3f;border-bottom:1px solid #514653}
+.ms-stage-head{color:var(--gold);font:620 .72rem/1.5 var(--mono);letter-spacing:.08em}.ms-stage-head span:last-child{color:var(--sage);letter-spacing:0}
+#ms-canvas{display:block;width:100%;height:auto;aspect-ratio:2.17;min-height:167px;background:#242437;cursor:crosshair;touch-action:pan-y}.ms-fallback{min-height:165px;display:grid;place-items:center;background:#292338;padding:.8rem;margin:0}
+.ms-legend{font-size:.72rem;color:var(--quiet);border-top:1px solid #514653}.ms-legend span:first-child{color:var(--sage)}.ms-legend span:nth-child(2){color:var(--ref)}
+.ms-transport{padding:.66rem .82rem 0}.ms-transport button{flex:1 0 auto}.ms-read{font-size:.76rem;color:var(--quiet);margin:.42rem .85rem .7rem;min-height:1.25em}
+.ms-card{display:grid;gap:.61rem;padding:clamp(.86rem,2vw,1.2rem)}.ms-card h2{margin:0;font-size:clamp(1.27rem,2.6vw,1.93rem);line-height:1.15}.ms-card p:not(.ms-kicker){color:var(--quiet);margin:0}
+.ms-trackbar button,.ms-actions button{flex:1 0 auto}.ms-intent{display:flex;gap:.55rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem}
+.ms-hint,.ms-inspect{background:#494050;border-inline-start:2px solid var(--gold);border-radius:6px;padding:.46rem .61rem;font-size:.82rem}.ms-inspect{border-color:var(--ref);background:#2b2c41}
+.ms-status{color:var(--gold)!important;font-size:.82rem;min-height:1.4em}.ms-result{padding:.55rem .7rem;border:1px solid #9b776e;border-radius:8px;background:#453343}.ms-result[data-state=pass]{background:#263d3a;border-color:#8ccbb4}.ms-result h3{margin:0;font-size:1.02rem}.ms-result ul{margin:.22rem 0;padding-inline-start:1.2rem;font-size:.83rem;max-height:11rem;overflow:auto}
+.ms-editor{margin-top:.85rem;padding:.83rem}.ms-editor h2{font-size:1.13rem;margin:0}.ms-editor h2 span{color:var(--gold);margin-left:.41rem;font:600 .72rem/1.45 var(--mono)}.ms-editor>p{color:var(--quiet);margin:.22rem 0 .6rem;font-size:.83rem}
+.ms-steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.36rem}.ms-step{margin:0;min-width:0;border:1px solid #62556a;border-radius:8px;background:#2a273a;padding:.38rem;display:grid;gap:.17rem}.ms-step legend{padding-inline:.26rem;color:var(--gold);font:630 .72rem/1.48 var(--mono)}.ms-step label{display:grid;gap:.11rem;font-size:.69rem;color:var(--quiet)}.ms-step select{min-width:0;width:100%;padding:.28rem .22rem;font-size:.77rem}.ms-step[data-active=true]{border-color:var(--sage)}.ms-step[data-error=true]{border-color:#ffd4bd}.ms-step[data-playing=true]{background:#54453f;border-color:var(--gold)}
+.ms-notes{margin-top:.85rem;padding:.56rem .8rem;color:var(--quiet);font-size:.83rem}.ms-notes summary{cursor:pointer;padding:.59rem 0;font-weight:680;color:var(--ink)}.ms-notes p{margin:.18rem 0 .42rem}.ms-notes a{color:var(--sage)}
+@media(max-width:940px){.ms-grid{grid-template-columns:minmax(0,1fr)}.ms-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:490px){.ms-modebar button{flex:1 0 40%;font-size:.8rem}.ms-transport button{flex:1 0 41%;font-size:.78rem}.ms-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#ms-canvas{aspect-ratio:1.59}.ms-stage-head,.ms-legend{padding-inline:.62rem}.ms-intro h1{margin-bottom:.45rem}.ms-top p{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.ms-stage,.ms-card,.ms-editor,button,select{border-color:CanvasText}}
