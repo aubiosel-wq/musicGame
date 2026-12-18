@@ -1,3 +1,4 @@
+import {awardShowcase,restoreShowcase} from './showcase-journey-bridge.js';
 import {CASES,IDS,DIRECTIONS,audio,grade,intervalSeries} from './contour-relay-model.js';
 import {mountRelay} from './contour-relay-scene.js';
 const $=id=>document.getElementById('cr-'+id);
@@ -118,6 +119,7 @@ $('next').addEventListener('click',()=>{if(won&&index<CASES.length-1){enter(inde
 $('submit').addEventListener('click',()=>{
   if($('submit').disabled)return;
   score=grade(c(),marks,$('match').value);won=score.passed;
+  if(won&&index>0)awardShowcase('contour-relay');
   if(won&&!index){unlocked=true;$('transfer').disabled=false;}
   $('next').hidden=!(won&&index>0&&index<CASES.length-1);
   const total=IDS.reduce((out,key)=>out+score.by[key].score,0);
@@ -141,3 +143,5 @@ $('submit').addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',()=>stop());
 enter(0);
+
+restoreShowcase('contour-relay');

@@ -1,3 +1,4 @@
+import {awardShowcase,restoreShowcase} from './showcase-journey-bridge.js';
 import {SCENARIOS,PHRASES,HARMONY,ORIGINAL,SUPPORT_SLOTS,SUPPORT_RANGE,noteName,writtenPitch,blankArrangement,assessArrangement,arrangementPlan} from './arrangement-atelier-model.js';
 import {atelierAudio} from './arrangement-atelier-audio.js';
 import {mountArrangement} from './arrangement-atelier-scene.js';
@@ -144,6 +145,7 @@ function bullet(text){
 const slotLabel=(i)=>'第 '+(SUPPORT_SLOTS[i].bar+1)+' 小节第 '+SUPPORT_SLOTS[i].beat+' 拍';
 function check(){
   const report=assessArrangement(ensemble(),draft()),{contour}=report;
+  if(report.passed&&mode==='transfer')awardShowcase('arrangement-atelier');
   feedback.replaceChildren();
   result.dataset.passed=String(report.passed);
   result.textContent=(report.passed?'改编核对通过。':'改编待修改。')+' 原旋律精确匹配 '+contour.matched+' / '+ORIGINAL.length+
@@ -184,3 +186,5 @@ written.addEventListener('change',()=>{
   display.textContent=ORIGINAL.map(note=>noteName(note.pitch)+' → '+noteName(writtenPitch(clarinet,note.pitch))).join(' · ')+'。左边是实音，右边是 B♭ 单簧管记谱音。';
 });
 buildScore();buildStage();render();
+
+restoreShowcase('arrangement-atelier');

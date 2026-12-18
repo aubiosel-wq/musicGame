@@ -1,3 +1,4 @@
+import {awardShowcase,restoreShowcase} from './showcase-journey-bridge.js';
 import {CASES,assess,events,hz,validDraft,tiesTo} from './tie-engraving-model.js';
 import {mountTie} from './tie-engraving-scene.js';
 const $=id=>document.getElementById('te-'+id);
@@ -81,6 +82,7 @@ $('reference').addEventListener('click',()=>play(true));
 $('stop').addEventListener('click',()=>{quiet();$('audio').textContent='已停止试听。';});
 $('submit').addEventListener('click',()=>{
   const q=assess(c,rows);
+  if(q.passed&&index>0)awardShowcase('tie-engraving');
   $('result').dataset.state=q.passed?'pass':'retry';
   $('result').textContent=(q.passed?'写谱通过':'需要复查')+' · 音长 '+(q.time?'正确':'不同')+
     ' · 拍组写法 '+(q.written?'正确':'未达要求')+' · 连线 '+(q.joined?'正确':'没有连成一个完整事件')+'。';
@@ -89,3 +91,5 @@ $('submit').addEventListener('click',()=>{
 $('transfer').addEventListener('click',()=>{index=1;reset();$('slot').focus();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
 reset();
+
+restoreShowcase('tie-engraving');

@@ -296,6 +296,10 @@ Choose **声乐乐句廊**. Read and shape three singing phrases without masking
 
 Choose **尺八谱读谱室**. Read an original vertical score and use five virtual shakuhachi holes under one documented beginner convention. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## Showcase journey
+
+Choose **音乐会登台路线** to connect contour, engraving and small-ensemble arranging. Only an accepted independent task advances the route. It is a local session activity, not a credential or a replacement for the existing campaign.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
