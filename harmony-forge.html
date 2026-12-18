@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111823">
+  <title>和声铸造室 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/harmony-forge.css">
+  <script type="module" src="/src/harmony-forge-game.js"></script>
+</head>
+<body class="forge-page">
+<a class="forge-skip" href="#forge-builder">跳到声部编辑</a>
+<header class="forge-bar">
+  <a href="/">← Overtone Music Academy</a>
+  <span>OVERTONE / TONAL WORKSHOP</span>
+</header>
+<main class="forge-main">
+  <section class="forge-intro" aria-labelledby="forge-title">
+    <p class="forge-kicker">工坊 03 · HARMONY &amp; VOICE LEADING</p>
+    <h1 id="forge-title">和声铸造室</h1>
+    <p>从谱面走进四声部空间。在保留、移动和解决之间找到一条听得见的路线。</p>
+  </section>
+  <div class="forge-layout">
+    <section class="forge-view" aria-label="属和弦到主和弦的声部空间">
+      <div class="forge-view-head"><span>后排 · V7</span><span id="forge-key">C 大调</span><span>前排 · I</span></div>
+      <canvas class="forge-canvas" aria-hidden="true"></canvas>
+      <p class="forge-fallback">当前不能绘制 3D 场景。仍可用下方或右侧控件编辑、试听、提交。</p>
+      <p class="forge-caption">空心是源音，实心是草稿。点前排刻度移动音符，也可用声部控件选音。</p>
+      <div id="forge-audio" class="forge-audio" aria-label="试听比较">
+        <button id="forge-hear-source" type="button" class="forge-button" data-play="source" aria-pressed="false">A · 听属和弦</button>
+        <button id="forge-hear-draft" type="button" class="forge-button" data-play="draft" aria-pressed="false">B · 听草稿</button>
+        <button id="forge-hear-cadence" type="button" class="forge-button forge-primary" data-play="cadence" aria-pressed="false">A → B · 听终止</button>
+        <button id="forge-reference" type="button" class="forge-button" data-play="example" aria-pressed="false">示范</button>
+      </div>
+      <label class="forge-mute"><input type="checkbox" id="forge-mute"> 本工坊静音</label>
+    </section>
+    <section class="forge-workbench" id="forge-builder" aria-labelledby="forge-exercise">
+      <nav class="forge-tabs" aria-label="练习阶段">
+        <button type="button" class="forge-button" data-lesson="guided" aria-pressed="true">01 引导</button>
+        <button type="button" class="forge-button" data-lesson="transfer" aria-pressed="false" disabled>02 换调挑战</button>
+      </nav>
+      <div class="forge-brief">
+        <h2 id="forge-exercise">听见属七走向主和弦</h2>
+        <p id="forge-task"></p>
+        <p id="forge-hint" class="forge-hint"></p>
+      </div>
+      <div id="forge-parts" class="forge-parts" aria-label="四声部选音"></div>
+      <div class="forge-tools">
+        <button id="forge-submit" type="button" class="forge-button forge-primary">检验声部进行</button>
+        <button id="forge-reset" type="button" class="forge-button">重置草稿</button>
+      </div>
+      <p class="forge-status" id="forge-status" role="status">可先试听，再为每个声部选音。</p>
+      <section id="forge-feedback" class="forge-feedback" aria-labelledby="forge-result" hidden>
+        <h3 id="forge-result" tabindex="-1">评价</h3>
+        <ul id="forge-checks"></ul>
+      </section>
+      <noscript>此练习需要启用 JavaScript。</noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>

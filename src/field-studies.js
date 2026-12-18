@@ -2,6 +2,7 @@
 // Add entries only when their playable HTML routes are ready for integration.
 export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'concert-hall', file: 'concert-hall.html', title: '3D 合奏排练厅', icon: 'rhythm' }),
+  Object.freeze({ id: 'harmony-forge', file: 'harmony-forge.html', title: '和声铸造室', icon: 'harmony' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

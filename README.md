@@ -28,6 +28,10 @@ From the sidebar, choose **3D 合奏排练厅**, or open [Concert Hall](http://1
 
 The hall uses perspective-projected 3D geometry and browser-native audio, with keyboard/touch controls, a hall mute that inherits the academy setting on entry, and reduced-motion support. This is a playable pilot, not a claim of professional performance assessment or of completion across the degree. The [undergraduate roadmap](docs/undergraduate-roadmap.md) defines the scope; the [milestone ledger](docs/milestone-ledger.md) separates shipped evidence from remaining work.
 
+## 3D Harmony Forge
+
+Choose **和声铸造室** from **3D Field Studies**. Move each of four voices on the 3D rails or use the equivalent input controls. Hear V7 and your draft I separately or together. C major offers coaching; a G major transfer checks the cadence, tendency tones, and parallel intervals without showing the reference solution.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
