@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#222d34">
+<title>雅乐三管听位台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/kangen-winds.css">
+<script type="module" src="./src/kangen-winds-game.js"></script>
+</head><body>
+<a class="kw-skip" href="#kw-editor">跳到原生听位与写入工具</a>
+<header class="kw-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#kangen-winds">返回学院图谱</a></header>
+<main>
+<header class="kw-hero">
+<p class="kw-kicker">OVERTONE / KANGEN WIND LAYERS</p>
+<h1>雅乐三管听位台</h1>
+<p>在原创三层合成乐段中，听出开场的线条、何时有相近的线条加入，以及哪一层在它们下方持续。换听位只改变你在比较哪一层，不会改写乐段。</p>
+<div class="kw-actions" role="group" aria-label="练习素材">
+<button id="kw-guide" type="button" aria-pressed="true">导练</button>
+<button id="kw-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="kw-deck">
+<section id="kw-stage" class="kw-card kw-stage" tabindex="-1" aria-labelledby="kw-title">
+<div class="kw-stage-head"><div><p class="kw-kicker">LISTENING FLOOR / NEUTRAL STATIONS</p><h2 id="kw-title">沿木地板比较三个听位</h2></div><p id="kw-location">当前听位：A</p></div>
+<canvas id="kw-canvas" tabindex="0" aria-describedby="kw-stage-help" aria-label="三个听位 A、B、C 和一条不显示声音事件的时间尺。点相邻听位，或在画布上按左右箭头换听位。下方时间尺只选择你正在填写的入声或换气时刻，不会播放；同等原生工具在下方。"></canvas>
+<div class="kw-actions kw-markers" role="group" aria-label="本次在时间尺上填写的标点">
+<button id="kw-marker-entry" type="button" aria-pressed="true">标入声</button>
+<button id="kw-marker-breath" type="button" aria-pressed="false">标换气</button>
+</div>
+<p id="kw-fallback" class="kw-subtle" hidden>透视图不可用。原生听位按钮、完整时间选单与试听工具仍可使用。</p>
+<p class="kw-force-note kw-subtle">高对比模式使用原生听位和完整时间选单。</p>
+<p id="kw-stage-help" class="kw-subtle">图中按 A、B、C 相邻移动，原生按钮可直达；方位不代表真实乐队座次。时间尺按统一间隔分段，先选「标入声」或「标换气」，再点时间尺上的格。它只显示你填的时刻，不显示参考答案。可用下方原生选单选半格。</p>
+<a class="kw-link" href="#kw-editor">去原生听位与重建工单 ↓</a>
+</section>
+<aside class="kw-card kw-listen" aria-labelledby="kw-listen-title">
+<p class="kw-kicker">SYNTHETIC REFERENCE / COMPARE</p><h2 id="kw-listen-title">对照三层合成声音</h2>
+<p id="kw-brief">只比较当前教学短例。开场线条、并入线条和持续织层是不同角色，不要把它们当成一个八度重复的旋律。</p>
+<div class="kw-actions" role="group" aria-label="试听控制">
+<button id="kw-reference" type="button" class="kw-primary">听参考全段</button>
+<button id="kw-lens" type="button">听参考：突出当前听位</button>
+<button id="kw-solo" type="button">只听当前听位</button>
+<button id="kw-draft" type="button">听我重建的版本</button>
+<button id="kw-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<label class="kw-mute"><input id="kw-muted" type="checkbox"> 本页静音</label>
+<p id="kw-audio" class="kw-status" role="status">未开始试听。</p>
+<details><summary>三管角色与本练习边界</summary>
+<p>在一些唐乐管絃的合奏开头，龙笛先引入旋律，篳篥随后加入相近而有曲折变化的线条；笙可维持和声音响。这里用三条原创合成声部表现这些可比较的角色，不把模拟音当作乐器录音，也不把教学和声当成真实笙的合竹。</p>
+</details>
+</aside>
+</div>
+<section id="kw-editor" class="kw-card kw-work" tabindex="-1" aria-labelledby="kw-editor-title">
+<p class="kw-kicker">WALK / IDENTIFY / REBUILD</p><h2 id="kw-editor-title">重建入声和短暂换气</h2>
+<section aria-labelledby="kw-stations-title">
+<h3 id="kw-stations-title">原生听位（同一段声音）</h3>
+<div class="kw-actions kw-stations" role="group" aria-label="三个听位">
+<button id="kw-station-a" type="button" aria-pressed="true">听位 A</button>
+<button id="kw-station-b" type="button" aria-pressed="false">听位 B</button>
+<button id="kw-station-c" type="button" aria-pressed="false">听位 C</button>
+</div>
+</section>
+<p>先标出开场、后加入和持续的听位，再填写两件不同的事：并入线条第一次响起来的时刻，以及它后来短暂的停顿。响度大不表示开始得早。</p>
+<div class="kw-fields">
+<label>开场线条<select id="kw-opening"><option value="">请选择听位</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>后加入的线条<select id="kw-reed"><option value="">请选择听位</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>持续织层<select id="kw-support"><option value="">请选择听位</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>后加入线条的入声<select id="kw-entry"><option value="">请选择时间</option></select></label>
+<label>该线条后来短暂的换气<select id="kw-breath"><option value="">请选择时间</option></select></label>
+</div>
+<p id="kw-state" class="kw-status" role="status"></p>
+<div class="kw-evidence">
+<button id="kw-text-mode" type="button" aria-pressed="false">改用文字证据</button>
+<p class="kw-subtle">不方便听音可查看匿名听位的时间证据。使用文字后本轮注明为文字核查，不当作听辨结果。</p>
+<div id="kw-text-evidence" hidden></div>
+</div>
+<a class="kw-link" href="#kw-stage">返回听位图与试听 ↑</a>
+<div class="kw-actions">
+<button id="kw-check" class="kw-primary" type="button">检查角色、入声与换气</button>
+<button id="kw-reset" type="button">清空当前写入</button>
+</div>
+<p id="kw-result" class="kw-status" role="status"></p><ul id="kw-errors"></ul>
+</section>
+<footer><p>本室是唐乐管絃部分常见现象的原创课堂模型，只比较龙笛、篳篥、笙三种管乐角色；不模拟真实雅乐演奏、音律、座次、历史场馆或完整乐队。不把此短例的规则推广到不同曲种。</p></footer>
+</main>
+</body></html>

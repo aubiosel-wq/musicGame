@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ink:#f5e9d9;--muted:#dacbbd;--gold:#f3cb94;--pale:#cfe9df;--base:#222d34;background:var(--base);color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 34% 0,#5a4840 0,transparent 46rem),var(--base)}
+a{color:var(--gold);text-underline-offset:.18em;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;accent-color:var(--pale)}
+button,select{min-height:44px;max-width:100%;border:1px solid #a29180;border-radius:.47rem;padding:.5rem .65rem;background:#3a4c53;color:var(--ink)}
+button{cursor:pointer;line-height:1.22}button:is([aria-pressed=true],.kw-primary){background:#ecc793;color:#302932;border-color:#f8dfba;font-weight:790}
+button:is(:disabled,[aria-disabled=true]){cursor:default;background:#303c45;color:#c9bfb6;border-color:#8c827f}
+button:not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.08)}:focus-visible{outline:3px solid #ffe1a8;outline-offset:3px}
+main,.kw-bar{width:min(1170px,calc(100% - 1.37rem));margin:auto}.kw-bar{display:flex;justify-content:space-between;align-items:center;min-height:54px;border-bottom:1px solid #967f71;gap:.62rem;font-size:.87rem}.kw-bar a{display:inline-flex;align-items:center;min-height:44px}
+.kw-skip{position:fixed;inset:.45rem auto auto .45rem;z-index:9;transform:translateY(-160%);background:#38434b;padding:.65rem}.kw-skip:focus{transform:none}
+.kw-hero{padding:clamp(1.04rem,3.05vw,2.5rem) 0 clamp(.73rem,1.85vw,1.22rem)}
+.kw-hero h1{font:750 clamp(1.96rem,4.65vw,3.96rem)/1.15 Georgia,serif;letter-spacing:.04em;margin:.17em 0 .29em}
+.kw-hero p:not(.kw-kicker){max-width:47em;color:#f3dec9;margin:.41rem 0 .73rem}
+.kw-kicker{font:760 .74rem/1.42 ui-monospace,monospace;letter-spacing:.104em;color:#f1caa0;margin:0}
+.kw-deck{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(0,1fr);align-items:start;gap:.86rem;margin-bottom:.85rem}
+.kw-card{min-width:0;background:linear-gradient(148deg,#3d3b3d,#273b46);border:1px solid #928d85;border-radius:.84rem;padding:clamp(.66rem,1.72vw,1.12rem);box-shadow:0 .38rem 1.22rem #151e256d}.kw-card p:not(.kw-kicker),footer{color:var(--muted)}
+h2{font-size:clamp(1.22rem,2.42vw,1.68rem);line-height:1.24;margin:.24rem 0 .62rem}h3{font-size:1.01rem;margin:.48rem 0 .37rem}
+.kw-actions,.kw-fields,.kw-stage-head{display:flex;flex-wrap:wrap;gap:.49rem;align-items:end}.kw-stage-head{justify-content:space-between}
+.kw-stage-head #kw-location{color:var(--pale);font-size:.9rem;margin:.18rem 0 .54rem}
+canvas{display:block;width:100%;height:clamp(404px,42vw,503px);border:1px solid #a29a86;border-radius:.65rem;background:#283843;touch-action:manipulation}
+.kw-force-note{display:none}.kw-subtle{margin:.54rem 0 0;font-size:.89rem}.kw-link{display:inline-flex;min-height:44px;align-items:center;font-size:.94rem;font-weight:700}
+.kw-mute{display:inline-flex;min-height:44px;align-items:center;gap:.46rem;margin-top:.23rem}.kw-mute input{height:17px;width:17px}
+.kw-status{margin:.47rem 0;min-height:1.5em}
+.kw-listen details{border-top:1px solid #859095;padding-top:.35rem}.kw-listen summary{min-height:44px;align-content:center;color:var(--gold);cursor:pointer}.kw-listen details p{font-size:.89rem}
+.kw-fields{margin:.63rem 0 .77rem}.kw-fields label{display:grid;font-size:.93rem;gap:.23rem;min-width:0;max-width:100%}.kw-fields select{min-width:min(9em,100%)}
+.kw-evidence{border:1px solid #877e78;border-radius:.53rem;background:#2d3d47;padding:.58rem .65rem}
+.kw-stations button{min-width:76px}.kw-markers{margin-top:.51rem}
+#kw-stage,#kw-editor{scroll-margin-top:.59rem}#kw-result[data-pass=true]{color:#def1d7;font-weight:770}#kw-result[data-pass=false]{color:#ffdec7}
+ul:empty{display:none}footer{font-size:.9rem;margin:1.2rem 0 2.55rem}
+@media(max-width:840px){.kw-deck{grid-template-columns:minmax(0,1fr);gap:.67rem}}
+@media(max-width:450px){canvas{height:406px}.kw-actions,.kw-fields{gap:.38rem}.kw-kicker{font-size:.71rem;letter-spacing:.078em}.kw-fields label{width:calc(50% - .19rem)}}
+@media(forced-colors:active){canvas{display:none}.kw-force-note{display:block}.kw-card,.kw-evidence{border-color:CanvasText}button[aria-pressed=true]{border:2px solid Highlight}button[aria-disabled=true]{color:GrayText}:focus-visible{outline-color:Highlight}}
