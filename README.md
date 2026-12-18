@@ -250,6 +250,10 @@ Choose **摇摆时间工坊**. Move independent offbeat trolleys without changin
 
 Choose **切分重构台**. Reconstruct syncopated attacks and sustains over a fixed pulse, where an onset and a tie are independently scored.
 
+## 3D Compound Tide
+
+Choose **六八拍潮汐室**. Mark two dotted-quarter beats per bar on a tidal grid and compare them with 3/4 and six ungrouped eighths.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

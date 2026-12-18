@@ -288,16 +288,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在一小节 6/8 中点出两个附点四分音符级的主拍。",
-      "mechanism": "用双轨显示主拍与三等分；去掉提示再入拍。",
-      "status": "practice",
+      "mechanism": "在 3D 潮闸上比较同一八分网格的 6/8、3/4 和六等击，新乐句改变速度与音色。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/time/conduct-six",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "compound-tide",
+        "entry": "compound-tide.html"
       },
       "evidence": {
-        "criterion": "原研修关固定入拍，未列作新版 3D 迁移。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在 6/8 每小节准确标记两个附点四分音符大拍，拒绝三拍、六击及受表层重音干扰的标法。",
+        "unit": {
+          "file": "test/compound-tide.test.js",
+          "testName": "correct two markers per measure pass; six subdivisions, 3/4 and shifted or excess marks fail separately"
+        },
+        "browser": {
+          "file": "qa/compound-tide.cjs",
+          "probe": "rejected six markers and 3/4"
+        },
         "external": null
       }
     },
