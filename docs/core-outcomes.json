@@ -560,16 +560,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "听辨不同起始音高下的旋律轮廓是否相同。",
-      "mechanism": "ABX 控制台只显示播放状态，提交 A 或 B。",
-      "status": "practice",
+      "mechanism": "盲听三条旋律，给 3D 缆线填写方向；干扰项有相同首末音、开头音程和节奏。",
+      "status": "software-assessed",
       "route": {
         "kind": "field-study",
-        "id": "timbre-theatre",
-        "entry": "timbre-theatre.html"
+        "id": "contour-relay",
+        "entry": "contour-relay.html"
       },
       "evidence": {
-        "criterion": "在更换起音与载体的合奏中追踪轮廓；实际计分是载体选择，并非直接的轮廓同异判定，仍记练习。",
-        "sourceFile": "src/timbre-theatre-model.js",
+        "criterion": "在不同起音及音区下按相邻音方向辨认轮廓；方向相同不等于严格移调。",
+        "unit": {
+          "file": "test/contour-relay.test.js",
+          "testName": "correct candidate alone or correct endpoints alone cannot pass independent reconstruction"
+        },
+        "browser": {
+          "file": "qa/contour-relay.cjs",
+          "probe": "wrong internal direction rejection"
+        },
         "external": null
       }
     },

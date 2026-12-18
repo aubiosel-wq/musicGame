@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182f39"><title>旋律轮廓中继站 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/contour-relay.css"><script type="module" src="/src/contour-relay-game.js"></script></head>
+<body class="cr-page"><a class="cr-skip" href="#cr-desk">跳到轮廓编辑台</a><header class="cr-top"><a href="/">← Overtone Music Academy</a><span>RELAY 57 / MELODY WITHOUT AN ABSOLUTE HEIGHT</span></header>
+<main class="cr-main"><header><span class="cr-kicker">C02.06 / CONTOUR BEFORE INTERVAL</span><h1>旋律轮廓中继站</h1><p>一条旋律移到新的音区后，方向不一定变。逐对听上行、同音还是下行，把你听到的路线接出来。</p></header>
+<div class="cr-layout">
+<section class="cr-stage" aria-labelledby="cr-view"><h2 id="cr-view">三轨缆线 · R / A / B</h2><canvas id="cr-canvas" aria-hidden="true"></canvas>
+<p id="cr-fallback" class="cr-note" hidden>空间缆线不可用；下方五段编辑、试听和评分仍可全部操作。</p>
+<p class="cr-note">点一段选择它；在那段向上或向下拖拽可接出相应方向。两音相同用“同音”。画面只反映你的编辑，不显示被试听的旋律。</p>
+<div class="cr-actions cr-pads"><button id="cr-play-r">听 R</button><button id="cr-play-a">听 A</button><button id="cr-play-b">听 B</button><button id="cr-group" class="cr-primary">连听 R / A / B</button><button id="cr-stop" disabled>停止</button><label><input type="checkbox" id="cr-mute"> 静音</label></div>
+<p class="cr-live" id="cr-audio" role="status">两个候选的起点、末音、首个音程、节奏和音色相同。</p>
+</section>
+<section class="cr-desk" id="cr-desk" aria-labelledby="cr-title"><nav class="cr-actions"><button id="cr-coach" aria-pressed="true">01 校准中继</button><button id="cr-transfer" aria-pressed="false" disabled>02 独立换音区</button><button id="cr-next" hidden>下一个频段</button></nav>
+<h2 id="cr-title" tabindex="-1"></h2><p id="cr-task" class="cr-note"></p>
+<fieldset><legend>1 · 重建三条方向序列</legend><div id="cr-lanes" class="cr-actions" aria-label="选择轨道"></div><div id="cr-edges" class="cr-edges" aria-label="五段相邻音程"></div>
+<p id="cr-active" class="cr-note" role="status"></p><div class="cr-actions cr-pads"><button data-dir="1">↑ 上行</button><button data-dir="0">＝ 同音</button><button data-dir="-1">↓ 下行</button><button id="cr-pair">重听这两个音</button></div>
+<p class="cr-note">焦点在相邻音格时：←／→ 换格，↑／↓ 标方向，0 标同音。网页按相邻音的方向评分，不按跨度。</p></fieldset>
+<fieldset><legend>2 · 把候选接到参考</legend><label for="cr-match">哪条候选的五段方向都和 R 相同？</label><select id="cr-match"><option value="">请选择</option><option value="A">A</option><option value="B">B</option></select></fieldset>
+<div class="cr-actions"><button id="cr-submit" class="cr-primary" disabled>核对方向与匹配</button><button id="cr-clear">清空三轨</button></div><p id="cr-progress" class="cr-live" role="status"></p>
+<section id="cr-feedback" hidden><h3 id="cr-result" tabindex="-1"></h3><ul id="cr-proof"></ul><p id="cr-intervals" class="cr-note"></p></section>
+<footer>区分轮廓与音程序列参考 <a href="https://bpb-us-e2.wpmucdn.com/labs.utdallas.edu/dist/f/100/files/2021/03/1978-2.pdf" target="_blank" rel="noopener noreferrer">W. Jay Dowling, “Scale and Contour” (1978)</a>。每段为原创合成；本关把轮廓定义为相邻音的 ↑、＝、↓，不评调式或完整的移调听音。</footer></section>
+</div></main></body></html>

@@ -1,0 +1,32 @@
+.cr-page{--ink:#e7f0ef;--muted:#c5dce0;--gold:#f2cbab;--aqua:#ade6d9;--line:#648a94;background:radial-gradient(ellipse at 24% 0%,#426574,#2d4c62 48%,#203547);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.5;min-height:100vh}
+.cr-page [hidden]{display:none!important}.cr-page a{color:var(--aqua);text-underline-offset:.2em}.cr-page :focus-visible{outline:2px solid #ffe1ae;outline-offset:3px}
+.cr-skip{position:fixed;z-index:2;left:1rem;top:-5rem;background:#293e51;padding:.72rem .86rem}.cr-skip:focus{top:1rem}
+.cr-top{display:flex;justify-content:space-between;align-items:center;gap:.57rem;background:#293e50e5;border-bottom:1px solid var(--line);padding:1rem max(1rem,calc((100% - 1240px)/2));min-height:4.20rem}
+.cr-top a{color:var(--ink);font-weight:650}.cr-top span,.cr-kicker{font:700 .68rem/1.32 ui-monospace,monospace;letter-spacing:.105em;color:var(--gold)}
+.cr-main{max-width:1280px;margin:auto;padding:clamp(.98rem,3.4vw,2rem) clamp(.75rem,3.5vw,2rem) 3rem}
+.cr-main>header{margin-bottom:1.16rem}.cr-main h1{font:550 clamp(2.24rem,6vw,4.36rem)/1.12 Georgia,Songti SC,serif;color:#fff0dd;margin:.13em 0 .22em}
+.cr-main>header p,.cr-note{color:var(--muted);margin:.38rem 0}
+.cr-layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start;gap:1rem}
+.cr-stage,.cr-desk{background:linear-gradient(149deg,#3a5b70,#2c4a62);border:1px solid var(--line);border-radius:.91rem;min-width:0;overflow:hidden;box-shadow:0 16px 48px #17283554}
+.cr-stage h2,.cr-desk h2{font-size:1.2rem;color:#fff0dc;margin:0}.cr-stage h2{padding:.80rem .95rem;background:#314b61}
+.cr-stage canvas{display:block;width:100%;height:clamp(222px,31vw,390px);background:#2f4b5c;touch-action:none}
+.cr-stage>.cr-note,.cr-stage>.cr-live,.cr-stage>.cr-pads{margin:.53rem .84rem}
+.cr-desk{padding:clamp(.69rem,2vw,1.10rem)}.cr-desk nav{margin-bottom:.63rem}.cr-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem}
+.cr-page button,.cr-page select{min-height:44px;color:var(--ink);background:#496c83;border:1px solid #8aacbc;border-radius:.43rem;padding:.42rem .55rem;font:650 .83rem/1.24 system-ui,sans-serif;letter-spacing:normal;text-transform:none;margin:0;max-width:100%;overflow-wrap:anywhere}
+.cr-page button:hover:not(:disabled){background:#567f93;border-color:var(--aqua)}.cr-page button:disabled{opacity:.52;cursor:default}
+.cr-page [aria-pressed="true"]{color:#fff0d8;background:#657479;border-color:var(--gold)}
+.cr-page .cr-primary{color:#2a3c47;background:#f0c9a8;border-color:#ffe2bd}.cr-page .cr-primary:hover:not(:disabled){color:#263a46;background:#ffdcbd}
+.cr-page label{font-size:.81rem;color:var(--muted)}.cr-stage label{display:flex;align-items:center;gap:.22rem;min-height:44px}.cr-page input[type="checkbox"]{width:1.1rem;height:1.1rem;accent-color:#edc5a4}
+.cr-desk fieldset{padding:.65rem;border:1px solid #80a2ad;border-radius:.63rem;min-inline-size:0;margin:.65rem 0}
+.cr-desk legend{color:var(--gold);padding:0 .25rem;font-weight:650;max-width:100%}
+.cr-edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.33rem;margin:.46rem 0}
+.cr-edges button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.12rem;padding:.36rem .13rem;min-height:55px}
+.cr-edges small{color:var(--muted);font-size:.74rem}.cr-edges strong{font-size:1.10rem}
+#cr-match{display:block;width:100%;margin-top:.3rem}
+.cr-note,.cr-live{font-size:.83rem}.cr-live{color:var(--aqua);margin:.53rem 0;min-height:1.21em}
+#cr-feedback{border:1px solid #98b6c2;background:#43667c;border-radius:.62rem;padding:.61rem .80rem}#cr-feedback h3{margin:.14rem 0 .31rem;font-size:1rem;color:#ffe4c0}
+#cr-feedback ul{margin:.34rem 0;padding-left:1.25rem}
+.cr-desk footer{margin:1rem 0 0;font-size:.75rem;color:var(--muted)}
+@media(max-width:815px){.cr-layout{grid-template-columns:minmax(0,1fr)}.cr-stage canvas{height:clamp(223px,51vw,389px)}}
+@media(max-width:405px){.cr-top{padding:.68rem .77rem;flex-wrap:wrap;gap:.29rem}.cr-top span{font-size:.60rem}.cr-edges{gap:.22rem}}
+@media(prefers-reduced-motion:reduce){.cr-page *, .cr-page *::before,.cr-page *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

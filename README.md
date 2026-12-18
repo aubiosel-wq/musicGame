@@ -230,6 +230,10 @@ Choose **延音制谱台**. Engrave one continuous note under two different beat
 
 Choose **压缩曲线工坊**. Set the threshold and ratio and check actual PCM on both sides of the hard knee.
 
+## 3D Contour Relay
+
+Choose **旋律轮廓中继站**. Reconstruct melodic direction through a 3D cable relay and distinguish contour from exact transposition.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
