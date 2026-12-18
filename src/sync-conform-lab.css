@@ -1,0 +1,47 @@
+.sc-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 0%,#42616b,transparent 37rem),#233343;color:#f5f0df;font-family:ui-sans-serif,system-ui,"PingFang SC",sans-serif}
+.sc-page *{box-sizing:border-box}
+.sc-page [hidden]{display:none!important}
+.sc-page :focus-visible{outline:3px solid #d9efc8;outline-offset:2px}
+.sc-page a{color:#ffe0ab;text-underline-offset:.2em}
+.sc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.52rem 1rem;padding:1rem max(1rem,4vw);border-bottom:1px solid #a4a98a;background:#2c4550}
+.sc-top span,.sc-intro span,.sc-stage-head span{font:700 .73rem ui-monospace,monospace;letter-spacing:.114em;color:#ffdeb7}
+.sc-main{max-width:1520px;margin:auto;padding:clamp(.75rem,3.3vw,3rem)}
+.sc-intro h1{font-size:clamp(1.95rem,5.8vw,4.65rem);margin:.27em 0;line-height:1.08;letter-spacing:-.04em}
+.sc-intro p{max-width:60em;line-height:1.59;color:#e9e7df;margin:1rem 0 1.39rem}
+.sc-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(.74rem,2vw,1.6rem);align-items:start}
+.sc-stage,.sc-desk{min-width:0;padding:clamp(.65rem,1.6vw,1.28rem);border:1px solid #a2aba1;border-radius:.69rem;background:#3a5362;box-shadow:0 .7rem 2rem #131e265e}
+.sc-stage-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.13rem .74rem}
+.sc-page h2,.sc-page h3{margin:.43rem 0 .65rem;line-height:1.3}
+.sc-page h2{font-size:clamp(1.18rem,2.4vw,1.65rem)}
+.sc-page h3{font-size:1.05rem}
+#sc-canvas{width:100%;height:clamp(16.8rem,43vw,30rem);display:block;border:1px solid #a2adab;border-radius:.43rem;background:#314e59;cursor:crosshair;touch-action:manipulation}
+.sc-actions{display:flex;flex-wrap:wrap;gap:.38rem;align-items:center;margin:.56rem 0}
+.sc-actions label{min-height:44px;display:flex;align-items:center;gap:.44rem}
+.sc-page input{accent-color:#daedbb;min-width:1.1rem;min-height:1.1rem}
+.sc-page button,.sc-page select{font:inherit;font-size:.86rem;color:#fff7ec;background:#4e6977;border:1px solid #a7afb0;border-radius:.37rem;min-height:44px;padding:.44rem .57rem}
+.sc-page button{cursor:pointer}
+.sc-page button:disabled{opacity:.47;cursor:default}
+.sc-page button:not(:disabled):hover{border-color:#ffe4b7}
+.sc-page button[aria-pressed="true"]{background:#f7dbad;color:#26363b;border-color:#ffedc4}
+.sc-page button.sc-primary{color:#263a35;background:#dcecc1;font-weight:800}
+.sc-note,.sc-page footer{color:#ece8df;font-size:.87rem;line-height:1.57}
+.sc-live{min-height:1.22rem;margin:.62rem 0;color:#dcf1c9;font-size:.88rem}
+.sc-page details{font-size:.86rem;line-height:1.58}
+.sc-page summary{padding-block:.4rem;color:#ffdfb2;cursor:pointer}
+.sc-page ul{padding-left:1.17rem;margin:.35rem 0 .65rem}
+#sc-picture{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.57rem 0}
+#sc-picture button{padding:.34rem .16rem;min-width:0}
+#sc-peaks>div{display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding:.2rem .1rem;border-bottom:1px solid #859ba1}
+#sc-peaks button{flex-shrink:0}
+#sc-peaks span{min-width:0;overflow-wrap:anywhere;font-size:.8rem}
+#sc-pairs{min-width:0;margin:.72rem 0;padding:.4rem .52rem .56rem;border:1px solid #9eacaa;border-radius:.36rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem .48rem}
+#sc-pairs legend{font-size:.87rem;color:#ffe9c4}
+#sc-pairs label,.sc-action{display:grid;gap:.26rem;font-size:.85rem;min-width:0}
+.sc-page select{width:100%;min-width:0}
+#sc-feedback{border-left:3px solid #def1bc;border-radius:.35rem;padding:.58rem .7rem;background:#496270;font-size:.87rem;line-height:1.57}
+.sc-page footer{border-top:1px solid #a5ac9e;margin-top:.83rem;padding-top:.64rem}
+.sc-skip{position:absolute;left:.6rem;top:.55rem;transform:translateY(-152%);z-index:3;background:#263c48;padding:.55rem .75rem}
+.sc-skip:focus{transform:none}
+@media(max-width:865px){.sc-layout{grid-template-columns:1fr}}
+@media(max-width:370px){#sc-pairs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sc-page *{animation:none!important;transition:none!important}}

@@ -75,6 +75,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'early-field', file: 'early-field.html', title: '早期反射测绘室', icon: 'studio' }),
   Object.freeze({ id: 'ensemble-residency', file: 'ensemble-residency.html', title: '室内乐排练驻场', icon: 'rhythm' }),
   Object.freeze({ id: 'development-editor', file: 'development-editor.html', title: '八小节动机修订台', icon: 'harmony' }),
+  Object.freeze({ id: 'sync-conform-lab', file: 'sync-conform-lab.html', title: '同步校正舱', icon: 'studio' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

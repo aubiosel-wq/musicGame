@@ -336,6 +336,10 @@ Choose **室内乐排练驻场**. Read and act on entrance decisions against one
 
 Choose **八小节动机修订台**. Develop and reprise an eight-bar motif, then preserve and compare two versions. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Sync Conform Lab
+
+Choose **同步校正舱**. Align two timebases, check independent midpoints, and hold delivery on a non-affine mismatch. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

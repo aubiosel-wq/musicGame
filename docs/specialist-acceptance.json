@@ -363,8 +363,8 @@
         {
           "id": "S06.clock-conform",
           "outcome": "双源时钟：固定偏移、漂移与跳变",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "sync-conform-lab",
           "acceptance": "两条独立记录先对齐两个标记，再交叉检查分布在时间轴上的其他锚点。",
           "notEvidence": "虚构标记不认证实际剪辑软件、码率、时码或商业标准。"
         },
