@@ -48,13 +48,14 @@ export function mountGoldberg(canvas,onMark){
   const ctx=canvas.getContext('2d');
   if(!ctx)return null;
   const win=canvas.ownerDocument.defaultView;
-  let state=null,targets=[],hit=15,rect=null;
+  let state=null,targets=[],hit=15,paintedWidth=0,paintedHeight=0;
   canvas.dataset.renderer='perspective';
   function draw(){
     if(!state)return;
     const {round,pins,playing}=state;
-    rect=canvas.getBoundingClientRect();
+    const rect=canvas.getBoundingClientRect();
     const w=Math.max(1,rect.width),h=Math.max(1,rect.height),dpr=clamp(win.devicePixelRatio||1,1,2);
+    paintedWidth=w;paintedHeight=h;
     if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     }
@@ -99,7 +100,11 @@ export function mountGoldberg(canvas,onMark){
     }
   }
   function click(event){
-    if(!rect)return;
+    if(!state)return;
+    // Scrolling moves the viewport origin without changing the Canvas size.
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    if(rect.width!==paintedWidth||rect.height!==paintedHeight)draw();
     const x=event.clientX-rect.left,y=event.clientY-rect.top;
     const closest=targets.map(v=>({...v,dist:Math.hypot(x-v.x,y-v.y)})).sort((a,b)=>a.dist-b.dist)[0];
     if(closest?.dist<=hit)onMark(closest.take,closest.i);

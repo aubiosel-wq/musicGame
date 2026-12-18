@@ -16,6 +16,7 @@ body.gr-page{margin:0;background:radial-gradient(ellipse at 70% -18%,#37334b,tra
 .gr-bar{min-height:3.8rem;padding:.55rem .85rem;justify-content:space-between}
 .gr-tabs{display:flex;gap:.45rem;flex-wrap:wrap}
 .gr-room canvas{width:100%;height:clamp(215px,32vw,345px);display:block;touch-action:pan-y;border-block:1px solid var(--edge);background:#161925}
+#gr-scene:not([data-renderer="perspective"]){display:none}
 .gr-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;padding:.65rem}
 .gr-track{border:1px solid var(--edge);border-radius:10px;padding:.5rem .6rem;background:#1b202c}
 .gr-track b{color:var(--take);font-size:.94rem}
@@ -35,4 +36,4 @@ body.gr-page{margin:0;background:radial-gradient(ellipse at 70% -18%,#37334b,tra
 .gr-lower{margin-top:1rem;align-items:stretch}.gr-repeat{display:flex;gap:.4rem;margin:.5rem 0;padding:0;list-style:none}.gr-repeat li{min-width:2.65rem;text-align:center;border-radius:7px;background:#333a50;border:1px solid var(--edge);padding:.25rem;color:var(--gold)}
 .gr-ref select{display:block;max-width:100%;margin:.25rem 0 .5rem}.gr-sources{margin-top:1rem}.gr-sources summary{cursor:pointer}
 @media(max-width:860px){.gr-layout,.gr-lower{grid-template-columns:1fr}}
-@media(max-width:380px){.gr-top{letter-spacing:.07em}.gr-tracks{grid-template-columns:1fr}.gr-markers{grid-template-columns:repeat(5,minmax(0,1fr))}.gr-markers button{font-size:.75rem}}
+@media(max-width:380px){.gr-top{letter-spacing:.07em}.gr-tracks{grid-template-columns:1fr}.gr-markers{grid-template-columns:repeat(5,minmax(0,1fr))}.gr-markers button{font-size:.75rem;padding-inline:.22rem}}
