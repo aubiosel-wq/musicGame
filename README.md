@@ -48,6 +48,10 @@ Choose **阅谱琴阁**. Read a treble/bass score and play the corresponding 3D 
 
 Choose **对位光廊**. Write a second-species upper voice against a fixed lower line on projected 3D paths, and listen to either line or both. The scoped exercise permits varying legitimate melodies and separately diagnoses downbeat consonance, passing tones, crossings, and structural parallels. It does not score artistic merit.
 
+## 3D Form Archive
+
+Choose **曲式档案馆**. Place section boundaries and label thematic returns or contrasts on a spatial timeline. Compare two segments by ear before submitting. The transfer uses original ternary and rondo sketches; it does not show reference structure before grading and is not a music-history survey.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

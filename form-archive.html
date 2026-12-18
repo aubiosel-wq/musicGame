@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#221b28">
+  <title>曲式档案馆 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/form-archive.css">
+  <script type="module" src="/src/form-archive-game.js"></script>
+</head>
+<body class="form-page">
+<a class="form-skip" href="#form-desk">跳到曲式标记台</a>
+<header class="form-top"><a href="/">← Overtone Music Academy</a><span>ARCHIVE / MUSICAL FORM</span></header>
+<main class="form-main">
+  <header class="form-intro"><span>档案馆 08 · C05 · LISTENING FOR FORM</span><h1>曲式档案馆</h1>
+    <p>一段乐句再次出现时，它是回归还是新的对比？沿着声廊听、划分段落，再给相同主题贴上同一枚标记。</p>
+  </header>
+  <div class="form-layout">
+    <section class="form-view" aria-labelledby="form-view-title">
+      <header><h2 id="form-view-title">声廊 · 24 拍</h2><span id="form-source">指导档案</span></header>
+      <canvas id="form-canvas" tabindex="0" aria-label="三维声廊。左右键移动半拍，回车放置界线，退格删除界线。"></canvas>
+      <p id="form-fallback" hidden>空间画面不可用。标记台仍可完成同一关卡。</p>
+      <p class="form-legend"><span>青色 · 你的分段</span><span>琥珀 · 指导或核对</span><span>普通标尺每 4 拍一格，不代表乐句边界</span></p>
+      <div class="form-actions form-audio">
+        <button class="form-primary" id="form-play">播放全曲</button>
+        <button id="form-mark-live" disabled>在播放处加界线</button>
+        <label><input type="checkbox" id="form-mute"> 档案馆静音</label>
+      </div>
+      <p id="form-audio-status" class="form-note" role="status">选择播放后，从零拍开始听。</p>
+    </section>
+    <section class="form-desk" id="form-desk" aria-labelledby="form-task">
+      <nav class="form-actions" aria-label="练习模式">
+        <button id="form-guide" aria-pressed="true">01 指导听辨</button>
+        <button id="form-transfer" aria-pressed="false" disabled>02 独立归档</button>
+        <button id="form-next" hidden>下一个档案</button>
+      </nav>
+      <h2 id="form-task">听见边界，再辨主题</h2>
+      <p id="form-instruction">先听旋律轮廓与节奏的变化。指导可显示示范隔墙，回归主题用同一标记。</p>
+      <div class="form-actions"><button id="form-reveal" aria-pressed="false">显示指导隔墙</button></div>
+      <fieldset class="form-edit">
+        <legend>1 · 放置界线</legend>
+        <div class="form-range"><label for="form-tick">当前位置</label>
+          <output for="form-tick" id="form-cursor">距开始 0½ 拍</output>
+          <input id="form-tick" type="range" min="1" max="47" value="1" step="1" aria-valuetext="距开始 0½ 拍">
+        </div>
+        <div class="form-actions">
+          <button id="form-add" class="form-primary">添加界线</button>
+          <button id="form-remove" disabled>删除此处界线</button>
+        </div>
+      </fieldset>
+      <fieldset class="form-edit">
+        <legend>2 · 自定主题标记</legend>
+        <p class="form-note">相同材料用同一个字母；新材料用另一个字母。字母名称任选。</p>
+        <div id="form-segments"></div>
+      </fieldset>
+      <fieldset class="form-edit">
+        <legend>3 · 比较听觉证据 <small>可选</small></legend>
+        <div class="form-evidence">
+          <label>片段 1<select id="form-evidence-a"></select></label>
+          <label>片段 2<select id="form-evidence-b"></select></label>
+          <label>听见的关系<select id="form-relation">
+            <option value="">尚未判断</option><option value="return">回归：同一材料</option>
+            <option value="contrast">对比：不同材料</option></select></label>
+          <label>辨认依据<select id="form-basis"><option value="">尚未记录</option>
+            <option value="contour">旋律轮廓</option><option value="rhythm">节奏</option><option value="both">轮廓与节奏</option></select></label>
+        </div>
+        <button id="form-compare" disabled>连续试听两段</button>
+      </fieldset>
+      <div class="form-actions form-submit">
+        <button id="form-submit" class="form-primary" disabled>核对归档</button>
+        <button id="form-clear">清空标记</button>
+      </div>
+      <p id="form-status" class="form-note" role="status"></p>
+      <section class="form-feedback" id="form-feedback" aria-labelledby="form-result-title" hidden>
+        <h3 id="form-result-title" tabindex="-1">归档结果</h3>
+        <p id="form-summary"></p><ol id="form-result-list"></ol>
+      </section>
+      <footer>方法参考：<a href="https://viva.pressbooks.pub/openmusictheory/chapter/ternary-form/" target="_blank" rel="noopener noreferrer">Open Music Theory · Ternary Form</a> 与
+        <a href="https://viva.pressbooks.pub/openmusictheory/chapter/rondo/" target="_blank" rel="noopener noreferrer">Rondo</a>。练习录音由原创动机合成，不是音乐史课程。</footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>
