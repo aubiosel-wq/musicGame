@@ -17,7 +17,7 @@
   <section class="atlas-intro" aria-labelledby="atlas-title">
     <p class="atlas-kicker">学院 14 · EXPLORATION MAP</p>
     <h1 id="atlas-title">学院图谱</h1>
-    <p>选择一处庭院，在地图上预览练习场景；也可以按名称直达任意开放门廊。</p>
+    <p>选择一处庭院，在地图上预览练习场景；也可搜索教学动作或按名称直达开放门廊。</p>
   </section>
   <section class="atlas-chooser" aria-labelledby="atlas-map-heading">
     <div class="atlas-chooser-head">
@@ -28,6 +28,16 @@
     <div class="atlas-jump">
       <label for="atlas-jump">按场景名称选择</label>
       <select id="atlas-jump"></select>
+    </div>
+    <div class="atlas-search" role="search" aria-label="搜索开放场景">
+      <label for="atlas-search">按知识点、场景名称或门廊编号搜索</label>
+      <div class="atlas-search-line">
+        <input id="atlas-search" type="search" maxlength="120" autocomplete="off" aria-describedby="atlas-search-help" placeholder="例如：换气、等音、渐快">
+        <button class="atlas-button" id="atlas-search-clear" type="button" hidden>清除搜索</button>
+      </div>
+      <p id="atlas-search-help" hidden aria-live="polite"></p>
+      <ul class="atlas-search-results" id="atlas-search-results" hidden></ul>
+      <button class="atlas-button" id="atlas-search-more" type="button" hidden>显示更多场景</button>
     </div>
   </section>
   <div class="atlas-layout">

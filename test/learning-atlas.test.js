@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FIELD_STUDIES } from '../src/field-studies.js';
-import { ATLAS_ROOMS_PER_PAGE, atlasRooms, blankAtlas, makeAtlasDistricts, placeRooms, readAtlas, updateAtlas } from '../src/learning-atlas-model.js';
+import { ATLAS_ROOMS_PER_PAGE, atlasRooms, blankAtlas, makeAtlasDistricts, placeRooms, readAtlas, searchAtlas, updateAtlas } from '../src/learning-atlas-model.js';
 
 import { atlasPortalTargets } from '../src/learning-atlas-scene.js';
 
@@ -83,4 +83,21 @@ test('every portal on any full or partial spread has an on-screen non-overlappin
       }
     }
   }
+});
+
+test('atlas search matches teaching descriptions, stable IDs, districts and normalized terms without adding routes',()=>{
+  const catalog=placeRooms(atlasRooms([entry('spelling-studio','分谱拼写工坊'),entry('guide-tone-chamber','导向音室'),
+    entry('accent-study','Éveil F♯'),entry('not-a-route','Invisible','https://invalid/x')]));
+  assert.deepEqual(searchAtlas(catalog,'等音 单簧管').map(x=>x.id),['spelling-studio']);
+  assert.deepEqual(searchAtlas(catalog,'ＩＩ－Ｖ－Ｉ 谱作廊').map(x=>x.id),['guide-tone-chamber']);
+  assert.deepEqual(searchAtlas(catalog,'eveil f#').map(x=>x.id),['accent-study']);
+  assert.deepEqual(searchAtlas(catalog,'01').map(x=>x.id),['spelling-studio']);
+  assert.deepEqual(searchAtlas(catalog,'invisible'),[]);
+  assert.deepEqual(searchAtlas(catalog,'  '),[]);
+});
+test('title matches rank above description-only matches, with stable order among ties',()=>{
+  const catalog=placeRooms(atlasRooms([
+    entry('spelling-studio','分谱拼写工坊'),entry('enharmonic-1','等音演练'),entry('enharmonic-2','等音作业'),
+  ]));
+  assert.deepEqual(searchAtlas(catalog,'等音').map(x=>x.id),['enharmonic-1','enharmonic-2','spelling-studio']);
 });

@@ -1,10 +1,11 @@
 import { FIELD_STUDIES } from './field-studies.js';
-import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, updateAtlas } from './learning-atlas-model.js';
+import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, searchAtlas, updateAtlas } from './learning-atlas-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const el={
   count:$('count'),mapName:$('map-name'),pageLabel:$('page-label'),pages:$('pages'),pagePrev:$('page-prev'),pageNext:$('page-next'),
+  search:$('search'),searchResults:$('search-results'),searchHelp:$('search-help'),searchClear:$('search-clear'),searchMore:$('search-more'),
   picker:$('map-districts'),jump:$('jump'),prev:$('prev'),next:$('next'),trail:$('trail'),sector:$('sector'),
   room:$('room'),objective:$('objective'),prereq:$('prereq'),enter:$('enter'),bookmark:$('bookmark'),
   rehearsal:$('rehearsal'),record:$('record'),resume:$('resume'),empty:$('empty'),status:$('status'),
@@ -15,6 +16,7 @@ const districtById=new Map(courts.map((court)=>[court.id,court]));
 const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
 const districtSelection=new Map();
 const courtButtons=new Map();
+let searchLimit=6;
 let storageFailed=false,saved,activeSpread=null,displayedSelection,displayedBookmarks;
 try{saved=localStorage.getItem(ATLAS_STORAGE);}catch{storageFailed=true;}
 let state=readAtlas(saved,rooms);
@@ -55,6 +57,32 @@ function createPicker(){
     el.jump.append(group);
   }
 }
+function updateSearch(added=false) {
+  const query=el.search.value.trim(),results=searchAtlas([...byId.values()],query);
+  const visible=results.slice(0,searchLimit);
+  el.searchHelp.hidden=el.searchClear.hidden=!query;
+  el.searchResults.hidden=!visible.length;
+  el.searchMore.hidden=visible.length>=results.length;
+  el.searchHelp.textContent=!query?'':visible.length
+    ? '找到 '+results.length+' 个开放场景，显示 '+visible.length+' 个。'
+    : '没有匹配的开放场景。可换个词，或按名称浏览。';
+  if(!added)el.searchResults.replaceChildren();
+  for(const room of visible.slice(added?el.searchResults.children.length:0)){
+    const row=document.createElement('li'),preview=makePreview(room);
+    const desc=document.createElement('small');desc.textContent=room.focus;
+    preview.classList.add('atlas-search-preview');preview.dataset.searchPreview='true';
+    const link=makeLink(room,'进入');link.className='atlas-button';
+    link.setAttribute('aria-label','进入 '+room.title);
+    row.append(preview,link,desc);el.searchResults.append(row);
+  }
+}
+el.search.addEventListener('input',()=>{searchLimit=6;updateSearch();});
+el.searchClear.addEventListener('click',()=>{el.search.value='';searchLimit=6;updateSearch();el.search.focus();});
+el.searchMore.addEventListener('click',()=>{
+  const next=el.searchResults.children.length;
+  searchLimit+=6;updateSearch(true);
+  el.searchResults.children[next]?.querySelector('button')?.focus();
+});
 function createSpread(district,spread){
   el.list.style.setProperty('--district',district.color);
   const list=document.createElement('ul');
@@ -190,7 +218,8 @@ document.addEventListener('click',(event)=>{
   const preview=event.target.closest?.('[data-preview]');
   if(preview){
     const moved=el.prereq.contains(preview);
-    if(select(preview.dataset.preview)&&moved)el.room.focus();
+    const changed=select(preview.dataset.preview);
+    if((changed&&moved)||preview.dataset.searchPreview)el.room.focus();
   }
   const open=event.target.closest?.('a[data-open]');
   if(open&&byId.has(open.dataset.open)&&!event.defaultPrevented){

@@ -106,9 +106,34 @@ const { pathToFileURL } = require('node:url');
     assert.equal(await fallback.locator('#atlas-enter').getAttribute('href'),'/ear-observatory.html');
     assert.equal(await fallback.evaluate(()=>document.activeElement.id),'atlas-room');
     await Promise.all([fallback.waitForURL('**/ear-observatory.html'),fallback.locator('#atlas-districts [data-open=ear-observatory]').click()]);
+    const search=await browser.newPage({viewport:{width:320,height:780},hasTouch:true,reducedMotion:'reduce'});
+    search.on('pageerror',e=>errors.push(e.message));
+    await search.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
+    await search.goto(url);
+    await search.locator('.atlas-fallback').waitFor();
+    const query=search.getByRole('searchbox');
+    await query.fill('渐快');
+    await search.locator('#atlas-search-results button[data-preview=tempo-trajectory]').focus();
+    await search.keyboard.press('Enter');
+    assert.equal(await search.locator('#atlas-enter').getAttribute('href'),'/tempo-trajectory.html');
+    assert.equal(await search.evaluate(()=>document.activeElement.id),'atlas-room');
+    assert.equal(await search.evaluate(()=>localStorage.getItem('overtone-atlas-v1')),null);
+    await query.fill('不存在相关结果什么也没有');
+    assert.match(await search.locator('#atlas-search-help').textContent(),/没有匹配/);
+    await search.getByRole('button',{name:'清除搜索'}).tap();
+    assert.equal(await query.inputValue(),'');
+    await query.fill('谱作廊');
+    assert.equal(await search.locator('#atlas-search-results li').count(),6);
+    await search.getByRole('button',{name:'显示更多场景'}).tap();
+    assert.ok(await search.locator('#atlas-search-results li').count()>6);
+    assert.ok(await search.evaluate(()=>document.activeElement.closest('#atlas-search-results')));
+    assert.ok(await search.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+    await query.fill('渐快');
+    await Promise.all([search.waitForURL('**/tempo-trajectory.html'),
+      search.locator('#atlas-search-results [data-open=tempo-trajectory]').tap()]);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ rooms: rooms.length, manifestOnly: true, canvasPick: true, keyboard: true,
-      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, touch: true, errors }));
+      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, topicSearchNoCanvas: true, searchPreviewDoesNotRecordVisit: true, searchResultPagination: true, touch: true, errors }));
   } finally {
     await browser?.close();
     server.kill();

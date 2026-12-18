@@ -30,6 +30,27 @@ const DESCRIPTIONS = Object.freeze({
   'teaching-studio': { area:'field', focus:'根据乐句练习选择反馈与下一步教学行动。', before:[] },
   'inner-voice-chamber': { area:'sound', focus:'从双声部音响中分辨较低声部的音高与独立起音。', before:['ear-observatory'] },
   'koto-room': { area:'culture', focus:'在简化的筝柱模型上比较弦音配置和音高，了解模拟的边界。', before:['ear-observatory'] },
+  'orchestration-desk': { area:'stage', focus:'重新安排室内乐乐器的角色与音域，比较不同配器。', before:['orchestra-stage'] },
+  'timbre-theatre': { area:'sound', focus:'盲听两组音响，分辨音色与织体的变化。', before:['ear-observatory'] },
+  'meter-engine': { area:'pulse', focus:'重组不对称拍号，独立放置重音并验证拍组结构。', before:['rhythm-crossroads'] },
+  'sonata-gallery': { area:'score', focus:'在呈示、发展与再现间追踪主要材料及其调性。', before:['form-archive'] },
+  'two-hand-lab': { area:'score', focus:'保持左手低音脉冲，同时读右手切分与延音线。', before:['score-pavilion'] },
+  'tempo-trajectory': { area:'pulse', focus:'跟随渐快或渐慢的伴奏，在乐句开始时入场。', before:['concert-hall','conducting-lab'] },
+  'historical-phrase-lab': { area:'culture', focus:'以库普兰 1717 原始出处核对不等时奏法的例证与适用边界。', before:['evidence-vault'] },
+  'dominant-lab': { area:'score', focus:'解决副属和弦的临时导音及七音，比较主音化与转调。', before:['harmony-forge','modulation-station'] },
+  'interpretation-studio': { area:'culture', focus:'盲听同一乐句的速度轮廓，比较时长并导出 MIDI。', before:['historical-phrase-lab'] },
+  'functional-keyboard': { area:'score', focus:'为固定旋律配功能低音，处理转位、连接及音域。', before:['score-pavilion','harmony-forge'] },
+  'spelling-studio': { area:'score', focus:'给单簧管和圆号写移调分谱，区分等音、调号与书写。', before:['transposition-theatre'] },
+  'inner-hearing-lab': { area:'sound', focus:'在真正的静默后填写续句音高与八度。', before:['ear-observatory'] },
+  'guide-tone-chamber': { area:'score', focus:'让 ii–V–I 三音和七音分别以最小距离解决。', before:['harmony-forge','dominant-lab'] },
+  'breathing-score': { area:'stage', focus:'在小型总谱定位换气、换弓或持音冲突，并试听修订。', before:['orchestration-desk'] },
+  'meter-lock': { area:'pulse', focus:'让五拍闸桥在 2+3 与 3+2 之间换组，独立击打新主拍。', before:['meter-engine','concert-hall'] },
+  'entrance-gallery': { area:'stage', focus:'从多声部总谱找指定乐器下一次入口，区分延音与新起音。', before:['score-pavilion','conducting-lab'] },
+  'arrangement-atelier': { area:'stage', focus:'把同一主题交接给另一组室内乐手，保留实音、起音和时值。', before:['orchestration-desk','functional-keyboard'] },
+  'version-scanner': { area:'culture', focus:'对照 BWV 846 三个历史原件，用证本和小节位置证明差异。', before:['historical-phrase-lab','evidence-vault'] },
+  'soundcheck-observatory': { area:'sound', focus:'区分数字峰值 dBFS 与虚拟声压记录；判断证据能支持什么。', before:['mix-control-room','acoustics-lab'] },
+  'development-workbench': { area:'score', focus:'用移位、截取、跨小节扩大将短动机写成六小节发展段。', before:['motif-studio','form-archive'] },
+  'rights-archive': { area:'culture', focus:'核对真实录音的演者、出处与单项许可，导出可复查记录。', before:['evidence-vault'] },
   'festival-workshop': { area:'field', focus:'在有限场地、人员与预算下排出节目，并区分演出、排练和直播的素材用途。', before:[] },
 });
 
@@ -51,6 +72,22 @@ export function atlasRooms(manifest) {
       focus:meta?.focus ?? '打开这间已登记的工作室，查看练习及其评估说明。',
       before:(meta?.before ?? []).filter((candidate)=>ids.has(candidate)) };
   });
+}
+
+const searchText=(value)=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'')
+  .toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/[-‐‑–—_/·]+/g,' ').replace(/\s+/g,' ').trim();
+const names=new Map(DISTRICTS.map(({id,name})=>[id,name]));
+
+export function searchAtlas(rooms,query) {
+  const terms=searchText(String(query??'').slice(0,120)).split(' ').filter(Boolean);
+  if(!terms.length)return [];
+  return rooms.flatMap(room=>{
+    const title=searchText(room.title),id=searchText(room.id);
+    const text=searchText([title,id,room.focus,names.get(room.area),String(room.rank??'').padStart(2,'0')].join(' '));
+    if(!terms.every(term=>text.includes(term)))return [];
+    const score=terms.reduce((n,t)=>n+(title.startsWith(t)?5:title.includes(t)?4:id.includes(t)?3:1),0);
+    return [{room,score}];
+  }).sort((a,b)=>b.score-a.score||(a.room.rank??0)-(b.room.rank??0)).map(({room})=>room);
 }
 
 export const blankAtlas = () => ({ last:null, visits:[], bookmarks:[], rehearsals:[] });

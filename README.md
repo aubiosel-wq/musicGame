@@ -74,7 +74,7 @@ Choose **录音控制室**. Move the source and virtual microphone, compare one 
 
 ## 3D Academy Atlas
 
-Choose **学院图谱** to navigate the released studies on a 3D campus map with up to six portals per spread. A native room list reaches every registered room without Canvas. The optional `qa/atlas-quality.cjs` stress fixture checks 25 and 60 portals at a narrow viewport; its timings are browser fixture metrics, not device guarantees. Suggested preparation is not a gate; bookmarks, last-opened rooms, and self-reported rehearsals stay in the current browser and never imply mastery.
+Choose **学院图谱** to navigate the released studies on a 3D campus map with up to six portals per spread. Search by skill, room name, district or stable portal number, then either preview the map location or enter directly. This and the native room list work without Canvas. The optional `qa/atlas-quality.cjs` stress fixture checks 25 and 60 portals at a narrow viewport; its timings are browser fixture metrics, not device guarantees. Suggested preparation is not a gate; bookmarks, last-opened rooms, and self-reported rehearsals stay in the current browser and never imply mastery.
 
 ## 3D Transposition Theatre
 
