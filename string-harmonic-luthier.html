@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#30333a">
+<title>弦泛音配器台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/string-harmonic-luthier.css">
+<script type="module" src="./src/string-harmonic-luthier-game.js"></script>
+</head><body>
+<a class="shl-skip" href="#shl-editor">跳到原生弦法表单</a>
+<header class="shl-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#string-harmonic-luthier">返回学院图谱</a></header>
+<main>
+<header class="shl-hero">
+<p class="shl-kicker">LUTHIER WORKSHOP / STRING NODES</p><h1>弦泛音配器台</h1>
+<p>在四条弦上找同一个书面实音。轻触节点与按实同一点，不是同一种发声法。</p>
+<div class="shl-controls" role="group" aria-label="乐器与谱例"><button id="shl-guide" type="button" aria-pressed="true">小提琴导练</button><button id="shl-transfer" type="button" aria-pressed="false" disabled>中提琴换例</button></div>
+</header>
+<div class="shl-dock" role="group" aria-label="当前谱面音符、接触方式和写入">
+<label class="shl-dock-slot">谱面音符<select id="shl-slot" autocomplete="off"></select></label>
+<label class="shl-dock-method">接触方式<select id="shl-method" autocomplete="off"><option value="">尚未选择</option><option value="touch">轻触（自然泛音）</option><option value="stop">按实（缩短振动弦长）</option></select></label>
+<button id="shl-commit" type="button" class="shl-primary" aria-label="写入所选弦法">写入弦法</button>
+</div>
+<div class="shl-layout">
+<section class="shl-card shl-score-card" aria-labelledby="shl-title">
+<p class="shl-kicker">01 / READ THE SOUNDING PITCH</p><h2 id="shl-title">实音谱</h2>
+<p id="shl-brief"></p>
+<div class="shl-paper"><div id="shl-score" aria-label="固定的书面实音谱，不规定采用哪条弦" role="img"></div></div>
+<details class="shl-reading"><summary>文字读谱：实音、位置和休止</summary><ol id="shl-score-text"></ol><ul id="shl-marks"></ul></details>
+<p class="shl-small">此处两份实音谱均用高音谱号。黑音符、附点和休止的时长已经写定，分配弦法不会改写原谱。</p>
+<a class="shl-link" href="#shl-stage">到立体指板</a>
+</section>
+<section id="shl-stage" class="shl-card" aria-labelledby="shl-stage-title">
+<p class="shl-kicker">02 / FIND THE ACTUAL POSITION</p><h2 id="shl-stage-title">从琴枕到琴桥</h2>
+<div class="shl-controls" role="group" aria-label="当前指板工具"><button id="shl-tool-string" type="button" aria-pressed="true">选琴弦</button><button id="shl-tool-node" type="button" aria-pressed="false">选位置</button></div>
+<canvas id="shl-canvas" tabindex="0" aria-describedby="shl-stage-key" aria-label="四弦指板，四条弦按低到高排列。先选琴弦，再选其真实节点。方向键在当前工具的选项间移动，回车只选位置或琴弦，不写入谱面。"></canvas>
+<p id="shl-fallback" hidden>立体指板不可用。用下面的原生表单仍能选琴弦、同一实际位置和弦法。</p>
+<p id="shl-stage-key" class="shl-small">从琴枕量起，1/2 与 2/4 是同一位置，台上只画一个节点。画面只显示你选了哪里，不猜发出的音。</p>
+<p id="shl-selection" class="shl-status" aria-live="polite">位置还没写入手稿。</p>
+<a class="shl-link" href="#shl-editor">到弦法选择与写入</a>
+</section>
+<section id="shl-editor" class="shl-card" aria-labelledby="shl-edit-title">
+<p class="shl-kicker">03 / WRITE THE TOUCH OR STOP</p><h2 id="shl-edit-title">给一个音写弦法</h2>
+<div class="shl-fields">
+<label>琴弦<select id="shl-string" autocomplete="off"></select></label>
+<label>从琴枕量的位置<select id="shl-detent" autocomplete="off"></select></label>
+</div>
+<p class="shl-small">谱面音符、接触方式与写入共用页面上方的操作栏。</p>
+<div class="shl-controls"><button id="shl-remove" type="button" disabled>清除本音弦法</button><button id="shl-reset" type="button">重置手稿</button></div>
+<p id="shl-state" class="shl-status" role="status">选弦、位置、方法后才写入，不自动演奏。</p>
+<h3>我的分配</h3><ol id="shl-rows"></ol>
+<a class="shl-link" href="#shl-stage">回到立体指板</a>
+</section>
+<section class="shl-card" aria-labelledby="shl-listen-title">
+<p class="shl-kicker">04 / AUDITION, THEN CHECK</p><h2 id="shl-listen-title">实音与弦法对照</h2>
+<p>先听固定谱面，再听自己的方案。声音是原创合成，便于比对音高及示意音色，并不模拟真实琴或手感。</p>
+<div class="shl-controls">
+<button id="shl-play-target" type="button">听书面实音</button><button id="shl-play-draft" type="button">听我的分配</button><button id="shl-play-one" type="button">听所选音符</button>
+<button id="shl-stop" type="button" disabled>停止</button><label class="shl-check"><input id="shl-muted" type="checkbox">静音</label>
+</div>
+<p id="shl-audio" class="shl-status" role="status">主动试听前不会发声。</p>
+<div class="shl-controls"><button id="shl-check" type="button" class="shl-primary">检查实音与节点</button></div>
+<p id="shl-result" class="shl-status" role="status"></p><ul id="shl-errors"></ul>
+</section>
+</div>
+<footer>原创数字练习。只评估此模型的弦法和实音分配；不评定真实乐器、个人演奏技术或听辨能力。</footer>
+</main></body></html>
