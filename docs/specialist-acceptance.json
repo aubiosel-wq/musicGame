@@ -246,8 +246,8 @@
         {
           "id": "S04.instrument-notation-concordance",
           "outcome": "不同记谱与定弦下建立同实音关系",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "string-bamboo-exchange",
           "acceptance": "在两套原创节奏中用十三弦和五孔动作重建时间线，在新定弦区分完全同音、不同八度、差半音和固定空弦无对应。",
           "notEvidence": "只核对所列定弦、约定和音域，不能代表流派谱本史或真人演奏技法。"
         },

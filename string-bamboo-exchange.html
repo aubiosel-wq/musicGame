@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#182b31">
+<title>弦竹对音台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/string-bamboo-exchange.css"><script type="module" src="/src/string-bamboo-exchange-game.js"></script>
+</head><body class="sx">
+<a class="sx-skip" href="#sx-work">跳到双轨编辑</a>
+<nav class="sx-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="sx-main">
+<header class="sx-intro"><p class="sx-kicker">HŌGAKU / STRINGS MEET BAMBOO</p><h1>弦竹对音台</h1>
+<p>箏的弦号告诉你拨哪根弦，尺八的字谱在此例给出管上的指位。把两种身体操作放到同一条时间线上；碰到对不上的实音时，留下可听、可查的证据。</p></header>
+<div class="sx-layout">
+<section class="sx-card sx-stage" aria-labelledby="sx-stage-title">
+ <div class="sx-head"><h2 id="sx-stage-title">双轨排练厅</h2><p id="sx-config"></p></div>
+ <div class="sx-actions" aria-label="操作台选择"><button type="button" id="sx-view-rail" aria-pressed="true">共用时间尺</button><button type="button" id="sx-view-koto" aria-pressed="false">十三弦桌</button><button type="button" id="sx-view-tube" aria-pressed="false">五孔竹管</button></div>
+ <canvas id="sx-canvas" aria-hidden="true"></canvas>
+ <p id="sx-fallback" hidden>立体台不可用；下方的时间格、弦号和五孔原生按钮均可完整编辑。</p>
+ <p class="sx-small" id="sx-stage-tip"></p>
+ <div class="sx-actions" aria-label="试听">
+  <button type="button" id="sx-play-source">源谱</button><button type="button" id="sx-play-koto">我的箏轨</button><button type="button" id="sx-play-tube">我的尺八轨</button><button type="button" id="sx-play-both" class="sx-primary">合听两轨</button><button type="button" id="sx-stop" aria-disabled="true">停止声音</button>
+ </div>
+ <p id="sx-audio" role="status">未播放。</p>
+</section>
+<section class="sx-card" aria-labelledby="sx-study">
+ <p class="sx-kicker">SOURCE / OWN SETTING</p><h2 id="sx-study"></h2>
+ <div class="sx-actions" aria-label="委托选择"><button id="sx-guide" type="button" aria-pressed="true">平調子导练</button><button id="sx-transfer" type="button" aria-pressed="false">雲井独立对音</button></div>
+ <p id="sx-task"></p>
+ <div id="sx-source"></div>
+ <p class="sx-small">原样实施源轨动作。对面的轨道用本乐器实现相同实音、开始格与保留格数；休止要明确写入。格数是共同时间约束，不表示拨弦会持续出同样的响度。</p>
+ <details id="sx-reference">
+  <summary>两套乐器工作表（可用于非听觉核对）</summary>
+  <div id="sx-dictionaries"></div>
+  <p class="sx-small">箏按日本艺术文化振兴会这一个例子，一和五同音，数字实现取 D4。一尺八寸管固定用教育出版教材的乙音区普通指位；第五孔在背面。下方模型既不是完整传统谱，也不含按弦、メリ・カリ、半孔、装饰音或调弦操作。</p>
+ </details>
+</section></div>
+<section class="sx-card" id="sx-work" tabindex="-1" aria-labelledby="sx-edit-title">
+ <div class="sx-head"><h2 id="sx-edit-title">把动作落到时间尺</h2><p id="sx-selection"></p></div>
+ <div class="sx-grid" id="sx-ticks" aria-label="共用八分格"></div>
+ <label class="sx-field">这次写入占用几格 <select id="sx-span"><option value="1">1 格（八分单位）</option><option value="2">2 格</option></select></label>
+ <div class="sx-workbench">
+  <fieldset><legend>十三弦箏 · 写入</legend><div id="sx-strings" class="sx-strings"></div>
+    <div class="sx-actions"><button id="sx-koto-rest" type="button">写箏休止</button><button id="sx-koto-hold" type="button">箏：固定空弦无同实音</button><button id="sx-koto-clear" type="button">清除箏格</button></div>
+  </fieldset>
+  <fieldset><legend>尺八 · 编辑指位，随后写入</legend><div id="sx-holes" class="sx-holes"></div>
+    <div class="sx-actions"><button id="sx-tube-write" type="button">写入该指位</button><button id="sx-tube-rest" type="button">写尺八休止</button><button id="sx-tube-clear" type="button">清除尺八格</button></div>
+  </fieldset>
+ </div>
+ <div class="sx-actions"><button type="button" id="sx-check" class="sx-primary">核对双轨</button><button type="button" id="sx-reset">清空本委托草稿</button></div>
+ <p id="sx-result" role="status"></p>
+</section>
+<section class="sx-card" id="sx-witness" hidden aria-labelledby="sx-witness-title">
+ <h2 id="sx-witness-title">给不能整套换字留下证据</h2>
+ <p>找一个管上可奏、今天这套固定空弦却无法同实音的格。固定该格，然后指出在旧定弦曾能对上、如今已变音的弦。对照试听按“旧弦、同号新弦、实际尺八草稿”播放。</p>
+ <div class="sx-actions"><button id="sx-pin" type="button">把当前时间格钉为证据</button><label class="sx-field">同一根弦 <select id="sx-witness-string"></select></label>
+ <button id="sx-witness-play" type="button">听旧弦／新弦／管</button><button id="sx-witness-check" type="button" class="sx-primary">核对证据</button></div>
+ <p id="sx-witness-result" role="status"></p>
+</section>
+<footer class="sx-small sx-limits">
+ <p>本厅的时间格、两句旋律和所有合成音均为原创；不重用教材曲谱、图片或录音。这里只比较这套固定空弦与一种尺八入门指位的音高，不把箏等同为尺八，也不概括所有生田流、山田流、都山流、其他流派或乐器。空弦无同实音不等于真实演出无法处理。合奏的呼吸、手法、音色、传承和表现由真人教师评阅；本厅不认证。</p>
+ <p>资料：<a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc6/edc_new/html/101_koto.html">日本艺术文化振兴会 · 箏（生田流演奏家米川裕枝指导的定弦例）</a>；
+ <a href="https://www.kyoiku-shuppan.co.jp/r3chuu/ongaku/files/ongaku_point3.pdf#page=1">教育出版 · 箏的弦号示例（教材第 52–53 页）</a>；
+ <a href="https://www.kyoiku-shuppan.co.jp/textbook/chuu/ongaku/files/R07_chu_kakudai_kigaku_22pt.pdf#page=3">教育出版 · 令和7年度《中学器楽》第 68 页乙音区</a>；
+ <a href="https://tcm-minken.jp/publication/IE_B14202402.pdf#page=12">东京音乐大学《伝統と創造》Vol.14，注2（都山流字组）</a>。入门教材不是本科课程证明。</p>
+</footer>
+</main></body></html>
