@@ -1,4 +1,6 @@
-import {RATE,FRAMES,WINDOWS,WINDOW_SECONDS,ROOMS,METRICS,decodePCM16,exportWave,distort,restore,evaluateRestoration,outline,spectrum,spot} from './restoration-bench-model.js';
+import {RATE,FRAMES,WINDOWS,WINDOW_SECONDS,ROOMS,METRICS,decodePCM16,exportWave,evaluateRestoration} from './restoration-bench-model.js';
+import {restorationWorkerClient} from './restoration-bench-worker-client.js';
+import {prepareRestoration,processRestoration} from './restoration-bench-worker.js';
 import {restoredName,restorationManifest} from './restoration-bench-manifest.js';
 import {restorationAudio} from './restoration-bench-audio.js';
 import {mountRestoration} from './restoration-bench-scene.js';
@@ -12,6 +14,7 @@ const state={
 const playControls=[...document.querySelectorAll('[data-play]')],settings=['frequency','intensity','patch','lowpass'];
 const cells=[],status=$('audio'),result=$('result'),scores=$('scores');
 let loadedVersion=0,operation=0,listening=null,changeTrack,request;
+const worker=restorationWorkerClient();
 const audio=restorationAudio(()=>{listening=null;status.textContent='试听结束。';refresh();});
 const rangeLabel=(i)=>(i*WINDOW_SECONDS).toFixed(2)+'–'+((i+1)*WINDOW_SECONDS).toFixed(2)+' 秒';
 const round=(n)=>n.toFixed(1);
@@ -73,7 +76,8 @@ function graphs(){
   $('bands').textContent=[50,60].map(f=>f+' Hz '+round(val(state.rawSpectrum,f))+' dBFS'+(state.wetSpectrum?' → '+round(val(state.wetSpectrum,f))+' dBFS':'')).join(' · ');
 }
 function invalidate(message='修改后需重新处理；旧结果未导出。'){
-  operation++;
+  operation++;worker.cancelProcess();
+  delete result.dataset.computeMode;
   state.wet=state.stats=state.wetWave=state.wetSpectrum=state.processing=null;
   result.textContent=message;delete result.dataset.passed;scores.replaceChildren();$('download').textContent='';
 }
@@ -83,8 +87,10 @@ function stop(msg){
   refresh();
 }
 async function load(room){
-  loadedVersion++;const version=loadedVersion;request?.abort();request=new AbortController();
+  loadedVersion++;const version=loadedVersion;worker.reset();request?.abort();request=new AbortController();
   stop();invalidate('未处理。核对会分别看嗡声、点击和琴声保留。');
+  const ticket=operation,stillHere=()=>version===loadedVersion&&ticket===operation;
+  delete $('proof').dataset.computeMode;
   Object.assign(state,{room,clean:null,raw:null,marked:[],selected:0,rawWave:null,rawSpectrum:null,peaks:[]});
   for(const [key,value] of Object.entries({frequency:'0',intensity:'balanced',patch:'precise'}))$(key).value=value;
   $('lowpass').checked=false;
@@ -100,10 +106,18 @@ async function load(room){
     if(!globalThis.crypto?.subtle)throw new Error('source checksum unavailable');
     const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
     if(digest!==room.sha256)throw new Error('source hash mismatch');
-    const {channels:clean}=decodePCM16(bytes),raw=distort(clean,room);
-    if(version!==loadedVersion)return;
-    state.raw=raw;state.clean=clean;state.rawWave=outline(raw);state.rawSpectrum=spectrum(raw);
-    state.peaks=Array.from({length:WINDOWS},(_,i)=>spot(raw,i).peak);
+    if(!stillHere())return;
+    let prepared,kind='worker';
+    try{prepared=await worker.load({generation:version,request:ticket,roomId:room.id,bytes});}
+    catch(error){
+      if(!stillHere()||error?.name==='AbortError')return;
+      kind='fallback';await new Promise(r=>setTimeout(r,0));
+      if(!stillHere())return;
+      prepared=prepareRestoration(room,bytes);
+    }
+    if(!stillHere())return;
+    Object.assign(state,prepared);
+    $('proof').dataset.computeMode=kind;
     $('proof').textContent='源片段 SHA-256 与项目记录相符。';status.textContent='录音已加载。可开始对照试听。';paint();refresh();
   }catch{
     if(version!==loadedVersion)return;
@@ -145,20 +159,31 @@ function outcome(metrics,applied){
     const warning=document.createElement('li');warning.dataset.pass='false';warning.textContent='峰值超限或存在非有限样本。';scores.append(warning);
   }
 }
-function process(){
+async function process(){
   if(!state.raw)return;
-  stop();invalidate('正在计算两声道修复样本。');refresh();const ticket=operation;
+  stop();invalidate('正在计算两声道修复样本。');refresh();
+  const ticket=operation,generation=loadedVersion,room=state.room,stillHere=()=>ticket===operation&&generation===loadedVersion;
   const options={frequency:Number($('frequency').value),intensity:$('intensity').value,patch:$('patch').value,
     windows:state.marked.slice(),lowpass:$('lowpass').checked};
-  requestAnimationFrame(()=>{
-    if(ticket!==operation)return;
-    try{
-      const {audio,patched}=restore(state.raw,options);
-      state.stats=evaluateRestoration(state.room,state.clean,state.raw,audio);
-      state.processing={options,patches:patched};state.wet=audio;state.wetWave=outline(audio);state.wetSpectrum=spectrum(audio);
-      outcome(state.stats,patched.length);status.textContent='已生成新样本。试听前后版本，再按指标判断。';paint();refresh();
-    }catch{invalidate('处理失败，未生成或核对音频。');refresh();}
-  });
+  try{
+    let processed,kind='worker';
+    try{processed=await worker.process({generation,request:ticket,roomId:room.id,options});}
+    catch(error){
+      if(!stillHere()||error?.name==='AbortError')return;
+      kind='fallback';await new Promise(r=>setTimeout(r,0));
+      if(!stillHere())return;
+      processed=processRestoration(room,state.clean,state.raw,options);
+    }
+    if(!stillHere())return;
+    const {patched,...output}=processed;
+    Object.assign(state,output);
+    state.processing={options,patches:patched};
+    result.dataset.computeMode=kind;
+    outcome(state.stats,patched.length);status.textContent='已生成新样本。试听前后版本，再按指标判断。';paint();refresh();
+  }catch{
+    if(!stillHere())return;
+    invalidate('处理失败，未生成或核对音频。');refresh();
+  }
 }
 function download(item,name){
   const url=URL.createObjectURL(item),a=document.createElement('a');
@@ -198,4 +223,5 @@ $('segments').addEventListener('keydown',(e)=>{
   if(!Number.isInteger(n)||!d||e.altKey||e.ctrlKey||e.metaKey)return;
   e.preventDefault();const next=Math.max(0,Math.min(WINDOWS-1,n+d));select(next);cells[next].button.focus();
 });
+window.addEventListener('pagehide',(e)=>{if(!e.persisted)worker.reset();});
 build();load(ROOMS.guided);

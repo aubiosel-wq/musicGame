@@ -41,6 +41,7 @@ const {pathToFileURL}=require('node:url');
     await canvas.waitFor();
     const ready=()=>p.waitForFunction(()=>document.querySelector('#rb-proof').textContent.includes('相符。'));
     await ready();
+    assert.equal(await p.locator('#rb-proof').getAttribute('data-compute-mode'),'worker');
     assert.equal(await p.locator('#rb-segments button').count(),15);
     assert.equal(await p.locator('#rb-export').isDisabled(),true);
     assert.equal(network.length,1);
@@ -73,6 +74,7 @@ const {pathToFileURL}=require('node:url');
       await p.locator('#rb-run').click();
       await p.waitForFunction(()=>Boolean(document.querySelector('#rb-result').dataset.passed));
       assert.equal(await result.getAttribute('data-passed'),String(doesPass));
+      assert.equal(await result.getAttribute('data-compute-mode'),'worker');
       assert.equal(await p.locator('#rb-export').isEnabled(),doesPass);
       assert.equal(await p.locator('#rb-provenance').isEnabled(),doesPass);
       if(knownMetric)assert.equal(await p.locator('#rb-scores [data-metric='+knownMetric+']').getAttribute('data-pass'),'false');
@@ -148,9 +150,12 @@ const {pathToFileURL}=require('node:url');
 
     const fallback=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
     fallback.on('pageerror',e=>errors.push(e.message));
-    await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
+    await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;window.Worker=undefined;});
     await fallback.goto(url);await fallback.locator('#rb-fallback').waitFor();
     await fallback.waitForFunction(()=>document.querySelector('#rb-proof').textContent.includes('相符。'));
+    assert.equal(await fallback.locator('#rb-proof').getAttribute('data-compute-mode'),'fallback');
+    await fallback.locator('#rb-run').click();
+    await fallback.waitForFunction(()=>document.querySelector('#rb-result').dataset.computeMode==='fallback');
     await fallback.locator('#rb-segments [data-window="1"]').focus();
     await fallback.keyboard.press('ArrowRight');
     await fallback.locator('#rb-mark').click();
@@ -166,7 +171,7 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await altered.locator('#rb-run').isDisabled(),true);
     assert.ok(network.every(([_,status,mime])=>status===200&&/^audio\/(x-)?wav\b/i.test(mime)));
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({actualArchiveAudio:true,actualBufferPlayback:true,portableExportProvenanceHashesMatch:true,sourceHashesVerified:true,alteredAssetRejected:true,
+    console.log(JSON.stringify({actualArchiveAudio:true,actualBufferPlayback:true,portableExportProvenanceHashesMatch:true,appWorkerProcessingWithVerifiedFallback:true,sourceHashesVerified:true,alteredAssetRejected:true,
       guided:{metrics:g,...gWave},transfer:{metrics:t,...tWave},wideAndMuffledRejected:true,wrongHumRejected:true,missingClickRejected:true,
       canvasTouch:true,nativeKeyboardAndNoCanvas:true,widths:[1440,390,320],errors}));
   }finally{await browser?.close();server.kill();}
