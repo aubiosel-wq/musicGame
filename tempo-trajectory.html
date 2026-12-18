@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#212e38">
+<title>速度航道 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/tempo-trajectory.css">
+<script type="module" src="/src/tempo-trajectory-game.js"></script>
+</head>
+<body class="tempo-page">
+<a href="#tempo-entrance" class="tempo-skip">跳到入场按钮</a>
+<header class="tempo-bar"><a href="/">← Overtone Music Academy</a><span>C01.08 · TEMPO TRAJECTORY</span></header>
+<main class="tempo-main">
+<header class="tempo-intro"><p class="tempo-tag">合奏排练 / FOLLOW THE ACCOMPANIMENT</p><h1>速度航道</h1>
+<p>合奏的拍子不会一直等距。跟上渐快与回落，听到两声短提示后，在下一个鼓拍加入；每个乐句只入场一次。</p></header>
+<div class="tempo-world">
+  <section class="tempo-stage" aria-labelledby="tempo-stage-head">
+    <div class="tempo-stage-head"><h2 id="tempo-stage-head">入场排练厅</h2><span id="tempo-scenario"></span></div>
+    <canvas id="tempo-canvas" aria-hidden="true"></canvas>
+    <p class="tempo-annotation" id="tempo-fallback" hidden>画布不可用。声音、原生入场按钮、引导进度与结果均可使用。</p>
+    <p class="tempo-annotation" id="tempo-scene-caption"></p>
+    <div class="tempo-guide" id="tempo-guide">
+      <div><label for="tempo-progress">引导航道进度</label><span id="tempo-pulse">尚未开始</span></div>
+      <progress id="tempo-progress" value="0" max="18"></progress>
+      <p id="tempo-cues"></p>
+    </div>
+  </section>
+  <section class="tempo-controls" aria-labelledby="tempo-controls-head">
+    <p class="tempo-tag">REHEARSAL DESK</p><h2 id="tempo-controls-head">选择排练</h2>
+    <div class="tempo-actions" role="group" aria-label="排练轮次">
+      <button type="button" id="tempo-guided" aria-pressed="true">引导演练</button>
+      <button type="button" id="tempo-transfer" aria-pressed="false">只听伴奏</button>
+    </div>
+    <p class="tempo-annotation" id="tempo-brief"></p>
+    <div class="tempo-actions">
+      <button type="button" id="tempo-demo">先听提示音示范</button>
+      <button type="button" id="tempo-start" class="tempo-primary">开始排练</button>
+      <button type="button" id="tempo-stop" disabled>停止</button>
+    </div>
+    <button type="button" id="tempo-entrance" class="tempo-entrance" aria-describedby="tempo-keys" aria-keyshortcuts="Space Enter" aria-disabled="true">入场</button>
+    <p id="tempo-keys" class="tempo-annotation">按空格或 Enter（入场按钮聚焦时），或触碰入场按钮。也可敲舞台上的入场台；每次入场会发出一声较轻的回应。</p>
+    <p class="tempo-status" id="tempo-audio" role="status" aria-atomic="true">尚未开始。先听提示音也可以。</p>
+    <p class="tempo-annotation" id="tempo-count"></p>
+  </section>
+</div>
+<section class="tempo-report" aria-labelledby="tempo-report-title">
+  <h2 id="tempo-report-title">乐句入场回看</h2>
+  <p id="tempo-overview" role="status" aria-atomic="true">完整跑完一轮后，这里会分别列出提前、拖后、漏入与多入。</p>
+  <ol id="tempo-phrases"></ol>
+  <p class="tempo-annotation" id="tempo-extra"></p>
+</section>
+<details class="tempo-notes">
+  <summary>速度、提示音与计分</summary>
+  <p>排练在 54–136 BPM 的模型范围内，用连续变化的拍长模拟渐快、放慢和短暂回弹。每次入场前会响起两个辨识度较高的短音：第一个和低鼓同拍，第二个在半拍后；在下一个低鼓声起音时按。</p>
+  <p>先用较宽的局部窗口为每个乐句配对第一次入场，再用较窄窗口判断是否到位。窗口随该拍长度变化；未配对另记，已有入场附近再按也另记，不用第二下覆盖第一下。</p>
+  <p>声音排程、引导和计分共用一条速度曲线。结果以浏览器音频时钟估算，未校准设备、耳机或真实演奏延迟，不评价自由速度的艺术表现。</p>
+</details>
+<noscript><p>排练需要 JavaScript 发声和记录入场。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

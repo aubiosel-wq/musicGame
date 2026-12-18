@@ -365,10 +365,22 @@
       "mapping": "inferred-game-atom",
       "goal": "随连续速度变化保持长句入口关系。",
       "mechanism": "随虚拟指挥渐快/渐慢后重返基准拍速。",
-      "status": "not-present",
-      "route": null,
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "tempo-trajectory",
+        "entry": "tempo-trajectory.html"
+      },
       "evidence": {
-        "criterion": "定速迁移与跟拍诊断不等于持续变速。",
+        "criterion": "多个非相邻乐句入口由连续速度曲线决定；软件在相反走势的独立题中逐一验证带符号偏移、漏入和多入。不含实体输入计时或真人演奏评估。",
+        "unit": {
+          "file": "test/tempo-trajectory.test.js",
+          "testName": "phrase grading is signed; assigns once; separates duplicate/outside inputs from misses"
+        },
+        "browser": {
+          "file": "qa/tempo-trajectory.cjs",
+          "probe": "transferOffsetsMs:[12,-28,35]"
+        },
         "external": null
       }
     },

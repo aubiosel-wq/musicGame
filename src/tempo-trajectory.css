@@ -1,0 +1,31 @@
+.tempo-page{--ink:#f4ebdf;--soft:#ced9db;--aqua:#b3ebd8;--gold:#fed3a4;--panel:#293b49;--border:#72838f;min-width:0;margin:0;padding:clamp(10px,2.8vw,38px);background:radial-gradient(ellipse at 65% -10%,#465860,transparent 58%),#1d2a35;color:var(--ink);color-scheme:dark}
+.tempo-page [hidden]{display:none!important}.tempo-page :focus-visible{outline:2px solid #ffe7b0;outline-offset:3px}
+.tempo-skip{position:absolute;inset:0 auto auto 0;translate:0 -150%;background:#384f60;padding:8px;z-index:3}.tempo-skip:focus{translate:none}
+.tempo-main,.tempo-bar{max-width:1380px;margin-inline:auto}.tempo-bar,.tempo-stage,.tempo-controls,.tempo-report,.tempo-notes{min-width:0;border-radius:12px;border:1px solid var(--border);background:var(--panel);overflow-wrap:anywhere}
+.tempo-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:10px 13px}.tempo-bar a{color:var(--gold);font-weight:750}
+.tempo-bar span,.tempo-tag{color:var(--gold);font:740 .75rem/1.4 var(--mono,monospace);letter-spacing:.13em}
+.tempo-intro{display:grid;gap:5px;padding:clamp(13px,2.8vw,33px) 0 13px}.tempo-intro h1{font-size:clamp(32px,5vw,64px);line-height:1.03;letter-spacing:-.047em}
+.tempo-intro p:last-child,.tempo-annotation,.tempo-notes p{color:var(--soft);line-height:1.49}
+.tempo-world{display:grid;gap:10px;align-items:start}.tempo-stage{overflow:hidden}
+.tempo-stage-head{display:flex;align-items:baseline;justify-content:space-between;gap:3px 9px;flex-wrap:wrap;background:#344c59;padding:8px 11px}
+.tempo-stage-head h2{font-size:1rem}.tempo-stage-head span{font-size:.78rem;color:var(--aqua)}
+#tempo-canvas{display:block;width:100%;height:auto;aspect-ratio:2.28;min-height:160px;touch-action:manipulation;background:#1f303a}
+.tempo-annotation{font-size:.81rem}.tempo-stage>.tempo-annotation{margin:7px 11px}
+.tempo-guide{background:#304554;border-top:1px solid #758995;padding:8px 11px;color:var(--aqua);font-size:.8rem}
+.tempo-guide>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px}
+.tempo-guide progress{width:100%;height:11px;accent-color:#99dfc8}.tempo-guide p{color:var(--soft);padding-top:4px}
+.tempo-controls,.tempo-report{padding:clamp(10px,1.65vw,17px);display:grid;gap:8px;background:linear-gradient(142deg,#324957,#273644)}
+.tempo-controls h2,.tempo-report h2{font-size:clamp(18px,2.4vw,25px);line-height:1.25}.tempo-actions{display:flex;flex-wrap:wrap;gap:5px}
+.tempo-page button{min-width:44px;min-height:44px;padding:5px 10px;border:1px solid #8ca1ab;border-radius:8px;background:#385266;color:var(--ink);font:740 .83rem/1.32 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.tempo-page button:not(:disabled):hover{border-color:var(--gold)}.tempo-page button:disabled{opacity:.55;cursor:not-allowed}
+.tempo-page button[aria-pressed=true],.tempo-page .tempo-primary{background:linear-gradient(142deg,#ffe7b4,#cca98b);color:#2b333c;border-color:#ffe7b4}
+.tempo-page .tempo-entrance{min-height:58px;color:#e4fff0;background:linear-gradient(145deg,#3b777a,#305363);font-size:1.16rem;border-color:#94cdbd}
+.tempo-page .tempo-entrance[aria-disabled=true]{opacity:.66;cursor:not-allowed}
+.tempo-page .tempo-entrance[data-engaged="true"]{background:#a98363;color:#171e28;border-color:#fff0bb}
+.tempo-status,#tempo-overview{color:var(--aqua);min-height:1.45em;font-size:.87rem;line-height:1.48}
+.tempo-report{margin:10px 0}.tempo-report ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:5px;padding:0;list-style:none}.tempo-report li{padding:7px 8px;border:1px solid #708e99;border-left:3px solid #b3d8c7;border-radius:5px;font-size:.82rem}.tempo-report li[data-state="missed"]{border-left-color:#d8a6b1}.tempo-report li:is([data-state="early"],[data-state="late"]){border-left-color:#efc18f}
+.tempo-notes{padding:0 11px 7px;font-size:.83rem}.tempo-notes summary{min-height:44px;align-content:center;color:var(--gold);cursor:pointer}.tempo-notes p{padding:3px 0}
+@media(min-width:920px){.tempo-world{grid-template-columns:minmax(0,1.77fr) minmax(310px,1fr)}}
+@media(max-width:520px){#tempo-canvas{aspect-ratio:1.66}}
+@media(prefers-reduced-motion:reduce){.tempo-page *,.tempo-page *::before,.tempo-page *::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+@media(forced-colors:active){.tempo-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}

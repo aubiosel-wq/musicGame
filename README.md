@@ -144,6 +144,10 @@ Choose **奏鸣曲长廊**. Reconstruct a deliberately bounded major-mode sonata
 
 Choose **双手读谱实验室**. Keep an independent left-hand pulse while sight-reading a tied, syncopated line on the right. The score measures each hand and verifies the pulse around syncopation; transfer changes both excerpt and tempo. Native keyboard and touch are available, not a substitute for a physical piano test.
 
+## 3D Tempo Trajectory
+
+Choose **速度航道** to enter three phrases while accompaniment accelerates or decelerates. An analytic beat-to-time curve drives both audio and movement. In the fresh contour, rely on the accompaniment rather than visible cue markers; feedback distinguishes early, late, missed and extra entries.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
