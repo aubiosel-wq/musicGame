@@ -1,0 +1,411 @@
+/*
+ * Overtone / bronze, ink and lacquer finish.
+ * Optional layer: load after styles.css (and after learning-atlas.css on Atlas).
+ * Only Campaign-specific markup and .atlas-page are styled. CSS-only light and
+ * grain replace the landing illustration; no extra image, script, or font.
+ */
+.campaign-hero,
+.atlas-page {
+  --finish-ink: #111d21;
+  --finish-iron: #273b40;
+  --finish-brass: #f8d99f;
+  --finish-brass-lit: #ffe8ba;
+  --finish-text: #fff5e1;
+  --finish-muted: #e0e5d9;
+  --finish-rule: #8d856d;
+  --finish-focus: #ffe2a4;
+}
+
+.campaign-hero {
+  background: #182326;
+  border-color: #918162;
+  border-radius: 17px;
+  box-shadow: inset 0 1px 0 #ffdeb145, 0 16px 30px #0a101485;
+}
+.campaign-hero .hero-art {
+  inset: 0;
+  filter: none;
+  mask-image: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 20% 74% at 66% 58%, #e3b87d5c, transparent 94%),
+    linear-gradient(108deg, #172528 12%, #243338 50%, #1b2932 82%);
+}
+.campaign-hero .hero-art::before,
+.atlas-page .atlas-intro::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 76% 100% at 45% 103%, #d7ac6d7d 0%, #82735435 43%, transparent 88%),
+    repeating-linear-gradient(90deg, #ddd5ae18 0 1px, transparent 1px 11px),
+    linear-gradient(118deg, #667c786b 2%, #19272d 29%, #374a4e 58%, #141f25 96%);
+  border: 1px solid #e8c98aaf;
+  border-radius: 49% 49% 5% 5% / 42% 42% 3% 3%;
+  box-shadow:
+    inset 0 0 0 6px #1b272b,
+    inset 0 0 0 7px #e7bf716d,
+    inset 0 0 0 13px #6552447d,
+    inset 0 0 0 14px #e9c88b77,
+    inset 0 -14px 30px #c9976259,
+    9px 7px 0 #99734763,
+    14px 10px 0 #182125;
+}
+.campaign-hero .hero-art::before {
+  left: 48%;
+  top: 13%;
+  width: clamp(205px, 31%, 435px);
+  height: 109%;
+  transform: skewY(-5deg) rotate(-7deg);
+}
+.campaign-hero .hero-art::after,
+.atlas-page .atlas-intro::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.campaign-hero .hero-art::after {
+  inset: 68% 0 -24% 41%;
+  opacity: .52;
+  background:
+    repeating-linear-gradient(15deg, transparent 0 16px, #d6caa77c 17px, transparent 18px),
+    repeating-linear-gradient(103deg, transparent 0 27px, #c3d7cd3e 28px, transparent 29px);
+  transform: perspective(240px) rotateX(49deg) skew(-6deg);
+}
+.campaign-hero::after {
+  background: linear-gradient(96deg, #132125 12%, #162426c9 35%, #17272b24 60%, #1b27345c 90%);
+}
+.campaign-hero .hero-body {
+  min-width: 0;
+  padding-inline: clamp(20px, 3.25vw, 45px);
+}
+.campaign-hero h1 {
+  color: var(--finish-text);
+  font-weight: 750;
+  letter-spacing: -.044em;
+}
+.campaign-hero .hero-tag {
+  color: #ffe2a9;
+  background: #3b392d;
+  border-color: #ad8e5f;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.campaign-hero .hero-body > p,
+.campaign-hero .campaign-next-title {
+  color: var(--finish-muted);
+}
+.campaign-hero .campaign-start {
+  min-height: 44px;
+  color: #202926;
+  background: linear-gradient(156deg, #fff0c8, #e5b777);
+  border-color: #ffe2a6;
+  box-shadow: inset 0 1px 0 #fff7e5, 0 4px 16px #0f151855;
+}
+.campaign-hero .campaign-start:hover {
+  color: #141e20;
+  background: #fff0c8;
+}
+.campaign-hero .grad-campaign-entry {
+  min-height: 44px;
+  color: #f7ead6;
+  background: #28373a;
+  border-color: #94856e;
+}
+.campaign-hero .hero-record {
+  background: #17252bef;
+  border-color: #9e865f;
+  box-shadow: inset 0 1px 0 #f5d4a035, 0 10px 25px #0c15197a;
+  backdrop-filter: none;
+}
+.campaign-hero .hero-record-label,
+.campaign-hero .hero-record > strong span {
+  color: #ffdaa1;
+}
+.campaign-hero .hero-record p,
+.campaign-hero .hero-record small {
+  color: #d4e1d9;
+}
+.campaign-hero .hero-record .xp-track {
+  background-color: #43534d;
+}
+.campaign-hero a:focus-visible,
+.campaign-chapters a:focus-visible,
+.app-shell:has(.campaign-hero) .study-group a[href$="learning-atlas.html"]:focus-visible {
+  outline: 2px solid #ffe2a4;
+  outline-offset: 3px;
+}
+.campaign-heading h2 {
+  color: #fff1d8;
+}
+.campaign-heading p {
+  color: #d0d7ce;
+}
+.campaign-chapters .chapter-card {
+  border-color: #6d706e;
+  border-radius: 14px;
+  background: linear-gradient(147deg, #263336, #1b2026 64%);
+}
+.campaign-chapters .chapter-card::before {
+  height: 3px;
+}
+.campaign-chapters .chapter-card h3 {
+  color: #fff1da;
+}
+.campaign-chapters .chapter-card p,
+.campaign-chapters .chapter-lesson-name small {
+  color: #d4d8d2;
+}
+.campaign-chapters .chapter-lesson {
+  background-color: #1b272b;
+  border-color: #4a5556;
+}
+.campaign-chapters .chapter-lesson.recommended {
+  background-color: #303b30;
+  border-color: #81925d;
+}
+.campaign-chapters .chapter-lesson:hover {
+  border-color: #d7c5a0;
+}
+.app-shell:has(.campaign-hero) .study-group a[href$="learning-atlas.html"] {
+  min-height: 44px;
+  color: #ffdda7;
+  border-color: #988567;
+  background: linear-gradient(100deg, #303e3b, #222a2c);
+}
+.app-shell:has(.campaign-hero) .study-group a[href$="learning-atlas.html"] svg {
+  color: #ffdda7;
+}
+
+.atlas-page {
+  --atlas-ink: #fff5e1;
+  --atlas-dim: #d6e3db;
+  --atlas-gold: #ffdda7;
+  --atlas-teal: #c2efdd;
+  background: radial-gradient(ellipse at 68% -16%, #3e5554, transparent 58%), #1a252b;
+}
+.atlas-page .atlas-bar {
+  gap: 2px 16px;
+  min-height: 52px;
+  padding-block: 4px;
+  border-color: #8d856d;
+  background: #222f32;
+  box-shadow: inset 0 1px 0 #fff1c831;
+}
+.atlas-page .atlas-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffe6ba;
+}
+.atlas-page .atlas-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(10px, 1.5vw, 20px) 0 12px;
+  padding: clamp(15px, 2vw, 29px) clamp(14px, 2.2vw, 30px);
+  border: 1px solid #8e8267;
+  border-inline-start: 3px solid #d3ab6f;
+  border-radius: 14px;
+  background: linear-gradient(108deg, #1e2e30, #2d3b3a 55%, #192834);
+}
+.atlas-page .atlas-intro::before {
+  z-index: -2;
+  left: 68%;
+  top: 13%;
+  width: min(29%, 400px);
+  height: 130%;
+  transform: skewY(-5deg) rotate(-7deg);
+}
+.atlas-page .atlas-intro::after {
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(98deg, #1c2c2e 0%, #202f31eb 47%, #1c2c302f 78%, #1b2a33a8 100%);
+}
+.atlas-page .atlas-intro h1 {
+  color: #fff3db;
+  letter-spacing: -.018em;
+  font-weight: 760;
+}
+.atlas-page .atlas-intro p:last-child {
+  max-width: 45rem;
+  color: #e4eae0;
+}
+.atlas-page .atlas-chooser,
+.atlas-page .atlas-resume {
+  border-color: #8c866e;
+  background: #293a3b;
+}
+.atlas-page .atlas-chooser-head h2 {
+  font-size: 1.035rem;
+  color: #ffedca;
+}
+.atlas-page .atlas-search {
+  border-color: #697e79;
+}
+.atlas-page .atlas-search-line input,
+.atlas-page .atlas-jump select {
+  border-color: #95aaa5;
+  background: #1d3036;
+}
+.atlas-page .atlas-search-line input::placeholder {
+  color: #b9cbc6;
+  opacity: 1;
+}
+.atlas-page .atlas-button {
+  border-color: #91a19c;
+  color: #fff1db;
+  background: #304447;
+}
+.atlas-page .atlas-district-button {
+  border-block-start: 2px solid var(--district, #e2c887);
+}
+.atlas-page .atlas-primary,
+.atlas-page .atlas-button[aria-pressed="true"] {
+  color: #1d292a;
+  border-color: #ffe2a1;
+  background: linear-gradient(150deg, #fff0ca, #e5b778);
+  box-shadow: inset 0 1px #fff6dd;
+}
+.atlas-page .atlas-button:not(:disabled):hover {
+  border-color: #ffe6b6;
+}
+.atlas-page .atlas-button:disabled {
+  opacity: .67;
+}
+.atlas-page .atlas-court {
+  border-color: #8a866d;
+  background: #273a40;
+  box-shadow: 0 13px 30px #0c151abb;
+}
+.atlas-page .atlas-court-head {
+  padding-block: 9px;
+  border-block-end: 1px solid #9e94787a;
+  background: linear-gradient(109deg, #394644, #2c3c40);
+  color: #ffe5b2;
+}
+.atlas-page .atlas-page-controls,
+.atlas-page .atlas-map-controls {
+  background: #2a3b40;
+}
+.atlas-page .atlas-map-controls {
+  border-color: #7c887a;
+}
+.atlas-page .atlas-focus {
+  border-color: #9c896a;
+  border-inline-start: 3px solid #d3ab6f;
+  background: linear-gradient(138deg, #354543, #26363b 69%);
+}
+.atlas-page .atlas-focus h2,
+.atlas-page .atlas-index h2,
+.atlas-page .atlas-resume h2 {
+  color: #fff3dc;
+}
+.atlas-page .atlas-record {
+  color: #c2efdd !important;
+}
+.atlas-page :focus-visible {
+  outline-color: var(--finish-focus);
+  outline-width: 2px;
+  outline-offset: 3px;
+}
+.atlas-page .atlas-room-no {
+  color: inherit;
+}
+
+@media (max-width: 740px) {
+  .campaign-hero {
+    border-radius: 13px;
+  }
+  .campaign-hero .hero-art::before {
+    left: 45%;
+    top: 10%;
+    width: clamp(172px, 48%, 340px);
+    height: 94%;
+  }
+  .campaign-hero::after {
+    background: linear-gradient(97deg, #142225 9%, #152325ee 39%, #182a2d5f 75%, #17272e6d);
+  }
+  .atlas-page .atlas-intro {
+    padding-block: 13px;
+  }
+  .atlas-page .atlas-intro::before {
+    left: 60%;
+    width: 47%;
+  }
+  .atlas-page .atlas-intro::after {
+    background: linear-gradient(97deg, #1c2c2e 17%, #202f31e5 55%, #1c2c3065);
+  }
+}
+@media (max-width: 460px) {
+  .campaign-hero .hero-body {
+    padding: 18px 17px 15px;
+  }
+  .campaign-hero .campaign-next-title {
+    margin-block: 5px 0;
+  }
+  .atlas-page .atlas-bar {
+    padding-block: 3px 8px;
+  }
+  .atlas-page .atlas-intro {
+    gap: 5px;
+    margin-block: 8px 10px;
+    padding: 10px 10px 11px;
+  }
+  .atlas-page .atlas-intro p:last-child {
+    font-size: .93rem;
+    line-height: 1.46;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-hero,
+  .campaign-hero .hero-art,
+  .campaign-hero .hero-art::before,
+  .campaign-hero .hero-art::after,
+  .atlas-page .atlas-intro,
+  .atlas-page .atlas-intro::before,
+  .atlas-page .atlas-intro::after {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .campaign-hero,
+  .campaign-hero .hero-tag,
+  .campaign-hero .hero-record,
+  .campaign-chapters .chapter-card,
+  .atlas-page .atlas-intro,
+  .atlas-page .atlas-bar,
+  .atlas-page .atlas-court,
+  .atlas-page .atlas-focus,
+  .atlas-page .atlas-chooser,
+  .atlas-page .atlas-resume {
+    color: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .campaign-hero .hero-art,
+  .campaign-hero::after,
+  .campaign-chapters .chapter-card::before,
+  .atlas-page .atlas-intro::before,
+  .atlas-page .atlas-intro::after {
+    display: none;
+  }
+  .campaign-hero .campaign-start,
+  .atlas-page .atlas-primary,
+  .atlas-page .atlas-button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -4px;
+    background: Canvas;
+    color: LinkText;
+    box-shadow: none;
+  }
+  .campaign-hero a:focus-visible,
+  .campaign-chapters a:focus-visible,
+  .atlas-page :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}
