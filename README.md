@@ -340,6 +340,10 @@ Choose **八小节动机修订台**. Develop and reprise an eight-bar motif, the
 
 Choose **同步校正舱**. Align two timebases, check independent midpoints, and hold delivery on a non-affine mismatch. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Lyric Prosody Stage
+
+Choose **唱词焦点排练场**. Map alternative lyric underlays onto an unchanged melody, then demonstrate transfer on an original new score. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

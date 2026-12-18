@@ -130,8 +130,8 @@
         {
           "id": "S02.text-underlay",
           "outcome": "固定旋律的唱词分组与语意焦点",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "lyric-prosody-stage",
           "acceptance": "在两套读法中更换实际音节边界和重心，维持原音高及起音；转入新歌词、旋律和速度。",
           "notEvidence": "原作文本合成示范，不判断实际发音、跨语言语音准确度、口音或实唱。"
         },

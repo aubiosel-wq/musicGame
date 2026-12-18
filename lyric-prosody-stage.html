@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171d28">
+  <title>唱词焦点排练场 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/lyric-prosody-stage.css">
+  <script type="module" src="/src/lyric-prosody-stage-game.js"></script>
+</head>
+<body class="lp-page">
+<a class="lp-skip" href="#lp-workbench">跳到音符编辑</a>
+<nav class="lp-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">3D 校园</a></nav>
+<main class="lp-main">
+  <header class="lp-header"><p class="lp-eyebrow">VOICE &amp; TEXT / THE UNDERLAY STAGE</p><h1>唱词焦点排练场</h1><p>词和旋律都不改，只移动音节进入的地方。听同一句话在两种剧情里，怎样把注意力移到不同词上。</p></header>
+  <div class="lp-grid">
+    <section class="lp-card lp-stage" aria-labelledby="lp-stage-title">
+      <div class="lp-heading"><h2 id="lp-stage-title">双层脚灯</h2><p id="lp-clock"></p></div>
+      <canvas id="lp-canvas" aria-hidden="true"></canvas>
+      <p id="lp-fallback" class="lp-note" hidden>立体舞台未启用。下方等效的原生音符按钮和试听均可使用。</p>
+      <p class="lp-note">从远排左端读到近排右端。拨动足灯切换“新音节”或“延续上一个音节”；第 1 音已锁为新音节。音位上的数字是旋律顺序，不是拍号。</p>
+      <div class="lp-actions" aria-label="试听">
+        <button type="button" id="lp-tune">听固定旋律</button><button type="button" id="lp-hear-a" disabled>听我的 A</button><button type="button" id="lp-hear-b" disabled>听我的 B</button>
+        <button type="button" id="lp-example">听导练 A</button><button type="button" id="lp-stop" disabled>停止声音</button>
+      </div>
+      <p id="lp-audio" role="status">未播放。声音是示意用合成音，听不见真实歌词。</p>
+    </section>
+    <section class="lp-card lp-brief" aria-labelledby="lp-case">
+      <p id="lp-mode" class="lp-eyebrow"></p><h2 id="lp-case">排练委托</h2>
+      <div class="lp-actions" aria-label="委托切换"><button type="button" id="lp-guide" aria-pressed="true">蓝灯导练</button><button type="button" id="lp-transfer" aria-pressed="false">雷声独立委托</button></div>
+      <blockquote id="lp-text" lang="en"></blockquote>
+      <div class="lp-context" id="lp-contexts"></div>
+      <details id="lp-coach"><summary>导练：先看这一条示例</summary>
+        <p>导练 A 可从第 1、4、5、6、7、10、11 音开启新音节。“Blue”因此占第 1–3 音；同一个音节跨多个音叫一字多音。示例只示范 A，不写进你的手稿，也不是唯一解。</p>
+      </details>
+    </section>
+  </div>
+  <section class="lp-card" id="lp-workbench" tabindex="-1" aria-labelledby="lp-edit-title">
+    <div class="lp-heading"><h2 id="lp-edit-title">移动音节边界</h2><p id="lp-count"></p></div>
+    <div class="lp-actions" aria-label="编辑稿切换"><button type="button" id="lp-edit-a" aria-pressed="true">编辑 A</button><button type="button" id="lp-edit-b" aria-pressed="false">编辑 B</button></div>
+    <p id="lp-active-context"></p>
+    <div class="lp-notes" id="lp-notes" aria-label="顺次排列的固定旋律音符"></div>
+    <p id="lp-underlay" class="lp-underlay"></p>
+    <div class="lp-actions"><button type="button" id="lp-check" class="lp-primary">核对当前稿</button><button type="button" id="lp-clear">清空当前稿</button></div>
+    <p id="lp-result" role="status"></p><ul id="lp-checks"></ul>
+    <p id="lp-receipt" class="lp-receipt"></p>
+  </section>
+  <section class="lp-card lp-scope" aria-label="工单规则与资料">
+    <h2>这张工单怎样核对</h2>
+    <ol>
+      <li>音节顺序固定；每个音节分到连续的 1–3 个旋律音。一个音节跨多个不同音高时，保持同一个音节，不另起一个新音节。</li>
+      <li>这两句设定中，多音节词的首音节不能比后一音节短。</li>
+      <li>焦点取当前剧情里的对照词。它的标定音节至少占两个音，时值不短于本句其他音节，并比另一读法的对照音节至少长两个八分单位（一拍）。两份手稿可以有多种写法。</li>
+    </ol>
+    <p>这些是本练习用的可核对约束，不是英语发音、唱法或配词通则。原创词句与旋律；示意音是按真实时间排程的合成音，非人声、不评口音或实唱。同一旋律原有音高、拍点和书面时值不被改写。</p>
+    <p>真实学生作品需要带词谱、两种语境的独立试唱或导师示唱对照，并由导师/听者判断文本清晰度和表达。软件记录不能替代该证据。</p>
+    <p>资料：<a href="https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/q-s/sentence-stress">British Council · Sentence stress</a>；<a href="https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/extend/">W3C MusicXML · 延长线</a>；<a href="https://online.berklee.edu/courses/lyric-writing-writing-lyrics-to-music">Berklee OSONG-222 · 本科相关课背景</a>。</p>
+  </section>
+</main>
+</body>
+</html>
