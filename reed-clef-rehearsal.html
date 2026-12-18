@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1c24"><title>三簧分谱校台 · Overtone</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/reed-clef-rehearsal.css">
+<script type="module" src="./src/reed-clef-rehearsal-game.js"></script>
+</head><body>
+<a class="rc-skip" href="#rc-edit">跳到分谱编辑</a>
+<header class="rc-top"><a href="./index.html">← Overtone 音乐学院</a><span>总谱研读 / 木管三重奏</span></header>
+<main>
+<header class="rc-intro">
+<div class="rc-label"><span>REED PARTS AT FIRST READ</span><b>WOODWIND COPY SHOP</b></div>
+<h1>三簧分谱校台</h1>
+<p>总谱里的三条线已经排好。把演奏员的谱校对到同一套实音；大管走到高处要重新选谱号，但谱号变了不等于音乐应该变。</p>
+<div class="rc-actions" role="group" aria-label="工单"><button type="button" id="rc-guide" aria-pressed="true">01 · 入场校稿</button><button type="button" id="rc-transfer" aria-pressed="false">02 · 换主线与拍号</button></div>
+</header>
+<section class="rc-panel">
+<div class="rc-label">指挥总谱 / LOCKED CONCERT SCORE</div><h2 id="rc-title"></h2>
+<p id="rc-brief"></p>
+<ul class="rc-rules">
+<li>三件乐器的编制、实音、起音、时值和速度已锁定。谱面只是书写方式，不是改编授权。</li>
+<li>双簧管和大管按实音记。B♭ 单簧管写得比实音高一个大二度，不是高一个八度。</li>
+<li>这个抄谱委托要求大管从低音谱号开始，只能在小节线换号，全曲最多一次；每个大管音最多一条加线。这是本关的可读性约束，不是所有大管谱的规则。</li>
+</ul>
+<p class="rc-note" id="rc-coach">导练例：同一个实音 C4，在低音谱号是上方第 1 加线；换到次中音谱号后，它是第 4 线。只换谱号而不移动旧音头，会改掉实际音高。</p>
+<div id="rc-score"></div>
+</section>
+<div class="rc-desk">
+<section class="rc-panel" aria-labelledby="rc-stage-title">
+<div class="rc-label">3D 校样板 / MARKUP DESK</div><h2 id="rc-stage-title">移的是谱面音头，不是合奏的旋律</h2>
+<div class="rc-actions" role="group" aria-label="编辑乐器">
+<button type="button" id="rc-oboe" aria-pressed="false">双簧管</button><button type="button" id="rc-clarinet" aria-pressed="false">B♭ 单簧管</button><button type="button" id="rc-bassoon" aria-pressed="true">大管</button>
+</div>
+<div class="rc-nav"><button id="rc-prev" type="button">← 小节</button><span id="rc-bar"></span><button id="rc-next" type="button">小节 →</button></div>
+<canvas id="rc-canvas" aria-hidden="true"></canvas>
+<p id="rc-fallback" class="rc-note" hidden>三维校样板不可用。右侧原生线间选择、总谱和独听可完成全部编辑。</p>
+<p>点校样板的列选择节拍，向上或向下拖音头即写入该线或间。屏幕上的乐器按钮和原生选择同样有效。具体写法和发声可在编辑器里分开读。</p>
+</section>
+<section class="rc-panel" id="rc-edit" tabindex="-1" aria-labelledby="rc-edit-title">
+<div class="rc-label">抄谱工位 / EDIT THE PART</div><h2 id="rc-edit-title">写同一实音的正确位置</h2>
+<p id="rc-target"></p>
+<div class="rc-fields">
+<label for="rc-cell">小节与拍</label><select id="rc-cell"></select>
+<label for="rc-clef">这小节的分谱谱号</label><select id="rc-clef"></select>
+<label for="rc-step">分谱线间</label><select id="rc-step"></select>
+<label for="rc-acc">该音有效升降</label>
+<select id="rc-acc"><option value="-2">重降</option><option value="-1">降</option><option value="0">自然</option><option value="1">升</option><option value="2">重升</option></select>
+</div>
+<p id="rc-clef-tip"></p>
+<p id="rc-current" class="rc-note"></p>
+<p>升降位置代表每个音的最终修饰，不从调号或前音继承。练习不考临时记号该不该重复。</p>
+<div class="rc-actions">
+<button id="rc-check" type="button" class="rc-main-btn">分别核对实音 / 记法 / 可读性</button>
+<button id="rc-reset" type="button">还原收到的分谱</button>
+</div>
+<p id="rc-result" role="status"></p><ul id="rc-errors"></ul>
+<details><summary>文字版：当前编辑乐器的全部分谱</summary><ul id="rc-parts"></ul></details>
+</section></div>
+<section class="rc-panel" aria-labelledby="rc-monitor">
+<div class="rc-label">三轨监听 / SAME CLOCK</div><h2 id="rc-monitor">逐轨定位，再回到合奏</h2>
+<label for="rc-stem">监听编制</label>
+<select id="rc-stem"><option value="all">三重奏</option><option value="oboe">双簧管独听</option><option value="clarinet">B♭ 单簧管独听</option><option value="bassoon">大管独听</option></select>
+<div class="rc-actions rc-play">
+<button type="button" id="rc-reference">指挥总谱</button><button type="button" id="rc-incoming">收到的 A</button><button type="button" id="rc-draft" class="rc-main-btn">当前 B</button><button type="button" id="rc-ab">A → B 对照</button>
+</div>
+<p id="rc-audio" role="status">未播放。收录范围有限；超出示例窗口的草稿音不会被偷偷改成另一个音。</p>
+<p>如果两个大管谱面一个加线较多、一个选了合适的谱号，但音头重写正确，两者本应听起来一模一样。能听对不自动证明谱易读；无法试听时仍可核对记谱。</p>
+</section>
+<footer><h2>真实乐器依据与模拟边界</h2>
+<p><a href="https://www.vsl.co.at/academy/woodwinds/oboe">VSL Academy：双簧管记谱</a>及<a href="https://www.vsl.co.at/academy/woodwinds/bassoon">大管的低音与次中音谱号</a>，<a href="https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html">Yamaha：B♭ 单簧管的实际发声</a>。这三件乐器是同属木管的双簧管、大管（双簧）和单簧管（单簧）。</p>
+<p>两段谱与音色均为原创示意。合成器可播窗口小于真实乐器可能音域，没有真实演奏者、管乐录音或麦克风，不测力度平衡、指法、口型或器乐水平。</p></footer>
+</main>
+<div id="rc-transport" class="rc-transport" hidden><span aria-hidden="true">● STEM MONITOR</span><button id="rc-stop" type="button" aria-label="停止播放，Escape">停止播放</button></div>
+</body></html>

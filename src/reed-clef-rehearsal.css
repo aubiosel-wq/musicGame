@@ -1,0 +1,40 @@
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.58;--ink:#fbf4e8;--muted:#cdd1d5;--mint:#a6eddb;--line:#667f89;--tan:#f5c79d;color:var(--ink);background:#101822}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 77% 0,#344649,#192633 47%,#0e1720 84%);min-height:100vh}
+main,.rc-top{width:min(1160px,calc(100% - 30px));margin-inline:auto}main{padding-bottom:6rem}
+a{color:var(--mint);text-underline-offset:.18em;overflow-wrap:anywhere}
+.rc-top{padding:.86rem 0;border-bottom:1px solid #677783;display:flex;justify-content:space-between;gap:.7rem;color:var(--muted);font-size:.83rem}
+.rc-intro,.rc-panel{min-width:0;border:1px solid var(--line);border-radius:16px;margin-top:1rem;padding:clamp(.74rem,2.45vw,1.35rem);background:linear-gradient(146deg,#1c2d39,#131e2a)}
+.rc-intro{background:linear-gradient(114deg,#243542,#2c4144 60%,#494534);padding:clamp(1rem,4.5vw,2.3rem);box-shadow:0 17px 40px #101921aa}
+.rc-intro h1{font-size:clamp(2rem,6.3vw,3.9rem);line-height:1.1;letter-spacing:.055em;margin:.34em 0 .27em;text-wrap:balance}
+.rc-intro p{max-width:42em}.rc-panel p,footer{color:var(--muted)}
+.rc-label{display:flex;align-items:center;flex-wrap:wrap;gap:.54rem;color:var(--mint);font:650 .76rem/1.5 ui-monospace,monospace;letter-spacing:.07em}
+.rc-label b{color:var(--tan);border:1px solid #ac8f76;padding:.13rem .35rem;border-radius:5px}
+.rc-panel h2,footer h2{font-size:1.3rem;margin:.24rem 0 .6rem}
+.rc-desk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1rem;align-items:start}
+.rc-actions,.rc-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.rc-nav{justify-content:space-between;margin:.55rem 0}.rc-nav span{font-size:.86rem}
+button,select{max-width:100%;font:inherit;color:var(--ink);border:1px solid #748999;border-radius:8px;background:#293e4b;padding:.45rem .68rem;min-height:42px}
+button{font-weight:660;cursor:pointer}button:hover:not(:disabled){background:#365460}button:disabled,select:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],button.rc-main-btn{background:var(--mint);border-color:var(--mint);color:#16312f}
+button[aria-pressed=true]:hover:not(:disabled),button.rc-main-btn:hover:not(:disabled){background:#c2ffeb}
+canvas{display:block;width:100%;height:clamp(344px,88vw,488px);border-radius:10px;background:#101e28;touch-action:none}
+.rc-fields{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,18rem);align-items:center;gap:.5rem .64rem}
+.rc-note{padding:.5rem .62rem;border-left:3px solid #e3b883;background:#352f31;color:#ffdfb9!important}
+.rc-rules,#rc-parts,#rc-errors{padding-left:1.4rem}
+.rc-play{margin-top:.65rem}
+#rc-result,#rc-audio{min-height:1.5em;margin:.67rem 0}
+#rc-result[data-pass=true]{color:#b0f1d6;font-weight:700}#rc-result[data-pass=false]{color:#ffd2b1}
+#rc-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.54rem}
+#rc-score>div{min-width:0;background:#263845;border-radius:8px;padding:.47rem .6rem}
+#rc-score h3{font-size:.96rem;margin:.25rem 0;color:#ebd7b7}
+#rc-score ol{margin:.3rem 0;padding-left:1.35rem;font-variant-numeric:tabular-nums}
+.rc-panel details{background:#273642;border-radius:8px;padding:.38rem .62rem;margin-top:.48rem}
+.rc-panel summary{cursor:pointer;color:var(--mint);padding:.26rem 0}
+footer{font-size:.91rem;margin-top:1.4rem}
+:focus-visible{outline:3px solid #ffc38b;outline-offset:3px}
+.rc-skip{position:fixed;z-index:9;top:8px;left:8px;padding:.53rem .63rem;background:#263e4c;transform:translateY(-135%)}
+.rc-skip:focus{transform:none}
+.rc-transport{position:fixed;z-index:6;inset:auto max(8px,calc((100vw - 1160px)/2)) max(8px,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;gap:.52rem;background:#332a2b;border:1px solid var(--tan);border-radius:10px;box-shadow:0 8px 34px #000a;padding:.49rem}
+.rc-transport button{background:var(--tan);color:#292321}.rc-transport span{color:var(--tan);font:.7rem ui-monospace,monospace}
+@media(max-width:760px){.rc-desk{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:500px){main,.rc-top{width:calc(100% - 20px)}.rc-top{font-size:.72rem}#rc-score{grid-template-columns:minmax(0,1fr)}.rc-fields{grid-template-columns:minmax(0,1fr);justify-items:start}.rc-transport span{display:none}}
