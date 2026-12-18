@@ -25,28 +25,44 @@ export function mountRelay(canvas,fallback,{select,change}){
     drawShape(ctx,[lows[0],lows[1],tops[1],tops[0]],colors[1]);drawShape(ctx,[lows[1],lows[2],tops[2],tops[1]],colors[2]);drawShape(ctx,tops,colors[0]);
   }
   function room(ctx){
-    const gr=ctx.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#102330');gr.addColorStop(.49,'#2e6066');gr.addColorStop(1,'#263f53');ctx.fillStyle=gr;ctx.fillRect(0,0,w,h);
-    for(let i=0;i<125;i++){ctx.fillStyle=i%5===0?'#f1ddae7e':'#afd2df49';ctx.fillRect(w*rand(i+3),h*.49*rand(i+144),.9,1);}
-    drawShape(ctx,[[-16,-.1,-10],[16,-.1,-10],[16,-.1,8],[-16,-.1,8]],'#284b58');
-    for(let i=-15;i<=15;i+=.77)drawShape(ctx,[[i,-.09,-8],[i,-.09,8]],'#6892984e',.71);
-    for(let z=-8;z<8;z+=.65)drawShape(ctx,[[-14,-.09,z],[14,-.09,z]],'#6892984e',.71);
+    const gr=ctx.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#14222d');gr.addColorStop(.49,'#2b4a53');gr.addColorStop(1,'#233845');ctx.fillStyle=gr;ctx.fillRect(0,0,w,h);
+    for(let i=0;i<125;i++){ctx.fillStyle=i%5===0?'#ead5ab49':'#adc5ca2f';ctx.fillRect(w*rand(i+3),h*.49*rand(i+144),.9,1);}
+    // Quiet stone surrounds the instrument rather than sharing its brightly lit top.
+    const [floorX,floorY]=p([0,-.10,-8]),[backX,backY]=p([0,-.10,7]);
+    const stone=ctx.createLinearGradient(floorX,floorY,backX,backY);
+    stone.addColorStop(0,'#213744');stone.addColorStop(.46,'#304955');stone.addColorStop(1,'#21353c');
+    drawShape(ctx,[[-16,-.1,-10],[16,-.1,-10],[16,-.1,8],[-16,-.1,8]],stone);
+    for(let i=-15;i<=15;i+=.77)drawShape(ctx,[[i,-.09,-8],[i,-.09,8]],'#8babaa36',.71);
+    for(let z=-8;z<8;z+=.65)drawShape(ctx,[[-14,-.09,z],[14,-.09,z]],'#8babaa36',.71);
     for(const xx of [-5.91,5.91]){
-      cube(ctx,xx,0,2.89,.23,4.10,.25,['#9cafaa','#486879','#4b5b73']);
-      cube(ctx,xx,0,-2.40,.17,3.26,.24,['#9cafaa','#486879','#4b5b73']);
-      drawShape(ctx,[[xx,4.03,2.84],[xx,3.22,-2.40]],'#f0cb9c',1.7);
-      drawShape(ctx,[[xx,.16,2.61],[xx,3.84,2.61]],'#e9cf9b',1.3);
+      cube(ctx,xx,0,2.89,.23,4.10,.25,['#b4a590','#4e6165','#3c4b55']);
+      cube(ctx,xx,0,-2.40,.17,3.26,.24,['#b4a590','#4e6165','#3c4b55']);
+      drawShape(ctx,[[xx,4.03,2.84],[xx,3.22,-2.40]],'#cfac80',1.55);
+      drawShape(ctx,[[xx,.16,2.61],[xx,3.84,2.61]],'#d2ba91',1.3);
     }
     const arch=Array.from({length:33},(_,i)=>[-5.91+i*11.82/32,4.18-Math.sin(i/32*Math.PI)*.99,2.89]);
-    drawShape(ctx,arch,'#cfb79c',1.32);
+    drawShape(ctx,arch,'#c8aa85',1.32);
+    // Cache one contact plane for each housing; marks, hit positions and moving
+    // lines intentionally continue to use their existing geometry.
+    for(const {z} of rows){
+      drawShape(ctx,[[-5.85,.012,z-.79],[5.88,.012,z-.79],[5.66,.012,z+.79],[-5.70,.012,z+.79]],'#14242db1');
+    }
+    const decks=[['#50616a','#2e424e','#213540','#1e2f3b'],
+      ['#47636a','#2a444c','#203943','#1d303a'],['#525b72','#363f58','#27354b','#1f2d3d']];
     for(const [i,{y,z,c}] of rows.entries()){
-      cube(ctx,0,.05,z,5.63,y*.57,.68,['#597b82','#3a5868','#456272']);
-      cube(ctx,-5.24,y*.58,z,.22,.51,.25,['#7fb0ae','#58717d','#496478']);
-      cube(ctx,5.24,y*.58,z,.22,.51,.25,['#7fb0ae','#58717d','#496478']);
-      drawShape(ctx,[[-5.36,y*.57,z-.68],[5.36,y*.57,z-.68]],c+'99',.92);
-      for(let j=0;j<6;j++)drawShape(ctx,[[x(j),y*.58,z-.39],[x(j),y*.58,z+.39]],'#a3c2c24c',.73);
+      const [lit,recess,nose,side]=decks[i],a=p([-1.0,y*.57,z-.7]),b=p([1.7,y*.57,z+.62]);
+      const enamel=ctx.createLinearGradient(...a,...b);
+      enamel.addColorStop(0,recess);enamel.addColorStop(.58,lit);enamel.addColorStop(1,recess);
+      cube(ctx,0,.05,z,5.63,y*.57,.68,[enamel,nose,side]);
+      drawShape(ctx,[[-5.57,y*.39,z-.682],[5.57,y*.39,z-.682]],'#0d222b95',1);
+      cube(ctx,-5.24,y*.58,z,.22,.51,.25,['#8ca39e','#515f66','#3c515d']);
+      cube(ctx,5.24,y*.58,z,.22,.51,.25,['#8ca39e','#515f66','#3c515d']);
+      drawShape(ctx,[[-5.36,y*.57,z-.68],[5.36,y*.57,z-.68]],c+'a8',.92);
+      for(let j=0;j<6;j++)drawShape(ctx,[[x(j),y*.58,z-.39],[x(j),y*.58,z+.39]],'#a3c2c238',.73);
       for(let j=0;j<5;j++){
         const xx=x(j)+1.02;
-        cube(ctx,xx,y*.57,z-.56,.58,.096,.24,['#70929a','#4c6b7b','#4d6e81']);
+        cube(ctx,xx,y*.57,z-.56,.58,.096,.24,['#304751','#233844','#1e3040']);
+        drawShape(ctx,[[xx-.52,y*.57+.098,z-.80],[xx+.52,y*.57+.098,z-.80]],'#a4bdbe89',.82);
       }
     }
   }
