@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201d2f"><meta name="description" content="编写音乐状态的量化、优先级与一次性短句条件，在两条原创游戏路线验证真实合成声音。">
+<title>分歧配乐调度台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/branch-score-studio.css">
+<script type="module" src="./src/branch-score-studio-game.js"></script>
+</head>
+<body class="bs-page"><a class="bs-skip" href="#bs-main">跳到分歧配乐调度台</a>
+<header class="bs-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>INTERACTIVE SCORE / S06</span></header>
+<main class="bs-main" id="bs-main">
+<header class="bs-hero"><p class="bs-kicker">THE SWITCHYARD / 音乐状态岔道</p><h1>分歧配乐调度台</h1>
+<p>同一套配乐规则要经得起两条不同路线。把进入、撤回与警报短句写成规则，再进场听结果。音乐拍点不随门开关重启。</p></header>
+<div class="bs-layout">
+<section class="bs-stage" aria-labelledby="bs-stage-title">
+<header class="bs-bar"><h2 id="bs-stage-title">轨道中庭</h2><span>120 BPM · 4/4 · 8 刻 / 拍</span></header>
+<canvas id="bs-scene" aria-hidden="true"></canvas><p id="bs-fallback" hidden class="bs-small">画布不可用。下方路线按钮和文本状态提供同样的实验。</p>
+<div class="bs-stage-controls"><p class="bs-small">中央两块调度板可改优先级和次数；两端为路线入口。键盘或触屏也能用下方按钮和规则表。</p><div class="bs-actions" role="group" aria-label="选择要实走的原始路线">
+<button type="button" data-walk="a">走路线 A · 哨桥</button><button type="button" data-walk="b">走路线 B · 旁路</button><button id="bs-stop" type="button">停止</button>
+</div><p id="bs-run" class="bs-small" data-state="idle" role="status">等待进场。</p><p id="bs-clock" class="bs-clock" aria-live="off"></p>
+<ol id="bs-log" class="bs-log" aria-label="本次经过的音乐事件"></ol></div>
+</section>
+<section class="bs-editor" aria-labelledby="bs-policy-title">
+<p class="bs-kicker">RULE AUTHORING / 编排行为</p><h2 id="bs-policy-title">给事件定下规则</h2>
+<p class="bs-small">巡视与警戒选择靠前的拍边，解除警戒等到下一完整小节；两者同刻争用时，较新的巡视不该压掉警报。确认音用 C5→E♭5，每次生效警报只响一次，铃和簧都接受。</p>
+<form id="bs-policy"><fieldset id="bs-fields"><legend>当前版本</legend>
+<div class="bs-grid">
+<label>巡视交接<select id="bs-watch" data-policy="watch"><option value="beat">下一拍</option><option value="bar">下一小节</option></select></label>
+<label>警戒交接<select id="bs-alarm" data-policy="alarm"><option value="beat">下一拍</option><option value="bar">下一小节</option></select></label>
+<label>解除警戒<select id="bs-release" data-policy="release"><option value="beat">下一拍</option><option value="bar">下一小节</option></select></label>
+<label>同刻竞争<select id="bs-priority" data-policy="priority"><option value="latest">较新请求先行</option><option value="safety">警戒优先</option></select></label>
+<label>确认音触发<select id="bs-repeat" data-policy="repeat"><option value="each">每次确认（同拍只一次）</option><option value="once">每次遭遇只触发一次</option></select></label>
+<label>确认音短句<select id="bs-cue" data-policy="cue"></select></label>
+</div></fieldset></form>
+<p class="bs-small">输入恰好落在拍边仍等待下一拍；撤回尚未播放的警报不算一次音乐解除。换规则会清空旧试听。</p>
+<div id="bs-receipts" class="bs-receipts"></div>
+<button id="bs-check" class="bs-primary" type="button" disabled>核验两条路线</button>
+<p id="bs-grade" data-state="ready" role="status"></p>
+</section>
+</div>
+<div class="bs-notes">
+<details><summary>怎样读事件钟和证据</summary>
+<p>每拍 8 刻，每小节 32 刻。刻 0 是起拍。两条路线通过同一个调度模型生成实际声部；原来的旋律拍位不会从头播放，真要进的是下一全局拍位。撤回可丢弃尚未响的请求；已响的状态在条件允许时才安排音乐解除；新的遭遇会作废旧的解除。</p>
+<p>两条路线的输入刻度由关卡固定，用来重放同一组教学情境，不测你的点击反应时间。进入路线是用户操作，房间不是开放式实时音频编辑器。停止或离开立即撤销剩余声音。文字记录是作品的调度证据，不是声卡物理输出的采样报告。</p></details>
+<details><summary>课程背景与范围</summary><p><a href="https://college.berklee.edu/scoring-interactive-media" rel="noopener noreferrer">Berklee GAIM-371</a> 是交互配乐的广义背景；<a href="https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-game-and-interactive-media-scoring" rel="noopener noreferrer">该校 B.M. 的公开学习目标</a> 包含分支、叠层与转场。本关仅示范原创合成乐句、固定路线和浏览器时钟，不代表任何商业音频中间件、交付流程、作品资格或课程学分。没有音乐下载、不访问设备输入或网络上传。</p></details>
+</div>
+</main><noscript>此处需要 JavaScript 生成本地配乐与分支证据。</noscript></body></html>

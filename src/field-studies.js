@@ -102,6 +102,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'kangen-winds', file: 'kangen-winds.html', title: '雅乐管絃 · 三管入声', icon: 'ear', area: 'culture' }),
   Object.freeze({ id: 's06-production-handoff', file: 's06-production-handoff.html', title: '锁画交班台', icon: 'studio' }),
   Object.freeze({ id: 'noh-phrase-weave', file: 'noh-phrase-weave.html', title: '能乐节律试演', icon: 'ear', area: 'culture' }),
+  Object.freeze({ id: 'branch-score-studio', file: 'branch-score-studio.html', title: '分歧配乐调度台', icon: 'route' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
