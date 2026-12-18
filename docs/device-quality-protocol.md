@@ -40,3 +40,18 @@ Each input starts a 650 ms **in-page** animation-frame observation window. The r
 - Scheduled oscillator/rAF counts describe instrumented JavaScript calls, not audible output, power draw, native memory, or every subsystem. No physical backgrounding capability is inferred from the browser. The fixture creates no learner data and captures no imported/local values.
 - Release identity hashes a sorted manifest of recognized public flat root HTML, styles, scripts and asset paths, content SHA-256 values, and byte lengths. Files are served from that pinned in-memory snapshot. It does not read unrecognized filenames, nested asset/source directories, symlinks in the public build, private data, or browser/OS identifiers beyond browser version, OS/arch and kernel release.
 - Fresh nonpersistent contexts, no-store server responses, Playwright routing, and service-worker blocking define the cold sample; these do not cool OS/disk caches or restart the browser process each time. Counts include the document, scripts, fonts, images and worker/asset requests seen by the fixture server in each sampling phase. Byte counts are uncompressed response body sizes issued by that server, not Vercel transfer sizes. The fixture blocks off-origin or non-GET HTTP requests without sending them, denies media-device access, and blocks WebSocket requests when supported by the Playwright version. The local receiver is only used after performance trials, outside the release identity and entry resource counts.
+
+## 可选：Mac 已安装 Chrome 的无依赖烟测
+
+本工具仅在有本地 Chrome 的 Mac 上用。它不会访问原浏览器配置或打开可见窗口，不需要驱动、Playwright 或安装依赖。先确认要检查的 Git 提交，从该提交导出到运行专用目录，然后把脚本复制到同一私有临时环境内：
+
+```sh
+temp="$(mktemp -d /private/tmp/overtone-qa.XXXXXXXX)"
+pin="$(git rev-parse HEAD)"
+mkdir "$temp/source"
+git archive "$pin" | tar -xf - -C "$temp/source"
+cp qa/academy-mac-cdp.mjs "$temp/"
+node "$temp/academy-mac-cdp.mjs" "$temp/source" "$pin"
+```
+
+Git 提交号由操作者核准；脚本在同一轮读两遍公开构建文件并固定快照哈希；仅通过本机 loopback 浏览，保存测试生成的 JSON/PNG，清理临时浏览器配置。它检查实际 Academy → Atlas 打开、投影点击、原生键盘、房间打开后恢复，以及有条件时登台入口。320×568 和 390×650 仍是仿真窗口、不是手机。未获得真人数据，不测 Safari、蓝牙时延或学习成效。
