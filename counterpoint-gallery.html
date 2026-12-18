@@ -9,6 +9,8 @@
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/counterpoint-gallery.css">
 <script type="module" src="./src/counterpoint-gallery-game.js"></script>
+<link rel="stylesheet" href="./src/counterpoint-path.css">
+<script type="module" src="./src/counterpoint-path.js"></script>
 </head>
 <body class="cp-page">
 <a class="cp-skip" href="#cp-main">跳到乐谱工作台</a>
@@ -19,6 +21,11 @@
     <h1>对位光廊</h1>
     <p>在固定低声部上架起一条新旋律。连接强拍之间的稳定支点，让弱拍的不协和在前进中解决。</p>
   </header>
+  <details class="cp-route" data-counterpoint-path="counterpoint-gallery">
+  <summary>对位建议路线 · 任选起点</summary>
+  <p>建议次序，不设通关门槛。进入其他房间不会提交习作或解锁关卡。</p>
+  <div data-path-content>读取学院当前已开放的练习…</div>
+  </details>
   <nav class="cp-modes" aria-label="写作阶段">
     <button type="button" data-mode="practice" aria-pressed="true"><b>01</b> 展廊修复</button>
     <button type="button" data-mode="transfer" id="cp-transfer" aria-pressed="false" disabled><b>02</b> 独立写作</button>

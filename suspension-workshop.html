@@ -1,7 +1,14 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202d42"><title>延留音对位工坊 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/suspension-workshop.css"><script type="module" src="/src/suspension-workshop-game.js"></script></head>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202d42"><title>延留音对位工坊 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/suspension-workshop.css"><script type="module" src="/src/suspension-workshop-game.js"></script><link rel="stylesheet" href="./src/counterpoint-path.css">
+<script type="module" src="./src/counterpoint-path.js"></script>
+</head>
 <body class="su-page"><a class="su-skip" href="#su-desk">跳到上声部编辑台</a><header class="su-top"><a href="/">← Overtone Music Academy</a><span>SPECIALIST PILOT / 70</span></header>
 <main class="su-main"><header class="su-hero"><span>S03 作曲专项试点 · 第四类对位局部练习</span><h1>延留音对位工坊</h1><p>低声部换音时，上声部可以不重新起音。把同一音延过小节线，在强拍形成不协和，再在原低音上向下级进解决。</p></header>
+<details class="cp-route" data-counterpoint-path="suspension-workshop">
+<summary>对位建议路线 · 任选起点</summary>
+<p>建议次序，不设通关门槛。进入其他房间不会提交习作或解锁关卡。</p>
+<div data-path-content>读取学院当前已开放的练习…</div>
+</details>
 <div class="su-layout"><section class="su-stage" aria-labelledby="su-stage-title"><h2 id="su-stage-title">三塔声部桥</h2><canvas id="su-canvas" aria-hidden="true"></canvas><p class="su-note" id="su-fallback" hidden>无法绘制三塔声部桥；右方原生音高选单和延音线开关具备同样功能。</p><p class="su-note">点击每塔灯位可指定音高，再点该灯可移除。首两塔间的桥面按钮是延音线开关，不是让两音分别变响。</p>
 <div class="su-actions"><button id="su-bass">只听定旋律</button><button id="su-draft" class="su-primary">演奏我的上声部＋定旋律</button><button id="su-tied" disabled>同音比较：延音</button><button id="su-attack" disabled>同音比较：重奏</button><button id="su-stop" disabled>停止</button><label><input type="checkbox" id="su-mute"> 静音</label></div>
 <p id="su-audio" class="su-live" role="status"></p></section>

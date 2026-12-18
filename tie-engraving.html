@@ -2,11 +2,18 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#283447"><title>延音制谱台 · Overtone Music Academy</title>
 <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/src/tie-engraving.css"><script type="module" src="/src/tie-engraving-game.js"></script></head>
+<link rel="stylesheet" href="/src/tie-engraving.css"><script type="module" src="/src/tie-engraving-game.js"></script><link rel="stylesheet" href="./src/counterpoint-path.css">
+<script type="module" src="./src/counterpoint-path.js"></script>
+</head>
 <body class="te"><a class="te-skip" href="#te-controls">跳过台架</a>
 <header><a href="/learning-atlas.html">← 学院图谱</a><span>OVERTONE · THE ENGRAVING LOOM</span></header>
 <main><section class="te-intro"><p class="te-kicker">SUSTAIN · ENGRAVING</p><h1>延音制谱台</h1>
 <p>相同的声音不一定是合适的谱面。把一段不重起的长音写成读者能看清拍组的符号，只有跨接的同音才不再起音。</p></section>
+<details class="cp-route" data-counterpoint-path="tie-engraving">
+<summary>对位建议路线 · 任选起点</summary>
+<p>建议次序，不设通关门槛。进入其他房间不会提交习作或解锁关卡。</p>
+<div data-path-content>读取学院当前已开放的练习…</div>
+</details>
 <div class="te-layout"><section class="te-panel" aria-labelledby="te-title"><h2 id="te-title"></h2><p id="te-dispatch"></p>
 <canvas id="te-canvas" aria-hidden="true"></canvas><p id="te-fallback" hidden>无法绘制空间制谱台；下面可直接编辑各格并查看谱面。</p>
 <div id="te-score" aria-label="你的记谱谱面"></div>

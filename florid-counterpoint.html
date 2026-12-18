@@ -5,6 +5,8 @@
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/florid-counterpoint.css">
 <script type="module" src="./src/florid-counterpoint-game.js"></script>
+<link rel="stylesheet" href="./src/counterpoint-path.css">
+<script type="module" src="./src/counterpoint-path.js"></script>
 </head><body>
 <a class="fc-skip" href="#fc-editor">跳到原生上声部编辑</a>
 <header class="fc-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
@@ -18,6 +20,11 @@
 <button id="fc-transfer" type="button" aria-pressed="false">独立换例</button>
 </div>
 </header>
+<details class="cp-route" data-counterpoint-path="florid-counterpoint">
+<summary>对位建议路线 · 任选起点</summary>
+<p>建议次序，不设通关门槛。进入其他房间不会提交习作或解锁关卡。</p>
+<div data-path-content>读取学院当前已开放的练习…</div>
+</details>
 <div class="fc-deck">
 <section id="fc-stage" class="fc-card fc-stage" tabindex="-1" aria-labelledby="fc-title">
 <div class="fc-stage-head"><div><p class="fc-kicker">HOLD / REATTACK / MARK</p><h2 id="fc-title">跨过小节线的两条声部</h2></div><p id="fc-location">等待装入织架</p></div>
