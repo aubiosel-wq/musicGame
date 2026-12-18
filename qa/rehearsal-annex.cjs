@@ -4,7 +4,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const allowed=new Set(['rehearsal-annex.html','choir-tuning-loft.html','index.html','assets/overtone.svg',
  ...['model.js','scene.js','game.js','audio.js'].map(s=>'src/choir-tuning-loft-'+s),
- 'src/choir-tuning-loft.css','src/rehearsal-annex.css',
+ 'src/choir-tuning-loft.css','src/rehearsal-annex.css','reed-breath-bridge.html','src/reed-breath-bridge.css',
+ ...['model.js','scene.js','game.js','audio.js'].map(s=>'src/reed-breath-bridge-'+s),
  ...['model','scene','game'].map(s=>'src/rehearsal-annex-'+s+'.js')]);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 const eq=(x,y,tol=.001)=>assert.ok(Math.abs(x-y)<=tol,[x,y]);
@@ -264,6 +265,168 @@ async function native(b,origin){
  assert.equal(await p.evaluate(()=>localStorage.getItem('overtone-academy-v1')),'{"muted":true,"fixture":1}');
  safety(q);await p.close();return {sameNativeGraph:true,initialGlobalMute:true,mutedZeroContextAndOscillators:true,explicitUnmuteSixOscillators:true,toggleOnStopsAll:true,preferenceNotWritten:true,pitches};
 }
+async function projectedReed(p,kind){
+ await id(p,'scene').scrollIntoViewIfNeeded();
+ const pt=await p.evaluate(async kind=>{
+  const m=await import('/src/rehearsal-annex-model.js'),s=await import('/src/rehearsal-annex-scene.js');
+  const r=document.querySelector('#ra-scene').getBoundingClientRect();
+  const pads=s.practiceTargets(r.width,r.height,{at:m.MARKS.bench.pos,station:'reed'});
+  const target=pads.find(t=>t.key===kind);
+  return {at:[Math.round(target.point[0]+r.left),Math.round(target.point[1]+r.top)],radius:target.radius,
+   gap:Math.hypot(pads[0].point[0]-pads[1].point[0],pads[0].point[1]-pads[1].point[1])-pads[0].radius-pads[1].radius};
+ },kind);
+ assert.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,pt.at),'ra-scene');
+ assert.ok(pt.gap>9);return pt;
+}
+async function heardReed(p,kind,offset,act){
+ const expected=await p.evaluate(async kind=>{
+  const {reedExcerpt}=await import('/src/rehearsal-annex-model.js');
+  const q=reedExcerpt(kind);
+  return q.segments.flatMap(n=>[1,2,3,5,7].map(mult=>({hz:440*2**((n.midi-69)/12)*mult,when:n.when,stop:n.stop})));
+ },kind);
+ assert.equal(expected.length,50);
+ await act();
+ await p.waitForFunction(({n,k})=>proof.starts.length===n&&document.querySelector('#ra-sound').textContent.includes('正在听：木管 '+k),{n:offset+expected.length,k:kind.toUpperCase()});
+ const rec=await trace(p);assert.equal(rec.context,1);
+ const onset=rec.starts[offset].at;
+ for(const [i,e] of expected.entries()){
+  const n=rec.starts[offset+i],end=rec.stops.find(q=>q.id===offset+i);
+  eq(n.hz,e.hz,.001);eq(n.at-onset,e.when,.000001);eq(end.at-onset,e.stop,.000001);
+ }
+ assert.deepEqual(rec.stored,[]);return rec;
+}
+function canceled(rec,a,b){
+ return rec.stops.filter((s,i,all)=>s.id>=a&&s.id<b&&all.slice(0,i).some(v=>v.id===s.id&&v.at>s.at+.035));
+}
+const links=async p=>[await id(p,'reed-lesson').isVisible(),await id(p,'lesson').isVisible()];
+async function annexStations(b,origin){
+ const q=await go(b,origin,320,{reduced:true}),{p}=q;
+ assert.deepEqual(await links(p),[false,false]);
+ assert.ok(await id(p,'reed-a').isHidden());assert.ok(await id(p,'audition').isHidden());
+ const a=(await hit(p,'bench')).slice(0,2);await p.touchscreen.tap(...a);
+ assert.equal(await where(p),'bench');
+ assert.deepEqual(await links(p),[true,false]);
+ assert.ok(await id(p,'reed-a').isVisible());assert.ok(await id(p,'reed-b').isVisible());
+ assert.ok(await id(p,'audition').isHidden());
+ assert.match(await id(p,'station-prompt').textContent(),/同一段木管谱/);
+ const first=await projectedReed(p,'a');
+ await touchSwipe(p,...first.at);assert.equal(await where(p),'bench');
+ assert.ok((await trace(p)).stageInput.some(v=>v[0]==='pointercancel'));
+ assert.equal((await unchanged(p)).context,0);
+ const firstReal=await projectedReed(p,'a');
+ const A=await heardReed(p,'a',0,()=>p.touchscreen.tap(...firstReal.at));
+ const second=await projectedReed(p,'b');
+ const B=await heardReed(p,'b',50,()=>p.touchscreen.tap(...second.at));
+ assert.ok(canceled(B,0,50).length>=40);
+ assert.ok(B.stops.findIndex(s=>s.id===0&&s.at<A.stops.find(q=>q.id===0).at) < B.stops.findIndex(s=>s.id===50));
+ await photo(p,'annex-320-woodwind-b-playing');
+ for(const dest of ['west','east','center']){
+  const pt=await hit(p,dest);await p.touchscreen.tap(pt[0],pt[1]);assert.equal(await where(p),dest);
+  assert.ok(await id(p,'reed-a').isHidden());
+  assert.deepEqual(await links(p),[false,dest==='center']);
+ }
+ const closure=await unchanged(p);
+ assert.ok(canceled(closure,50,100).length>=40);assert.equal(closure.starts.length,100);assert.equal(closure.context,1);
+ assert.match(await id(p,'sound').textContent(),/已经停止试听/);
+ const choir=await cue(p,100);
+ assert.equal((await trace(p)).context,1);
+ assert.equal((await trace(p)).starts.length,106);
+ await p.keyboard.press('Escape');
+ assert.match(await id(p,'sound').textContent(),/已停止/);
+ const noAudioFiles=q.requests.every(s=>!/\.(mp3|wav|flac)$/.test(s));assert.ok(noAudioFiles);
+ safety(q);await p.close();
+ return {sameContextAcrossReedAReedBChoir:true,firstPad:firstReal,secondPad:second,reedA:50,reedB:50,choir,oldCanceledBeforeNew:canceled(B,0,50).length,canceledOnDeparture:canceled(closure,50,100).length,noAudioFiles};
+}
+async function mutedReedAndHandoff(b,origin){
+ const q=await go(b,origin,320,{forced:true,noCanvas:true,seedMute:true}),{p}=q;
+ assert.ok(await id(p,'fallback').isVisible());
+ await mark(p,'bench').focus();await p.keyboard.press('Enter');assert.equal(await where(p),'bench');
+ assert.deepEqual(await links(p),[true,false]);
+ assert.ok(await id(p,'muted').isChecked());
+ await id(p,'reed-a').focus();await p.keyboard.press('Enter');
+ assert.match(await id(p,'sound').textContent(),/已静音：没有启动试听/);
+ assert.equal((await trace(p)).context,0);assert.equal((await trace(p)).starts.length,0);
+ await id(p,'muted').focus();await p.keyboard.press('Space');assert.equal((await trace(p)).context,0);
+ const keyboard=async key=>{await id(p,'reed-'+key).focus();await p.keyboard.press('Enter');};
+ await heardReed(p,'b',0,()=>keyboard('b'));
+ await id(p,'muted').focus();await p.keyboard.press('Space');
+ assert.match(await id(p,'sound').textContent(),/本页已静音/);
+ const muted=await trace(p);assert.ok(canceled(muted,0,50).length>=40);assert.equal(muted.frames.length,0);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('overtone-academy-v1')),'{"muted":true,"fixture":1}');
+ assert.deepEqual(muted.stored,[]);
+ await p.keyboard.press('Space');await heardReed(p,'a',50,()=>keyboard('a'));
+ const receipt=await observeHide(p);await id(p,'reed-lesson').click();
+ assert.match(await p.title(),/木管换气连桥/);
+ const closed=await receipt();
+ assert.equal(closed.trusted,true);assert.equal(closed.raf,0);assert.equal(closed.late,0);
+ assert.ok(canceled(closed,50,100).length>=40);
+ await p.waitForFunction(()=>document.querySelector('#rb-muted')?.checked===true);
+ assert.equal((await trace(p)).context,0);safety(q);await p.close();
+ return {nativeKeyboard:true,inheritedMuteZeroContext:true,muteDuringPlaybackCanceled:canceled(muted,0,50).length,handoffCanceled:canceled(closed,50,100).length,handoffDestination:'reed-breath-bridge.html',preferenceUnchanged:true};
+}
+async function pcmAtBothStations(b,origin){
+ const q=await go(b,origin,320,{reduced:true}),{p}=q;
+ const data=await p.evaluate(async()=>{
+  const model=await import('/src/rehearsal-annex-model.js');
+  const reed=await import('/src/reed-breath-bridge-model.js');
+  const {renderReedPlan}=await import('/src/reed-breath-bridge-audio.js');
+  const {loftAudio}=await import('/src/choir-tuning-loft-audio.js');
+  const rate=48000;
+  const channels=b=>Array.from({length:b.numberOfChannels},(_,i)=>b.getChannelData(i));
+  async function render(p){
+   const ctx=new OfflineAudioContext(2,Math.ceil((p.duration+.18)*rate),rate);
+   renderReedPlan(ctx,p,0);return channels(await ctx.startRendering());
+  }
+  const [a,b,originalA,originalB]=await Promise.all([
+   render(model.reedExcerpt('a')),render(model.reedExcerpt('b')),
+   render(reed.schedule(reed.ROUNDS.guide,[[6,23],[6,26]])),
+   render(reed.schedule(reed.ROUNDS.guide,[[6,23],[9,26]]))
+  ]);
+  const windowRms=(data,t0,t1)=>{
+   const from=Math.ceil(t0*rate),to=Math.floor(t1*rate);
+   return data.map(samples=>{let sum=0;for(let i=from;i<to;i++)sum+=samples[i]**2;return Math.sqrt(sum/(to-from));});
+  };
+  const delta=(data,reference,until)=>{
+   const n=Math.floor(until*rate);let max=0;
+   for(let k=0;k<data.length;k++)for(let i=0;i<n;i++)max=Math.max(max,Math.abs(data[k][i]-reference[k][i]));
+   return max;
+  };
+  const tone=(samples,lo,hi,hz)=>{
+   const from=Math.ceil(lo*rate),to=Math.floor(hi*rate);let re=0,im=0;
+   for(let j=from;j<to;j++){
+    const w=.5-.5*Math.cos(2*Math.PI*(j-from)/(to-from-1)),φ=2*Math.PI*hz*j/rate;
+    re+=samples[j]*w*Math.cos(φ);im+=samples[j]*w*Math.sin(φ);
+   }
+   return 2*Math.hypot(re,im)/(to-from);
+  };
+  async function choirAt(id){
+   const p=model.cueAt(model.MARKS[id].pos);
+   const ctx=new OfflineAudioContext(2,Math.ceil((p.duration+.25)*rate),rate);
+   const facade={state:'running',currentTime:0,destination:ctx.destination,
+    createGain:ctx.createGain.bind(ctx),createStereoPanner:ctx.createStereoPanner.bind(ctx),createOscillator:ctx.createOscillator.bind(ctx)};
+   const transport=loftAudio(()=>facade);
+   await transport.play(p);const pcm=channels(await ctx.startRendering());transport.stop();
+   return {head:windowRms(pcm,0,.06),body:windowRms(pcm,.24,3.17),tail:windowRms(pcm,3.48,3.61),
+    fundamentals:p.events.map(e=>e.partials[0].f),fitted:p.events.map(e=>tone(pcm[0],.3,3.1,e.partials[0].f))};
+  }
+  const t=reed.ROUNDS.guide.step,end=22*t;
+  return {rate,cropSeconds:end,
+   cropOriginalADelta:delta(a,originalA,end),cropOriginalBDelta:delta(b,originalB,end),
+   hole:{a:windowRms(a,6*t+.06,8*t-.06),b:windowRms(b,6*t+.06,8*t-.06),
+    f4:tone(b[1],6*t+.064,8*t-.055,440*2**((65-69)/12)),adjacentTone:tone(b[1],6*t+.064,8*t-.055,440*2**((66-69)/12))},
+   writtenRest:{a:windowRms(a,16*t+.05,18*t-.05),b:windowRms(b,16*t+.05,18*t-.05)},
+   tails:{a:windowRms(a,end+.012,end+.13),b:windowRms(b,end+.012,end+.13)},
+   choir:{center:await choirAt('center'),right:await choirAt('right')}};
+ });
+ assert.ok(data.cropOriginalADelta<=.000001&&data.cropOriginalBDelta<=.000001);
+ for(const v of [data.hole.a,data.writtenRest.a,data.writtenRest.b,data.tails.a,data.tails.b,data.choir.center.head,data.choir.center.tail,data.choir.right.head,data.choir.right.tail])assert.deepEqual(v,[0,0]);
+ assert.ok(data.hole.b.every(x=>x>.01));assert.ok(data.hole.f4>data.hole.adjacentTone*8);
+ assert.deepEqual(data.choir.center.fundamentals,data.choir.right.fundamentals);
+ assert.ok(data.choir.center.body.every(x=>x>.01));assert.ok(data.choir.right.fitted.every(x=>x>.01));
+ assert.ok(data.choir.right.body[0]/data.choir.right.body[1]>data.choir.center.body[0]/data.choir.center.body[1]*1.15);
+ safety(q);await p.close();return data;
+}
+
 (async()=>{
  const host=createServer(async(req,res)=>{
   const file=new URL(req.url,'http://localhost').pathname.slice(1);
@@ -277,6 +440,9 @@ async function native(b,origin){
   host.listen(0,'127.0.0.1');await once(host,'listening');
   const origin='http://127.0.0.1:'+host.address().port;
   b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage','--mute-audio']});
-  console.log(JSON.stringify({browser:b.version(),mobile:await mobile(b,origin),desktop:await desktop(b,origin),exitDuringMovement:await motionExit(b,origin),native:await native(b,origin)},null,2));
+  const result={browser:b.version()};
+  if(!process.env.QA_STATIONS_ONLY)Object.assign(result,{mobile:await mobile(b,origin),desktop:await desktop(b,origin),exitDuringMovement:await motionExit(b,origin),native:await native(b,origin)});
+  Object.assign(result,{stations:await annexStations(b,origin),nativeReed:await mutedReedAndHandoff(b,origin),pcm:await pcmAtBothStations(b,origin)});
+  console.log(JSON.stringify(result,null,2));
  }finally{await b?.close();host.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

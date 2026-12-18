@@ -21,6 +21,13 @@ export function stageTargets(w,h,at,current,traveling=false){
  return Object.values(MARKS).map(m=>({id:m.id,n:m.number,enabled:valid.includes(m.id),current:current===m.id,
   point:p(X(...m.pos,.07)),radius:clamp(w*.059,16,22)}));
 }
+const BENCH_PADS=Object.freeze([Object.freeze(['a',-5.17]),Object.freeze(['b',-3.02])]);
+export function practiceTargets(w,h,state){
+ if(!state||state.traveling||state.station!=='reed')return [];
+ const p=camera(w,h,state.at);
+ return BENCH_PADS.map(([key,x])=>({id:'reed-'+key,key,point:p(X(x,6.37,1.53)),
+  radius:clamp(w*.046,12,17.5),enabled:state.activeKind!==key,active:state.activeKind===key}));
+}
 function polygon(ctx,p,pts,fill,line){
  ctx.beginPath();
  for(const [i,pt] of pts.entries())i?ctx.lineTo(...p(pt)):ctx.moveTo(...p(pt));
@@ -157,7 +164,17 @@ function markers(ctx,p,targets,state){
   ctx.beginPath();ctx.arc(...focus,16.5,0,Math.PI*2);ctx.strokeStyle='#acd8c8';ctx.lineWidth=1;ctx.stroke();
  }
 }
-export function mountAnnex(canvas,move,arrow){
+function drawPracticePads(ctx,p,pads){
+ for(const t of pads){
+  const at=t.point,x=BENCH_PADS.find(([k])=>k===t.key)[1],r=t.radius*.79;
+  line(ctx,(v)=>v,[p(X(x,6.37,1.16)),[at[0],at[1]+r*.7]],'#e9ba868c',1.02);
+  ctx.beginPath();ctx.arc(...at,r,0,Math.PI*2);
+  ctx.fillStyle=t.active?'#eac79b':'#353245';ctx.fill();
+  ctx.strokeStyle=t.active?'#fff0d2':'#e2b88e';ctx.lineWidth=t.active?2.1:1.52;ctx.stroke();
+  label(ctx,v=>v,at,t.key.toUpperCase(),t.active?'#2d2537':'#fff2d7',r>11?12:10);
+ }
+}
+export function mountAnnex(canvas,move,arrow,preview=()=>{}){
  let ctx;
  try{ctx=canvas.getContext('2d',{alpha:false});}catch{/* native route stays available */}
  if(!ctx){canvas.dataset.renderer='unavailable';return null;}
@@ -172,12 +189,13 @@ export function mountAnnex(canvas,move,arrow){
   ctx.setTransform(a/w,0,0,b/h,0,0);
   const p=camera(w,h,s.at);
   architecture(ctx,p,w,h);markers(ctx,p,stageTargets(w,h,s.at,s.current,s.traveling),s);
+  drawPracticePads(ctx,p,practiceTargets(w,h,s));
  }
  function locate(e){
   if(!state||state.traveling||suspended)return null;
   const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   let near=null,best=Infinity;
-  for(const t of stageTargets(r.width,r.height,state.at,state.current)){
+  for(const t of [...stageTargets(r.width,r.height,state.at,state.current),...practiceTargets(r.width,r.height,state)]){
    if(!t.enabled)continue;
    const d=Math.hypot(t.point[0]-x,t.point[1]-y);
    if(d<t.radius&&d<best){best=d;near=t.id;}
@@ -193,7 +211,8 @@ export function mountAnnex(canvas,move,arrow){
  for(const type of ['pointercancel','pointerleave'])canvas.addEventListener(type,e=>{if(press?.p===e.pointerId)press=null;});
  canvas.addEventListener('pointerup',e=>{
   if(press?.p!==e.pointerId)return;
-  const place=!exceeds(e)&&locate(e)===press.place?press.place:null;press=null;if(place)move(place);
+  const place=!exceeds(e)&&locate(e)===press.place?press.place:null;press=null;
+  if(place==='reed-a'||place==='reed-b')preview(place.at(-1));else if(place)move(place);
  });
  canvas.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.repeat||!['ArrowLeft','ArrowRight'].includes(e.key))return;

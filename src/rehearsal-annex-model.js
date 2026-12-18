@@ -1,4 +1,5 @@
 import {SEATS,ROUNDS,plan} from './choir-tuning-loft-model.js';
+import {ROUNDS as REED_ROUNDS,schedule as reedSchedule} from './reed-breath-bridge-model.js';
 
 const freeze=Object.freeze,point=(x,z)=>freeze([x,z]);
 export const FLOOR=freeze({x0:-6.43,x1:7.43,z0:.55,z1:8.50});
@@ -60,6 +61,27 @@ export function seatAt(pos){
 export function cueAt(pos){
  const seat=seatAt(pos);
  return seat===null?null:plan(ROUNDS.guide,{seat,voices:[0,1]},null,false);
+}
+export function stationAt(pos){
+ if(!safePoint(pos))return null;
+ if(dist(pos,MARKS.bench.pos)<=.20)return 'reed';
+ return seatAt(pos)===null?null:'choir';
+}
+// Published M175 original guide pair. A differs from the legal B only in
+// the second player's first breath; the original shared rest remains in both.
+const REED_DRAFTS=freeze({
+ a:freeze([freeze([6,23]),freeze([6,26])]),
+ b:freeze([freeze([6,23]),freeze([9,26])]),
+});
+export const REED_EXCERPT=freeze({from:0,to:22});
+export function reedExcerpt(key){
+ if(!Object.hasOwn(REED_DRAFTS,key))return null;
+ const source=reedSchedule(REED_ROUNDS.guide,REED_DRAFTS[key]),{from,to}=REED_EXCERPT;
+ const segments=source.segments.filter(n=>n.from<to&&n.to>from).map(n=>{
+  const a=Math.max(n.from,from)-from,b=Math.min(n.to,to)-from;
+  return freeze({...n,from:a,to:b,when:a*source.step,stop:b*source.step});
+ });
+ return freeze({duration:(to-from)*source.step,step:source.step,segments:freeze(segments)});
 }
 export function preferredStep(id,forward){
  const i=MAIN_PATH.indexOf(id);
