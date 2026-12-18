@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#231d38"><title>分谱拼写工坊 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/spelling-studio.css">
+<script type="module" src="/src/spelling-studio-game.js"></script>
+</head><body class="ss-page">
+<a class="ss-skip" href="#ss-desk">跳到分谱工作台</a>
+<header class="ss-top"><a href="/">← Overtone Music Academy</a><span>STUDIO 38 <i></i> WRITTEN PITCH</span></header>
+<main class="ss-main">
+  <header class="ss-hero"><span>C03.05 / TRANSPOSE THE SPELLING</span><h1>分谱拼写工坊</h1><p>同一个发声音，不一定在谱表的同一条线上。先走正确的字母音程，再用升降把实际音高对齐。</p></header>
+  <div class="ss-layout">
+    <section class="ss-stage" aria-labelledby="ss-stage-title">
+      <header><h2 id="ss-stage-title">空间谱架 · 字母阶梯</h2><span>LETTER / REGISTER / ALTERATION</span></header>
+      <canvas id="ss-canvas" aria-hidden="true"></canvas>
+      <p id="ss-fallback" class="ss-hint" hidden>此设备无法绘制空间谱架；两份文字谱表、字母/八度/升降输入和音频均可用。</p>
+      <p class="ss-hint">点谱架下缘切换音符；点格子选择字母与八度。升降号不改变谱线高度，要在工作台另选后写入。</p>
+      <div class="ss-actions ss-transport"><button id="ss-a" class="ss-primary">A · 听指挥实音</button><button id="ss-b">B · 听我的分谱</button><button id="ss-compare">连听 A / B</button><button id="ss-stop" disabled>停止</button><label><input type="checkbox" id="ss-mute"> 本场静音</label></div>
+      <p id="ss-audio" class="ss-live" role="status">A 与 B 使用同一种合成音色；等音写法会发出相同声音。</p>
+      <figure class="ss-score"><figcaption>指挥实音谱 <strong id="ss-source-name"></strong></figcaption><div id="ss-source-score"></div></figure>
+      <figure class="ss-score"><figcaption>我的分谱 <strong id="ss-written-name"></strong></figcaption><div id="ss-written-score"></div></figure>
+      <details class="ss-text-score"><summary>两份谱的等效文字</summary><ol id="ss-readable"></ol></details>
+    </section>
+    <section class="ss-desk" id="ss-desk" aria-labelledby="ss-case">
+      <nav class="ss-actions" aria-label="练习模式"><button id="ss-coach" aria-pressed="true">01 记谱引导</button><button id="ss-transfer" aria-pressed="false" disabled>02 独立分谱</button><button id="ss-next" hidden>下一份分谱</button></nav>
+      <h2 id="ss-case" tabindex="-1"></h2><p id="ss-direction" class="ss-hint"></p>
+      <fieldset>
+        <legend>1 · 确定乐器的记谱调号</legend>
+        <label for="ss-key">记谱调号</label><select id="ss-key"></select>
+        <p class="ss-hint" id="ss-key-signature"></p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 分开编辑字母、升降、八度</legend>
+        <div class="ss-slots" id="ss-slots" role="group" aria-label="分谱音符位置"></div>
+        <p id="ss-current" class="ss-live" role="status"></p>
+        <div class="ss-entry">
+          <label for="ss-letter">字母 <select id="ss-letter"></select></label>
+          <label for="ss-acc">目标升降 <select id="ss-acc"><option value="key">依此调号</option><option value="-2">𝄫 重降</option><option value="-1">♭ 降</option><option value="0">♮ 自然</option><option value="1">♯ 升</option><option value="2">𝄪 重升</option></select></label>
+          <label for="ss-oct">记谱八度 <select id="ss-oct"><option value="4">4</option><option value="5">5</option></select></label>
+        </div>
+        <div class="ss-actions ss-edit"><button id="ss-put" class="ss-primary">写入所选音符</button><button id="ss-test">听这个实音</button><button id="ss-remove">清除所选</button></div>
+        <p class="ss-hint">升降选择代表想写的有效音高。谱面会依调号和同小节、同字母八度先前的升降自动显示必要的临时记号；不评提示性记号。变更调号不自动改动已经写入的音。</p>
+      </fieldset>
+      <div class="ss-actions"><button id="ss-submit" class="ss-primary" disabled>分别核对实音和拼写</button><button id="ss-clear">重置本份分谱</button></div>
+      <p id="ss-progress" class="ss-live" role="status"></p>
+      <section id="ss-feedback" class="ss-feedback" hidden aria-labelledby="ss-result"><h3 id="ss-result" tabindex="-1"></h3><ul id="ss-summary"></ul><ul id="ss-errors"></ul></section>
+      <footer>移调方向、调号与临时记号：<a href="https://mooc.conductit.eu/module-3-studying-and-preparing-scores/3-2-transpositions/3-2-1-using-transpositions/" target="_blank" rel="noopener noreferrer">ConductIT · Using Transpositions</a>；临时记号的谱面作用域：<a href="https://musescore.org/sites/musescore.org/files/2022-02/EssentialDictionaryOfMusicNotation_0.pdf" target="_blank" rel="noopener noreferrer">Alfred · Essential Dictionary of Music Notation</a>。本练习限记谱 4–5 八度、现代有调号的短句，无跨小节延音；不训练指法、口型或真实乐器技术。</footer>
+    </section>
+  </div>
+</main>
+</body></html>

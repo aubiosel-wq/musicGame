@@ -164,6 +164,10 @@ Choose **演绎时间工作室**. Compare two performances with the same notes, 
 
 Choose **功能低音琴台**. Build a playable bass line below a fixed melody. Compare your solo and combined takes, respect slash basses, and find more than one solution in the new key.
 
+## 3D Spelling Studio
+
+Choose **分谱拼写工坊**. Write clarinet and horn parts whose spelling fits the key. Equal-sounding drafts still grade differently when the written letter, alteration or key is wrong.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

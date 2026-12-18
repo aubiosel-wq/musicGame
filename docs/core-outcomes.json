@@ -719,11 +719,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "按题意为移调分谱选择与当前调性相符的等音拼写。",
-      "mechanism": "把谱字放入同音发声的两类记谱席并反馈。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "为单簧管和圆号制作分谱，按字母、音区及临时记号填写，试听等音写法并识别不同书写。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "spelling-studio",
+        "entry": "spelling-studio.html"
+      },
       "evidence": {
-        "criterion": "移调剧场容许等音以考实际音高，不能反推拼写验收。",
+        "criterion": "选择符合题意的书写调号、音名字母和变化记号，实音等价不抵拼写错误。",
+        "unit": {
+          "file": "test/spelling-studio.test.js",
+          "testName": "enharmonic playback is exactly equal while spelling accuracy differs, including octave boundary and double accidentals"
+        },
+        "browser": {
+          "file": "qa/spelling-studio.cjs",
+          "probe": "实音相同"
+        },
         "external": null
       }
     },
