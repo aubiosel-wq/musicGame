@@ -18,14 +18,28 @@ function world(ctx,p){
   };
   return {face,line,box};
 }
-function camera(w,h,rooms){
-  const length=Math.max(9,...rooms.map((r)=>r.z)),spread=Math.max(7.44,...rooms.map((r)=>Math.abs(r.x)));
-  const pad=Math.max(1,spread/7.44),focal=Math.min(w*1.24/pad,h*2.82),pitch=.56;
-  const c=Math.cos(pitch),s=Math.sin(pitch),eye=15.9+Math.max(0,length-22)*.20;
-  return ([x,y,z])=>{
-    const a=y-eye,b=z+19.4,depth=b*c-a*s;
-    return [w/2+x*focal/depth,h*.57-(a*c+b*s)*focal/depth,depth];
+function camera(w,h){
+  // A fixed two-row court preserves the same muscle memory across districts.
+  const focal=Math.min(w*1.55,h*2.65),pitch=.56,c=Math.cos(pitch),s=Math.sin(pitch);
+  const projection=([x,y,z])=>{
+    const a=y-16.8,b=z+15.3,depth=b*c-a*s;
+    return [x*focal/depth,-(a*c+b*s)*focal/depth];
   };
+  const center=(projection(v(0,1.17,5.5-1.14))[1]+projection(v(0,1.17,16.8-1.14))[1])/2;
+  return (point)=>{
+    const [x,y]=projection(point);
+    return [w/2+x,h*.51+y-center];
+  };
+}
+function portalTarget(p,{id,x,z}){
+  const near=z-1.14,center=p(v(x,1.17,near));
+  const width=Math.max(44,p(v(x+1.33,1.17,near))[0]-p(v(x-1.33,1.17,near))[0]);
+  const height=Math.max(44,(center[1]-p(v(x,2.71,near))[1])*2);
+  return {id,x:center[0],y:center[1],left:center[0]-width/2,top:center[1]-height/2,width,height};
+}
+export function atlasPortalTargets(width,height,rooms){
+  const project=camera(width,height);
+  return rooms.map((room)=>portalTarget(project,room));
 }
 function halo(ctx,x,y,r,color,alpha){
   const grad=ctx.createRadialGradient(x,y,0,x,y,r);
@@ -36,12 +50,12 @@ const ring=(x,y,z,r)=>Array.from({length:24},(_,i)=>{
   const theta=i*Math.PI/12;
   return v(x+Math.cos(theta)*r,y,z+Math.sin(theta)*r*.67);
 });
-function backdrop(ctx,w,h,p,rooms){
-  const {face,line,box}=world(ctx,p),last=Math.max(17,...rooms.map((r)=>r.z+4));
+function backdrop(ctx,w,h,p,color){
+  const {face,line,box}=world(ctx,p),last=22;
   const sky=ctx.createLinearGradient(0,0,w,h);
   sky.addColorStop(0,'#221e30');sky.addColorStop(.57,'#14232d');sky.addColorStop(1,'#1a2635');
   ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  halo(ctx,w*.52,h*.31,w*.52,'#8dc8c5','3d');
+  halo(ctx,w*.52,h*.31,w*.52,color,'34');
   face([v(-22,0,-10),v(22,0,-10),v(18,0,last+4),v(-18,0,last+4)],'#202e39');
   for(let x=-19;x<=19;x+=1.9)line([v(x,0,-9),v(x,0,last+3)],'#3b515b',.83);
   for(let z=-9;z<last+4;z+=2.15)line([v(-19,0,z),v(19,0,z)],'#344a56',.83);
@@ -65,11 +79,11 @@ function backdrop(ctx,w,h,p,rooms){
   });
   face(pts,'#a896686e','#c9b58e',.9);
 }
-function gate(ctx,p,room,selected,alternate,bookmark,opened){
+function gate(ctx,p,room,target,selected,alternate,bookmark,opened){
   const {x,z,color}=room;
   const {face,line,box}=world(ctx,p);
   const near=z-1.05;
-  face(ring(x,.042,z-1.04,1.49),selected?color+'32':'#17212ab8',selected?'#ffe6ac':color+'6d',selected?1.9:.8);
+  face(ring(x,.042,z-1.04,1.49),selected?color+'42':'#17212ab8',selected?'#ffe6ac':color+'6d',selected?1.9:.8);
   box(x,.06,z,2.4,2.65,2.1,['#536573','#354553','#425566'],color+'83');
   face([v(x-1.32,2.68,near+.01),v(x+1.32,2.68,near+.01),v(x+.67,3.11,z+.20),v(x-.67,3.11,z+.20)],
     selected?'#a99b82':'#64707e',color+'8e');
@@ -87,8 +101,8 @@ function gate(ctx,p,room,selected,alternate,bookmark,opened){
     line([v(x+side*.24,.45,near-.08),v(x+side*.24,1.8,near-.08)],color+'56',.65);
   }
   if(selected){halo(ctx,center[0],center[1],Math.max(15,Math.abs(aperture[1][0]-aperture[0][0])*1.25),color,'44');}
-  const screen=p(v(x,1.17,near-.09));
-  const size=Math.round(Math.max(10,Math.min(16,Math.abs(aperture[1][0]-aperture[0][0])*.48)));
+  const screen=[target.x,target.y];
+  const size=Math.round(Math.max(13,Math.min(19,target.width*.31)));
   ctx.font=`750 ${size}px system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillStyle='#151e28';ctx.fillRect(screen[0]-size*.94,screen[1]-size*.71,size*1.88,size*1.42);
   ctx.fillStyle=selected?'#fff1cb':color;
@@ -98,15 +112,6 @@ function gate(ctx,p,room,selected,alternate,bookmark,opened){
     ctx.fillStyle=bookmark?'#ffe3a4':'#b0e5d2';
     ctx.beginPath();ctx.arc(dot[0],dot[1],bookmark?3.1:2.4,0,2*Math.PI);ctx.fill();
   }
-  return {id:room.id,center:screen,aperture,roof:p(v(x,3.02,z)),size};
-}
-function inside(pos,points){
-  let hit=false;const [x,y]=pos;
-  for(let i=0,j=points.length-1;i<points.length;j=i++){
-    const [a,b]=points[i],[c,d]=points[j];
-    if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;
-  }
-  return hit;
 }
 export function mountLearningAtlas(canvas,choose){
   let ctx;
@@ -114,22 +119,29 @@ export function mountLearningAtlas(canvas,choose){
   if(!ctx){canvas.dataset.atlasRenderer='unavailable';return{render(){},dispose(){}};}
   canvas.dataset.atlasRenderer='perspective';
   const win=canvas.ownerDocument.defaultView;
-  const buffer=canvas.ownerDocument.createElement('canvas'),cache=buffer.getContext('2d',{alpha:false});
-  let model,project,dims='',dead=false,targets=[];
+  const buffer=canvas.ownerDocument.createElement('canvas');
+  let cache;
+  try{cache=buffer.getContext('2d',{alpha:false});}catch{/* main canvas can draw the court directly */}
+  let model,project,geometry,dims='',dead=false,targets=[];
+  function measure(){
+    const box=canvas.getBoundingClientRect();
+    const w=Math.max(1,Math.round(box.width)),h=Math.max(1,Math.round(box.height));
+    return {w,h,px:Math.min(win.devicePixelRatio||1,2,1680/w)};
+  }
   function redraw(){
     if(!model||dead)return;
-    const {rooms,selected,state,suggestions}=model;
-    const measured=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(measured.width)),h=Math.max(1,Math.round(measured.height));
-    const px=Math.min(win.devicePixelRatio||1,2,1680/w),size=[w,h,px,rooms.length].join('/');
+    const {rooms,selected,state,suggestions,color='#8dc8c5'}=model;
+    // Changing a room does not need to synchronously remeasure the native UI.
+    const {w,h,px}=geometry??=measure(),size=[w,h,px,color].join('/');
     if(size!==dims){
-      dims=size;project=camera(w,h,rooms);
+      dims=size;project=camera(w,h);
       canvas.width=Math.round(w*px);canvas.height=Math.round(h*px);ctx.setTransform(px,0,0,px,0,0);
       if(cache){
         buffer.width=canvas.width;buffer.height=canvas.height;cache.setTransform(px,0,0,px,0,0);
-        backdrop(cache,w,h,project,rooms);
+        backdrop(cache,w,h,project,color);
       }
     }
-    if(cache)ctx.drawImage(buffer,0,0,w,h);else backdrop(ctx,w,h,project,rooms);
+    if(cache)ctx.drawImage(buffer,0,0,w,h);else backdrop(ctx,w,h,project,color);
     const current=rooms.find(({id})=>id===selected),{line}=world(ctx,project);
     if(current){
       const path=[v(0,.065,-.5),v(0,.065,current.z-2.24),v(current.x,.065,current.z-2.24),v(current.x,.065,current.z-1.05)];
@@ -143,21 +155,28 @@ export function mountLearningAtlas(canvas,choose){
         ctx.setLineDash([]);
       }
     }
-    targets=rooms.slice().sort((a,b)=>b.z-a.z).map((room)=>gate(ctx,project,room,room.id===selected,
-      suggestions&&current?.before.includes(room.id),state.bookmarks.includes(room.id),state.visits.includes(room.id))).reverse();
+    const paint=rooms.slice().sort((a,b)=>b.z-a.z);
+    targets=paint.map((room)=>{
+      const target=portalTarget(project,room);
+      gate(ctx,project,room,target,room.id===selected,suggestions&&current?.before.includes(room.id),
+        state.bookmarks.includes(room.id),state.visits.includes(room.id));
+      return target;
+    }).reverse();
   }
   function pointer(event){
-    const bounds=canvas.getBoundingClientRect(),pos=[event.clientX-bounds.left,event.clientY-bounds.top];
-    const target=targets.find(({aperture})=>inside(pos,aperture)) ??
-      targets.find(({center,size})=>Math.hypot(center[0]-pos[0],center[1]-pos[1])<size*.95);
+    const bounds=canvas.getBoundingClientRect();
+    const x=(event.clientX-bounds.left)*Math.round(bounds.width)/bounds.width;
+    const y=(event.clientY-bounds.top)*Math.round(bounds.height)/bounds.height;
+    const target=targets.find((hit)=>x>=hit.left&&x<=hit.left+hit.width&&y>=hit.top&&y<=hit.top+hit.height);
     if(target)choose(target.id);
   }
-  canvas.addEventListener('pointerup',pointer);
-  const resize=win.ResizeObserver?new win.ResizeObserver(redraw):null;
+  canvas.addEventListener('click',pointer);
+  const resizeCanvas=()=>{geometry=measure();redraw();};
+  const resize=win.ResizeObserver?new win.ResizeObserver(resizeCanvas):null;
   if(resize)resize.observe(canvas);
-  else win.addEventListener('resize',redraw);
+  else win.addEventListener('resize',resizeCanvas);
   return {
     render(next){model=next;redraw();},
-    dispose(){dead=true;resize?.disconnect();if(!resize)win.removeEventListener('resize',redraw);canvas.removeEventListener('pointerup',pointer);},
+    dispose(){dead=true;resize?.disconnect();if(!resize)win.removeEventListener('resize',resizeCanvas);canvas.removeEventListener('click',pointer);},
   };
 }

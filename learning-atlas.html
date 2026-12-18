@@ -11,17 +11,32 @@
   <script type="module" src="/src/learning-atlas-game.js"></script>
 </head>
 <body class="atlas-page">
-<a class="atlas-skip" href="#atlas-index">跳到场景列表</a>
+<a class="atlas-skip" href="#atlas-jump">跳到所有场景选择</a>
 <header class="atlas-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / FIELD STUDIES ATLAS</span></header>
 <main class="atlas-main">
   <section class="atlas-intro" aria-labelledby="atlas-title">
     <p class="atlas-kicker">学院 14 · EXPLORATION MAP</p>
     <h1 id="atlas-title">学院图谱</h1>
-    <p>从中庭进入已开放的练习场景。点门廊查看建议路线，或直接前往感兴趣的工作室。</p>
+    <p>选择一处庭院，在地图上预览练习场景；也可以按名称直达任意开放门廊。</p>
+  </section>
+  <section class="atlas-chooser" aria-labelledby="atlas-map-heading">
+    <div class="atlas-chooser-head">
+      <h2 id="atlas-map-heading">探索庭院</h2>
+      <span id="atlas-count"></span>
+    </div>
+    <div id="atlas-map-districts" class="atlas-map-districts" role="group" aria-label="选择庭院"></div>
+    <div class="atlas-jump">
+      <label for="atlas-jump">按场景名称选择</label>
+      <select id="atlas-jump"></select>
+    </div>
   </section>
   <div class="atlas-layout">
     <section class="atlas-court" aria-label="学院中庭透视地图">
-      <div class="atlas-court-head"><span>中庭视图</span><span id="atlas-count"></span></div>
+      <div class="atlas-court-head"><strong id="atlas-map-name">庭院视图</strong><span id="atlas-page-label"></span></div>
+      <div class="atlas-page-controls" id="atlas-pages" role="group" aria-label="庭院分区">
+        <button class="atlas-button" type="button" id="atlas-page-prev">← 上一分区</button>
+        <button class="atlas-button" type="button" id="atlas-page-next">下一分区 →</button>
+      </div>
       <canvas class="atlas-canvas" aria-hidden="true"></canvas>
       <p class="atlas-fallback">此浏览器不能绘制立体中庭。门廊导航与下方场景链接仍完整可用。</p>
       <div class="atlas-map-controls" aria-label="门廊选择">
@@ -29,11 +44,11 @@
         <button class="atlas-button" type="button" id="atlas-next" aria-keyshortcuts="ArrowRight">下一门廊 →</button>
         <label class="atlas-trail"><input type="checkbox" id="atlas-trail" checked> 显示建议路线</label>
       </div>
-      <p class="atlas-note">地图编号与下方场景一致。金线指向当前门廊；虚线是可选的先练场景，不是锁定条件。</p>
+      <p class="atlas-note">地图编号与本区场景一致。金线指向当前门廊；本区可选的先练路线用虚线标出。</p>
     </section>
     <section class="atlas-focus" aria-labelledby="atlas-room">
       <p class="atlas-kicker" id="atlas-sector"></p>
-      <h2 id="atlas-room"></h2>
+      <h2 id="atlas-room" tabindex="-1"></h2>
       <p id="atlas-objective"></p>
       <div id="atlas-prereq" aria-label="建议先练"></div>
       <div class="atlas-actions">
@@ -45,6 +60,10 @@
       <p class="atlas-note">这些只是你的本地记录，不是测验成绩或能力认证；不会解锁或隐藏任何场景。</p>
     </section>
   </div>
+  <section class="atlas-index" id="atlas-index" aria-labelledby="atlas-index-title">
+    <h2 id="atlas-index-title">本区场景</h2>
+    <div id="atlas-districts" class="atlas-districts"></div>
+  </section>
   <section class="atlas-resume" aria-labelledby="atlas-resume-heading">
     <div>
       <h2 id="atlas-resume-heading">继续探索</h2>
@@ -63,11 +82,7 @@
       <button type="button" class="atlas-button" id="atlas-clear">清除此浏览器的图谱记录</button>
     </details>
   </section>
-  <section class="atlas-index" id="atlas-index" aria-labelledby="atlas-index-title">
-    <h2 id="atlas-index-title">所有开放门廊</h2>
-    <div id="atlas-districts" class="atlas-districts"></div>
-  </section>
-  <p class="atlas-status" id="atlas-status" role="status"></p>
+  <p class="atlas-status" id="atlas-status" role="status" aria-atomic="true"></p>
   <noscript><p>图谱需要 JavaScript。也可从 <a href="/">学院主页</a> 直接进入可用场景。</p></noscript>
 </main>
 </body>

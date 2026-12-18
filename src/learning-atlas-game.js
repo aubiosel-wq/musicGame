@@ -1,21 +1,24 @@
 import { FIELD_STUDIES } from './field-studies.js';
-import { DISTRICTS, ATLAS_STORAGE, atlasRooms, placeRooms, readAtlas, updateAtlas } from './learning-atlas-model.js';
+import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, updateAtlas } from './learning-atlas-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const el={
-  count:$('count'),prev:$('prev'),next:$('next'),trail:$('trail'),sector:$('sector'),
+  count:$('count'),mapName:$('map-name'),pageLabel:$('page-label'),pages:$('pages'),pagePrev:$('page-prev'),pageNext:$('page-next'),
+  picker:$('map-districts'),jump:$('jump'),prev:$('prev'),next:$('next'),trail:$('trail'),sector:$('sector'),
   room:$('room'),objective:$('objective'),prereq:$('prereq'),enter:$('enter'),bookmark:$('bookmark'),
   rehearsal:$('rehearsal'),record:$('record'),resume:$('resume'),empty:$('empty'),status:$('status'),
   list:$('districts'),marks:$('bookmarks'),noBookmarks:$('no-bookmarks'),clear:$('clear'),
 };
-const rooms=atlasRooms(FIELD_STUDIES),positions=placeRooms(rooms);
-const byId=new Map(positions.map((room)=>[room.id,room]));
-const districts=new Map(DISTRICTS.map((district)=>[district.id,district]));
-let storageFailed=false,saved;
+const rooms=atlasRooms(FIELD_STUDIES),courts=makeAtlasDistricts(rooms);
+const districtById=new Map(courts.map((court)=>[court.id,court]));
+const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
+const districtSelection=new Map();
+const courtButtons=new Map();
+let storageFailed=false,saved,activeSpread=null,displayedSelection,displayedBookmarks;
 try{saved=localStorage.getItem(ATLAS_STORAGE);}catch{storageFailed=true;}
 let state=readAtlas(saved,rooms);
-let selected=byId.has(location.hash.slice(1))?location.hash.slice(1):state.last??positions[0]?.id;
+let selected=byId.has(location.hash.slice(1))?location.hash.slice(1):state.last??courts[0]?.pages[0][0].id;
 const announce=(message)=>{el.status.textContent=message;};
 const scene=mountLearningAtlas(document.querySelector('.atlas-canvas'),(id)=>select(id));
 const two=(number)=>String(number).padStart(2,'0');
@@ -28,29 +31,42 @@ function makeLink(room,text){
 function makePreview(room){
   const button=document.createElement('button');
   button.type='button';button.className='atlas-button';button.dataset.preview=room.id;
-  const no=document.createElement('span');no.textContent=two(room.rank);
-  button.append(no,document.createTextNode(room.title));
+  button.setAttribute('aria-label',two(room.rank)+' · '+room.title);
+  const no=document.createElement('span');no.className='atlas-room-no';no.textContent=two(room.rank);no.setAttribute('aria-hidden','true');
+  const name=document.createElement('span');name.className='atlas-room-title';name.textContent=room.title;
+  button.append(no,name);
   return button;
 }
-function createList(){
-  for(const district of DISTRICTS){
-    const occupied=positions.filter(({area})=>area===district.id);
-    if(!occupied.length)continue;
-    const block=document.createElement('section');
-    block.className='atlas-district';block.style.setProperty('--district',district.color);
-    const heading=document.createElement('h3');
-    heading.textContent=district.name;block.append(heading);
-    const list=document.createElement('ul');
-    list.className='atlas-room-list';
-    for(const room of occupied){
-      const row=document.createElement('li');
-      const button=makePreview(room);
-      const link=makeLink(room,'进入');
-      link.className='atlas-button';link.setAttribute('aria-label','进入 '+room.title);
-      row.append(button,link);list.append(row);
+function createPicker(){
+  el.count.textContent=rooms.length+' 个已登记场景';
+  for(const district of courts){
+    const button=document.createElement('button');
+    button.type='button';button.className='atlas-button atlas-district-button';
+    button.style.setProperty('--district',district.color);button.dataset.district=district.id;
+    button.append(document.createTextNode(district.name));
+    const count=document.createElement('span');count.textContent=district.count;
+    button.append(count);el.picker.append(button);courtButtons.set(district.id,button);
+    button.addEventListener('click',()=>select(districtSelection.get(district.id)??district.pages[0][0].id));
+    const group=document.createElement('optgroup');group.label=district.name;
+    for(const room of district.pages.flat()){
+      const option=document.createElement('option');option.value=room.id;option.textContent=two(room.rank)+' · '+room.title;
+      group.append(option);
     }
-    block.append(list);el.list.append(block);
+    el.jump.append(group);
   }
+}
+function createSpread(district,spread){
+  el.list.style.setProperty('--district',district.color);
+  const list=document.createElement('ul');
+  list.className='atlas-room-list';
+  for(const room of spread){
+    const row=document.createElement('li');
+    const button=makePreview(room);
+    const link=makeLink(room,'进入');
+    link.className='atlas-button';link.setAttribute('aria-label','进入 '+room.title);
+    row.append(button,link);list.append(row);
+  }
+  el.list.replaceChildren(list);
 }
 function persist(action,id) {
   state=updateAtlas(state,action,id,rooms);
@@ -90,53 +106,80 @@ function records(room){
     el.resume.href='/'+last.file;el.resume.dataset.open=last.id;
     el.resume.textContent='重新打开：'+last.title;
   }
-  el.noBookmarks.hidden=Boolean(state.bookmarks.length);
-  el.marks.replaceChildren(...state.bookmarks.map((id)=>{
-    const item=document.createElement('li'),favorite=byId.get(id);
-    item.append(makeLink(favorite,favorite.title));return item;
-  }));
+  const bookmarkKey=state.bookmarks.join('/');
+  if(bookmarkKey!==displayedBookmarks){
+    displayedBookmarks=bookmarkKey;
+    el.noBookmarks.hidden=Boolean(state.bookmarks.length);
+    el.marks.replaceChildren(...state.bookmarks.map((id)=>{
+      const item=document.createElement('li'),favorite=byId.get(id);
+      item.append(makeLink(favorite,favorite.title));return item;
+    }));
+  }
 }
-function render({layout=false}={}){
+function render(){
   const room=byId.get(selected);
-  el.count.textContent=rooms.length+' 个已登记场景';
-  el.prev.disabled=el.next.disabled=positions.length<2;
   if(!room){
     el.room.textContent='暂未登记场景';
     el.objective.textContent='只有已登记并可发布的工作室会出现在图谱中。';
-    el.enter.hidden=el.bookmark.hidden=el.rehearsal.hidden=true;
-    scene.render({rooms:positions,selected,state,suggestions:el.trail.checked});
+    el.enter.hidden=el.bookmark.hidden=el.rehearsal.hidden=el.pages.hidden=el.trail.parentElement.hidden=true;
+    el.prev.disabled=el.next.disabled=el.jump.disabled=true;
+    scene.render({rooms:[],selected,state,suggestions:false});
     return;
   }
-  if(layout){
-    const district=districts.get(room.area);
+  const district=districtById.get(room.area),spread=district.pages[room.page];
+  if(spread!==activeSpread){
+    activeSpread=spread;
+    el.mapName.textContent=district.name;
+    el.mapName.style.color=district.color;
+    el.pageLabel.textContent='分区 '+(room.page+1)+' / '+district.pages.length+' · '+spread.length+' 门廊';
+    el.pages.hidden=district.pages.length<2;
+    el.prev.disabled=el.next.disabled=district.count<2;
+    for(const [id,button] of courtButtons)button.setAttribute('aria-pressed',String(id===room.area));
+    createSpread(district,spread);
+  }
+  if(selected!==displayedSelection){
+    displayedSelection=selected;
+    districtSelection.set(district.id,room.id);
+    el.jump.value=room.id;
     el.sector.textContent=two(room.rank)+' / '+district.name;
     el.sector.style.color=district.color;
     el.room.textContent=room.title;el.objective.textContent=room.focus;
     el.enter.href='/'+room.file;el.enter.dataset.open=room.id;
     el.enter.setAttribute('aria-label','进入 '+room.title);
     renderPrerequisites(room);
+    for(const button of el.list.querySelectorAll('[data-preview]'))
+      button.setAttribute('aria-pressed',String(button.dataset.preview===selected));
   }
-  for(const button of el.list.querySelectorAll('[data-preview]'))
-    button.setAttribute('aria-pressed',String(button.dataset.preview===selected));
   records(room);
-  scene.render({rooms:positions,selected,state,suggestions:el.trail.checked});
+  scene.render({rooms:spread,selected,state,suggestions:el.trail.checked,color:district.color});
 }
 function select(id){
-  if(!byId.has(id)||id===selected)return;
+  if(!byId.has(id)||id===selected)return false;
   selected=id;
   try{history.replaceState(null,'','#'+id);}catch{/* user can still navigate */}
-  render({layout:true});
-  announce('已预览 '+byId.get(id).title+'。未记录为打开。');
+  render();
+  const room=byId.get(id),district=districtById.get(room.area);
+  announce(district.name+'，分区 '+(room.page+1)+' / '+district.pages.length+'。已预览 '+room.title+'，未记录为打开。');
+  return true;
 }
-function step(direction){
-  if(positions.length<2)return;
-  const i=positions.findIndex(({id})=>id===selected);
-  select(positions[(i+direction+positions.length)%positions.length].id);
+function step(direction,page=false){
+  const room=byId.get(selected);
+  if(!room)return;
+  const {pages}=districtById.get(room.area);
+  if(page){
+    select(pages[(room.page+direction+pages.length)%pages.length][0].id);
+    return;
+  }
+  const members=pages.flat(),index=members.indexOf(room);
+  select(members[(index+direction+members.length)%members.length].id);
 }
+el.jump.addEventListener('change',()=>select(el.jump.value));
 el.prev.addEventListener('click',()=>step(-1));
 el.next.addEventListener('click',()=>step(1));
+el.pagePrev.addEventListener('click',()=>step(-1,true));
+el.pageNext.addEventListener('click',()=>step(1,true));
 el.prev.parentElement.addEventListener('keydown',(event)=>{
-  if(event.target===el.trail||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.target===el.trail||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();step(event.key==='ArrowLeft'?-1:1);}
 });
 el.trail.addEventListener('change',()=>render());
@@ -145,7 +188,10 @@ el.rehearsal.addEventListener('click',()=>{persist('rehearsal',selected);render(
 el.clear.addEventListener('click',()=>{persist('clear');render();announce('已清除本页图谱记录，不影响场景成绩。');});
 document.addEventListener('click',(event)=>{
   const preview=event.target.closest?.('[data-preview]');
-  if(preview)select(preview.dataset.preview);
+  if(preview){
+    const moved=el.prereq.contains(preview);
+    if(select(preview.dataset.preview)&&moved)el.room.focus();
+  }
   const open=event.target.closest?.('a[data-open]');
   if(open&&byId.has(open.dataset.open)&&!event.defaultPrevented){
     persist('opened',open.dataset.open);
@@ -156,6 +202,6 @@ window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
 window.addEventListener('pageshow',(event)=>{
   if(!event.persisted)return;
   try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
-  render({layout:true});
+  render();
 });
-createList();render({layout:true});
+createPicker();render();

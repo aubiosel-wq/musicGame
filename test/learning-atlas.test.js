@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FIELD_STUDIES } from '../src/field-studies.js';
-import { atlasRooms, blankAtlas, placeRooms, readAtlas, updateAtlas } from '../src/learning-atlas-model.js';
+import { ATLAS_ROOMS_PER_PAGE, atlasRooms, blankAtlas, makeAtlasDistricts, placeRooms, readAtlas, updateAtlas } from '../src/learning-atlas-model.js';
+
+import { atlasPortalTargets } from '../src/learning-atlas-scene.js';
 
 const entry=(id,title=id,file=id+'.html')=>({id,title,file});
 test('only registered, local, unique play routes are listed; atlas filters itself',()=>{
@@ -37,4 +39,48 @@ test('malformed or obsolete saved state and bogus mastery fields cannot appear a
   assert.deepEqual(readAtlas({last:'retired',visits:['retired','a-room','a-room'],
     bookmarks:['retired'],rehearsals:['a-room'],mastery:100},rooms),
     {last:'a-room',visits:['a-room'],bookmarks:[],rehearsals:['a-room']});
+});
+
+test('25 and 60 registered routes remain searchable and paginated even in a single district',()=>{
+  for(const n of [25,60]){
+    const fixture=Array.from({length:n},(_,i)=>entry('fixture-'+i));
+    const catalog=atlasRooms(fixture);
+    const districts=makeAtlasDistricts(catalog);
+    assert.equal(districts.length,1);
+    assert.equal(districts[0].count,n);
+    assert.equal(districts[0].pages.length,Math.ceil(n/ATLAS_ROOMS_PER_PAGE));
+    assert.deepEqual(districts[0].pages.flat().map(({id})=>id),catalog.map(({id})=>id));
+    for(const [index,spread] of districts[0].pages.entries()){
+      assert.ok(spread.length>0&&spread.length<=ATLAS_ROOMS_PER_PAGE);
+      assert.ok(spread.every(({page,rank})=>page===index&&Number.isInteger(rank)));
+    }
+  }
+});
+test('manifest-defined districts must be recognized, known metadata wins, and existing numbers survive appends',()=>{
+  const fixture=[entry('first'),{...entry('second'),area:'stage'},
+    {...entry('third'),area:'unverified-area'},{...entry('concert-hall'),area:'sound'}];
+  const snapshot=fixture=>Object.fromEntries(placeRooms(atlasRooms(fixture)).map(({id,rank,area})=>[id,{rank,area}]));
+  assert.deepEqual(snapshot(fixture),{
+    first:{rank:1,area:'field'}, second:{rank:2,area:'stage'},
+    third:{rank:3,area:'field'}, 'concert-hall':{rank:4,area:'pulse'},
+  });
+  const appended=snapshot([...fixture,{...entry('another'),area:'pulse'}]);
+  delete appended.another;
+  assert.deepEqual(snapshot(fixture),appended);
+});
+test('every portal on any full or partial spread has an on-screen non-overlapping 44px CSS target',()=>{
+  const rooms=atlasRooms(Array.from({length:21},(_,i)=>entry(i<6?'portal-'+i:'ward-'+i)));
+  const first=makeAtlasDistricts(rooms)[0].pages[0];
+  for(const [w,h] of [[294,179],[364,222],[480,231],[582,280],[840,403]]){
+    for(let n=1;n<=6;n++){
+      const spread=makeAtlasDistricts(first.slice(0,n))[0].pages[0],targets=atlasPortalTargets(w,h,spread);
+      assert.equal(targets.length,n);
+      for(const [i,a] of targets.entries()){
+        assert.ok(a.width>=44&&a.height>=44&&a.left>=0&&a.top>=0&&a.left+a.width<=w&&a.top+a.height<=h);
+        for(const b of targets.slice(i+1)){
+          assert.ok(a.left+a.width<=b.left||b.left+b.width<=a.left||a.top+a.height<=b.top||b.top+b.height<=a.top);
+        }
+      }
+    }
+  }
 });

@@ -8,8 +8,10 @@ const { pathToFileURL } = require('node:url');
 (async () => {
   const root = resolve(__dirname, '..');
   const { FIELD_STUDIES } = await import(pathToFileURL(resolve(root, 'src/field-studies.js')));
-  const { atlasRooms, placeRooms } = await import(pathToFileURL(resolve(root, 'src/learning-atlas-model.js')));
-  const rooms = placeRooms(atlasRooms(FIELD_STUDIES));
+  const { atlasRooms, makeAtlasDistricts } = await import(pathToFileURL(resolve(root, 'src/learning-atlas-model.js')));
+  const { atlasPortalTargets } = await import(pathToFileURL(resolve(root, 'src/learning-atlas-scene.js')));
+  const districts = makeAtlasDistricts(atlasRooms(FIELD_STUDIES));
+  const rooms = districts.flatMap(({pages}) => pages.flat());
   const port = Number(process.env.QA_PORT || 4279);
   const origin = 'http://127.0.0.1:' + port, url = origin + '/learning-atlas.html';
   const server = process.env.ATLAS_STATIC ?
@@ -22,13 +24,13 @@ const { pathToFileURL } = require('node:url');
       executablePath: process.env.BROWSER_EXECUTABLE || undefined,
       args: ['--disable-dev-shm-usage'],
     });
-    const p = await browser.newPage({ viewport: { width: 1440, height: 950 }, reducedMotion: 'reduce' });
+    const p = await browser.newPage({ viewport: { width: 1440, height: 950 }, hasTouch: true, reducedMotion: 'reduce' });
     const errors = [];
     p.on('pageerror', (error) => errors.push(error.message));
     await p.goto(url);
     const canvas = p.locator('canvas[data-atlas-renderer=perspective]');
     await canvas.waitFor();
-    const visible = await p.locator('#atlas-districts a[data-open]').evaluateAll((list) => list.map((a) => a.dataset.open));
+    const visible = await p.locator('#atlas-jump option').evaluateAll((list) => list.map((a) => a.value));
     assert.deepEqual(new Set(visible), new Set(rooms.map(({ id }) => id)));
     assert.equal(visible.length, rooms.length);
     assert.ok(!visible.includes('learning-atlas'));
@@ -36,20 +38,29 @@ const { pathToFileURL } = require('node:url');
     await p.locator('#atlas-next').focus();
     await p.keyboard.press('ArrowRight');
     assert.notEqual(await p.locator('#atlas-room').textContent(), before);
-    const clickGate = async (room) => {
+    const pick = async (spread, room, touch=false) => {
       const bounds = await canvas.boundingBox();
-      const span = Math.max(7.44, ...rooms.map((r) => Math.abs(r.x)));
-      const last = Math.max(9, ...rooms.map((r) => r.z));
-      const focal = Math.min(bounds.width * 1.24 / Math.max(1, span / 7.44), bounds.height * 2.82);
-      const c = Math.cos(.56), s = Math.sin(.56), dy = 1.17 - (15.9 + Math.max(0,last-22)*.20), dz = room.z - 1.14 + 19.4;
-      const depth = dz*c-dy*s;
-      await canvas.click({ position: { x: bounds.width/2 + room.x*focal/depth, y: bounds.height*.57 - (dy*c+dz*s)*focal/depth } });
+      const target=atlasPortalTargets(Math.round(bounds.width),Math.round(bounds.height),spread).find((hit)=>hit.id===room.id);
+      assert.ok(target.width>=44&&target.height>=44);
+      const position={x:target.x+(touch?14:0),y:target.y+(touch?14:0)};
+      await (touch?canvas.tap({position}):canvas.click({position}));
+      assert.equal(await p.locator('#atlas-enter').getAttribute('data-open'), room.id);
       assert.equal(await p.locator('#atlas-room').textContent(), room.title);
     };
-    await clickGate(rooms[0]);
+    await pick(districts[0].pages[0],districts[0].pages[0][0]);
     await p.setViewportSize({ width: 390, height: 900 });
-    for (const room of rooms) await clickGate(room);
+    for (const district of districts) {
+      const districtButton=p.locator('#atlas-map-districts [data-district='+district.id+']');
+      await districtButton.click();
+      assert.equal(await districtButton.getAttribute('aria-pressed'),'true');
+      for(const spread of district.pages){
+        await p.locator('#atlas-jump').selectOption(spread[0].id);
+        assert.deepEqual(await p.locator('#atlas-districts a[data-open]').evaluateAll((list)=>list.map((a)=>a.dataset.open)),spread.map(({id})=>id));
+        for(const room of spread)await pick(spread,room,true);
+      }
+    }
     await p.setViewportSize({ width: 1440, height: 950 });
+    await p.locator('#atlas-jump').selectOption('harmony-forge');
     await p.locator('#atlas-districts [data-preview=harmony-forge]').click();
     await p.locator('#atlas-bookmark').click();
     await p.locator('#atlas-rehearsal').click();
@@ -63,6 +74,10 @@ const { pathToFileURL } = require('node:url');
     await p.locator('#atlas-resume').waitFor();
     assert.equal(await p.locator('#atlas-resume').getAttribute('href'), '/harmony-forge.html');
     await p.reload();
+    await p.locator('#atlas-jump').selectOption('ear-observatory');
+    assert.equal(await p.locator('#atlas-bookmarks [data-open=harmony-forge]').getAttribute('href'),'/harmony-forge.html');
+    assert.equal(await p.locator('#atlas-resume').getAttribute('href'),'/harmony-forge.html');
+    await p.locator('#atlas-jump').selectOption('harmony-forge');
     assert.equal(await p.locator('#atlas-bookmark').getAttribute('aria-pressed'), 'true');
     assert.equal(await p.locator('#atlas-rehearsal').getAttribute('aria-pressed'), 'true');
     assert.match(await p.locator('#atlas-record').textContent(), /从图谱打开过/);
@@ -80,10 +95,20 @@ const { pathToFileURL } = require('node:url');
     await fallback.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
     await fallback.goto(url);
     await fallback.locator('.atlas-fallback').waitFor();
-    assert.equal(await fallback.locator('#atlas-districts a[data-open]').count(), rooms.length);
+    assert.equal(await fallback.locator('#atlas-jump option').count(), rooms.length);
+    assert.equal(await fallback.locator('#atlas-jump').evaluate((el) => el.labels[0].textContent), '按场景名称选择');
+    await fallback.locator('#atlas-jump').focus();
+    await fallback.keyboard.press('ArrowDown');
+    assert.equal(await fallback.locator('#atlas-jump').inputValue(), await fallback.locator('#atlas-enter').getAttribute('data-open'));
+    await fallback.locator('#atlas-jump').selectOption('harmony-forge');
+    await fallback.locator('#atlas-prereq [data-preview=ear-observatory]').focus();
+    await fallback.keyboard.press('Enter');
+    assert.equal(await fallback.locator('#atlas-enter').getAttribute('href'),'/ear-observatory.html');
+    assert.equal(await fallback.evaluate(()=>document.activeElement.id),'atlas-room');
+    await Promise.all([fallback.waitForURL('**/ear-observatory.html'),fallback.locator('#atlas-districts [data-open=ear-observatory]').click()]);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ rooms: rooms.length, manifestOnly: true, canvasPick: true, keyboard: true,
-      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, errors }));
+      localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, touch: true, errors }));
   } finally {
     await browser?.close();
     server.kill();
