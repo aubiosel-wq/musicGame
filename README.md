@@ -32,6 +32,10 @@ The hall uses perspective-projected 3D geometry and browser-native audio, with k
 
 Choose **和声铸造室** from **3D Field Studies**. Move each of four voices on the 3D rails or use the equivalent input controls. Hear V7 and your draft I separately or together. C major offers coaching; a G major transfer checks the cadence, tendency tones, and parallel intervals without showing the reference solution.
 
+## 3D Standing-Wave Bench
+
+Choose **驻波实验室**. Excite an ideal fixed string, drag the point pickup along the 3D rail (or use its keyboard slider), isolate modes, and compare a node with an antinode. Then solve a repair ticket without amplitude, audio, or motion revealing the answer. The lab models a point displacement sensor, not a microphone.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161a23">
+  <meta name="description" content="在三维声学台架上激振、移动拾音器、比较驻波模态，最后独立解决拾音故障。">
+  <title>驻波实验室 · Overtone Music Academy</title>
+  <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/acoustics-lab.css">
+  <script type="module" src="./src/acoustics-lab-game.js"></script>
+</head>
+<body class="ac-page">
+<a class="ac-skip" href="#ac-main">跳到实验工作台</a>
+<header class="ac-top">
+  <a class="ac-brand" href="./">OVERTONE <span>返回音乐学院</span></a>
+  <p>星穹学院 / 声学工程 <strong>04</strong></p>
+</header>
+<main id="ac-main" class="ac-main">
+  <header class="ac-intro">
+    <div><p class="ac-kicker">ACOUSTICS WORKSHOP / MECHANICAL RESONANCE</p>
+      <h1>驻波实验室</h1>
+      <p>弦还在振，为什么拾音器里没有声音？找出「消失的泛音」，在失去示波提示后接手新的拾音故障。</p>
+    </div>
+    <p class="ac-tag"><span></span> 理想固定端弦 · 离线台架</p>
+  </header>
+  <nav class="ac-modes" aria-label="实验流程">
+    <button type="button" data-ac-mode="practice" aria-pressed="true"><b>01</b> 调校拾音台</button>
+    <button type="button" data-ac-mode="trial" aria-pressed="false" id="ac-trial-mode" disabled><b>02</b> 独立维修</button>
+  </nav>
+  <div class="ac-grid">
+    <section class="ac-scene-panel" aria-label="三维固定端弦台架">
+      <div class="ac-scene-bar"><span><i></i> STANDING WAVE BENCH</span><span id="ac-scene-indicator">俯视标尺 / 1.00 L</span></div>
+      <canvas id="ac-canvas" aria-hidden="true"></canvas>
+      <p id="ac-no-canvas" class="ac-empty" hidden>此浏览器没有绘图支持。位置滑块、音频和数字测量仍可用。</p>
+      <div class="ac-scene-legend">
+        <span class="ac-cyan"><i></i> 游动拾音器</span>
+        <span id="ac-mode-legend"><i></i> 振幅包络</span>
+        <span id="ac-scene-caption">拖动台架上的拾音器，或使用下方滑块。</span>
+      </div>
+      <div class="ac-position">
+        <label for="ac-pickup">拾音位置 <span>从左端计</span></label>
+        <output id="ac-position" for="ac-pickup">50.0% L</output>
+        <input id="ac-pickup" type="range" min="0" max="1000" step="5" value="500" aria-describedby="ac-position-help">
+        <div class="ac-ruler" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <span id="ac-position-help" class="ac-sr">方向键每次移动弦长的百分之零点五；也可使用触摸或点击。</span>
+      </div>
+    </section>
+    <section class="ac-console" aria-labelledby="ac-title">
+      <div class="ac-console-head"><p class="ac-kicker" id="ac-job">调校工单 / 1 OF 3</p><h2 id="ac-title">让二次谐波消失</h2><p id="ac-brief">先激振，再移动拾音器。在弦依然振动时，找到二次谐波的无信号点。</p></div>
+      <div class="ac-control">
+        <label for="ac-harmonic">激振模态</label>
+        <select id="ac-harmonic">
+          <option value="1">第 1 谐波</option><option value="2" selected>第 2 谐波</option><option value="3">第 3 谐波</option>
+          <option value="4">第 4 谐波</option><option value="5">第 5 谐波</option><option value="6">第 6 谐波</option>
+        </select>
+      </div>
+      <div id="ac-telemetry" class="ac-telemetry">
+        <div><span>第 n 谐波频率</span><strong id="ac-frequency">220 Hz</strong></div><div><span>波长 ÷ 弦长</span><strong id="ac-wavelength">1.000</strong></div>
+        <label class="ac-meter">拾音峰值 <output id="ac-amplitude">0%</output>
+          <meter id="ac-meter" min="0" max="1" value="0">0%</meter>
+        </label>
+      </div>
+      <p id="ac-blind-note" class="ac-blind" hidden>诊断封存：音频、振幅包络、模态频率与位置反馈已隐藏。提交后才显示对照。</p>
+      <div class="ac-actions">
+        <button id="ac-excite" type="button" class="ac-primary" aria-pressed="false">激振</button>
+        <button id="ac-audio" type="button" aria-pressed="false">开启声音</button>
+        <button id="ac-record" type="button">记录证据</button>
+        <button id="ac-next" type="button" class="ac-primary" hidden>下一故障</button>
+      </div>
+      <p id="ac-status" class="ac-status" role="status" aria-live="polite">设备待命。先按「激振」，声音可另行开启。</p>
+      <section id="ac-result" class="ac-result" aria-labelledby="ac-result-title" hidden>
+        <h3 id="ac-result-title" tabindex="-1">维修结果</h3>
+        <p id="ac-result-detail"></p>
+      </section>
+    </section>
+  </div>
+  <details class="ac-notes" id="ac-notes" open>
+    <summary>台架假设与信号模型</summary>
+    <p>均匀弦的两端固定，张力 T 和线密度 μ 恒定。每次只激发一个理想模态：波长 λₙ = 2L/n，频率 fₙ = n f₁，且 f₁ = √(T/μ)/(2L)。第 n 模态的节点位于 x/L = k/n（k = 0…n）。</p>
+    <p>把拾音器当作不接触弦的理想点式位移传感器：输出峰值与 |sin(nπx/L)| 成正比。绿色和金色描绘相反振相而不是不同音高。屏幕运动为慢放示意；听到的是按该位置相位和振幅合成的纯音；单独听纯音不能可靠区分绝对相位。这不是空气辐射、真实麦克风或吉他拾音系统的仿真。</p>
+    <p class="ac-reference">物理依据：<a href="https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance" target="_blank" rel="noopener noreferrer">OpenStax 大学物理 §16.6：驻波与共振</a>。</p>
+  </details>
+</main>
+<noscript>请开启 JavaScript 使用声学台架。</noscript>
+</body>
+</html>
