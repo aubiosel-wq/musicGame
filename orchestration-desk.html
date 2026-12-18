@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a2330">
+<meta name="description" content="在三维配器桌给三条音乐线匹配乐器、音区、奏法和力度，核对实音与分谱，并听 A/B。">
+<title>室内乐配器桌 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/orchestration-desk.css">
+<script type="module" src="./src/orchestration-desk-game.js"></script>
+</head>
+<body class="od-page"><a class="od-skip" href="#od-main">跳到配器桌</a>
+<header class="od-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>配器与总谱 / ORCHESTRATION <b>27</b></p></header>
+<main class="od-main" id="od-main">
+<header class="od-intro"><p class="od-kicker">CHAMBER ORCHESTRATION / PRODUCTION DESK</p><h1>室内乐配器桌</h1><p>同一段旋律可以换一种说法。给三条实音线分配演奏者，保留轮廓，再比较音区、起音、力度与时值怎样改变声部关系。</p></header>
+<section class="od-brief" aria-label="选择导演工单">
+ <div class="od-brief-picks" role="group" aria-label="工单">
+  <button id="od-guide" type="button" aria-pressed="true">01 · 午后序曲 / 引导</button>
+  <button id="od-transfer" type="button" aria-pressed="false">02 · 夜航序曲 / 迁移</button>
+ </div>
+ <div class="od-brief-content"><div><p class="od-kicker" id="od-brief-code"></p><h2 id="od-brief-title"></h2></div><div><p id="od-brief-text"></p><p id="od-brief-limits"></p></div></div>
+</section>
+<div class="od-layout">
+<section class="od-scene" aria-labelledby="od-deck-title">
+ <div class="od-stage-bar"><h2 id="od-deck-title">实音谱幕 / CONCERT GRID</h2><span id="od-deck-live">工作稿 B</span></div>
+ <canvas id="od-canvas" aria-hidden="true"></canvas>
+ <p class="od-fallback" id="od-fallback" hidden>绘图不可用。可用声部、分谱设置和下方实音表完成全部编辑、比较与验收。</p>
+ <div class="od-roles" role="group" aria-label="选择声部">
+  <button type="button" data-od-role="lead" aria-pressed="true"><span aria-hidden="true"></span>前景 <small>LEAD</small></button>
+  <button type="button" data-od-role="answer" aria-pressed="false"><span aria-hidden="true"></span>回应 <small>ANSWER</small></button>
+  <button type="button" data-od-role="floor" aria-pressed="false"><span aria-hidden="true"></span>低音 <small>FLOOR</small></button>
+ </div>
+ <p class="od-legend">横轴为拍，纵轴为共用实音音高。色条长度表示模型实发时长；× 表示模拟无法发音。点选舞台座位可改变当前线的乐器。</p>
+ <div class="od-transport">
+  <label for="od-solo">监听范围<select id="od-solo"><option value="all">合奏</option><option value="lead">独听 · 前景</option><option value="answer">独听 · 回应</option><option value="floor">独听 · 低音</option></select></label>
+  <div class="od-audio" role="group" aria-label="试听与参考">
+   <button type="button" id="od-listen-a">听 A · 参考</button><button type="button" id="od-listen-b" class="od-primary">听 B · 工作稿</button><button type="button" id="od-stop">停止</button><button type="button" id="od-pin">设 B 为 A</button>
+  </div>
+ </div>
+ <p class="od-live" id="od-audio-status" role="status">合奏用于对比层次，独听便于判断一条线的起音与间隙。A 是现有比较稿，不是标准答案。</p>
+</section>
+<section class="od-console" aria-labelledby="od-console-title">
+ <p class="od-kicker">PART EDITOR / 配器工位</p><h2 id="od-console-title"></h2>
+ <div class="od-fields">
+  <label for="od-instrument">演奏席位<select id="od-instrument"></select></label>
+  <label for="od-register">实音音区<select id="od-register"><option value="-1">整体低八度</option><option value="0">保留原八度</option><option value="1">整体高八度</option></select></label>
+  <label for="od-articulation">奏法<select id="od-articulation"></select></label>
+  <label for="od-dynamic">力度<select id="od-dynamic"></select></label>
+  <label class="od-field-wide" for="od-written">首个音的分谱记法<select id="od-written" aria-describedby="od-first"></select></label>
+ </div>
+ <p id="od-first" class="od-readout"></p><p id="od-window" class="od-readout"></p><p id="od-guide-hint" class="od-readout"></p>
+ <div class="od-actions"><button type="button" id="od-submit" class="od-primary">验收工作稿</button><button type="button" id="od-reset">重置工作稿</button></div>
+ <p class="od-live" id="od-status" role="status">先试听，再根据工单编辑三条线。</p>
+</section>
+</div>
+<div class="od-report">
+<section class="od-paper" aria-labelledby="od-report-title"><h2 id="od-report-title">验收回执</h2><p id="od-verdict">还没有提交。工单接受多种可行配器。</p><ul id="od-issues"></ul></section>
+<section class="od-paper" aria-labelledby="od-ledger-title"><h2 id="od-ledger-title">声部核对表</h2><p id="od-ledger-note"></p><ol id="od-ledger" class="od-ledger"></ol></section>
+</div>
+<details class="od-paper od-note"><summary>模型边界、验收标准与乐器依据</summary>
+ <p>这不是乐器演奏认证。模拟窗口与舒适音区是略缩窄的教学区间，作曲任务之外也有成熟的极端音区、特殊技法和别的记谱惯例。现代 F 圆号采用现行移调规则，不考旧式低音谱号。谱面练习检查音高和八度，不考等音拼写。</p>
+ <p>不改动谱面节奏和内部音程，只转移整个声部的八度。声部的相遇由模型包络的发音区间重叠决定：低音与上层间隔至少七个半音；前景高于回应的最低距离由工单给出。试听辨识度取若干合成包络采样点与邻近音区权重，要求较强的前景（模拟相对幅度 ≥ +2.5 dB），不是声压、心理声学测量或风格优劣判定。</p>
+ <p>立体声合成按同一模型播放长短和力度，不是乐器录音。未达到要求的安排仍可大部分试听，超出本工单窗口或不支持的奏法不发音。</p>
+ <p class="od-links">技法与范围参考：<a href="https://www.vsl.co.at/academy/woodwinds/clarinet">Vienna Symphonic Library · B♭ 单簧管</a> / <a href="https://www.vsl.co.at/academy/brass/horn-f">F 圆号</a> / <a href="https://www.vsl.co.at/academy/strings/viola">中提琴</a> / <a href="https://www.vsl.co.at/academy/woodwinds/bassoon">大管</a>。</p>
+</details>
+</main>
+<noscript><p class="od-noscript">这个工位需要 JavaScript 计算分谱和播放合成示例。</p></noscript>
+</body></html>

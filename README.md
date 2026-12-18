@@ -124,6 +124,10 @@ Choose **音乐节制作工坊** and dispatch a fictional three-program festival
 
 Choose **转调信号站** to route through a genuinely shared chord, prepare a new key and confirm it with a cadence. Listen to A/B phrases that begin the same way and differ only in what follows the temporary key arrival. The lesson distinguishes tonicization from modulation; it is not a complete harmonic writing exam.
 
+## 3D Chamber Orchestration Desk
+
+Choose **室内乐配器桌** to route three supplied parts to simulated ensemble instruments, adjust register, articulation and dynamics, then compare A/B playback and written notes against concert pitch. Pass more than one orchestration when it meets the new scene brief. The range and clarity rules are explicitly bounded teaching models.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -1351,10 +1351,15 @@
       "mapping": "inferred-game-atom",
       "goal": "将给定短主题改编为不同小编制且保留主旋律。",
       "mechanism": "更换乐组并试听各版，核对保留的旋律事件。",
-      "status": "not-present",
-      "route": null,
+      "status": "practice",
+      "route": {
+        "kind": "field-study",
+        "id": "orchestration-desk",
+        "entry": "orchestration-desk.html"
+      },
       "evidence": {
-        "criterion": "四组换座和音区操作未编辑实际配器材料。",
+        "criterion": "能将给定三声部改配并保留主题轮廓；尚未从短主题独立写新编制的全部分谱，记为练习。",
+        "sourceFile": "src/orchestration-desk-model.js",
         "external": null
       }
     },
