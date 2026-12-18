@@ -288,6 +288,10 @@ Choose **延留音对位工坊**. Write 4–3 and 7–6 suspensions with an actu
 
 Choose **三声部键盘工坊**. Hold three independent keyboard lines and compare their attack and release evidence. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Phrase Gallery
+
+Choose **声乐乐句廊**. Read and shape three singing phrases without masking a protected ensemble reply. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

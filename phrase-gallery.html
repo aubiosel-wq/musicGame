@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211b2e">
+<meta name="description" content="在三维声乐排练厅，读三乐句原创谱，安排主线的入口、力度与收尾，为合奏保留回应。">
+<title>声乐乐句廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/phrase-gallery.css">
+<script type="module" src="./src/phrase-gallery-game.js"></script>
+</head>
+<body class="pg-page">
+<a href="#pg-main" class="pg-skip">跳到乐句排练</a>
+<header class="pg-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>VOCAL STUDIES / SCORE &amp; ENSEMBLE</span></header>
+<main class="pg-main" id="pg-main">
+<header class="pg-intro"><p class="pg-kicker">VOCAL SCORE LAB / SPECIALIST PILOT</p><h1>声乐乐句廊</h1><p>把同一个“啊”读成三道完整的乐句：入场有落点，句中有方向，音尾把舞台交给合奏。</p><p class="pg-scope">只评估模拟谱面决策。所有旋律为原创、全部声音由合成器生成，不使用麦克风，不评估演唱能力。</p></header>
+<nav class="pg-buttons" aria-label="排练曲目"><button id="pg-guide" type="button" aria-pressed="true">01 · 留灯</button><button id="pg-transfer" type="button" aria-pressed="false">02 · 雪窗回声</button></nav>
+<div class="pg-grid">
+<section class="pg-stage" aria-labelledby="pg-stage-title">
+<header class="pg-panel-head"><div><p class="pg-kicker">REHEARSAL LOFT</p><h2 id="pg-stage-title"></h2></div><span id="pg-meter"></span></header>
+<canvas id="pg-canvas" aria-hidden="true" hidden></canvas>
+<p id="pg-fallback" class="pg-notice" hidden>无法绘制三维舞台。用下方的乐句按钮、谱与编辑器可完成同一练习。</p>
+<div class="pg-panel">
+<div class="pg-buttons" id="pg-phrases" role="group" aria-label="选择乐句"></div>
+<p class="pg-legend">粉色是主线；金色是你选的重心；蓝绿色是固定合奏。舞台音高键可标记你想突出的一音。</p>
+<div id="pg-score" class="pg-notation"></div>
+<p id="pg-cue"></p>
+<details>
+<summary>文字谱：逐音的位置、音高和书面时值</summary><ol id="pg-note-list"></ol>
+</details>
+<div class="pg-buttons" id="pg-audio-buttons" role="group" aria-label="试听配器">
+<button type="button" data-play="reference" aria-pressed="false">原谱 · 无力度弧</button>
+<button type="button" data-play="draft" aria-pressed="false">我的全曲</button>
+<button type="button" data-play="line" aria-pressed="false">只听我的主线</button>
+<button type="button" data-play="ensemble" aria-pressed="false">只听合奏</button>
+<button type="button" id="pg-stop">停止</button></div>
+<div class="pg-buttons" id="pg-demos" role="group" aria-label="引导演绎对照">
+<button type="button" data-play="clear" aria-pressed="false">示范 A · 清晰换手</button>
+<button type="button" data-play="flow" aria-pressed="false">示范 B · 连贯推进</button>
+</div>
+<p class="pg-status" id="pg-audio-status" role="status">静音也可以完成排练。合成的“啊”只是中性音色示意。</p>
+<progress id="pg-progress" hidden aria-hidden="true" value="0" max="100"></progress>
+</div>
+</section>
+<section class="pg-editor" aria-labelledby="pg-editor-title">
+<p class="pg-kicker">PHRASE BOOK / 演绎计划</p><h2 id="pg-editor-title">编辑三乐句</h2>
+<p id="pg-overview"></p>
+<p class="pg-notice" id="pg-coach"></p>
+<form id="pg-form" novalidate>
+<fieldset id="pg-fields">
+<legend id="pg-edit-label"></legend>
+<label for="pg-entry">首音入口</label>
+<select id="pg-entry" name="entry"><option value="-1">早半拍，保持后续起音</option><option value="0">跟原谱入口</option><option value="1">晚半拍，保持后续起音</option><option value="2">晚一拍，保持后续起音</option></select>
+<label for="pg-release">末音音尾</label>
+<select id="pg-release" name="release"><option value="-2">早一拍收音</option><option value="-1">早半拍收音</option><option value="0">到书面音尾收音</option><option value="1">晚半拍收音</option></select>
+<label for="pg-peak">乐句内的力度重心</label><select id="pg-peak" name="peak"></select>
+<label for="pg-level">力度形状</label>
+<select id="pg-level" name="level"><option value="0">平直</option><option value="1">轻幅起伏，再收回 p</option><option value="2">鲜明起伏，再收回 p</option></select>
+</fieldset>
+<p id="pg-bounds" class="pg-status"></p>
+<div class="pg-buttons"><button type="submit" class="pg-primary">复核三乐句</button><button type="button" id="pg-reset">还原原谱</button></div>
+</form>
+<section class="pg-result" id="pg-result" role="status" hidden></section>
+</section>
+</div>
+<footer class="pg-foot"><p>此练习不教换气方法、语音或身体技术，也不是实唱测试。所有时间边界只用于这两首原创模拟短曲。</p><p>课程背景：<a href="https://college.berklee.edu/vocal-jazz-choir" rel="noopener noreferrer" target="_blank">Berklee 合唱课程</a>分别处理力度、发音衔接与音乐诠释；<a href="https://college.berklee.edu/academics/undergraduate/core-music-curriculum/conducting-core" rel="noopener noreferrer" target="_blank">指挥核心课程</a>强调读谱与合奏排练。两个短曲与判定规则不是校方材料。</p></footer>
+</main>
+<noscript>请开启 JavaScript 使用声乐乐句廊。</noscript>
+</body>
+</html>
