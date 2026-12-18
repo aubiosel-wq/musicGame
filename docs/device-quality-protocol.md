@@ -1,0 +1,42 @@
+# Device-quality capture protocol
+
+This is a repeatable **local measurement**, not a score for a learner, a claim of AAA quality, or an audit of audio hardware. It runs a production build on an ephemeral loopback port. No website deployment, microphone permission, user profile, browser storage inspection, credentials, upload, device serial, or account is involved. Use a fresh build and a quiet machine.
+
+## Run it
+
+Requires Node 20+, the repository, and a locally available Playwright browser. Build before each release comparison:
+
+```sh
+npm run build
+node qa/device-quality-capture.cjs --engine chromium --viewport 390x844 --samples 3 --output quality-chromium.json
+node qa/device-quality-capture.cjs --engine webkit --viewport 390x844 --samples 3 --output quality-webkit.json
+```
+
+Defaults: Chromium, headless, `software-probe`, viewport 390×844, DPR 1, explicit `no-preference` rather than the system’s motion preference, three fresh contexts per route, build folder `dist`. Options include `--dist PATH`, `--executable PATH`, `--dpr 1.5`, `--reduced-motion reduce`, and `--raw` for relative frame gaps. If `--output` is omitted, JSON is written to stdout. Save JSON outside `dist`; choose a new filename for each report (existing files are not overwritten). The fixture does not install or update browsers.
+
+For an operator-declared run on a physical Mac, run it **on that Mac** with a dedicated local browser and write a fresh report:
+
+```sh
+node qa/device-quality-capture.cjs --engine webkit --headed --mode operator-declared-physical --viewport 390x844 --samples 5 --output quality-mac.json
+```
+
+This declaration is not verified or inferred. Headed Playwright still uses automation, and a short browser viewport is not a phone. Linux headless Chromium/WebKit reports are software probes, not iOS Safari or real-device results. Use the same artifact and fixture hashes, browser build, dimensions/DPR, motion preference, trial count and runner conditions for comparisons. Do not compare headless and declared-physical runs as if only one variable changed.
+
+## What each route measures
+
+| Route | First meaningful DOM state | First interactive DOM state | Automated trusted action and end of turn |
+| --- | --- | --- | --- |
+| Learning Atlas | Chosen room has a name and the map renderer or fallback is initialized | Native Next Portal can be used and the Enter link points to a room | Activate Next Portal with Enter; wait for the Enter link's target to change |
+| Restoration Bench | Source verification has completed and the before waveform exists | Native Process control is enabled | Click Process with default settings; wait for the after waveform element, without reading grades, scores, or PCM |
+| Tempo Trajectory | Scenario label and renderer/fallback exist | Native Start control is enabled | Click Start; wait for the entry control to arm, without entering a tap or completing a scored exercise |
+
+The Atlas uses native keyboard activation on purpose: short-screen pointer auto-scroll can be unstable in headless engines. This measurement is not a test of touch reachability. Entry measurements are relative to the document's performance origin; they are explicit DOM milestones, not pixel accuracy, readiness of every feature, or first audio heard. Browser FCP is reported when available, otherwise null. The browser delivers these Playwright activations as trusted click events; it does not measure human reaction, microphone-to-output, Bluetooth, or real input hardware latency. The dispatch-to-ready interval starts inside a capture listener, not at an OS input queue or Playwright command. Compatible DOM event-to-ready/queue measures are reported separately when the browser provides a usable relative event timestamp.
+
+Each input starts a 650 ms **in-page** animation-frame observation window. The report includes actual observation duration, frame-gap sample count, nearest-rank p50/p95, and optional raw gaps. Descriptive p50 needs at least one sample; p95 is withheld below 20. Adjacent frame gaps in one window are correlated, and sparse or stale samples are not hardware certification. Across independent entry/turn trials, p95 therefore remains null at the default three trials; run at least 20 eligible trials if a descriptive trial p95 is required. A frame count of zero can be an observation, but unavailable time is null with a reason, never zero latency. Failed or missing trials are shown separately and excluded from route summaries. A nonzero process exit indicates a capture or functional failure, not that a latency budget was breached.
+
+## Lifecycle, provenance, and limits
+
+- A separate Tempo pass avoids adding audio or scheduling wrappers to the performance trials. It starts audio, clicks the real Academy navigation link, goes Back, verifies idle state, then performs a manual restart. Only genuine trusted hidden/pagehide events are observed. A fresh in-memory same-origin browser channel relays fixed numeric/boolean lifecycle data to a fixture-owned receiver; no page console harvesting or storage is used. If the browser does not deliver hidden, the result is null; no synthetic substitution is made. Compare the reported pagehide persistence and same-document identity instead of treating any Back as a BFCache hit. Instrumented and headless contexts can alter cache eligibility.
+- Scheduled oscillator/rAF counts describe instrumented JavaScript calls, not audible output, power draw, native memory, or every subsystem. No physical backgrounding capability is inferred from the browser. The fixture creates no learner data and captures no imported/local values.
+- Release identity hashes a sorted manifest of recognized public flat root HTML, styles, scripts and asset paths, content SHA-256 values, and byte lengths. Files are served from that pinned in-memory snapshot. It does not read unrecognized filenames, nested asset/source directories, symlinks in the public build, private data, or browser/OS identifiers beyond browser version, OS/arch and kernel release.
+- Fresh nonpersistent contexts, no-store server responses, Playwright routing, and service-worker blocking define the cold sample; these do not cool OS/disk caches or restart the browser process each time. Counts include the document, scripts, fonts, images and worker/asset requests seen by the fixture server in each sampling phase. Byte counts are uncompressed response body sizes issued by that server, not Vercel transfer sizes. The fixture blocks off-origin or non-GET HTTP requests without sending them, denies media-device access, and blocks WebSocket requests when supported by the Playwright version. The local receiver is only used after performance trials, outside the release identity and entry resource counts.
