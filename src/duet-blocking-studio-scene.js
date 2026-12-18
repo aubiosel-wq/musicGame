@@ -46,8 +46,36 @@ function person(c,p,x,z,k,on,time,w){
  c.beginPath();c.arc(u,v,radius,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#e6d7c0';c.lineWidth=on?1.75:.75;c.stroke();
  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#243340';c.font='800 '+Math.max(8,radius+2)+'px system-ui';c.fillText(k.toUpperCase(),u,v);
 }
+// Show only the actively edited draft segment. No proposed locations, grade
+// cues, or movement through a neutral fixed-score audition.
+function draftLeg(c,p,s){
+ if(!s.drawRoles)return;
+ const d=s.plan;
+ const leg=s.field==='reply'?(Number.isInteger(d.entry)?[s.scene.wing,MARKS[d.reply]]:null):
+  s.field==='leadClose'?[MARKS[d.opening],MARKS[d.leadClose]]:
+  s.field==='replyClose'?[MARKS[d.reply],MARKS[d.replyClose]]:null;
+ if(!leg?.[0]||!leg[1])return;
+ const pts=leg.map(([x,z])=>P(x,.10,z)),a=p(pts[0]),b=p(pts[1]);
+ const dx=b[0]-a[0],dy=b[1]-a[1],distance=Math.hypot(dx,dy);
+ if(distance<7)return;
+ const ink='#ffe5bc';
+ c.save();
+ c.setLineDash([4,3]);
+ face(c,p,pts,null,'#19242de6',3.45);
+ face(c,p,pts,null,ink,1.5);
+ c.setLineDash([]);
+ if(distance>16){
+  const ux=dx/distance,uy=dy/distance;
+  const x=a[0]+.72*dx,y=a[1]+.72*dy;
+  const arrow=[[x-ux*5-uy*3,y-uy*5+ux*3],[x,y],[x-ux*5+uy*3,y-uy*5-ux*3]];
+  face(c,x=>x,arrow,null,'#19242de6',3.6);
+  face(c,x=>x,arrow,null,ink,1.6);
+ }
+ c.restore();
+}
 function sceneStage(c,p,w,s){
  const q=s.scene,events=q.score.filter(n=>s.time>=n.at&&s.time<n.at+n.length);
+ draftLeg(c,p,s);
  const positions=['a','b'].map(k=>({k,point:s.drawRoles?at(q,s.plan,k,s.time):null,active:events.some(n=>n.role===k)})).filter(x=>x.point);
  for(const [code,[x,z]] of Object.entries(MARKS)){
   const chosen=s.plan[s.field]===code;
