@@ -1962,11 +1962,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "从带有底噪及爆音的授权实录恢复到规定交付格式。",
-      "mechanism": "在多轨录音间修复、比较动态和导出。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在 3D 波形台定位损坏拍段并调节窄陷波及局部修复，新录音独立完成并实际导出。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "restoration-bench",
+        "entry": "restoration-bench.html"
+      },
       "evidence": {
-        "criterion": "合成波形试听或 MIDI 导出不证明实录修复。",
+        "criterion": "在授权的真实钢琴录音上修复教学注入的嗡声与爆音，按指定 PCM WAV 交付，独立核对杂音抑制与音乐保全。",
+        "unit": {
+          "file": "test/restoration-bench.test.js",
+          "testName": "processing succeeds on both actual recordings without needing clean PCM as input"
+        },
+        "browser": {
+          "file": "qa/restoration-bench.cjs",
+          "probe": "actualBufferPlayback:true"
+        },
         "external": null
       }
     },

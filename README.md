@@ -208,6 +208,10 @@ Choose **动机展开工坊**. Develop a four-note motif across six measures, wi
 
 Choose **音源权利交接库**. Build an auditable recording-only source record in a 3D document cabinet. Verify an artist's CC0 release, then assemble and export a fresh ShareAlike handoff.
 
+## 3D Restoration Bench
+
+Choose **录音修复台**. Restore controlled hum and clicks added to two documented CC0 piano performances, then export a measured PCM WAV.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

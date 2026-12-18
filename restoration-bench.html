@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#273844">
+<title>录音修复台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/restoration-bench.css">
+<script type="module" src="/src/restoration-bench-game.js"></script>
+</head>
+<body class="rb-page">
+<a class="rb-skip" href="#rb-editor">跳到修复控件</a>
+<header class="rb-bar"><a href="/">← Overtone Music Academy</a><span>C08.08 · CAPTURED AUDIO RESTORATION</span></header>
+<main class="rb-main">
+<header class="rb-intro"><p class="rb-tag">录音档案 / RESTORE WITHOUT ERASING THE MUSIC</p><h1>录音修复台</h1>
+<p>把低频嗡声和孤立点击从真正演奏的钢琴里分开。要修掉干扰，也要留下琴键起音和声音的细节。</p></header>
+<div class="rb-layout">
+<section class="rb-stage" aria-labelledby="rb-stage-title">
+  <div class="rb-stage-head"><h2 id="rb-stage-title">档案检修间</h2><span id="rb-case"></span></div>
+  <canvas id="rb-canvas" aria-hidden="true"></canvas>
+  <p id="rb-fallback" class="rb-detail" hidden>立体面板不可用。原生时间窗、试听、处理、核对与 WAV 下载仍可使用。</p>
+  <p class="rb-detail">15 个半秒区段按编号排列。铜框是当前试听区段，标记后才尝试修复。可看波形，也可只听该段。</p>
+  <div class="rb-plots">
+    <div><h3>时域波形</h3><div id="rb-wave"></div></div>
+    <div><h3>低频观察 · 32–70 Hz</h3><div id="rb-spectrum"></div><p class="rb-detail" id="rb-bands"></p></div>
+  </div>
+</section>
+<section class="rb-desk" aria-labelledby="rb-desk-title">
+  <p class="rb-tag" id="rb-mode"></p><h2 id="rb-desk-title">修复工单</h2>
+  <p class="rb-detail" id="rb-brief"></p>
+  <div class="rb-actions" role="group" aria-label="请选择录音">
+    <button type="button" id="rb-guided" aria-pressed="true">Aria 导练</button>
+    <button type="button" id="rb-transfer" aria-pressed="false">第一变奏迁移</button>
+  </div>
+  <h3>试听同一录音</h3>
+  <div class="rb-actions" role="group" aria-label="试听完整片段">
+    <button type="button" data-play="raw">带干扰</button>
+    <button type="button" data-play="after" disabled>修复后</button>
+    <button type="button" data-play="clean" id="rb-clean" disabled>听未加干扰的导练录音</button>
+    <button type="button" id="rb-stop">停止声音</button>
+  </div>
+  <p class="rb-status" id="rb-audio" role="status" aria-atomic="true">读取真实钢琴录音。</p>
+  <p class="rb-detail" id="rb-proof"></p>
+  <p class="rb-detail">7.50 秒、24 kHz、双声道。录音来自实际钢琴演奏；嗡声和点击是教学程序叠加，不是原录音的缺陷。</p>
+</section>
+</div>
+
+<section class="rb-editor" id="rb-editor" tabindex="-1" aria-labelledby="rb-editor-title">
+  <div class="rb-editor-head"><h2 id="rb-editor-title">处理与听检</h2><p id="rb-window"></p></div>
+  <div id="rb-segments" class="rb-segments"></div>
+  <div class="rb-actions" role="group" aria-label="试听选中区段和修复标记">
+    <button type="button" data-play="segment" disabled>听选段带干扰</button>
+    <button type="button" data-play="segmentAfter" disabled>听选段修复后</button>
+    <button type="button" id="rb-mark" aria-pressed="false" disabled>标记区段查找点击</button>
+    <button type="button" id="rb-clear" disabled>清除所有标记</button>
+  </div>
+  <div class="rb-controls">
+    <label>窄带陷波中心<select id="rb-frequency"><option value="0">不做陷波</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select></label>
+    <label>陷波宽度<select id="rb-intensity"><option value="balanced">窄带</option><option value="veryNarrow">更窄</option><option value="broad">宽一些</option></select></label>
+    <label>点击插值宽度<select id="rb-patch"><option value="precise">精细局部</option><option value="medium">略宽局部</option><option value="wide">大范围抹平（对照）</option></select></label>
+    <label class="rb-check"><input type="checkbox" id="rb-lowpass"> 粗低通 1.2 kHz（对照）</label>
+  </div>
+  <div class="rb-actions">
+    <button type="button" id="rb-run" class="rb-primary" disabled>实际处理并核对</button>
+    <button type="button" id="rb-export" disabled>下载已验证 WAV</button>
+  </div>
+  <p id="rb-result" class="rb-status" role="status" aria-atomic="true">未处理。核对会分别看嗡声、点击和琴声保留。</p>
+  <ul id="rb-scores" class="rb-scores"></ul>
+  <p id="rb-download" class="rb-detail"></p>
+</section>
+<details class="rb-notes">
+  <summary>录音出处、修复范围和指标</summary>
+  <p>J. S. Bach《Goldberg Variations, BWV 988》，钢琴：Kimiko Ishizaka（2012 年 Open Goldberg Variations）。演奏者的 <a href="https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano#about" rel="noreferrer">专辑声明</a> 和 <a href="https://opengoldbergvariations.org/" rel="noreferrer">原项目</a> 对此录音公开许可；许可为 <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>。源档：<a href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&amp;oldid=1090765086" rel="noreferrer">Aria</a>、<a href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg&amp;oldid=1087540073" rel="noreferrer">Variatio 1</a>。短样取自已公开的有损档案副本，再转为 PCM；并非未压缩的母带。</p>
+  <p>处理只读取加干扰后的样本，在标记窗口找尖峰，从相邻样本插值，并对选择的频率做陷波。未加干扰的同一录音只用于教学试听和评分，不用来生成修复样本。</p>
+  <p>固定样本核对采用真实信号比值：已知嗡声抑制至少 20 dB、最差点击改善至少 13 dB、点击邻域之外的琴声误差比至少 25 dB、最差被抽查起音的差分保留比至少 13 dB，且无削波。分贝数越大表示该项在本夹具上越接近。此方法不保证能修复任意录音、严重削波或未知干扰。WAV 在本页本地生成，不上传。</p>
+</details>
+<noscript><p>此练习需要浏览器 JavaScript 才能处理录音。<a href="/">回到学院</a></p></noscript>
+</main></body></html>
