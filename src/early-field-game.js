@@ -8,7 +8,7 @@ const time=seconds=>(seconds*1000).toFixed(2);
 const display=x=>x.toFixed(3);
 const canvas=by('canvas'),renderer=fieldScene(canvas,cycle,chooseSeat);
 const buttons=[...document.querySelectorAll('[data-play]')],controls=new Map();
-let key='guide',lab=LABS[key],draft=startDraft(lab),focus='all',stats,context,playback=null,token=0;
+let key='guide',lab=LABS[key],draft=startDraft(lab),focus='all',stats,context,playback=null,arming=false,token=0;
 const focusButtons=new Map();
 canvas.hidden=!renderer;by('fallback').hidden=!!renderer;
 function visual(){
@@ -86,19 +86,20 @@ function changeLab(id){
   metrics();
 }
 function stop(text){
-  token++;
+  token++;arming=false;
   if(playback){clearTimeout(playback.timer);playback.session.stop();playback=null;}
   for(const b of buttons)b.setAttribute('aria-pressed','false');
   by('audio').textContent=text;
 }
 async function play(kind){
-  stop('正在准备模拟试听…');const call=token;
+  if(document.hidden)return;
+  stop('正在准备模拟试听…');const call=token;arming=true;
   try{
     const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)throw Error('No audio');
     context??=new Audio();if(context.state!=='running')await context.resume();
     if(token!==call)return;
     const reference=kind==='reference';
-    if(reference&&key!=='guide')return;
+    if(reference&&key!=='guide'){stop('参考试听只在引导房间开放。');return;}
     const slow=by('slow').checked,composition=listenPlan(lab,reference?startDraft(lab):draft,reference?'mix':kind,slow),start=context.currentTime+.058;
     const session=scheduleField(context,composition,start);
     const b=buttons.find(b=>b.dataset.play===kind);
@@ -109,7 +110,7 @@ async function play(kind){
       if(context.currentTime<start+composition.duration){playback.timer=setTimeout(ended,70);return;}
       stop('完成。换听位、路径或墙面后可重听。');
     };
-    playback={session,timer:setTimeout(ended,(composition.duration+.065)*1000)};
+    playback={session,timer:setTimeout(ended,(composition.duration+.065)*1000)};arming=false;
   }catch{if(token===call)stop('当前浏览器无法试听。仍可依据路径表和模拟数值复核。');}
 }
 for(const k of Object.keys(LABS))by(k).addEventListener('click',()=>{if(k!==key)changeLab(k);});
@@ -123,5 +124,7 @@ by('work').addEventListener('submit',e=>{
   for(const s of assessment.rules){const li=node('li',(s.pass?'通过 · ':'检查 · ')+s.title+'：'+s.detail);li.dataset.rule=s.id;li.dataset.pass=String(s.pass);ul.append(li);}
   r.dataset.pass=String(assessment.pass);r.replaceChildren(node('h3',assessment.pass?'通过：已保留直达并控制早期反射':'请回看这些监听条件'),ul);r.hidden=false;
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playback)stop('页面已隐藏，试听暂停。');});
+function suspend(){if(arming||playback)stop('页面已隐藏，试听暂停。');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
+addEventListener('pagehide',suspend);
 changeLab('guide');
