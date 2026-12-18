@@ -1,6 +1,7 @@
 // One manifest drives Academy navigation, the local server and the static build.
 // Add entries only when their playable HTML routes are ready for integration.
 export const FIELD_STUDIES = Object.freeze([
+  Object.freeze({ id: 'learning-atlas', file: 'learning-atlas.html', title: '学院图谱', icon: 'route' }),
   Object.freeze({ id: 'concert-hall', file: 'concert-hall.html', title: '3D 合奏排练厅', icon: 'rhythm' }),
   Object.freeze({ id: 'harmony-forge', file: 'harmony-forge.html', title: '和声铸造室', icon: 'harmony' }),
   Object.freeze({ id: 'acoustics-lab', file: 'acoustics-lab.html', title: '驻波实验室', icon: 'physics' }),

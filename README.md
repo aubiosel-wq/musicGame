@@ -72,6 +72,10 @@ Choose **节奏十字路口**. Listen to separate roles at three seats, reconstr
 
 Choose **录音控制室**. Move the source and virtual microphone, compare one direct and one reflected path, and process actual Web Audio with gain, high-pass and pan. The analytic estimates are separate from the browser’s measured digital sample peaks; there is no physical microphone input or room measurement.
 
+## 3D Academy Atlas
+
+Choose **学院图谱** to navigate the released studies on a single 3D campus map. The native room list works without Canvas. Suggested preparation is not a gate; bookmarks, last-opened rooms, and self-reported rehearsals stay in the current browser and never imply mastery.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
