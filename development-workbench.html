@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2a3544">
+<title>动机展开工坊 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/development-workbench.css">
+<script type="module" src="/src/development-workbench-game.js"></script>
+</head>
+<body class="dw-page">
+<a class="dw-skip" href="#dw-editor">跳到六小节录入台</a>
+<header class="dw-bar"><a href="/">← Overtone Music Academy</a><span>C07.08 · CONTINUOUS MOTIVIC DEVELOPMENT</span></header>
+<main class="dw-main">
+<header class="dw-intro"><p class="dw-tag">连续写作 / FROM A MOTIF TO A PASSAGE</p><h1>动机展开工坊</h1>
+<p>一开始只有四个音。把它移到另一层，截成短句，再把节奏拉长到两小节；最后让它留下可辨认的回声，再落到主音。</p></header>
+<div class="dw-layout">
+<section class="dw-stage" aria-labelledby="dw-stage-head">
+  <div class="dw-stage-head"><h2 id="dw-stage-head">六小节声音轨</h2><span id="dw-piece"></span></div>
+  <canvas id="dw-canvas" aria-hidden="true"></canvas>
+  <p class="dw-detail" id="dw-fallback" hidden>立体台不可用。原生时间轨、写入、搬运和全部声音仍可使用。</p>
+  <p class="dw-detail">远排是第 1–3 小节，近排是第 4–6 小节。点击任一桌面选择小节；亮点是起音，横线是时值。跨线持续但不重新起音。</p>
+  <p class="dw-source" id="dw-source"></p>
+</section>
+<section class="dw-desk" aria-labelledby="dw-desk-head">
+  <p class="dw-tag" id="dw-mode"></p><h2 id="dw-desk-head">展开工单</h2>
+  <p class="dw-detail" id="dw-brief"></p>
+  <div class="dw-actions" role="group" aria-label="选择曲目">
+    <button type="button" id="dw-guided" aria-pressed="true">C 大调导练</button>
+    <button type="button" id="dw-transfer" aria-pressed="false">D 大调迁移</button>
+  </div>
+  <div class="dw-actions" role="group" aria-label="试听">
+    <button type="button" data-play="motif">只听原动机</button>
+    <button type="button" data-play="line">试听我的旋律</button>
+    <button type="button" data-play="stage" class="dw-primary">听完整排练</button>
+    <button type="button" id="dw-stop">停止声音</button>
+  </div>
+  <div class="dw-actions" id="dw-demo">
+    <button type="button" data-play="good">听完整的示例</button>
+    <button type="button" data-play="short">听扩大失败的版本</button>
+  </div>
+  <p class="dw-status" id="dw-audio" role="status" aria-atomic="true">踏音和拍点只是试听背景，不替你填写旋律。</p>
+  <ol class="dw-rules">
+    <li>第 2 小节：原节奏不变，整段上移 5 或 7 个半音。</li>
+    <li>第 3 小节：截取首三音或末三音，保留音程，写成连续的三个单格音。可移 −5、0、+5 或 +7 半音。</li>
+    <li>第 4–5 小节：从第 4 小节开头把原动机的起点和时值都乘二。可整段移 −5、0 或 +5 半音。</li>
+    <li id="dw-closure"></li>
+  </ol>
+</section>
+</div>
+
+<section class="dw-editor" id="dw-editor" tabindex="-1" aria-labelledby="dw-editor-title">
+  <div class="dw-editor-head"><h2 id="dw-editor-title">六小节录入台</h2><p id="dw-selected"></p></div>
+  <div class="dw-grid" id="dw-grid"></div>
+  <p class="dw-detail">每格为一个八分音符。方向键在时间轨逐格移动；起音格有音名，持续格不能再加新起音。第 1 小节原动机锁定。</p>
+  <div class="dw-forms">
+    <fieldset class="dw-edit"><legend>单音笔</legend>
+      <div class="dw-actions">
+        <label>音高<select id="dw-pitch"></select></label>
+        <label>时值（格）<select id="dw-length"></select></label>
+        <button type="button" id="dw-write">写入本格</button>
+        <button type="button" id="dw-erase">擦掉本音</button>
+      </div>
+    </fieldset>
+    <fieldset class="dw-edit"><legend>动机搬运</legend>
+      <div class="dw-actions">
+        <label>变换<select id="dw-tool">
+          <option value="copy">保留起点与时值</option><option value="head">压紧首三音</option><option value="tail">压紧末三音</option>
+          <option value="double">起点和时值各 ×2</option><option value="echo">保留末两音音程</option>
+        </select></label>
+        <label>移位（半音）<select id="dw-shift"></select></label>
+        <button type="button" id="dw-apply">从本格铺入</button>
+      </div>
+      <p class="dw-detail">变换始终以本轮原动机为材料。写进哪小节、从哪格开始由你决定；这个工具不判断你的落点是否符合工单。</p>
+    </fieldset>
+  </div>
+  <div class="dw-actions">
+    <button type="button" id="dw-submit" class="dw-primary">核对展开</button>
+    <button type="button" id="dw-clear">清空展开段</button>
+  </div>
+  <p class="dw-status" id="dw-result" role="status" aria-atomic="true">核对四段可追踪关系；不评价作品是否悦耳。</p>
+  <ul id="dw-report"></ul>
+</section>
+<details class="dw-notes">
+  <summary>从片段发展成连续音乐</summary>
+  <p>本关的六小节是一段连续发展的短练习，不是完整奏鸣曲发展部。代码只按本工单核对移位、截取、同比例扩大和导音到主音的收束；真实创作可以有更多手法、不同形式与审美判断。</p>
+  <p>片段与扩大参考 <a href="https://musictheory.pugetsound.edu/mt21c/FragmentSection.html" rel="noreferrer">University of Puget Sound：Fragment</a> 和 <a href="https://musictheory.pugetsound.edu/mt21c/MelodicAlteration.html" rel="noreferrer">Melodic Alteration</a>。本关旋律、录入材料和合成声音原创。</p>
+</details>
+<noscript><p>此练习需要 JavaScript 才能编辑和试听。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

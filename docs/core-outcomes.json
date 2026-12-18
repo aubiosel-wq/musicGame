@@ -1731,11 +1731,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在更长发展段中按任务约束保留一处可追踪的动机变形。",
-      "mechanism": "在 3D 片段串上标出来源与转化路径。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在六小节空间谱带独立编辑可听的展开，换调、拍号、速度及原动机仍要保留规则指定关系。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "development-workbench",
+        "entry": "development-workbench.html"
+      },
       "evidence": {
-        "criterion": "目前短动机与固定终章不够支持长段发展评分。",
+        "criterion": "在六小节写作中保留可逐事件追踪的动机变形，分别核对位移、截取、扩大与收束。",
+        "unit": {
+          "file": "test/development-workbench.test.js",
+          "testName": "at least two held-out realizations pass four distinct timed relationships through all six measures"
+        },
+        "browser": {
+          "file": "qa/development-workbench.cjs",
+          "probe": "twoTransferScoresPassed:true"
+        },
         "external": null
       }
     },

@@ -200,6 +200,10 @@ Choose **版本证据扫描室**. Compare three traceable BWV 846 source witness
 
 Choose **试音观测室**. Operate a digital fader, then compare two independent fictional measurements to see why dBFS does not determine acoustic sound pressure or a safety verdict.
 
+## 3D Development Workbench
+
+Choose **动机展开工坊**. Develop a four-note motif across six measures, with a sequence, fragment, cross-bar augmentation, and linked ending in a fresh meter and key.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
