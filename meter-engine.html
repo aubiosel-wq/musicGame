@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a2530"><title>节拍构型台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/meter-engine.css">
+<script type="module" src="/src/meter-engine-game.js"></script>
+</head>
+<body class="meter-page">
+<a class="meter-skip" href="#meter-editor">跳到原生标记板</a>
+<header class="meter-bar"><a href="/">← Overtone Music Academy</a><span>C01 / C02 · METRIC REGROUPING</span></header>
+<main class="meter-main">
+<header class="meter-intro"><p class="meter-tag">节拍实验室 / PULSE AND SYNCOPATION</p><h1>节拍构型台</h1>
+<p>让同一条动机先落在三个短拍，再落在两个长拍上。演奏没有移位，但你听到的落脚点可以改变。</p></header>
+<div class="meter-world">
+  <section class="meter-case" aria-labelledby="meter-stage-title">
+    <div class="meter-case-head"><h2 id="meter-stage-title">双轨构型台</h2><span id="meter-phrase"></span></div>
+    <canvas aria-hidden="true" id="meter-canvas"></canvas>
+    <p class="meter-desc" id="meter-fallback" hidden>立体轨道不可用。下方标记板、抄本与全部试听功能仍可使用。</p>
+    <p class="meter-desc">远轨第 1–6 格，近轨第 7–12 格。点轨道可标记。高架线表示你标出的拍点，铜色表示你标出的持续切分。</p>
+    <div class="meter-score" aria-labelledby="meter-score-head">
+      <h2 id="meter-score-head">固定击点抄本</h2>
+      <p>一条线只记录起音与时值，不写拍号、分组或重音。连线表示同一音持续，不是新的起音。</p>
+      <div id="meter-score-bars"></div>
+    </div>
+  </section>
+  <section class="meter-desk" aria-labelledby="meter-task-title">
+    <p id="meter-badge" class="meter-tag">01 / GUIDED AUDITION</p><h2 id="meter-task-title">对照听两种分组</h2>
+    <p id="meter-instructions"></p>
+    <div class="meter-listen" role="group" aria-label="音频试听">
+      <button type="button" data-play="dry">只听原动机</button>
+      <button type="button" data-play="subdivision">加等距细分</button>
+      <button type="button" data-play="triple" class="meter-guided">听 3/4 参照</button>
+      <button type="button" data-play="duple" class="meter-guided">听 6/8 参照</button>
+      <button type="button" data-play="accent" class="meter-guided">听离拍短音加重</button>
+      <button type="button" data-play="hidden" id="meter-hidden-audio" hidden>听本题的拍组参照</button>
+      <button type="button" data-play="draft">试听我的拍点</button>
+      <button type="button" id="meter-stop">停止声音</button>
+    </div>
+    <p class="meter-status" id="meter-audio-status" role="status" aria-atomic="true">合成旋律、等距细分和参照拍点为独立声部。</p>
+    <div class="meter-choice">
+      <label for="meter-choice" id="meter-choice-label">本轮要核对的分组</label>
+      <select id="meter-choice">
+        <option value="">选择拍号</option>
+        <option value="triple">3/4 · 每拍两格</option>
+        <option value="duple">6/8 · 每拍三格</option>
+      </select>
+    </div>
+    <label class="meter-hints" id="meter-hint-option"><input type="checkbox" id="meter-hints"> 在轨道上显示导练拍点</label>
+    <p class="meter-desc" id="meter-guide-tip">第 8 格的短音可以加重而不跨拍。这里把「离拍起音且持续越过下一拍点」作为持续切分的判据。</p>
+    <div class="meter-exercises" role="group" aria-label="选择练习">
+      <button type="button" id="meter-guide" aria-pressed="true">双拍组导练</button>
+      <button type="button" id="meter-transfer" aria-pressed="false">换新动机听辨</button>
+      <button type="button" id="meter-other" hidden>更换盲听题</button>
+    </div>
+  </section>
+</div>
+<section class="meter-editor" id="meter-editor" aria-labelledby="meter-editor-title">
+  <div class="meter-editor-head"><h2 id="meter-editor-title">原生标记板</h2>
+  <fieldset class="meter-layer"><legend>当前编辑层</legend>
+    <label><input type="radio" name="layer" value="beats" checked> 标拍点</label>
+    <label><input type="radio" name="layer" value="marks"> 标持续切分</label>
+  </fieldset></div>
+  <p id="meter-edit-tip">标出两小节所有拍的起点，不是每个细分。第二层只可标已有起音的格，跨拍前结束或恰好到下一拍不算。</p>
+  <div id="meter-native" class="meter-native"></div>
+  <div class="meter-check"><button type="button" id="meter-submit" class="meter-main-button">核对标记</button><button type="button" id="meter-clear">清空标记</button></div>
+  <div id="meter-result" class="meter-status" role="status" aria-atomic="true"></div>
+</section>
+<details class="meter-note">
+  <summary>为什么谱面不变，听感却会变？</summary>
+  <p>这两小节都由六个等长八分时格组成。把它们合成每拍两格，可以读成 3/4；每拍三格，则可以读成 6/8。原动机的音高、起音与时长不变，独立的强拍和拍点参照改变的是听感。</p>
+  <p>音乐中的切分也可通过重音等方式体现，不只限于延音。本练习只自动核对能从谱面和听到的拍组明确判断的持续切分，不强行给没有节拍参照的裸动机判唯一拍号。</p>
+</details>
+<noscript><p>此练习需要 JavaScript 才能标记和发声。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

@@ -304,10 +304,15 @@
       "mapping": "inferred-game-atom",
       "goal": "在保持基本拍的前提下重建给定切分起音。",
       "mechanism": "在步进台中让弱拍轨与地板脉冲相对照。",
-      "status": "not-present",
-      "route": null,
+      "status": "practice",
+      "route": {
+        "kind": "field-study",
+        "id": "meter-engine",
+        "entry": "meter-engine.html"
+      },
       "evidence": {
-        "criterion": "既有循环工具可试拍；没有专门的盲听重建与切分评分流程。",
+        "criterion": "可在同一旋律按不同拍架辨识和标记跨拍起音；不是在空白时序中独立重建，不计软件分子。",
+        "sourceFile": "src/meter-engine-model.js",
         "external": null
       }
     },

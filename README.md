@@ -132,6 +132,10 @@ Choose **室内乐配器桌** to route three supplied parts to simulated ensembl
 
 Choose **织声小剧场**. Learn by isolating lines and comparing illustrative synthesized timbres. Then follow an original motif as register, carrier and seat change. The independent mix is solvable in mono, and audition does not light up the transfer answers.
 
+## 3D Meter Engine
+
+Choose **节拍构型台**. Compare two meter grids over exactly the same melodic onsets, distinguish a surface offbeat accent from a syncopation sustained across the next beat, and mark the appropriate notes under a new tempo and hearing reference.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
