@@ -148,6 +148,10 @@ Choose **双手读谱实验室**. Keep an independent left-hand pulse while sigh
 
 Choose **速度航道** to enter three phrases while accompaniment accelerates or decelerates. An analytic beat-to-time curve drives both audio and movement. In the fresh contour, rely on the accompaniment rather than visible cue markers; feedback distinguishes early, late, missed and extra entries.
 
+## 3D Historical Phrase Lab
+
+Choose **历史奏法实验室**. Read the cited historical source and try unequal versus equal timing on an original classroom phrase. Submit a score-position example and the boundary of the source's evidence, then try a different phrase. Timing proportions and audio are modern experiments; the app does not score artistic taste or universal historical correctness.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

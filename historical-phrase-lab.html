@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#362d36"><meta name="description" content="听同一段键盘音乐的不同时间处理，把原创谱面上的具体位置与库普兰 1717 年文献相连。">
+<title>历史奏法实验室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/historical-phrase-lab.css">
+<script type="module" src="./src/historical-phrase-lab-game.js"></script>
+</head>
+<body class="hp-page"><a class="hp-skip" href="#hp-main">跳到历史奏法工作台</a>
+<header class="hp-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>演奏史 / PERFORMANCE PRACTICE <b>34</b></span></header>
+<main class="hp-main" id="hp-main">
+<header class="hp-intro"><p class="hp-kicker">THE READING ROOM / SOUND &amp; SOURCES</p><h1>历史奏法实验室</h1><p>谱面写得一样长，弹出来也一定一样长吗？在库普兰留下的一条例子里寻找谱面与奏法的区别，再把证据留在你能指出的那一拍。</p></header>
+<section class="hp-case" aria-label="选择教学乐句">
+ <div role="group" class="hp-tools" aria-label="乐句">
+  <button id="hp-guide" type="button" aria-pressed="true">01 · 窗边 / 引导</button><button id="hp-transfer" type="button" aria-pressed="false">02 · 回廊 / 迁移</button>
+ </div>
+ <div><p class="hp-kicker" id="hp-case-code"></p><h2 id="hp-case-title"></h2><p id="hp-case-text"></p></div>
+</section>
+<div class="hp-layout">
+<section class="hp-stage" aria-labelledby="hp-stage-title">
+ <div class="hp-bar"><h2 id="hp-stage-title">阅读室 / SCORE DESK</h2><span id="hp-location"></span></div>
+ <canvas id="hp-canvas" aria-hidden="true"></canvas><p id="hp-fallback" hidden class="hp-note">绘图不可用。下方谱位与右侧原生选项支持完整实验和证据归档。</p>
+ <div id="hp-beats" class="hp-beats" role="group" aria-label="谱面拍位"></div>
+ <p class="hp-note">可点击谱位或桌上的来源卡。3D 谱幕显示音高轮廓和时值提示，精确音名与写法在右侧及下方谱面表。</p>
+ <div class="hp-tools hp-audio" role="group" aria-label="对照试听">
+  <button id="hp-listen-a" type="button">听 A · 按谱面</button><button id="hp-listen-b" type="button" class="hp-primary">听 B · 我的实验</button><button id="hp-pair" type="button">对比当前拍 A → B</button><button id="hp-stop" type="button">停止</button>
+ </div>
+ <p class="hp-note hp-live" id="hp-audio-status" role="status"></p>
+ <details class="hp-score"><summary>展开原始谱面文字表</summary><ol id="hp-score-ledger"></ol></details>
+</section>
+<section class="hp-console" aria-labelledby="hp-editor-title">
+ <p class="hp-kicker">ANNOTATION / 证据编辑</p><h2 id="hp-editor-title">标记一次观察</h2>
+ <label for="hp-slot">谱位<select id="hp-slot"></select></label>
+ <p class="hp-written" id="hp-written"></p>
+ <p class="hp-note" id="hp-hint"></p>
+ <label for="hp-timing">B 版当前拍<select id="hp-timing"></select></label>
+ <fieldset><legend>连接谱位和文献</legend>
+  <label for="hp-kind">证据卡用途<select id="hp-kind"><option value="support">例证 · 史料直接支持比较</option><option value="scope">边界 · 史料例子不能直接推出</option></select></label>
+  <label for="hp-source">引用来源<select id="hp-source"></select></label>
+  <label for="hp-observation">我在这个谱位观察到<select id="hp-observation"></select></label>
+  <button type="button" id="hp-attach">保存到当前证据卡</button>
+ </fieldset>
+ <div class="hp-tools"><button id="hp-submit" type="button" class="hp-primary">验收两张证据卡</button><button id="hp-reset" type="button">重置我的实验</button></div>
+ <p id="hp-status" class="hp-note hp-live" role="status"></p>
+</section>
+</div>
+<div class="hp-grid">
+<section class="hp-paper" aria-labelledby="hp-material-title">
+ <h2 id="hp-material-title">桌上的材料</h2><div class="hp-tools" id="hp-sources" role="group" aria-label="打开材料"></div>
+ <h3 id="hp-source-title"></h3><p id="hp-source-summary"></p><p><a id="hp-source-link">打开所引材料 ↗</a></p>
+</section>
+<section class="hp-paper" aria-labelledby="hp-review-title">
+ <h2 id="hp-review-title">工作台回执</h2>
+ <ul id="hp-evidence" aria-label="已保存的证据卡"></ul>
+ <p id="hp-result"></p><ul id="hp-errors"></ul>
+</section>
+</div>
+<details class="hp-paper hp-note-box"><summary>关于实验比例与能证明的范围</summary>
+ <p>本关的两段 2/4 音乐均为当代原创，音色为合成。它们不是库普兰的作品、18 世纪录音，3D 房间也不是历史地点复原。谱上记写不因试听改变。</p>
+ <p>这里为便于练习，把连续四个等值八分音符的级进当作“直接例证”；四音阈值、58:42 和 66:34 都是实验条件，不是库普兰规定。带跳进、附点或休止的片段，本例不能直接推出要怎么处理。这不意味着当时演奏者一定不会用长短处理跳进。</p>
+ <p>听 A 与 B 时，两版共用相同音高、伴奏、音量和拍长。听变的是拍中第二个音何时起音；接受两种比例，不评价哪版更好听。本关只核验你有没有把准确的谱面观察与指定一手材料相连。</p>
+</details>
+</main>
+<noscript><p>本工作台需要 JavaScript 播放实验音频并验证证据。</p></noscript>
+</body></html>
