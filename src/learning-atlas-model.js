@@ -67,6 +67,9 @@ const DESCRIPTIONS = Object.freeze({
   'brass-breath-studio': { area:'stage', focus:'为铜管短句保留气口，不移动受保护的合奏入口。', before:['breathing-score','entrance-gallery'] },
   'contrast-workshop': { area:'score', focus:'为固定 A 段写对比 B，并让原主题准时回归。', before:['form-archive','development-workbench'] },
   'showcase-journey': { area:'stage', focus:'串联听轮廓、写连音及室内乐改编，在当前标签页继续同一路线。', before:[] },
+  'rehearsal-annex': { area:'stage', focus:'走过隔音门，在练习桌比较木管换气，再到另一侧座位做合唱试听；两项都不计分。', before:[] },
+  'reed-breath-bridge': { area:'stage', focus:'听两位木管手错开换气，修正不该有的断音，同时保留固定谱上的共同休止。', before:[] },
+  'choir-tuning-loft': { area:'stage', focus:'从不同试听席比较合唱同度与八度的音准，给一个声部写相对补偿而不移动参考。', before:[] },
   'festival-workshop': { area:'field', focus:'在有限场地、人员与预算下排出节目，并区分演出、排练和直播的素材用途。', before:[] },
 });
 
