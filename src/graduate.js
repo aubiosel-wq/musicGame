@@ -231,10 +231,6 @@ export function createGraduate(app) {
       element.querySelectorAll('[data-grad-step]').forEach((step) =>
         step.classList.toggle('playing', index >= 0 && +step.dataset.gradStep === index % recording.count));
     }
-    if (recording.events) {
-      element.querySelector('[data-grad-earlight]')?.classList.toggle('active',
-        recording.events.some((offset) => seconds >= offset && seconds - offset < .14));
-    }
     if (mission.type === 'tap') {
       const bar = Math.max(0, Math.floor(seconds / recording.step / recording.count));
       const message = bar ? '击拍小节 ' + Math.min(2, bar) + ' / 2 · ' + state.taps.length + ' 次' : '预备小节 · 先听';

@@ -16,6 +16,16 @@ Run `npm run dev` with Node.js 20 or newer and open [Overtone](http://127.0.0.1:
 | Musicianship | Read notes and durations, shape an expressive phrase, and listen to playable examples of son clave, aksak meter, and ternary form. |
 | Studio | Arrange four bars, set track levels and panning, mute or solo parts, and export a 44.1 kHz stereo WAV. |
 
+## 3D Concert Hall pilot
+
+From the sidebar, choose **3D 合奏排练厅**, or open [Concert Hall](http://127.0.0.1:4173/concert-hall.html) while the local server is running.
+
+1. **3:2 rehearsal:** solo the wood and metal voices, then hear them together. Both voices share six subdivisions but emphasize different positions.
+2. **7/8 conducting:** after a count-in, tap or press Space at each group start. Feedback shows early, late, missed and extra taps.
+3. **Transfer check:** a successful rehearsal unlocks a new tempo and grouping. Retries rotate through six grouping/tempo variants. The count-in demonstrates each pattern; the assessed bars give a steady pulse without marking the correct grouping.
+
+The hall uses perspective-projected 3D geometry and browser-native audio, with keyboard/touch controls, a hall mute that inherits the academy setting on entry, and reduced-motion support. This is a playable pilot, not a claim of professional performance assessment or of completion across the degree. The [undergraduate roadmap](docs/undergraduate-roadmap.md) defines coverage, practice, transfer, and human review evidence.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

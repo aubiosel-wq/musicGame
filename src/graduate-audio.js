@@ -149,18 +149,23 @@ export function writingAudio(mission, state, reference) {
 export function listeningAudio({ example, correct }, sample) {
   const side = sample === 'X' ? correct : Number(sample === 'B');
   const notes = side ? example.b : example.a;
-  const offsets = example.pace?.[side] ?? notes.map((_, index) => index * .34);
-  const duration = offsets.at(-1) + .4;
+  const pacing = [example.a, example.b].map((phrase, i) =>
+    example.pace?.[i] ?? phrase.map((_, index) => index * .34));
+  const offsets = pacing[side];
+  const audibleDuration = offsets.at(-1) + .4;
+  // A, B and X share the same visible playback window. Preserve musical timing
+  // but do not expose note onsets or reveal the answer through the stop button.
+  const duration = Math.max(...pacing.map((times) => times.at(-1))) + .52;
   return {
-    duration, events: offsets,
+    duration,
     play(context, bus, start) {
-      if (example.pedal) chord(context, bus, start, example.pedal, duration, 'sine');
+      if (example.pedal) chord(context, bus, start, example.pedal, audibleDuration, 'sine');
       if (sample === 'X' && example.mask) tone(context, bus, start, example.mask, {
-        wave: 'sawtooth', duration, level: .135, attack: .1, sustain: .75,
+        wave: 'sawtooth', duration: audibleDuration, level: .135, attack: .1, sustain: .75,
       });
       notes.forEach((pitch, index) => tone(context, bus, start + offsets[index], pitch + (sample === 'X' ? example.transpose ?? 0 : 0), {
         wave: sample === 'X' ? example.color ?? 'triangle' : 'triangle',
-        level: .18, duration: ((offsets[index + 1] ?? duration) - offsets[index]) * .86, sustain: .47,
+        level: .18, duration: ((offsets[index + 1] ?? audibleDuration) - offsets[index]) * .86, sustain: .47,
       }));
     },
   };

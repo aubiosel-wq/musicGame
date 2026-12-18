@@ -330,7 +330,7 @@ export function earPanel(state, playing) {
     const status = answer !== undefined ? (round.correct === answer ? '正确' : '失误') : (current === index ? '进行中' : '待开始');
     return '<span class="' + style + '" aria-label="第 ' + (index + 1) + ' 轮 ' + status + '">' + (index + 1) + '</span>';
   }).join('') + '<b>第 ' + (current + 1) + ' / ' + state.rounds.length + ' 轮</b></div>' +
-    '<div class="grad-ear-stage" aria-hidden="true" data-grad-earlight><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+    '<div class="grad-ear-stage' + (playing ? ' active' : '') + '" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
     (!complete ? '<div class="grad-samples">' + ['A', 'B', 'X'].map((sample) => actionButton('grad-play', sample,
       (playing === sample ? '停止 ' : '试听 ') + sample,
       'aria-pressed="' + (playing === sample) + '" ' + (hasFeedback ? 'disabled' : ''),

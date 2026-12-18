@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131c">
+  <title>合奏排练厅 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/concert-hall.css">
+  <script type="module" src="/src/concert-hall-game.js"></script>
+</head>
+<body class="hall-page">
+<header class="hall-header">
+  <a class="hall-brand" href="/">← Overtone Music Academy</a>
+  <span class="hall-kicker">OVERTONE / ENSEMBLE STUDIES</span>
+</header>
+<main class="hall-main">
+  <section class="hall-intro" aria-labelledby="hall-title">
+    <p class="hall-kicker">排练厅 01 · RHYTHM &amp; CONDUCTING</p>
+    <h1 id="hall-title">合奏排练厅</h1>
+    <p>先听两个声部如何共用一个周期，再站上指挥台，用预备拍带领乐团进入七拍子。</p>
+  </section>
+  <div class="hall-layout">
+    <section class="hall-stage" aria-label="排练舞台">
+      <canvas class="hall-canvas" aria-hidden="true"></canvas>
+      <div class="hall-legend" aria-label="声部与当前阶段">
+        <span data-voice="A">A · 木音</span><span data-voice="B">B · 金属音</span>
+        <span id="hall-phase">待命</span>
+      </div>
+    </section>
+    <section class="hall-console" aria-labelledby="hall-exercise-title">
+      <nav class="hall-toolbar" aria-label="排练步骤">
+        <button type="button" class="hall-button" data-mode="listen" aria-pressed="true">01 复节奏</button>
+        <button type="button" class="hall-button" data-mode="guided" aria-pressed="false">02 指挥</button>
+        <button type="button" class="hall-button" data-mode="transfer" aria-pressed="false" disabled>03 迁移测验</button>
+      </nav>
+      <h2 id="hall-exercise-title">三对二：一同起步，不同分组</h2>
+      <p id="hall-instructions">木音把六个等时脉冲分成三份，金属音分成两份。先独听，再合听，找出两个声部重新相遇的位置。</p>
+      <div class="hall-controls" id="hall-listen-controls">
+        <button type="button" class="hall-button hall-primary" id="hall-listen">播放排练</button>
+        <label><input type="checkbox" id="hall-voice-a" checked> 木音 · 三等分</label>
+        <label><input type="checkbox" id="hall-voice-b" checked> 金属音 · 二等分</label>
+      </div>
+      <div class="hall-controls" id="hall-conduct-controls" hidden>
+        <button type="button" class="hall-button hall-primary" id="hall-start">开始指挥</button>
+        <button type="button" class="hall-button" id="hall-tap" disabled aria-keyshortcuts="Space">击拍 <kbd>空格</kbd></button>
+      </div>
+      <div class="hall-controls hall-audio-settings">
+        <label><input type="checkbox" id="hall-mute"> 排练厅静音</label>
+      </div>
+      <p id="hall-status" class="hall-status" role="status">准备就绪。排练需要开启声音。</p>
+      <section class="hall-feedback" id="hall-feedback" aria-labelledby="hall-results-title" hidden>
+        <h3 id="hall-results-title" tabindex="-1">击拍回放</h3>
+        <p id="hall-summary"></p>
+        <ol id="hall-results"></ol>
+      </section>
+      <p class="hall-note">首次播放需要点按。未开启视觉提示的测验请使用耳机或扬声器。带有个体音频延迟的设备可能影响误差读数。</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

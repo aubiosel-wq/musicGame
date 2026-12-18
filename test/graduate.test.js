@@ -6,7 +6,7 @@ import {
   graduateStars, initGraduateMission, intervalVector, nextGraduate, nextGraduateSession, pulses, restoreGraduate,
   retrogradeInversion, tapTargets,
 } from '../src/graduate-model.js';
-import { hasArrangementAudio, processingAudio } from '../src/graduate-audio.js';
+import { hasArrangementAudio, listeningAudio, processingAudio } from '../src/graduate-audio.js';
 
 const find = (id) => GRADUATE_MISSIONS.find((mission) => mission.id === id);
 
@@ -119,4 +119,19 @@ test('screen hit points exercise frame timing with one frame of tolerance', () =
   assert.equal(evaluateGraduate(mission, state).passed, true);
   state.values = [58, 145];
   assert.equal(evaluateGraduate(mission, state).passed, false);
+});
+
+test('ABX uses a neutral equal-length display window without revealing onsets', () => {
+  for (const mission of GRADUATE_MISSIONS.filter(({ type }) => type === 'ear')) {
+    for (const example of mission.examples) {
+      const clips = [
+        listeningAudio({ example, correct: 0 }, 'A'),
+        listeningAudio({ example, correct: 0 }, 'B'),
+        listeningAudio({ example, correct: 0 }, 'X'),
+        listeningAudio({ example, correct: 1 }, 'X'),
+      ];
+      assert.equal(new Set(clips.map(({ duration }) => duration)).size, 1, mission.id);
+      assert.ok(clips.every((clip) => !('events' in clip)), mission.id);
+    }
+  }
 });

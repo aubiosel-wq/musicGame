@@ -159,7 +159,9 @@ function renderChrome() {
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
     <nav class="navigation" aria-label="Labs">
-      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}</div>
+      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}
+        <a class="nav-item" href="./concert-hall.html">${icon('rhythm', 18)}<span lang="zh-CN">3D 合奏排练厅</span></a>
+      </div>
       <div class="nav-group">
         <h2>LEARNING LABS</h2>
         ${['rhythm', 'pitch', 'harmony', 'physics', 'ear', 'library'].map(navItem).join('')}

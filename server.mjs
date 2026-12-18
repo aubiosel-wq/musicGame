@@ -25,8 +25,8 @@ createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
-    const isAppFile = file === 'index.html' || file === 'styles.css' ||
-      /^(src|assets)\/[\w-]+\.(js|svg|png|jpg|webp|woff2)$/.test(file);
+    const isAppFile = ['index.html', 'styles.css', 'concert-hall.html'].includes(file) ||
+      /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(404).end();
       return;
