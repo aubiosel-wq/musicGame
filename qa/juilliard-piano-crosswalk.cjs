@@ -164,9 +164,10 @@ function audit(data, roomMap, coreMap, sourceExists = () => true) {
     assert.deepEqual(identities, reviewedEvidence[mapping.group] ?? [], 'Only reviewed local evidence matches this catalog category');
   }
   assert.deepEqual(data.nextPlayableGap, {
-    state:'proposal-only', sourceCourse:'KSMUS 111-112', titleZh:'数字低音内声实现台', unregistered:true,
+    state:'pilot', sourceCourse:'KSMUS 111-112', titleZh:'数字低音织谱台', unregistered:false, room:'figured-bass-workshop',
     relatedButNotEquivalent:['functional-keyboard','harmony-forge','keyboard-voicelab'], coreCountDelta:0, gameCredits:0,
   });
+  assert.ok(roomMap.has(data.nextPlayableGap.room) && sourceExists('qa/figured-bass-workshop.cjs'), 'Missing figured-bass pilot proof');
   for (const room of data.nextPlayableGap.relatedButNotEquivalent) assert.ok(roomMap.has(room));
   return { id:data.id, program:PROGRAM, printedDegreeCredits:152, visibleLineCredits:data.accounting.visibleLineTotal,
     unreconciledByYear:data.accounting.unreconciledCreditsByYear, requiredChamberCredits:8, catalogAtoms:null, degreeCoverage:null,

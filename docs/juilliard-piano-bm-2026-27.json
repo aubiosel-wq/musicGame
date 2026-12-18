@@ -614,16 +614,17 @@
     }
   ],
   "nextPlayableGap": {
-    "state": "proposal-only",
+    "state": "pilot",
     "sourceCourse": "KSMUS 111-112",
-    "titleZh": "数字低音内声实现台",
-    "unregistered": true,
+    "titleZh": "数字低音织谱台",
+    "unregistered": false,
     "relatedButNotEquivalent": [
       "functional-keyboard",
       "harmony-forge",
       "keyboard-voicelab"
     ],
     "coreCountDelta": 0,
-    "gameCredits": 0
+    "gameCredits": 0,
+    "room": "figured-bass-workshop"
   }
 }

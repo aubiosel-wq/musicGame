@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1b2533">
+<title>数字低音织谱台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/figured-bass-workshop.css"><script type="module" src="/src/figured-bass-workshop-game.js"></script>
+</head><body class="fb">
+<a class="fb-skip" href="#fb-edit">跳到内声部编辑</a>
+<nav class="fb-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="fb-main">
+<header class="fb-intro"><p class="fb-kicker">KEYBOARD / FIGURED BASS REALIZATION</p><h1>数字低音织谱台</h1>
+<p>低音、高音和低音数字都已经写定。由你补出两条可连续演奏的内声部；每个和弦都拼对，仍可能在相邻声部之间发生错误。</p></header>
+<div class="fb-layout">
+<section class="fb-card" aria-labelledby="fb-stage-title">
+ <div class="fb-head"><h2 id="fb-stage-title">四线和声廊</h2><p id="fb-meter"></p></div>
+ <canvas id="fb-canvas" aria-hidden="true"></canvas>
+ <p id="fb-fallback" class="fb-small" hidden>立体台不可用。谱面、原生内声部输入和合成试听仍能使用。</p>
+ <p class="fb-small">后两排是固定外声部，近两排是内声部。点击投影上的内声部节点选中，向上或向下拖可按半音实际改写；也可用原生音高控件。线连接同一声部的相邻音。</p>
+ <div class="fb-actions" aria-label="试听">
+  <button id="fb-hear-outer" type="button">听固定外声部</button><button id="fb-hear-inner" type="button">听我的内声部</button><button id="fb-hear-all" type="button" class="fb-primary">听我的四条线</button>
+  <button id="fb-hear-a" type="button" disabled>听保留的 A 稿</button><button id="fb-hear-guide" type="button">听一版导练</button><button id="fb-stop" type="button" aria-disabled="true">停止声音</button>
+ </div>
+ <p id="fb-audio" role="status">未播放。</p>
+</section>
+<section class="fb-card" aria-labelledby="fb-title">
+ <p class="fb-kicker">GIVEN OUTER VOICES</p><h2 id="fb-title"></h2>
+ <div class="fb-actions" aria-label="选择委托"><button id="fb-guide" type="button" aria-pressed="true">C 大调导练</button><button id="fb-transfer" type="button" aria-pressed="false">B♭ 大调独立稿</button></div>
+ <p>在调号内，从实际低音往上按音级数读数字；复合音程归到相应的简单音程来核对。选具体的音和八度，不选和弦名称。</p>
+ <p id="fb-coach" class="fb-small">导练第一格示范：低音 C3，上方数字 5/3 指 G 和 E；高音已是 G4，内声部仍要放进 E。后面转位时，要重新从当格低音数起。</p>
+ <details><summary>这个工单用到的数字</summary>
+  <p>5/3＝三度、五度（原位三和弦常省略）；6＝三度、六度；6/5＝三度、五度、六度；4/3＝三度、四度、六度。它们指出音级位置，不替你规定每个声部的八度。</p>
+ </details>
+</section>
+</div>
+<section class="fb-card fb-score" aria-labelledby="fb-notation-title">
+ <h2 id="fb-notation-title">固定谱与当前草稿</h2>
+ <div id="fb-notation"></div>
+ <p class="fb-small">固定外声部在谱上为金色，内声部为蓝绿色。下面的文字谱提供同一组实音与时值，不以颜色判分。数字面板包含本练习用的明确缩写。</p>
+ <div id="fb-frames" class="fb-frames" aria-label="起点、外声部、数字和内声部草稿"></div>
+</section>
+<section class="fb-card fb-edit" id="fb-edit" tabindex="-1" aria-labelledby="fb-edit-title">
+ <div class="fb-head"><h2 id="fb-edit-title">书写内声部</h2><p id="fb-selection"></p></div>
+ <div id="fb-jump" class="fb-actions" aria-label="定位和声格"></div>
+ <div class="fb-actions" aria-label="选择内声部"><button type="button" id="fb-tenor" aria-pressed="true">男高 T</button><button type="button" id="fb-alto" aria-pressed="false">女低 A</button></div>
+ <div class="fb-actions"><label class="fb-field">当前音高 <select id="fb-pitch"></select></label><button type="button" id="fb-lower">降低半音</button><button type="button" id="fb-raise">升高半音</button><button type="button" id="fb-hear-slot">试听此格</button></div>
+ <div class="fb-actions"><button type="button" id="fb-check" class="fb-primary">检查两条线</button><button type="button" id="fb-save">保留为 A 稿</button><button type="button" id="fb-clear">清空当前草稿</button></div>
+ <p id="fb-result" role="status"></p><ul id="fb-feedback"></ul>
+</section>
+<section class="fb-card fb-scope" aria-labelledby="fb-rules-title">
+ <h2 id="fb-rules-title">本厅核对什么</h2>
+ <ol>
+  <li>每格实现数字需要的全部音级，不加入其他音或重复导音；低音和高音不能改。</li>
+  <li>低音、男高、女低、高音依次升高、不重合；男高至女低、女低至高音各不超过八度。相邻两格也不越过前一格相邻声部位置；可在其原位置相接。</li>
+  <li>每条内声部一格到下一格不跳过 7 半音。两个声部都同向移动时，不能连续从纯五度类走到纯五度类、或从同度／纯八度类走到同类（含复合音程）。不把反向进行或一条静止误判为这类平行。</li>
+  <li>这两个谱例标出的属七和弦接主和弦时：实际导音上行半音，七音下行半音。规则是本地训练子集，不检查所有传统和声禁例、直接五八度、历史演奏风格、配器或艺术质量。</li>
+ </ol>
+ <p>两段谱和合成声音全为本厅原创，不模拟真实键盘动作，不是茱莉亚考试或认证。真实作品还需要在键盘上弹奏、解释分配与修订，并接受导师反馈。</p>
+ <p>资料：<a href="https://catalog.juilliard.edu/preview_program.php?catoid=75&amp;poid=6855&amp;returnto=8696">The Juilliard School · 2026–27 Piano B.M.（KSMUS 111–112 上方旋律给定的数字低音课程背景）</a>；
+ <a href="https://musictheory.pugetsound.edu/mt21c/FiguredBassInversionSymbols.html">University of Puget Sound · 数字低音缩写</a>及
+ <a href="https://musictheory.pugetsound.edu/mt21c/VoiceLeading.html">声部进行教材</a>。</p>
+</section>
+</main></body></html>

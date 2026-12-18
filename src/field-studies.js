@@ -80,6 +80,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'showcase-soundcheck', file: 'showcase-soundcheck.html', title: '登台前最后校音', icon: 'ear' }),
   Object.freeze({ id: 'picture-conducting-stage', file: 'picture-conducting-stage.html', title: '指挥对画台', icon: 'rhythm' }),
   Object.freeze({ id: 'string-bamboo-exchange', file: 'string-bamboo-exchange.html', title: '弦竹对音台', icon: 'pitch' }),
+  Object.freeze({ id: 'figured-bass-workshop', file: 'figured-bass-workshop.html', title: '数字低音织谱台', icon: 'harmony' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
