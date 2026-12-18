@@ -168,6 +168,10 @@ Choose **功能低音琴台**. Build a playable bass line below a fixed melody. 
 
 Choose **分谱拼写工坊**. Write clarinet and horn parts whose spelling fits the key. Equal-sounding drafts still grade differently when the written letter, alteration or key is wrong.
 
+## 3D Inner Hearing Lab
+
+Choose **无声续句排练廊**. Hear the reference, continue across a genuinely silent gap, and submit pitches and octaves. The unassisted transfer changes key, motif, rhythm and order.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

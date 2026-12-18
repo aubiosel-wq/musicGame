@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#303951"><meta name="description" content="听过原型，在三维排练廊的真正静默中续写三个音，再回放你的结果。">
+<title>无声续句排练廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/inner-hearing-lab.css">
+<script type="module" src="./src/inner-hearing-lab-game.js"></script>
+</head>
+<body class="ih-page"><a class="ih-skip" href="#ih-main">跳到无声续句</a>
+<header class="ih-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>听觉训练 / INNER HEARING <b>39</b></span></header>
+<main class="ih-main" id="ih-main">
+<header class="ih-intro"><p class="ih-kicker">REHEARSAL PASSAGE / CONTINUE IN SILENCE</p><h1>无声续句排练廊</h1><p>记住前面出现的四音原型。听到指定的重进音后，廊里会真的安静下来。自己把三音续完，再把答案写下来。</p></header>
+<section class="ih-case" aria-label="选择原型与调性">
+ <div class="ih-tools" role="group" aria-label="乐句"><button id="ih-guide" type="button" aria-pressed="true">01 · 灯厅 / 引导</button><button id="ih-transfer" type="button" aria-pressed="false">02 · 潮廊 / 迁移</button></div>
+ <div><p id="ih-code" class="ih-kicker"></p><h2 id="ih-case-title"></h2><p id="ih-rule"></p></div>
+</section>
+<div class="ih-layout">
+<section class="ih-stage" aria-labelledby="ih-stage-title">
+ <div class="ih-bar"><h2 id="ih-stage-title">三维排练室 / LISTENING PASSAGE</h2><span>无时间轴 · 无拍点提示</span></div>
+ <canvas id="ih-canvas" aria-hidden="true"></canvas><p id="ih-fallback" class="ih-note" hidden>绘图不可用。下面三个试听按钮和续句表单仍可完整使用。</p>
+ <div class="ih-tools ih-transport" role="group" aria-label="原型与调性试听">
+  <button type="button" id="ih-cue" class="ih-primary">听整段含静默</button><button type="button" id="ih-tonic">听主音参考</button><button type="button" id="ih-motif">单听原型</button><button type="button" id="ih-stop">停止</button>
+ </div>
+ <p class="ih-note ih-live" id="ih-audio" role="status"></p>
+ <p class="ih-note ih-legend">中间试听整段，左侧试听主音，右侧试听原型。静默时没有伴奏、节拍器或画面倒计时；请继续在心里维持乐句。</p>
+</section>
+<section class="ih-console" aria-labelledby="ih-answer-title">
+ <p class="ih-kicker">NOTATION DESK / 续句输入</p><h2 id="ih-answer-title">写下三个音</h2>
+ <p id="ih-rule-note" class="ih-note"></p>
+ <div id="ih-inputs"></div>
+ <div class="ih-tools ih-actions"><button type="button" id="ih-grade" class="ih-primary">提交续句</button><button type="button" id="ih-clear">清空输入</button></div>
+ <button type="button" id="ih-unlock" hidden>保留首答，开启对照复盘</button>
+ <p class="ih-note ih-live" id="ih-status" role="status"></p>
+</section>
+</div>
+<div class="ih-grid">
+<section class="ih-paper" aria-labelledby="ih-result-title">
+ <h2 id="ih-result-title">续句回执</h2><p id="ih-result"></p><ol id="ih-positions"></ol>
+</section>
+<section class="ih-paper" id="ih-review" aria-labelledby="ih-review-title" hidden>
+ <h2 id="ih-review-title">把想法变成声音</h2><p id="ih-attested"></p>
+ <div class="ih-tools"><button type="button" id="ih-student">听我当前填的版本</button><button type="button" id="ih-model">听完整规则版</button></div>
+ <p class="ih-note">规则版把三个音准确放回刚才的空白；你的版本保留自己选择的三个音。</p>
+</section>
+</div>
+<details class="ih-paper ih-notes"><summary>这关评什么，什么不评？</summary>
+ <p>音频为原创合成。这里唯一确定的答案来自指定的模仿和移调规则，不是假设某个调通常只能接一种旋律。只评你提交的有序音高与八度，不评节奏、音色、发声或内心是否真的听见了音。静默窗口没有隐藏的发声事件，不使用麦克风，也不需要录音。</p>
+ <p>教学参照：<a href="https://college.berklee.edu/academics/undergraduate/core-music-curriculum/ear-training-core">Berklee · Ear Training Core</a> 将内听与唱奏、记谱等能观察到的输出联系起来；<a href="https://giml.org/mlt/audiation/">Gordon Institute for Music Learning · Audiation</a> 讨论声音不再存在时对音乐的听解。本关不声称测量这种私人体验。</p>
+</details>
+</main><noscript><p>需要 JavaScript 试听原创乐句并提交续句。</p></noscript>
+</body></html>

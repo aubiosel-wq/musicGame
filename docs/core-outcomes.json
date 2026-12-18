@@ -585,11 +585,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在参考音后完成一段静默续听，再给出缺失音高。",
-      "mechanism": "让声源暂时退出，由玩家输入其内听假设再回声比对。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在排练廊听参考和动机，经过不播目标音的静默，再填写三音；独立题改调、节奏与排列顺序。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "inner-hearing-lab",
+        "entry": "inner-hearing-lab.html"
+      },
       "evidence": {
-        "criterion": "只能判断任务输出，不能直接测量主观内听过程。",
+        "criterion": "核对静默后填写的三个音高与八度；不推断用户的内心听觉或演唱能力。",
+        "unit": {
+          "file": "test/inner-hearing-lab.test.js",
+          "testName": "output grader rejects a missing octave or scrambled fill instead of grading internal experience"
+        },
+        "browser": {
+          "file": "qa/inner-hearing-lab.cjs",
+          "probe": "firstWrongOctavePreserved"
+        },
         "external": null
       }
     },
