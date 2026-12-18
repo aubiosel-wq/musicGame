@@ -242,6 +242,10 @@ Choose **共用和弦写作台**. Harmonize a new bass line by composing with a 
 
 Choose **共鸣锻造坊**. Tune and listen to individual voices, then identify qualities in twelve blinded, balanced triads.
 
+## 3D Swing Studio
+
+Choose **摇摆时间工坊**. Move independent offbeat trolleys without changing the pulse or bar length, then match a fresh swing phrase.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

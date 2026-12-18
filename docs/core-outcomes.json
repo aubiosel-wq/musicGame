@@ -332,16 +332,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "按所给速度写出近似 2:1 的 swing 八分起音，而不改变小节总长。",
-      "mechanism": "听直八与摆动的路轨间距，再放置两次起音。",
-      "status": "practice",
+      "mechanism": "移动八辆反拍小车，逐拍比较均分与长–短；独立关换速度音色和拍内比例。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/time/swing",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "swing-studio",
+        "entry": "swing-studio.html"
       },
       "evidence": {
-        "criterion": "固定节奏格；真实风格随速度和表演变化。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在保持时长和四分拍时钟不变的情况下写出约 2:1 的八分反拍；接受限定时差，不能靠音量或整体拉长。",
+        "unit": {
+          "file": "test/swing-studio.test.js",
+          "testName": "volume-only and stretching fail; walking one independent offbeat leaves other beats untouched"
+        },
+        "browser": {
+          "file": "qa/swing-studio.cjs",
+          "probe": "transferRejectsFlatApproximation:true"
+        },
         "external": null
       }
     },

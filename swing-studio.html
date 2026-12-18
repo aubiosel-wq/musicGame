@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#302437"><title>摇摆时间工坊 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/swing-studio.css"><script type="module" src="/src/swing-studio-game.js"></script></head>
+<body class="sw-page"><a class="sw-skip" href="#sw-desk">跳到反拍工作台</a><header class="sw-top"><a href="/">← Overtone Music Academy</a><span>STUDIO 61 / SWING WITHIN THE BEAT</span></header>
+<main class="sw-main"><header><span class="sw-kicker">C01.06 / LONG–SHORT, SAME BEAT</span><h1>摇摆时间工坊</h1><p>靠后放第二个八分音，并不意味着要拉长这一拍。把八台反拍小车分别放进锁定的轨道，听长–短如何发生在同样长的一拍里。</p></header>
+<div class="sw-layout">
+<section class="sw-stage" aria-labelledby="sw-stage-title"><h2 id="sw-stage-title">双层节奏轨 · 固定拍柱</h2><canvas id="sw-canvas" aria-hidden="true"></canvas>
+<p id="sw-fallback" class="sw-note" hidden>空间轨道不可用；下方八格滑块、音频与核对均可使用。</p>
+<p class="sw-note">每段轨道两端是锁定的拍点。点击或拖动轨内的小车，改变该拍的第二个八分音。目标音频不把位置画给你。</p>
+<div class="sw-actions sw-pad"><button id="sw-straight">听均分 1:1</button><button id="sw-target" class="sw-primary">听目标</button><button id="sw-draft">听我的轨道</button><button id="sw-stop" disabled>停止</button><label><input type="checkbox" id="sw-mute"> 静音</label></div>
+<p id="sw-audio" class="sw-live" role="status"></p></section>
+<section class="sw-desk" id="sw-desk" aria-labelledby="sw-case"><nav class="sw-actions"><button id="sw-coach" aria-pressed="true">01 长–短引导</button><button id="sw-transfer" aria-pressed="false" disabled>02 独立匹配</button><button id="sw-next" hidden>换速度与音色</button></nav>
+<h2 id="sw-case" tabindex="-1"></h2><p id="sw-task" class="sw-note"></p>
+<fieldset><legend>逐拍编辑第二个八分音</legend><div class="sw-beats" id="sw-beats" aria-label="选择八拍中的一拍"></div>
+<label for="sw-position" id="sw-current"></label><input id="sw-position" type="range" min="36" max="81" step=".5" value="50">
+<p id="sw-value" class="sw-live" role="status"></p>
+<div class="sw-actions"><button id="sw-earlier">提前 1%</button><button id="sw-later">延后 1%</button><button id="sw-remove">清除这拍</button></div>
+<div class="sw-actions"><button id="sw-target-beat">只听目标这一拍</button><button id="sw-draft-beat">只听我的这一拍</button></div>
+<p class="sw-note">滑块可用方向键微调。所有声音的音量配置固定，两小节总长不变。听单拍时，末尾再敲一次拍点作为参照。</p></fieldset>
+<div class="sw-actions"><button id="sw-submit" class="sw-primary" disabled>核对反拍位置</button><button id="sw-reset">清空小车</button></div>
+<p id="sw-progress" class="sw-live" role="status"></p>
+<section id="sw-feedback" hidden><h3 id="sw-result" tabindex="-1"></h3><ul id="sw-checks"></ul></section>
+<footer>长–短比例是拍内前半长度除以后半长度；2:1 对应反拍在一拍的 2/3。这里是可量化的节奏练习，不是爵士风格的统一规则。实演比例会变化，见 <a href="https://acoustics.org/pressroom/httpdocs/137th/friberg.html" target="_blank" rel="noopener noreferrer">Friberg &amp; Sundström：速度与摇摆比例</a>。音响为原创合成。</footer>
+</section></div></main></body></html>
