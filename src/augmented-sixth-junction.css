@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ink:#edf2eb;--quiet:#cbd5d7;--gold:#ffd39e;--mint:#c8f0db;--base:#202c3a;background:var(--base);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 27% 0,#38495a 0,transparent 47rem),var(--base)}
+a{color:var(--gold);text-underline-offset:.17em;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;accent-color:var(--mint)}
+button,select{min-height:44px;max-width:100%;border:1px solid #8ba5ab;border-radius:.48rem;padding:.48rem .65rem;background:#354c59;color:var(--ink)}
+button{cursor:pointer;line-height:1.22}button:is([aria-pressed=true],.asj-primary){background:#edc797;color:#252732;border-color:#f9dbad;font-weight:780}
+button:is(:disabled,[aria-disabled=true]){color:#c5cdd0;background:#33404d;border-color:#809099;cursor:default}
+button:not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.085)}:focus-visible{outline:3px solid #ffdca4;outline-offset:3px}
+main,.asj-bar{width:min(1170px,calc(100% - 1.36rem));margin:auto}.asj-bar{display:flex;align-items:center;justify-content:space-between;gap:.56rem;min-height:54px;border-bottom:1px solid #7e959d;font-size:.87rem}.asj-bar a{min-height:44px;display:inline-flex;align-items:center}
+.asj-skip{position:fixed;inset:.45rem auto auto .45rem;z-index:9;transform:translateY(-155%);background:#354759;padding:.63rem}.asj-skip:focus{transform:none}
+.asj-hero{padding:clamp(1.01rem,3vw,2.47rem) 0 clamp(.76rem,1.8vw,1.2rem)}
+.asj-hero h1{font:750 clamp(1.97rem,4.68vw,3.98rem)/1.15 Georgia,serif;letter-spacing:.042em;margin:.19em 0 .29em}
+.asj-hero p:not(.asj-kicker){max-width:49em;color:#daf0ec;margin:.4rem 0 .72rem}
+.asj-kicker{margin:0;color:#edc79d;font:745 .74rem/1.42 ui-monospace,monospace;letter-spacing:.104em}
+.asj-deck{display:grid;grid-template-columns:minmax(0,1.91fr) minmax(0,1fr);gap:.85rem;align-items:start;margin-bottom:.83rem}
+.asj-card{min-width:0;padding:clamp(.66rem,1.69vw,1.16rem);background:linear-gradient(147deg,#2d4252,#263644);border:1px solid #8d9ca1;border-radius:.84rem;box-shadow:0 .37rem 1.2rem #121a236e}.asj-card p:not(.asj-kicker),footer{color:var(--quiet)}
+h2{font-size:clamp(1.24rem,2.42vw,1.72rem);line-height:1.23;margin:.24rem 0 .61rem}h3{font-size:1.01rem;margin:.35rem 0 .37rem}
+.asj-stage-head,.asj-fields,.asj-actions{display:flex;align-items:end;flex-wrap:wrap;gap:.47rem}.asj-stage-head{justify-content:space-between}
+.asj-stage-head #asj-location{color:var(--mint);margin:.18rem 0 .5rem;font-size:.89rem}.asj-audition{margin-top:.58rem}
+canvas{display:block;width:100%;height:clamp(414px,42vw,513px);border:1px solid #8ea2a3;border-radius:.65rem;background:#233543;touch-action:manipulation}
+.asj-force-note{display:none}.asj-subtle{font-size:.89rem;margin:.55rem 0 0}.asj-link{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:710}
+.asj-mute{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.23rem}.asj-mute input{width:17px;height:17px}
+.asj-status{min-height:1.5em;margin:.46rem 0}.asj-read{margin:.37rem 0 .72rem;font-size:.93rem;overflow-wrap:anywhere}
+.asj-fields{margin:.52rem 0 .66rem}.asj-fields label{display:grid;gap:.22rem;min-width:0;font-size:.93rem;max-width:100%;overflow-wrap:anywhere}
+.asj-fields select{min-width:min(8em,100%);overflow-wrap:anywhere}.asj-nav{margin-top:.4rem}
+.asj-readout,.asj-pair{border:1px solid #829399;border-radius:.54rem;background:#29414e;padding:.55rem .63rem .35rem}.asj-pair{margin:.55rem 0}
+.asj-editor details{border-top:1px solid #819a9e;margin-top:.67rem;padding-top:.34rem}.asj-editor summary{min-height:44px;align-content:center;color:var(--gold);cursor:pointer}
+#asj-stage,#asj-editor{scroll-margin-top:.58rem}#asj-result[data-pass=true]{color:#d8f0d9;font-weight:780}#asj-result[data-pass=false]{color:#ffdbc2}
+ul:empty{display:none}footer{font-size:.89rem;margin:1.24rem 0 2.45rem}
+@media(max-width:834px){.asj-deck{grid-template-columns:minmax(0,1fr);gap:.65rem}}
+@media(max-width:450px){canvas{height:422px}.asj-kicker{font-size:.71rem;letter-spacing:.076em}.asj-actions,.asj-fields{gap:.38rem}}
+@media(forced-colors:active){canvas{display:none}.asj-force-note{display:block}.asj-card,.asj-pair,.asj-readout{border-color:CanvasText}button[aria-pressed=true]{border:2px solid Highlight}button[aria-disabled=true]{color:GrayText}:focus-visible{outline-color:Highlight}}

@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252e40">
+<title>增六和弦引力台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/augmented-sixth-junction.css">
+<script type="module" src="./src/augmented-sixth-junction-game.js"></script>
+</head><body>
+<a class="asj-skip" href="#asj-editor">跳到原生四声部编辑</a>
+<header class="asj-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#augmented-sixth-junction">返回学院图谱</a></header>
+<main>
+<header class="asj-hero">
+<p class="asj-kicker">OVERTONE / AUGMENTED SIXTH JUNCTION</p>
+<h1>增六和弦引力台</h1>
+<p>写出四条真实声部，听低声和高声各向外移动半音。再选低声和一个内声，对照直达与经过终止四六的路线，检查哪些纵向距离保持，哪些改变。</p>
+<div class="asj-actions" role="group" aria-label="练习素材">
+<button id="asj-guide" type="button" aria-pressed="true">导练</button>
+<button id="asj-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="asj-deck">
+<section id="asj-stage" class="asj-card asj-stage" tabindex="-1" aria-labelledby="asj-title">
+<div class="asj-stage-head"><div><p class="asj-kicker">FOUR STYLI / SHARED PITCH HEIGHT</p><h2 id="asj-title">四支探针，共用一个音高刻度</h2></div><p id="asj-location">写起点 · 低声</p></div>
+<canvas id="asj-canvas" tabindex="0" aria-describedby="asj-stage-key" aria-label="四种形状的探针沿起点、中继、终点显示你已写的音。上下位置是实音高度，没有显示参考答案。点标题或底部声部选择写入位置，左右箭头换位置，上下换声部。下方有等价原生编辑。"></canvas>
+<p id="asj-fallback" class="asj-subtle" hidden>探针图不可用。原生音名拼写、八度、声部与距离读数同样可用。</p>
+<p class="asj-force-note asj-subtle">高对比模式使用下方原生写音、距离读数及试听。</p>
+<p id="asj-stage-key" class="asj-subtle">圆、菱、方、三角对应低声、次低声、次高声、高声。未写音不会显示。卡尺比较你选的两条线，不给对错提示。</p>
+<a class="asj-link" href="#asj-editor">去当前声部写音 ↓</a>
+</section>
+<aside class="asj-card asj-listen" aria-labelledby="asj-listen-title">
+<p class="asj-kicker">COMPARE THE SOUND / KEEP THE SPELLING</p>
+<h2 id="asj-listen-title">独听各线，再比较去向</h2>
+<p id="asj-brief">相同的实音可以有不同拼写。单听一个和弦不能判定它的功能；保留音名与八度，再听它如何进入后一个位置。</p>
+<div class="asj-actions" role="group" aria-label="选择想听的版本，不改变写成的路线">
+<button id="asj-routed" type="button" aria-pressed="true">试听版本：我的路线</button>
+<button id="asj-direct" type="button" aria-pressed="false">对照版本：直接到终点</button>
+</div>
+<div class="asj-actions asj-audition" role="group" aria-label="试听声部">
+<button id="asj-full" class="asj-primary" type="button">听全部四声部</button>
+<button id="asj-outer" type="button">只听低声和高声</button>
+<button id="asj-listen-pair" type="button">只听我选的两线</button>
+<button id="asj-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<label class="asj-mute"><input id="asj-muted" type="checkbox"> 本页静音</label>
+<p id="asj-audio" class="asj-status" role="status">尚未试听。</p>
+<section class="asj-readout" aria-labelledby="asj-distance-title">
+<h3 id="asj-distance-title">我的两线距离和移动</h3>
+<p id="asj-interval" class="asj-read"></p>
+<h3>我写的起点</h3><p id="asj-source-text" class="asj-read"></p>
+</section>
+</aside>
+</div>
+<section id="asj-editor" class="asj-card asj-editor" tabindex="-1" aria-labelledby="asj-editor-title">
+<p class="asj-kicker">BUILD / SPELL / RESOLVE</p><h2 id="asj-editor-title">选择位置、声部与音名</h2>
+<p>声明你写的是哪条路线，这不会改写任何音。试听版本开关不评价或重置草稿。要写中继，明确填写四条声音；只听直达则保留起始和终点。</p>
+<div class="asj-fields">
+<label>和弦类型<select id="asj-kind" autocomplete="off"><option value="">选择类型</option></select></label>
+<label>我写的路线<select id="asj-route" autocomplete="off"><option value="">选择路线</option><option value="direct">起点 → 终点（直达）</option><option value="cad64">起点 → 终止四六 → 终点</option></select></label>
+</div>
+<div class="asj-actions asj-nav" role="group" aria-label="选择相邻写入位置">
+<button id="asj-previous" type="button" aria-disabled="true">← 前一位置</button><button id="asj-next" type="button">后一位置 →</button>
+</div>
+<div class="asj-fields">
+<label>写入位置<select id="asj-chord" autocomplete="off"><option value="source">写起点</option><option value="middle">写中继</option><option value="end">写终点</option></select></label>
+<label>写入声部<select id="asj-voice" autocomplete="off"><option value="0">低声</option><option value="1">次低声</option><option value="2">次高声</option><option value="3">高声</option></select></label>
+<label>音名与八度（保留拼写）<select id="asj-pitch" autocomplete="off"><option value="">选择带八度的音名</option></select></label>
+</div>
+<div class="asj-actions">
+<button id="asj-write" type="button" class="asj-primary">写入当前声部</button>
+<button id="asj-clear" type="button">撤下当前写音</button>
+</div>
+<p id="asj-state" class="asj-status" role="status"></p>
+<section class="asj-pair" aria-labelledby="asj-pair-title">
+<h3 id="asj-pair-title">自己选两条线观察</h3>
+<div class="asj-fields">
+<label>第一条线<select id="asj-pair-a" autocomplete="off"><option value="0">低声</option><option value="1">次低声</option><option value="2">次高声</option><option value="3">高声</option></select></label>
+<label>第二条线<select id="asj-pair-b" autocomplete="off"><option value="0">低声</option><option value="1">次低声</option><option value="2">次高声</option><option value="3" selected>高声</option></select></label>
+</div>
+</section>
+<details><summary>读出我写的完整四声部</summary><p id="asj-draft-text" class="asj-read"></p></details>
+<a class="asj-link" href="#asj-stage">返回探针与试听 ↑</a>
+<div class="asj-actions">
+<button id="asj-check" class="asj-primary" type="button">检查写法、去向与路线</button>
+<button id="asj-reset" type="button">清空写入</button>
+</div>
+<p id="asj-result" class="asj-status" role="status"></p><ul id="asj-errors"></ul>
+</section>
+<footer><p>原创合成短例。课堂判据只适用于本题的四声部写法，不能以一个同响和弦推断所有和声功能，也不把本题对平行的规定当作判断全部作品的标准。</p></footer>
+</main>
+</body></html>
