@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132843"><title>双手读谱实验室 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/two-hand-lab.css">
+<script type="module" src="/src/two-hand-lab-game.js"></script>
+</head>
+<body class="th-page">
+<a class="th-skip" href="#th-playdesk">跳到演奏控制台</a>
+<header class="th-top"><a href="/">← Overtone Music Academy</a><span>LAB 32 <i></i> READING &amp; COORDINATION</span></header>
+<main class="th-main">
+  <header class="th-intro"><span>C03.07 / TWO HANDS · ONE CLOCK</span><h1>双手读谱实验室</h1><p>左手每拍弹一次固定低音，右手按谱读五个音。当右手的音从弱位跨过下一个拍点，左手仍按原来的脉搏落下。</p></header>
+  <div class="th-layout">
+    <section class="th-room" aria-labelledby="th-room-title">
+      <header><h2 id="th-room-title">双层谱架 / 触键台</h2><span>4/4 · <strong id="th-tempo"></strong> BPM</span></header>
+      <canvas id="th-canvas" aria-hidden="true"></canvas>
+      <p class="th-note th-fallback" id="th-fallback" hidden>此设备无法绘制三维琴台；谱面、音频与全部操作均可在下面完成。</p>
+      <div class="th-score" id="th-score" aria-label="两小节钢琴大谱表"></div>
+      <details class="th-transcription" id="th-transcription">
+        <summary>等效文字谱（含八分二等分）</summary><p id="th-text-left"></p><ol id="th-text-right"></ol>
+      </details>
+    </section>
+    <section class="th-desk" id="th-playdesk" aria-labelledby="th-case">
+      <nav class="th-actions" aria-label="练习模式"><button id="th-coach" aria-pressed="true">01 分手引导</button><button id="th-transfer" aria-pressed="false" disabled>02 独立读谱</button><button id="th-next" hidden>换一段新切分</button></nav>
+      <h2 id="th-case" tabindex="-1"></h2><p class="th-note" id="th-instruction"></p>
+      <div class="th-actions" aria-label="听分手示范"><button id="th-left-ref">A · 左手</button><button id="th-right-ref">B · 右手</button><button id="th-both-ref">A + B · 合起来</button><button id="th-stop" disabled>停止</button></div>
+      <p class="th-note" id="th-ref-note"></p>
+      <fieldset>
+        <legend>按键或用两指同时按</legend>
+        <div class="th-actions"><button id="th-left-key" class="th-pad th-bass" data-hand="left" aria-keyshortcuts="F"><strong id="th-pedal"></strong><small>左手 · F</small></button></div>
+        <div id="th-right-keys" class="th-right-keys" aria-label="右手五个键"></div>
+        <p class="th-note">可按住左键再按右键，同拍须分别触键。只评起音和音高，不评抬键、力度、踏板或钢琴手型；用延音线连起的同音只弹一次。</p>
+      </fieldset>
+      <div class="th-actions th-start"><button class="th-primary" id="th-start">计时演奏 · 2 个预备拍</button><label><input type="checkbox" id="th-mute"> 本站静音</label></div>
+      <p class="th-live" id="th-status" role="status">先听 A 和 B，再试着在统一拍点上合起来。</p>
+      <div class="th-feedback" id="th-feedback" hidden><h3 id="th-result" tabindex="-1"></h3><ul id="th-result-lines"></ul><details><summary>逐拍诊断（起音、错音和漏音）</summary><ul id="th-tap-lines"></ul></details></div>
+      <details class="th-criteria"><summary>评分与使用说明</summary><p id="th-tolerance"></p><p>计时对齐浏览器音频输出时钟；缺少输出时间戳时用当前音频时钟估计。它不测量你的硬件延迟。离开窗口会取消本轮，避免留下按住的键。</p></details>
+      <footer>谱面口径：<a href="https://hybrid-pedagogy.github.io/openmusictheory/syncopation.html" target="_blank" rel="noopener noreferrer">Open Music Theory · Syncopation</a>。本站以原创合成音训练双层读谱与协调，不是实体钢琴演奏考核。</footer>
+    </section>
+  </div>
+</main>
+</body></html>

@@ -140,6 +140,10 @@ Choose **节拍构型台**. Compare two meter grids over exactly the same melodi
 
 Choose **奏鸣曲长廊**. Reconstruct a deliberately bounded major-mode sonata model across three rooms, after hearing an original full example. A new tonic and new motives separately test theme identity and the tonal version that belongs in each slot. The model is not a rule for every historical sonata.
 
+## 3D Two-Hand Reading Lab
+
+Choose **双手读谱实验室**. Keep an independent left-hand pulse while sight-reading a tied, syncopated line on the right. The score measures each hand and verifies the pulse around syncopation; transfer changes both excerpt and tempo. Native keyboard and touch are available, not a substitute for a physical piano test.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

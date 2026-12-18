@@ -742,10 +742,22 @@
       "mapping": "inferred-game-atom",
       "goal": "保持左手节奏时独立读奏右手未知节奏。",
       "mechanism": "独立声部输入与手部通道，隔离并合奏。",
-      "status": "not-present",
-      "route": null,
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "two-hand-lab",
+        "entry": "two-hand-lab.html"
+      },
       "evidence": {
-        "criterion": "现有单声部视奏与双声部听写均不代替双手读奏。",
+        "criterion": "用同一音频时钟分手检查起音与音高；独立迁移不会把右手的正确音或时间记成左手维持脉冲。",
+        "unit": {
+          "file": "test/two-hand-lab.test.js",
+          "testName": "synchronized taps pass, and moving a simultaneous tap to the other hand cannot cross-credit"
+        },
+        "browser": {
+          "file": "qa/two-hand-lab.cjs",
+          "probe": "missed-left/wrong-right transfer"
+        },
         "external": null
       }
     },
