@@ -15,6 +15,8 @@ await once(server.stdout,'data');
 browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
 const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true});
 const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+const cpu=Number(process.env.HALL_CPU_THROTTLE||1);
+if(cpu>1) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate',{rate:cpu});
 await p.addInitScript(()=>{
   const start=OscillatorNode.prototype.start;
   OscillatorNode.prototype.start=function(time=0){
@@ -24,9 +26,9 @@ await p.addInitScript(()=>{
   };
 });
 await p.goto(origin+'/');
-const entryLink=p.locator('a[href="./concert-hall.html"], a[href="/concert-hall.html"], a[href="concert-hall.html"]').first();
-if (await entryLink.count() && await entryLink.isVisible()) await entryLink.click();
-else await p.goto(origin+'/concert-hall.html');
+await p.getByRole('button',{name:'Open navigation'}).tap();
+await p.locator('#sidebar a[href="./concert-hall.html"]').click();
+assert.equal(new URL(p.url()).pathname,'/concert-hall.html');
 await p.locator('#hall-listen').waitFor();
 assert.ok(await p.locator('[data-mode=poly-transfer]').isDisabled());
 assert.ok(await p.locator('[data-mode=transfer]').isDisabled());
@@ -41,10 +43,28 @@ assert.equal(await p.locator('[data-pad=both]').isDisabled(),true);
 await p.locator('#hall-poly-start').click();
 await p.locator('#hall-poly-focus').selectOption('both');
 const timings=[];
-for(const mode of ['poly-guided','poly-transfer']){
+for(const {mode,attempt,late} of [
+ {mode:'poly-guided',attempt:0,late:false},
+ {mode:'poly-transfer',attempt:0,late:false},
+ {mode:'poly-transfer',attempt:1,late:true},
+]){
  await p.locator('[data-mode='+mode+']').click();
- await p.evaluate(()=>window.hallStarts=[]);
- const plan=model.polyPlan(mode);
+ await p.evaluate(()=>{
+  window.hallStarts=[];
+  const ctx=window.hallCtx;
+  // Only scoring uses a virtual output clock. Audition above uses the real
+  // AudioContext, and production audio scheduling/DOM listeners remain intact.
+  // Freeze before starting so even delayed Playwright transport cannot eat a beat.
+  const clock={seconds:ctx.currentTime,performanceMs:null};
+  Object.defineProperties(ctx,{
+   currentTime:{configurable:true,get:()=>clock.seconds},
+   getOutputTimestamp:{configurable:true,value:()=>({
+    contextTime:clock.seconds,performanceTime:clock.performanceMs??performance.now(),
+   })},
+  });
+  window.hallScoreClock=clock;
+ });
+ const plan=model.polyPlan(mode,attempt);
  await p.locator('#hall-poly-start').click();
  await p.waitForFunction(()=>window.hallStarts?.length>20);
  const potentialLeak=await p.evaluate(({step})=>{
@@ -53,41 +73,51 @@ for(const mode of ['poly-guided','poly-transfer']){
  },{step:plan.step});
  if(mode==='poly-transfer') assert.equal(potentialLeak,0);
  else assert.ok(potentialLeak>0);
- const trace=await p.evaluate(async({targets,mode,startTime})=>{
-  const c=window.hallCtx, t0=Math.min(...window.hallStarts.map(({time})=>time));
+ const trace=await p.evaluate(({targets,mode,duration,tolerance,late})=>{
+  const clock=window.hallScoreClock, t0=Math.min(...window.hallStarts.map(({time})=>time));
   const code={a:'KeyF',b:'KeyJ',both:'Space'};
-  const focus=document.querySelector('[data-pad=a]');
+  const node=(voice)=>document.querySelector('[data-pad='+voice+']');
   const batched=new Map();
-  for (const [voice,times] of Object.entries(targets)) for (const time of times) {
-   const hit=batched.get(time);
-   batched.set(time,hit?'both':voice);
-  }
+  for(const [voice,times] of Object.entries(targets)) for(const time of times)
+   batched.set(time,batched.has(time)?'both':voice);
   const result=[];
+  let probed=false;
   for(const [time,voice] of [...batched.entries()].sort((a,b)=>a[0]-b[0])){
-    const target=t0+time;
-    while(true){
-      const ts=c.getOutputTimestamp(), now=performance.now();
-      const x=ts.contextTime>0&&ts.performanceTime>0?ts.contextTime+(now-ts.performanceTime)/1000:c.currentTime;
-      const ahead=target-x;
-      if(ahead<=0){result.push({voice,ms:Math.round(-ahead*1000)});break;}
-      await new Promise(r=>setTimeout(r,Math.max(1,Math.min(30,ahead*850))));
-    }
-    if(mode==='poly-transfer'){
-      const pad=document.querySelector('[data-pad='+voice+']');
-      pad.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',isPrimary:false,button:0,bubbles:true}));
-    }else{
-      focus.dispatchEvent(new KeyboardEvent('keydown',{code:code[voice],bubbles:true,cancelable:true}));
-    }
+   const pointer=mode==='poly-transfer';
+   const event=pointer
+    ? new PointerEvent('pointerdown',{pointerType:'touch',isPrimary:false,button:0,bubbles:true})
+    : new KeyboardEvent('keydown',{code:code[voice],bubbles:true,cancelable:true});
+   // Probe one isolated B. A 172 ms receive delay must not corrupt a
+   // timestamp that represents an on-time strike. A truly late strike must miss.
+   const probe=pointer&&voice==='b'&&!probed;
+   if(probe)probed=true;
+   const backlog=probe&&!late?172:0;
+   const offset=probe&&late?tolerance+.030:0;
+   const stamp=event.timeStamp;
+   if(backlog)Object.defineProperty(event,'timeStamp',{value:stamp-backlog});
+   clock.seconds=t0+time+offset+backlog/1000;
+   clock.performanceMs=stamp;
+   (pointer?node(voice):node('a')).dispatchEvent(event);
+   result.push({voice,ms:Math.round(offset*1000),backlog});
   }
+  clock.seconds=t0+duration+.004;
+  clock.performanceMs=null;
   return result;
- },{targets:plan.targets,mode,startTime:plan.start});
+ },{targets:plan.targets,mode,duration:plan.duration,tolerance:plan.tolerance,late});
  await p.locator('#hall-feedback').waitFor({state:'visible',timeout:12000});
+ await p.evaluate(()=>{
+  delete window.hallCtx.currentTime;
+  delete window.hallCtx.getOutputTimestamp;
+  delete window.hallScoreClock;
+ });
  const result=await p.locator('#hall-summary').textContent();
- assert.match(result,/A 命中 6\/6/);
- assert.match(result,/B 命中 4\/4/);
+ assert.match(result,/A 命中 6\/6，多击 0 次，平均误差 0 毫秒/);
+ assert.match(result,late?/B 命中 3\/4，多击 1 次，平均误差 0 毫秒/:/B 命中 4\/4，多击 0 次，平均误差 0 毫秒/);
  assert.match(result,/合拍 2\/2/);
- assert.match(await p.locator('#hall-results-title').textContent(),/已通过/);
- timings.push({mode,trace,result});
+ assert.match(await p.locator('#hall-results-title').textContent(),late?/继续练习/:/已通过/);
+ assert.equal(trace.filter(({backlog})=>backlog>0).length,mode==='poly-transfer'&&!late?1:0);
+ assert.equal(trace.filter(({ms})=>ms>0).length,late?1:0);
+ timings.push({mode,attempt,trace,result});
 }
 assert.ok(await p.locator('[data-mode=poly-transfer]').isEnabled());
 assert.ok(await p.locator('[data-mode=transfer]').isDisabled());

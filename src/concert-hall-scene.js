@@ -252,6 +252,14 @@ function background(ctx, w, h, project, faces) {
 }
 
 const energy = (value) => clamp(Number(value) || 0, 0, 1);
+const PLAYER_HALO_THRESHOLD = .07;
+
+// Reduced motion has three distinct looks per ensemble: off, light only,
+// and light plus player halos. Preserve both existing thresholds exactly.
+function stillEnsemble(value) {
+  const amount = energy(value);
+  return amount > PLAYER_HALO_THRESHOLD ? 2 : amount > 0 ? 1 : 0;
+}
 function lightEnsemble(ctx, project, width, info, intensity, still) {
   const amount = energy(intensity);
   const light = amount > 0 && still ? .72 : amount;
@@ -273,7 +281,7 @@ function lightEnsemble(ctx, project, width, info, intensity, still) {
     return project(v(info.x + 2.95 * Math.cos(a), .968, info.z + .8 + 2.07 * Math.sin(a)));
   });
   polygon(ctx, ring, null, rgba(info.glow, .19 + light * .47));
-  if (amount > .07) {
+  if (amount > PLAYER_HALO_THRESHOLD) {
     for (let i = 0; i < info.count; i++) {
       const x = info.x + (i - (info.count - 1) / 2) * 1.54;
       const z = info.z + .38 + Math.abs(x - info.x) * .28;
@@ -303,6 +311,7 @@ export function mountConcertHall(canvas) {
   const win = canvas.ownerDocument?.defaultView;
   let w = 0, h = 0, ratio = 1, project, disposed = false, needsSize = true;
   let current = {};
+  let lastStillPaint = null;
   let observer;
   const size = () => {
     const rect = canvas.getBoundingClientRect();
@@ -313,6 +322,7 @@ export function mountConcertHall(canvas) {
     w = nextW; h = nextH; ratio = nextRatio;
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
+    lastStillPaint = null; // Changing the backing store clears any cached visible frame.
     project = camera(w, h);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (bufferCtx) {
@@ -328,9 +338,18 @@ export function mountConcertHall(canvas) {
     if (disposed) return;
     if (needsSize || !observer) size();
     if (w < 2 || h < 2) return;
+    const still = Boolean(current.reducedMotion);
+    // The baton/pulse is not painted in this mode. Do not suppress app ticks,
+    // audio, or input; only skip canvas writes whose pixels are already current.
+    if (still) {
+      const signature = stillEnsemble(current.groupA) + 3 * stillEnsemble(current.groupB) + (current.finish ? 9 : 0);
+      if (signature === lastStillPaint) return;
+      lastStillPaint = signature;
+    } else {
+      lastStillPaint = null;
+    }
     if (bufferCtx) ctx.drawImage(buffer, 0, 0, w, h);
     else background(ctx, w, h, project, faces);
-    const still = Boolean(current.reducedMotion);
     const pulse = current.running ? energy(current.pulse) : 0;
     lightEnsemble(ctx, project, w, ENSEMBLES[0], current.groupA, still);
     lightEnsemble(ctx, project, w, ENSEMBLES[1], current.groupB, still);
