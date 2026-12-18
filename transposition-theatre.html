@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1b26">
+  <title>移调排练剧场 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/transposition-theatre.css">
+  <script type="module" src="/src/transposition-theatre-game.js"></script>
+</head>
+<body class="trans-page">
+<a href="#trans-desk" class="trans-skip">跳到分谱工作台</a>
+<header class="trans-top"><a href="/">← Overtone Music Academy</a><span>THEATRE / INSTRUMENT TRANSPOSITION</span></header>
+<main class="trans-main">
+  <header class="trans-intro"><span>剧场 15 · S01 / C03 · REHEARSAL DESK</span><h1>移调排练剧场</h1>
+    <p>指挥手上的实际音高相同，左右两位乐手却读不同的谱。为他们写出可准确发声的分谱，再在剧场里听全奏。</p>
+  </header>
+  <div class="trans-layout">
+    <section class="trans-view" aria-labelledby="trans-stage-title">
+      <header><h2 id="trans-stage-title">双人排练舞台</h2><span id="trans-stage-label">B♭ 单簧管 · 记谱轨</span></header>
+      <canvas id="trans-canvas" tabindex="0" aria-label="三维剧场。左右键移动起音，上下键移动半音，回车写入，退格删除。点舞台左右座可切换乐器。"></canvas>
+      <p id="trans-fallback" class="trans-caption" hidden>空间画面不可用，下面的分谱编辑仍可完成学习。</p>
+      <p class="trans-caption"><span>舞台左：单簧管</span><span>舞台右：圆号</span><span>长条表示记谱时值</span></p>
+      <div class="trans-actions trans-transport" aria-label="排练播放">
+        <label>声部<select id="trans-focus"><option value="both">合奏</option><option value="clarinet">单簧管独奏</option><option value="horn">圆号独奏</option></select></label>
+        <button id="trans-reference" class="trans-primary">听指挥目标</button>
+        <button id="trans-preview" disabled>听我的分谱</button>
+        <button id="trans-compare" disabled>A / B 比较</button>
+        <label><input type="checkbox" id="trans-mute"> 剧场静音</label>
+      </div>
+      <p class="trans-status" id="trans-audio" role="status">选合奏或独奏，核对实际发声。</p>
+    </section>
+    <section class="trans-desk" id="trans-desk" aria-labelledby="trans-task">
+      <nav class="trans-actions" aria-label="学习模式">
+        <button id="trans-coach" aria-pressed="true">01 指导排练</button>
+        <button id="trans-transfer" aria-pressed="false" disabled>02 独立移调</button>
+        <button id="trans-next" hidden>下一份总谱</button>
+      </nav>
+      <h2 id="trans-task">两小节 · C 大调</h2>
+      <p id="trans-instruction">单簧管记谱应比想听见的音高大二度，圆号应高纯五度。长度和起音不变。</p>
+      <details class="trans-reference" open>
+        <summary>指挥总谱 · 给定实际音高</summary>
+        <div id="trans-concert"></div>
+      </details>
+      <nav class="trans-actions" id="trans-parts" aria-label="选择要写的声部">
+        <button data-part="clarinet" aria-pressed="true">B♭ 单簧管</button>
+        <button data-part="horn" aria-pressed="false">F 圆号</button>
+      </nav>
+      <div class="trans-actions"><button id="trans-guide" aria-pressed="false">显示指导记谱</button></div>
+      <fieldset class="trans-editor">
+        <legend id="trans-editor-title">写单簧管分谱</legend>
+        <div id="trans-grid" aria-label="时间轴"></div>
+        <div class="trans-entry">
+          <label>记谱音高 <input id="trans-pitch" type="text" value="C4" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label>
+          <label>时值（每格 = 1 个八分）<select id="trans-duration">
+            <option value="1">1 · 八分</option><option value="2" selected>2 · 四分</option>
+            <option value="3">3 · 附点四分</option><option value="4">4 · 二分</option>
+          </select></label>
+        </div>
+        <div class="trans-actions">
+          <button id="trans-note">听这个记谱音的发声</button>
+          <button id="trans-put" class="trans-primary">写入 / 更新</button>
+          <button id="trans-remove" disabled>移除</button>
+        </div>
+        <p class="trans-note">音域为本练习的 G3–C6。F♯4 和 G♭4 等同音写法同分；这里评的是实际音高、起音与时值，不评调性拼写。</p>
+      </fieldset>
+      <div class="trans-actions">
+        <button id="trans-submit" class="trans-primary" disabled>提交两份分谱</button>
+        <button id="trans-clear" disabled>清空当前声部</button>
+      </div>
+      <p class="trans-status" id="trans-status" role="status"></p>
+      <section class="trans-feedback" id="trans-feedback" aria-labelledby="trans-result-title" hidden>
+        <h3 id="trans-result-title" tabindex="-1">排练核对</h3>
+        <div id="trans-result"></div>
+      </section>
+      <footer>
+        Yamaha 的<a href="https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html" target="_blank" rel="noopener noreferrer">单簧管说明</a>与
+        <a href="https://omeka-s.grinnell.edu/s/MusicalInstruments/item/1512" target="_blank" rel="noopener noreferrer">Grinnell College 乐器馆的 F 圆号</a>提供移调依据。
+        本关使用原创短句与振荡器近似音色，不评估指法、音准控制或真实乐器演奏。
+      </footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>

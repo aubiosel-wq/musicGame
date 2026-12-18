@@ -76,6 +76,10 @@ Choose **录音控制室**. Move the source and virtual microphone, compare one 
 
 Choose **学院图谱** to navigate the released studies on a single 3D campus map. The native room list works without Canvas. Suggested preparation is not a gate; bookmarks, last-opened rooms, and self-reported rehearsals stay in the current browser and never imply mastery.
 
+## 3D Transposition Theatre
+
+Choose **移调排练剧场** to write for B-flat clarinet and F horn, listen to their sounding notes solo or together, and compare your work with a concert-pitch target. Independent trials change the key and register. The exercise grades sounding pitch and timing; it is not an instrument-technique assessment.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
