@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d141b">
+<title>爵士伴奏接力台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/jazz-comping-stand.css">
+<script type="module" src="./src/jazz-comping-stand-game.js"></script>
+</head><body>
+<a class="jc-skip" href="#jc-edit">跳到写伴奏</a>
+<header class="jc-bar"><a href="./index.html">← Overtone 音乐学院</a><span>S01 · 节奏组专题</span></header>
+<main>
+<header class="jc-hero">
+<div class="jc-kicker"><span>OVERTONE AFTER HOURS</span><b>SESSION 04</b></div>
+<h1>爵士伴奏接力台</h1>
+<p>独奏手唱出第一句，节奏组接住它。读主奏谱，给钢琴写几次短促的和弦；独奏需要空间时，整组把声音让开。</p>
+<div class="jc-mode" role="group" aria-label="练习场次"><button id="jc-guide" aria-pressed="true">01 · 导练</button><button id="jc-transfer" aria-pressed="false">02 · 独立换场</button></div>
+</header>
+<div class="jc-deck">
+<section class="jc-stage" aria-labelledby="jc-title">
+<div class="jc-title"><div><div class="jc-label">灯光排练 / RUN SHEET</div><h2 id="jc-title"></h2></div><div id="jc-meter" class="jc-meter"></div></div>
+<div class="jc-nav">
+<button id="jc-prev" type="button">← 小节</button><span id="jc-bar"></span><button id="jc-next" type="button">小节 →</button>
+</div>
+<canvas id="jc-canvas" aria-label="三维伴奏台：点击上方时间轨选起音，点击下方半音垫修改正在编辑的和弦；键盘可用左右箭头定位，或使用下方原生控件" tabindex="0"></canvas>
+<p hidden id="jc-fallback">三维画面不可用。可用下列完整谱和原生写谱控件完成同一题。</p>
+<p id="jc-scene-caption">紫色轨段是独奏专用，金色是你写的钢琴。半音垫全亮只是可用按键，未标和弦答案。</p>
+</section>
+<section class="jc-score" aria-labelledby="jc-sheet-title">
+<div class="jc-label">固定主奏谱 / LEAD SHEET</div><h2 id="jc-sheet-title">和声与让位窗口</h2>
+<p>格号从 0 起，每格是一个直八分音符；“&amp;”是离拍。半开窗口包含开头，不含右界。换和声与让位都按实际发声截止检查，不只数起音。</p>
+<div id="jc-sheet"></div>
+<details><summary>固定独奏的音符、起点与止点</summary><div id="jc-lead"></div></details>
+</section>
+</div>
+<section class="jc-panel" aria-labelledby="jc-rule-title">
+<div class="jc-label">任务 / THE BRIEF</div><h2 id="jc-rule-title">有伴奏，也有不伴奏的时刻</h2>
+<ol class="jc-rules">
+<li>每段和弦写 1–2 次钢琴起音，全段共 5–6 次，至少 2 次从离拍（含 &amp;）起音；每次响 1–3 格。</li>
+<li>有贝斯承接根音。本练习钢琴只写 2–3 个不同音级、跨度不超过 16 个半音：必写三音和七音，普通纯五度可加可不加。m7♭5 的降五必写；m6 用大六代替七音。此处不写根音、加色音或同音级八度叠加。</li>
+<li>和弦不得互相重叠，不得一直响到下一段的内部，更不许进入独奏专用窗口。在边界恰好止音可以；合成的衰减在所选止音之前结束。</li>
+</ol>
+<div class="jc-guide-note" id="jc-coach">
+<strong>导练 · Dm7 的 F、C 是三音和七音；A 是可选的五音。</strong>
+<span>示范是一次可以成立的短伴奏，不是要背下的节奏。先听无钢琴，再听整队；关注 G7 仍在进行时怎样给独奏手留位置。</span>
+<button id="jc-load" type="button">把导练示范放进当前草稿</button>
+</div>
+</section>
+<section class="jc-panel" id="jc-edit" tabindex="-1" aria-labelledby="jc-edit-title">
+<div class="jc-label">手写和弦 / WRITE YOUR TAKE</div><h2 id="jc-edit-title">编辑当前起音</h2>
+<p id="jc-selection"></p>
+<div class="jc-fields">
+<label>时间格<select id="jc-tick"></select></label>
+<label>响几格<select id="jc-len"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option></select></label>
+<label>画面半音垫<select id="jc-bank"><option value="0">C♯3 到 C4</option><option value="1">C♯4 到 C5</option></select></label>
+</div>
+<fieldset class="jc-pitches"><legend>选实际音高（半音阶；再次选择可取消）</legend><div id="jc-keys"></div></fieldset>
+<p id="jc-editor" class="jc-status"></p>
+<div class="jc-actions">
+<button id="jc-write" type="button" class="jc-green">写入这格</button><button id="jc-remove" type="button">清除这格</button><button id="jc-reset" type="button">清空草稿</button>
+</div>
+<h3>钢琴已写的起音</h3><div id="jc-list"></div>
+</section>
+<section class="jc-panel" aria-labelledby="jc-hear-title">
+<div class="jc-label">回放与验证 / PLAYBACK</div><h2 id="jc-hear-title">先听独奏交棒，再让钢琴进来</h2>
+<p>“无钢琴”是固定独奏、贝斯和鼓；“合奏”只加入你写的钢琴。真实播放与书面检查分开，不把看完谱或按下播放当作听觉证据。</p>
+<div class="jc-actions">
+<button id="jc-no-piano" type="button">无钢琴</button>
+<button id="jc-mix" type="button">合奏 · 当前</button>
+<button id="jc-piano" type="button">只听草稿钢琴</button>
+<button id="jc-a" type="button" disabled>合奏 · 保留 A</button>
+<button id="jc-example" type="button">听导练示范</button>
+</div>
+<p id="jc-audio" class="jc-status" role="status" aria-live="polite">未播放。</p>
+<div class="jc-actions">
+<button id="jc-check" type="button" class="jc-green">检查草稿</button><button id="jc-save" type="button">保留当前为 A</button><button id="jc-compare" type="button">比较 A 与当前</button>
+</div>
+<p id="jc-result" class="jc-result" role="status" aria-live="polite"></p><ul id="jc-feedback"></ul>
+</section>
+<footer>
+<p>课程背景：<a href="https://college.berklee.edu/courses/enpn-112">Berklee Jazz Piano Trio 1（ENPN-112）</a>关注钢琴与贝斯、鼓的协作，<a href="https://college.berklee.edu/courses/ilpn-224">Keyboard Lab – Advanced Comping（ILPN-224）</a>涵盖伴奏节奏和和弦配置。两首曲子与合成声均为原创，不是课程教材或录音。</p>
+<p>这是没有触键、脚踏和实际乐手的直八分音符模型。只检查此处明确的休止、时间与和弦规则；爵士伴奏并非都要无根音，也不是按本规则评价个人风格、摇摆或真实演奏能力。</p>
+</footer>
+</main>
+<div class="jc-transport" id="jc-transport" hidden><span aria-hidden="true">● SESSION TRANSPORT</span><button id="jc-stop" type="button" aria-label="停止播放，Escape">停止播放</button></div>
+</body></html>
