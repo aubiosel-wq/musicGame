@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101621"><title>演绎辩读室 · Overtone</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/interpretation-pleading-room.css">
+<script type="module" src="./src/interpretation-pleading-room-game.js"></script>
+</head><body>
+<a href="#ir-record" class="ir-skip">跳到原生证据控件</a>
+<header class="ir-top"><a href="./index.html">← Overtone 音乐学院</a><span>S05 · 音乐美学专题</span></header>
+<main>
+<header class="ir-intro">
+<div class="ir-kicker"><span>CASE FOR TWO READINGS</span><b>PERFORMANCE ROOM / 02</b></div>
+<h1>演绎辩读室</h1><p>同一段谱，A 和 B 各有理由。选出你看重的东西，在准确的声部与谱位钉下证据，再给另一种听法留一个说得通的位置。</p>
+<div role="group" class="ir-actions" aria-label="案卷">
+<button id="ir-guide" type="button" aria-pressed="true">01 · 导练</button>
+<button id="ir-transfer" type="button" aria-pressed="false">02 · 独立辩读</button>
+</div></header>
+<section class="ir-panel" aria-labelledby="ir-case">
+<div class="ir-kicker">当庭乐谱 / THE EXCERPT</div>
+<h2 id="ir-case"></h2><p id="ir-meter"></p>
+<p>两版的所有音高、书面时值、速度和实际起音完全相同。演绎不同的只有某些音的实际收音、某些声部的增益。谱位从格 0 起，每格是八分音符。</p>
+<div id="ir-hint" class="ir-note"><strong>导练示范：</strong>试在上声部第 2 格比较 A/B 的收音：A 给下一次上声进入留下较长空隙。这能支持“句读”，但不能替代另一条涉及其他声部或位置的相反见解。</div>
+</section>
+<div class="ir-workspace">
+<section class="ir-panel" aria-labelledby="ir-desk-title">
+<div class="ir-kicker">证据台 / FIXED SCORE</div><h2 id="ir-desk-title">声部与起音格</h2>
+<div class="ir-nav"><button id="ir-prev" type="button">← 上小节</button><span id="ir-bar"></span><button id="ir-next" type="button">下小节 →</button></div>
+<canvas id="ir-canvas" aria-hidden="true"></canvas>
+<p id="ir-fallback" class="ir-note" hidden>三维画面不可用。下方选择、固定谱面和监听可完成同一任务。</p>
+<div class="ir-location"><label for="ir-slot">原生定位 · 固定谱上的音符</label><select id="ir-slot"></select></div>
+<p id="ir-selected"></p>
+<p class="ir-small">上层、下层的几何图都只表示共同谱；播放不会把真实收音差或增益方向画成答案。钉子表示你已写的两条证物。</p>
+<details><summary>共同谱面的文字版</summary><ul id="ir-score"></ul></details>
+</section>
+<section class="ir-panel" aria-labelledby="ir-monitor-title">
+<div class="ir-kicker">最小对照 / HEAR THE CAUSE</div><h2 id="ir-monitor-title">拿走一个差异，保留另一个</h2>
+<p>先听原始 A/B。再把 A 的一个参数复制给 B，只统一收音或只统一增益。你要让自己的主要线索消失，但对方那条独立线索还在。</p>
+<div class="ir-actions" role="group" aria-label="对照信号处理">
+<button id="ir-raw" type="button" aria-pressed="true">原始 A/B</button>
+<button id="ir-gate" type="button" aria-pressed="false">只统一收音</button>
+<button id="ir-level" type="button" aria-pressed="false">只统一增益</button>
+</div>
+<p id="ir-route" class="ir-note"></p>
+<div class="ir-actions" role="group" aria-label="试听">
+<button id="ir-play-a" type="button">整段 A</button><button id="ir-play-b" type="button">整段 B</button>
+<button id="ir-ab" type="button" class="ir-strong">整段 A → B</button><button id="ir-local" type="button">当前谱位附近 A → B</button>
+</div>
+<p id="ir-audio" role="status">未播放。</p>
+<details id="ir-written">
+<summary>打开等价的数字证据（无须试听）</summary>
+<p>这些值来自已写的合成排程，不是听力记录；表中仅列当前选中的实际音和路由。用数字推理与耳听是两条路线。</p>
+<ul id="ir-values"></ul>
+</details>
+</section>
+</div>
+<section class="ir-panel" id="ir-record" tabindex="-1" aria-labelledby="ir-record-title">
+<div class="ir-kicker">席位陈述 / TWO SIDES</div><h2 id="ir-record-title">给自己的读法找支持，再给对方找一条</h2>
+<p>优先考虑什么由你决定。这里核对两条具体观察、它们怎样对应你提出的读法，以及最小对照是否把指定线索隔离出来；不评哪种演绎更好。</p>
+<div class="ir-decision">
+<label for="ir-priority">我先讨论的演绎重点</label>
+<select id="ir-priority"><option value="">选择一个视角</option><option value="gate">句读：停顿更清楚</option><option value="level">接话：一个声部更突出</option></select>
+<label for="ir-preferred">我让哪版示范这一点</label>
+<select id="ir-preferred"><option value="">选择演绎版本</option><option value="a">A</option><option value="b">B</option></select>
+</div>
+<fieldset>
+<legend>钉当前谱位的观察</legend>
+<label for="ir-observation">原始 A/B 上的事实（不按控制后的音况选）</label>
+<select id="ir-observation"><option value="">选择观察到的对照</option></select>
+<div class="ir-actions">
+<button id="ir-pin-support" type="button">钉为支持</button><button id="ir-pin-counter" type="button">钉为对照</button>
+</div></fieldset>
+<div class="ir-pins"><div><h3>支持：我看重的演绎线索</h3><p id="ir-support"></p></div><div><h3>对照：对方仍有成立的一点</h3><p id="ir-counter"></p></div></div>
+<label for="ir-notes">给自己的附记（自愿，不评分，不上传）</label>
+<textarea id="ir-notes" maxlength="700" rows="3" placeholder="例如：我仍喜欢另一版，因为……"></textarea>
+<div class="ir-actions">
+<button id="ir-submit" class="ir-strong" type="button">核对证物与当前最小对照</button>
+<button id="ir-reset" type="button">清空两枚钉子</button>
+</div>
+<p id="ir-result" role="status"></p><ul id="ir-errors"></ul>
+</section>
+<footer><h2>什么能从这段录次推出？</h2>
+<p>某次收音更早或某声部增益更高，只是可核对的一条观察。它不证明作者只期待这一种处理，也不证明更响或更短必然更美。数字是合成增益，不是校准分贝；不会采集声音、推断听力或评价演奏能力。</p>
+<p>学科背景：<a href="https://musicology.geidai.ac.jp/wp/about/undergraduate/">东京艺术大学乐理科本科介绍</a>将音乐美学列为音乐学专业分野，并设研究讨论；<a href="https://www.geidai.ac.jp/department/music/musicology">校方乐理科概要</a>强调从实践出发建立研究问题。两段曲谱与录次均为原创合成，不是该校教材或课程等效证明。</p></footer>
+</main>
+<div id="ir-transport" class="ir-transport" hidden><span aria-hidden="true">● MONITOR</span><button id="ir-stop" type="button" aria-label="停止播放，Escape">停止播放</button></div>
+</body></html>
