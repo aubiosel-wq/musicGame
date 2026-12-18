@@ -80,6 +80,10 @@ Choose **学院图谱** to navigate the released studies on a single 3D campus m
 
 Choose **移调排练剧场** to write for B-flat clarinet and F horn, listen to their sounding notes solo or together, and compare your work with a concert-pitch target. Independent trials change the key and register. The exercise grades sounding pitch and timing; it is not an instrument-technique assessment.
 
+## 3D Evidence Vault
+
+Choose **声证档案库** to gather a recording timestamp, connect independent corroboration, and distinguish a contemporaneous source from a later recording. The two archival packets are original, explicitly fictional teaching examples, not historical documents. Free interpretation is not automatically scored.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

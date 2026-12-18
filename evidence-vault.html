@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252031">
+<meta name="description" content="在三维档案库选择录音和独立见证，标记可耳闻的变化，并给音乐史主张加上恰当限制。">
+<title>声证档案库 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/evidence-vault.css">
+<script type="module" src="./src/evidence-vault-game.js"></script>
+</head>
+<body class="ev-page">
+<a class="ev-skip" href="#ev-main">跳到档案工作台</a>
+<header class="ev-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>音乐文献与史料批判 <b>16</b></p></header>
+<main id="ev-main" class="ev-main">
+<header class="ev-intro"><p class="ev-kicker">MUSICOLOGY ATELIER / EVIDENCE VAULT</p><h1>声证档案库</h1><p>在一间档案库里，把录音、时间和另一份独立见证拼成可检验的主张。</p><p class="ev-fiction">模拟档案：展件、地点、事件和录音均为本游戏原创虚构。日期只用于练习分析，不是历史事实。</p></header>
+<nav class="ev-modes" aria-label="档案卷宗"><button type="button" data-packet="harbor" aria-pressed="true">01 雨港夜场</button><button type="button" data-packet="glass" id="ev-transfer" aria-pressed="false" disabled>02 玻璃厅校勘</button></nav>
+<div class="ev-layout">
+<section class="ev-vault" aria-label="三维档案库">
+ <div class="ev-vault-bar"><span>ARCHIVE DECK / 06 OBJECTS</span><span>每件展品可从下方清单打开</span></div>
+ <canvas id="ev-canvas" aria-hidden="true"></canvas><p id="ev-fallback" class="ev-fallback" hidden>绘图不可用。可从展件清单打开所有资料并完成考证。</p>
+ <div id="ev-cards" class="ev-cards" role="group" aria-label="档案展件清单"></div>
+ <article class="ev-object" aria-labelledby="ev-object-title">
+   <p class="ev-kicker" id="ev-object-kind">模拟展件</p><h2 id="ev-object-title"></h2>
+   <p id="ev-object-origin"></p><p id="ev-object-text"></p>
+   <div class="ev-play" id="ev-play">
+    <label for="ev-cursor">录音位置 <output id="ev-time">0.00 秒</output></label>
+    <input id="ev-cursor" type="range" min="0" max="4.1" value="0" step=".05">
+    <div class="ev-actions"><button type="button" id="ev-start" aria-pressed="false">从此处播放</button><button type="button" id="ev-mark">记下可听位置</button></div>
+    <details id="ev-transcript"><summary>无声分析：原始起音与音尾时间</summary><ol id="ev-transcript-list"></ol></details>
+   </div>
+   <div class="ev-actions"><button type="button" id="ev-cite-text">加入独立旁证栏</button></div>
+   <p id="ev-object-status" class="ev-status" role="status">先浏览档案或试听一段。</p>
+ </article>
+</section>
+<section class="ev-brief" aria-labelledby="ev-claim-title">
+ <p class="ev-kicker" id="ev-event">模拟卷宗</p><h2 id="ev-claim-title">你要判定的主张</h2><p id="ev-question"></p>
+ <p id="ev-coach" class="ev-coach"></p>
+ <fieldset class="ev-chain"><legend>01 · 主张所引用的录音</legend>
+  <label for="ev-audio">录音材料</label><select id="ev-audio"></select>
+  <p id="ev-marked"></p>
+  <label for="ev-detail">可听变化</label><select id="ev-detail"></select>
+ </fieldset>
+ <fieldset class="ev-chain"><legend>02 · 独立旁证</legend>
+  <label for="ev-support">选择一份不同材料</label><select id="ev-support"></select>
+  <label for="ev-role">它对这次演奏的作用</label><select id="ev-role"></select>
+ </fieldset>
+ <fieldset class="ev-chain"><legend>03 · 范围与解读</legend>
+  <label for="ev-limit">保留一条限制</label><select id="ev-limit"></select>
+  <label for="ev-reflection">你的解释（选填，不评分）</label>
+  <textarea id="ev-reflection" rows="2" maxlength="700" placeholder="例如：这种处理为什么可能有效？还有什么尚未证明？"></textarea>
+ </fieldset>
+ <div class="ev-actions"><button class="ev-primary" type="button" id="ev-grade">验收证据链</button><button type="button" id="ev-reset">清空工作台</button></div>
+ <p class="ev-status" id="ev-status" role="status">听到有用的变化时，请在原材料上记一个时间。</p>
+ <section id="ev-result" class="ev-result" aria-labelledby="ev-result-title" hidden><h3 id="ev-result-title" tabindex="-1">证据链报告</h3><ul id="ev-results"></ul></section>
+</section>
+</div>
+<details class="ev-notes" open><summary>如何分析这组材料？</summary><p>同年代印制不等于实际听到；事后重录不等于原场证据。依次核对生成时间、作者和用途，再追问来源是否相互独立。把可观察到的演奏变化与对创作意图的解释分开。</p><p>方法参考：<a href="https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/" target="_blank" rel="noopener noreferrer">美国国会图书馆：使用原始资料</a>。此页的演奏与展件均不是该馆的资料。</p></details>
+</main>
+<noscript>请开启 JavaScript 使用声证档案库。</noscript>
+</body>
+</html>
