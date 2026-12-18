@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142129"><title>雅乐与地歌对读台 · Overtone</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/japanese-genre-cue-archive.css">
+<script type="module" src="./src/japanese-genre-cue-archive-game.js"></script>
+</head><body>
+<a class="jg-skip" href="#jg-native">跳到原生操作</a>
+<header class="jg-top"><a href="./index.html">← Overtone 音乐学院</a><span>S04 · 日本传统音乐比较试点</span></header>
+<main>
+<header class="jg-intro">
+<div class="jg-label"><span>TWO LISTENING ROOMS</span><b>ROLE / TIME / EVIDENCE</b></div>
+<h1>雅乐与地歌对读台</h1>
+<p>一个片段让持续的声层包围旋律，另一个让歌退出、器乐接着说。摆出两种不一样的时间关系，再分清谱上的休止、没有看到的资料、和自己加做的推定。</p>
+<div class="jg-actions" role="group" aria-label="练习卷"><button id="jg-guide" aria-pressed="true" type="button">01 · 原创导练</button><button id="jg-transfer" aria-pressed="false" type="button">02 · 独立新卷</button></div>
+</header>
+<section class="jg-panel" aria-labelledby="jg-compare">
+<div class="jg-label">读来源 / SCOPE OF COMPARISON</div><h2 id="jg-compare">比的是演奏角色，不是音色猜传统</h2>
+<div class="jg-sources">
+<article><h3>雅乐的管絃（かんげん）</h3><p>日本艺术文化振兴会国立剧场的管絃说明：篳篥、龙笛承担旋律，笙的和声围住旋律，乐琵琶与乐箏给拍节勾出轮廓。这里把旋律、持续层和短拨拍点分离，只呈现这个局部对比。</p><a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/kangen/ka1.html">国立剧场 · 管絃演奏方式</a></article>
+<article><h3>地歌的手事物，及与生田流箏曲合奏的局部</h3><p>选取含手事的例型：歌段之间有一段只奏乐器的手事；三絃与箏可以有装饰性的关系。这里固定三絃继续、箏给出装饰，合成的歌声记号在器乐段停下。这不是所有地歌或三曲的固定编制。</p><a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc29/kiku/genre/sankyoku/ziuta/index.html">国立剧场 · 地歌</a> · <a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc29/kiku/genre/sankyoku/soukyoku/index.html">箏曲／生田流</a> · <a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc29/shiru/shikumi/senritsu/koe/index.html">手事与歌段</a></article>
+</div>
+<p class="jg-note">本页两卷谱、纸面证物和声音都是原创教学仿件。网格、音高、段长、三音笙层和合成歌声不来自历史谱。持续层不是实际合竹；不表示复原乐器、现场、唱法、拍子或服饰。</p>
+</section>
+<div class="jg-layout">
+<section class="jg-panel jg-stage" aria-labelledby="jg-title">
+<div class="jg-label">平行台架 / A DIFFERENT GESTURE</div><h2 id="jg-title"></h2>
+<div class="jg-actions" role="group" aria-label="切换当前台架">
+<button id="jg-g" aria-pressed="true" type="button">管絃 · 铺持续层</button><button id="jg-j" aria-pressed="false" type="button">地歌 · 关歌幕</button>
+</div>
+<canvas id="jg-canvas" aria-hidden="true"></canvas>
+<p id="jg-fallback" hidden class="jg-note">三维画面不可用。原生端点、拍点、证物、文字表与试听都能独立操作。</p>
+<p id="jg-scene-caption"></p>
+</section>
+<section class="jg-panel" id="jg-native" tabindex="-1" aria-labelledby="jg-action-title">
+<div class="jg-label">定时工位 / WRITE THE CUES</div><h2 id="jg-action-title"></h2>
+<p id="jg-prompt"></p><ul id="jg-local-score"></ul>
+<p id="jg-coach" class="jg-note"></p>
+<div class="jg-fields">
+<label id="jg-begin-label" for="jg-begin"></label><select id="jg-begin"></select>
+<label id="jg-end-label" for="jg-end"></label><select id="jg-end"></select>
+</div>
+<fieldset id="jg-pulse-wrap"><legend>短拨拍点 · 每格可加入或撤下</legend><div id="jg-pulses"></div></fieldset>
+<p id="jg-draft-summary" class="jg-note"></p>
+</section>
+</div>
+<section id="jg-evidence" class="jg-panel" aria-labelledby="jg-doc-title">
+<div class="jg-label">保存出处 / ARCHIVE TRAY</div><h2 id="jg-doc-title">缺一格，不等于写了休止</h2>
+<p>每张都是本练习新做的证物，不是上述机构的谱。只有写出的休止才能确定这层没音；缺损不能补成历史事实；本地推定可撤回，只在单独试听时加入。</p>
+<div id="jg-cards" class="jg-actions" role="group" aria-label="选择证物"></div>
+<p id="jg-card" class="jg-note"></p>
+<label for="jg-tag">给当前证物加档案标签</label><select id="jg-tag"></select><button id="jg-pin" type="button">归到所选类</button>
+<ul id="jg-ledger"></ul>
+<div class="jg-actions">
+<button id="jg-check" type="button" class="jg-primary">核对整卷两种手法与出处</button>
+<button id="jg-reset" type="button">清空本卷作答</button>
+</div>
+<p id="jg-result" role="status"></p><ul id="jg-errors"></ul>
+</section>
+<section class="jg-panel" aria-labelledby="jg-play-title">
+<div class="jg-label">分层对照 / LISTEN, THEN READ</div><h2 id="jg-play-title">合听相同网格，不把无声听成缺页证据</h2>
+<label for="jg-stem">当前台架的监听层</label><select id="jg-stem"></select>
+<div class="jg-actions jg-play">
+<button id="jg-reference" type="button">听原创参照</button><button id="jg-play" type="button" class="jg-primary">听我的已知版</button><button id="jg-hyp" type="button">另听本地推定版</button>
+</div>
+<p id="jg-audio" role="status">未播放。所有声音都是模拟，不是史料；缺损层没有补音。</p>
+<details id="jg-written">
+<summary>打开等价文字记录（不作为试听）</summary>
+<p>这是从本地排程抽取的时间格。明确休止和没有来源的条目在下方始终分别标示。</p>
+<ul id="jg-readout"></ul>
+</details>
+</section>
+<footer><h2>此处只比较两个局部</h2>
+<p>洗足学园音乐大学<a href="https://senzoku-online.jp/traditional/contents/01-koto.html">传统音乐数字图书馆的箏曲说明</a>也给出一例前歌、手事和后歌的架构。不同作品、编制、流派会有不同安排。场景与合成示例为原创；没有下载或转发机构的影音、乐谱图或照片。</p>
+<p>本关不认定传统真声、真正唱法、特定曲目诠释、音高法或专业能力。设备不可播放也可以靠谱和明确的档案标签完成题面；这不是听力验证。</p>
+</footer>
+</main>
+<div id="jg-transport" class="jg-transport" hidden><span aria-hidden="true">● LISTENING ROOM</span><button id="jg-stop" type="button" aria-label="停止播放，Escape">停止播放</button></div>
+</body></html>

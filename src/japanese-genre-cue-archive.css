@@ -1,0 +1,45 @@
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.57;--ink:#fcf4e8;--muted:#d0d1d7;--jade:#a5f0d8;--border:#647982;--gold:#fbd1a1;background:#111821;color:var(--ink)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 77% 0%,#414841,#1b2b36 46%,#111a24 82%)}
+main,.jg-top{width:min(1120px,calc(100% - 30px));margin-inline:auto}main{padding-bottom:6rem}
+a{color:var(--jade);text-underline-offset:.18em;overflow-wrap:anywhere}
+.jg-top{padding:.8rem 0;border-bottom:1px solid #647984;display:flex;justify-content:space-between;gap:.7rem;font-size:.83rem;color:var(--muted)}
+.jg-intro,.jg-panel{border:1px solid var(--border);border-radius:16px;margin-top:1rem;min-width:0;padding:clamp(.74rem,2.5vw,1.35rem);background:linear-gradient(145deg,#1c303b,#16222e)}
+.jg-intro{padding:clamp(.95rem,4vw,2.35rem);background:linear-gradient(112deg,#283a43,#334a46 59%,#574638);box-shadow:0 18px 48px #101720ad}
+.jg-intro h1{font-size:clamp(1.9rem,6.1vw,3.8rem);line-height:1.12;letter-spacing:.048em;margin:.33em 0 .25em;text-wrap:balance}
+.jg-intro p{max-width:43em}.jg-panel p,footer{color:var(--muted)}
+.jg-label{font:650 .76rem/1.49 ui-monospace,monospace;letter-spacing:.07em;color:var(--jade);display:flex;flex-wrap:wrap;align-items:center;gap:.52rem}
+.jg-label b{color:var(--gold);border:1px solid #bc9c7f;border-radius:5px;padding:.12rem .38rem}
+.jg-panel h2,footer h2{font-size:1.28rem;margin:.26rem 0 .57rem}
+.jg-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
+.jg-sources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.jg-sources article{background:#263d49;padding:.42rem .7rem .65rem;border-radius:8px;min-width:0}
+.jg-sources h3{font-size:1rem;margin:.36rem 0}.jg-sources p{margin:.37rem 0}
+.jg-note{padding:.54rem .64rem;background:#382f33;border-left:3px solid #dbb78b;color:#ffe0bc!important}
+.jg-actions{display:flex;gap:.53rem;flex-wrap:wrap;align-items:center}
+button,select{max-width:100%;color:var(--ink);font:inherit;border:1px solid #758e97;background:#29424f;border-radius:8px;padding:.4rem .66rem;min-height:42px}
+button{font-weight:650;cursor:pointer}button:hover:not(:disabled){background:#3a5968}
+button[aria-pressed=true],.jg-primary{color:#132c29;background:var(--jade);border-color:var(--jade)}
+button[aria-pressed=true]:hover:not(:disabled),.jg-primary:hover:not(:disabled){background:#c2ffeb}
+button:disabled{opacity:.55;cursor:default}
+canvas{display:block;width:100%;height:clamp(320px,81vw,455px);border-radius:10px;background:#142530;margin-top:.61rem;touch-action:pan-y}
+.jg-fields{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,9rem);align-items:center;gap:.45rem .64rem}
+#jg-local-score,#jg-ledger,#jg-errors,#jg-readout{padding-left:1.35rem}
+.jg-panel fieldset{min-width:0;border:1px solid #637985;border-radius:9px;margin:.75rem 0;padding:.55rem}
+#jg-pulses{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.36rem}
+#jg-pulses button{padding:.26rem .1rem}
+#jg-pin{margin-left:.35rem}
+.jg-play{margin-top:.6rem}
+#jg-result,#jg-audio{margin:.63rem 0;min-height:1.5em}
+#jg-result[data-pass=true]{color:#adefd6;font-weight:700}#jg-result[data-pass=false]{color:#ffcfaf}
+.jg-panel details{padding:.38rem .6rem;background:#273641;border-radius:8px}
+.jg-panel summary{cursor:pointer;color:var(--jade);padding:.29rem 0}
+footer{margin-top:1.45rem;font-size:.91rem}
+:focus-visible{outline:3px solid #ffca91;outline-offset:3px}
+.jg-skip{position:fixed;top:8px;left:8px;z-index:9;background:#283e4b;padding:.52rem .65rem;transform:translateY(-140%)}
+.jg-skip:focus{transform:none}
+.jg-transport{position:fixed;z-index:5;inset:auto max(8px,calc((100vw - 1120px)/2)) max(8px,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;gap:.5rem;padding:.45rem;border:1px solid var(--gold);border-radius:10px;background:#332a2b;box-shadow:0 8px 35px #0009}
+.jg-transport button{background:var(--gold);color:#272018}.jg-transport span{font:.7rem ui-monospace,monospace;color:var(--gold)}
+@media(max-width:760px){.jg-layout{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:500px){main,.jg-top{width:calc(100% - 20px)}.jg-top{font-size:.72rem}.jg-sources{grid-template-columns:minmax(0,1fr);gap:.55rem}
+#jg-pulses{grid-template-columns:repeat(6,minmax(0,1fr))}.jg-transport span{display:none}}
