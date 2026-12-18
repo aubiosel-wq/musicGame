@@ -1,3 +1,4 @@
+import {mountRoomReceipt} from './practice-receipt-ui.js';
 import {CASES,publicMeta,newDraft,put,grade,numericEvidence,auditionPlan} from './vowel-resonance-bridge-model.js';
 import {mountResonanceBridge,printedResonancePhrase} from './vowel-resonance-bridge-scene.js';
 import {resonanceBridgeAudio} from './vowel-resonance-bridge-audio.js';
@@ -8,6 +9,7 @@ const forced=matchMedia('(forced-colors: active)'),audio=resonanceBridgeAudio();
 const modes={anchor:'基准音色',reference:'只听目标',draft:'我的接法'};
 const levels={soft:'较轻',normal:'标准',clear:'较高音量'};
 const bands={f1:'较低的共振带 F1',f2:'较高的共振带 F2'};
+const receipt=mountRoomReceipt({room:'vowel-resonance-bridge',button:$('receipt-save'),status:$('receipt-status')});
 const numericExposure=new Set();
 try{for(const k of ['guide','transfer'])if(sessionStorage.getItem('vrb-numeric:'+k)==='yes')numericExposure.add(k);}catch{/* trial memory stays in this page */}
 let scene=null,score,meta,draft,id='guide',level='normal',numericShown=false,unlocked=false,
@@ -31,7 +33,7 @@ function reflect(){
  txt('selection',(draft.axis?'判定 '+bands[draft.axis]+' 变化。':'尚未声明哪一段发生变化。')+' F1 '+draft.f1+' Hz · F2 '+draft.f2+' Hz。 '+issue);
  if(!away)scene?.render({meta,draft,level});
 }
-function clearGrade(){txt('result','');delete $('result').dataset.pass;$('errors').replaceChildren();}
+function clearGrade(){receipt.reset();txt('result','');delete $('result').dataset.pass;$('errors').replaceChildren();}
 function stop(message='',focus=false){
  rev++;audio.stop();working=false;
  if(focus&&document.activeElement===$('stop')&&owner?.isConnected&&!owner.disabled)owner.focus({preventScroll:true});
@@ -102,16 +104,18 @@ const explain={integrity:'输入记录完整',axis:'变化的是哪一段',untou
 $('check').addEventListener('click',()=>{
  const numericRoute=numericExposure.has(id);
  if(!numericRoute&&!['anchor','reference','draft'].every(key=>played.has(key))){
+  receipt.reset();
   txt('result','先分别主动试听基准、目标和草稿，或选择数字对照。不会把没有声响的操作记作听辨。');return;
  }
  const report=grade(score,draft,{evidence:numericRoute?'numeric-comparison':'audio-comparison'});
+ receipt.offer(id,report,draft.axis!==null);
  $('result').dataset.pass=String(report.pass);
  txt('result',(report.pass?'本题接法匹配。':'这套接法还未满足本题要求。')+(numericRoute?' 本轮使用数字对照。':' 本轮三段已播放完毕，但不验证你是否听出差别。'));
  $('errors').replaceChildren(...Object.entries(report.checks).map(([k,v])=>make('li',(explain[k]??k)+'：'+(v?'符合':'请再核对'))));
  if(report.pass&&id==='guide'){unlocked=true;reflect();}
 });
 scene=mountResonanceBridge($('canvas'),{onPick:action=>update(action)});
-function leave(){if(raf)cancelAnimationFrame(raf);raf=0;if(away)return;away=true;scene?.suspend?.();stop('离开后试听结束，不会自动重启。');}
+function leave(){receipt.reset();if(raf)cancelAnimationFrame(raf);raf=0;if(away)return;away=true;scene?.suspend?.();stop('离开后试听结束，不会自动重启。');}
 function shown(){away=false;present();if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;if(!away&&!document.hidden)reflect();});}
 addEventListener('pagehide',leave);addEventListener('pageshow',shown);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else shown();});

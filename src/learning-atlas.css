@@ -99,3 +99,5 @@
 .atlas-specialist-panel li p{grid-column:1/-1;margin:0;color:var(--atlas-muted,#c3d3dc);font-size:.85rem}
 .atlas-specialist-panel :focus-visible{outline:2px solid #f7d8a2}
 @media(forced-colors:active){.atlas-specialist-panel :focus-visible{outline-color:Highlight}}
+
+.atlas-practice{margin:.8rem 0 .45rem;padding:.65rem .78rem;border:1px solid currentColor;border-radius:.55rem}.atlas-practice h3,.atlas-practice p{margin:.18rem 0 .42rem}.atlas-practice ul{padding-inline-start:1.12rem}.atlas-practice button{min-block-size:44px}.atlas-practice[hidden]{display:none}

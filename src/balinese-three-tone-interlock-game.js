@@ -1,3 +1,4 @@
+import {mountRoomReceipt} from './practice-receipt-ui.js';
 import {CASES,publicMeta,newDraft,put,grade,auditionPlan,notationEvidence} from './balinese-three-tone-interlock-model.js';
 import {mountInterlock,printedInterlockDraft} from './balinese-three-tone-interlock-scene.js';
 import {interlockAudio} from './balinese-three-tone-interlock-audio.js';
@@ -6,6 +7,7 @@ const $=id=>document.getElementById('bti-'+id),make=(tag,t)=>{const e=document.c
 const text=(id,t)=>{const a=$(id);if(a.textContent!==t)a.textContent=t;};
 const forced=matchMedia('(forced-colors: active)'),audio=interlockAudio();
 const partText={full:'合听',composite:'三音交织',lower:'固定下声',A:'我的 A 架',B:'我的 B 架'};
+const receipt=mountRoomReceipt({room:'balinese-three-tone-interlock',button:$('receipt-save'),status:$('receipt-status')});
 const heard=new Set(),notesShown=new Set();
 try{for(const k of ['guide','transfer'])if(sessionStorage.getItem('bti-notation:'+k)==='yes')notesShown.add(k);}catch{/* local page evidence only */}
 let id='guide',score,meta,draft,key={voice:'A',tick:0,pitch:null},route='full',tool='notes',showNotes=false,
@@ -33,7 +35,7 @@ function reflect(){
  }
  if(!away)stage?.render({meta,draft,selection:{...key},tool});
 }
-function clearGrade(){text('result','');delete $('result').dataset.pass;$('errors').replaceChildren();}
+function clearGrade(){receipt.reset();text('result','');delete $('result').dataset.pass;$('errors').replaceChildren();}
 function stop(message='',focus=false){
  epoch++;audio.stop();active=false;
  if(focus&&document.activeElement===$('stop')&&owner?.isConnected&&!owner.disabled)owner.focus({preventScroll:true});
@@ -119,9 +121,11 @@ const rubric={integrity:'输入完整',count:'起音总数',coverage:'必要的�
 $('check').addEventListener('click',()=>{
  const notated=notesShown.has(id);
  if(!notated&&!(heard.has('reference:full')&&heard.has('reference:lower')&&(heard.has('draft:composite')||heard.has('draft:full')))){
+  receipt.reset();
   text('result','先完整试听原练习合听、原练习固定下声以及自己的交织；或主动展开按谱核对。');return;
  }
  const g=grade(score,draft,{evidence:notated?'notated':'audio-comparison'});
+ receipt.offer(id,g,draft.rows.length>0);
  $('result').dataset.pass=String(g.pass);
  text('result',(g.pass?'这是一种符合本题局部规则的交织。':'当前安排尚未符合本题局部规则。')+
   (notated?' 本例按谱核对。':' 本例已有完整播放，不推断你辨认了哪种听觉特征。'));
@@ -156,7 +160,7 @@ function present(){
  const native=forced.matches||stage?.available===false;
  $('canvas').hidden=native;$('fallback').hidden=!native;if(native)stage?.suspend?.();else if(!away)stage?.resume?.();
 }
-function leave(){if(restore)cancelAnimationFrame(restore);restore=0;if(away)return;away=true;stage?.suspend?.();stop('离开了练习，不自动播放。');}
+function leave(){receipt.reset();if(restore)cancelAnimationFrame(restore);restore=0;if(away)return;away=true;stage?.suspend?.();stop('离开了练习，不自动播放。');}
 function shown(){away=false;present();if(restore)cancelAnimationFrame(restore);restore=requestAnimationFrame(()=>{restore=0;if(!away&&!document.hidden)reflect();});}
 addEventListener('pagehide',leave);addEventListener('pageshow',shown);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else shown();});

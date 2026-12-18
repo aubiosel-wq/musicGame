@@ -2,8 +2,10 @@ import { FIELD_STUDIES } from './field-studies.js';
 import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, searchAtlas, updateAtlas } from './learning-atlas-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
+import { mountAtlasReceipts } from './practice-receipt-ui.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
+const practiceReceipts=mountAtlasReceipts({panel:$('practice-receipts'),list:$('practice-list'),status:$('practice-status'),clear:$('practice-clear')});
 const el={
   count:$('count'),mapName:$('map-name'),pageLabel:$('page-label'),pages:$('pages'),pagePrev:$('page-prev'),pageNext:$('page-next'),
   search:$('search'),searchResults:$('search-results'),searchHelp:$('search-help'),searchClear:$('search-clear'),searchMore:$('search-more'),
@@ -174,6 +176,7 @@ function records(room){
 }
 function render(){
   const room=byId.get(selected);
+  practiceReceipts.show(room?.id);
   if(!room){
     el.room.textContent='暂未登记场景';
     el.objective.textContent='只有已登记并可发布的工作室会出现在图谱中。';
