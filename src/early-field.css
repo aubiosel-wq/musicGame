@@ -21,7 +21,10 @@
 .ef-bar{background:#3d4c46;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.55rem}
 .ef-bar>p{color:var(--muted);font-size:.84rem;text-align:right;margin:0}
 .ef-panel,.ef-editor{padding:.9rem 1rem}.ef-page h2{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.22;margin:.2rem 0}
-#ef-canvas{width:100%;height:clamp(315px,34vw,445px);background:#344443;display:block;cursor:pointer;touch-action:pan-y}
+.ef-render{position:relative;isolation:isolate;background:radial-gradient(ellipse at 54% 20%,#74694e 0%,#3b4646 35%,#202c34 100%)}
+.ef-render[data-tone=cold]{background:radial-gradient(ellipse at 54% 20%,#668191 0%,#334852 39%,#1d2a37 100%)}
+#ef-canvas{position:relative;width:100%;height:clamp(315px,34vw,445px);background:transparent;display:block;cursor:pointer;touch-action:pan-y}
+#ef-depth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .ef-page p,.ef-page li{overflow-wrap:anywhere}
 .ef-legend,.ef-status{color:var(--muted);font-size:.9rem;margin:.52rem 0}
 #ef-audio-buttons{margin-top:.61rem}

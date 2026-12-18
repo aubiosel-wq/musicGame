@@ -18,10 +18,13 @@
 <div class="ef-grid">
 <section class="ef-stage" aria-labelledby="ef-room">
 <header class="ef-bar"><div><p id="ef-tag" class="ef-kicker"></p><h2 id="ef-room"></h2></div><p id="ef-size"></p></header>
-<canvas id="ef-canvas" aria-hidden="true" hidden></canvas>
+<div class="ef-render" aria-hidden="true">
+<canvas class="ef-depth" id="ef-depth" hidden></canvas>
+<canvas id="ef-canvas" hidden></canvas>
+</div>
 <p id="ef-fallback" class="ef-note" hidden>三维绘图不可用。可用下方听位、墙面控件与路径数值完成同一练习。</p>
 <div class="ef-panel">
-<p class="ef-legend">实线是直达声，虚线是一阶反射。点房间边缘墙牌更换该墙处理，或点听位编号。下方编辑器提供同样的操作。</p>
+<p class="ef-legend">实线是直达声，虚线是一阶反射。点房间边缘墙牌更换该墙处理，或点听位编号。编号若被移开，引线端点仍是实际听位；下方编辑器提供同样的操作。</p>
 <div id="ef-seats" class="ef-buttons" role="group" aria-label="选择听者位置"></div>
 <div id="ef-audio-buttons" class="ef-buttons" role="group" aria-label="试听直达声与反射">
 <button type="button" data-play="direct" aria-pressed="false">只听直达</button><button type="button" data-play="wet" aria-pressed="false">只听反射</button>

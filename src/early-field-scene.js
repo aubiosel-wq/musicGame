@@ -1,4 +1,5 @@
 import { WALLS, WALL_INFO } from './early-field-model.js';
+import {createDepthBackdrop} from './early-field-depth.js';
 
 export function fieldLayout(w,h,lab){
   const scale=Math.min(w/(lab.width+5.3),h/(lab.depth*.40+5.0)),x0=w*.49,y0=(h-70)*.68,pan=lab.id==='transfer'?-.13:.13;
@@ -8,7 +9,14 @@ export function fieldLayout(w,h,lab){
     return [x0+rx*scale*f,y0+(rz*.40-y*.92)*scale*f];
   }
   const span=Math.min(w-18,420),step=span/WALLS.length,left=(w-span)/2;
-  return {point,wallPads:WALLS.map((id,i)=>({id,x:left+i*step+2,y:h-55,w:step-4,h:45})),seatPads:lab.seats.map((seat,i)=>({id:i,p:point(seat,.25)}))};
+  const occupied=[point(lab.source,.79)],seatPads=lab.seats.map((seat,id)=>{
+    const anchor=point(seat,.25);
+    const shifts=[[0,0],[20,0],[-20,0],[0,20],[0,-20],[22,16],[-22,16],[22,-16],[-22,-16],[32,0],[-32,0],[0,32],[0,-32],[34,24],[-34,24],[34,-24],[-34,-24]];
+    const p=shifts.map(([dx,dy])=>[anchor[0]+dx,anchor[1]+dy]).find(([x,y])=>
+      x>=16&&x<=w-16&&y>=16&&y<=h-83&&occupied.every(([ox,oy])=>Math.hypot(x-ox,y-oy)>=27))??anchor;
+    occupied.push(p);return {id,p,anchor};
+  });
+  return {point,wallPads:WALLS.map((id,i)=>({id,x:left+i*step+2,y:h-55,w:step-4,h:45})),seatPads};
 }
 
 const swatches={
@@ -18,9 +26,17 @@ const swatches={
 };
 const colors={west:'#e3b38f',east:'#a1d3e1',near:'#d4c3ec',far:'#8bd1b1',direct:'#ffe3a2'};
 export function fieldScene(canvas,onWall,onSeat){
-  let ctx;try{ctx=canvas.getContext('2d',{alpha:false});}catch{}
+  let ctx;try{ctx=canvas.getContext('2d',{alpha:true});}catch{}
   if(!ctx)return null;
   let w=0,h=0,state,frame=null,layout;
+  const backdrop=canvas.ownerDocument.getElementById('ef-depth'),roomElement=canvas.parentElement;
+  const highContrast=canvas.ownerDocument.defaultView.matchMedia('(forced-colors: active)');
+  let depthEngine=null,triedDepth=false;
+  function depthForFrame(){
+    if(highContrast.matches||!backdrop)return null;
+    if(!triedDepth){triedDepth=true;depthEngine=createDepthBackdrop(backdrop,()=>redraw());}
+    return depthEngine;
+  }
   const shape=(points,fill,stroke)=>{
     ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
     if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
@@ -46,11 +62,15 @@ export function fieldScene(canvas,onWall,onSeat){
     const pt=(p)=>layout.point({x:p[0],z:p[2]},p[1]);
     const poly=(p,...s)=>shape(p.map(pt),...s);
     const bar=(a,b,...r)=>line(pt(a),pt(b),...r);
+    const gpu=depthForFrame()?.draw(w,h,state)===true;
+    if(backdrop)backdrop.hidden=!gpu;
+    roomElement.dataset.tone=mirror?'cold':'warm';
+    ctx.clearRect(0,0,w,h);
     const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,mirror?'#1c3041':'#2a302b');sky.addColorStop(.81,mirror?'#405864':'#544b42');sky.addColorStop(1,'#242831');
-    ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+    if(!gpu){ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);}
     const pool=ctx.createRadialGradient(w*.54,h*.20,4,w*.54,h*.20,w*.58);
     pool.addColorStop(0,mirror?'#8fc0ce55':'#fac59852');pool.addColorStop(1,'#b9b9bb00');
-    ctx.fillStyle=pool;ctx.fillRect(0,0,w,h);
+    if(!gpu){ctx.fillStyle=pool;ctx.fillRect(0,0,w,h);}
     const panels=(a,b,side,height=alto)=>{
       const [x,z]=a,[u,v]=b,color=swatches[draft.wall[side]],full=height>1;
       poly([[x,0,z],[u,0,v],[u,height,v],[x,height,z]],color.front,focus===side?colors[side]:'#c0bba17a');
@@ -62,6 +82,7 @@ export function fieldScene(canvas,onWall,onSeat){
       bar([x,height,z],[u,height,v],color.top,2);
     };
     // Open-front cutaway: rear and left sides keep full height while near/right retain a parapet.
+    if(!gpu){
     panels([0,0],[Width,0],'near');
     panels([0,Depth],[0,0],'west');
     poly([[0,0,0],[Width,0,0],[Width,0,Depth],[0,0,Depth]],mirror?'#384b59':'#4c4b45','#c1ad997c');
@@ -69,14 +90,30 @@ export function fieldScene(canvas,onWall,onSeat){
     for(let z=0;z<Depth;z+=.60)bar([0,0,z],[Width,0,z],mirror?'#80a1b388':'#8a976e59');
     panels([Width,0],[Width,Depth],'east',.32);
     panels([Width,Depth],[0,Depth],'far',.32);
+    }else if(WALLS.includes(focus)){
+      const limits={
+        near:[[0,alto,0],[Width,alto,0]],
+        west:[[0,alto,Depth],[0,alto,0]],
+        east:[[Width,.32,0],[Width,.32,Depth]],
+        far:[[Width,.32,Depth],[0,.32,Depth]],
+      };
+      bar(...limits[focus],'#182628d9',4);
+      bar(...limits[focus],colors[focus],2.1);
+    }
     const floor=(p,y=0)=>layout.point(p,y);
     for(const p of stats.echoes){
       const is=focus===p.id,bright=focus==='all'||is;
-      const edge=colors[p.id]+(bright?'eb':'4a');
+      const edge=colors[p.id]+(bright?'ff':'77');
+      if(gpu){
+        const contrast=bright?'#182425dd':'#1c2b2d73';
+        line(floor(p.origin,.63),floor(p.touch,.63),contrast,is?4.7:3.3,[5,5]);
+        line(floor(p.touch,.63),floor(p.seat,.63),contrast,is?4.7:3.3,[5,5]);
+      }
       line(floor(p.origin,.63),floor(p.touch,.63),edge,is?2.5:1.35,[5,5]);
       line(floor(p.touch,.63),floor(p.seat,.63),edge,is?2.5:1.35,[5,5]);
       if(bright)ball(floor(p.touch,.63),is?4.5:3.1,colors[p.id],'#29313a');
     }
+    if(gpu)line(floor(lab.source,.68),floor(stats.direct.seat,.68),'#1b251fce',focus==='direct'?5:4);
     line(floor(lab.source,.68),floor(stats.direct.seat,.68),colors.direct+(focus==='all'||focus==='direct'?'ff':'80'),focus==='direct'?3:2);
     const sp=lab.source,offsets=.19,sx=sp.x,sz=sp.z;
     poly([[sx-offsets,.04,sz+.13],[sx+offsets,.04,sz+.13],[sx+offsets,.51,sz+.13],[sx-offsets,.51,sz+.13]],'#283337','#d6d5b3');
@@ -86,6 +123,10 @@ export function fieldScene(canvas,onWall,onSeat){
     const all=layout.seatPads.filter(p=>p.id!==draft.seat).concat(layout.seatPads.filter(p=>p.id===draft.seat));
     for(const p of all){
       const hit=p.id===draft.seat;
+      if(p.p!==p.anchor&&(p.p[0]!==p.anchor[0]||p.p[1]!==p.anchor[1])){
+        line(p.p,p.anchor,'#1d2c3cf2',3);line(p.p,p.anchor,hit?'#ffe6a8':'#bcd9e3',1.2);
+        ball(p.anchor,2.1,hit?'#ffe6a8':'#c6e3e8','#24353e');
+      }
       ball(p.p,hit?13:10,hit?'#6c583c':'#2c3d48',hit?'#ffe6a8':'#adc9cd');
       label(String(p.id+1),...p.p,hit?'#ffe6a8':'#e8eeee',10);
     }
@@ -97,7 +138,7 @@ export function fieldScene(canvas,onWall,onSeat){
       ctx.strokeStyle=sel?colors[p.id]:'#99969a';ctx.strokeRect(p.x+.5,p.y+7.5,p.w-1,p.h-8);
       label(WALL_INFO[p.id],p.x+p.w/2,p.y+23,'#fff5e6',12);
     }
-    canvas.dataset.renderer='perspective';canvas.dataset.seat=String(draft.seat);canvas.dataset.focus=focus;
+    canvas.dataset.renderer='perspective';canvas.dataset.depth=gpu?'webgl2':'canvas';canvas.dataset.seat=String(draft.seat);canvas.dataset.focus=focus;
   }
   const redraw=()=>{if(frame===null)frame=requestAnimationFrame(paint);};
   canvas.addEventListener('click',e=>{
@@ -109,5 +150,6 @@ export function fieldScene(canvas,onWall,onSeat){
     if(closest?.dist<=20)onSeat(closest.id);
   });
   if(typeof ResizeObserver==='function')new ResizeObserver(redraw).observe(canvas);else addEventListener('resize',redraw);
+  highContrast.addEventListener?.('change',redraw);
   return {update(s){state=s;redraw();}};
 }
