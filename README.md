@@ -332,6 +332,10 @@ Choose **早期反射测绘室**. Trace valid first-order reflection paths and l
 
 Choose **室内乐排练驻场**. Read and act on entrance decisions against one continuous transport with three original phrase variants. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Development Editor
+
+Choose **八小节动机修订台**. Develop and reprise an eight-bar motif, then preserve and compare two versions. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#202738">
+<title>八小节动机修订台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/development-editor.css">
+<script type="module" src="/src/development-editor-game.js"></script></head>
+<body class="de-page">
+<a href="#de-editor" class="de-skip">跳到乐谱台</a>
+<nav class="de-nav" aria-label="返回"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">3D 校园</a></nav>
+<main class="de-main">
+<header class="de-intro"><p>COMPOSITION / THE REVISION HALL</p><h1>八小节动机修订台</h1><p>同一动机怎样变形而仍听得出来？在八个谱台上编写发展与再现，比较两个演奏版本。</p></header>
+<div class="de-layout">
+<section class="de-card de-stage" aria-labelledby="de-stage-title">
+<h2 id="de-stage-title">谱台长廊</h2><canvas id="de-canvas" aria-hidden="true"></canvas>
+<p class="de-muted" id="de-fallback" hidden>立体台不可用，下面的原生谱台和试听仍可使用。</p>
+<p class="de-muted">远排第 1–4 小节，近排第 5–8 小节。柱宽是实际音符时值，纵深对应音高。点击谱台或用下方键盘可达的小节按钮。</p>
+<div id="de-bars" class="de-bars" role="group" aria-label="八个小节"></div>
+<a class="de-jump" id="de-jump" href="#de-editor">跳到乐谱编辑</a>
+<div class="de-actions" aria-label="试听实音"><button id="de-play-source">听原始两小节</button><button id="de-play-bar">试听当前小节</button><button id="de-play-current" class="de-primary">听我写的八小节</button><button id="de-play-before" disabled>听保留的 A 版</button><button id="de-stop">停止声音</button></div>
+<p class="de-muted">试听另有一条固定低音伴奏。谱台上的音条和判定只针对上方动机。</p><p id="de-audio" role="status"></p>
+</section>
+<section class="de-card" aria-labelledby="de-brief-title">
+<p class="de-tag" id="de-tag"></p><h2 id="de-brief-title">委托说明</h2>
+<div class="de-actions"><button id="de-guide" aria-pressed="true">钟塔导练</button><button id="de-transfer" aria-pressed="false">折桥委约</button></div>
+<p id="de-brief"></p>
+<ol>
+<li>1–2 小节呈示已给定。3–4、5–6 小节分别发展；顺序由你决定。</li>
+<li>移调发展：原动机保持音程和节奏，可用本委托允许的任一移调量；紧接一小节用至少一个主和弦音连接（可留停顿）。</li>
+<li>增值发展：保持原音高与音程，把每个音的起点和时值都加倍，跨两个小节。</li>
+<li>第 7 小节再现原动机；第 8 小节前两拍至少写一个音；原主音从第 3 拍持续至小节末。</li>
+</ol>
+<button id="de-example">听导练的一个可行写法</button>
+<p class="de-muted">只核对限定的作曲条件，不评风格、原创性或艺术质量。示范不写进你的谱，也不对独立委托给出标准答案。</p>
+</section>
+</div>
+<section class="de-card" id="de-editor" tabindex="-1" aria-labelledby="de-editor-title">
+<h2 id="de-editor-title">乐谱编辑</h2>
+<label>发展顺序 <select id="de-order"><option value="shift-first">先移调，再增值</option><option value="stretch-first">先增值，再移调</option></select></label>
+<label>当前小节 <select id="de-bar-select"></select></label>
+<p id="de-selected"></p><div id="de-ticks" class="de-ticks" role="group" aria-label="八分音符起音位置"></div>
+<div class="de-actions" id="de-edit-controls"><label>音高 <select id="de-pitch"></select></label><label>时值 <select id="de-length"><option value="1">八分音符</option><option value="2">四分音符</option><option value="4">二分音符</option></select></label><button id="de-write">写入音符</button><button id="de-remove">清除该音</button></div>
+<div class="de-actions"><button id="de-grade" class="de-primary">核对这版</button><button id="de-save">保留当前为 A 版</button><button id="de-export" disabled>导出 A/B 修订记录</button></div>
+<p id="de-notice" role="status"></p><div id="de-checks" aria-label="分项核对"></div>
+</section>
+</main></body></html>

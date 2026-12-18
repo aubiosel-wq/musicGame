@@ -196,8 +196,8 @@
         {
           "id": "S03.motif-revision",
           "outcome": "八小节内保持动机身份并复听两版",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "development-editor",
           "acceptance": "写可交换次序的移调和增值、音高不变的再现及限定正格落点；对未见短谱保存 A/B 比较与可检查实音。",
           "notEvidence": "只评写出八小节的明确约束，不能取代较长曲式、审美或作品集验收。"
         },
