@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#22212c">
+<title>排练侧廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/rehearsal-annex.css">
+<script type="module" src="./src/rehearsal-annex-game.js"></script>
+</head><body>
+<a class="ra-skip" href="#ra-controls">跳到步行与试听控制</a>
+<header class="ra-bar"><a href="./index.html">← Overtone 音乐学院</a><span>ANNEX / 场景原型</span></header>
+<main>
+<header class="ra-hero"><p class="ra-kicker">OVERTONE · THE REHEARSAL ANNEX</p><h1>排练侧廊</h1>
+<p>从练习长桌穿过隔音门，走到合唱试听席。墙、门、座位一直在同一个空间里；到座后，再由你决定要不要听。</p></header>
+<div class="ra-shell">
+<section class="ra-stage" aria-labelledby="ra-map-title">
+<div class="ra-stage-head"><div><p class="ra-kicker">CONNECTED PRACTICE SPACES</p><h2 id="ra-map-title">练习厅与合唱阁楼</h2></div>
+<p id="ra-location">门厅起点</p></div>
+<canvas id="ra-scene" tabindex="0" aria-label="排练侧廊透视图：点击可达的编号站点。键盘左、右箭头沿中央试听路线前后行走，下方有全部站点按钮。"></canvas>
+<p id="ra-fallback" hidden>透视画面不可用。下方站点仍按同一扇门和相同的连通规则通行。</p>
+<p class="ra-hint">实心标记是你所在的位置，亮环可从此处到达。隔墙不能直接穿过；先走到门边，再穿过门洞。</p>
+</section>
+<section class="ra-controls" id="ra-controls" tabindex="-1" aria-labelledby="ra-controls-title">
+<p class="ra-kicker">WALK THE FLOOR</p><h2 id="ra-controls-title">走到试听席</h2>
+<p id="ra-walk" role="status">在门厅。下一站是练习长桌。</p>
+<ol id="ra-waypoints" aria-label="沿侧廊步行的站点"></ol>
+<p class="ra-hint">播放器只在到达试听席后可用，不会因靠近门口或走动而自动发声。</p>
+<div class="ra-actions" aria-label="试听控制">
+<button id="ra-audition" type="button" aria-disabled="true">试听原始合成双声部（3.4 秒）</button>
+<button id="ra-stop" type="button" aria-disabled="true">停止试听</button>
+</div>
+<label class="ra-mute"><input id="ra-muted" type="checkbox"> 本页静音（不改变学院设置）</label>
+<p id="ra-sound" role="status">静音，未试听。</p>
+<a id="ra-lesson" class="ra-link" href="./choir-tuning-loft.html" hidden>进入完整的合唱音准练习</a>
+</section>
+</div>
+<footer><p>这里是一个可步行的短场景，不记录分数或进度。试听复用合唱阁楼的原创双声部合成片段，不是录音；不同试听席只采用该练习原有的声像和距离模型，不模拟真实场地。</p></footer>
+</main>
+</body></html>

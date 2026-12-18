@@ -90,6 +90,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'jazz-comping-stand', file: 'jazz-comping-stand.html', title: '爵士伴奏接力台', icon: 'harmony' }),
   Object.freeze({ id: 'choir-tuning-loft', file: 'choir-tuning-loft.html', title: '合唱音准阁楼', icon: 'pitch' }),
   Object.freeze({ id: 'reed-breath-bridge', file: 'reed-breath-bridge.html', title: '木管换气连桥', icon: 'harmony' }),
+  Object.freeze({ id: 'rehearsal-annex', file: 'rehearsal-annex.html', title: '排练侧廊', icon: 'pitch' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
