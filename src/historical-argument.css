@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .ha-card h3{margin:.75rem 0 .3rem;font-size:1rem}
 .ha-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .ha-badge{border:1px solid #648082;padding:.32rem .55rem;color:var(--cold);border-radius:.4rem;font-size:.8rem}
-#ha-canvas{display:block;width:100%;height:clamp(210px,45vw,440px);border:1px solid #6d88866b;border-radius:.7rem;touch-action:pan-y}
+#ha-canvas{display:block;width:100%;height:clamp(210px,45vw,440px);border:1px solid #6d88866b;border-radius:.7rem;touch-action:manipulation}
 .ha-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.9rem}
 .ha-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 button,select,input{font:inherit;color:var(--ink);background:#203640;border:1px solid #719190;border-radius:.5rem;min-height:44px;padding:.43rem .58rem;min-width:0}

@@ -38,6 +38,15 @@ const { resolve } = require('node:path');
       const details = [];
       for (const width of [1440, 720, 390, 320]) {
         await p.setViewportSize({ width, height: 900 });
+        // Some rooms deliberately hide Canvas until their first module mounts it. Main HTML
+        // being visible is not evidence that its drawing surface is already initialized.
+        // Keep the same geometry assertions and bound this readiness wait per viewport.
+        await p.waitForFunction(() =>
+          Array.from(document.querySelectorAll('main button, main input, main select'))
+            .some((el) => el.getClientRects().length > 0) &&
+          Array.from(document.querySelectorAll('main canvas, main svg'))
+            .some((el) => el.getBoundingClientRect().width > 80),
+          undefined, { timeout: 2500 });
         const layout = await p.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - innerWidth,
           controls: Array.from(document.querySelectorAll('main button, main input, main select'))
