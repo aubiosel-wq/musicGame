@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#24313e">
+<title>功能低音琴台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/functional-keyboard.css">
+<script type="module" src="/src/functional-keyboard-game.js"></script>
+</head>
+<body class="fk-page">
+<a class="fk-skip" href="#fk-editor">跳到低音编写板</a>
+<header class="fk-bar"><a href="/">← Overtone Music Academy</a><span>C03.06 · FUNCTIONAL KEYBOARD</span></header>
+<main class="fk-main">
+<header class="fk-intro"><p class="fk-tag">低音配写 / ACCOMPANIMENT DESK</p><h1>功能低音琴台</h1>
+<p>右手旋律已经写好。给和声找稳第一拍，再用第三拍和一枚接近音，把低音自然地送入下一小节。</p></header>
+<div class="fk-layout">
+<section class="fk-stage" aria-labelledby="fk-stage-title">
+  <div class="fk-stage-head"><h2 id="fk-stage-title">共鸣琴台</h2><span id="fk-stage-piece"></span></div>
+  <canvas id="fk-canvas" aria-hidden="true"></canvas>
+  <p class="fk-detail" id="fk-fallback" hidden>立体琴台不可用。下方选格、琴键与试听均可使用。</p>
+  <p class="fk-detail">点和弦牌上的拍格，再弹任一琴键写入或替换低音。亮起的是你正在操作或试听的音。</p>
+  <section class="fk-notation" aria-labelledby="fk-melody-title">
+    <h2 id="fk-melody-title">给定旋律与和声功能</h2><div id="fk-melody"></div>
+  </section>
+</section>
+<section class="fk-desk" aria-labelledby="fk-task-title">
+  <p class="fk-tag" id="fk-mode"></p><h2 id="fk-task-title"></h2>
+  <p class="fk-detail" id="fk-brief"></p>
+  <div class="fk-controls" role="group" aria-label="练习轮次">
+    <button type="button" id="fk-guided" aria-pressed="true">C 大调导练</button>
+    <button type="button" id="fk-transfer" aria-pressed="false">D 大调迁移</button>
+  </div>
+  <h3>分层试听</h3>
+  <div class="fk-controls" role="group" aria-label="原生音频回放">
+    <button type="button" data-play="reference">旋律＋和声</button>
+    <button type="button" data-play="bass">只听我的低音</button>
+    <button type="button" data-play="together" class="fk-primary">合奏试听</button>
+    <button type="button" id="fk-sample" data-play="sample">听一条导练示例</button>
+    <button type="button" id="fk-stop">停止声音</button>
+  </div>
+  <p class="fk-detail">参考声部不含左手低音，合奏加入你写的低音。合成音色用于比较，不代表真实钢琴录音。</p>
+  <p id="fk-audio" class="fk-status" role="status" aria-atomic="true">音频尚未开始。</p>
+  <label class="fk-hint" id="fk-hint-block"><input type="checkbox" id="fk-hints"> 显示导练候选键</label>
+  <p class="fk-detail" id="fk-instructions">第 1 拍：普通和弦用根音，斜线和弦用斜线后的低音。第 3 拍：根音或五音。第 4 拍可留空，至少写一处能级进到下一小节第 1 拍的接近音。</p>
+</section>
+</div>
+
+<section class="fk-editor" id="fk-editor" tabindex="-1" aria-labelledby="fk-editor-title">
+  <div class="fk-editor-header"><h2 id="fk-editor-title">低音编写板</h2><p id="fk-selection"></p></div>
+  <div id="fk-slots" class="fk-slots"></div>
+  <div class="fk-controls">
+    <button type="button" id="fk-prev">← 上一格</button><button type="button" id="fk-next">下一格 →</button>
+    <button type="button" id="fk-delete">清除本格</button><button type="button" id="fk-reset">清空低音</button>
+  </div>
+  <div class="fk-keyhead">
+    <h3>低音琴键 C2–B3</h3>
+    <label for="fk-octave">电脑键盘音区</label>
+    <select id="fk-octave"><option value="36">C2–B2</option><option value="48">C3–B3</option></select>
+  </div>
+  <p class="fk-detail">原生琴键可触碰或用 Tab 选中、空格弹奏。焦点在编写板时，电脑快捷键：<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd>，按半音顺序。</p>
+  <div id="fk-keys" class="fk-keys"></div>
+  <div class="fk-controls"><button type="button" id="fk-submit" class="fk-primary">核对低音</button></div>
+  <p id="fk-result" class="fk-status" role="status" aria-atomic="true">核对将分别显示强拍、支持音、连接与音区约束。</p>
+  <ul id="fk-changes" class="fk-changes"></ul>
+</section>
+<details class="fk-notes">
+  <summary>这套排练怎样判断功能性低音？</summary>
+  <p>这里只评估 C2–B3 的单音低音。同一音高类可选不同八度，依次写下的音不跳过一个八度。每个已写的接近音应以半音或全音走向下一小节的正确低音，允许经过性的非和弦音。</p>
+  <p>第三拍五音与斜线位低音是不同选择。真实伴奏还会处理音域、织体和风格；此次核对不衡量指法、演奏速度或作品的艺术价值。</p>
+</details>
+<noscript><p>此练习需要 JavaScript 才能弹奏和核对。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

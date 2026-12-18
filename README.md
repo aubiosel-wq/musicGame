@@ -160,6 +160,10 @@ Choose **副属和弦实验台**. Resolve an applied dominant on a 3D voice rail
 
 Choose **演绎时间工作室**. Compare two performances with the same notes, levels and total duration. Mark which regions expand or compress, then audit your judgment with timing data and MIDI.
 
+## 3D Functional Keyboard
+
+Choose **功能低音琴台**. Build a playable bass line below a fixed melody. Compare your solo and combined takes, respect slash basses, and find more than one solution in the new key.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -736,11 +736,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "将给定和弦功能配成可用的键盘低音伴奏。",
-      "mechanism": "工作台实时试听左手织体和弦功能。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "弹写功能低音，叠听固定旋律和和声，处理指定转位与低音连接，再完成换调工单。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "functional-keyboard",
+        "entry": "functional-keyboard.html"
+      },
       "evidence": {
-        "criterion": "钢琴伴奏未有独立评分。",
+        "criterion": "为不变的旋律填写功能低音，验证指定转位、连接及音域；移调题有多个可行解。",
+        "unit": {
+          "file": "test/functional-keyboard.test.js",
+          "testName": "slash-note inversions are strong-beat requirements, not replacement harmonic roots"
+        },
+        "browser": {
+          "file": "qa/functional-keyboard.cjs",
+          "probe": "transferSolutions:2"
+        },
         "external": null
       }
     },
