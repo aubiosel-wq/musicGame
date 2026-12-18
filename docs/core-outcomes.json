@@ -1202,16 +1202,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "比较同一旋律中两个有意改变的速度轮廓。",
-      "mechanism": "盲听两种呼吸方式再说明听到的位置。",
-      "status": "practice",
+      "mechanism": "比较同一乐句的等总长速度轮廓；转场题先完整盲听再标出各区间的时长关系。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/history/interpretation",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "interpretation-studio",
+        "entry": "interpretation-studio.html"
       },
       "evidence": {
-        "criterion": "ABX 视觉等时已校验；不以辨认短句代替史学诠释。",
-        "sourceFile": "src/graduate-audio.js",
+        "criterion": "在音高、力度、包络和总长一致的条件下辨明局部速度差异；不为诠释偏好判分。",
+        "unit": {
+          "file": "test/interpretation-studio.test.js",
+          "testName": "both trajectories are internally different but share total duration and the same first and final sounding-note timestamps"
+        },
+        "browser": {
+          "file": "qa/interpretation-studio.cjs",
+          "probe": "preservedWrongFirst"
+        },
         "external": null
       }
     },

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#283347"><meta name="description" content="比较同一谱面的两个真实速度轨迹，标出哪些小节拉长或压缩。">
+<title>演绎时间工作室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/interpretation-studio.css">
+<script type="module" src="./src/interpretation-studio-game.js"></script>
+</head>
+<body class="is-page"><a href="#is-main" class="is-skip">跳到速度实验</a>
+<header class="is-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>比较分析 / EXPRESSIVE TIMING <b>36</b></span></header>
+<main class="is-main" id="is-main">
+<header class="is-intro"><p class="is-kicker">INTERPRETATION STUDIO / TIME LAB</p><h1>演绎时间工作室</h1><p>用同一份谱、同一音色和同一力度，听两个速度轨迹。先判断 B 相对 A 在哪里拉长或压缩，再用网页合成的起音调度核对。</p></header>
+<section class="is-case" aria-label="选择乐句">
+ <div class="is-tools" role="group" aria-label="乐句"><button id="is-guide" type="button" aria-pressed="true">01 · 树影 / 引导</button><button id="is-transfer" type="button" aria-pressed="false">02 · 回港 / 迁移</button></div>
+ <div><p id="is-case-code" class="is-kicker"></p><h2 id="is-case-title"></h2><p id="is-case-text"></p></div>
+</section>
+<div class="is-layout">
+<section class="is-stage" aria-labelledby="is-stage-title">
+ <div class="is-bar"><h2 id="is-stage-title">双轨时台 / A &amp; B</h2><span id="is-view"></span></div>
+ <canvas id="is-canvas" aria-hidden="true"></canvas><p id="is-fallback" class="is-note" hidden>绘图不可用。下方按钮、表单与文字谱面提供完整实验。</p>
+ <div class="is-regions" id="is-regions" role="group" aria-label="比较区域"></div>
+ <p class="is-note">点击区域可做局部对照。引导的两条轨道以真实时间标记拍位；迁移在复盘前只显示统一的谱面拍位。</p>
+ <div class="is-tools is-audio" role="group" aria-label="播放对照">
+  <button type="button" id="is-play-a">听完整 A</button><button type="button" id="is-play-b" class="is-primary">听完整 B</button>
+  <button type="button" id="is-zoom">对比该小节 A → B</button><button type="button" id="is-stop">停止</button>
+ </div>
+ <p class="is-note is-live" id="is-audio-status" role="status"></p>
+ <details class="is-score"><summary>展开共同谱面的文字版</summary><ol id="is-score"></ol></details>
+</section>
+<section class="is-console" aria-labelledby="is-title">
+ <p class="is-kicker">ANNOTATION / 标注节奏证据</p><h2 id="is-title">B 相对 A</h2>
+ <p class="is-note">按整小节判断。开头第一个音和第一拍不能代替整小节；对照的短提示音标明小节首尾。</p>
+ <div id="is-choices"></div>
+ <label for="is-total">整个乐句的时长<select id="is-total"></select></label>
+ <div class="is-tools is-submit"><button id="is-grade" type="button" class="is-primary">验收时序标注</button><button id="is-reset" type="button">清空标注</button></div>
+ <button id="is-reveal" type="button" hidden>保留首答，打开时序复盘</button>
+ <p class="is-note is-live" id="is-status" role="status"></p>
+</section>
+</div>
+<div class="is-grid">
+<section class="is-paper" aria-labelledby="is-report-title">
+ <h2 id="is-report-title">时序标注回执</h2><p id="is-report"></p><ul id="is-issues"></ul>
+</section>
+<section class="is-paper" id="is-audit" aria-labelledby="is-audit-title">
+ <h2 id="is-audit-title">可复核时序</h2><p class="is-note">从同一 0 ms 起点累计；每个区段以谱面小节线为边界。Δ 是 B − A。</p>
+ <dl id="is-audit-rows"></dl>
+ <div class="is-tools" role="group" aria-label="下载实验底稿">
+  <button type="button" id="is-csv">下载拍位与起音 CSV</button><button type="button" id="is-midi-a">MIDI A</button><button type="button" id="is-midi-b">MIDI B</button>
+ </div>
+</section>
+</div>
+<details class="is-paper is-notes"><summary>实验控制与方法边界</summary>
+ <p>本实验只改变每个四分音符拍的时长。两版使用同一个原创谱面、一致的 MIDI 音高、力度与谱面时值。网页合成使用相同的固定毫秒发声包络，而不是把音符变强或改成断奏来提示答案。局部对比的两个短提示音不属于原曲，两版都使用同一个提示音。</p>
+ <p>验收的是可核对的相对时长。B 比 A 长超过 25 ms 算拉长，短超过 25 ms 算压缩，其他算等长。各拍可能一快一慢而抵消；这不说明自由速度应按固定模型，也不判断哪种诠释更好。</p>
+ <p>下载的两份标准 MIDI 只有速度事件不同，音高、相对拍位、记谱时值与 MIDI 力度完全相同。外部音源的实际发声长度可能随速度映射改变，网页相同的固定毫秒包络可在 CSV 核对。</p>
+ <p>方法参考：<a href="https://online.ucpress.edu/mp/article/39/3/268/119730/Violinists-Employ-More-Expressive-Gesture-and">Music Perception · 演绎时序研究</a>；<a href="https://midi.org/standard-midi-files">MIDI Association · Standard MIDI Files</a>。</p>
+</details>
+</main><noscript><p>本关需要 JavaScript 试听并计算可复核时序。</p></noscript>
+</body></html>

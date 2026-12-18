@@ -156,6 +156,10 @@ Choose **历史奏法实验室**. Read the cited historical source and try unequ
 
 Choose **副属和弦实验台**. Resolve an applied dominant on a 3D voice rail. Listen to matched local arrivals with different continuations, then resolve tendencies and return home in a different key.
 
+## 3D Interpretation Studio
+
+Choose **演绎时间工作室**. Compare two performances with the same notes, levels and total duration. Mark which regions expand or compress, then audit your judgment with timing data and MIDI.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
