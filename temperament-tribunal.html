@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1521"><title>律制调音裁判台 · Overtone</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/temperament-tribunal.css">
+<script type="module" src="./src/temperament-tribunal-game.js"></script>
+</head><body>
+<a class="tt-skip" href="#tt-control">跳到调音台</a>
+<header class="tt-top"><a href="./index.html">← Overtone 音乐学院</a><span>声学 × 乐理 / 理想倍频模型</span></header>
+<main>
+<header class="tt-intro">
+<div class="tt-kicker"><span>THE TUNING TRIBUNAL</span><b>SESSION / HARMONIC LAB</b></div>
+<h1>律制调音裁判台</h1>
+<p>同样写作大三度和纯五度，两套设定却不一定唱在同一个频率。调好两案，把重合或错开的两根谐波送到监听台，看看固定音能保留什么。</p>
+<div class="tt-actions" role="group" aria-label="案件">
+<button id="tt-guide" type="button" aria-pressed="true">01 · 双案校准</button>
+<button id="tt-transfer" type="button" aria-pressed="false">02 · 固定键共演</button>
+</div></header>
+<section class="tt-brief tt-panel" aria-labelledby="tt-docket">
+<div class="tt-kicker">当庭任务 / DOCKET</div>
+<h2 id="tt-docket"></h2><p id="tt-case"></p>
+<ul id="tt-terms"></ul>
+<p>两套案分别编辑并保留。频率允许误差 ±0.020 Hz；证物要写两条实际谐波差，允许误差 ±0.12 Hz。数值超出轨道范围不会作为有效输入。</p>
+<div id="tt-coach" class="tt-note">
+<strong>导练提示：</strong>用锚音乘音程比。例：220 × 5 ÷ 4 = 275 Hz。十二平均律的大三度是 4 个等比分开的半音，五度是 7 个。
+</div></section>
+<div class="tt-deck">
+<section class="tt-panel tt-room" aria-labelledby="tt-room-title"><div class="tt-kicker">频率台架 / HARMONIC RAILS</div><h2 id="tt-room-title">两条可以推拉的调频轨</h2>
+<canvas id="tt-canvas" aria-hidden="true"></canvas>
+<p hidden id="tt-fallback" class="tt-note">三维场景不可用。数字、滑块和监听仍可操作；不需要 Canvas。</p>
+<p class="tt-caption">青色是大三度轨，金色是五度轨。拖动轨道只改变实际频率；它没有正确位置标记。灰色固定轨不可编辑，可用右侧数字微调。</p>
+</section>
+<section class="tt-panel" id="tt-control" tabindex="-1" aria-labelledby="tt-control-title">
+<div class="tt-kicker">手动标定 / TUNE</div><h2 id="tt-control-title">写实际频率</h2>
+<div class="tt-actions" role="group" aria-label="当前编辑方案">
+<button id="tt-a" type="button" aria-pressed="true"></button><button id="tt-b" type="button" aria-pressed="false"></button>
+</div>
+<p id="tt-anchor" class="tt-anchor"></p>
+<div class="tt-field"><h3 id="tt-third-label"></h3>
+<div class="tt-number"><label for="tt-third-hz">大三度频率（Hz）</label><input id="tt-third-hz" type="number" step=".001" inputmode="decimal"></div>
+<label for="tt-third-cents">相对这条轨道中心（音分）</label>
+<input id="tt-third-cents" type="range" min="-32" max="32" step=".1">
+<div class="tt-nudge"><button id="tt-third-down" type="button" aria-label="大三度降低 0.005 Hz">−0.005</button><button id="tt-third-up" type="button" aria-label="大三度升高 0.005 Hz">+0.005</button><span id="tt-third-pos"></span></div>
+</div>
+<div class="tt-field"><h3 id="tt-fifth-label"></h3>
+<div class="tt-number"><label for="tt-fifth-hz">纯五度位置的频率（Hz）</label><input id="tt-fifth-hz" type="number" step=".001" inputmode="decimal"></div>
+<label for="tt-fifth-cents">相对这条轨道中心（音分）</label>
+<input id="tt-fifth-cents" type="range" min="-32" max="32" step=".1">
+<div class="tt-nudge"><button id="tt-fifth-down" type="button" aria-label="五度降低 0.005 Hz">−0.005</button><button id="tt-fifth-up" type="button" aria-label="五度升高 0.005 Hz">+0.005</button><span id="tt-fifth-pos"></span></div>
+</div>
+<p role="status" id="tt-edit-status"></p>
+</section></div>
+<section class="tt-panel" aria-labelledby="tt-monitor-title">
+<div class="tt-kicker">信号路由 / MONITOR</div><h2 id="tt-monitor-title">只听这两根谐波，或听全和弦</h2>
+<p>大三度隔离锚音第 5 谐波和上音第 4 谐波（5f₀、4f₃）；五度隔离锚音第 3 谐波和上音第 2 谐波（3f₀、2f₅）。不是直接拿相隔三度或五度的两个基频来数拍。</p>
+<p>当这两根同时响起且相近时，强弱脉动的次数是每秒两频率之差的绝对值。完全重合不是无声，而是这对声音没有这种拍动；也不说明全和弦不含别的相互作用。</p>
+<div class="tt-actions" role="group" aria-label="监听路由">
+<button id="tt-view-third" type="button" aria-pressed="true">三度 · 5:4 谐波对</button>
+<button id="tt-view-fifth" type="button" aria-pressed="false">五度 · 3:2 谐波对</button>
+<button id="tt-view-chord" type="button" aria-pressed="false">全和弦</button>
+</div>
+<p class="tt-note" id="tt-route"></p>
+<div class="tt-actions">
+<button id="tt-play" class="tt-main-btn" type="button">播放当前案</button><button id="tt-ab" type="button">按 A → B 对照</button>
+</div>
+<p id="tt-audio" role="status">未播放。</p>
+</section>
+<section class="tt-panel" aria-labelledby="tt-proof-title">
+<div class="tt-kicker">证物 / FREQUENCY DIFFERENCE</div><h2 id="tt-proof-title">提交 B 案中两对谐波的差</h2>
+<p>可以先听，再用频率差式核算。慢五度的间隔可能超过一秒，一次监听每个方案约 6.2 秒。这里验证调音和频率证物，播放本身不算听辨通过。</p>
+<details id="tt-math"><summary>书面计算（无需音频，按当前 B 案）</summary>
+<p>下列是从输入计算出的数值，不是扬声器或麦克风实测。</p><ul id="tt-math-lines"></ul>
+</details>
+<div class="tt-evidence">
+<label for="tt-claim-third">大三度谐波差（Hz）</label><input id="tt-claim-third" type="number" min="0" step="any" inputmode="decimal">
+<label for="tt-claim-fifth">五度谐波差（Hz）</label><input id="tt-claim-fifth" type="number" min="0" step="any" inputmode="decimal">
+</div>
+<button class="tt-main-btn" id="tt-check" type="button">提交 A、B 案和频率证物</button>
+<p id="tt-result" role="status" aria-live="polite"></p><ul id="tt-feedback"></ul>
+</section>
+<footer><h2>模型边界与来源</h2>
+<p>采用 A4=440 Hz 的频率基准。十二平均律的 n 半音是 2^(n/12)，这不是说真实钢琴的每个物理泛音正好是整数倍；合成器在本关刻意使用理想倍频和单声道。不会读取麦克风，不考传统律制史、钢琴实际调律或听力。</p>
+<p><a href="https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook/Just_Tuning.html">SFU Sonic Studio：纯比与音分</a>、<a href="https://animations.physics.unsw.edu.au/jw/frequency-pitch-sound.htm">UNSW Physclips：十二等分倍频</a>、<a href="https://openstax.org/books/university-physics-volume-1/pages/17-6-beats">OpenStax 大学物理 §17.6：拍</a>。声音与场景为原创合成示意。</p></footer>
+</main>
+<div class="tt-transport" id="tt-transport" hidden><span aria-hidden="true">● MONITOR LIVE</span><button id="tt-stop" type="button" aria-label="停止播放，Escape">停止播放</button></div>
+</body></html>

@@ -96,6 +96,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'iqa-cycle-courtyard', file: 'iqa-cycle-courtyard.html', title: '伊卡节奏中庭', icon: 'rhythm' }),
   Object.freeze({ id: 'jins-listening-arc', file: 'jins-listening-arc.html', title: 'Jins 旋律语境室', icon: 'ear' }),
   Object.freeze({ id: 'stem-null-studio', file: 'stem-null-studio.html', title: '合轨验收舱', icon: 'studio' }),
+  Object.freeze({ id: 'temperament-tribunal', file: 'temperament-tribunal.html', title: '律制调音裁判台', icon: 'pitch' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
