@@ -42,7 +42,12 @@ const assert=require('node:assert/strict');
       await b('stop').tap();return notes;
     }
     await sound('reference',1,guide,[3]);
-    await place(3,3,false,guide);await sound('play',1,guide,[3]);await b('submit').tap();
+    await place(3,3,true,guide);
+    await place(4,1,false,guide);
+    assert.match(await b('result').textContent(),/盖住另一音/);
+    assert.equal(await b('score').locator('[data-slot]').count(),1);
+    assert.equal(await b('score').locator('[data-tie]').count(),0);
+    await sound('play',1,guide,[3]);await b('submit').tap();
     assert.match(await b('result').textContent(),/音长 正确.*拍组写法 未达要求/);
     await place(3,1,false,guide);await place(4,2,false,guide);await sound('play',2,guide,[1,2]);await b('submit').tap();
     assert.match(await b('result').textContent(),/拍组写法 正确.*没有连成/);
@@ -63,7 +68,7 @@ const assert=require('node:assert/strict');
     await native.locator('#te-slot').focus();await native.keyboard.press('End');await native.keyboard.press('Enter');
     assert.equal(await native.locator('#te-slot').inputValue(),'15');
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({trueDurationMatchesWrongEngraving:true,splitWithoutTieReattacks:true,heldOutCrossBarOneAttack:true,
+    console.log(JSON.stringify({trueDurationMatchesWrongEngraving:true,splitWithoutTieReattacks:true,heldOutCrossBarOneAttack:true,overlappingDraftPrevented:true,
       actualProjectionTouch:true,authenticNotationElements:true,widths:[320,390,1440],keyboardWithoutCanvas:true,errors}));
   }finally{await browser?.close();host.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -45,17 +45,27 @@ export function voiceAtBass(quality,bass,inversion,spacing){
  return order.map((n,i)=>bass+pc(n-order[0])+12*spacing[i]);
 }
 export function newTrialSet(seed){
- const r=seeded(seed),order=shuffle(QUALITIES,r),blocks=shuffle(recipes,r);
- const transpose=Math.floor(r()*12)-4,decks=[];
- for(const [b,recipe]of blocks.entries()){
-  const shifted=order.slice(b).concat(order.slice(0,b));
-  for(const q of shifted){
-   const bass=recipe.bassBase+transpose,notes=voiceAtBass(q,bass,recipe.idx,recipe.space);
-   decks.push(Object.freeze({id:decks.length+1,block:b,quality:q,pitches:Object.freeze(notes),bass,
-    timbre:recipe.timbre,voicing:recipe.space,inversion:q==='augmented'?null:recipe.idx}));
-  }
+ const r=seeded(seed),conditions=shuffle(recipes,r);
+ const transpose=Math.floor(r()*12)-4,items=[];
+ for(const [block,recipe] of conditions.entries())for(const quality of QUALITIES){
+  const bass=recipe.bassBase+transpose,notes=voiceAtBass(quality,bass,recipe.idx,recipe.space);
+  items.push({block,quality,pitches:Object.freeze(notes),bass,
+   timbre:recipe.timbre,voicing:recipe.space,inversion:quality==='augmented'?null:recipe.idx});
  }
- return Object.freeze(decks);
+ // Balance each acoustic condition without exposing contiguous, rotated
+ // quality cycles. Conditions and qualities are interleaved in presentation.
+ function order(left,played=[]){
+  if(!left.length)return played;
+  const prev=played.at(-1),before=played.at(-2);
+  for(const [i,trial] of left.entries()){
+   if(trial.quality===prev?.quality||(trial.block===prev?.block&&trial.block===before?.block))continue;
+   const path=order(left.filter((_,j)=>j!==i),[...played,trial]);
+   if(path)return path;
+  }
+  return null;
+ }
+ const decks=order(shuffle(items,r));
+ return Object.freeze(decks.map((trial,i)=>Object.freeze({id:i+1,...trial})));
 }
 export function scoreSet(trials,answers){
  const complete=trials.length===answers.length&&trials.every((_,i)=>QUALITIES.includes(answers[i]));

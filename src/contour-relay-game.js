@@ -3,6 +3,7 @@ import {mountRelay} from './contour-relay-scene.js';
 const $=id=>document.getElementById('cr-'+id);
 const mk=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n;};
 const symbols={1:'↑',0:'＝','-1':'↓'};
+const firstByBank=new Map();
 let index=0,id='R',edge=0,marks={},heard=new Set(),score=null,won=false,unlocked=false;
 let ac,master,serial=0,raf=0,nodes=[];
 const c=()=>CASES[index];
@@ -119,14 +120,22 @@ $('submit').addEventListener('click',()=>{
   score=grade(c(),marks,$('match').value);won=score.passed;
   if(won&&!index){unlocked=true;$('transfer').disabled=false;}
   $('next').hidden=!(won&&index>0&&index<CASES.length-1);
-  $('result').textContent=won?'三轨方向与候选都配上了':'分别核对方向与匹配';
+  const total=IDS.reduce((out,key)=>out+score.by[key].score,0);
+  if(!firstByBank.has(index))firstByBank.set(index,total);
+  $('result').textContent=(won?'三轨方向与候选都配上了':'分别核对方向与匹配')+
+    (index?' · 首次方向 '+firstByBank.get(index)+'/15':'');
+  if(index>0&&!won){stop('本轮需重新完整试听。');heard.clear();progress();}
   $('proof').replaceChildren(...IDS.map(r=>{
     const row=score.by[r],bad=row.checks.flatMap((v,i)=>v?[]:[i+1]);
+    if(index>0&&!won)return mk('li',r+'：不公布当前逐行分数或正确走向。');
     return mk('li',r+'：'+row.score+'/5。正确方向 '+row.target.map(v=>symbols[v]).join(' ')+(bad.length?'；重听第 '+bad.join('、')+' 对。':'。'));
   }));
-  const sizes=r=>intervalSeries(c().offsets[r]).map(n=>n>0?'+'+n:String(n)).join('、');
-  $('intervals').textContent='候选 '+c().good+' 与 R 方向相同。'+(score.exact?'这一例连半音距离也相同，是实际的整段移调。':
-    '这一例的半音距离并不相同，不是严格的逐音等距移调。')+' R 的半音变化：'+sizes('R')+'；'+c().good+' 的变化：'+sizes(c().good)+'。音程步幅不计分。';
+  if(index>0&&!won)$('intervals').textContent='独立回合尚未通过。复核前须完整重听三条；保留首次方向总分，不显示答案或变化的分项扣分。';
+  else {
+    const sizes=r=>intervalSeries(c().offsets[r]).map(n=>n>0?'+'+n:String(n)).join('、');
+    $('intervals').textContent='候选 '+c().good+' 与 R 方向相同。'+(score.exact?'这一例连半音距离也相同，是实际的整段移调。':
+      '这一例的半音距离并不相同，不是严格的逐音等距移调。')+' R 的半音变化：'+sizes('R')+'；'+c().good+' 的变化：'+sizes(c().good)+'。音程步幅不计分。';
+  }
   $('feedback').hidden=false;$('result').focus({preventScroll:true});
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});

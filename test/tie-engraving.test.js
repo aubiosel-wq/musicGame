@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CASES,targetSegments,assess,events} from '../src/tie-engraving-model.js';
+import {CASES,targetSegments,assess,events,validDraft,tiesTo} from '../src/tie-engraving-model.js';
 
 test('a weak attack exposes the assigned middle beat or barline and not a spurious reattack',()=>{
   assert.deepEqual(targetSegments(CASES[0]),[{at:3,length:1,tie:true},{at:4,length:2,tie:false}]);
@@ -27,4 +27,12 @@ test('overlaps, dangling ties and truncated duration are not accepted',()=>{
   assert.equal(assess(c,[...d,{at:4,length:1,tie:true}]).passed,false);
   assert.equal(assess(c,d.map(x=>({...x,tie:true}))).joined,false);
   assert.equal(assess(c,[d[0]]).time,false);
+});
+
+test('an overlapping editable draft cannot claim a sounding tie across an intermediate attack',()=>{
+  const c=CASES[0],d=[{at:3,length:3,tie:true},{at:4,length:1,tie:false},{at:6,length:1,tie:false}];
+  assert.equal(validDraft(c,d),false);
+  assert.equal(tiesTo(d[0],d[1]),false);
+  assert.equal(assess(c,d).passed,false);
+  assert.deepEqual(events(c,d),[]);
 });

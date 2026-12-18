@@ -16,11 +16,18 @@ export function targetSegments(c){
   }
   return split;
 }
+export function validDraft(c,draft){
+  if(!Array.isArray(draft)||draft.some(x=>!Number.isSafeInteger(x?.at)||x.at<0||
+    !Number.isSafeInteger(x.length)||x.length<1||x.at+x.length>2*c.bar))return false;
+  const rows=draft.toSorted((a,b)=>a.at-b.at);
+  return rows.slice(1).every((x,i)=>rows[i].at+rows[i].length<=x.at);
+}
+export const tiesTo=(left,right)=>Boolean(left?.tie&&right&&left.at+left.length===right.at);
 export function assess(c,draft){
   const entries=draft.filter(x=>Number.isSafeInteger(x.at)&&Number.isSafeInteger(x.length)&&x.length>0)
     .toSorted((a,b)=>a.at-b.at);
-  const end=c.start+c.length,len=2*c.bar;
-  const valid=entries.length===draft.length&&entries.every(x=>x.at>=0&&x.at+x.length<=len);
+  const end=c.start+c.length;
+  const valid=validDraft(c,draft);
   const time=valid&&entries[0]?.at===c.start&&entries.at(-1)?.at+entries.at(-1)?.length===end&&
     entries.slice(1).every((x,i)=>entries[i].at+entries[i].length===x.at);
   const wanted=targetSegments(c);
@@ -30,11 +37,12 @@ export function assess(c,draft){
   return {time,written,joined,passed:time&&written&&joined};
 }
 export function events(c,draft){
+  if(!validDraft(c,draft))return [];
   const rows=draft.toSorted((a,b)=>a.at-b.at),events=[];
   let previous;
   for(const row of rows){
     if(row.length<1||row.at<0||row.at+row.length>2*c.bar)continue;
-    if(previous?.tie&&previous.at+previous.length===row.at)events.at(-1).length+=row.length;
+    if(tiesTo(previous,row))events.at(-1).length+=row.length;
     else events.push({at:row.at,length:row.length,midi:c.pitch});
     previous=row;
   }

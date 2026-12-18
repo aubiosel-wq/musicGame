@@ -1,4 +1,4 @@
-import {CASES,assess,events,hz} from './tie-engraving-model.js';
+import {CASES,assess,events,hz,validDraft,tiesTo} from './tie-engraving-model.js';
 import {mountTie} from './tie-engraving-scene.js';
 const $=id=>document.getElementById('te-'+id);
 let index=0,c=CASES[index],rows=[],active=c.start,context,voices=[],epoch=0;
@@ -15,9 +15,9 @@ function stave(){
   };
   const lines=Array.from({length:5},(_,i)=>'<path d="M20 '+(39+i*8)+' H640" stroke="#7a7a68"/>').join('');
   const bars='<path d="M'+px(c.bar)+' 39 v32 M641 39 v32" stroke="currentColor" stroke-width="1.75"/>';
-  const notes=rows.map(row=>{
-    const x=px(row.at)+(row.at===c.bar?10:0),next=rows.find(n=>n.at===row.at+row.length);
-    const tie=row.tie&&next?'<path data-tie="true" d="M'+(x+4)+' '+(y+6)+' Q'+((x+px(next.at))*0.5)+' '+(y+19)+' '+(px(next.at)+(next.at===c.bar?7:-4))+' '+(y+6)+'" stroke="currentColor" stroke-width="1.8" fill="none"/>':'';
+  const notes=rows.map((row,i)=>{
+    const x=px(row.at)+(row.at===c.bar?10:0),next=rows[i+1];
+    const tie=tiesTo(row,next)?'<path data-tie="true" d="M'+(x+4)+' '+(y+6)+' Q'+((x+px(next.at))*0.5)+' '+(y+19)+' '+(px(next.at)+(next.at===c.bar?7:-4))+' '+(y+6)+'" stroke="currentColor" stroke-width="1.8" fill="none"/>':'';
     return '<g data-slot="'+row.at+'" data-length="'+row.length+'">'+glyph(x,row)+tie+'</g>';
   }).join('');
   const [top,bottom]=c.meter.split('/');
@@ -38,8 +38,9 @@ function changed(){
 function write(){
   const length=Number($('length').value);
   if(active+length>2*c.bar){$('result').textContent='符号超出这张谱面的两小节。';return;}
-  rows=[...rows.filter(x=>x.at!==active),{at:active,length,tie:$('tie').checked}].sort((a,b)=>a.at-b.at);
-  changed();setSlot(active);
+  const next=[...rows.filter(x=>x.at!==active),{at:active,length,tie:$('tie').checked}].sort((a,b)=>a.at-b.at);
+  if(!validDraft(c,next)){$('result').textContent='这个符号会盖住另一音的起点；先删除或缩短已有音。';return;}
+  rows=next;changed();setSlot(active);
 }
 function quiet(){
   epoch++;for(const voice of voices){try{voice.stop();}catch{/* finished */}}

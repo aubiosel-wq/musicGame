@@ -32,7 +32,7 @@ test('each blinded quality has the same bass, voicing, and timbre in every balan
   const d=newTrialSet(seed);assert.equal(d.length,12);
   assert.ok(d.every((t,i)=>classify(t.pitches).quality===t.quality&&(i===0||d[i-1].quality!==t.quality)));
   for(let b=0;b<3;b++){
-   const x=d.slice(b*4,b*4+4);assert.equal(new Set(x.map(p=>p.quality)).size,4);
+   const x=d.filter(p=>p.block===b);assert.equal(new Set(x.map(p=>p.quality)).size,4);
    assert.equal(new Set(x.map(p=>p.bass)).size,1);
    assert.equal(new Set(x.map(p=>p.voicing.join())).size,1);
    assert.equal(new Set(x.map(p=>p.timbre)).size,1);
@@ -40,9 +40,19 @@ test('each blinded quality has the same bass, voicing, and timbre in every balan
   assert.equal(new Set(d.map(n=>n.bass)).size,3);
   assert.equal(new Set(d.map(n=>n.timbre)).size,3);
   assert.equal(new Set(d.map(n=>n.voicing.join())).size,3);
-  for(const q of QUALITIES)assert.equal(new Set(d.map((t,i)=>t.quality===q?i%4:-1)).size,4);
+  for(const q of QUALITIES)assert.equal(d.filter(t=>t.quality===q).length,3);
+  assert.ok(d.every((t,i)=>i<2||!(d[i-1].block===t.block&&d[i-2].block===t.block)));
  }
  assert.notDeepEqual(newTrialSet(1),newTrialSet(32));
+ const canonical=(deck,b)=>{
+  const q=deck.filter(t=>t.block===b).map(t=>t.quality);
+  return q.slice(q.indexOf('major')).concat(q.slice(0,q.indexOf('major'))).join(',');
+ };
+ // Unlike a shifted starting ring, the balanced structure admits multiple
+ // relative condition orderings, not a transposition of the first four labels.
+ const across=Array.from({length:30},(_,i)=>newTrialSet(i+100));
+ assert.ok(across.some(d=>new Set([0,1,2].map(b=>canonical(d,b))).size===3));
+ assert.ok(new Set(across.map(d=>d.slice(4).map(x=>x.quality).join(','))).size>8);
 });
 test('answer sheet scores independently by quality and refuses an incomplete or sparse deck',()=>{
  const d=newTrialSet(125),a=d.map(n=>n.quality);
