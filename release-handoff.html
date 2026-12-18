@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#352f45">
+<meta name="description" content="虚构唱片交付练习：三维调度母带、分组轨、署名、截止与故障备用，并导出本地练习清单。">
+<title>录音交付调度台 · Overtone Music Academy</title><link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/release-handoff.css"><script type="module" src="./src/release-handoff-game.js"></script></head><body class="rh-page">
+<a href="#rh-main" class="rh-skip">跳到调度台</a><header class="rh-nav"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>PRODUCTION OPERATIONS / <b>78</b></span></header>
+<main id="rh-main" class="rh-main"><header class="rh-head"><p class="rh-kicker">RELEASE HANDOFF / STUDIO OPERATIONS</p><h1>录音交付调度台</h1><p>把母带、分组轨和署名做成同一份可复核的交接包。分配工作班、守住版本锁和预算；主棚有半天停机时，还有作业能在结束前接起来吗？</p></header>
+<p class="rh-sim">全部人物、费用、资产号、工作窗和授权状态均为虚构。本关不联系人员、不下单或签约、不发布音频，也不核定现实权利、劳务或报酬。下载仅是本机模拟练习清单。</p>
+<section class="rh-case"><div class="rh-buttons" role="group" aria-label="委托"><button id="rh-guide" type="button" aria-pressed="true">01 暖玻璃 · 引导</button><button id="rh-transfer" type="button" aria-pressed="false" disabled>02 北境气流 · 迁移</button></div>
+<div><p class="rh-kicker" id="rh-code"></p><h2 id="rh-case-title"></h2><p id="rh-brief"></p></div></section>
+<div class="rh-layout">
+ <section class="rh-stage" aria-labelledby="rh-stage-title"><div class="rh-caption"><h2 id="rh-stage-title">三维交付台</h2><span>任务货柜 → 半日时段</span></div><canvas id="rh-canvas" aria-hidden="true"></canvas>
+ <p class="rh-note" id="rh-fallback" hidden>绘图不可用。原生任务、时段、署名、验收和导出控制仍可使用。</p>
+ <p class="rh-note">点后排货柜选任务，点前排时段安排。任务的工作组可在旁边切换。你总可移动、撤销或清空；亮色只代表你的排程，不代表验收。</p>
+ <div id="rh-timetable" class="rh-timetable"></div>
+ </section>
+ <section class="rh-controls" aria-labelledby="rh-controls-title"><p class="rh-kicker">BASE + FALLBACK</p><h2 id="rh-controls-title">工作安排</h2>
+  <label for="rh-task">当前任务<select id="rh-task"></select></label><p class="rh-note" id="rh-needs"></p>
+  <div class="rh-2"><label for="rh-slot">基准时段<select id="rh-slot"></select></label><label for="rh-lane">基准工作组<select id="rh-lane"></select></label></div>
+  <fieldset><legend>模拟故障备用</legend><p id="rh-outage" class="rh-note"></p><div class="rh-2"><label for="rh-alt-slot">备用时段<select id="rh-alt-slot"></select></label><label for="rh-alt-lane">备用工作组<select id="rh-alt-lane"></select></label></div></fieldset>
+  <p class="rh-note">半日班组只有一项作业容量，无加班。备用棚是已批准的模拟选择，占自己的工作窗，也会改变任务成本。备用只替换被指定的一项，其余任务时间保持不变。</p>
+  <div class="rh-buttons"><button id="rh-undo" type="button" disabled>撤销上一步</button><button id="rh-reset" type="button">清空本委托</button></div>
+ </section>
+</div>
+<div class="rh-duo">
+ <section class="rh-sheet" aria-labelledby="rh-credit-title"><p class="rh-kicker">CONTRIBUTORS / 署名</p><h2 id="rh-credit-title">按批准记录标署名</h2><p class="rh-note">使用表里给定的虚构印刷名和角色，不是权利归属或薪酬认定。</p><div id="rh-contributors"></div></section>
+ <section class="rh-sheet" aria-labelledby="rh-source-title"><p class="rh-kicker">ASSETS / 版本封签</p><h2 id="rh-source-title">母带和分组轨的版本</h2><p id="rh-material" class="rh-note"></p><div class="rh-2"><label for="rh-master">母带版本<select id="rh-master"></select></label><label for="rh-stems">分组轨版本<select id="rh-stems"></select></label></div><p class="rh-note">只校验版本引用，不创建或提交真实音频、客户素材、原始工程和署名资料。</p></section>
+</div>
+<section class="rh-sheet" aria-labelledby="rh-review-title"><div class="rh-report-head"><div><p class="rh-kicker">CUTOFF / BUDGET / HANDOFF</p><h2 id="rh-review-title">验收与清单</h2></div><div class="rh-buttons"><button id="rh-check" type="button" class="rh-primary">检验基准与备用</button><button id="rh-export" type="button" disabled>下载本地练习 JSON</button></div></div>
+<p id="rh-result" role="status" class="rh-note"></p><div id="rh-results" class="rh-duo"></div></section>
+<details class="rh-sheet"><summary>关于交付链、备用方案与评分</summary>
+<p>轨道验收通过前不冻结混音。母带与分组轨可在冻结后独立准备，再与已核署名一起交接。新的委托另要求母带版与署名后检查可访问的曲目说明。选用价格较高的备用棚，可能保住更多时间；排得稍晚也可能降低成本。两种策略都必须在批准的窗口与预算内。</p>
+<p>验收模拟任务完成顺序、工作组占用、截止、费用与版本匹配。并不自动放行真实唱片，还需要真人签核、质量规范、权利与合同核实及工作安排。</p>
+</details></main><noscript><p>需要 JavaScript 操作调度、验收与生成本地清单。</p></noscript></body></html>

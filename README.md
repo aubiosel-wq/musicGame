@@ -312,6 +312,10 @@ Choose **分镜配乐台**. Score two original fixed-shot scenes while keeping p
 
 Choose **排练证据调度台**. Choose evidence-based feedback and a genuinely new retry for a fictional rehearsal sample. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Release Handoff
+
+Choose **录音交付调度台**. Plan a virtual recording handoff with resource, credit and dependency constraints, and export a local rehearsal manifest. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
