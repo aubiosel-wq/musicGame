@@ -44,3 +44,16 @@ test('non-real-time outcome uses the same planned beats and does not confuse hol
  assert.equal(gradePaper(c,grid,{a:8,b:1,c:null}).pass,false);
  assert.notDeepEqual(c.events.map(e=>e.id),PICTURES.guide.events.map(e=>e.id));
 });
+
+
+test('seconds-only coincidence can support practice sound but cannot grant live or paper credit',()=>{
+ const c=PICTURES.transfer,rows=[{meter:5,bpm:132},{meter:5,bpm:120},{meter:4,bpm:100}],g=beatMap(c,rows);
+ const map=gradeMap(c,rows);
+ assert.equal(map.cuts,true);assert.equal(map.meter,false);assert.equal(map.pass,false);
+ const events=c.events.map(x=>tryCue(c,g,[],x.id,x.time));
+ assert.ok(events.every(e=>e.accepted));
+ assert.equal(summarizeLive(c,events,[],true,map.pass).pass,false);
+ assert.equal(summarizeLive(c,events,[],true,map.pass).count,0);
+ assert.equal(gradePaper(c,g,{a:10,b:2,c:8}).pass,false);
+ assert.equal(gradePaper(c,g,{a:10,b:2,c:8}).count,0);
+});

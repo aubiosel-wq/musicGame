@@ -39,14 +39,14 @@ export function beatMap(scene,rows){
  }
  return {edges,beats};
 }
-export function gradeMap(scene,rows){
- const plan=beatMap(scene,rows);
+export function gradeGrid(scene,plan){
  if(!plan)return {pass:false,meter:false,cuts:false,errors:[]};
- const meter=rows.every((r,i)=>r.meter===scene.meters[i]);
+ const meter=scene.meters.every((value,i)=>plan.beats.filter(b=>b.section===i).length===value);
  const errors=plan.edges.map((t,i)=>t-scene.anchors[i]);
- const cuts=errors.every(err=>Math.abs(err)<=CUT_TOL+1e-7);
+ const cuts=errors.length===scene.anchors.length&&errors.every(err=>Math.abs(err)<=CUT_TOL+1e-7);
  return {pass:meter&&cuts,meter,cuts,errors};
 }
+export function gradeMap(scene,rows){return gradeGrid(scene,beatMap(scene,rows));}
 export function picturedAt(scene,t){
  const section=Math.min(2,Math.max(0,scene.anchors.filter(edge=>edge<=t).length-1));
  const event=[...scene.events.map(e=>({...e,silent:false})),{...scene.quiet,silent:true}]
@@ -69,13 +69,13 @@ export function tryCue(scene,grid,prior,id,time){
  if(prior.some(x=>x.id===id))return {accepted:false,reason:'repeat'};
  return {accepted:true,id,time,target:expected.time,beat:beat.index,delta:time-expected.time};
 }
-export function summarizeLive(scene,hits,blocked,complete){
- const count=scene.events.filter(e=>hits.some(h=>h.id===e.id)).length;
+export function summarizeLive(scene,hits,blocked,complete,mapReady=true){
+ const count=mapReady?scene.events.filter(e=>hits.some(h=>h.id===e.id)).length:0;
  return {pass:complete&&count===scene.events.length&&blocked.length===0,count,blocked:blocked.length,complete:Boolean(complete)};
 }
 export function gradePaper(scene,grid,assignments){
  const hits=[],blocked=[];
- if(!grid)return summarizeLive(scene,hits,[{reason:'invalid'}],false);
+ if(!gradeGrid(scene,grid).pass)return summarizeLive(scene,hits,blocked,false,false);
  for(const [id,index] of Object.entries(assignments)){
   const b=grid.beats.find(beat=>beat.index===index);
   if(!b)continue;

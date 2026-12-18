@@ -1,4 +1,4 @@
-import {PICTURES,CUES,TEMPOS,METERS,LIVE_TOL,initialMap,beatMap,gradeMap,picturedAt,tryCue,summarizeLive,gradePaper,inputTime,seconds} from './picture-conducting-stage-model.js';
+import {PICTURES,CUES,TEMPOS,METERS,LIVE_TOL,initialMap,beatMap,gradeMap,gradeGrid,picturedAt,tryCue,summarizeLive,gradePaper,inputTime,seconds} from './picture-conducting-stage-model.js';
 import {createPictureTransport} from './picture-conducting-stage-audio.js';
 import {mountPicture} from './picture-conducting-stage-scene.js';
 const $=id=>document.getElementById('pc-'+id);
@@ -22,9 +22,10 @@ for(const [id,definition] of Object.entries(CUES)){
  $('pads').append(button);
  const label=document.createElement('label');label.className='pc-paper-row';
  const select=document.createElement('select');label.append(definition.name,select);$('paper-fields').append(label);
- select.addEventListener('change',()=>{state().paper[id]=select.value===''?null:Number(select.value);$('paper-result').textContent='非实时放置已改，需重新核对。';});
+ select.addEventListener('change',()=>{state().paper[id]=select.value===''?null:Number(select.value);clearPaperResult('非实时放置已改，需重新核对。');});
  paperChoices.set(id,select);
 }
+function clearPaperResult(message){const p=$('paper-result');delete p.dataset.passed;p.textContent=message;}
 const mapInputs=scene().meters.map((_,i)=>{
  const group=document.createElement('fieldset'),legend=document.createElement('legend'),explain=document.createElement('p');
  const fields=document.createElement('div');fields.className='pc-fields';const meter=document.createElement('select'),bpm=document.createElement('select');
@@ -35,7 +36,7 @@ const mapInputs=scene().meters.map((_,i)=>{
   halt('拍点图已改变；旧试听停止。');
   state().draft[i]={meter:Number(meter.value),bpm:Number(bpm.value)};
   state().live=null;$('map-result').textContent='拍点图已改，需重新核对。';delete $('map-result').dataset.passed;
-  $('paper-result').textContent='拍点图已改；拍号位置按新图显示。';render();
+  clearPaperResult('拍点图已改；拍号位置按新图显示。');render();
  });
  return {legend,explain,meter,bpm};
 });
@@ -76,8 +77,11 @@ function render(){
 function liveStatus(){
  const last=state().live,p=$('live-result');
  if(!last){delete p.dataset.passed;delete p.dataset.count;delete p.dataset.blocked;p.textContent='未完成实时交接。计入的是浏览器发出的提示，不是身体反应或真实指挥能力。';return;}
- const {outcome,blocked}=last;
+ const {outcome,blocked,mapReady,sounded}=last;
  p.dataset.passed=String(outcome.pass);p.dataset.count=String(outcome.count);p.dataset.blocked=String(outcome.blocked);
+ if(!mapReady){
+  p.textContent='拍点图未通过。本轮仅作试听；有 '+sounded+' 次提示发声，不计实时交接。';return;
+ }
  const labels=[...new Set(blocked.map(x=>blockedName[x.reason]??blockedName.invalid))];
  p.textContent=(outcome.complete?'实时回合结束。':'实时回合未完成。')+' 实际发声交接 '+outcome.count+' / 3；已阻止 '+outcome.blocked+' 次'+(labels.length?'（'+labels.join('、')+'）':'')+'。';
 }
@@ -90,15 +94,15 @@ function controls(){
 function halt(message=null,completed=false){
  ++serial;cancelAnimationFrame(raf);raf=0;
  if(engine?.mode==='live'){
-  const {c,hits,blocked}=engine;
-  state().live={outcome:summarizeLive(c,hits,blocked,completed),blocked};
+  const {c,hits,blocked,mapReady}=engine;
+  state().live={outcome:summarizeLive(c,hits,blocked,completed,mapReady),blocked,mapReady,sounded:hits.length};
  }
  transport.stop();kind=null;engine=null;controls();if(message)$('status').textContent=message;liveStatus();
  pictureFrame(displayTime,true);
 }
 function select(id){
  if(id===shot)return;halt('未开始。');shot=id;displayTime=0;$('paper').open=false;
- $('map-result').textContent='';delete $('map-result').dataset.passed;$('paper-result').textContent='';render();
+ $('map-result').textContent='';delete $('map-result').dataset.passed;clearPaperResult('');render();
 }
 async function run(mode){
  halt();
@@ -109,8 +113,9 @@ async function run(mode){
  try{
   const origin=mode==='preview'?performance.now()/1000:((await transport.start(grid,c.anchors.at(-1)))?.start??null);
   if(ticket!==serial||origin===null)return;
-  engine={mode,c,grid,origin,hits:[],blocked:[]};controls();
-  if(mode==='live')$('status').textContent='实时交接：用键盘 1 / 2 / 3 或下方材料按钮。';
+  const mapReady=gradeGrid(c,grid).pass;
+  engine={mode,c,grid,origin,hits:[],blocked:[],mapReady};controls();
+  if(mode==='live')$('status').textContent=(mapReady?'实时交接':'练习试听：拍点图未通过，暂不登记实时交接')+'。用键盘 1 / 2 / 3 或下方材料按钮。';
   if(mode==='click')$('status').textContent='播放拍点图：小节第一拍声音较高。';
   function tick(){
    if(ticket!==serial)return;
@@ -144,8 +149,9 @@ $('check').addEventListener('click',()=>{
  p.textContent='检查拍号：'+(g.meter?'一致':'需修正')+'；交界偏差（毫秒，负数为提前）：'+g.errors.slice(1).map(x=>String(Math.round(x*1000))).join(' / ')+'。';
 });
 $('paper-check').addEventListener('click',()=>{
- const c=scene(),grid=beatMap(c,state().draft),g=gradePaper(c,grid,state().paper);
- const p=$('paper-result');p.dataset.passed=String(g.pass);
+ const c=scene(),grid=beatMap(c,state().draft),p=$('paper-result');
+ if(!gradeGrid(c,grid).pass){p.dataset.passed='false';p.textContent='当前拍点图未通过。可先编排，但不会登记谱表通过。';return;}
+ const g=gradePaper(c,grid,state().paper);p.dataset.passed=String(g.pass);
  p.textContent=(g.pass?'谱表规划通过。':'谱表规划待复核。')+' 匹配 '+g.count+' / 3，错放 '+g.blocked+'。不属于实时交接。';
 });
 for(const id of Object.keys(PICTURES))$(id).addEventListener('click',()=>select(id));
