@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1830">
+<meta name="description" content="在三维对位展廊里连接两条声部，听见二对一织体和弱拍经过音，再独立完成一条新的旋律。">
+<title>对位光廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/counterpoint-gallery.css">
+<script type="module" src="./src/counterpoint-gallery-game.js"></script>
+</head>
+<body class="cp-page">
+<a class="cp-skip" href="#cp-main">跳到乐谱工作台</a>
+<header class="cp-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>作曲与写作 / 第二类对位 <b>07</b></p></header>
+<main id="cp-main" class="cp-main">
+  <header class="cp-intro">
+    <p class="cp-kicker">COMPOSITION ATELIER / TWO VOICES</p>
+    <h1>对位光廊</h1>
+    <p>在固定低声部上架起一条新旋律。连接强拍之间的稳定支点，让弱拍的不协和在前进中解决。</p>
+  </header>
+  <nav class="cp-modes" aria-label="写作阶段">
+    <button type="button" data-mode="practice" aria-pressed="true"><b>01</b> 展廊修复</button>
+    <button type="button" data-mode="transfer" id="cp-transfer" aria-pressed="false" disabled><b>02</b> 独立写作</button>
+  </nav>
+  <div class="cp-grid">
+    <section class="cp-stage" aria-label="三维声部连桥">
+      <div class="cp-stage-bar"><span>VOICE-LEADING GALLERY</span><span id="cp-key"></span></div>
+      <canvas id="cp-canvas" aria-hidden="true"></canvas>
+      <p class="cp-empty" id="cp-fallback" hidden>绘图不可用。下方音高表、音程文字与播放控制仍可用。</p>
+      <div class="cp-legend"><span class="cp-upper">● 你的声部</span><span class="cp-cantus">◆ 固定声部</span><span>宽柱是强拍。点击发光轨道选择声部节点，也可用下表。</span></div>
+      <div class="cp-transport" role="group" aria-label="播放声部">
+        <button type="button" data-play="cantus" aria-pressed="false">只听固定声部</button>
+        <button type="button" data-play="upper" aria-pressed="false">只听我的声部</button>
+        <button type="button" data-play="both" aria-pressed="false">合听两条路径</button>
+        <button type="button" id="cp-stop" disabled>停止</button>
+      </div>
+      <p class="cp-play-status" id="cp-play-status" role="status">播放需主动点按。</p>
+    </section>
+    <aside class="cp-brief" aria-labelledby="cp-title">
+      <p class="cp-kicker" id="cp-job">WORK ORDER / LANTERN</p>
+      <h2 id="cp-title">灯廊的两条路径</h2>
+      <p id="cp-brief-body">修复第 3 小节弱拍的断桥。听固定声部与现有高声部，再补一个经过音。其他音也可以改写。</p>
+      <div class="cp-inspector" id="cp-inspector"><p class="cp-kicker">CURRENT SPAN / 当前跨径</p><p id="cp-inspect-text">选择一处检查。</p></div>
+      <p id="cp-hint">练习提示：第 3 小节弱拍从 G3 通往 B3。用同方向的两次级进把它们接起来。</p>
+      <div class="cp-actions">
+        <button type="button" id="cp-grade" class="cp-primary">验收作品</button>
+        <button type="button" id="cp-reset">重置本题</button>
+        <button type="button" id="cp-next" class="cp-primary" hidden>下一展廊</button>
+      </div>
+      <p id="cp-status" class="cp-status" role="status">先试听或编辑，再验收。</p>
+      <section id="cp-result" class="cp-result" aria-labelledby="cp-result-title" hidden>
+        <h3 id="cp-result-title" tabindex="-1">验收记录</h3>
+        <ul id="cp-errors"></ul>
+      </section>
+    </aside>
+  </div>
+  <section class="cp-editor" aria-labelledby="cp-editor-title">
+    <header><h2 id="cp-editor-title">两声部乐谱工作台</h2><p>每小节 2 个脉冲，终音占满末小节。用 Tab 移动到选音框；可使用方向键调整。</p></header>
+    <div id="cp-beats" class="cp-beats"></div>
+  </section>
+  <details class="cp-notes" open>
+    <summary>本关评分边界：二种对位的一个教学版本</summary>
+    <ol>
+      <li>上声部高于固定声部。强拍须为协和：纯五、纯八，或大小三度、六度及复音程；本任务开端仅接受纯五或纯八，不采用弱起。</li>
+      <li>弱拍可以协和，也可用不协和经过音。后者须从协和强拍开始，同方向级进至下一协和强拍。作品至少要展示一次这种受控不协和。</li>
+      <li>检查相邻两个强拍之间的平行五度和八度；两个声部同向移动而保持同类完全音程才命中此项。声部交叉独立判定。</li>
+      <li>末音为固定声部上方纯八度，上声部以反向级进进入；本任务限制相邻高声部不跳过纯五度。</li>
+    </ol>
+    <p>这是短篇练习的明确门槛，不覆盖所有历史流派，也不把规则通过当成作品的审美判断。可有多条通过的写法。参阅 <a target="_blank" rel="noopener noreferrer" href="https://openmusictheory.github.io/secondSpecies.html">Open Music Theory：Second-Species Counterpoint</a>。</p>
+  </details>
+</main>
+<noscript>请开启 JavaScript 使用对位展廊。</noscript>
+</body>
+</html>

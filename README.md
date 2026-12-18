@@ -44,6 +44,10 @@ Choose **听觉观测台**. Listen and reconstruct a short phrase in the pitch/t
 
 Choose **阅谱琴阁**. Read a treble/bass score and play the corresponding 3D piano or keyboard controls. The score evaluates pitch order and relative timing separately; the G-major transfer hides the guided cue. This does not yet assess two-hand technique or use an external MIDI device.
 
+## 3D Counterpoint Gallery
+
+Choose **对位光廊**. Write a second-species upper voice against a fixed lower line on projected 3D paths, and listen to either line or both. The scoped exercise permits varying legitimate melodies and separately diagnoses downbeat consonance, passing tones, crossings, and structural parallels. It does not score artistic merit.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
@@ -59,7 +63,7 @@ Progress, lab settings, and the current arrangement save in the browser. Press `
 
 ## Checks
 
-Run `npm test` to verify timing, pitch, arrangement, WAV encoding, and campaign grading.
+Run `npm test` for the logic suite and `npm run build` for the static site. To run the separate browser acceptance suite, make Playwright and Chromium available, then run `BROWSER_EXECUTABLE=/path/to/chromium node qa/run-all.cjs`. These fixtures exercise the scene-specific learning flows and check all registered entries plus the 55 existing graduate routes. They do not measure human playability or physical-device latency.
 
 ## Artwork
 
