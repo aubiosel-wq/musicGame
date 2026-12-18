@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a303b">
+<title>连音与离键台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/release-keys.css">
+<script type="module" src="./src/release-keys-game.js"></script>
+</head><body>
+<a class="rk-skip" href="#rk-stage">跳到演奏台</a>
+<header class="rk-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#release-keys">返回学院图谱</a></header>
+<main>
+<header class="rk-hero">
+<p class="rk-kicker">KEYBOARD STUDIO / KEEP OR RELEASE</p><h1>连音与离键台</h1>
+<p>跨过小节线时，有些音要继续按住，也有些同音必须松开后再弹。两只手各读各的休止。</p>
+<div class="rk-controls" role="group" aria-label="选择原创谱例"><button id="rk-guide" type="button" aria-pressed="true">导练</button><button id="rk-transfer" type="button" aria-pressed="false" disabled>独立换例</button><a class="rk-link" href="#rk-stage">到乐谱与键台</a></div>
+<p id="rk-brief"></p>
+</header>
+<div class="rk-dock" role="group" aria-label="练习计时与声音">
+ <button id="rk-start" type="button" class="rk-primary" aria-label="开始按谱练习">开始</button>
+ <button id="rk-stop" type="button" disabled>停止</button>
+ <p id="rk-beat" class="rk-beat" role="timer" aria-live="off">未开始</p>
+ <label class="rk-checkbox"><input id="rk-muted" type="checkbox">静音</label>
+</div>
+<section id="rk-stage" class="rk-card rk-work" aria-labelledby="rk-title">
+<h2 id="rk-title" tabindex="-1">双手离键练习</h2>
+<div class="rk-instruments">
+ <div class="rk-score-box"><p class="rk-kicker">01 / PRINTED SCORE</p><div class="rk-paper"><div id="rk-score" role="img" aria-label="原谱：上方右手谱、下方左手谱"></div></div></div>
+ <div class="rk-manual-box"><p class="rk-kicker">02 / TOUCH AND RELEASE</p><canvas id="rk-canvas" tabindex="0" aria-label="双手练习键台。按住一格保持发声，抬起结束。可以同时按住两行各一格。方向键选手和键。使用明确两次激活的辅助模式时，回车才会操作所选键。" aria-describedby="rk-key-help"></canvas>
+ <p id="rk-fallback" hidden>立体键台不可用。仍可用原生双手按钮或 A–L 区的实际键盘键完成练习。</p></div>
+</div>
+<p id="rk-reference" class="rk-small">练习只提供中性拍点，不提前播出谱面答案。</p>
+<p id="rk-phase" class="rk-status" role="status">只有主动开始后才计时。</p><p id="rk-audio" class="rk-status" role="status"></p>
+<details class="rk-score-reading"><summary>按手文字读谱：音符、连音与休止</summary><ol id="rk-score-text"></ol><ul id="rk-marks"></ul></details>
+<p id="rk-key-help" class="rk-small">键面只显示你现在按住的键，不显示参考指法。持续模式：实体字母、立体键或原生键都在抬起时松键。逐次模式：这些路径都要第二次明确激活同一键才松键，不会自动数时值。</p>
+<a class="rk-link" href="#rk-editor">到两手原生操作</a>
+</section>
+<section id="rk-editor" class="rk-card" aria-labelledby="rk-native-title">
+<p class="rk-kicker">03 / SELECT, PRESS, RELEASE</p><h2 id="rk-native-title">两手原生操作</h2>
+<div class="rk-controls rk-native-options">
+ <span>当前选手：</span><button id="rk-upper" type="button" aria-pressed="true">右手</button><button id="rk-lower" type="button" aria-pressed="false">左手</button>
+ <label>全室按键模式<select id="rk-key-mode" autocomplete="off"><option value="held">按住／松开</option><option value="sticky">两次明确激活：按下，再松开</option></select></label>
+</div>
+<p class="rk-small">实体键盘映射：左手 A/S/D/F，右手 H/J/K/L/;。换选手不会替另一手松键。全室持续模式按住后抬起；全室逐次模式由两次明确激活决定起音与松键的时点，不会自动延长或松键。</p>
+<div class="rk-native">
+ <fieldset><legend>右手键</legend><div id="rk-upper-keys" class="rk-native-keys"></div><p id="rk-upper-held" class="rk-small" aria-live="off">右手未按键</p></fieldset>
+ <fieldset><legend>左手键</legend><div id="rk-lower-keys" class="rk-native-keys"></div><p id="rk-lower-held" class="rk-small" aria-live="off">左手未按键</p></fieldset>
+</div>
+<a class="rk-link" href="#rk-stage">回到乐谱与键台</a>
+</section>
+<section class="rk-card" aria-labelledby="rk-result-title">
+<p class="rk-kicker">04 / TWO HANDS, TWO RECORDS</p><h2 id="rk-result-title">按手检查</h2>
+<div class="rk-controls"><button id="rk-check" type="button" class="rk-primary">检查本次按键</button></div>
+<p id="rk-state" class="rk-status" role="status"></p><p id="rk-result" class="rk-status" role="status"></p>
+<div class="rk-native rk-result-cards"><section><h3>右手</h3><div id="rk-upper-result"></div></section><section><h3>左手</h3><div id="rk-lower-result"></div></section></div>
+<ul id="rk-errors"></ul>
+</section>
+<footer>原创合成示范与数字按键练习。不用 MIDI 设备或麦克风，不评定真实钢琴技术、身体动作或个人听辨能力。</footer>
+</main></body></html>

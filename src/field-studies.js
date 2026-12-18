@@ -112,6 +112,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'bowing-rail-studio', file: 'bowing-rail-studio.html', title: '弓路工坊', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'reed-clef-rehearsal', file: 'reed-clef-rehearsal.html', title: '三簧分谱校台', icon: 'layers' }),
   Object.freeze({ id: 'curation-walk', file: 'curation-walk.html', title: '策展动线排演场', icon: 'route' }),
+  Object.freeze({ id: 'release-keys', file: 'release-keys.html', title: '连音与离键台', icon: 'pitch', area: 'score' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
