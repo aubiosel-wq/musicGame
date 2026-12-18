@@ -51,6 +51,12 @@
 }
 .hall-stage > p,
 .hall-stage > [role="status"] { padding-inline: 14px; }
+
+.hall-stage-listen {
+  padding: 7px 10px 8px;
+  border-top: 1px solid #4e4049;
+  background: #25242f;
+}
 .hall-canvas,
 .concert-hall-canvas {
   display: block;

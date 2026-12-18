@@ -29,6 +29,11 @@
         <span data-voice="A">A · 木音</span><span data-voice="B">B · 金属音</span>
         <span id="hall-phase">待命</span>
       </div>
+      <div class="hall-controls hall-stage-listen" id="hall-listen-controls" role="group" aria-label="试听与声部选择">
+        <button type="button" class="hall-button hall-primary" id="hall-listen" aria-describedby="hall-instructions">播放排练</button>
+        <label><input type="checkbox" id="hall-voice-a" checked> 木音 · 三等分</label>
+        <label><input type="checkbox" id="hall-voice-b" checked> 金属音 · 二等分</label>
+      </div>
     </section>
     <section class="hall-console" aria-labelledby="hall-exercise-title">
       <nav class="hall-toolbar" aria-label="排练步骤">
@@ -40,11 +45,6 @@
       </nav>
       <h2 id="hall-exercise-title">三对二：一同起步，不同分组</h2>
       <p id="hall-instructions">木音把六个等时脉冲分成三份，金属音分成两份。先独听，再合听，找出两个声部重新相遇的位置。</p>
-      <div class="hall-controls" id="hall-listen-controls">
-        <button type="button" class="hall-button hall-primary" id="hall-listen">播放排练</button>
-        <label><input type="checkbox" id="hall-voice-a" checked> 木音 · 三等分</label>
-        <label><input type="checkbox" id="hall-voice-b" checked> 金属音 · 二等分</label>
-      </div>
       <div class="hall-controls" id="hall-conduct-controls" hidden>
         <button type="button" class="hall-button hall-primary" id="hall-start">开始指挥</button>
         <button type="button" class="hall-button" id="hall-tap" disabled aria-keyshortcuts="Space">击拍 <kbd>空格</kbd></button>
