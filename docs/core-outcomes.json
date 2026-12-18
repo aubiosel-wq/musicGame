@@ -964,10 +964,15 @@
       "mapping": "inferred-game-atom",
       "goal": "在陌生低音背景中写出以枢纽和弦支持的新调。",
       "mechanism": "切换两调重心，核对共同和弦和变调终止。",
-      "status": "not-present",
-      "route": null,
+      "status": "practice",
+      "route": {
+        "kind": "field-study",
+        "id": "modulation-station",
+        "entry": "modulation-station.html"
+      },
       "evidence": {
-        "criterion": "局部副属与两调分开的终止不代替调区转换。",
+        "criterion": "已可在新调对中选共同三和弦并搭建终止，但未由给定低音独立写和声；保守记为练习。",
+        "sourceFile": "src/modulation-station-model.js",
         "external": null
       }
     },

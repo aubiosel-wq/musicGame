@@ -120,6 +120,10 @@ Choose **筝柱听辨室**. Move bridges on a thirteen-string 3D model and compa
 
 Choose **音乐节制作工坊** and dispatch a fictional three-program festival on a spatial schedule. Assign venues, preparation and strike time, personnel and media within a mock budget. Rehearsal and run checks distinguish conflicts, usage scope and stale plans. No actual venue, personnel, buying or legal decision is involved.
 
+## 3D Modulation Station
+
+Choose **转调信号站** to route through a genuinely shared chord, prepare a new key and confirm it with a cadence. Listen to A/B phrases that begin the same way and differ only in what follows the temporary key arrival. The lesson distinguishes tonicization from modulation; it is not a complete harmonic writing exam.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

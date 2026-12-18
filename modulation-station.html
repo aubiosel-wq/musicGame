@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102321"><title>转调信号站 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/modulation-station.css">
+<script type="module" src="/src/modulation-station-game.js"></script>
+</head>
+<body class="mod-page">
+<a class="mod-skip" href="#mod-desk">跳到调度台</a>
+<header class="mod-top"><a href="/">← Overtone Music Academy</a><span>JUNCTION 26 <i></i> HARMONIC SIGNALS</span></header>
+<main class="mod-main">
+  <header class="mod-intro"><span class="mod-mark">C04 / DIATONIC MODULATION</span><h1>转调信号站</h1>
+    <p>同一个和弦可以停在两条线路上。铺好交接轨与新调的终止，再听两班列车：哪班真正留在了新调？</p></header>
+  <div class="mod-layout">
+    <section class="mod-stage" aria-labelledby="mod-stage-title">
+      <header><h2 id="mod-stage-title">双线交接场</h2><span class="mod-badge"><i></i> 实时线路</span></header>
+      <canvas id="mod-canvas" aria-hidden="true"></canvas>
+      <p id="mod-fallback" class="mod-annotation" hidden>此设备无法绘制线路；所有乐段、调度与核对可使用下方控件。</p>
+      <div class="mod-station-labels"><span><i></i> 原调站 <strong id="mod-origin"></strong></span><span class="mod-hinge"><i></i> 共用道岔</span><span><i></i> 新调站 <strong id="mod-target"></strong></span></div>
+      <p class="mod-annotation">点一块信号台，切换编辑格；当前路线的列车按和弦推进。盲听列车不在地图上显示位置。</p>
+      <div class="mod-actions mod-transport">
+        <button id="mod-play" class="mod-primary">播放当前路线</button><button id="mod-stop" disabled>停止</button>
+        <label><input type="checkbox" id="mod-mute"> 本站静音</label>
+      </div>
+      <p class="mod-status" id="mod-audio" role="status">音频由四条合成声部构成。可同时听低音的根音和高音的导音。</p>
+    </section>
+    <section class="mod-desk" id="mod-desk" aria-labelledby="mod-desk-title">
+      <nav class="mod-actions" aria-label="练习模式"><button id="mod-coach" aria-pressed="true">01 导航演练</button><button id="mod-transfer" aria-pressed="false" disabled>02 独立换线</button><button id="mod-next" hidden>下一组原调与新调</button></nav>
+      <h2 id="mod-desk-title"></h2><p id="mod-instruction" class="mod-annotation"></p>
+      <details id="mod-guide" open><summary>怎样听出换调？</summary>
+        <p>枢纽是两调都含有的同一三和弦，不是只共享一个音。把它重新解释，再以 <strong>ii 或 IV → V⁷ → I</strong> 在新调形成终止，并继续留在新调。V⁷ 的导音在这里向上半音到达主音。</p>
+        <p>两段盲听会经过相同的借来属和弦与局部到达。若之后回原调收束，本题把它当作短暂主音化；若后句在新调再次终止，则是本题的明确转调。真实乐段有灰区，不能只看一个和弦。</p>
+      </details>
+      <fieldset>
+        <legend>1 · 将和弦派到四块信号台</legend>
+        <div class="mod-slots" id="mod-slots" role="group" aria-label="编辑格"></div>
+        <label for="mod-chord" id="mod-pick-label">当前格的和弦</label>
+        <div class="mod-actions mod-pick"><select id="mod-chord"></select><button id="mod-audition">试听当前和弦</button></div>
+        <p id="mod-chord-read" class="mod-annotation" role="status"></p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 用耳朵判断哪段真正换调</legend>
+        <p class="mod-annotation">听完整的 A、B，再挑出后半句留在新调的一段，和你听到的最后主音。可拨参考音对照低音或最高声部。</p>
+        <div class="mod-actions"><button id="mod-hear-a">盲听 A</button><button id="mod-hear-b">盲听 B</button><button id="mod-hear-both">连续听 A / B</button></div>
+        <div class="mod-choices"><label for="mod-pick-side">哪段留在新调？ <select id="mod-pick-side"><option value="">请选择</option><option value="A">A 段</option><option value="B">B 段</option></select></label>
+          <label for="mod-pick-tonic">所选段最后落在哪个主音？ <select id="mod-pick-tonic"></select></label></div>
+        <div class="mod-actions" id="mod-references" aria-label="听候选主音"></div>
+      </fieldset>
+      <div class="mod-actions mod-verify"><button id="mod-submit" class="mod-primary" disabled>核对路线与听觉证据</button><button id="mod-structure" disabled>仅核对和弦</button><button id="mod-clear">清空四格</button></div>
+      <p id="mod-progress" class="mod-status" role="status"></p>
+      <section id="mod-feedback" class="mod-feedback" aria-labelledby="mod-feedback-title" hidden><h3 id="mod-feedback-title" tabindex="-1"></h3><ul id="mod-results"></ul></section>
+      <footer>术语与边界：<a href="https://viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/" target="_blank" rel="noopener noreferrer">Open Music Theory · Extended Tonicization and Modulation</a>。本站只练相邻大调中的自然音共同三和弦与一种强终止；不是完整的转调分类或四部写作评估。所有音频为原创合成和弦。</footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>
