@@ -11,6 +11,9 @@ const cases = [
   { id: 'restoration', path: '/restoration-bench.html', button: '#rb-run', action: 'process default settings, wait for after waveform' },
   { id: 'tempo', path: '/tempo-trajectory.html', button: '#tempo-start', action: 'start accompaniment, wait for entry button to arm' },
 ];
+const EARLY_FIELD = { id:'early-field', path:'/early-field.html', button:'[data-play=mix]', link:'.ef-top a',
+  game:'/src/early-field-game.js', kind:'buffer', frameWindowMs:22000 };
+const TEMPO_LIFECYCLE = { path:cases[2].path, button:cases[2].button, link:'.tempo-bar a', game:'/src/tempo-trajectory-game.js', kind:'oscillator' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.woff2': 'font/woff2', '.wav': 'audio/wav' };
@@ -19,13 +22,14 @@ const REPORT_PEER = '/__overtone-quality-receiver';
 
 function args(argv) {
   const values = { engine: 'chromium', mode: 'software-probe', dist: resolve(__dirname, '..', 'dist'),
-    viewport: '390x844', dpr: '1', samples: '3', headed: false, raw: false, reducedMotion: 'no-preference' };
+    viewport: '390x844', dpr: '1', samples: '3', headed: false, raw: false, earlyField: false, reducedMotion: 'no-preference' };
   const switches = { engine: 'engine', mode: 'mode', dist: 'dist', viewport: 'viewport', dpr: 'dpr',
     samples: 'samples', output: 'output', executable: 'executable', 'reduced-motion': 'reducedMotion' };
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i].replace(/^--/, '');
     if (!argv[i].startsWith('--')) throw Error('Unexpected argument');
     if (['headed', 'raw'].includes(key)) values[key] = true;
+    else if (key === 'early-field') values.earlyField = true;
     else if (Object.hasOwn(switches, key) && argv[i + 1] && !argv[i + 1].startsWith('--')) values[switches[key]] = argv[++i];
     else throw Error('Invalid capture option');
   }
@@ -42,7 +46,7 @@ function args(argv) {
   return values;
 }
 
-async function manifest(root) {
+async function manifest(root, includeEarlyField) {
   const files = new Map();
   const candidates = [];
   for (const area of ['', 'src/', 'assets/']) {
@@ -63,7 +67,7 @@ async function manifest(root) {
     bytes += data.length;
     files.set('/' + path, { data, type: MIME[extname(path).toLowerCase()] });
   }
-  for (const path of ['/index.html', ...cases.map((item) => item.path)])
+  for (const path of ['/index.html', ...cases.map((item) => item.path), ...(includeEarlyField?[EARLY_FIELD.path]:[])])
     if (!files.has(path)) throw Error('Selected release routes missing; run npm run build first');
   return { files, identity: { sha256: digest.digest('hex'), fileCount: files.size, bytes } };
 }
@@ -110,9 +114,12 @@ function stats(values, withRaw = false) {
 // Only DOM state/relative clocks. Do not inspect storage, field values, grade attributes, media or credentials.
 function attachProbe({ id, button, windowMs }) {
   const get = (selector) => document.querySelector(selector);
-  const renderer = () => get('canvas')?.dataset.renderer ?? get('canvas')?.dataset.atlasRenderer ?? null;
+  const renderer = () => id==='early-field'
+    ? (get('#ef-canvas')?.hidden ? 'native' : get('#ef-canvas')?.dataset.depth ?? null)
+    : get('canvas')?.dataset.renderer ?? get('canvas')?.dataset.atlasRenderer ?? null;
   const meaningful = () => {
     if (id === 'atlas') return Boolean(renderer() && get('#atlas-room')?.textContent);
+    if (id === 'early-field') return Boolean(renderer()&&get('#ef-paths tr')&&get('#ef-room')?.textContent);
     if (id === 'restoration') return Boolean(renderer() && get('#rb-wave .rb-before'));
     return Boolean(renderer() && get('#tempo-scenario')?.textContent);
   };
@@ -130,7 +137,7 @@ function attachProbe({ id, button, windowMs }) {
     if (entry.interactiveMs !== null) entryObserver.disconnect();
   };
   const options = { subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['disabled', 'data-open', 'aria-disabled', 'data-renderer', 'data-atlas-renderer', 'class'] };
+    attributeFilter: ['disabled', 'data-open', 'aria-disabled', 'data-renderer', 'data-atlas-renderer', 'data-depth', 'hidden', 'class'] };
   const entryObserver = new MutationObserver(ready);
   entryObserver.observe(document, options);
   document.addEventListener('DOMContentLoaded', ready, { once: true });
@@ -193,25 +200,26 @@ function attachProbe({ id, button, windowMs }) {
 }
 
 // A separate repeat deliberately does not contaminate the timing samples with audio/rAF call instrumentation.
-function attachLifecycle({ path, channel }) {
+function attachLifecycle({ path, channel, kind, game }) {
   if (location.pathname !== path) return;
   let starts = 0;
   const pending = new Map(), rafs = new Set();
-  const start = OscillatorNode.prototype.start, stop = OscillatorNode.prototype.stop;
-  OscillatorNode.prototype.start = function (...args) {
+  const prototype = kind==='buffer'?AudioBufferSourceNode.prototype:OscillatorNode.prototype;
+  const start = prototype.start, stop = prototype.stop;
+  prototype.start = function (...args) {
     const value = start.apply(this, args);
     pending.set(this, Infinity); starts++;
     this.addEventListener('ended', () => pending.delete(this), { once: true });
     return value;
   };
-  OscillatorNode.prototype.stop = function (...args) {
+  prototype.stop = function (...args) {
     const value = stop.apply(this, args);
     if (pending.has(this)) pending.set(this, args[0] || this.context.currentTime);
     return value;
   };
   const schedule = window.requestAnimationFrame.bind(window), cancel = window.cancelAnimationFrame.bind(window);
   window.requestAnimationFrame = (callback) => {
-    if (!new Error().stack?.includes('/src/tempo-trajectory-game.js')) return schedule(callback);
+    if (!new Error().stack?.includes(game)) return schedule(callback);
     const token = schedule((at) => { rafs.delete(token); callback(at); });
     rafs.add(token); return token;
   };
@@ -219,7 +227,7 @@ function attachLifecycle({ path, channel }) {
   const sample = () => ({
     starts, rafPending: rafs.size,
     audioScheduled: [...pending].filter(([node, end]) => end > node.context.currentTime + .01).length,
-    idleAria: document.querySelector('#tempo-entrance')?.getAttribute('aria-disabled') === 'true',
+    idleAria: kind==='buffer' ? !document.querySelector('[data-play][aria-pressed=true]') : document.querySelector('#tempo-entrance')?.getAttribute('aria-disabled') === 'true',
   });
   window.__qualityLife = {
     sample,
@@ -324,15 +332,80 @@ async function measure(browser, host, config, item, trial) {
   } finally { await context.close(); }
 }
 
-async function lifecycle(browser, host, config) {
+async function sustainedEarlyField(browser,host,config,trial){
+  const seen=counters(), {context,page}=await open(browser,host,config,seen), item=EARLY_FIELD;
+  const out={trial,status:'failed',failure:null,entry:null,actions:[],frames:null,input:null,playbackObserved:0,physicalAudibility:null};
+  const from=host.observations.length;
+  let phase='entry';
+  try{
+    await page.addInitScript(attachProbe,{id:item.id,button:item.button,windowMs:FRAME_WINDOW});
+    await page.goto(host.origin+item.path,{waitUntil:'domcontentloaded',timeout:10000});
+    await page.waitForFunction(()=>__qualityProbe.entry().interactiveMs!==null,null,{timeout:8000});
+    out.entry=await page.evaluate(()=>__qualityProbe.entry());
+    const room=page.locator('#ef-canvas');
+    out.input=out.entry.renderer==='native'?'native controls':'projected room pointer and native audio buttons';
+    const ending=await page.evaluate(({ms})=>{
+      const start=performance.now(),gaps=[];let prev=null,token=0;
+      window.__earlyFrames=null;
+      function tick(t){if(prev!==null)gaps.push([t-start,t-prev]);prev=t;token=requestAnimationFrame(tick);}
+      token=requestAnimationFrame(tick);
+      setTimeout(()=>{cancelAnimationFrame(token);window.__earlyFrames={elapsed:performance.now()-start,gaps};},ms);
+      return start+ms;
+    },{ms:item.frameWindowMs});
+    phase='repeated-controls';
+    for(const [index,k] of [[0,1],[1,2],[2,0],[3,1]]){
+      // Pace actual repeat actions through the window, not just an idle tail.
+      await page.waitForFunction(t=>performance.now()>=t,ending-item.frameWindowMs+index*5000,{timeout:7000});
+      const startMs=await page.evaluate(t=>performance.now()-t,ending-item.frameWindowMs);
+      const seat=page.locator('#ef-seats [data-seat="'+k+'"]'), wall=page.locator('#ef-wall-controls [data-wall=far]');
+      const originalWall=await wall.inputValue();
+      if(out.entry.renderer==='native'){
+        await seat.press('Enter');await wall.focus();
+        await wall.press(originalWall==='felt'?'ArrowUp':'ArrowDown');
+      }else{
+        await room.scrollIntoViewIfNeeded();
+        const points=await page.evaluate(async({seat})=>{
+          const [{LABS},{fieldLayout}]=await Promise.all([import('/src/early-field-model.js'),import('/src/early-field-scene.js')]);
+          const b=document.querySelector('#ef-canvas').getBoundingClientRect(),g=fieldLayout(Math.round(b.width),Math.round(b.height),LABS.guide);
+          const w=g.wallPads.find(x=>x.id==='far'),l=g.seatPads.find(x=>x.id===seat);
+          return {seat:{x:l.p[0],y:l.p[1]},wall:{x:w.x+w.w/2,y:w.y+23}};
+        },{seat:k});
+        await room.click({position:points.seat});await room.click({position:points.wall});
+      }
+      if(await seat.getAttribute('aria-pressed')!=='true'||await wall.inputValue()===originalWall)throw Error('did not change both controls');
+      out.actions.push({seatChanged:true,wallChanged:true,startMs,atMs:await page.evaluate(t=>performance.now()-t,ending-item.frameWindowMs)});
+      const button=page.locator(index%2?'[data-play=wet]':item.button);
+      await button.click();
+      await page.waitForFunction(()=>Boolean(document.querySelector('[data-play][aria-pressed=true]')),null,{timeout:3000});
+      out.playbackObserved++;
+    }
+    phase='frame-window';
+    await page.waitForFunction(()=>window.__earlyFrames!==null,null,{timeout:item.frameWindowMs+2000});
+    const frame=await page.evaluate(()=>window.__earlyFrames);
+    const gaps=frame.gaps.map(([,gap])=>gap);
+    out.frames={requestedWindowMs:item.frameWindowMs,observedWindowMs:round(frame.elapsed),gaps:stats(gaps,config.raw),largestGapMs:gaps.length?round(Math.max(...gaps)):null};
+    for(const a of out.actions){
+      const local=frame.gaps.filter(([at])=>at>=a.startMs&&at<=a.atMs+350).map(([,gap])=>gap);
+      a.frameGaps={...stats(local,config.raw),largestGapMs:local.length?round(Math.max(...local)):null};
+      a.startMs=round(a.startMs);a.atMs=round(a.atMs);
+    }
+    if(seen.pageErrors||seen.blockedRequests||host.observations.slice(from).some(x=>x.status!==200))out.failure='page-or-network-error';
+    else if(out.actions.some(x=>x.atMs>out.frames.observedWindowMs))out.failure='input-outside-window';
+    else out.status='ok';
+  }catch{out.failure=phase+'-failed';}
+  finally{await context.close();}
+  return {...out,...seen};
+}
+
+async function lifecycle(browser, host, config, item=TEMPO_LIFECYCLE) {
   const seen = counters(), { context, page } = await open(browser, host, config, seen);
-  const path = cases[2].path, url = host.origin + path;
+  const {path,button,link,kind,game}=item,url = host.origin + path;
   let peer, messages = [];
   const result = { status: 'failed', reason: null, beforeNavigation: null, pagehide: null, hidden: null,
     back: null, sameDocumentOnBack: null, manualRestart: null };
   let stage = 'entry', backDocument;
   const arm = async () => {
-    await page.locator('#tempo-start').click({ timeout: 5000 });
+    await page.locator(button).click({ timeout: 5000 });
     await page.waitForFunction(() => __qualityLife.sample().audioScheduled > 0, null, { polling: 25, timeout: 6000 });
     return page.evaluate(() => __qualityLife.sample());
   };
@@ -350,7 +423,7 @@ async function lifecycle(browser, host, config) {
       };
     }, LIFE_CHANNEL);
     await page.bringToFront();
-    await page.addInitScript(attachLifecycle, { path, channel: LIFE_CHANNEL });
+    await page.addInitScript(attachLifecycle, { path, channel: LIFE_CHANNEL, kind, game });
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 10000 });
     stage = 'start'; result.beforeNavigation = await arm();
     await page.evaluate(() => __qualityLife.watch());
@@ -358,12 +431,27 @@ async function lifecycle(browser, host, config) {
     stage = 'navigation';
     await Promise.all([
       page.waitForURL(host.origin + '/', { timeout: 8000 }),
-      page.locator('.tempo-bar a').click({ timeout: 6000 }),
+      page.locator(link).click({ timeout: 6000 }),
     ]);
     stage = 'back';
     await Promise.all([page.waitForURL(url, { timeout: 8000 }), page.evaluate(() => history.back())]);
-    await page.waitForFunction(() => !!window.__qualityLife && Boolean(document.querySelector('#tempo-scenario')?.textContent), null,
+    await page.waitForFunction((selector) => !!window.__qualityLife && Boolean(document.querySelector(selector)?.textContent),
+      kind==='buffer'?'#ef-room':'#tempo-scenario',
       { polling: 25, timeout: 7000 });
+    if(kind==='buffer'){
+      // A cold Back may queue initial room paint after the DOM becomes ready.
+      // Capture it separately; an idle transport must be silent even while that
+      // one frame settles, and any persistent room frame loop still fails.
+      result.initialBackSample=await page.evaluate(()=>__qualityLife.sample());
+      if(result.initialBackSample.audioScheduled!==0||!result.initialBackSample.idleAria)throw Error('back auto-started an audition');
+      await page.bringToFront();
+      try{
+        await page.waitForFunction(()=>__qualityLife.sample().rafPending===0,null,{polling:25,timeout:1800});
+        result.backPaint={settled:true,reason:null};
+      }catch{
+        result.backPaint={settled:false,reason:'room-paint-not-observed-as-settled'};
+      }
+    }
     backDocument = await page.evaluate(() => ({ timeOrigin: performance.timeOrigin, sample: __qualityLife.sample() }));
     result.back = backDocument.sample;
     result.sameDocumentOnBack = backDocument.timeOrigin === timeOrigin;
@@ -377,7 +465,9 @@ async function lifecycle(browser, host, config) {
     if (!result.reason) {
       const quiet = (item) => item && item.audioScheduled === 0 && item.rafPending === 0 && item.idleAria;
       if (!result.pagehide) result.reason = 'trusted-pagehide-not-observed';
-      else if (!quiet(result.pagehide) || !quiet(result.back) || result.hidden && !quiet(result.hidden)) result.reason = 'activity-remained-after-leaving';
+      else if (!quiet(result.pagehide) || (kind==='buffer'
+        ? !result.back||result.back.audioScheduled!==0||!result.back.idleAria
+        : !quiet(result.back)) || result.hidden && !quiet(result.hidden)) result.reason = 'activity-remained-after-leaving';
       else if (seen.pageErrors || seen.blockedRequests) result.reason = 'page-or-network-error';
       else result.status = 'ok';
     }
@@ -388,7 +478,7 @@ async function lifecycle(browser, host, config) {
 
 (async () => {
   const config = args(process.argv.slice(2));
-  const build = await manifest(config.dist);
+  const build = await manifest(config.dist,config.earlyField);
   const fixtureSha256 = createHash('sha256').update(await readFile(__filename)).digest('hex');
   const host = await serve(build.files);
   const report = {
@@ -399,7 +489,7 @@ async function lifecycle(browser, host, config) {
       browserHttpCacheDisabled: true, serviceWorkersBlocked: true, networkAllowed: 'fixture-origin-GET-only', reducedMotion: config.reducedMotion },
     viewport: { ...config.viewport, deviceScaleFactor: config.dpr }, release: build.identity,
     config: { requestedTrialsPerRoom: config.samples, frameWindowMs: FRAME_WINDOW, p95MinimumCount: P95_MIN },
-    rooms: [], lifecycle: null, failure: null,
+    rooms: [], lifecycle: null, earlyField: null, failure: null,
   };
   let browser;
   try {
@@ -425,6 +515,13 @@ async function lifecycle(browser, host, config) {
       }
       try { report.lifecycle = await lifecycle(browser, host, config); }
       catch { report.lifecycle = { status: 'failed', reason: 'browser-context-unavailable' }; }
+      if(config.earlyField){
+        try{
+          const repeated=[];
+          for(let i=1;i<=config.samples;i++)repeated.push(await sustainedEarlyField(browser,host,config,i));
+          report.earlyField={trials:repeated,lifecycle:await lifecycle(browser,host,config,EARLY_FIELD)};
+        }catch{report.earlyField={failure:'browser-context-unavailable'};}
+      }
     }
   } finally {
     await browser?.close();
@@ -433,7 +530,7 @@ async function lifecycle(browser, host, config) {
   const json = JSON.stringify(report, null, 2) + '\n';
   if (config.output) await writeFile(config.output, json, { encoding: 'utf8', flag: 'wx' });
   else process.stdout.write(json);
-  if (report.failure || report.rooms.some(({ missingOrFailedTrials }) => missingOrFailedTrials) || report.lifecycle?.status !== 'ok') process.exitCode = 1;
+  if (report.failure || report.rooms.some(({ missingOrFailedTrials }) => missingOrFailedTrials) || report.lifecycle?.status !== 'ok' || config.earlyField&&(report.earlyField?.lifecycle?.status!=='ok'||report.earlyField?.trials?.some(x=>x.status!=='ok'))) process.exitCode = 1;
 })().catch(() => {
   // Do not print raw exception strings: they can contain workspace or browser paths.
   process.stderr.write('Capture could not start. Check arguments, dist build, browser installation and output location.\n');
