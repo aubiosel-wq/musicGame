@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#223438"><title>音源权利交接库 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/rights-archive.css"><script type="module" src="/src/rights-archive-game.js"></script>
+</head>
+<body class="ra">
+<a href="#ra-fields" class="ra-skip">跳过 3D 档案台</a>
+<header><a href="/learning-atlas.html">← 学院图谱</a><span>OVERTONE · RECORDING PROVENANCE</span></header>
+<main>
+<section class="ra-intro"><p class="ra-mark">OPEN RECORDING · 版权档案室</p><h1>音源权利交接库</h1>
+<p>在四格档案台分别挂接出处、演者、录音许可和交接动作。只判断这份录音，不把曲谱、封面或作曲家的年代当成同一许可。</p></section>
+<div class="ra-layout">
+<section class="ra-panel" aria-labelledby="ra-title">
+<h2 id="ra-title"></h2><p id="ra-label"></p>
+<canvas id="ra-canvas" aria-hidden="true"></canvas>
+<p id="ra-fallback" hidden>无法绘制 3D 台架，仍可在四格档案表中完成全部步骤。</p>
+</section>
+<section class="ra-panel" aria-labelledby="ra-evidence-title">
+<h2 id="ra-evidence-title">扫描证据页</h2>
+<p>来源链接可查原始创作者声明。此外的概览和许可说明不自动成为录音文件的权利凭据。</p>
+<ul id="ra-sources"></ul>
+<p class="ra-note"><a href="https://creativecommons.org/reusing-cc-licensed-content/">Creative Commons：再使用材料的出处记录</a>。本练习不下载、上传或播放第三方录音，也不代做法律认定。</p>
+</section>
+</div>
+<section id="ra-fields" class="ra-panel" aria-labelledby="ra-fields-title">
+<h2 id="ra-fields-title">交接货架</h2><div id="ra-inputs"></div>
+<div class="ra-actions">
+<button id="ra-submit" type="button">审计档案</button><button id="ra-transfer" type="button" disabled>打开独立迁移单</button>
+<button id="ra-download" type="button" disabled>导出课堂记录 JSON</button>
+</div>
+<p id="ra-verdict" role="status" aria-live="polite"></p>
+<ol id="ra-diagnosis"></ol>
+</section>
+</main>
+</body></html>

@@ -2151,11 +2151,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "给授权材料制作可复核的出处、演者与再使用许可记录。",
-      "mechanism": "把来源标识、版本和许可绑定到公开前检查单。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "用 3D 文件架选择证据并挂接录音权利记录，以艺人声明核对 CC0 和迁移单的 CC BY-SA。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "rights-archive",
+        "entry": "rights-archive.html"
+      },
       "evidence": {
-        "criterion": "虚构档案来源关联不代表真实公开授权审核。",
+        "criterion": "针对两份真实录音核对对象级来源、演者、录音许可与再使用动作，并导出可复核记录；不重托管音频或认定法律结论。",
+        "unit": {
+          "file": "test/rights-archive.test.js",
+          "testName": "a valid audit identifies the exact sound recording evidence, performer, license, and reuse action"
+        },
+        "browser": {
+          "file": "qa/rights-archive.cjs",
+          "probe": "heldOutShareAlikeLicenseExport:downloaded.license.url"
+        },
         "external": null
       }
     }

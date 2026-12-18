@@ -204,6 +204,10 @@ Choose **试音观测室**. Operate a digital fader, then compare two independen
 
 Choose **动机展开工坊**. Develop a four-note motif across six measures, with a sequence, fragment, cross-bar augmentation, and linked ending in a fresh meter and key.
 
+## 3D Rights Archive
+
+Choose **音源权利交接库**. Build an auditable recording-only source record in a 3D document cabinet. Verify an artist's CC0 release, then assemble and export a fresh ShareAlike handoff.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

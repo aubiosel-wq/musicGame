@@ -1,0 +1,16 @@
+.ra{margin:0;padding:clamp(12px,2.5vw,36px);color:#f4ecda;color-scheme:dark;background:radial-gradient(ellipse at top,#324a4a,#171f24 65%);min-height:100svh}
+.ra [hidden]{display:none!important}.ra :focus-visible{outline:2px solid #f5d995;outline-offset:3px}
+.ra-skip{position:absolute;top:0;left:0;translate:0 -110%;padding:10px;background:#263e40;z-index:2}.ra-skip:focus{translate:0}
+.ra main,.ra header{width:min(100%,1240px);margin-inline:auto}.ra header{padding:8px 12px;border:1px solid #607e7a;border-radius:9px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.ra a{color:#c4ead6;text-underline-offset:.2em;text-decoration:underline}.ra header span,.ra-mark{color:#efcb91;font:700 .77rem/1.55 var(--mono,monospace);letter-spacing:.12em}
+.ra-intro{margin-block:20px 14px}.ra-intro h1{font-size:clamp(28px,5vw,51px);line-height:1.13;margin-block:4px 8px}
+.ra p{line-height:1.52;color:#dce2d7}.ra .ra-mark{color:#efcb91}
+.ra-layout{display:grid;gap:10px}.ra-panel{min-width:0;overflow-wrap:anywhere;padding:clamp(9px,1.8vw,17px);border:1px solid #6d8581;border-radius:12px;display:grid;align-content:start;gap:8px;background:linear-gradient(150deg,#314543,#263438)}
+.ra-panel h2{font-size:clamp(17px,2vw,23px)}.ra canvas{display:block;width:100%;min-width:0;height:auto;aspect-ratio:2.05;min-height:154px;touch-action:manipulation;background:#213232;border-radius:7px}
+.ra canvas[data-ra-renderer=unavailable]{display:none}.ra ul,.ra ol{padding-inline-start:1.4em}.ra li{margin-block:4px}
+.ra li a{display:inline-flex;align-items:center;min-height:44px}.ra small,.ra .ra-note{font-size:.84rem;color:#d1dcdb}
+#ra-fields{margin-top:10px}#ra-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+#ra-inputs label{display:grid;min-width:0;gap:5px}.ra select,.ra button{min-height:44px;max-width:100%;min-width:0;border:1px solid #9caba0;border-radius:7px;background:#233a3c;color:#f4ecda;padding:5px 7px;font:inherit}
+.ra button:not(:disabled){cursor:pointer}.ra button:disabled{opacity:.64}.ra button:first-child:not(:disabled){background:#e3c589;color:#2a2c26}
+.ra-actions{display:flex;gap:7px;flex-wrap:wrap}.ra [data-state=pass]{color:#c4ead6}.ra [data-state=retry]{color:#f6d3aa}
+@media(min-width:850px){.ra-layout{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}}
