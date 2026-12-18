@@ -589,16 +589,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "凭听觉识别三和弦的调式或品质。",
-      "mechanism": "从未知和弦回声标出品质，不用视觉形状。",
-      "status": "practice",
+      "mechanism": "拖动三维声部、分声试听后做十二题盲听；整组锁定前不显示答案。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#ear",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "resonance-forge",
+        "entry": "resonance-forge.html"
       },
       "evidence": {
-        "criterion": "既有和弦类别活动；缺本 scope 的独立双路径验收。",
-        "sourceFile": "src/ear.js",
+        "criterion": "凭声音区分大小、减、增三和弦；按选定低音、转位和音色平衡题组，不推断唯一增三根音。",
+        "unit": {
+          "file": "test/resonance-forge.test.js",
+          "testName": "answer sheet scores independently by quality and refuses an incomplete or sparse deck"
+        },
+        "browser": {
+          "file": "qa/resonance-forge.cjs",
+          "probe": "balancedBlindTriadsInWebAudio"
+        },
         "external": null
       }
     },

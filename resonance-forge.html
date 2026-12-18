@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#414458"><meta name="description" content="用三维共鸣柱打造大、小、减、增三和弦，再凭听觉辨认未见音高的转位和弦。">
+<title>共鸣锻造坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/resonance-forge.css">
+<script type="module" src="./src/resonance-forge-game.js"></script>
+</head>
+<body class="rf-page"><a class="rf-skip" href="#rf-main">跳到共鸣室</a>
+<header class="rf-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>听觉训练 / TRIAD QUALITY <b>60</b></span></header>
+<main class="rf-main" id="rf-main">
+<header class="rf-intro"><p class="rf-kicker">RESONANCE FORGE / BUILD &amp; IDENTIFY</p><h1>共鸣锻造坊</h1><p>移动两个可调声部，听三和弦如何从大变小，再从小变减或从大变增。随后合上共鸣箱，在不同音域、排列和音色中只用听觉辨认品质。</p></header>
+<section class="rf-case" aria-label="选择训练或听辨">
+ <div class="rf-tools" role="group" aria-label="模式"><button id="rf-train" type="button" aria-pressed="true">01 · 造和弦 / 引导</button><button id="rf-test" type="button" aria-pressed="false">02 · 闭箱 / 迁移</button></div>
+ <div><p id="rf-code" class="rf-kicker"></p><h2 id="rf-title"></h2><p id="rf-brief"></p></div>
+</section>
+<div class="rf-layout">
+<section class="rf-stage" aria-labelledby="rf-stage-title">
+ <div class="rf-bar"><h2 id="rf-stage-title">三维共鸣台 / RESONANCE DECK</h2><span id="rf-stage-info"></span></div>
+ <canvas id="rf-canvas" aria-hidden="true"></canvas><p id="rf-fallback" class="rf-note" hidden>绘图不可用。所有调音、试听和作答都可用原生选项与按钮完成。</p>
+ <div id="rf-train-controls" class="rf-tools rf-transport" role="group" aria-label="引导试听">
+  <button id="rf-ref" type="button">听 A · 引导目标</button><button id="rf-built" type="button" class="rf-primary">听 B · 当前和弦</button><button id="rf-single" type="button">单听选定声部</button><button id="rf-arpegg" type="button">逐个听 B 的音</button>
+ </div>
+ <div id="rf-test-controls" class="rf-tools rf-transport" role="group" aria-label="盲听">
+  <button id="rf-blind-play" type="button" class="rf-primary">听这题的和弦</button>
+ </div>
+ <div class="rf-tools rf-transport"><button id="rf-stop" type="button">停止试听</button></div>
+ <p id="rf-audio" class="rf-note rf-live" role="status"></p>
+ <p id="rf-stage-note" class="rf-note rf-legend"></p>
+</section>
+<section id="rf-construction" class="rf-console" aria-labelledby="rf-build-title">
+ <p class="rf-kicker">VOICING / 调音工位</p><h2 id="rf-build-title">移动可调声部</h2>
+ <label for="rf-goal">训练目标 <select id="rf-goal"></select></label>
+ <label for="rf-root">锚音 <select id="rf-root"></select></label>
+ <label for="rf-middle">声部二（从锚音计半音）<select id="rf-middle"></select></label>
+ <label for="rf-high">声部三（从锚音计半音）<select id="rf-high"></select></label>
+ <label for="rf-solo">单听声部 <select id="rf-solo"><option value="0">锚音</option><option value="1">声部二</option><option value="2">声部三</option></select></label>
+ <p class="rf-note" id="rf-builder-info"></p>
+ <div class="rf-tools rf-actions"><button id="rf-check-build" type="button" class="rf-primary">核对我造的和弦</button></div>
+ <p id="rf-build-status" class="rf-note rf-live" role="status"></p>
+</section>
+<section id="rf-auditory" class="rf-console" aria-labelledby="rf-answer-title" hidden>
+ <p class="rf-kicker">BLIND REPORT / 品质听辨</p><h2 id="rf-answer-title">只填和弦品质</h2>
+ <p class="rf-note" id="rf-position"></p>
+ <div id="rf-qualities" class="rf-qualities" role="group" aria-label="选择三和弦品质"></div>
+ <p class="rf-note">只根据同响的三个音判断。无需猜根音、记谱拼写或转位。每题锁定首答，整组完成后才揭晓。</p>
+ <p id="rf-test-status" class="rf-note rf-live" role="status"></p>
+</section>
+</div>
+<section id="rf-review" class="rf-paper rf-review" aria-labelledby="rf-review-title" hidden>
+ <h2 id="rf-review-title">整组回执与 A/B 复盘</h2><p id="rf-result"></p><ul id="rf-subtotals"></ul>
+ <label for="rf-review-trial">选择已锁定的题目 <select id="rf-review-trial"></select></label>
+ <p class="rf-note" id="rf-explain"></p>
+ <div class="rf-tools" role="group" aria-label="复盘试听"><button id="rf-review-a" type="button">听 A · 原题和弦</button><button id="rf-review-b" type="button">听 B · 三度叠置对照</button><button id="rf-review-stop" type="button">停止复盘试听</button><button id="rf-new" type="button">开启另一组练习</button></div>
+</section>
+<details class="rf-paper rf-notes"><summary>音组、转位与本关的证据范围</summary>
+ <p>本关用十二平均律的三音组练品质。转位或把某音放到另一个八度，不改变音级集合。增三和弦的三个音级等间距，相隔四个半音；孤立试听并不能从它唯一推出理论根音或拼写。本关不为根音命名、声部功能、审美或真实演奏评分。</p>
+ <p>迁移不显示音高、频率、转位、音色或播放进度。整组平衡了四种品质，同一批条件里各品质共享低音位置、音色与八度安排。合成音只在试听时发声，不使用或请求麦克风。</p>
+ <p>阅读：University of Puget Sound，<a href="https://musictheory.pugetsound.edu/mt21c/SummaryOfTriadConstruction.html">三和弦构成</a>与 <a href="https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html">转位</a>。</p>
+</details>
+</main><noscript><p>需要 JavaScript 合成音频并记录听辨首答。</p></noscript>
+</body></html>

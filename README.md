@@ -238,6 +238,10 @@ Choose **旋律轮廓中继站**. Reconstruct melodic direction through a 3D cab
 
 Choose **共用和弦写作台**. Harmonize a new bass line by composing with a true shared chord and a confirming cadence in the target key.
 
+## 3D Resonance Forge
+
+Choose **共鸣锻造坊**. Tune and listen to individual voices, then identify qualities in twelve blinded, balanced triads.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
