@@ -39,11 +39,13 @@ export function evaluateResponse(piece,notes){
   const last=dominant.at(-1);
   const [a,b]=motif(piece);
   const rhythm=dominant.length>=3&&dominant[1].at-dominant[0].at===a&&dominant[2].at-dominant[1].at===b;
-  const onTime=!!last&&!!landing&&last.at>=14&&last.at+last.length===16&&landing.at===16;
+  const motifEntry=dominant[0]?.at===FROM;
+  const cadenceOnTime=!!last&&!!landing&&last.at>=14&&last.at+last.length===16&&landing.at===16;
+  const onTime=motifEntry&&cadenceOnTime;
   const t=pc(piece.tonic);
   const resolve=last&&landing ? (pc(last.pitch-t)===11&&landing.pitch-last.pitch===1?'leading':
     pc(last.pitch-t)===5&&landing.pitch-last.pitch===-1?'seventh':'') : '';
-  return {rhythm,onTime,resolve,passed:rhythm&&onTime&&!!resolve,last,landing};
+  return {rhythm,onTime,motifEntry,cadenceOnTime,resolve,passed:rhythm&&onTime&&!!resolve,last,landing};
 }
 export function exampleResponse(piece,way='leading'){
   const [a,b]=motif(piece),ideal=piece.tonic>=72?piece.tonic-12:piece.tonic;

@@ -45,8 +45,8 @@ function render(){
   const [a,b]=motif(piece);
   $('task').textContent=piece.key+' · 问答练习';
   $('chords').textContent=piece.chords.join(' → ')+' · ii7 → V7 → Imaj7';
-  $('motif').textContent=coached()?'指导：问句前两个起音间隔为 '+a+'、'+b+' 个八分格。金色条只是一种写法。':
-    '请从问句听出前两个起音间隔。新调关卡不展示一条固定的回应。';
+  $('motif').textContent=coached()?'指导：在回应第 1 小节第 1 拍入场；问句前两个起音间隔为 '+a+'、'+b+' 个八分格。金色条只是一种写法。':
+    '本轮指定在回应第 1 小节第 1 拍入场。请从问句听出前两个起音间隔；不展示固定回应。';
   $('coach').setAttribute('aria-pressed',String(coached()));$('transfer').setAttribute('aria-pressed',String(!coached()));
   $('transfer').disabled=!passedGuide||(coached()&&next()<0);
   $('next').hidden=!closed||next()<0;
@@ -112,7 +112,8 @@ function review(){
   $('result-title').textContent=grade.passed?'回应满足练习条件':'按三项练习条件核对';
   $('result').replaceChildren(...[
     [grade.rhythm,'动机节奏：问句前两段间隔为 '+a+'、'+b+' 个八分格。'],
-    [grade.onTime,'跨小节：属段末音应在最后一拍开始并贴住小节线，主段首音要踩第 1 拍。'],
+    [grade.onTime,'入场：'+(grade.motifEntry?'起始动机在回应第 1 拍。':'起始动机没有踩回应第 1 拍。')+
+      (grade.cadenceOnTime?' 属段贴小节线进入主段。':' 属段末音应贴住小节线，主段首音要踩第 1 拍。')],
     [!!grade.resolve,'导向音：'+(grade.resolve==='leading'?'属三音向上半音解决到主音。':grade.resolve==='seventh'?
       '属七音向下半音解决到主和弦三音。':'尝试用属三音上行半音，或属七音下行半音。')],
   ].map(([ok,text])=>{const li=document.createElement('li');li.dataset.pass=String(ok);li.textContent=(ok?'通过 · ':'再听 · ')+text;return li;}));

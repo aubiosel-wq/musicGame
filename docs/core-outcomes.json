@@ -1711,14 +1711,14 @@
         "entry": "improv-session.html"
       },
       "evidence": {
-        "criterion": "自动验证入口，不声称自然爵士时感。",
+        "criterion": "指定首动机在回应首拍进入，格上偏移即使保持相对节奏和终止仍不合格；不评自然爵士时感。",
         "unit": {
           "file": "test/improv-session.test.js",
-          "testName": "rubric isolates changed motif, late entry and incorrect harmonic resolution"
+          "testName": "shifted whole motif keeps internal intervals and cadence but fails the specified downbeat entrance"
         },
         "browser": {
           "file": "qa/improv-session.cjs",
-          "probe": "guideSeventhAndTransferLeadingPaths"
+          "probe": "shiftedMotifEntranceRejected:true"
         },
         "external": null
       }

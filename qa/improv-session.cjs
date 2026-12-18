@@ -111,6 +111,13 @@ function project(w,h,a){
     assert.ok(await p.locator('#improv-put').isDisabled());
     await p.locator('#improv-next').tap();
     assert.match(await p.locator('#improv-task').textContent(),/E♭ 大调/);
+    const shifted=M.exampleResponse(M.TRANSFERS[1]).map((n,i)=>i<3?{...n,at:n.at+1}:n);
+    await write(shifted);
+    await p.locator('#improv-call').tap();
+    await p.getByText('播放完成。',{exact:true}).waitFor({timeout:12000});
+    await p.locator('#improv-submit').tap();
+    assert.match(await p.locator('#improv-result').innerText(),/起始动机没有踩回应第 1 拍/);
+    assert.deepEqual(await p.locator('#improv-result li').evaluateAll(rows=>rows.map(x=>x.dataset.pass)),['true','false','true']);
     await p.setViewportSize({width:320,height:750});
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1));
     assert.deepEqual(errors,[]);
@@ -119,7 +126,7 @@ function project(w,h,a){
     await fallback.goto(origin+'/improv-session.html');
     assert.ok(await fallback.locator('#improv-fallback').isVisible());
     assert.ok(await fallback.locator('#improv-put').isEnabled());
-    console.log(JSON.stringify({registeredEntry:!direct,canvasTouchAndKeyboard:true,guideSeventhAndTransferLeadingPaths:true,
+    console.log(JSON.stringify({registeredEntry:!direct,canvasTouchAndKeyboard:true,guideSeventhAndTransferLeadingPaths:true,shiftedMotifEntranceRejected:true,
       evenEighthBacking:true,realCallAndSoloSchedule:true,abHasWrittenResponse:true,mobile320NoOverflow:true,fallback:true,pageErrors:errors}));
   }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

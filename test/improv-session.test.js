@@ -63,3 +63,12 @@ test('backing is plain even eighths and soloplay is the actual written response'
   assert.equal(backing.duration,call.duration);
   assert.equal(call.duration,join.duration);
 });
+
+test('shifted whole motif keeps internal intervals and cadence but fails the specified downbeat entrance',()=>{
+  for(const piece of [COACH,...TRANSFERS]){
+    const honest=exampleResponse(piece),shifted=honest.map((n,i)=>i<3?{...n,at:n.at+1}:n);
+    const result=evaluateResponse(piece,shifted);
+    assert.equal(result.rhythm,true);assert.equal(result.cadenceOnTime,true);assert.equal(result.motifEntry,false);
+    assert.equal(result.onTime,false);assert.equal(result.passed,false);
+  }
+});
