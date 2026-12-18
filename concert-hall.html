@@ -18,7 +18,7 @@
   <section class="hall-intro" aria-labelledby="hall-title">
     <p class="hall-kicker">排练厅 01 · RHYTHM &amp; CONDUCTING</p>
     <h1 id="hall-title">合奏排练厅</h1>
-    <p>先听两个声部如何共用一个周期，再站上指挥台，用预备拍带领乐团进入七拍子。</p>
+    <p>先听两组乐手如何共用一个周期，再上台敲出两个声部，或用预备拍指挥七拍子。</p>
   </section>
   <div class="hall-layout">
     <section class="hall-stage" aria-label="排练舞台">
@@ -30,9 +30,11 @@
     </section>
     <section class="hall-console" aria-labelledby="hall-exercise-title">
       <nav class="hall-toolbar" aria-label="排练步骤">
-        <button type="button" class="hall-button" data-mode="listen" aria-pressed="true">01 复节奏</button>
-        <button type="button" class="hall-button" data-mode="guided" aria-pressed="false">02 指挥</button>
-        <button type="button" class="hall-button" data-mode="transfer" aria-pressed="false" disabled>03 迁移测验</button>
+        <button type="button" class="hall-button" data-mode="listen" aria-pressed="true">01 听复节奏</button>
+        <button type="button" class="hall-button" data-mode="poly-guided" aria-pressed="false">02 打复节奏</button>
+        <button type="button" class="hall-button" data-mode="poly-transfer" aria-pressed="false" disabled>03 复节奏迁移</button>
+        <button type="button" class="hall-button" data-mode="guided" aria-pressed="false">04 指挥</button>
+        <button type="button" class="hall-button" data-mode="transfer" aria-pressed="false" disabled>05 指挥迁移</button>
       </nav>
       <h2 id="hall-exercise-title">三对二：一同起步，不同分组</h2>
       <p id="hall-instructions">木音把六个等时脉冲分成三份，金属音分成两份。先独听，再合听，找出两个声部重新相遇的位置。</p>
@@ -45,6 +47,24 @@
         <button type="button" class="hall-button hall-primary" id="hall-start">开始指挥</button>
         <button type="button" class="hall-button" id="hall-tap" disabled aria-keyshortcuts="Space">击拍 <kbd>空格</kbd></button>
       </div>
+      <section id="hall-poly-controls" aria-label="复节奏演奏" hidden>
+        <div class="hall-controls">
+          <button type="button" class="hall-button hall-primary" id="hall-poly-start">开始演奏</button>
+          <label id="hall-poly-focus-label" for="hall-poly-focus">练习声部
+            <select id="hall-poly-focus">
+              <option value="both">A + B 双声部</option>
+              <option value="a">只练 A</option>
+              <option value="b">只练 B</option>
+            </select>
+          </label>
+        </div>
+        <div class="hall-poly-pads" aria-describedby="hall-poly-note">
+          <button type="button" class="hall-button hall-poly-pad" data-pad="a" disabled aria-keyshortcuts="F"><span>A · 木音</span><kbd>F</kbd></button>
+          <button type="button" class="hall-button hall-poly-pad" data-pad="b" disabled aria-keyshortcuts="J"><span>B · 金属音</span><kbd>J</kbd></button>
+          <button type="button" class="hall-button hall-poly-pad" data-pad="both" disabled aria-keyshortcuts="Space"><span>A + B · 同击</span><kbd>空格</kbd></button>
+        </div>
+        <p id="hall-poly-note" class="hall-note">可按 F / J 或点两块打击垫；两个声部相遇时，也可用空格或「同击」按钮。先听两个示范周期，再演奏两个周期。</p>
+      </section>
       <div class="hall-controls hall-audio-settings">
         <label><input type="checkbox" id="hall-mute"> 排练厅静音</label>
       </div>

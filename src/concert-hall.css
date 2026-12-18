@@ -268,3 +268,48 @@ body.hall-page { width: 100%; max-width: none; }
   #hall-listen-controls .hall-primary { grid-column: 1 / -1; }
   #hall-listen-controls label { padding-inline: 2px; }
 }
+
+/* The two physical sections remain distinct even without color or motion. */
+#hall-poly-controls:not([hidden]) { display: grid; gap: .65rem; }
+#hall-poly-focus {
+  max-width: 100%;
+  color-scheme: dark;
+  background: #2b2533;
+  color: #f8ecdf;
+  border: 1px solid #746376;
+  border-radius: 6px;
+  font: inherit;
+  padding: .38rem;
+}
+#hall-poly-focus-label[hidden] { display: none; }
+.hall-poly-pads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .48rem;
+}
+.hall-poly-pads .hall-poly-pad {
+  min-height: 50px;
+  width: 100%;
+  justify-content: space-between;
+  gap: .25rem;
+  font-size: .87rem;
+  box-shadow: inset 0 -2px var(--pad-accent);
+  touch-action: manipulation;
+  white-space: normal;
+}
+.hall-poly-pad[data-pad="a"] { --pad-accent: var(--hall-a); }
+.hall-poly-pad[data-pad="b"] { --pad-accent: var(--hall-b); }
+.hall-poly-pad[data-pad="both"] {
+  grid-column: 1 / -1;
+  --pad-accent: #efbe9b;
+}
+.hall-poly-pad[data-state="active"] {
+  color: #1c1923;
+  background: var(--pad-accent);
+  border-color: var(--pad-accent);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.hall-poly-pad[data-state="active"] kbd { color: inherit; }
+@media (forced-colors: active) {
+  .hall-poly-pad[data-state="active"] { outline: 3px solid Highlight; outline-offset: -5px; }
+}

@@ -24,7 +24,9 @@ From the sidebar, choose **3D 合奏排练厅**, or open [Concert Hall](http://1
 2. **7/8 conducting:** after a count-in, tap or press Space at each group start. Feedback shows early, late, missed and extra taps.
 3. **Transfer check:** a successful rehearsal unlocks a new tempo and grouping. Retries rotate through six grouping/tempo variants. The count-in demonstrates each pattern; the assessed bars give a steady pulse without marking the correct grouping.
 
-The hall uses perspective-projected 3D geometry and browser-native audio, with keyboard/touch controls, a hall mute that inherits the academy setting on entry, and reduced-motion support. This is a playable pilot, not a claim of professional performance assessment or of completion across the degree. The [undergraduate roadmap](docs/undergraduate-roadmap.md) defines coverage, practice, transfer, and human review evidence.
+4. **3:2 performance and transfer:** rehearse one voice or perform both, then play a new tempo and entrance without highlighted answers. F and J play separate parts, Space plays a synchronized pair, and the touch pads offer the same inputs. Scores distinguish each voice and the alignment of shared pulses.
+
+The hall uses perspective-projected 3D geometry and browser-native audio, with keyboard/touch controls, a hall mute that inherits the academy setting on entry, and reduced-motion support. This is a playable pilot, not a claim of professional performance assessment or of completion across the degree. The [undergraduate roadmap](docs/undergraduate-roadmap.md) defines the scope; the [milestone ledger](docs/milestone-ledger.md) separates shipped evidence from remaining work.
 
 ## Campaign
 

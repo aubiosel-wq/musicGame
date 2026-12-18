@@ -3,6 +3,7 @@ import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FIELD_STUDY_FILES } from './src/field-studies.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const portFlag = process.argv.indexOf('--port');
@@ -25,7 +26,7 @@ createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
-    const isAppFile = ['index.html', 'styles.css', 'concert-hall.html'].includes(file) ||
+    const isAppFile = ['index.html', 'styles.css', ...FIELD_STUDY_FILES].includes(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(404).end();

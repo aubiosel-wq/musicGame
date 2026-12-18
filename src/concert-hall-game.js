@@ -1,4 +1,5 @@
 import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visibleBeat } from './concert-hall-model.js';
+import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,8 +9,13 @@ const el = {
   listen: $('hall-listen'), start: $('hall-start'), tap: $('hall-tap'), voiceA: $('hall-voice-a'),
   voiceB: $('hall-voice-b'), feedback: $('hall-feedback'), resultsTitle: $('hall-results-title'),
   summary: $('hall-summary'), results: $('hall-results'), mute: $('hall-mute'),
+  polyControls: $('hall-poly-controls'), polyStart: $('hall-poly-start'),
+  polyFocus: $('hall-poly-focus'), polyFocusLabel: $('hall-poly-focus-label'),
 };
 const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+const polyPads = Array.from(document.querySelectorAll('[data-pad]'));
+const polyMode = (value) => value === 'poly-guided' || value === 'poly-transfer';
+const testMode = (value) => value === 'transfer' || value === 'poly-transfer';
 const canvas = document.querySelector('.hall-canvas');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let scene;
@@ -22,12 +28,17 @@ try {
 const copy = {
   listen: ['三对二：一同起步，不同分组',
     '木音把六个等时脉冲分成三份，金属音分成两份。先独听，再合听，找出两个声部重新相遇的位置。'],
+  'poly-guided': ['双声部排练：三对二',
+    '跟木音敲 A（每两格一次），跟金属音敲 B（每三格一次）。可以先练一个声部，再用双声部演奏解锁迁移。'],
+  'poly-transfer': ['复节奏迁移：提示撤除',
+    '速度和两个声部进入的时刻都可能改变。先听完整示范，再按记住的周期演奏。演奏时只留等距节拍，舞台只回应你的击打。'],
   guided: ['指挥练习：7/8 · 2 + 2 + 3',
     '先听一个预备小节。随后两小节，在每个分组的第一格击拍：第 1、3、5 格。也可以按空格。'],
   transfer: ['迁移测验：听见新分组',
     '速度和分组都变了。预备小节会演示新分组，之后两小节只剩等距脉冲，不显示重音答案。请根据听见的分组击拍。'],
 };
-const patternName = { listen: '复节奏排练', guided: '指挥练习', transfer: '迁移测验' };
+const patternName = { listen: '复节奏排练', 'poly-guided': '双声部排练', 'poly-transfer': '复节奏迁移',
+  guided: '指挥练习', transfer: '指挥迁移' };
 const formatError = (value) => value === null ? '漏拍' : value === 0 ? '正拍 · 0 毫秒' :
   (value < 0 ? '提前 ' : '迟到 ') + Math.abs(value) + ' 毫秒';
 
@@ -38,6 +49,8 @@ let generation = 0;
 let frame = 0;
 let transferOpen = false;
 let transferAttempts = 0;
+let polyTransferOpen = false;
+let polyAttempts = 0;
 let pulseLabel = '';
 const idle = { pulse: 0, groupA: 0, groupB: 0, running: false, finish: false };
 const rehearsalGain = .52;
@@ -66,6 +79,12 @@ function resetButtons() {
   el.listen.textContent = '播放排练';
   el.start.textContent = '开始指挥';
   el.tap.disabled = true;
+  el.polyStart.textContent = '开始演奏';
+  el.polyFocus.disabled = false;
+  for (const pad of polyPads) {
+    pad.disabled = true;
+    delete pad.dataset.state;
+  }
 }
 
 function stop({ finished = false } = {}) {
@@ -89,16 +108,20 @@ function stop({ finished = false } = {}) {
 }
 
 function select(next) {
-  if (!(next in copy) || (next === 'transfer' && !transferOpen)) return;
+  if (!Object.hasOwn(copy, next) || (next === 'transfer' && !transferOpen) ||
+    (next === 'poly-transfer' && !polyTransferOpen)) return;
   stop();
   mode = next;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === next));
   [el.title.textContent, el.instructions.textContent] = copy[next];
   el.listenControls.hidden = next !== 'listen';
-  el.conductControls.hidden = next === 'listen';
+  el.conductControls.hidden = next === 'listen' || polyMode(next);
+  el.polyControls.hidden = !polyMode(next);
+  el.polyFocusLabel.hidden = next !== 'poly-guided';
   el.feedback.hidden = true;
   status(el.mute.checked ? '排练厅已静音。可取消静音以听到声音。' :
-    next === 'listen' ? '准备就绪。排练需要开启声音。' : '准备就绪。点「开始指挥」听预备拍。');
+    next === 'listen' ? '准备就绪。排练需要开启声音。' :
+      polyMode(next) ? '准备就绪。点「开始演奏」听两轮示范。' : '准备就绪。点「开始指挥」听预备拍。');
 }
 
 async function audioContext() {
@@ -164,6 +187,17 @@ function scheduleConducting(round) {
   }
 }
 
+function schedulePoly(round) {
+  const { poly } = round;
+  for (let i = 0; i < POLY_PULSES * (POLY_DEMO_CYCLES + POLY_PLAY_CYCLES); i++) {
+    const beat = polyBeat(poly, i);
+    const when = round.start + i * poly.step;
+    addVoice(round, round.master, when, tick, .65);
+    if (beat.a) addVoice(round, round.a, when, wood, beat.demo || !poly.voices.includes('a') ? 1 : .38);
+    if (beat.b) addVoice(round, round.b, when, bell, beat.demo || !poly.voices.includes('b') ? 1 : .38);
+  }
+}
+
 // Map browser event time to the audio sample currently reaching the output when supported.
 function eventAudioTime(event) {
   const clock = context.getOutputTimestamp?.();
@@ -205,12 +239,88 @@ function showFeedback(round) {
   }
 }
 
+function showPolyFeedback(round) {
+  const { poly, polyTaps } = round;
+  const score = scorePoly(poly, polyTaps);
+  const unlock = score.passed && round.mode === 'poly-guided' && poly.voices.length === 2 && !polyTransferOpen;
+  if (unlock) {
+    polyTransferOpen = true;
+    modeButtons.find((button) => button.dataset.mode === 'poly-transfer').disabled = false;
+  }
+  const outcome = score.passed ? '已通过' : '继续练习';
+  el.resultsTitle.textContent = '双声部演奏回放 · ' + outcome;
+  const statistics = poly.voices.map((voice) => {
+    const { hits, matched, extras, meanError } = score.byVoice[voice];
+    return voice.toUpperCase() + ' 命中 ' + matched + '/' + hits.length + '，多击 ' + extras + ' 次' +
+      (meanError === null ? '' : '，平均误差 ' + meanError + ' 毫秒');
+  });
+  if (score.entrances.length) statistics.push('合拍 ' + score.together + '/' + score.entrances.length + '（两声部相差不超过 80 毫秒）');
+  el.summary.textContent = statistics.join('；') + '。' +
+    (unlock ? '已解锁复节奏迁移。' : poly.voices.length === 1 ? '选双声部练习后可解锁迁移。' : '');
+  const item = (text, pass) => {
+    const li = document.createElement('li');
+    li.dataset.result = pass ? 'hit' : 'miss';
+    li.textContent = text;
+    return li;
+  };
+  const notes = poly.voices.flatMap((voice) => score.byVoice[voice].hits.map((error, i) => {
+    const index = poly.indexTargets[voice][i];
+    const cycle = Math.floor(index / POLY_PULSES) - POLY_DEMO_CYCLES + 1;
+    return item(voice.toUpperCase() + ' · 周期 ' + cycle + ' / 第 ' + (index % POLY_PULSES + 1) + ' 格：' +
+      formatError(error), error !== null);
+  }));
+  for (const { index, delta } of score.entrances) {
+    const cycle = Math.floor(index / POLY_PULSES) - POLY_DEMO_CYCLES + 1;
+    notes.push(item('同击 · 周期 ' + cycle + ' / 第 ' + (index % POLY_PULSES + 1) + ' 格：' +
+      (delta === null ? '有声部漏拍' : '相差 ' + delta + ' 毫秒'), delta !== null && delta <= 80));
+  }
+  el.results.replaceChildren(...notes);
+  el.feedback.hidden = false;
+  status('演奏结束：' + outcome + '。');
+  if (polyPads.includes(document.activeElement) || document.activeElement === document.body) {
+    el.resultsTitle.focus({ preventScroll: true });
+  }
+}
+
+function animatePoly(round, elapsed) {
+  const { poly } = round;
+  const position = elapsed / poly.step;
+  const index = Math.floor(position);
+  const period = Math.floor(index / POLY_PULSES);
+  const beat = polyBeat(poly, index);
+  if (round.displayBar !== period) {
+    round.displayBar = period;
+    if (beat.demo) status('示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES + '：先听，暂不记分。');
+    else if (period === POLY_DEMO_CYCLES) status('开始演奏。现在记录你的击打。');
+    phase(beat.demo ? '示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES :
+      poly.guided ? '演奏周期 ' + (period - POLY_DEMO_CYCLES + 1) + ' / ' + POLY_PLAY_CYCLES : '独立演奏');
+  }
+  const self = (voice) => Math.max(0, 1 - (elapsed - (round.polyTaps[voice].at(-1) ?? -100)) / .18);
+  const playedA = Math.min(1, self('a'));
+  const playedB = Math.min(1, self('b'));
+  const stageA = Math.max(playedA, flash(position % 1, beat.a));
+  const stageB = Math.max(playedB, flash(position % 1, beat.b));
+  for (const pad of polyPads) {
+    const down = pad.dataset.pad === 'both' ? playedA > .1 && playedB > .1 :
+      (pad.dataset.pad === 'a' ? playedA : playedB) > .1;
+    const cue = poly.guided && !beat.demo && (pad.dataset.pad === 'both' ? beat.a && beat.b :
+      (pad.dataset.pad === 'a' ? beat.a : beat.b)) && position % 1 < .58;
+    const state = !pad.disabled && (down || cue) ? 'active' : '';
+    if ((pad.dataset.state ?? '') !== state) pad.dataset.state = state;
+  }
+  renderStage({
+    pulse: beat.coached ? (position % POLY_PULSES) / POLY_PULSES : 0,
+    groupA: stageA, groupB: stageB, running: beat.coached, finish: false,
+  });
+}
+
 function animate(round) {
   if (active !== round) return;
   const elapsed = eventAudioTime() - round.start;
   if (elapsed >= round.duration) {
     stop({ finished: true });
-    if (round.plan) showFeedback(round);
+    if (round.poly) showPolyFeedback(round);
+    else if (round.plan) showFeedback(round);
     else status('排练片段结束。可以关闭一个声部再比较，或进入指挥练习。');
     return;
   }
@@ -224,6 +334,8 @@ function animate(round) {
       groupB: flash(position % 1, el.voiceB.checked && POLYRHYTHM.groupsB.includes(step)),
       running: true, finish: false,
     });
+  } else if (elapsed >= 0 && round.poly) {
+    animatePoly(round, elapsed);
   } else if (elapsed >= 0 && round.plan) {
     const beat = visibleBeat(round.plan, elapsed);
     const position = elapsed / round.plan.step;
@@ -250,7 +362,7 @@ async function start() {
     status(patternName[mode] + '已停止。可随时重来。');
     return;
   }
-  if (mode === 'transfer' && el.mute.checked) {
+  if (testMode(mode) && el.mute.checked) {
     status('迁移测验需要听见预备拍，请先取消静音。');
     el.mute.focus();
     return;
@@ -262,25 +374,45 @@ async function start() {
   try {
     const audio = await audioContext();
     if (version !== generation || current !== mode || document.hidden) return;
-    if (current === 'transfer' && el.mute.checked) {
+    if (testMode(current) && el.mute.checked) {
       status('迁移测验需要听见预备拍，请先取消静音。');
       return;
     }
     const pattern = current === 'transfer' ? transferPattern(transferAttempts) : CONDUCTING.guided;
-    const plan = current === 'listen' ? undefined : roundPlan({ ...pattern, coached: current === 'guided' });
+    const plan = current === 'listen' || polyMode(current) ? undefined : roundPlan({ ...pattern, coached: current === 'guided' });
+    const poly = polyMode(current) ? polyPlan(current, polyAttempts, el.polyFocus.value) : undefined;
     const master = audio.createGain();
     master.gain.value = el.mute.checked ? 0 : rehearsalGain;
     master.connect(audio.destination);
     const a = audio.createGain();
     const b = audio.createGain();
-    a.connect(master);
-    b.connect(master);
+    // Keep the clock centered. Only the two physical stage sections are
+    // panned; contrasting timbres still distinguish them in mono.
+    if ((poly || current === 'listen') && typeof audio.createStereoPanner === 'function') {
+      for (const [bus, position] of [[a, -.3], [b, .3]]) {
+        const stereo = audio.createStereoPanner();
+        stereo.pan.value = position;
+        bus.connect(stereo).connect(master);
+      }
+    } else {
+      a.connect(master);
+      b.connect(master);
+    }
     const round = {
-      mode: current, plan, master, a, b, sources: [], taps: [], start: audio.currentTime + .16,
-      duration: plan?.duration ?? POLYRHYTHM.step * 36,
+      mode: current, plan, poly, master, a, b, sources: [], taps: [], polyTaps: { a: [], b: [] },
+      start: audio.currentTime + .16, duration: poly?.duration ?? plan?.duration ?? POLYRHYTHM.step * 36,
     };
     active = round;
-    if (plan) {
+    if (poly) {
+      el.polyStart.textContent = '停止演奏';
+      el.polyFocus.disabled = true;
+      for (const pad of polyPads) {
+        pad.disabled = pad.dataset.pad === 'both' ? poly.voices.length !== 2 : !poly.voices.includes(pad.dataset.pad);
+      }
+      polyPads.find((pad) => !pad.disabled)?.focus({ preventScroll: true });
+      schedulePoly(round);
+      if (current === 'poly-transfer') polyAttempts++;
+    } else if (plan) {
       el.start.textContent = '停止指挥';
       el.tap.disabled = false;
       el.tap.focus({ preventScroll: true });
@@ -306,13 +438,38 @@ function tap(event) {
   if (time >= round.plan.barSeconds - .13 && time < round.plan.duration && round.taps.length < 60) round.taps.push(time);
 }
 
+function playPolyPad(event, pad) {
+  const round = active;
+  if (!round?.poly) return;
+  const { poly, polyTaps } = round;
+  const time = eventAudioTime(event) - round.start;
+  if (time < poly.start - poly.tolerance || time >= poly.duration) return;
+  const voices = pad === 'both' ? ['a', 'b'] : [pad];
+  if (voices.some((voice) => !poly.voices.includes(voice) || polyTaps[voice].length >= 60)) return;
+  const when = context.currentTime + .007;
+  for (const voice of voices) {
+    polyTaps[voice].push(time);
+    addVoice(round, round[voice], when, voice === 'a' ? wood : bell, .82);
+  }
+}
+
+for (const pad of polyPads) {
+  pad.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' || event.button === 0) playPolyPad(event, pad.dataset.pad);
+  });
+  pad.addEventListener('click', (event) => {
+    if (event.detail === 0) playPolyPad(event, pad.dataset.pad);
+  });
+}
+
 for (const button of modeButtons) button.addEventListener('click', () => select(button.dataset.mode));
 el.listen.addEventListener('click', start);
 el.start.addEventListener('click', start);
+el.polyStart.addEventListener('click', start);
 el.voiceA.addEventListener('change', mix);
 el.voiceB.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
-  if (el.mute.checked && active?.mode === 'transfer') {
+  if (el.mute.checked && testMode(active?.mode)) {
     stop();
     status('迁移测验已暂停。取消静音后可以重来。');
     return;
@@ -325,6 +482,16 @@ el.tap.addEventListener('pointerdown', (event) => {
 });
 el.tap.addEventListener('click', (event) => { if (event.detail === 0) tap(event); });
 document.addEventListener('keydown', (event) => {
+  if (active?.poly && !event.altKey && !event.ctrlKey && !event.metaKey &&
+    (event.target === document.body || polyPads.includes(event.target))) {
+    const key = { KeyF: 'a', KeyJ: 'b', Space: 'both' }[event.code];
+    if (key) {
+      if (key === 'both' && active.poly.voices.length < 2) return;
+      event.preventDefault();
+      if (!event.repeat) playPolyPad(event, key);
+      return;
+    }
+  }
   if (event.code !== 'Space' || !active?.plan || (event.target !== document.body && event.target !== el.tap)) return;
   event.preventDefault();
   if (!event.repeat) tap(event);

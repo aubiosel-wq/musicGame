@@ -3,6 +3,7 @@ import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaig
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
 import { createEar } from './ear.js';
 import { createFinale } from './finale.js';
+import { FIELD_STUDIES } from './field-studies.js';
 import { GRADUATE_AWARDS } from './graduate-courses.js';
 import { restoreGraduate } from './graduate-model.js';
 import { createGraduate, GRADUATE } from './graduate.js';
@@ -159,8 +160,10 @@ function renderChrome() {
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
     <nav class="navigation" aria-label="Labs">
-      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}
-        <a class="nav-item" href="./concert-hall.html">${icon('rhythm', 18)}<span lang="zh-CN">3D 合奏排练厅</span></a>
+      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}</div>
+      <div class="nav-group study-group">
+        <h2>3D FIELD STUDIES</h2>
+        ${FIELD_STUDIES.map(({ file, title, icon: glyph }) => `<a class="nav-item" href="./${escapeHtml(file)}">${icon(glyph, 18)}<span lang="zh-CN">${escapeHtml(title)}</span></a>`).join('')}
       </div>
       <div class="nav-group">
         <h2>LEARNING LABS</h2>
