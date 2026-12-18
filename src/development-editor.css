@@ -18,3 +18,5 @@
 @media(max-width:840px){.de-layout{grid-template-columns:1fr}.de-stage canvas{height:clamp(180px,46vw,350px)}}
 @media(max-width:600px){.de-main,.de-nav{width:calc(100% - 1.15rem)}.de-bars,.de-ticks{grid-template-columns:repeat(4,minmax(0,1fr))}.de-page .de-ticks button{font-size:.84rem;padding-inline:.18rem}}
 @media(forced-colors:active){.de-page :is(button,a,select):focus-visible{outline:2px solid Highlight}.de-page button[aria-pressed=true]{border-width:3px}}
+
+.de-import{margin-block:.7rem;padding:.55rem;border:1px solid #71858f;border-radius:.46rem}.de-import summary{cursor:pointer;min-height:44px;align-content:center;font-weight:700}.de-import label{display:block}.de-import input{display:block;max-width:100%;min-inline-size:0;margin:.35rem 0}.de-import input:focus-visible,.de-import summary:focus-visible{outline:2px solid #ffdb8a;outline-offset:2px}

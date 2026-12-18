@@ -40,6 +40,16 @@
 <p id="de-selected"></p><div id="de-ticks" class="de-ticks" role="group" aria-label="八分音符起音位置"></div>
 <div class="de-actions" id="de-edit-controls"><label>音高 <select id="de-pitch"></select></label><label>时值 <select id="de-length"><option value="1">八分音符</option><option value="2">四分音符</option><option value="4">二分音符</option></select></label><button id="de-write">写入音符</button><button id="de-remove">清除该音</button></div>
 <div class="de-actions"><button id="de-grade" class="de-primary">核对这版</button><button id="de-save">保留当前为 A 版</button><button id="de-export" disabled>导出 A/B 修订记录</button></div>
+<details class="de-import"><summary>恢复这个工坊的 A/B 修订记录</summary>
+  <label for="de-import-file">选择此工坊导出的 JSON 文件</label>
+  <input id="de-import-file" type="file" accept=".json,application/json">
+  <p class="de-muted">不会上传，也不会导入得分。先查看场次与版本，再确认替换该场次本页草稿；其它场次不受影响。</p>
+  <div id="de-import-preview" hidden>
+    <p id="de-import-summary"></p>
+    <div class="de-actions"><button type="button" id="de-import-apply" class="de-primary">替换该场次草稿</button><button type="button" id="de-import-cancel">取消</button></div>
+  </div>
+  <p role="status" id="de-import-status"></p>
+</details>
 <p id="de-notice" role="status"></p><div id="de-checks" aria-label="分项核对"></div>
 </section>
 </main></body></html>

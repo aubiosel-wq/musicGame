@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BRIEFS,blankDraft,setNote,gradeScore,audioPlan,demoDraft,exportComparison} from '../src/development-editor-model.js';
+import {BRIEFS,blankDraft,setNote,gradeScore,audioPlan,demoDraft,exportComparison,parseComparison,SCORE_IMPORT_LIMIT} from '../src/development-editor-model.js';
 
 test('two coherent orders and alternate transpositions can pass each 8-bar commission',()=>{
  for(const brief of Object.values(BRIEFS)){
@@ -60,4 +60,30 @@ test('D-minor tertian closure with a rest and a one-note chord-tone bridge are l
  assert.equal(gradeScore(brief,score,'shift-first').pass,true);
  score[3][0].pitch=78;
  assert.equal(gradeScore(brief,score,'shift-first').first,false);
+});
+
+test('portable A/B drafts are evaluated locally and cannot import a claimed pass',()=>{
+ const brief=BRIEFS.transfer,before=demoDraft(brief),after=demoDraft(brief,'stretch-first');
+ after[6][0].pitch+=1;
+ const file=exportComparison(brief,before,after,'stretch-first','shift-first');
+ file.checks={pass:true,first:true,second:true,return:true,finish:true};
+ const result=parseComparison(JSON.stringify(file));
+ assert.equal(result.brief,'transfer');
+ assert.deepEqual(result.before,before);
+ assert.deepEqual(result.draft,after);
+ assert.equal(result.beforeOrder,'shift-first');
+ assert.equal(gradeScore(brief,result.draft,result.order).pass,false);
+ assert.equal(Object.hasOwn(result,'checks'),false);
+});
+test('import rejects a foreign version, modified fixed score, extra event payload, overlap and oversize',()=>{
+ const brief=BRIEFS.guide,draft=demoDraft(brief);
+ const receipt=()=>JSON.parse(JSON.stringify(exportComparison(brief,draft,draft,'shift-first')));
+ const bad=[
+  x=>x.schema+='-future',
+  x=>x.baseline[0][0].pitch+=1,
+  x=>x.draftAfter[2][0].link='example.invalid',
+  x=>x.draftAfter[2].splice(1,0,{at:1,length:1,pitch:60}),
+  x=>x.limits='大'.repeat(SCORE_IMPORT_LIMIT),
+ ];
+ for(const modify of bad){ const value=receipt();modify(value);assert.throws(()=>parseComparison(JSON.stringify(value))); }
 });

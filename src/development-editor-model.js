@@ -73,3 +73,34 @@ export function exportComparison(brief,before,after,order,beforeOrder=order){
   draftBefore: before?structuredClone(before):null,draftAfter:structuredClone(after),checks:gradeScore(brief,after,order),
   limits:'仅记录八小节的有限动机变化约束；不自动判风格、整体曲式、艺术性或真实演出。'};
 }
+
+export const SCORE_IMPORT_LIMIT=24*1024;
+const sameKeys=(v,allowed)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&
+ Object.keys(v).length===allowed.length&&allowed.every(k=>Object.hasOwn(v,k));
+function unpackPart(value) {
+ if(!Array.isArray(value)||value.length!==BARS)throw Error('草稿必须有八个小节。');
+ return value.map((notes,index)=>{
+  if(!Array.isArray(notes)||notes.length>8||index<2&&notes.length)throw Error('保留固定呈示，重复或越界编辑不接受。');
+  if(!notes.every((e,i)=>sameKeys(e,['at','length','pitch'])&&isEvent(e)&&(!i||notes[i-1].at+notes[i-1].length<=e.at)))
+   throw Error('有无效、越界或重叠的事件。');
+  return notes.map(({at,length,pitch})=>({at,length,pitch}));
+ });
+}
+/** Imports draft material only. A file's self-declared marks, metadata and timestamps are not evidence. */
+export function parseComparison(input) {
+ if(typeof input!=='string'||input.length>SCORE_IMPORT_LIMIT||new TextEncoder().encode(input).byteLength>SCORE_IMPORT_LIMIT)
+  throw Error('本地修订文件过大。');
+ const source=JSON.parse(input);
+ if(!sameKeys(source,['schema','brief','tempo','meter','ticksPerBeat','baseline','order','beforeOrder','draftBefore','draftAfter','checks','limits'])||source.schema!==scope||
+   typeof source.brief!=='string'||!Object.hasOwn(BRIEFS,source.brief))throw Error('不是本工坊的修订文件或版本不兼容。');
+ const brief=BRIEFS[source.brief];
+ const sameScore=(candidate,reference)=>Array.isArray(candidate)&&candidate.length===reference.length&&candidate.every((e,i)=>
+  sameKeys(e,['at','length','pitch'])&&Object.keys(reference[i]).every(key=>e[key]===reference[i][key]));
+ if(source.tempo!==brief.tempo||source.meter!=='4/4'||source.ticksPerBeat!==2||!Array.isArray(source.baseline)||source.baseline.length!==2||
+  !sameScore(source.baseline[0],brief.theme)||!sameScore(source.baseline[1],brief.answer))
+  throw Error('文件更改了固定原谱或节拍，未载入。');
+ if(!ORDERS.includes(source.order)||!ORDERS.includes(source.beforeOrder))throw Error('无法识别的发展顺序。');
+ const draft=unpackPart(source.draftAfter);
+ const before=source.draftBefore===null?null:unpackPart(source.draftBefore);
+ return {brief:brief.id,order:source.order,beforeOrder:source.beforeOrder,draft,before};
+}

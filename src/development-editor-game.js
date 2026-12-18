@@ -1,4 +1,4 @@
-import {BRIEFS,BARS,ORDERS,PITCHES,blankDraft,setNote,gradeScore,audioPlan,bassPitchForBar,demoDraft,pitchesName,exportComparison} from './development-editor-model.js';
+import {BRIEFS,BARS,ORDERS,PITCHES,blankDraft,setNote,gradeScore,audioPlan,bassPitchForBar,demoDraft,pitchesName,exportComparison,parseComparison,SCORE_IMPORT_LIMIT} from './development-editor-model.js';
 import {pivotAudio} from './pivot-composition-audio.js';
 import {mountDevelopment} from './development-editor-scene.js';
 const $=key=>document.getElementById('de-'+key);
@@ -126,6 +126,44 @@ $('export').addEventListener('click',()=>{
  const a=Object.assign(document.createElement('a'),{href,download:'overtone-motif-'+room.id+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(href),1500);
  notify('已生成本地修订记录；不发送或上传。');
 });
+
+let pendingImport=null, importEpoch=0;
+const importStatus=text=>$('import-status').textContent=text;
+const scoreSize=part=>part?.reduce((n,bar)=>n+bar.length,0)??0;
+const draftIdentity=state=>JSON.stringify([state.draft,state.before,state.order,state.beforeOrder]);
+function clearImport(){
+ ++importEpoch;pendingImport=null;$('import-file').value='';$('import-preview').hidden=true;$('import-summary').textContent='';
+}
+$('import-file').addEventListener('change',async(event)=>{
+ const file=event.currentTarget.files?.[0],token=++importEpoch;
+ pendingImport=null;$('import-preview').hidden=true;
+ if(!file){importStatus('没有选中文件。');return;}
+ if(file.size>SCORE_IMPORT_LIMIT){importStatus('修订文件过大；两份草稿都没有改动。');return;}
+ try{
+  const pack=parseComparison(await file.text());
+  if(token!==importEpoch)return;
+  const destination=sessions[pack.brief];
+  pendingImport={pack,identity:draftIdentity(destination)};
+  $('import-summary').textContent=BRIEFS[pack.brief].name+'：文件现稿 '+scoreSize(pack.draft)+' 音'+
+   (pack.before?'、A 版 '+scoreSize(pack.before)+' 音':'、无 A 版')+'；当前此场次现稿 '+scoreSize(destination.draft)+' 音。';
+  $('import-preview').hidden=false;importStatus('检查预览。尚未替换任何草稿。');
+ }catch(error){
+  if(token!==importEpoch)return;
+  importStatus((error instanceof SyntaxError?'无法读取此 JSON。':error.message)+' 当前草稿仍在。');
+ }
+});
+$('import-cancel').addEventListener('click',()=>{clearImport();importStatus('取消，草稿未改变。');$('import-file').focus();});
+$('import-apply').addEventListener('click',()=>{
+ if(!pendingImport)return;
+ const {pack,identity}=pendingImport,destination=sessions[pack.brief];
+ if(draftIdentity(destination)!==identity){clearImport();importStatus('预览后该场次已编辑，请重新选文件预览。');return;}
+ stop('已停止试听，准备显示恢复的草稿。');
+ Object.assign(destination,{draft:pack.draft,before:pack.before,order:pack.order,beforeOrder:pack.beforeOrder,bar:2,at:0});
+ room=BRIEFS[pack.brief];clearImport();clearGrade();render();
+ importStatus('已载入修订音符；尚未核对草稿，不沿用文件里的得分。');
+ $('editor').focus({preventScroll:true});
+});
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('切出页面，试听已停止。');});
 window.addEventListener('pagehide',()=>stop());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&during())stop('已停止；手稿不变。');});

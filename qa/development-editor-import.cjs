@@ -1,0 +1,51 @@
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const {chromium}=require('playwright');
+const root=require('node:path').resolve(__dirname,'..');
+const port=Number(process.env.QA_PORT||4644),url='http://127.0.0.1:'+port+'/development-editor.html';
+const server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ let browser;
+ try{
+  for(let i=0;i<40;i++){try{if((await fetch(url)).ok)break}catch{}await wait(50);}
+  const m=await import('../src/development-editor-model.js');
+  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  const p=await browser.newPage({viewport:{width:320,height:660},reducedMotion:'reduce'});
+  const errors=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.method()));
+  await p.goto(url);await p.locator('.de-import summary').focus();await p.keyboard.press('Enter');
+  const by=id=>p.locator('#de-'+id);
+  const draft=m.demoDraft(m.BRIEFS.transfer,'stretch-first',true);
+  const before=m.demoDraft(m.BRIEFS.transfer,'shift-first');
+  draft[6][0].pitch++;
+  const receipt=m.exportComparison(m.BRIEFS.transfer,before,draft,'stretch-first','shift-first');
+  receipt.checks={pass:true};
+  const upload=content=>by('import-file').setInputFiles({name:'transfer-music.json',mimeType:'application/json',buffer:Buffer.from(content)});
+  await upload(JSON.stringify(receipt));
+  await by('import-apply').waitFor();
+  assert.match(await by('import-summary').textContent(),/折桥委约.*A 版.*现稿 0 音/);
+  assert.equal(await by('guide').getAttribute('aria-pressed'),'true');
+  await by('import-cancel').click();
+  assert.equal(await by('import-apply').isHidden(),true);
+  assert.equal(await by('guide').getAttribute('aria-pressed'),'true');
+  await upload(JSON.stringify(receipt));await by('import-apply').waitFor();await by('import-apply').click();
+  assert.equal(await by('transfer').getAttribute('aria-pressed'),'true');
+  assert.equal(await by('checks').getAttribute('data-passed'),null);
+  assert.equal(await by('play-before').isEnabled(),true);
+  await by('grade').click();assert.equal(await by('checks').getAttribute('data-passed'),'false');
+  const bogus={...receipt,schema:'from-future'};
+  await upload(JSON.stringify(bogus));await p.waitForFunction(()=>document.querySelector('#de-import-status').textContent.includes('不兼容'));
+  assert.equal(await by('import-apply').isHidden(),true);
+  await by('grade').click();assert.equal(await by('checks').getAttribute('data-passed'),'false');
+  const valid=m.exportComparison(m.BRIEFS.transfer,before,m.demoDraft(m.BRIEFS.transfer,'stretch-first',true),'stretch-first','shift-first');
+  await upload(JSON.stringify(valid));await by('import-apply').waitFor();
+  await by('bar-select').selectOption('6');await by('pitch').selectOption('77');await by('write').click();
+  await by('import-apply').click();assert.match(await by('import-status').textContent(),/预览后该场次已编辑/);
+  assert.match(await by('selected').textContent(),/F5/);
+  await upload(JSON.stringify(valid));await by('import-apply').waitFor();await by('import-apply').click();
+  await by('grade').click();assert.equal(await by('checks').getAttribute('data-passed'),'true');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320);
+  assert.deepEqual(errors,[]);assert.ok(requests.every(method=>method==='GET'));
+  console.log(JSON.stringify({twoVersionDraft:true,previewAndCancel:true,forgedMarkIgnored:true,malformedSourceRejected:true,stalePreviewDoesNotOverwrite:true,actualRegrade:true,noUpload:true,errors}));
+ }finally{await browser?.close();server.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
