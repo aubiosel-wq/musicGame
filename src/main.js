@@ -100,6 +100,8 @@ const topbar = document.querySelector('#topbar');
 const main = document.querySelector('#main-view');
 const dialogElement = document.querySelector('#dialog');
 const shell = document.querySelector('.app-shell');
+const skipLink = document.querySelector('.skip-link');
+const narrowDrawer = matchMedia('(max-width: 740px)');
 const toast = document.querySelector('#toast');
 let { route, lesson, graduateActivity } = getLocation();
 let toastTimer;
@@ -155,7 +157,7 @@ function renderChrome() {
   const navItem = (key) => `<a class="nav-item ${route === key ? 'selected' : ''}" href="#${key}" ${route === key ? 'aria-current="page"' : ''}>
     ${icon(screenIcon(key), 18)}<span ${key === 'graduate' ? 'lang="zh-CN"' : ''}>${screens[key].name}</span>${route === key ? '<i></i>' : ''}</a>`;
 
-  sidebar.innerHTML = `<a href="#campaign" class="brand" aria-label="Overtone Music Academy">
+  sidebar.innerHTML = `${iconButton('nav-hide', 'x', 'Close navigation', 'drawer-close')}<a href="#campaign" class="brand" aria-label="Overtone Music Academy">
       <img src="./assets/overtone.svg" alt="" width="36" height="36">
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
@@ -228,10 +230,39 @@ function refresh(keepFocus = true) {
 }
 
 function setDrawer(open) {
-  drawerOpen = open;
-  shell.classList.toggle('drawer-open', open);
-  document.querySelector('[data-action="nav-toggle"]')?.setAttribute('aria-expanded', String(open));
-  if (open) sidebar.querySelector('a[aria-current="page"]')?.focus({ preventScroll: true });
+  drawerOpen = Boolean(open && narrowDrawer.matches);
+  shell.classList.toggle('drawer-open', drawerOpen);
+  topbar.querySelector('[data-action="nav-toggle"]')?.setAttribute('aria-expanded', String(drawerOpen));
+  for (const item of [skipLink, topbar, main]) if (item) item.inert = drawerOpen;
+  sidebar.inert = narrowDrawer.matches && !drawerOpen;
+  if (drawerOpen) {
+    sidebar.setAttribute('role', 'dialog');
+    sidebar.setAttribute('aria-modal', 'true');
+    for (const control of sidebar.querySelectorAll('a[href], button')) {
+      if (!control.hasAttribute('tabindex')) control.tabIndex = 0;
+    }
+    sidebar.querySelector('.drawer-close')?.focus();
+  } else {
+    sidebar.removeAttribute('role');
+    sidebar.removeAttribute('aria-modal');
+  }
+}
+
+function drawerKeys(event) {
+  if (!drawerOpen || dialogElement.open || event.altKey || event.ctrlKey || event.metaKey) return false;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    setDrawer(false);
+    topbar.querySelector('[data-action="nav-toggle"]')?.focus();
+  } else if (event.key === 'Tab') {
+    const targets = [...sidebar.querySelectorAll('button:not(:disabled), a[href]')].filter(el => el.getClientRects().length);
+    const first = targets[0], last = targets.at(-1),active = document.activeElement;
+    if (!targets.includes(active) || (active === first && event.shiftKey) || (active === last && !event.shiftKey)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  }
+  return true;
 }
 
 function navigate() {
@@ -365,7 +396,11 @@ document.addEventListener('click', (event) => {
     return;
   }
   if (event.target.closest('[data-progress-link]')) closeDialog();
-  if (event.target.closest('.sidebar a[href]')) setDrawer(false);
+  const sidebarLink = event.target.closest('.sidebar a[href]');
+  if (sidebarLink && drawerOpen) {
+    setDrawer(false);
+    if (sidebarLink.getAttribute('href').startsWith('#')) main.focus({ preventScroll: true });
+  }
   const element = event.target.closest('button[data-action]');
   if (element && !element.disabled) run(action(element.dataset.action, element.dataset.value, element, event));
 });
@@ -378,11 +413,7 @@ for (const type of ['input', 'change']) document.addEventListener(type, (event) 
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select, textarea, [contenteditable]')) return;
-  if (event.key === 'Escape' && drawerOpen) {
-    setDrawer(false);
-    topbar.querySelector('[data-action="nav-toggle"]').focus();
-  }
+  if (event.defaultPrevented || drawerKeys(event) || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select, textarea, [contenteditable]')) return;
   if (event.key === '?' && !dialogElement.open && !event.repeat) {
     event.preventDefault();
     showHelp();
@@ -415,6 +446,12 @@ dialogElement.addEventListener('click', (event) => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
 });
 window.addEventListener('hashchange', navigate);
+narrowDrawer.addEventListener('change', () => {
+  const wasOpen = drawerOpen;
+  setDrawer(false);
+  if (wasOpen) main.focus({ preventScroll: true });
+});
 activeView().enter?.(graduateActivity ?? lesson?.id);
 renderChrome();
+setDrawer(false);
 refresh(false);

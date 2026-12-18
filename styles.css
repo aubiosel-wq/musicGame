@@ -158,7 +158,7 @@ kbd {
 .breadcrumbs { font-size: 13px; color: #9295a0; }
 .breadcrumbs strong { color: #edeef0; font-weight: 625; }
 .breadcrumbs > svg { color: #696c78; }
-.mobile-nav-button { display: none !important; }
+.mobile-nav-button, .drawer-close { display: none !important; }
 .top-controls { gap: 15px; }
 .top-sound, .xp-chip {
   display: inline-flex;
@@ -905,10 +905,11 @@ dialog::backdrop { background: #08090bc9; backdrop-filter: blur(5px); }
     bottom: 0;
     width: min(245px, 82vw);
     transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform .19s ease, visibility .19s;
+    pointer-events: none;
+    transition: transform .19s ease;
   }
-  .drawer-open .sidebar { transform: none; visibility: visible; }
+  .drawer-open .sidebar { transform: none; pointer-events: auto; }
+  .drawer-open .drawer-close { display: inline-flex !important; min-width: 44px; min-height: 44px; align-self: flex-end; margin-block: 3px 5px; }
   .drawer-open .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 11; border: 0; background: #08090ab9; }
   .mobile-nav-button { display: inline-flex !important; margin-right: 1px; }
   .topbar { padding-left: 14px; padding-right: 14px; height: 57px; }
