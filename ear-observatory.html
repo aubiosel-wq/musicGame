@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111722">
+  <title>听觉观测台 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/ear-observatory.css">
+  <script type="module" src="/src/ear-observatory-game.js"></script>
+</head>
+<body class="ear-obs-page">
+<a class="obs-skip" href="#obs-workbench">跳到听写谱架</a>
+<header class="obs-top">
+  <a href="/">← Overtone Music Academy</a>
+  <span>OBSERVATORY / AURAL STUDIES</span>
+</header>
+<main class="obs-main">
+  <header class="obs-intro">
+    <span class="obs-eyebrow">观测台 05 · C02 · MELODIC DICTATION</span>
+    <h1>听觉观测台</h1>
+    <p>听完一段没有标题的旋律。把起音、音高和时值逐个放回两小节的空间谱架，再听你自己的版本。</p>
+  </header>
+  <div class="obs-layout">
+    <section class="obs-view" aria-labelledby="obs-view-title">
+      <header class="obs-view-head">
+        <h2 id="obs-view-title">三维旋律谱架</h2>
+        <span id="obs-mode-text">指导练习 · 第 1 段</span>
+      </header>
+      <canvas class="obs-canvas" id="obs-canvas" tabindex="0"
+        aria-label="空间谱架。左右键改变起音，上下键移动半音，回车写入，退格删除。也可使用旁边的表单。"></canvas>
+      <p id="obs-fallback" class="obs-caption" hidden>此浏览器无法绘制空间谱架。右侧听写表单仍可完成同一关卡。</p>
+      <p class="obs-caption"><span><b class="obs-dot obs-dot-mine"></b> 你的音</span>
+        <span><b class="obs-dot obs-dot-answer"></b> 指导提示或提交后原句</span>
+        <span>横向是时间，纵向是音高，晶体长短是时值</span></p>
+      <div class="obs-transport" aria-label="声音控制">
+        <button type="button" id="obs-anchor">参考音 A4</button>
+        <button type="button" id="obs-target" class="obs-primary">听原句</button>
+        <button type="button" id="obs-mine" disabled>试听我的答案</button>
+        <button type="button" id="obs-coach-show">无声指导</button>
+        <label><input type="checkbox" id="obs-mute"> 观测台静音</label>
+      </div>
+      <p id="obs-play-state" class="obs-play-state" role="status" aria-live="polite">请先听一轮原句。四拍预备后进入两小节。</p>
+    </section>
+    <section class="obs-workbench" id="obs-workbench" aria-labelledby="obs-task-title">
+      <nav class="obs-modes" aria-label="训练和测验">
+        <button type="button" id="obs-coached" aria-pressed="true">01 指导练习</button>
+        <button type="button" id="obs-transfer" aria-pressed="false" disabled>02 独立听写</button>
+        <button type="button" id="obs-next" hidden>下一段</button>
+      </nav>
+      <section class="obs-brief">
+        <h2 id="obs-task-title">听写任务 · 两小节，4/4</h2>
+        <p id="obs-instruction">两次听辨分工：先数八分格找起音和休止，再辨音高、补时值。指导时原句会投影出来。</p>
+      </section>
+      <div class="obs-editor">
+        <fieldset class="obs-grid">
+          <legend>1 · 选择起音位置</legend>
+          <div class="obs-timeline" id="obs-timeline"></div>
+        </fieldset>
+        <div class="obs-inputs">
+          <label for="obs-pitch">2 · 音高 <span>A3–E5</span><input id="obs-pitch" type="text" value="C4" maxlength="4"
+            autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label>
+          <label for="obs-duration">3 · 时值 <span>以八分音符为 1 格</span>
+            <select id="obs-duration">
+              <option value="1">1 · 八分</option><option value="2" selected>2 · 四分</option>
+              <option value="3">3 · 附点四分</option><option value="4">4 · 二分</option>
+              <option value="6">6 · 附点二分</option><option value="8">8 · 全音符</option>
+            </select>
+          </label>
+        </div>
+        <div class="obs-actions">
+          <button type="button" id="obs-note">试听音高</button>
+          <button type="button" id="obs-place" class="obs-primary">写入 / 更新</button>
+          <button type="button" id="obs-remove" disabled>移除</button>
+        </div>
+        <p class="obs-hint">支持 C4、F#4 或 B♭4。没有写入音符的位置就是休止；较长音跨过后面的格子。</p>
+      </div>
+      <div class="obs-actions obs-submit">
+        <button type="button" id="obs-submit" class="obs-primary" disabled>提交听写</button>
+        <button type="button" id="obs-clear" disabled>清空本段</button>
+      </div>
+      <p id="obs-status" class="obs-status" role="status"></p>
+      <section class="obs-feedback" id="obs-feedback" aria-labelledby="obs-result-title" hidden>
+        <h3 id="obs-result-title" tabindex="-1">听写结果</h3>
+        <p id="obs-result-summary"></p>
+        <ol id="obs-result-list"></ol>
+      </section>
+      <footer class="obs-caption obs-source">课程参考：<a href="https://college.berklee.edu/ear-training-1" target="_blank" rel="noopener noreferrer">Berklee ET-111 · Ear Training 1</a>。本站练习使用原创短句，不评估歌唱。</footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>
