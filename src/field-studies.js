@@ -77,6 +77,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'development-editor', file: 'development-editor.html', title: '八小节动机修订台', icon: 'harmony' }),
   Object.freeze({ id: 'sync-conform-lab', file: 'sync-conform-lab.html', title: '同步校正舱', icon: 'studio' }),
   Object.freeze({ id: 'lyric-prosody-stage', file: 'lyric-prosody-stage.html', title: '唱词焦点排练场', icon: 'pitch' }),
+  Object.freeze({ id: 'showcase-soundcheck', file: 'showcase-soundcheck.html', title: '登台前最后校音', icon: 'ear' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

@@ -21,6 +21,7 @@ function render(){
   const fallback=available?null:{...stop,href:'/'+stop.file};
   const current=next??fallback;
   $('enter').hidden=!current;
+  $('soundcheck').hidden=count!==STOPS.length;
   if(current){$('enter').href=current.href;$('enter').textContent=available?'进入 '+current.title+' →':'单独打开 '+current.title+' →';}
   else $('enter').removeAttribute('href');
   $('reset').disabled=!state;

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171d2c">
+<title>登台前最后校音 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/showcase-soundcheck.css"><script type="module" src="/src/showcase-soundcheck-game.js"></script>
+</head>
+<body class="sc-page">
+<a class="sc-skip" href="#sc-edit">跳到修复控制</a>
+<nav class="sc-nav" aria-label="学院导航"><a href="/showcase-journey.html">← 返回登台路线</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="sc-main">
+<header class="sc-intro"><p class="sc-kicker">SHOWCASE / FINAL SOUNDCHECK</p><h1>登台前最后校音</h1>
+<p>换演奏员可以换音色。要保留的却不只是旋律方向：实音不能挪，持续的音也不能重起。用改编席的同一段乐句作最后一次排练。</p></header>
+<div class="sc-layout">
+<section class="sc-card" aria-labelledby="sc-stage-title">
+  <div class="sc-head"><h2 id="sc-stage-title">六个定位台</h2><p id="sc-clock"></p></div>
+  <canvas id="sc-canvas" aria-hidden="true"></canvas>
+  <p id="sc-fallback" hidden>立体舞台未启用。下方的音位按钮、编辑、试听和谱面核对仍可使用。</p>
+  <p class="sc-small">从远排左到右，再读近排。台号是原句的六个音位，不是拍号；一个音位也可能在故障版里响两次。盲听模式的舞台不随声音标答案。</p>
+  <div class="sc-actions" aria-label="完整试听">
+    <button type="button" id="sc-hear-reference">听原句</button><button type="button" id="sc-hear-broken">听故障版</button>
+    <button type="button" id="sc-hear-draft" class="sc-primary">听我的修复</button><button type="button" id="sc-stop" aria-disabled="true">停止声音</button>
+  </div>
+  <p id="sc-audio" role="status">未播放。</p>
+</section>
+<section class="sc-card" aria-labelledby="sc-work-title">
+  <p class="sc-kicker">REHEARSAL CALL / CHECK BEFORE CURTAIN</p><h2 id="sc-work-title">开放排练</h2>
+  <div class="sc-actions" aria-label="乐句选择"><button type="button" id="sc-guide" aria-pressed="true">前句校音</button><button type="button" id="sc-transfer" aria-pressed="false">更换到后句</button></div>
+  <p id="sc-phrase"></p>
+  <p>每场故障版在一处走样半音（按原来的六个音位比较，方向没变），在另一处把一个持续音切成两个同高起音（该音位总时长没变）。请定位并实际修复这两处。音色可以不同。</p>
+  <p id="sc-hint" class="sc-small">导练提示：先完整比较两版，再在可疑音位听前后各一个音。检查相邻音程是否真的相等，并辨别包络有没有重新起头。</p>
+  <p class="sc-small">音频核对要让原句和固定故障版各完整播过一遍；也可独立用下方事件谱，不需要声音。这里不检测你有没有听见。</p>
+</section>
+</div>
+<section class="sc-card sc-edit" id="sc-edit" tabindex="-1" aria-labelledby="sc-edit-title">
+  <div class="sc-head"><h2 id="sc-edit-title">定位与修复</h2><p id="sc-selected"></p></div>
+  <div id="sc-positions" class="sc-positions" aria-label="六个原句音位"></div>
+  <div class="sc-actions" aria-label="邻近对比"><button type="button" id="sc-near-reference">原句：此音位及近邻</button><button type="button" id="sc-near-draft">手稿：此音位及近邻</button></div>
+  <div class="sc-actions" aria-label="实际改写"><button type="button" id="sc-lower">实际降半音</button><button type="button" id="sc-raise">实际上升半音</button><button type="button" id="sc-attack">切换一次／两次起音</button></div>
+  <p class="sc-small">这里改的是实音和可听见的起音，不是给答题标签上色。定位台只标出你自己的改动。</p>
+  <div class="sc-actions"><button type="button" id="sc-submit" class="sc-primary">检查修复</button><button type="button" id="sc-reset">还原故障版</button></div>
+  <p id="sc-receipt"></p><p id="sc-result" role="status"></p>
+</section>
+<section class="sc-card sc-score" aria-labelledby="sc-score-title">
+  <h2 id="sc-score-title">事件谱核对（不用音频）</h2>
+  <p>展开后可直接比较原句和目前手稿的实音、起音与时值。谱表不标出对错，仍需在上方定位台实际修复。选择此方式不会被记录为音频核对。</p>
+  <button type="button" id="sc-score-toggle" aria-expanded="false" aria-controls="sc-score-panels">展开事件谱</button>
+  <div id="sc-score-panels" hidden></div>
+</section>
+<footer class="sc-small sc-limits">素材取自 <a href="/arrangement-atelier.html">改编接力工坊</a> 的原创固定旋律，两段各保留原版前六个起音。本页合成器音色和可控故障专为排练设置。这一页可独立打开，不读取登台记录，不增加任何路线计数、星级或课程成果。</footer>
+</main>
+</body>
+</html>

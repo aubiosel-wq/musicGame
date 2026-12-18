@@ -22,7 +22,12 @@ const {spawn}=require('node:child_process'),{once}=require('node:events');
    if(w<900)assert.ok(panel.y+panel.height<=map.y);else assert.ok(map.x+map.width<=panel.x);
    await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.getAttribute('href')),'/learning-atlas.html');
    await p.keyboard.press('Tab');
-   if(count===3)assert.equal(await p.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+   if(count===3){
+     assert.equal(await p.evaluate(()=>document.activeElement.id),'sj-soundcheck');
+     const optional=await p.locator('#sj-soundcheck').boundingBox();
+     assert.ok(optional.y>=0&&optional.y+optional.height<=h);
+     assert.equal(await p.locator('#sj-soundcheck').getAttribute('href'),'/showcase-soundcheck.html');
+   }
    else {
     assert.equal(await target.evaluate(el=>el===document.activeElement),true);
     assert.equal(await target.evaluate(el=>getComputedStyle(el).outlineStyle),'solid');
