@@ -316,6 +316,10 @@ Choose **排练证据调度台**. Choose evidence-based feedback and a genuinely
 
 Choose **录音交付调度台**. Plan a virtual recording handoff with resource, credit and dependency constraints, and export a local rehearsal manifest. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## Portable local save
+
+Open **Local Save** from the Academy or the Atlas local-record settings to copy supported browser progress and drafts privately. Export first, close other Academy tabs, and preview destination replacement. Browser state does not travel with GitHub code. The tool does not transfer device calibration, showcase session tokens, recordings, or unsaved room work.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

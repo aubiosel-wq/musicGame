@@ -27,7 +27,7 @@ createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
-    const isAppFile = ['index.html', 'styles.css', ...FIELD_STUDY_FILES,
+    const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES,
       'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav'].includes(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {

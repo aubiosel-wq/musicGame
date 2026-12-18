@@ -171,7 +171,9 @@ function renderChrome() {
         <h2>LEARNING LABS</h2>
         ${['rhythm', 'pitch', 'harmony', 'physics', 'ear', 'library'].map(navItem).join('')}
       </div>
-      <div class="nav-group create-group"><h2>WORKSPACE</h2>${navItem('studio')}</div>
+      <div class="nav-group create-group"><h2>WORKSPACE</h2>${navItem('studio')}
+        <a class="nav-item" href="./portable-save.html">${icon('save', 18)}<span>Local save</span></a>
+      </div>
     </nav>
     <div class="sidebar-bottom">
       <button type="button" class="rank-card" data-action="open-progress" aria-label="View progress, level ${level}">

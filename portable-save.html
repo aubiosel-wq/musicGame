@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121d26">
+  <title>本地存档 · Overtone Music Academy</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+  <link rel="stylesheet" href="./src/portable-save.css">
+  <script type="module" src="./src/portable-save-game.js"></script>
+</head>
+<body>
+  <a class="save-skip" href="#save-main">跳到存档工具</a>
+  <header class="save-header">
+    <a href="./index.html" aria-label="返回学院"><img src="./assets/overtone.svg" width="34" height="34" alt="">OVERTONE</a>
+    <a href="./learning-atlas.html">学习图谱</a>
+  </header>
+  <main class="save-main" id="save-main">
+    <div class="save-intro">
+      <p class="save-kicker">浏览器本地工具 · 版本 1</p>
+      <h1>把练习带走。</h1>
+      <p>将这台浏览器里的学院草稿和学习图谱保存为 JSON，再在另一台设备或浏览器里导入。文件不会上传。</p>
+    </div>
+    <div class="save-grid">
+      <section class="save-card" aria-labelledby="save-export-title">
+        <h2 id="save-export-title">导出当前记录</h2>
+        <p>包含学院偏好、Studio 设置、期末作品、本地学习分数，以及图谱访问、收藏和自记排练。</p>
+        <button type="button" id="save-export">下载本地存档</button>
+        <button type="button" id="save-recovery" hidden>下载上次替换前的恢复副本</button>
+      </section>
+      <section class="save-card" aria-labelledby="save-import-title">
+        <h2 id="save-import-title">导入并替换</h2>
+        <p>请先保存并关闭其他学院标签页。选择文件只会预览，不会修改本地记录。</p>
+        <label for="save-file">选择 JSON 文件（最多 128 KiB）</label>
+        <input type="file" id="save-file" accept=".json,application/json">
+      </section>
+    </div>
+    <section class="save-card save-preview" id="save-preview" aria-labelledby="save-preview-title" hidden>
+      <h2 id="save-preview-title" tabindex="-1">核对将发生的变化</h2>
+      <div class="save-grid">
+        <div><h3>当前浏览器</h3><p id="save-destination"></p></div>
+        <div><h3>文件内的记录</h3><p id="save-incoming"></p></div>
+      </div>
+      <p>学院和图谱记录将整体替换，不会合并。文件中没有某项记录时，本机对应项会被清除。替换前会先在本机保留一份恢复副本。</p>
+      <div class="save-actions">
+        <button type="button" id="save-cancel">取消，不修改</button>
+        <button type="button" id="save-confirm" class="save-confirm">确认替换本地记录</button>
+      </div>
+    </section>
+    <p id="save-status" role="status" aria-live="polite">尚未选择文件。</p>
+    <details>
+      <summary>哪些内容不会被带走？</summary>
+      <p>只处理 Academy 和 Atlas 的两项持久记录。不含设备延迟校准、临时 MIDI、WAV 或音频、浏览器会话数据，以及限当前标签页的展示路线令牌。不含凭据、银行或其他站点的数据。</p>
+      <p>本地奖励、分数和自记排练可以被修改。导入它们不会证明本人通过测验，也不是资质凭证。存档可能含你填写的作品名，请妥善保管。</p>
+      <p>如果原页面仍开着，重新加载后才会读取导入内容。替换前请先关闭其他学院标签页，以免旧页面随后写回草稿。</p>
+    </details>
+    <noscript><p>本地存档工具需要 JavaScript。关闭脚本时不会读取或修改记录。</p></noscript>
+  </main>
+</body>
+</html>
