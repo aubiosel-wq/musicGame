@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#28252b"><title>版本证据扫描室 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/version-scanner.css">
+<script type="module" src="/src/version-scanner-game.js"></script></head>
+<body class="vs-page"><a class="vs-skip" href="#vs-desk">跳到证据报告台</a>
+<header class="vs-top"><a href="/">← Overtone Music Academy</a><span>ARCHIVE 46 · PRIMARY WITNESSES</span></header>
+<main class="vs-main"><header><span class="vs-kicker">C05.06 / SEE WHAT THE SOURCE ACTUALLY SAYS</span><h1>版本证据扫描室</h1><p>把两份原始文献的对应段落对齐。用页码和音乐线索说明哪里不同，不必判断哪种演奏“更正确”。</p></header>
+<div class="vs-layout">
+<section class="vs-stage"><h2>空间对读台</h2><canvas id="vs-canvas" aria-hidden="true"></canvas>
+<p id="vs-fallback" class="vs-note" hidden>空间画面不可用；对齐按钮、复绘、原件链接与报告台仍可用。</p>
+<div class="vs-actions vs-pads" id="vs-pads" role="group" aria-label="扫描对齐格"></div>
+<div class="vs-actions vs-pads"><label><input type="checkbox" id="vs-overlay"> 叠置复绘</label><button id="vs-a">听 A 的低音</button><button id="vs-b">听 B 的低音</button><button id="vs-stop" disabled>停止</button><label><input type="checkbox" id="vs-mute"> 静音</label></div>
+<p class="vs-live" id="vs-audio" role="status"></p><p class="vs-note vs-pads" id="vs-scope"></p>
+<div id="vs-reduction"></div><details class="vs-pads"><summary>对齐格的等效文字</summary><ol id="vs-equivalent"></ol></details></section>
+<section class="vs-desk" id="vs-desk"><nav class="vs-actions"><button id="vs-coach" aria-pressed="true">01 校对印本</button><button id="vs-transfer" aria-pressed="false" disabled>02 独立对读</button></nav>
+<h2 id="vs-title" tabindex="-1"></h2><p id="vs-task" class="vs-note"></p>
+<div class="vs-sources" id="vs-sources"></div>
+<fieldset><legend>填写证据报告</legend>
+<label for="vs-work">作品身份<select id="vs-work"></select></label><label for="vs-source">提出该差异的原始文献<select id="vs-source"></select></label>
+<label for="vs-slot">对齐格<select id="vs-slot"></select></label><label for="vs-observation">原件可观察到什么<select id="vs-observation"></select></label></fieldset>
+<button id="vs-submit" class="vs-primary" disabled>核对作品、文献和位置</button><p id="vs-status" class="vs-live" role="status"></p>
+<section id="vs-result" hidden class="vs-result"><h3 id="vs-result-title" tabindex="-1"></h3><p id="vs-proof"></p></section>
+<footer>巴赫的历史作品与本页的短复绘不等同于藏馆扫描图。这里只链接原件，不复制扫描、不播放历史录音。另见校勘背景：<a href="https://blog.henle.de/en/2012/04/16/on-the-lookout-for-the-lost-measure-bach%E2%80%99s-c-major-prelude-from-the-well-tempered-clavier-i/" target="_blank" rel="noopener noreferrer">Henle：插入小节传统</a>；<a href="https://onlinelibrary.wiley.com/doi/full/10.1111/musa.12237" target="_blank" rel="noopener noreferrer">Wagner：笔记中的圈出补写</a>。</footer>
+</section></div></main></body></html>

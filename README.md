@@ -192,6 +192,10 @@ Choose **指挥入场观谱厅**. Read a three-staff score in perspective, disti
 
 Choose **改编接力工坊**. Reorchestrate an unchanged fourteen-note melody into a different trio, hand off phrases and write support that respects each player's range.
 
+## 3D Version Scanner
+
+Choose **版本证据扫描室**. Compare three traceable BWV 846 source witnesses at a virtual scanner, locate one variant and identify exactly which edition supports it.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -1235,11 +1235,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "为实际历史作品的一次特定版本差异指认可信材料。",
-      "mechanism": "对照有合法授权的真实谱本和录音，两档并列。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "对齐柏林亲笔本、苏黎世早期印本或耶鲁键盘笔记的短段，以原件定位 BWV 846 的不同。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "version-scanner",
+        "entry": "version-scanner.html"
+      },
       "evidence": {
-        "criterion": "当前原创档案不能被称作史料，授权及导师核实另验。",
+        "criterion": "比较具名原件的不同小节和记谱事实，提交作品、证本、位置及观察；不把差异归因于未证实的编辑。",
+        "unit": {
+          "file": "test/version-scanner.test.js",
+          "testName": "evidence classification independently rejects wrong work, source, location or interpretation"
+        },
+        "browser": {
+          "file": "qa/version-scanner.cjs",
+          "probe": "work/witness/location rejection"
+        },
         "external": null
       }
     },

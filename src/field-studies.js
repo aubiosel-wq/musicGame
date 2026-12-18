@@ -41,6 +41,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'meter-lock', file: 'meter-lock.html', title: '五拍闸桥', icon: 'rhythm' }),
   Object.freeze({ id: 'entrance-gallery', file: 'entrance-gallery.html', title: '指挥入场观谱厅', icon: 'book' }),
   Object.freeze({ id: 'arrangement-atelier', file: 'arrangement-atelier.html', title: '改编接力工坊', icon: 'layers' }),
+  Object.freeze({ id: 'version-scanner', file: 'version-scanner.html', title: '版本证据扫描室', icon: 'library' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
