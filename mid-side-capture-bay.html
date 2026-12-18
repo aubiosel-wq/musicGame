@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22303a">
+<title>中侧拾音台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/mid-side-capture-bay.css">
+<script type="module" src="./src/mid-side-capture-bay-game.js"></script>
+</head><body>
+<a class="msb-skip" href="#msb-editor">跳到原生拾音与接线控制</a>
+<header class="msb-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#mid-side-capture-bay">返回学院图谱</a></header>
+<main>
+<header class="msb-hero">
+<p class="msb-kicker">RECORDING LAB / MID–SIDE</p><h1>中侧拾音台</h1>
+<p>先摆两支虚拟拾音器，再接左右声道。监听响度可以一起改变；原始折叠能不能回到中置，必须另算。</p>
+<div class="msb-controls" role="group" aria-label="拾音场">
+<button id="msb-guide" type="button" aria-pressed="true">导练场</button><button id="msb-transfer" type="button" aria-pressed="false" disabled>独立换场</button>
+</div></header>
+<div class="msb-grid">
+<section id="msb-stage" class="msb-card" aria-labelledby="msb-title">
+<p class="msb-kicker">01 / CAPTURE &amp; PATCH</p><h2 id="msb-title">虚拟拾音与接线</h2>
+<p id="msb-brief"></p>
+<div class="msb-controls msb-tool" role="group" aria-label="当前空间工具"><button id="msb-tool-mount" type="button" aria-pressed="true">挂点</button><button id="msb-tool-yaw" type="button" aria-pressed="false">转向</button><button id="msb-tool-patch" type="button" aria-pressed="false">接线</button></div>
+<div class="msb-controls" role="group" aria-label="当前编辑的拾音器"><button id="msb-mid" type="button" aria-pressed="true">选 Mid</button><button id="msb-side" type="button" aria-pressed="false">选 Side</button></div>
+<canvas id="msb-canvas" tabindex="0" aria-label="立体中侧拾音台。点挂点移动所选拾音器，转向盘选世界方位；接线板选所选支路的带符号端子。方向键切换当前工具的候选，回车确认。下方原生表单可完成同样操作。" aria-describedby="msb-stage-key"></canvas>
+<p id="msb-fallback" hidden>三维显示不可用。用下方原生表单仍可摆放、转向、接线、试听和检查。</p>
+<p id="msb-stage-key" class="msb-small">同一点的两个模型拾音器会在画面上竖向错开，声学坐标不分离。虚线与 ± 分别标示方向、极性或已写接线，不是推荐答案。</p>
+<p id="msb-location" class="msb-status" aria-live="polite">请选择要移动的拾音器。</p>
+<a class="msb-link" href="#msb-editor">查看全部原生控制</a>
+</section>
+<section id="msb-editor" class="msb-card" aria-labelledby="msb-editor-title">
+<p class="msb-kicker">02 / CONTROL EVERY BRANCH</p><h2 id="msb-editor-title">两支拾音器与四条支路</h2>
+<div class="msb-pair">
+<fieldset><legend>Mid 拾音器</legend>
+<label>挂点<select id="msb-mid-mount" autocomplete="off"></select></label><label>方向图<select id="msb-mid-pattern" autocomplete="off"></select></label><label>世界方位<select id="msb-mid-yaw" autocomplete="off"></select></label>
+</fieldset>
+<fieldset><legend>Side 拾音器</legend>
+<label>挂点<select id="msb-side-mount" autocomplete="off"></select></label><label>方向图<select id="msb-side-pattern" autocomplete="off"></select></label><label>世界方位<select id="msb-side-yaw" autocomplete="off"></select></label>
+</fieldset>
+</div>
+<p class="msb-small">不同挂点会改变距离与到达采样点；转向改变入射响应。物理拾音与电路接线独立。</p>
+<div class="msb-controls"><label>立体台当前支路<select id="msb-patch-branch" autocomplete="off"><option value="L-mid">Mid → 左</option><option value="L-side">Side → 左</option><option value="R-mid">Mid → 右</option><option value="R-side">Side → 右</option></select></label></div>
+<div class="msb-pair">
+<fieldset><legend>左声道 L</legend><label>Mid 端子<select id="msb-l-mid-sign" autocomplete="off"></select></label><label>Side 端子<select id="msb-l-side-sign" autocomplete="off"></select></label></fieldset>
+<fieldset><legend>右声道 R</legend><label>Mid 端子<select id="msb-r-mid-sign" autocomplete="off"></select></label><label>Side 端子<select id="msb-r-side-sign" autocomplete="off"></select></label></fieldset>
+</div>
+<label class="msb-single">仅右侧 Mid 支路延迟（采样点）<select id="msb-r-mid-delay" autocomplete="off"></select></label>
+<p class="msb-small">宽度同时作用于左右的 Side 量；这个延迟只作用于右侧的一条 Mid 支路。</p>
+<p id="msb-state" class="msb-status" role="status"></p>
+<a class="msb-link" href="#msb-stage">回到立体台</a>
+</section>
+<section id="msb-monitor" class="msb-card msb-monitor" aria-labelledby="msb-monitor-title">
+<p class="msb-kicker">03 / MEASURE THEN LISTEN</p><h2 id="msb-monitor-title">原始折叠与监听</h2>
+<div class="msb-pair">
+<label>较窄宽度<input id="msb-width-narrow" type="range" min="0" max="1" step=".01" autocomplete="off"></label><label>较宽宽度<input id="msb-width-wide" type="range" min="0" max="1" step=".01" autocomplete="off"></label>
+<label>当前比较<select id="msb-width-pass" autocomplete="off"><option value="narrow">较窄</option><option value="wide">较宽</option></select></label>
+<label>试听路由<select id="msb-view" autocomplete="off"><option value="stereo">立体声 L/R</option><option value="fold">折叠单声道</option><option value="mid">原始 Mid 独听</option><option value="side">原始 Side 独听</option><option value="left">只听左声道</option><option value="right">只听右声道</option></select></label>
+</div>
+<div class="msb-controls">
+<button id="msb-measure" type="button">测当前方案</button><button id="msb-play" type="button" class="msb-primary">试听当前路由</button><button id="msb-stop" type="button" disabled>停止</button><label class="msb-check"><input id="msb-muted" type="checkbox">静音</label>
+</div>
+<p id="msb-audio" class="msb-status" role="status">只有主动试听会发声。测量可无声进行。</p>
+<div class="msb-meter-frame"><h3>测量读数</h3><div id="msb-meters" aria-live="polite"></div>
+<p class="msb-small">原始折叠在监听增益之前计算；监听增益在两边一起应用。两种读数不能互换。</p></div>
+<div class="msb-controls"><button id="msb-check" type="button" class="msb-primary">检查捕获、接线与两种宽度</button></div>
+<p id="msb-result" class="msb-status" role="status"></p><ul id="msb-errors"></ul>
+</section>
+</div>
+<footer>原创合成练习，使用理想方向图与模拟距离，不接入设备麦克风，不测量真实录音室，不评定监听安全或专业录音能力。</footer>
+</main></body></html>

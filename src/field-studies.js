@@ -115,6 +115,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'release-keys', file: 'release-keys.html', title: '连音与离键台', icon: 'pitch', area: 'score' }),
   Object.freeze({ id: 'string-harmonic-luthier', file: 'string-harmonic-luthier.html', title: '弦泛音配器台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'foreground-reduction-desk', file: 'foreground-reduction-desk.html', title: '前景声部还原台', icon: 'route', area: 'score' }),
+  Object.freeze({ id: 'mid-side-capture-bay', file: 'mid-side-capture-bay.html', title: '中侧拾音台', icon: 'studio', area: 'sound' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
