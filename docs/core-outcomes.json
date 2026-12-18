@@ -527,13 +527,13 @@
       "mechanism": "ABX 控制台只显示播放状态，提交 A 或 B。",
       "status": "practice",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/ear/contour",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "timbre-theatre",
+        "entry": "timbre-theatre.html"
       },
       "evidence": {
-        "criterion": "固定示例可练；不当成开放性听写。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在更换起音与载体的合奏中追踪轮廓；实际计分是载体选择，并非直接的轮廓同异判定，仍记练习。",
+        "sourceFile": "src/timbre-theatre-model.js",
         "external": null
       }
     },

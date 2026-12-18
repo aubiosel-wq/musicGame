@@ -128,6 +128,10 @@ Choose **转调信号站** to route through a genuinely shared chord, prepare a 
 
 Choose **室内乐配器桌** to route three supplied parts to simulated ensemble instruments, adjust register, articulation and dynamics, then compare A/B playback and written notes against concert pitch. Pass more than one orchestration when it meets the new scene brief. The range and clarity rules are explicitly bounded teaching models.
 
+## 3D Timbre Theatre
+
+Choose **织声小剧场**. Learn by isolating lines and comparing illustrative synthesized timbres. Then follow an original motif as register, carrier and seat change. The independent mix is solvable in mono, and audition does not light up the transfer answers.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

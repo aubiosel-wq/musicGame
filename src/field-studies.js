@@ -25,6 +25,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'festival-workshop', file: 'festival-workshop.html', title: '音乐节制作工坊', icon: 'route' }),
   Object.freeze({ id: 'modulation-station', file: 'modulation-station.html', title: '转调信号站', icon: 'harmony' }),
   Object.freeze({ id: 'orchestration-desk', file: 'orchestration-desk.html', title: '室内乐配器桌', icon: 'layers' }),
+  Object.freeze({ id: 'timbre-theatre', file: 'timbre-theatre.html', title: '织声小剧场', icon: 'ear' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

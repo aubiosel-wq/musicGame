@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#281b2b"><title>织声小剧场 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/timbre-theatre.css">
+<script type="module" src="/src/timbre-theatre-game.js"></script>
+</head><body class="tt-page">
+<a class="tt-skip" href="#tt-desk">跳到听辨工作台</a>
+<header class="tt-top"><a href="/">← Overtone Music Academy</a><small>HOUSE 29 / THE LISTENING STAGE</small></header>
+<main class="tt-main">
+  <header class="tt-intro"><span>C02 / C06 · FOLLOW THE LINE</span><h1>织声小剧场</h1><p>同一条旋律可以由不同音色接力。先记住它的节奏和音高走向，再听每一句是谁把它传下去。</p></header>
+  <div class="tt-grid">
+    <section class="tt-stage" aria-labelledby="tt-stage-title">
+      <header><h2 id="tt-stage-title">三席 · 双线</h2><span>ACOUSTIC STUDY <i></i></span></header>
+      <canvas id="tt-canvas" aria-hidden="true"></canvas>
+      <p id="tt-fallback" class="tt-note" hidden>此设备无法绘制剧场；所有音频与作答都能通过下方控件完成。</p>
+      <div class="tt-stage-controls">
+        <p id="tt-stage-hint" class="tt-note"></p>
+        <div class="tt-actions"><button id="tt-mix" class="tt-primary">播放四句合奏</button><button id="tt-reference">听原动机</button><button id="tt-stop" disabled>停止</button></div>
+        <div class="tt-actions tt-isolate" id="tt-isolate" role="group" aria-label="指导模式分离声部">
+          <button id="tt-motif">只听动机线</button><button id="tt-counter">只听对照线</button>
+        </div>
+        <div class="tt-actions tt-settings">
+          <label><input type="checkbox" id="tt-stereo"> 可选立体声座位</label>
+          <label><input type="checkbox" id="tt-mute"> 本场静音</label>
+        </div>
+        <p id="tt-audio" class="tt-live" role="status">默认所有席位居中播放，单扬声器也可完成听辨。</p>
+      </div>
+    </section>
+    <section class="tt-desk" id="tt-desk" aria-labelledby="tt-case">
+      <nav class="tt-actions" aria-label="练习进度"><button id="tt-coach" aria-pressed="true">01 分轨排练</button><button id="tt-transfer" aria-pressed="false" disabled>02 黑场追线</button><button id="tt-next" hidden>换一个新动机</button></nav>
+      <h2 id="tt-case" tabindex="-1"></h2><p id="tt-task" class="tt-note"></p>
+      <details id="tt-notes" open><summary>这里练两件事：认音色，追旋律</summary><p>音色不是座位或音高。在同一个参考音高上听三种合成音，比较起音、衰减和泛音。再听合奏时，动机会移高或移低，但各音之间的间隔和节奏不变；对照线有另一种节奏，不能总凭音区来跟踪。</p>
+      <p class="tt-guide" id="tt-contour"></p></details>
+      <fieldset>
+        <legend>1 · 听三种声音，辨匿名样本</legend>
+        <div class="tt-actions" id="tt-references"></div>
+        <div class="tt-actions tt-pick"><button id="tt-anon">听匿名样本</button><label for="tt-sample">样本的音色</label><select id="tt-sample"></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 标记四句的动机接力</legend>
+        <p class="tt-note">先听完整合奏，再用单句重听核对。盲听不会显示发声席位或单独播放对照线。</p>
+        <div class="tt-answers" id="tt-answers"></div>
+      </fieldset>
+      <button class="tt-primary" id="tt-submit" disabled>核对听觉证据</button>
+      <p id="tt-progress" class="tt-live" role="status"></p>
+      <section id="tt-feedback" class="tt-feedback" aria-labelledby="tt-feedback-title" hidden><h3 id="tt-feedback-title" tabindex="-1"></h3><ul id="tt-results"></ul></section>
+      <footer>音色的起音、泛音与旋律分流参考 <a href="https://www.mcgill.ca/mpcl/files/mpcl/mcadams_2019_timbreacoustperceptcogn_ch8.pdf" target="_blank" rel="noopener noreferrer">Stephen McAdams · Timbre as a Structuring Force in Music</a> 与 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3548835/" target="_blank" rel="noopener noreferrer">Elliott、Hamilton、Theunissen 的声学研究</a>。均为原创教学用合成声音，不是真实管弦乐器识别、历史录音或听力诊断。</footer>
+    </section>
+  </div>
+</main>
+</body></html>
