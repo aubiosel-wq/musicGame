@@ -262,6 +262,10 @@ Choose **四拍组装室**. Patch four equal quarter-note modules with new subdi
 
 Choose **铜管分句排练室**. Plan an appropriate brass breath without moving the protected entrance or accompaniment.
 
+## 3D Contrast Workshop
+
+Choose **对比段工坊**. Compose a contrasting B between two exact A statements in a new key and tempo.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

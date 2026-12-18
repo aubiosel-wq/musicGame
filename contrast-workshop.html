@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191c2c"><title>对比段工坊 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/contrast-workshop.css"><script type="module" src="/src/contrast-workshop-game.js"></script></head>
+<body class="cw-page"><a class="cw-skip" href="#cw-desk">跳到 B 段编辑台</a><header class="cw-top"><a href="/">← Overtone Music Academy</a><span>COMPOSITION WORKSHOP / 66</span></header>
+<main class="cw-main"><header class="cw-intro"><span class="cw-kicker">C07.06 / FORM THROUGH COMPOSITION</span><h1>对比段工坊</h1><p>主题在舞台两侧原样响起。中间这一小节由你写：用不同的起音节奏和开头音高走向，让主题的回归听得出来。</p></header>
+<div class="cw-layout"><section class="cw-stage" aria-labelledby="cw-stage-title"><div class="cw-stage-head"><h2 id="cw-stage-title">三折音台</h2><span>原陈述 · 对比段 · 原样回归</span></div><canvas id="cw-canvas" aria-hidden="true"></canvas><p id="cw-fallback" class="cw-note" hidden>无法绘制三折音台；可在编辑台用原生下拉选单写出同一段音乐。</p>
+<p class="cw-note">点中央矩阵可选择音高；再点已选灯可置为休止。右方编辑台支持键盘和触屏。</p>
+<div class="cw-actions"><button id="cw-a">只听主题 A</button><button id="cw-b" disabled>试听我的 B</button><button id="cw-full" class="cw-primary">演奏 A → B → A</button><button id="cw-stop" disabled>停止</button><label><input type="checkbox" id="cw-mute"> 静音</label></div><p id="cw-audio" role="status" class="cw-live"></p></section>
+<section id="cw-desk" class="cw-desk" aria-labelledby="cw-case">
+<div class="cw-actions cw-nav"><button id="cw-coach" aria-pressed="true">01 引导作曲</button><button id="cw-transfer" aria-pressed="false" disabled>02 独立创作</button><button id="cw-next" hidden>换一个主题</button></div>
+<h2 id="cw-case" tabindex="-1"></h2><p id="cw-task" class="cw-note"></p>
+<p id="cw-source" class="cw-theme"></p>
+<details id="cw-hint" open><summary>本练习的对比规则</summary><ul><li>写 3 到 7 个短音；没填的八分格是休止。</li><li>与 A 比较，至少两个八分格的「有起音 / 无起音」状态不同。只改音高不算节奏对比。</li><li>把 B 的前两个实际发声音写成与 A 相反的上行或下行；相同音高不算走向。</li></ul></details>
+<div id="cw-grid" role="group" aria-label="B 段八格编辑台"></div>
+<div class="cw-actions"><button id="cw-check" class="cw-primary">核对对比规则</button><button id="cw-clear">清空 B 段</button></div><p id="cw-edit-status" class="cw-live" role="status"></p>
+<section id="cw-feedback" hidden aria-labelledby="cw-result"><h3 id="cw-result" tabindex="-1"></h3><ul id="cw-proof"></ul><p id="cw-listen-note" class="cw-note"></p></section>
+<footer>A–B–A 的陈述、对比与再现参见 <a href="https://musictheory.pugetsound.edu/mt21c/TernaryForm.html" target="_blank" rel="noopener noreferrer">University of Puget Sound · Ternary Form</a>。每段一小节，只模拟主题原样回归，不是完整的三部曲式作品。音频为原创合成；这些约束不评审创意、演奏技巧或艺术价值。</footer>
+</section></div></main></body></html>

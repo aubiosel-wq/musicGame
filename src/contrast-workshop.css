@@ -1,0 +1,48 @@
+.cw-page{margin:0;min-height:100vh;color:#f1ebe9;background:radial-gradient(ellipse at 8% 2%,#39303d 0%,transparent 35rem),#141a26;font-family:ui-sans-serif,system-ui,"PingFang SC",sans-serif}
+.cw-page *{box-sizing:border-box}
+.cw-page a{color:#ffe3ba;text-underline-offset:.22em}
+.cw-page :focus-visible{outline:3px solid #c5f4d2;outline-offset:3px}
+.cw-page [hidden]{display:none!important}
+.cw-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:1rem max(1.1rem,4vw);gap:.5rem 1.25rem;border-bottom:1px solid #7a617458;background:#19182399}
+.cw-top span,.cw-kicker{font:700 .69rem ui-monospace,monospace;letter-spacing:.16em;color:#ffd5ac}
+.cw-main{max-width:1510px;margin:auto;padding:clamp(.8rem,3.4vw,3.3rem)}
+.cw-intro h1{font-size:clamp(2rem,6vw,4.8rem);line-height:1;margin:.49em 0 .22em;letter-spacing:-.045em}
+.cw-intro p{max-width:55em;margin:.8rem 0 1.3rem;color:#ddd2d2;line-height:1.65}
+.cw-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(.8rem,2.1vw,1.8rem);align-items:start}
+.cw-stage,.cw-desk{min-width:0;padding:clamp(.7rem,1.5vw,1.3rem);background:#262633;border-radius:.85rem;border:1px solid #775e74;box-shadow:0 .6rem 2.1rem #0003}
+.cw-stage-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem}
+.cw-stage-head span{font:.69rem ui-monospace,monospace;color:#ead7d1}
+.cw-page h2,.cw-page h3{margin:.35rem 0 .75rem;line-height:1.25}
+.cw-page h2{font-size:clamp(1.15rem,2.3vw,1.55rem)}
+#cw-canvas{width:100%;height:clamp(16.2rem,47vw,32rem);margin:.25rem 0 .15rem;display:block;border-radius:.55rem;background:#182234;border:1px solid #5c576b;cursor:crosshair;touch-action:manipulation}
+.cw-note,.cw-page footer{font-size:.87rem;line-height:1.6;color:#e4d9d8}
+.cw-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.42rem;margin:.55rem 0}
+.cw-actions label{display:flex;align-items:center;gap:.38rem;min-height:44px;padding-inline:.25rem}
+.cw-actions input{width:1.1rem;height:1.1rem;accent-color:#bef0ca}
+.cw-page button,.cw-page select{font:inherit;color:#fff8f0;border:1px solid #898295;background:#34374a;border-radius:.45rem;min-height:44px;padding:.5rem .65rem}
+.cw-page button{cursor:pointer;font-size:.85rem}
+.cw-page button:disabled{opacity:.47;cursor:default}
+.cw-page button:not(:disabled):hover{border-color:#fff2d5}
+.cw-page button.cw-primary{color:#152824;background:#c5edce;border-color:#d3f4d7;font-weight:700}
+.cw-page button[aria-pressed="true"]{background:#6d4c61;border-color:#ffc899}
+.cw-nav{margin-top:0}
+.cw-theme{font:600 .85rem/1.6 ui-monospace,monospace;padding:.65rem .7rem;border-radius:.43rem;background:#383141;color:#ffe1bc}
+.cw-desk details{font-size:.87rem;line-height:1.5;margin:.55rem 0 .8rem;color:#eee1d9}
+.cw-desk summary{cursor:pointer;padding-block:.37rem;color:#ffe2b9}
+.cw-page ul{padding-left:1.3rem;margin:.35rem 0 .65rem}
+.cw-page li{margin:.3rem 0}
+#cw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem .43rem}
+#cw-grid label{display:grid;gap:.28rem;padding:.35rem .3rem;border-bottom:2px solid transparent;min-width:0}
+#cw-grid label:nth-child(odd){background:#202332}
+#cw-grid label.cw-filled{border-color:#b5e5c2}
+#cw-grid span{font-size:.74rem;color:#eae3df}
+#cw-grid select{width:100%;padding:.35rem .2rem;font-size:.77rem}
+.cw-live{min-height:1.2rem;margin:.6rem 0;font-size:.87rem;color:#ceebd8}
+#cw-feedback{border-left:3px solid #c5edce;background:#30343d;margin:.85rem 0;padding:.68rem .78rem}
+#cw-feedback li,#cw-feedback p{font-size:.88rem;line-height:1.45}
+.cw-page footer{border-top:1px solid #736671;margin-top:1rem;padding-top:.6rem}
+.cw-skip{position:absolute;left:.8rem;top:.5rem;transform:translateY(-150%);padding:.65rem;background:#1b2431;z-index:5}
+.cw-skip:focus{transform:none}
+@media(max-width:850px){.cw-layout{grid-template-columns:1fr}}
+@media(max-width:400px){#cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cw-stage,.cw-desk{padding:.58rem}}
+@media(prefers-reduced-motion:reduce){.cw-page *{animation:none!important;transition:none!important}}

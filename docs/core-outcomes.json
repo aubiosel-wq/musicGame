@@ -1762,16 +1762,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在原动机之外写一个对比性 B 段，通过主题回归规则检查。",
-      "mechanism": "在终章编辑两段并用 A–B–A 检查材料回归。",
-      "status": "practice",
+      "mechanism": "在三维编辑台自由写八格 B 段，试听完整 A–B–A，并用新主题与速度完成迁移。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#studio/finale",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "contrast-workshop",
+        "entry": "contrast-workshop.html"
       },
       "evidence": {
-        "criterion": "已有终章固定判分，不替代大曲式作品及审美审阅。",
-        "sourceFile": "src/score-model.js",
+        "criterion": "写一个可听的 B 段满足规定的节奏和开头走向对比；独立保持 A 段原样及准时返回。",
+        "unit": {
+          "file": "test/contrast-workshop.test.js",
+          "testName": "different valid answers have independent pitches and rhythms, in every new source"
+        },
+        "browser": {
+          "file": "qa/contrast-workshop.cjs",
+          "probe": "unchanged A return"
+        },
         "external": null
       }
     },
