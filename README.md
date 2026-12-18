@@ -278,6 +278,12 @@ Choose **双层权利调度台**. Clear two separate evidence layers for a ficti
 
 Choose **听辨证据台**. Compare aggregate and stratified evidence, then calculate what missing records really allow you to conclude.
 
+[Specialist pilots and separate acceptance criteria](docs/specialist-pilots.md).
+
+## 3D Suspension Workshop
+
+Choose **延留音对位工坊**. Write 4–3 and 7–6 suspensions with an actual tie while the bass remains fixed. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202d42"><title>延留音对位工坊 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/suspension-workshop.css"><script type="module" src="/src/suspension-workshop-game.js"></script></head>
+<body class="su-page"><a class="su-skip" href="#su-desk">跳到上声部编辑台</a><header class="su-top"><a href="/">← Overtone Music Academy</a><span>SPECIALIST PILOT / 70</span></header>
+<main class="su-main"><header class="su-hero"><span>S03 作曲专项试点 · 第四类对位局部练习</span><h1>延留音对位工坊</h1><p>低声部换音时，上声部可以不重新起音。把同一音延过小节线，在强拍形成不协和，再在原低音上向下级进解决。</p></header>
+<div class="su-layout"><section class="su-stage" aria-labelledby="su-stage-title"><h2 id="su-stage-title">三塔声部桥</h2><canvas id="su-canvas" aria-hidden="true"></canvas><p class="su-note" id="su-fallback" hidden>无法绘制三塔声部桥；右方原生音高选单和延音线开关具备同样功能。</p><p class="su-note">点击每塔灯位可指定音高，再点该灯可移除。首两塔间的桥面按钮是延音线开关，不是让两音分别变响。</p>
+<div class="su-actions"><button id="su-bass">只听定旋律</button><button id="su-draft" class="su-primary">演奏我的上声部＋定旋律</button><button id="su-tied" disabled>同音比较：延音</button><button id="su-attack" disabled>同音比较：重奏</button><button id="su-stop" disabled>停止</button><label><input type="checkbox" id="su-mute"> 静音</label></div>
+<p id="su-audio" class="su-live" role="status"></p></section>
+<section id="su-desk" class="su-desk" aria-labelledby="su-title">
+<nav class="su-actions"><button id="su-guide" aria-pressed="true">01 引导写作</button><button id="su-transfer" aria-pressed="false" disabled>02 独立写作</button><button id="su-next" hidden>另一段定旋律</button></nav>
+<h2 id="su-title" tabindex="-1"></h2><p id="su-cantus" class="su-cantus"></p><p id="su-task" class="su-note"></p>
+<details id="su-rules" open><summary>本练习判定范围</summary><ul><li>弱处准备音与定旋律协和；强处由同一音延过小节线，不得再起音。</li><li>只收上声部的 4–3 或 7–6；强拍协和的跨线音可属于切分，但不是本题要求的延留。</li><li>解决音必须向下一个本调相邻音，不能改变同小节的低音。</li></ul></details>
+<div id="su-edit" role="group" aria-label="上声部音高"></div><label class="su-tie"><input type="checkbox" id="su-tie"> 连接准备音和强拍：不重奏的延音线</label><p id="su-status" class="su-live" role="status"></p>
+<div class="su-actions"><button id="su-grade" class="su-primary">核对准备、延留与解决</button><button id="su-clear">清空草稿</button></div>
+<section id="su-feedback" hidden><h3 id="su-result" tabindex="-1"></h3><ul id="su-proof"></ul></section>
+<footer>规则依据：<a href="https://musictheory.pugetsound.edu/mt21c/FourthSpecies.html" target="_blank" rel="noopener noreferrer">University of Puget Sound · Fourth Species Counterpoint</a>。仅训练局部两声部、定旋律在下、上方单音程的 4–3 / 7–6；三拍练习是同机制的节拍改编，不是教材的整首第四类作业。不检查整首开头、终止、长程走向或所有风格规则，不计入基础 72 项。</footer></section></div></main></body></html>
