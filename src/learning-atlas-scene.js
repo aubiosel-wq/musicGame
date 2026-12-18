@@ -122,6 +122,24 @@ function backdrop(ctx,w,h,p,color){
   });
   face(pts,'#a896686e','#c9b58e',.9);
 }
+// A neutral, ground-plane penumbra binds the stone plinth to the floor. It is
+// painted below both route lines and portals, not over their hit labels.
+function footingShadow(ctx,p,{x,z}){
+  // The aisle lamps sit behind the plinths: keep the contact dense under the
+  // sill and let it fall forward and outward across the nearest paving seam.
+  const sx=x+Math.sign(x)*.44, sz=z-.81;
+  const [cx,cy]=p(v(sx,.024,sz));
+  const rx=(p(v(sx+1.99,.024,sz))[0]-p(v(sx-1.99,.024,sz))[0])*.5;
+  const ry=(p(v(sx,.024,sz-1.92))[1]-p(v(sx,.024,sz+1.92))[1])*.5;
+  ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);
+  const shade=ctx.createRadialGradient(0,0,.12,0,0,1);
+  shade.addColorStop(0,'#070f18e3');
+  shade.addColorStop(.58,'#070f18b8');
+  shade.addColorStop(.83,'#070f184d');
+  shade.addColorStop(1,'#070f1800');
+  ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
+}
 function gate(ctx,p,room,target,selected,alternate,bookmark,opened){
   const {x,z,color}=room;
   const {face,line,box}=world(ctx,p);
@@ -168,6 +186,7 @@ export function mountLearningAtlas(canvas,choose){
   if(!ctx){canvas.dataset.atlasRenderer='unavailable';return{render(){},dispose(){}};}
   canvas.dataset.atlasRenderer='perspective';
   const win=canvas.ownerDocument.defaultView;
+  const highContrast=win.matchMedia?.('(forced-colors: active)');
   const buffer=canvas.ownerDocument.createElement('canvas');
   let cache;
   try{cache=buffer.getContext('2d',{alpha:false});}catch{/* main canvas can draw the court directly */}
@@ -191,6 +210,7 @@ export function mountLearningAtlas(canvas,choose){
       }
     }
     if(cache)ctx.drawImage(buffer,0,0,w,h);else backdrop(ctx,w,h,project,color);
+    if(!highContrast?.matches)for(const room of rooms)footingShadow(ctx,project,room);
     const current=rooms.find(({id})=>id===selected),{line}=world(ctx,project);
     if(current){
       const path=[v(0,.065,-.5),v(0,.065,current.z-2.24),v(current.x,.065,current.z-2.24),v(current.x,.065,current.z-1.05)];
@@ -224,8 +244,9 @@ export function mountLearningAtlas(canvas,choose){
   const resize=win.ResizeObserver?new win.ResizeObserver(resizeCanvas):null;
   if(resize)resize.observe(canvas);
   else win.addEventListener('resize',resizeCanvas);
+  highContrast?.addEventListener?.('change',redraw);
   return {
     render(next){model=next;redraw();},
-    dispose(){dead=true;resize?.disconnect();if(!resize)win.removeEventListener('resize',resizeCanvas);canvas.removeEventListener('click',pointer);},
+    dispose(){dead=true;highContrast?.removeEventListener?.('change',redraw);resize?.disconnect();if(!resize)win.removeEventListener('resize',resizeCanvas);canvas.removeEventListener('click',pointer);},
   };
 }
