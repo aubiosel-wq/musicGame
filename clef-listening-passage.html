@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#232538">
+<title>多谱号听写廊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/clef-listening-passage.css">
+<script type="module" src="./src/clef-listening-passage-game.js"></script>
+</head><body>
+<a class="cl-skip" href="#cl-editor">跳到原生记谱编辑</a>
+<header class="cl-bar"><a href="./index.html">← Overtone 音乐学院</a><span>C02 · 多谱号听写</span></header>
+<main>
+<header class="cl-hero"><p class="cl-kicker">LISTENING PASSAGE / FOLDOUT STAVES</p><h1>多谱号听写廊</h1>
+<p>从弱起听两条线。把音写回各自的谱架，再找出属和声的支点和回到主音的位置。舞台只显示你自己写下的音，原谱不会跟着声音点亮。</p>
+<div class="cl-row" aria-label="练习场次" role="group"><button id="cl-guide" aria-pressed="true">01 · 冬窗导练</button><button id="cl-transfer" aria-pressed="false" disabled>02 · 雨夜换谱</button></div></header>
+<div class="cl-grid">
+<section id="cl-stage" tabindex="-1" aria-labelledby="cl-title"><p class="cl-kicker">THE WRITING DESKS</p><h2 id="cl-title"></h2>
+<div class="cl-row"><button id="cl-prev" aria-disabled="true">← 上一小节</button><span id="cl-measure"></span><button id="cl-next" aria-disabled="false">下一小节 →</button></div>
+<canvas id="cl-canvas" role="img" aria-label="两个投影谱架。点上层或下层格的线与间选择音的位置，再用编辑器写入。画面中没有原题音符。"></canvas>
+<p id="cl-fallback" hidden>透视画面不可绘制。两个谱架的每条线和间都可在原生编辑器选择。</p>
+<p id="cl-selected"></p><a href="#cl-editor">到正在编辑的谱格 ↓</a>
+</section>
+<section aria-labelledby="cl-brief"><p class="cl-kicker">COMPARE / NOTATE / SUPPORT</p><h2 id="cl-brief">先听整段，再分别找证据</h2>
+<p id="cl-info"></p><p id="cl-help"></p>
+<ol><li>格号从 0 起，含弱起；每格是一八分音符，开头的预备拍不写进答案。</li>
+<li>先听两声部，再把起音、谱表位置和实际时值分别写下。改变谱号意味着同一条谱线未必是同一个音。</li><li>这是逐音输入的实音谱架：上方调性用于听觉定位，不自动套用调号或延续临时记号。例如 F 大调的 B♭ 也要明确选择降半音。</li>
+<li>把两个可听的结构锚点分别记下来。两音不能唯一决定和声；这里只判断原创例中的属和声支撑与随后确定回主。</li></ol>
+</section>
+</div>
+<section aria-labelledby="cl-audio-title"><p class="cl-kicker">BLIND PLAYBACK</p><h2 id="cl-audio-title">试听不显示参考答案</h2>
+<div class="cl-row"><button id="cl-hear">听整段原题</button><button id="cl-upper">导练：只听上声部</button><button id="cl-lower">导练：只听下声部</button><button id="cl-draft">听我写的两声部</button><button id="cl-stop" disabled>停止（Esc）</button></div>
+<label class="cl-toggle"><input id="cl-muted" type="checkbox"> 静音，仅做谱面校对</label>
+<p id="cl-audio" role="status">未开始试听。不会自动发声。</p>
+<details id="cl-reference"><summary>另做谱面校对（展开会显示原写谱）</summary><p>这是给不能使用声音时的独立路线。根据实音文字稿改写到该案谱号；结果记作谱面校对，不记作听写证据。</p><div id="cl-reference-content"></div></details>
+</section>
+<section id="cl-editor" tabindex="-1" aria-labelledby="cl-editor-title"><p class="cl-kicker">ONE NOTE / REGISTER</p><h2 id="cl-editor-title">写这个音的起点和位置</h2>
+<div class="cl-inputs">
+<label>正在编辑的谱架<select id="cl-part"><option value="upper">上声部</option><option value="lower">下声部</option></select></label>
+<label>起音格<select id="cl-position"></select></label>
+<label>线和间<select id="cl-line"></select></label>
+<label>临时升降<select id="cl-alter"><option value="0">自然音（♮）</option><option value="1">升半音</option><option value="-1">降半音</option></select></label>
+<label>响几格<select id="cl-duration"></select></label>
+</div>
+<p id="cl-note"></p><div class="cl-row"><button id="cl-place" class="cl-accent">写入此格</button><button id="cl-drop">删除这格的音</button><button id="cl-reset">清空这一场</button><a href="#cl-stage">回到谱架 ↑</a></div>
+<p id="cl-edit-status" role="status"></p>
+<details id="cl-my"><summary>阅读我已经写下的音</summary><ul id="cl-notes"></ul></details>
+</section>
+<section aria-labelledby="cl-structure-title"><p class="cl-kicker">HARMONIC EVIDENCE</p><h2 id="cl-structure-title">交两处和声锚点</h2>
+<div class="cl-inputs"><label>属功能开始支撑的位置（起音格）<select id="cl-dominant"></select></label><label>之后回到主功能的位置（起音格）<select id="cl-tonic"></select></label></div>
+<div class="cl-row"><button id="cl-grade" class="cl-accent">检查双线与锚点</button></div>
+<p id="cl-result" role="status"></p><ul id="cl-errors"></ul><p id="cl-proof"></p>
+</section>
+<footer><p>课程背景：<a href="https://catalog.juilliard.edu/preview_course_nopop.php?catoid=75&amp;coid=47847">Juilliard 2026–27 · ETMUS 211–212</a>。此处两个例曲是新写的，不是院校考试或教材。只核对数字谱面与有限的和声证据，不从一次通过推断听觉能力或学校资格。</p></footer>
+</main></body></html>
