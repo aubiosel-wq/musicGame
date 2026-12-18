@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c2936">
+<title>二重唱走位台 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/src/duet-blocking-studio.css"><script type="module" src="/src/duet-blocking-studio-game.js"></script>
+</head><body class="db">
+<a class="db-skip" href="#db-edit">跳到走位编辑</a>
+<nav class="db-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
+<main class="db-main">
+<header class="db-intro"><p class="db-kicker">VOCAL ARTS / BLOCKING A DUET</p><h1>二重唱走位台</h1>
+<p>两段乐句先后交到两个人手里，尾声再合在一起。谱和词的时间不能改；只有台上的路径和进入时点由你决定。</p></header>
+<div class="db-layout">
+<section class="db-card" aria-labelledby="db-stage-title">
+ <div class="db-head"><h2 id="db-stage-title">从检视席看台上</h2><p id="db-position"></p></div>
+ <canvas id="db-canvas" aria-hidden="true"></canvas>
+ <p class="db-small" id="db-fallback" hidden>立体台不可用。舞台点位按钮、拍次预览、路径核对和试听均可用。</p>
+ <p id="db-captions" class="db-caption" aria-live="polite">停在片头。</p>
+ <label class="db-scrub"><span>查看当前方案的拍次（从 0 起算）</span><input id="db-scrub" type="range" min="0" max="12" step=".05" value="0"></label>
+ <div class="db-actions" aria-label="比较试听">
+  <button type="button" id="db-neutral">听固定旋律</button><button type="button" id="db-live" class="db-primary">听当前走位</button>
+  <button type="button" id="db-a" disabled>听保留的 A 案</button><button type="button" id="db-guide-a">听导练 A 案</button><button type="button" id="db-stop" aria-disabled="true">停止声音</button>
+ </div>
+ <p id="db-audio" role="status">未播放。声音是无词合成音，不检测人的听觉。</p>
+</section>
+<section class="db-card" aria-labelledby="db-case">
+ <p class="db-kicker">ORIGINAL SCENE / FIXED SCORE</p><h2 id="db-case"></h2>
+ <div class="db-actions" aria-label="换场景"><button id="db-guide" type="button" aria-pressed="true">灯守导练</button><button id="db-transfer" type="button" aria-pressed="false">纸鸢独立场</button></div>
+ <p id="db-rules"></p>
+ <ul id="db-script"></ul>
+ <details><summary>查看不能改动的实音与时点</summary><div id="db-score"></div></details>
+ <p id="db-hint" class="db-small">导练：先声 L1，来者 L2，尾声两人分别 C1、L1，来者在 2.55 拍开始。这是一种方案。另写一套合格而声音不同的走位，比较两种效果。</p>
+</section>
+</div>
+<section class="db-card db-edit" id="db-edit" tabindex="-1" aria-labelledby="db-edit-title">
+ <div class="db-head"><h2 id="db-edit-title">放置四个走位记号</h2><p id="db-operation"></p></div>
+ <div class="db-actions" id="db-marks" aria-label="选择要编辑的角色时点"></div>
+ <p class="db-small">L/C/R 是排练桌左右与中央，1 最近、3 最远。选中一个角色时点后点 3D 地面或原生按钮。观看方向按左上方标出的检视席，不等于所有座位。</p>
+ <div class="db-floor" id="db-floor" aria-label="舞台点位"></div>
+ <div class="db-actions">
+  <label class="db-field">来者从翼侧起步 <select id="db-entry"></select></label>
+  <button id="db-submit" type="button" class="db-primary">检查当前案</button>
+  <button id="db-save" type="button">保留当前为 A 案</button>
+  <button id="db-compare" type="button">检查 A/B 两案有无可听变化</button>
+  <button id="db-clear" type="button">清空当前走位</button>
+ </div>
+ <p id="db-result" role="status"></p><ul id="db-feedback"></ul>
+</section>
+<section class="db-card db-scope" aria-labelledby="db-scope-title">
+ <h2 id="db-scope-title">只核对这个虚拟舞台</h2>
+ <ul>
+  <li>翼侧进场必须在应答的首音前到位。移动采用图上的直线路段，速度上限为每拍 4.7 场景单位；两角色全程至少相隔 1.25 单位，不能穿过景片。尾声对看需可见、间距至少 1.40 单位。</li>
+  <li>哨位至角色的直线是视线近似；景片遮挡或另一个角色穿过视线会改变代理增益。保护文本窗口以每 0.05 拍以内的采样检查，不能用尾声平衡去抵消这处遮挡。乐句首音使用当拍位置算出的模型增益；最低门槛为 0.50。</li>
+  <li>单一检视席，相对增益按距离衰减并乘遮挡因子，不是分贝、实体声场、听懂歌词或实际舞台安全测量。音高、起音、时值、正文和保留窗口不会随走位改写。</li>
+ </ul>
+ <p>两段词、谱、画面与合成音均原创。词以字幕呈现，声音不唱这些词。不捕捉或判断真实歌手的声音、身体、演技和能力。真实课业需要排练录像、乐谱、实际观众席测试和导师反馈。</p>
+ <p>本科背景：<a href="https://www.juilliard.edu/music/vocal-arts">The Juilliard School · Vocal Arts</a> 与 <a href="https://www.juilliard.edu/music/vocal-arts/performance-opportunities">本科歌剧与舞台机会</a>。本厅不是该校课程、演艺考核或认证。</p>
+</section>
+</main></body></html>

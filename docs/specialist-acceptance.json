@@ -146,8 +146,8 @@
         {
           "id": "S02.character-and-ensemble",
           "outcome": "角色意图与重唱调度",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "duet-blocking-studio",
           "acceptance": "换一段未见戏剧情境，空间换位、标注对话关系并比较多种不挡词的调度。",
           "notEvidence": "戏剧可信度和真实演唱须由导师判断。"
         },
