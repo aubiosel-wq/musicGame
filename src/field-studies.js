@@ -118,6 +118,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'mid-side-capture-bay', file: 'mid-side-capture-bay.html', title: '中侧拾音台', icon: 'studio', area: 'sound' }),
   Object.freeze({ id: 'vowel-resonance-bridge', file: 'vowel-resonance-bridge.html', title: '合唱元音共振台', icon: 'pitch', area: 'sound' }),
   Object.freeze({ id: 'balinese-three-tone-interlock', file: 'balinese-three-tone-interlock.html', title: '巴厘三音交织台', icon: 'rhythm', area: 'culture' }),
+  Object.freeze({ id: 'french-word-boundary-route', file: 'french-word-boundary-route.html', title: '法语词界连诵桥', icon: 'pitch', area: 'stage' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

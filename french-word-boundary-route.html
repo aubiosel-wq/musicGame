@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#303947">
+<title>法语词界连诵桥 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/french-word-boundary-route.css">
+<script type="module" src="./src/french-word-boundary-route-game.js"></script>
+</head><body>
+<a class="fwr-skip" href="#fwr-stage">跳到词界轨道</a>
+<header class="fwr-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#french-word-boundary-route">返回学院图谱</a></header>
+<main>
+<header class="fwr-hero">
+<p class="fwr-kicker">LYRIC DICTION LAB / KEEP THE VOWEL ATTACK</p><h1>法语词界连诵桥</h1>
+<p>同一段原创音符，两组法语词。选择哪里连诵，再把一个固定长度的合成标记放在真实词界；原来的音核和钢琴都不能被推迟。</p>
+<div class="fwr-controls" role="group" aria-label="选择原创练习"><button id="fwr-guide" type="button" aria-pressed="true">导练</button><button id="fwr-transfer" type="button" aria-pressed="false" disabled>独立换例</button></div>
+</header>
+<div class="fwr-dock" role="group" aria-label="选词轨、连诵决定、标记起点与试听">
+<div class="fwr-operands">
+<label>词轨<select id="fwr-lane" autocomplete="off"></select></label>
+<label>词界决定<select id="fwr-decision" autocomplete="off"><option value="">未选择</option><option value="link">连诵</option><option value="no-link">不连诵</option></select></label>
+<label>标记起点<select id="fwr-placement" autocomplete="off"></select></label>
+<label>试听声部<select id="fwr-part" autocomplete="off"><option value="all">合听</option><option value="vowel">音核</option><option value="piano">钢琴</option><option value="bridge">标记</option></select></label>
+</div>
+<div class="fwr-dock-actions">
+<button id="fwr-commit" type="button" aria-label="写入所选词界方案" class="fwr-primary">写入</button>
+<button id="fwr-play-bare" type="button" aria-label="试听固定原谱、不加词界标记">原谱</button>
+<button id="fwr-play-reference" type="button" aria-label="试听合成参考">参考</button>
+<button id="fwr-play-draft" type="button" aria-label="试听我写的词界">草稿</button>
+<button id="fwr-stop" type="button" disabled>停止</button>
+</div>
+<p id="fwr-preview" class="fwr-preview" role="status" aria-live="polite" aria-atomic="true">键盘预览：1 时间位置 · 2 词界决定</p>
+</div>
+<div class="fwr-grid">
+<section class="fwr-card fwr-score-card" aria-labelledby="fwr-title">
+<p class="fwr-kicker">01 / THE ORIGINAL TIMES STAY FIXED</p><h2 id="fwr-title">固定音核与钢琴</h2><p id="fwr-brief"></p>
+<div class="fwr-paper"><div id="fwr-score" role="img" aria-label="固定实音和真实开始结束时间；两条词轨共享同一谱"></div></div>
+<p class="fwr-small">谱头只标实际音高，条带与毫秒标尺才表示时值。音核和钢琴的起止不会被连诵标记改变。</p>
+<details class="fwr-reading"><summary>文字读谱：音核、钢琴和真实时点</summary><ol id="fwr-score-text"></ol></details>
+<a class="fwr-link" href="#fwr-stage">到词界轨道</a>
+</section>
+<section id="fwr-stage" class="fwr-card" aria-labelledby="fwr-stage-title">
+<p class="fwr-kicker">02 / PLACE THE 60 MS CONNECTOR</p><h2 id="fwr-stage-title">两条词轨，一个时钟</h2>
+<canvas id="fwr-canvas" tabindex="0" aria-label="固定谱上有两条词轨和一个 180 毫秒物理标尺。选词轨后，可选择连诵或不连诵；选择起点只预选一个 60 毫秒标记。键盘 1 是时间位置、2 是词界决定；左右换候选，上下换词轨，回车只选择，写入按钮才改变草稿。" aria-describedby="fwr-stage-key"></canvas>
+<p id="fwr-fallback" hidden>三维词界轨道不可用。上方原生表单有完全相同的词轨、决定与标记时点；实际试听和检查仍可用。</p>
+<p id="fwr-stage-key" class="fwr-small">浅色短条只标你的固定长度标记；未写入的预选用虚线。没有播放中的目标指示，也不在台上给词语标字典类别。</p>
+<p id="fwr-selection" class="fwr-status" aria-live="polite">还没有为这条词轨写入决定。</p><p id="fwr-state" class="fwr-status" role="status"></p>
+<div class="fwr-controls"><label class="fwr-check"><input id="fwr-muted" type="checkbox">静音</label><button id="fwr-reset" type="button">清空两条词轨</button></div>
+<p id="fwr-audio" class="fwr-status" role="status">只有主动选择试听会发声。</p>
+</section>
+<section class="fwr-card fwr-draft-card" aria-labelledby="fwr-draft-title">
+<p class="fwr-kicker">03 / YOUR ACTUAL WORD BOUNDARIES</p><h2 id="fwr-draft-title">我的词界</h2><ol id="fwr-rows"></ol>
+<p class="fwr-small">这里列出自己的决定与实际起止毫秒。如果重叠音核，原谱不会为了迁就标记而移动。</p>
+</section>
+<section class="fwr-card" aria-labelledby="fwr-check-title">
+<p class="fwr-kicker">04 / OPTIONAL LEXICAL EVIDENCE</p><h2 id="fwr-check-title">词类对照与检查</h2>
+<p>需要时可主动查书面词类。它不提供具体标记时点，读过词类也不等于听辨过。</p>
+<div class="fwr-controls"><button id="fwr-lexical-toggle" type="button" aria-controls="fwr-lexical-panel" aria-expanded="false">打开词类对照</button></div>
+<div id="fwr-lexical-panel" class="fwr-lexical" hidden><ul id="fwr-lexical-data"></ul></div>
+<div class="fwr-controls"><button id="fwr-check" type="button" class="fwr-primary">检查两条词轨</button></div>
+<p id="fwr-result" class="fwr-status" role="status"></p><ul id="fwr-errors"></ul>
+</section>
+</div>
+<footer>原谱、音核和连音提示全部为原创合成。没有真人发音或歌声；标记也不是现代 /h/。本室只练指定词界和谱面时点，不评定真实发音、唱法或健康。</footer>
+</main></body></html>
