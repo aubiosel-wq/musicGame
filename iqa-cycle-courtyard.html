@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25334b">
+<title>伊卡节奏中庭 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/iqa-cycle-courtyard.css">
+<script type="module" src="./src/iqa-cycle-courtyard-game.js"></script>
+</head><body>
+<a class="iq-skip" href="#iq-editor">跳到原生节奏编辑</a>
+<header class="iq-top"><a href="./index.html">← Overtone 音乐学院</a><span>C09 · 阿拉伯节奏周期</span></header>
+<main>
+<header class="iq-hero">
+<p class="iq-kicker">IQAʿ COURTYARD / CYCLE AND STROKE</p><h1>伊卡节奏中庭</h1>
+<p>两个循环都是 8/4，却不必有一样的重击、边击和空位。绕鼓一周，分别把听到的骨架与细小装饰写下来；不要靠拍号或敲击总数猜名称。</p>
+<div role="group" aria-label="训练情况" class="iq-actions"><button id="iq-guide" aria-pressed="true">01 · 有名骨架</button><button id="iq-transfer" aria-pressed="false" disabled>02 · 独立听辨</button><button id="iq-next" hidden>换下一份试奏</button></div>
+</header>
+<div class="iq-deck">
+<section id="iq-stage" tabindex="-1" aria-labelledby="iq-title"><p class="iq-kicker">DRUM HEAD / SIXTEEN PLACES</p><h2 id="iq-title">中庭鼓面</h2>
+<canvas id="iq-canvas" role="img" aria-label="倾斜鼓面和十六格环。外环按顺时针选择时间格，鼓面中央记低声 dum，边缘记高声 tak。也可使用下方键盘编辑器。"></canvas>
+<p id="iq-fallback" hidden>这里没有可用的画布。用下面的时间格、鼓心和鼓边按钮，可填写完全相同的草稿。</p>
+<p id="iq-position"></p><a href="#iq-editor">到当前时间格编辑 ↓</a>
+</section>
+<section aria-labelledby="iq-brief"><p class="iq-kicker">BRIEF / EXPLICIT VARIANTS</p><h2 id="iq-brief">听骨架，不是听固定装饰</h2>
+<p id="iq-info"></p><p class="iq-quote">dum 是低声的主击，tak 是较干、较尖的击；这里的“轻击”不是另一种骨架音。本关只比较标明的两个课堂版本，实际演奏包含更多音色与做法。</p>
+<p>外环十六格，每格一个八分音符；编号从 1 到 16，八个四分拍的起点依次为 1、3、5……。骨架比较低声、边击和留白的精确位置；最多容许三个轻击放在非骨架位置，但这只是本关的比较规则，不是传统演奏规定。</p>
+</section>
+</div>
+<section aria-labelledby="iq-listen"><p class="iq-kicker">LISTEN / A–B</p><h2 id="iq-listen">先听原型或独立试奏</h2>
+<div class="iq-actions"><button id="iq-reference">听原型</button><button id="iq-draft-audio">听我写的循环</button><button id="iq-low">只试一个 dum</button><button id="iq-high">只试一个 tak</button><button id="iq-stop" disabled>停止（Esc）</button></div>
+<label class="iq-toggle"><input id="iq-muted" type="checkbox"> 静音，只做结构与记谱练习</label>
+<p id="iq-audio" role="status">不会自动发声。</p>
+<details id="iq-study"><summary>另做结构校对（展开显示这回合的骨架）</summary><div id="iq-study-text"></div></details>
+</section>
+<section id="iq-editor" tabindex="-1" aria-labelledby="iq-editor-title"><p class="iq-kicker">WRITE / ONE SLOT AT A TIME</p><h2 id="iq-editor-title">给每个时间格一个角色</h2>
+<label>选择八分格<select id="iq-slot"></select></label>
+<div class="iq-actions">
+<button id="iq-place-dum">鼓心：dum</button><button id="iq-place-tak">鼓边：tak</button><button id="iq-place-ornament">标作轻装饰</button><button id="iq-clear-slot">留空</button><button id="iq-reset">清空草稿</button>
+</div>
+<p id="iq-state" role="status"></p>
+<details><summary>读取当前草稿</summary><p id="iq-text"></p></details>
+<p><a href="#iq-stage">回到鼓面与时间环 ↑</a></p>
+<label>把骨架归到哪一个具名例？<select id="iq-choice"><option value="">先比较完，再选名称</option><option value="masmudi">Masmudi Kabir · مصمودي كبير</option><option value="wahda">Wahda Kabira · وحدة كبيرة</option></select></label>
+<div class="iq-actions"><button id="iq-grade" class="iq-primary">核对骨架和名称</button></div>
+<p id="iq-result" role="status"></p><ul id="iq-errors"></ul>
+</section>
+<footer><p>资料：<a href="https://www.maqamworld.com/en/iqaa.php">MaqamWorld：阿拉伯节奏循环</a>、<a href="https://www.maqamworld.com/en/iqaa/masmudi_kabir.php">Masmudi Kabir</a>、<a href="https://www.maqamworld.com/en/iqaa/wahda_kabira.php">Wahda Kabira</a>；另核对 <a href="https://repositorio.ufc.br/ri/bitstream/riufc/56877/3/2020_dis_imoliveira.pdf#page=34">UFC 文献转载的 MaqamWorld Masmudi Kabir 骨架</a> 和 <a href="https://tora.dance/beat-pattern/beat18-wahda-kebira/">Wahda Kabira 书面教学变体</a>。课程背景另见 <a href="https://college.berklee.edu/courses/encf-126">Berklee ENCF-126</a>。此房间只有新生成的合成鼓声和作者配置的有限装饰，不使用来源录音或乐谱图片，不把一种当地教学写法当成全地区、全风格的表演规则。</p></footer>
+</main></body></html>
