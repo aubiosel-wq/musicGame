@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241a27"><title>即兴问答舞台 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/improv-session.css">
+<script type="module" src="/src/improv-session-game.js"></script>
+</head>
+<body class="improv-page">
+<a class="improv-skip" href="#improv-desk">跳到回应编辑台</a>
+<header class="improv-top"><a href="/">← Overtone Music Academy</a><span>BANDSTAND / IMPROVISATION STUDIES</span></header>
+<main class="improv-main">
+<header class="improv-intro"><span>舞台 18 · C07 / S01 · CALL &amp; RESPONSE</span><h1>即兴问答舞台</h1>
+  <p>乐队先问一句，你来回答。借走它的节奏动机，换成自己的旋律，并让属和弦上的一个导向音解决到主和弦。</p></header>
+<div class="improv-layout">
+  <section class="improv-view" aria-labelledby="improv-view-title">
+    <header><h2 id="improv-view-title">三维排练台</h2><span>4/4 · 平直八分 · 非摇摆</span></header>
+    <canvas id="improv-canvas" tabindex="0" aria-label="即兴舞台音高轨。左右键选择起音，上下键移动半音，回车写入，退格删除。"></canvas>
+    <p id="improv-fallback" class="improv-caption" hidden>空间画面不可用。仍可用回应编辑台完成同样的练习。</p>
+    <p class="improv-caption"><span>左 → 低音</span><span>中 → 键盘</span><span>右 → 鼓组</span><span>青色长条：你的回应</span></p>
+    <div class="improv-actions improv-transport">
+      <button id="improv-backing">只听伴奏</button>
+      <button id="improv-call" class="improv-primary">听问句</button>
+      <button id="improv-solo" disabled>独奏回应</button>
+      <button id="improv-join" disabled>问答合奏</button>
+      <button id="improv-compare" disabled>A / B 比较</button>
+      <label><input type="checkbox" id="improv-mute"> 舞台静音</label>
+    </div>
+    <p id="improv-audio" class="improv-status" role="status">先听第 1 小节问句，再写第 2、3 小节回应。独立练习须完整播放一次含问句的版本。</p>
+  </section>
+  <section class="improv-desk" id="improv-desk" aria-labelledby="improv-task">
+    <nav class="improv-actions" aria-label="练习模式">
+      <button id="improv-coach" aria-pressed="true">01 指导合奏</button>
+      <button id="improv-transfer" aria-pressed="false" disabled>02 新调回应</button>
+      <button id="improv-next" hidden>下一份和声谱</button>
+    </nav>
+    <h2 id="improv-task">问答练习</h2>
+    <p id="improv-chords" class="improv-chords"></p>
+    <ol class="improv-rules">
+      <li>回应前 3 个起音保留问句前 3 个起音之间的两段间隔，音高可以换。</li>
+      <li>回应最后一个属和弦音从第 4 拍内开始并持续到小节线；主和弦音在第 1 拍进来。</li>
+      <li>让属三音上行半音到主音，或让属七音下行半音到主和弦三音。其他音不按固定答案评分。</li>
+    </ol>
+    <p id="improv-motif" class="improv-note"></p>
+    <div class="improv-actions"><button id="improv-guide" aria-pressed="false">显示一条示例</button></div>
+    <fieldset class="improv-editor">
+      <legend>回应谱 · 只写属和弦和主和弦两小节</legend>
+      <div id="improv-grid" aria-label="回应起音位置"></div>
+      <div class="improv-entry">
+        <label>音高 <input id="improv-pitch" type="text" value="C4" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" inputmode="text"></label>
+        <label>时值（以八分音符为格）<select id="improv-duration">
+          <option value="1" selected>1 · 八分</option><option value="2">2 · 四分</option>
+          <option value="3">3 · 附点四分</option><option value="4">4 · 二分</option>
+        </select></label>
+      </div>
+      <div class="improv-actions">
+        <button id="improv-note">试听音高</button><button id="improv-put" class="improv-primary">写入 / 更新</button>
+        <button id="improv-remove" disabled>移除</button>
+      </div>
+      <p class="improv-note">可写 C4–A5，例如 F#4。未写入的位置是休止，同一独奏声部不叠音。</p>
+    </fieldset>
+    <div class="improv-actions"><button id="improv-submit" class="improv-primary" disabled>核对回应</button><button id="improv-clear" disabled>清空回应</button></div>
+    <p id="improv-status" class="improv-status" role="status"></p>
+    <section id="improv-feedback" class="improv-feedback" aria-labelledby="improv-result-title" hidden>
+      <h3 id="improv-result-title" tabindex="-1">回应核对</h3><ul id="improv-result"></ul>
+    </section>
+    <footer>导向音参考：<a href="https://online.berklee.edu/takenote/voice-leading-for-guitar/" target="_blank" rel="noopener noreferrer">Berklee Online · Voice Leading</a>。所有问句和伴奏声音为原创合成；只核对这三项练习约束，不给创造力、真实即兴表演或爵士专业能力打分。</footer>
+  </section>
+</div>
+</main>
+</body>
+</html>

@@ -88,6 +88,10 @@ Choose **声证档案库** to gather a recording timestamp, connect independent 
 
 Choose **唱词剧场** to shape the stress, length, and breath space of two original lines of text. A/B playback uses synthesized musical syllable cues and optional accompaniment, not generated or recorded speech. Independent scoring accepts more than one valid setting; this is not an assessment of a singer’s voice.
 
+## 3D Improv Bandstand
+
+Choose **即兴问答舞台**, listen to an original call, and enter a response against straight-eighth accompaniment. Preview it as a solo or play A/B with the band. Three changed-key challenges allow multiple passing responses. The feedback checks only stated motivic and harmonic constraints, not creativity.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
