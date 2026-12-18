@@ -84,6 +84,10 @@ Choose **移调排练剧场** to write for B-flat clarinet and F horn, listen to
 
 Choose **声证档案库** to gather a recording timestamp, connect independent corroboration, and distinguish a contemporaneous source from a later recording. The two archival packets are original, explicitly fictional teaching examples, not historical documents. Free interpretation is not automatically scored.
 
+## 3D Vocal Text-Setting Stage
+
+Choose **唱词剧场** to shape the stress, length, and breath space of two original lines of text. A/B playback uses synthesized musical syllable cues and optional accompaniment, not generated or recorded speech. Independent scoring accepts more than one valid setting; this is not an assessment of a singer’s voice.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

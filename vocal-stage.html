@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e2f">
+  <title>唱词剧场 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/vocal-stage.css">
+  <script type="module" src="/src/vocal-stage-game.js"></script>
+</head>
+<body class="vocal-page">
+<a class="vs-skip" href="#vs-console">跳到音节控件</a>
+<header class="vs-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / TEXT &amp; STAGE</span></header>
+<main class="vs-main">
+  <section class="vs-intro" aria-labelledby="vs-title">
+    <p class="vs-kicker">剧场 17 · ENGLISH TEXT SETTING</p>
+    <h1 id="vs-title">唱词剧场</h1>
+    <p>为一句台词安排旋律的轻重、停连。听见同一句话怎样因时值、强调与留白而改变。</p>
+  </section>
+  <div class="vs-layout">
+    <section class="vs-view" aria-labelledby="vs-scene-label">
+      <div class="vs-view-head"><span id="vs-scene-label">足灯舞台 · 音节从左至右</span><span id="vs-live">待排演</span></div>
+      <canvas class="vs-canvas" aria-hidden="true"></canvas>
+      <p class="vs-fallback">无法绘制舞台。音节按钮、编辑和试听仍可使用。</p>
+      <p class="vs-note">台块的长度是时值，高亮的高台表示强调。两台之间的虚框是换气留白。可在舞台点一个音节，或使用下方音节控件。</p>
+      <div class="vs-tools vs-audio" aria-label="试听与伴奏">
+        <button class="vs-button" type="button" data-play="original" aria-pressed="false">A · 等时原稿</button>
+        <button class="vs-button vs-primary" type="button" data-play="draft" aria-pressed="false">B · 草稿</button>
+        <button class="vs-button" type="button" data-play="example" id="vs-example" aria-pressed="false">引导示范</button>
+        <label><input type="checkbox" checked id="vs-accompaniment"> 播放伴奏</label>
+      </div>
+      <p class="vs-note">每个音节由乐器音符标记，伴奏可关。不会发出或录下人声，不访问麦克风。</p>
+    </section>
+    <section class="vs-console" id="vs-console" aria-labelledby="vs-text-title">
+      <nav class="vs-tools" aria-label="原创句子">
+        <button type="button" class="vs-button" aria-pressed="true" data-text="guided">01 灯灭以后</button>
+        <button type="button" class="vs-button" aria-pressed="false" data-text="transfer" disabled>02 过河之后</button>
+      </nav>
+      <div class="vs-quote">
+        <p class="vs-kicker">原创英语句子 · ENGLISH</p>
+        <h2 id="vs-text-title" lang="en"></h2>
+        <p id="vs-premise"></p>
+      </div>
+      <div id="vs-syllables" class="vs-syllables" aria-label="选择音节"></div>
+      <fieldset class="vs-edit">
+        <legend id="vs-active"></legend>
+        <div class="vs-edit-grid">
+          <label for="vs-length">时值
+            <select id="vs-length"><option value="1">半拍</option><option value="2">一拍</option><option value="3">一拍半</option></select>
+          </label>
+          <label for="vs-rest">音节后的休止
+            <select id="vs-rest"><option value="0">不断开</option><option value="1">半拍</option><option value="2">一拍</option></select>
+          </label>
+          <label class="vs-check"><input type="checkbox" id="vs-accent"> 用力度强调本音节</label>
+        </div>
+        <p class="vs-note" id="vs-meters"></p>
+      </fieldset>
+      <div class="vs-tools">
+        <button class="vs-button vs-primary" id="vs-submit" type="button">检验文本设置</button>
+        <button class="vs-button" id="vs-reset" type="button">重置草稿</button>
+        <label><input type="checkbox" id="vs-mute"> 本剧场静音</label>
+      </div>
+      <p class="vs-status" role="status" id="vs-status">准备就绪。</p>
+      <section class="vs-results" id="vs-feedback" aria-labelledby="vs-result" hidden>
+        <h3 id="vs-result" tabindex="-1">排演评价</h3><ul id="vs-checks"></ul>
+      </section>
+      <p class="vs-note">评估的是本题语境下的文本谱写：词重音、短语焦点与语意边界。不是发声、呼吸技巧或语言能力测验。</p>
+      <noscript>本练习需要启用 JavaScript。</noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>
