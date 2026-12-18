@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#222b38">
+<title>种类对位台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/species-counterpoint.css">
+<script type="module" src="./src/species-counterpoint-game.js"></script>
+</head><body>
+<a class="sc-skip" href="#sc-editor">跳到原生上声部编辑</a>
+<header class="sc-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
+<main>
+<header class="sc-hero">
+<p class="sc-kicker">OVERTONE / SPECIES COUNTERPOINT</p><h1>种类对位台</h1>
+<p>低声部定旋律留在原处。把自己的上声部放进音高架，再对照相邻小节：两线往哪走，纵向的距离有没有跟着改变？</p>
+<div class="sc-options">
+<div class="sc-actions" role="group" aria-label="选择织体">
+<button id="sc-species-one" type="button" aria-pressed="true">一对一 · 第一类</button>
+<button id="sc-species-four" type="button" aria-pressed="false">四对一 · 第三类</button>
+</div>
+<div class="sc-actions" role="group" aria-label="选择练习素材">
+<button id="sc-guide" type="button" aria-pressed="true">导练</button>
+<button id="sc-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</div>
+</header>
+<div class="sc-deck">
+<section id="sc-stage" class="sc-card sc-stage" tabindex="-1" aria-labelledby="sc-title">
+<div class="sc-stage-head"><div><p class="sc-kicker">FIXED CANTUS / AUTHORED UPPER LINE</p><h2 id="sc-title">定旋律与上声部音高架</h2></div>
+<p id="sc-location">等候选格</p></div>
+<div class="sc-actions sc-audition" role="group" aria-label="试听分轨">
+<button id="sc-cantus-audio" type="button" class="sc-primary">听定旋律</button>
+<button id="sc-upper-audio" type="button">听我的上声部</button>
+<button id="sc-mix-audio" type="button">听两线合奏</button>
+<button id="sc-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<div class="sc-paging" role="group" aria-label="查看相邻小节">
+<button id="sc-prev-bar" type="button" aria-disabled="true">← 前一小节</button>
+<button id="sc-next-bar" type="button" aria-disabled="true">后一小节 →</button>
+</div>
+<canvas id="sc-canvas" tabindex="0" aria-describedby="sc-stage-key" aria-label="一个音高坐标内的两条轨道：铜色定旋律不动，绿色上声部是你写的音。点底部写入格或小节签选位置，左右箭头换写入格；下方有同等原生控件。"></canvas>
+<p id="sc-fallback" class="sc-subtle" hidden>音高架无法绘制。下方给出了同一份定旋律、草稿、纵向音程和原生写入工具。</p>
+<p class="sc-force-note sc-subtle">高对比使用下方完整的原生试听、定旋律、草稿和音程读数。</p>
+<p id="sc-stage-key" class="sc-subtle">上下位置是实际音高，木接缝是小节边界。量尺只呈现你写出的纵向距离；连线呈现方向，不提示某个音可不可以。底部格可选写入位置。</p>
+<a class="sc-jump" href="#sc-editor">去当前格写上声部 ↓</a>
+</section>
+<section class="sc-card sc-source" aria-labelledby="sc-brief-title">
+<p class="sc-kicker">MOTION / JOINTS / TWO LINES</p><h2 id="sc-brief-title">在小节接缝处对照两线</h2>
+<p id="sc-brief">固定低声部每小节延续四拍。一对一每小节写一个上声音；四对一初段分成四格，结束小节按本练习的收束方式保留长音。</p>
+<p class="sc-subtle">音程读数是描述，不是评判。同样的两个纵向距离，还要比较两条声部如何移动。</p>
+<label class="sc-mute"><input id="sc-muted" type="checkbox"> 本页静音</label>
+<p id="sc-audio" class="sc-status" role="status">尚未试听。</p>
+<section class="sc-source-read" aria-labelledby="sc-cantus-title">
+<h3 id="sc-cantus-title">固定定旋律（不会改变）</h3><p id="sc-cantus-text" class="sc-read"></p>
+<h3>现在的纵向音程</h3><p id="sc-interval" class="sc-read"></p>
+</section>
+</section>
+</div>
+<section id="sc-editor" class="sc-card sc-work" tabindex="-1" aria-labelledby="sc-edit-title">
+<p class="sc-kicker">PLACE A NOTE / COMPARE YOUR TWO LINES</p><h2 id="sc-edit-title">写入或撤下一个上声音</h2>
+<p>先选小节和该小节中的写入位置，再从完整的本场音域选择一个音。没有写音的格必须明确补全，试听不会自动补成示范。</p>
+<div class="sc-fields">
+<label>小节<select id="sc-bar"></select></label>
+<label>小节内的写入格<select id="sc-slot"></select></label>
+<label>上声部音高（含八度）<select id="sc-pitch"></select></label>
+</div>
+<div class="sc-actions">
+<button id="sc-write" type="button" class="sc-primary">在当前格写音</button>
+<button id="sc-clear" type="button">撤下当前格</button>
+<button id="sc-reset" type="button">清空上声部</button>
+</div>
+<p id="sc-state" class="sc-status" role="status"></p>
+<details><summary>读出我写的上声部</summary><p id="sc-draft-text" class="sc-read"></p></details>
+<a class="sc-jump" href="#sc-stage">返回音高架与试听 ↑</a>
+<div class="sc-actions"><button id="sc-check" type="button" class="sc-primary">检查我的两声部</button></div>
+<p id="sc-result" class="sc-status" role="status"></p><ul id="sc-errors"></ul>
+</section>
+<footer><p>这里只核查明确说明的短例和有限种类练习，不判断作曲审美、真实合唱能力或任何院校的课程成绩。固定旋律和示例使用本项目原创建模与合成声，不借用谱图或录音。</p></footer>
+</main>
+</body></html>
