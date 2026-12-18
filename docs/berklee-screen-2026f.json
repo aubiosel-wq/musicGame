@@ -1,0 +1,268 @@
+{
+  "id": "BERKLEE-BM4.FILM-2026F",
+  "scope": "单院校、单专业、单届官方目录对照。本项目的课程匹配不授予学分，也不表示完整覆盖。",
+  "catalogYear": "2026F",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "degreeGrid": "https://college.berklee.edu/sites/default/files/2026-05/2026f-film-and-media-scoring-degree-grid.pdf",
+    "majorPage": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-film-and-media-scoring",
+    "notationAndScoring": "https://college.berklee.edu/introduction-composition-and-orchestration-media-composers",
+    "technology": "https://college.berklee.edu/introduction-scoring-technology-media-composers",
+    "conducting": "https://college.berklee.edu/conducting-2-live-keyboard-ensemble",
+    "portfolio": "https://college.berklee.edu/senior-portfolio-and-seminar-film-scoring"
+  },
+  "creditAccounting": {
+    "major": 32,
+    "majorSpecificMixed": 22,
+    "musicCoreRemainder": 35,
+    "liberalArtsRemainder": 24,
+    "generalElectives": 7,
+    "total": 120
+  },
+  "degreeCoverage": null,
+  "creditsAwardedByGame": 0,
+  "majorRequirements": [
+    {
+      "id": "FILM-200",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "分镜、戏剧功能与配乐入门",
+      "relatedPilot": "spotting-room",
+      "specialistCriterion": "S06.cue-spotting",
+      "missingEvidence": "完成较长真实影片的配乐意图、全片线索和多版配乐，不只判断单镜头命中。"
+    },
+    {
+      "id": "SCRN-202",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "数字音序、虚拟乐器与乐谱往返",
+      "relatedPilot": "keyboard-voicelab",
+      "specialistCriterion": "S01.keyboard-lines",
+      "missingEvidence": "虚拟乐器工程、记谱与音序互转，以及线性／交互成品都需要更深入工作。"
+    },
+    {
+      "id": "SCRN-240",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "主题发展与媒体编配",
+      "relatedPilot": "development-editor",
+      "specialistCriterion": "S03.motif-revision",
+      "missingEvidence": "结合多场景剧情验证主题可辨性，并交出可排练总谱和分谱。"
+    },
+    {
+      "id": "CP-215",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "进阶段对位",
+      "relatedPilot": "suspension-workshop",
+      "specialistCriterion": "S03.suspension",
+      "missingEvidence": "延留单元不覆盖课程的所有曲风、文献和较长写作。"
+    },
+    {
+      "id": "FILM-205",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "基础配乐制作与同步",
+      "relatedPilot": "sync-conform-lab",
+      "specialistCriterion": "S06.clock-conform",
+      "missingEvidence": "对实际媒体做双源对照、查不同格式，并能交接可复查工程；合成标记不是成品。"
+    },
+    {
+      "id": "FILM-207",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "初阶段剧情配乐",
+      "relatedPilot": "spotting-room",
+      "specialistCriterion": "S06.cue-spotting",
+      "missingEvidence": "写实际乐句并依据导演意图修订，不只调整进点、淡出和编制。"
+    },
+    {
+      "id": "FILM-305",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "较复杂的媒体制作技术",
+      "relatedPilot": "restoration-bench",
+      "specialistCriterion": null,
+      "missingEvidence": "导出跨设备兼容的多轨复核与分轨，再经真实样片交付。校方细目另签署。"
+    },
+    {
+      "id": "FILM-340",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "剧情场景中的完整配器",
+      "relatedPilot": "quartet-expression-room",
+      "specialistCriterion": "S03.quartet-notation",
+      "missingEvidence": "四重奏分谱仅证明有限编制；还需按剧情、复杂乐器和现场试读编配。"
+    },
+    {
+      "id": "FILM-307",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "中阶段多段剧情配乐",
+      "relatedPilot": "adaptive-score",
+      "specialistCriterion": null,
+      "missingEvidence": "三维路径应在同一分镜下形成可验证的多段戏剧安排，长篇配乐未验。"
+    },
+    {
+      "id": "FILM-351",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "后浪漫语汇与戏剧写作",
+      "relatedPilot": null,
+      "specialistCriterion": null,
+      "missingEvidence": "按具名合法谱例分析色彩性和声、配器和动机，对新戏剧情境写原创段落。"
+    },
+    {
+      "id": "FILM-405",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "后期与整合工作流",
+      "relatedPilot": "release-handoff",
+      "specialistCriterion": "S08.release-constraints",
+      "missingEvidence": "真实沟通、工程往返、分轨、多设备以及放映的一致性未完成。"
+    },
+    {
+      "id": "FILM-407",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "高阶剧情发展和终章制作",
+      "relatedPilot": null,
+      "specialistCriterion": null,
+      "missingEvidence": "用同一较长短片证明音乐设计、同步、修改、对照和曲式选择；导师签署审美。"
+    },
+    {
+      "id": "FILM-487",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "毕业作品集与同行反馈",
+      "relatedPilot": null,
+      "specialistCriterion": null,
+      "missingEvidence": "导师审议同步短片、片头主题与原创录音；保留各版本、真实录音和协作者说明。"
+    },
+    {
+      "id": "SCRN-491",
+      "credits": 2,
+      "kind": "course",
+      "skillHint": "面向媒体创作人的商业实践",
+      "relatedPilot": "release-handoff",
+      "specialistCriterion": "S08.release-constraints",
+      "missingEvidence": "合同、营销和商业往来保留真实专业复核；虚构演练不授予学业信用。"
+    },
+    {
+      "id": "ADVANCED-ELECTIVE",
+      "credits": 2,
+      "kind": "slot",
+      "skillHint": "高阶媒体配乐选修槽位",
+      "relatedPilot": null,
+      "specialistCriterion": null,
+      "missingEvidence": "选修因学生与课程而异；一个通用游戏关卡不能覆盖所有可选修法。"
+    },
+    {
+      "id": "MAJOR-ELECTIVE",
+      "credits": 2,
+      "kind": "slot",
+      "skillHint": "该专业选修槽位",
+      "relatedPilot": null,
+      "specialistCriterion": null,
+      "missingEvidence": "按照具体选择和课程版本另验；不把通用槽位折算为覆盖率。"
+    }
+  ],
+  "publishedProgramOutcomes": [
+    {
+      "id": "FILM-O01",
+      "skill": "按剧情目标编写原创音乐",
+      "state": "sample",
+      "courseAnchor": "FILM-207",
+      "room": "spotting-room",
+      "requiredEvidence": "以不带参考答案的两段新剧本乐句、谱面与前后修订论证，音乐风格由导师复审。"
+    },
+    {
+      "id": "FILM-O02",
+      "skill": "按角色和场景选择音色及声部配置",
+      "state": "sample",
+      "courseAnchor": "FILM-340",
+      "room": "quartet-expression-room",
+      "requiredEvidence": "跨两种独立编制的配器、完整分谱、音域安全与真人试奏反馈。"
+    },
+    {
+      "id": "FILM-O03",
+      "skill": "随画面和电子拍点指挥变拍和变速",
+      "state": "gap",
+      "courseAnchor": "COND-217",
+      "room": null,
+      "requiredEvidence": "同一原创短片内同时改拍号和拍速，耳手同步跟随，并独立检验第三个画面线索；真实动作另验。"
+    },
+    {
+      "id": "FILM-O04",
+      "skill": "制作并编辑整部媒体作品的同步原声",
+      "state": "sample",
+      "courseAnchor": "FILM-405",
+      "room": "sync-conform-lab",
+      "requiredEvidence": "需原始媒体、多版本对照、回放和整部片不同长度的实际同步交付，不把校时实验当完整作品。"
+    },
+    {
+      "id": "FILM-O05",
+      "skill": "用现代音序器、素材工具构建模拟配乐",
+      "state": "gap",
+      "courseAnchor": "SCRN-202",
+      "room": null,
+      "requiredEvidence": "需具名的实际音序工程、第三方改配可重复输入和成品轨道；浏览器振荡器不等同音源库。"
+    },
+    {
+      "id": "FILM-O06",
+      "skill": "采用现实软硬件录音、混音、分轨",
+      "state": "field",
+      "courseAnchor": "FILM-405",
+      "room": null,
+      "requiredEvidence": "记录经授权的录音、混音工程、跨设备检查和可交付分轨；导师或真实制片复核。"
+    },
+    {
+      "id": "FILM-O07",
+      "skill": "分析较长媒体作品的音乐戏剧弧",
+      "state": "gap",
+      "courseAnchor": "FILM-407",
+      "room": null,
+      "requiredEvidence": "在带合法视听的较长作品用时间锚支持多个有证据的论法，评估证据质量。"
+    },
+    {
+      "id": "FILM-O08",
+      "skill": "经营媒体创作小型业务的权利和营销",
+      "state": "sample",
+      "courseAnchor": "SCRN-491",
+      "room": "release-handoff",
+      "requiredEvidence": "以虚拟台账练习预算和交接；真实合同、权利和营销成败需独立确认。"
+    },
+    {
+      "id": "FILM-O09",
+      "skill": "提出创作理念并组织适合该项目的曲式",
+      "state": "sample",
+      "courseAnchor": "SCRN-240",
+      "room": "development-editor",
+      "requiredEvidence": "动机约束有软件证据；较长作品的戏剧目标、形式合理性与注释须导师判断。"
+    }
+  ],
+  "coRequisiteClusters": [
+    [
+      "SCRN-202",
+      "SCRN-240"
+    ],
+    [
+      "FILM-205",
+      "FILM-207"
+    ],
+    [
+      "FILM-305",
+      "FILM-307",
+      "FILM-340"
+    ],
+    [
+      "FILM-405",
+      "FILM-407"
+    ]
+  ],
+  "outOfGame": {
+    "instrumentAndEnsemble": "保留真实主项、合奏、录音与舞台表现，不等同模拟经过。",
+    "generalEducation": "文理教育、英语能力要求、通识选修等完整学位条件不计作游戏音乐能力。",
+    "electives": "各 2 学分槽位并非确定课程；岔路不进入单一固定等价清单。"
+  }
+}
