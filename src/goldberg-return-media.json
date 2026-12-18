@@ -1,0 +1,112 @@
+{
+  "work": "J. S. Bach • Goldberg Variations • BWV 988",
+  "performedBy": "Kimiko Ishizaka",
+  "recordProducedBy": "Anne-Marie Sylvestre",
+  "release": "2012-05-28",
+  "project": "https://opengoldbergvariations.org/",
+  "projectDedication": "https://imslp.org/wiki/User:OpenGoldberg",
+  "trackLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "scoreLinkOnly": {
+    "historical": "https://catalogue.bnf.fr/ark:/12148/cb39780493d",
+    "gallicaScan": "https://gallica.bnf.fr/ark:/12148/btv1b550059626",
+    "typeset": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_complete_score.pdf&oldid=920413045",
+    "typesetSha1": "58b585eb102bafc192a8b832e32f717bb8548d14"
+  },
+  "sourceRate": 44100,
+  "clipRate": 32000,
+  "sources": {
+    "open": {
+      "artistTrack": "https://kimikoishizaka.bandcamp.com/track/aria",
+      "archive": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&oldid=1090765086",
+      "object": "https://upload.wikimedia.org/wikipedia/commons/4/42/Goldberg_Variations_01_Aria.ogg",
+      "sha1": "7955e74a97024b64c3ab2e4733e4d72db3654f4a",
+      "sha256": "70e465253efee94dada9e0f545b7eda68966d8744ba6d1bf64a2d081fc65a1f3",
+      "bytes": 9064070,
+      "durationMs": 299546
+    },
+    "return": {
+      "artistTrack": "https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine",
+      "archive": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg&oldid=1275132924",
+      "object": "https://upload.wikimedia.org/wikipedia/commons/9/94/Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg",
+      "sha1": "149bacfd7c8b6aa2742292741ef60e1156ec56e8",
+      "sha256": "0f85dbb83248c0c3a2d7b6d66ffee11f6f612df7d4d4d7694388d33e0adfec0c",
+      "bytes": 5183711,
+      "durationMs": 170162
+    }
+  },
+  "clips": {
+    "open-guide": {
+      "from": 1380,
+      "to": 6820,
+      "samples": [
+        60858,
+        300762
+      ],
+      "bytes": 90635,
+      "sha256": "ef6ca1fa33300495f7ad6541158111cf941403df81e317261a59ce1ae9c2de6b",
+      "anchors": [
+        1780,
+        6160
+      ],
+      "transientsClipMs": [
+        440,
+        4815
+      ]
+    },
+    "return-guide": {
+      "from": 30,
+      "to": 5840,
+      "samples": [
+        1323,
+        257544
+      ],
+      "bytes": 90488,
+      "sha256": "1039f227e6c61d040cb587c42745ac05b9c8b4a3f6e59a7befbaaa9e4e0ca486",
+      "anchors": [
+        380,
+        5180
+      ],
+      "transientsClipMs": [
+        395,
+        5150
+      ]
+    },
+    "open-cadence": {
+      "from": 290920,
+      "to": 296220,
+      "samples": [
+        12829572,
+        13063302
+      ],
+      "bytes": 82347,
+      "sha256": "81a1f534365c740d98cfe523a3b0c158a264c1045c74adf6d6e17df57525f958",
+      "anchors": [
+        292320,
+        294740
+      ],
+      "transientsClipMs": [
+        1445,
+        3855
+      ]
+    },
+    "return-cadence": {
+      "from": 156150,
+      "to": 161500,
+      "samples": [
+        6886215,
+        7122150
+      ],
+      "bytes": 80912,
+      "sha256": "31e0dd4151b19d816df1904f72edbb60d5a3f142d4420be71b5d420cc276aa48",
+      "anchors": [
+        157760,
+        159960
+      ],
+      "transientsClipMs": [
+        1650,
+        3840
+      ]
+    }
+  },
+  "clipCodec": "FLAC mono signed 16-bit PCM, gapless"
+}

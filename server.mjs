@@ -20,7 +20,17 @@ const types = {
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
   '.wav': 'audio/wav',
+  '.flac': 'audio/flac',
+  '.json': 'application/json; charset=utf-8',
 };
+
+const goldbergMedia = new Set([
+  'src/goldberg-return-media.json',
+  'assets/goldberg-return/open-guide.flac',
+  'assets/goldberg-return/return-guide.flac',
+  'assets/goldberg-return/open-cadence.flac',
+  'assets/goldberg-return/return-cadence.flac',
+]);
 
 createServer(async (request, response) => {
   try {
@@ -28,7 +38,7 @@ createServer(async (request, response) => {
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
     const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES,
-      'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav'].includes(file) ||
+      'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav'].includes(file) || goldbergMedia.has(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(404).end();

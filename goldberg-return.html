@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a29"><meta name="description" content="在两份石坂纪子录音节选上对齐巴赫《哥德堡变奏曲》的同一谱位，分开检验重复路径与局部时长。">
+<title>哥德堡：同曲两次归来 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/goldberg-return.css">
+<script type="module" src="./src/goldberg-return-game.js"></script></head>
+<body class="gr-page"><a class="gr-skip" href="#gr-main">跳到回听室</a>
+<header class="gr-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>录音档案 / BWV 988</span></header>
+<main id="gr-main" class="gr-main">
+<header class="gr-hero"><p class="gr-kicker">THE RETURN GALLERY / 同曲两次归来</p><h1>哥德堡：同曲两次归来</h1><p>同一首咏叹调，同一位钢琴家。开场片轨约 5 分钟，回归片轨不到 3 分钟：应该比较哪一段，才有资格说它弹得更快？</p></header>
+<div class="gr-layout">
+<section class="gr-room" aria-labelledby="gr-room-title">
+ <header class="gr-bar"><h2 id="gr-room-title">比对厅</h2><div class="gr-tabs" role="group" aria-label="谱位关卡">
+ <button id="gr-guide" data-round="guide" type="button" aria-pressed="true">01 开头</button><button id="gr-cadence" data-round="cadence" type="button" aria-pressed="false" disabled>02 终止</button></div></header>
+ <canvas id="gr-scene" aria-hidden="true"></canvas>
+ <p id="gr-no-canvas" hidden class="gr-small">绘图不可用。下方播放、游标及标记控件支持完整练习。</p>
+ <div id="gr-track-controls" class="gr-tracks"></div>
+ <div class="gr-transport"><button id="gr-stop" type="button">停止所有播放</button><p id="gr-play" role="status" class="gr-small">自主播放 · 不会自动播放</p></div>
+</section>
+<section class="gr-console" aria-labelledby="gr-console-title">
+  <p class="gr-kicker" id="gr-stage-kicker"></p><h2 id="gr-console-title"></h2>
+  <p class="gr-location" id="gr-location"></p><p id="gr-cue"></p>
+  <fieldset class="gr-pin-kind"><legend>当前要放哪个标记？</legend>
+   <label><input type="radio" name="gr-pin" value="0" checked> 起点</label><label><input type="radio" name="gr-pin" value="1"> 终点</label>
+  </fieldset>
+  <p class="gr-small">选择任一磁轨的时间格会放下当前标记。可以在原来的位置试听，或再次摆放。</p>
+  <figure class="gr-score"><figcaption>谱位示意 · 非原档扫描</figcaption><ol id="gr-score"></ol></figure>
+  <ul id="gr-pins" class="gr-pins" aria-label="已放置的标记"></ul>
+  <div class="gr-actions"><button id="gr-check" class="gr-primary" type="button">对照两条磁轨</button><button id="gr-clear" type="button">移除本关标记</button></div>
+  <p id="gr-result" data-state="ready" class="gr-result" role="status"></p>
+</section>
+</div>
+<div class="gr-lower">
+<section class="gr-ref" aria-labelledby="gr-control-title"><p class="gr-kicker">CONTROL / 同拍速对照</p><h2 id="gr-control-title">把重复做成一个实验</h2>
+<p>下列音型由本项目原创，不是巴赫或石坂纪子的音频。切换重复门，只增加经过的格子；保持同样的每拍 0.50 秒。</p>
+<div class="gr-actions" role="group" aria-label="重复路径"><button id="gr-repeat-on" type="button" aria-pressed="true">启用重复 A A B B</button><button id="gr-repeat-off" type="button" aria-pressed="false">不重复 A B</button><button id="gr-repeat-play" type="button">播放控制实验</button></div>
+<ol id="gr-repeat-track" class="gr-repeat" aria-label="经过的音型"></ol><p id="gr-repeat-readout" class="gr-small"></p></section>
+<section class="gr-ref" aria-labelledby="gr-ledger-title"><p class="gr-kicker">VERDICT / 值得留下的结论</p><h2 id="gr-ledger-title">轨长不能替你听</h2>
+<p id="gr-summary">通过两关后，对照两个独立的局部。</p>
+<label for="gr-choice">全轨长短能单独证明同一谱位谁更快吗？</label><select id="gr-choice" disabled><option value="">选择一项</option><option value="global">能，短轨的每一处都一定更快</option><option value="same">不能；所以录音每一拍一定相同</option><option value="limited">不能；只比较已对齐的范围</option></select>
+<button id="gr-verdict" class="gr-primary" type="button" disabled>写入结论</button><p id="gr-verdict-result" data-state="ready" class="gr-result" role="status"></p></section>
+</div>
+<details class="gr-ref gr-sources"><summary>作品、谱本、录音和剪辑说明</summary>
+<p>约 1741/42：J. S. 巴赫《哥德堡变奏曲》BWV 988 原作，印本题页指定双排键大键琴。<a href="https://catalogue.bnf.fr/ark:/12148/cb39780493d" rel="noopener noreferrer">法国国家图书馆手校印本目录</a>；<a href="https://gallica.bnf.fr/ark:/12148/btv1b550059626" rel="noopener noreferrer">印本数字影像（仅链接）</a>。</p>
+<p>谱位依据：<a href="https://commons.wikimedia.org/wiki/File:Goldberg_Variations_complete_score.pdf" rel="noopener noreferrer">2012 年 Open Goldberg 的 Werner Schweer / MuseScore 现代排谱，第 2–3 页</a>，只示意几个音和谱位，没有转载 PDF。</p>
+<p>录音：作曲 J. S. 巴赫，钢琴演奏 Kimiko Ishizaka（石坂纪子），录音制作 Anne-Marie Sylvestre / Open Goldberg Variations，2012。<a href="https://kimikoishizaka.bandcamp.com/track/aria" rel="noopener noreferrer">开场 Aria</a>、<a href="https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine" rel="noopener noreferrer">Aria da Capo è Fine</a>，艺术家页面两首均标注 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>，另有<a href="https://imslp.org/wiki/User:OpenGoldberg" rel="noopener noreferrer">项目 CC0 声明</a>。本地四段音频据归档对象截取并转为单声道 FLAC，不变速；名称、源时间和范围见轨道。没有转载整轨，也没有证据表明这是 18 世纪的声音。</p>
+<p>轨道和音型均为教学场景，不是历史录音室复原。标记是约 0.02 秒分辨的现场核对点；只比较所在谱位跨度，不评价两次演奏整体快慢、曲风优劣或意图。</p>
+</details>
+</main><noscript>需要 JavaScript 操作本地试听和时间标记。</noscript></body></html>
