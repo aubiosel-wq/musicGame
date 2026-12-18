@@ -176,6 +176,10 @@ Choose **无声续句排练廊**. Hear the reference, continue across a genuinel
 
 Choose **导向音室**. Move two independent guide-tone lines through a major ii–V–I. Compare octave-only voicings and find a minimum-motion answer in a new key.
 
+## 3D Breathing Score
+
+Choose **演奏约束排练室**. Find the first conflicting half-beat on a scored timeline. Fix breath, bow or held-note conflicts while keeping pitches and protected entrances intact.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

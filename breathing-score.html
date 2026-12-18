@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182a33"><title>演奏约束排练室 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/breathing-score.css">
+<script type="module" src="/src/breathing-score-game.js"></script>
+</head><body class="bs-page">
+<a class="bs-skip" href="#bs-desk">跳到修谱工作台</a>
+<header class="bs-top"><a href="/">← Overtone Music Academy</a><span>REHEARSAL 41 <i></i> INSTRUMENT CONSTRAINTS</span></header>
+<main class="bs-main">
+  <header class="bs-intro"><span>C06.08 / MARK THE FIRST CONFLICT</span><h1>演奏约束排练室</h1><p>先读这场排练的约定，再在谱上找出第一个冲突的半拍。只改必要的地方，也要能判断哪份谱不用改。</p></header>
+  <div class="bs-layout">
+    <section class="bs-stage" aria-labelledby="bs-stage-title">
+      <header><h2 id="bs-stage-title">两小节 · 双层看谱台</h2><span>ORIGINAL / AMENDED</span></header>
+      <canvas id="bs-canvas" aria-hidden="true"></canvas>
+      <p id="bs-fallback" class="bs-caption" hidden>此设备无法绘制空间谱台；下方谱面、文字谱、音频及所有操作仍可使用。</p>
+      <p class="bs-caption">左后层是原谱，右前层是你的稿。点击前缘拍格可设置你判断的第一个冲突位置；下拉菜单也可操作。</p>
+      <div class="bs-actions bs-transport">
+        <button id="bs-a" class="bs-primary">A · 播放原稿</button><button id="bs-b">B · 播放当前稿</button><button id="bs-compare">连听 A / B</button><button id="bs-stop" disabled>停止</button>
+        <label><input type="checkbox" id="bs-solo"> 只听被检查声部</label><label><input type="checkbox" id="bs-mute"> 本场静音</label>
+      </div>
+      <p id="bs-audio" class="bs-status" role="status">若只听被检查声部，较容易听到提前收音后留下的空隙。</p>
+      <figure class="bs-score"><figcaption>A · 原稿</figcaption><div id="bs-score-a"></div></figure>
+      <figure class="bs-score"><figcaption>B · 当前稿</figcaption><div id="bs-score-b"></div></figure>
+      <details class="bs-text"><summary>等效文字谱（单位为拍）</summary><ol id="bs-readable"></ol></details>
+    </section>
+    <section class="bs-desk" id="bs-desk" aria-labelledby="bs-case">
+      <nav class="bs-actions" aria-label="练习模式"><button id="bs-coach" aria-pressed="true">01 指导演练</button><button id="bs-transfer" aria-pressed="false" disabled>02 独立查谱</button><button id="bs-next" hidden>下一种约束</button></nav>
+      <h2 id="bs-case" tabindex="-1"></h2>
+      <section class="bs-rule" aria-labelledby="bs-rule-title"><h3 id="bs-rule-title">本场固定规则</h3><p id="bs-rule-copy"></p><p class="bs-note">这里的数量限制只是排练情境设定，不是对真人的肺活量、弓速、持音能力或可演奏性的判定。</p></section>
+      <fieldset>
+        <legend>1 · 找出原稿的第一个冲突</legend>
+        <label for="bs-location">选择半拍位置，或判断无冲突</label><select id="bs-location"></select>
+        <p class="bs-note">定位的是越过允许上限、或占用必须空出的半拍的最早时刻，而不一定是那枚音的起点。</p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 修改当前稿，或明确保留原稿</legend>
+        <label for="bs-edit">挑一项改动</label>
+        <div class="bs-actions bs-apply"><select id="bs-edit"></select><button id="bs-apply">应用改动</button></div>
+        <p id="bs-working" class="bs-status" role="status"></p>
+        <p class="bs-note">一次仅试一项改动。音高与所有起音锁定；缩短后留下休止，换弓只增加演奏标记。</p>
+      </fieldset>
+      <div class="bs-actions"><button id="bs-submit" class="bs-primary" disabled>分别核对定位和修订</button><button id="bs-reset">重置本份谱</button></div>
+      <p id="bs-progress" class="bs-status" role="status"></p>
+      <section id="bs-feedback" hidden class="bs-feedback" aria-labelledby="bs-result"><h3 id="bs-result" tabindex="-1"></h3><ul id="bs-results"></ul></section>
+      <footer>管乐需安排换气空间：<a href="https://www.gutenberg.org/ebooks/33900" target="_blank" rel="noopener noreferrer">Rimsky-Korsakov · Principles of Orchestration</a>；换弓涉及方向改变与衔接准备：<a href="https://publish.iupress.indiana.edu/read/concepts-in-string-playing/section/2d41facd-4965-4c33-a0be-52b2bc76b830" target="_blank" rel="noopener noreferrer">Indiana University Press · Concepts in String Playing</a>。所有示范是原创合成音；弓标以稍强起音表示，不复制真实弓法。</footer>
+    </section>
+  </div>
+</main>
+</body></html>

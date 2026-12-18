@@ -1465,11 +1465,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在小型配器谱中定位一个与持弓、换气或延音冲突的位置。",
-      "mechanism": "输入同步全谱和角色时间表，检查明确冲突。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在 3D 谱台精确标出换气、换弓或持音的冲突拍位，修订后试听对比；新谱有无冲突两种情况。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "breathing-score",
+        "entry": "breathing-score.html"
+      },
       "evidence": {
-        "criterion": "模拟范围或响度不等于乐器演奏约束分析。",
+        "criterion": "在指定模型下找到首个冲突的半拍；修订另判，不把虚构阈值当真人演奏上限。",
+        "unit": {
+          "file": "test/breathing-score.test.js",
+          "testName": "independent cases identify the first actual violating half-beat, not the marked note onset or new entrance"
+        },
+        "browser": {
+          "file": "qa/breathing-score.cjs",
+          "probe": "bow/held-note/no-conflict transfers"
+        },
         "external": null
       }
     },
