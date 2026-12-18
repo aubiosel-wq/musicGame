@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#272124"><title>筝柱听辨室 · Overtone Music Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/koto-room.css">
+<script type="module" src="/src/koto-room-game.js"></script>
+</head>
+<body class="koto-page">
+<a class="koto-skip" href="#koto-desk">跳到调弦工作台</a>
+<header class="koto-top"><a href="/">← Overtone Music Academy</a><span>STRING ROOM / KOTO TUNING</span></header>
+<main class="koto-main">
+  <header class="koto-intro"><span>筝室 24 · S04 / C09 · MOVE, PLUCK, COMPARE</span><h1>筝柱听辨室</h1>
+    <p>十三弦筝的每根弦下都有活动筝柱。把要调整的柱移近固定端，再拨一下，听有效弦长变短时音高如何上升。</p></header>
+  <div class="koto-layout">
+    <section class="koto-view" aria-labelledby="koto-view-title">
+      <header><h2 id="koto-view-title">十三弦 · 活动柱</h2><span>可拨弦，也可拖动有标记的柱</span></header>
+      <canvas id="koto-canvas" tabindex="0" aria-label="三维日本筝。左右键换弦，上下键以五音分微调，回车拨弦。可使用工作台的等效按钮。"></canvas>
+      <p id="koto-fallback" class="koto-caption" hidden>此设备无法绘制筝；拨弦、移动柱、听比对和核对仍可用。</p>
+      <p class="koto-caption"><span>亮线 · 发声弦段</span><span>方柱 · 可调位置</span><span>图示固定端在左，音分反馈依当前模式显示</span></p>
+      <div class="koto-actions koto-transport">
+        <button id="koto-play">拨当前弦</button><button id="koto-reference" class="koto-primary">听目标音</button>
+        <button id="koto-compare">A / B 比对</button><button id="koto-phrase">听我的练习句</button>
+        <label><input type="checkbox" id="koto-mute"> 筝室静音</label>
+      </div>
+      <p id="koto-audio" class="koto-status" role="status">A 是目标，B 是你当前的弦。听音高，不判断乐器的真实音色。</p>
+    </section>
+    <section class="koto-desk" id="koto-desk" aria-labelledby="koto-title">
+      <nav class="koto-actions" aria-label="练习模式">
+        <button id="koto-coach" aria-pressed="true">01 平調子指导</button>
+        <button id="koto-transfer" aria-pressed="false" disabled>02 听辨移调</button>
+        <button id="koto-next" hidden>下一个音高设置</button>
+      </nav>
+      <h2 id="koto-title"></h2>
+      <p id="koto-instruction" class="koto-note"></p>
+      <fieldset>
+        <legend>选择一根弦（有 · 的弦需要调整）</legend>
+        <div id="koto-strings"></div>
+      </fieldset>
+      <fieldset class="koto-controls">
+        <legend id="koto-selected"></legend>
+        <p id="koto-reading" class="koto-status" role="status"></p>
+        <label for="koto-offset">从初始柱位微调 <output id="koto-delta" for="koto-offset">0 音分</output></label>
+        <input id="koto-offset" type="range" min="-150" max="150" step="5" value="0">
+        <div class="koto-actions">
+          <button id="koto-lower">降 5 音分</button><button id="koto-raise">升 5 音分</button>
+          <button id="koto-reset">恢复该弦初始柱位</button>
+        </div>
+        <p class="koto-note">100 音分是一个半音；合格范围为目标 ±10 音分。保持张力不变，只用柱位改变有效弦长。</p>
+      </fieldset>
+      <div class="koto-actions"><button id="koto-submit" class="koto-primary">核对需调弦</button></div>
+      <p id="koto-status" class="koto-status" role="status"></p>
+      <section id="koto-feedback" class="koto-feedback" aria-labelledby="koto-result-title" hidden>
+        <h3 id="koto-result-title" tabindex="-1">核对结果</h3><ul id="koto-result"></ul>
+      </section>
+      <footer>平調子相对音阶和一／五同音或差八度：<a href="https://ichihashi.info/hp1/?page_id=25" target="_blank" rel="noopener noreferrer">市橋生田流箏曲演奏教室</a>、<a href="https://doi.org/10.1250/ast.10.279" target="_blank" rel="noopener noreferrer">Masateru Ando · Koto scales and tuning</a>；可动箏柱及流派：<a href="https://www.senzoku-online.jp/traditional/contents/01-koto.html" target="_blank" rel="noopener noreferrer">洗足学園音楽大学</a>。所示是 12 平均律的数字实例。生田流、山田流以及曲目会有不同要求，也有雲井調子等其他调弦。所有声音为原创合成，并非历史录音或真实奏法训练。</footer>
+    </section>
+  </div>
+</main>
+</body>
+</html>

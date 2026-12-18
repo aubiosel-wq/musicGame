@@ -112,6 +112,10 @@ Choose **双声部听写室** and reconstruct the upper and lower voices on sepa
 
 See [the versioned core outcomes](docs/core-outcomes.md). Run `node qa/core-outcomes.cjs --scope OVT-CORE-2026.12-v1` to reproduce the evidence count for this specific scope. The result separates automated software assessment, practice, demonstrations and gaps. It does not include specialist tracks or replace physical/educator acceptance.
 
+## 3D Koto Bridge Listening Room
+
+Choose **筝柱听辨室**. Move bridges on a thirteen-string 3D model and compare generated pitches with an attributed Hirajōshi example and transposed listening exercises. The example uses twelve-tone equal temperament and synthesized plucks; it is not a claim about all schools, authentic timbre, or actual performance technique.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
