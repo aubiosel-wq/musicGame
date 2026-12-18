@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26333a"><meta name="description" content="在三维音乐节调度台安排场地、节目、技术员和虚构素材许可，再验证走台和公开运行。">
+<title>音乐节制作工坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/festival-workshop.css">
+<script type="module" src="./src/festival-workshop-game.js"></script>
+</head>
+<body class="fw-page"><a class="fw-skip" href="#fw-main">跳到制作工作台</a>
+<header class="fw-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>音乐产业与制作 / FESTIVAL OPS <b>25</b></p></header>
+<main id="fw-main" class="fw-main">
+<header class="fw-intro"><p class="fw-kicker">PRODUCTION &amp; CURATION ATELIER / DISPATCH</p><h1>音乐节制作工坊</h1><p>三档节目，两座场地，一名共享技术员。在预算内排好走台与公开节目，把素材范围也计入同一份运行表。</p><p class="fw-fiction">纯模拟：场地、嘉宾、费用和许可均属虚构。没有实际预订、付费、联系或法律建议。</p></header>
+<div class="fw-layout">
+<section class="fw-stage" aria-label="三维排程桌">
+ <div class="fw-stage-bar"><span>DISPATCH DECK / 20 MIN</span><span id="fw-deck-label">选择节目后，点击时格安排</span></div>
+ <canvas id="fw-canvas" aria-hidden="true"></canvas>
+ <p class="fw-fallback" id="fw-fallback" hidden>绘图不可用。下方节目卡和右侧原生表单可以完成所有排程。</p>
+ <div class="fw-legend"><span>■ 节目时段</span><span>▒ 架台或撤场</span><span>点按或拖入目标场地的起始时格。</span></div>
+ <div id="fw-programs" class="fw-programs" role="group" aria-label="节目清单"></div>
+</section>
+<aside class="fw-console" aria-labelledby="fw-title">
+ <p class="fw-kicker">SHOW CONTROL / 节目工单</p><h2 id="fw-title"></h2><p id="fw-description"></p>
+ <div class="fw-fields">
+  <label for="fw-room">场地 <select id="fw-room"></select></label>
+  <label for="fw-time">演出开始 <select id="fw-time"></select></label>
+  <label for="fw-media">模拟素材 <select id="fw-media"></select></label>
+  <p id="fw-scope" class="fw-scope"></p>
+  <label class="fw-check"><input type="checkbox" id="fw-stream">现场 + 模拟直播</label>
+  <label class="fw-check" id="fw-test-label"><input type="checkbox" id="fw-test">锁定演出前的试映准备时格</label>
+ </div>
+ <div class="fw-actions"><button id="fw-check" type="button">排练走台</button><button id="fw-run" type="button" class="fw-primary">模拟公开运行</button></div>
+ <div class="fw-actions"><button id="fw-example" type="button">载入冲突示例</button><button id="fw-reset" type="button">清空排程</button></div>
+ <p class="fw-status" id="fw-status" role="status">准备好所有节目后，先走台，再模拟公开运行。</p>
+</aside>
+</div>
+<div class="fw-report-layout">
+<section class="fw-budget" aria-labelledby="fw-budget-title"><h2 id="fw-budget-title">预算台账 <span>虚构点数</span></h2><dl id="fw-costs"></dl></section>
+<section class="fw-report" aria-labelledby="fw-report-title"><h2 id="fw-report-title">走台与运行回执</h2><p id="fw-summary">未运行。改动场地、时间或素材后要重新走台。</p>
+ <ul id="fw-issues"></ul><ol id="fw-events" aria-label="模拟运行顺序"></ol>
+</section>
+</div>
+<details class="fw-notes" open><summary>这套调度规则怎么读？</summary>
+<p>给定所有节目基础费用；场地与素材按场次入账，选择直播另外计 25 点。准备、演出与撤场共同占用一个场地，弦乐与配乐节目还共享唯一技术员。</p>
+<p>被安排到同一地点的两个场次不能重叠。相邻时格的边界允许交接，只要准备和撤场已经计入。试映属于配乐节目之前已预留的整格。排练只检查人员、空间与试映设备占用，不播放素材；公开模拟另校验素材用途和预算。</p>
+<p>模拟许可中的「现场」「直播」「排练」是本关设定的三类互不替代用途。现实中的授权、合同和法规因地点、作品和使用方式而异；本关零外部操作。</p>
+</details>
+</main><noscript>请开启 JavaScript 使用音乐节工坊。</noscript></body></html>

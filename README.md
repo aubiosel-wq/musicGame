@@ -116,6 +116,10 @@ See [the versioned core outcomes](docs/core-outcomes.md). Run `node qa/core-outc
 
 Choose **筝柱听辨室**. Move bridges on a thirteen-string 3D model and compare generated pitches with an attributed Hirajōshi example and transposed listening exercises. The example uses twelve-tone equal temperament and synthesized plucks; it is not a claim about all schools, authentic timbre, or actual performance technique.
 
+## 3D Festival Workshop
+
+Choose **音乐节制作工坊** and dispatch a fictional three-program festival on a spatial schedule. Assign venues, preparation and strike time, personnel and media within a mock budget. Rehearsal and run checks distinguish conflicts, usage scope and stale plans. No actual venue, personnel, buying or legal decision is involved.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
