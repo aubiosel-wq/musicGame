@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#202a37">
+<title>锁画交班台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/s06-production-handoff.css"><script type="module" src="./src/s06-production-handoff-game.js"></script>
+</head><body class="hf-page">
+<a class="hf-skip" href="#hf-work">跳到交班工作单</a>
+<header class="hf-bar"><a href="/">← Overtone Music Academy</a><span>POST-PRODUCTION / REFERENCE SLATE</span></header>
+<main class="hf-main">
+<header class="hf-intro"><p class="hf-cap">制作与交互媒体 · S06 / LOCKED PICTURE</p><h1>锁画交班台</h1><p>交班不是把「通过」盖到下一个工位。用同一版锁画的帧号核对留验，写清声音意图，再决定这张工单能不能出去。</p></header>
+<nav class="hf-actions" aria-label="选择元数据案例"><button id="hf-r07" type="button" aria-pressed="true">01 雨门夜班</button><button id="hf-r11" type="button" aria-pressed="false">02 蓝棚回收</button></nav>
+<div class="hf-layout">
+<section class="hf-stage" aria-labelledby="hf-reel">
+<header class="hf-stage-head"><div><p class="hf-cap">三岗位交接 / SAME LOCKED VERSION</p><h2 id="hf-reel"></h2></div><p id="hf-revision"></p></header>
+<canvas id="hf-canvas" aria-hidden="true"></canvas>
+<p class="hf-quiet hf-padded" id="hf-fallback" hidden>立体工位不可用。下方三个原生按钮、帧号查看和工单编辑仍完整可用。</p>
+<div class="hf-padded">
+<div class="hf-actions" id="hf-desks" role="group" aria-label="当前三维工位"><button type="button" data-desk="sync" aria-pressed="true">01 同步留验</button><button type="button" data-desk="spot" aria-pressed="false">02 配乐意图</button><button type="button" data-desk="delivery" aria-pressed="false">03 交班判定</button></div>
+<p class="hf-quiet" id="hf-desk-note"></p>
+<label class="hf-frame" for="hf-frame"><span>查看锁画帧 <output id="hf-now" for="hf-frame"></output></span><input type="range" id="hf-frame" min="0" max="216" value="0" step="1"></label>
+<p class="hf-shot" id="hf-shot"></p>
+</div>
+</section>
+<div class="hf-work" id="hf-work" tabindex="-1">
+<section class="hf-desk" aria-labelledby="hf-sync-title" id="hf-sync">
+<p class="hf-cap">01 / CONFORM WITNESSES</p><h2 id="hf-sync-title">独立留验不等于首尾拟合</h2>
+<p class="hf-quiet">只认同一卷、同一版、正确锁画帧上的独立 B/C。这份示例允许绝对残差 1 帧，不是商业交付标准。</p>
+<div class="hf-two"><label>中段 B 留验<select id="hf-B"></select></label><label>中段 C 留验<select id="hf-C"></select></label></div>
+<details><summary>锁画区间与候选留验的全字段</summary><ul id="hf-anchors"></ul><ul id="hf-witnesses"></ul></details>
+</section>
+<section class="hf-desk" aria-labelledby="hf-spot-title" id="hf-spot" hidden>
+<p class="hf-cap">02 / CUE INTENT, NO AUDIO</p><h2 id="hf-spot-title">把意图写成帧号</h2>
+<p class="hf-quiet">只记动作命中与留白，不写配器或曲谱。留白用 [入帧, 出帧)：入帧不能响，出帧不算在这个禁区。</p>
+<details open><summary>画面动作与对白边界</summary><ul id="hf-events"></ul></details>
+<div id="hf-cues"></div>
+<div class="hf-two"><label>留白入帧（含）<select id="hf-quiet-in"></select></label><label>留白出帧（不含）<select id="hf-quiet-out"></select></label></div>
+</section>
+<section class="hf-desk" aria-labelledby="hf-delivery-title" id="hf-delivery" hidden>
+<p class="hf-cap">03 / READY OR HOLD</p><h2 id="hf-delivery-title">正确的暂停，不是发片许可</h2>
+<div class="hf-two"><label>交班选择<select id="hf-verdict"><option value="">未选择</option><option value="ready">READY · 可交接此试点元数据</option><option value="hold">HOLD · 暂停，不向下游发</option></select></label>
+<label>依据<select id="hf-reason"><option value="">未选择</option><option value="verified">两处留验来自当前版</option><option value="revision">只有旧版 C，身份不能确认</option><option value="endpoints">首尾一致就够了</option><option value="audio">试听合适就够了</option></select></label></div>
+<p class="hf-quiet" id="hf-summary"></p>
+<div class="hf-actions"><button id="hf-check" type="button" class="hf-primary">核对交班决定与整张单</button><button id="hf-issue" type="button" disabled>生成示例元数据单</button></div>
+<p id="hf-result" role="status">此案尚未核对。</p><ul id="hf-proof" hidden></ul>
+<div id="hf-packet-box" hidden><label for="hf-packet">仅此试点元数据，可手动复制。没有发送动作，也不是另一课的成绩。</label><textarea id="hf-packet" rows="9" readonly></textarea></div>
+</section>
+</div>
+</div>
+<footer class="hf-quiet hf-limit">两卷名称、时间、事件与 3D 场景均由本应用原创，未用真实或历史媒资。只核对一张模拟交班单：不发送文件，不导入音轨，不记录他课成绩，不标定设备。转交后的配乐与实时指挥仍需另做。</footer>
+</main></body></html>
