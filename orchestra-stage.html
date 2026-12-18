@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201a29">
+  <title>乐团音像厅 · Overtone Music Academy</title>
+  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/orchestra-stage.css">
+  <script type="module" src="/src/orchestra-stage-game.js"></script>
+</head>
+<body class="orch-page">
+<a class="orch-skip" href="#orch-console">跳到配器控件</a>
+<header class="orch-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / ORCHESTRATION</span></header>
+<main class="orch-main">
+  <section class="orch-intro" aria-labelledby="orch-title">
+    <p class="orch-kicker">排练室 09 · ORCHESTRATION &amp; BALANCE</p>
+    <h1 id="orch-title">乐团音像厅</h1>
+    <p>把四组乐器安放在真实可听的声场里。换座、独听、移八度，再把主奏与支撑声部重新混合。</p>
+  </section>
+  <div class="orch-layout">
+    <section class="orch-view" aria-label="3D 乐团舞台与试听">
+      <div class="orch-view-head"><span>指挥席视角</span><span id="orch-view-label">舞台上的草稿</span></div>
+      <canvas aria-hidden="true" class="orch-canvas"></canvas>
+      <p class="orch-fallback">无法绘制舞台。座位按钮、音量及试听仍可使用。</p>
+      <p class="orch-note">选中一组后点舞台圆台可换座，也可使用控件。换列影响左右声像，后排在本模型中衰减更多。</p>
+      <div class="orch-transport" aria-label="试听比较">
+        <button class="orch-button" type="button" data-play="original" aria-pressed="false">A · 原始合奏</button>
+        <button class="orch-button orch-primary" type="button" data-play="draft" aria-pressed="false">B · 草稿合奏</button>
+        <button class="orch-button" type="button" data-play="solo" aria-pressed="false">独听选中组</button>
+        <button class="orch-button" type="button" data-play="reference" id="orch-example" aria-pressed="false">引导示范</button>
+      </div>
+      <p class="orch-note">采用浏览器合成音色与简化声像模型，不是实录乐团，也不模拟真实场馆声学。耳机更容易分辨左右位置。</p>
+    </section>
+    <section class="orch-console" id="orch-console" aria-labelledby="orch-brief">
+      <nav class="orch-tools" aria-label="任务">
+        <button type="button" class="orch-button" data-brief="guided" aria-pressed="true">01 晨曲</button>
+        <button type="button" class="orch-button" data-brief="transfer" aria-pressed="false" disabled>02 晚风</button>
+      </nav>
+      <div class="orch-assignment">
+        <h2 id="orch-brief"></h2><p id="orch-goal"></p><p id="orch-hint" class="orch-hint"></p>
+      </div>
+      <div class="orch-parts" id="orch-parts" aria-label="选择乐器组"></div>
+      <fieldset class="orch-edit">
+        <legend id="orch-active"></legend>
+        <div class="orch-edit-row">
+          <label for="orch-shift">音区
+            <select id="orch-shift">
+              <option value="-12">低八度</option><option value="0">原音区</option><option value="12">高八度</option>
+            </select>
+          </label>
+          <label for="orch-level">音量 <output id="orch-level-value" for="orch-level"></output>
+            <input type="range" min="-24" max="-6" step="1" id="orch-level">
+          </label>
+        </div>
+        <p id="orch-range" class="orch-range"></p>
+        <p class="orch-seat-title">安排座位 <span>前排在下，左 / 右按指挥席视角。</span></p>
+        <div class="orch-seats" id="orch-seats" aria-label="三排四列座位"></div>
+      </fieldset>
+      <div class="orch-tools">
+        <button class="orch-button orch-primary" type="button" id="orch-submit">检验配器任务</button>
+        <button class="orch-button" type="button" id="orch-reset">重置草稿</button>
+        <label class="orch-mute"><input type="checkbox" id="orch-mute"> 本厅静音</label>
+      </div>
+      <p class="orch-status" id="orch-status" role="status">准备就绪。</p>
+      <section class="orch-results" id="orch-feedback" aria-labelledby="orch-result" hidden>
+        <h3 id="orch-result" tabindex="-1">任务评价</h3><ul id="orch-checks"></ul>
+      </section>
+      <noscript>本练习需要启用 JavaScript。</noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>

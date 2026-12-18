@@ -52,6 +52,10 @@ Choose **对位光廊**. Write a second-species upper voice against a fixed lowe
 
 Choose **曲式档案馆**. Place section boundaries and label thematic returns or contrasts on a spatial timeline. Compare two segments by ear before submitting. The transfer uses original ternary and rondo sketches; it does not show reference structure before grading and is not a music-history survey.
 
+## 3D Orchestra Stage
+
+Choose **乐团音像厅** to seat four simulated instrument sections on a 3D stage. Adjust their register and level, solo each part, and compare the initial sound with your arrangement. Two briefs vary the lead instrument and seating constraints; several solutions can pass. The instrument and room responses are teaching models.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
