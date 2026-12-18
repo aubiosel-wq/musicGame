@@ -113,14 +113,34 @@ export function mountDuet(canvas,choose){
   }else background(c,p,w,h,state.scene);
   sceneStage(c,p,w,state);
  }
- canvas.addEventListener('pointerdown',e=>{
-  if(e.button!==0||e.isPrimary===false||!state)return;
+ function picked(e){
   const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height;
   let best=Math.min(37,Math.max(15,w*.062)),hit=null;
   for(const id of Object.keys(MARKS)){
    const [a,b]=markPoint(w,h,id),d=Math.hypot(x-a,y-b);if(d<best){best=d;hit=id;}
   }
-  if(hit){e.preventDefault();choose(hit);}
+  return hit;
+ }
+ // Press only arms an edit. Let the browser cancel it for native pan/zoom.
+ let armed=null;
+ const moved=e=>Math.hypot(e.clientX-armed.x,e.clientY-armed.y)>12;
+ canvas.addEventListener('pointerdown',e=>{
+  armed=null;
+  if(e.button!==0||e.isPrimary===false||!state)return;
+  const mark=picked(e);
+  if(mark)armed={pointer:e.pointerId,x:e.clientX,y:e.clientY,mark};
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(armed?.pointer===e.pointerId&&moved(e))armed=null;
+ });
+ for(const type of ['pointercancel','pointerleave'])canvas.addEventListener(type,e=>{
+  if(armed?.pointer===e.pointerId)armed=null;
+ });
+ canvas.addEventListener('pointerup',e=>{
+  if(armed?.pointer!==e.pointerId)return;
+  const mark=!moved(e)&&picked(e)===armed.mark?armed.mark:null;
+  armed=null;
+  if(mark)choose(mark);
  });
  if(win.ResizeObserver)new win.ResizeObserver(render).observe(canvas);else win.addEventListener('resize',render);
  return {render(next){state=next;render();}};
