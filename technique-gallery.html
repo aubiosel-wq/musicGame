@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#29263a"><title>作品技法观测厅 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/technique-gallery.css"><script type="module" src="/src/technique-gallery-game.js"></script></head>
+<body class="tg-page"><a class="tg-skip" href="#tg-desk">跳到证据工作台</a><header class="tg-top"><a href="/">← Overtone Music Academy</a><span>GALLERY 52 / LISTEN BEFORE LABELLING</span></header>
+<main class="tg-main"><header><span class="tg-kicker">C05.07 / TECHNIQUES IN CONTEXT</span><h1>作品技法观测厅</h1><p>从具体谱段找证据。先听两条线，再指出什么在什么时候发生；时代标签不能替代音符。</p></header>
+<div class="tg-layout">
+<section class="tg-stage" aria-labelledby="tg-room"><h2 id="tg-room">空间观测台 · 双展轨</h2><canvas id="tg-canvas" aria-hidden="true"></canvas><p id="tg-fallback" class="tg-note" hidden>空间台不可用；分轨、谱面和证据输入都可继续。</p>
+<p class="tg-note">点击 A / B 展轨前缘的拍格，或用工作台输入。试听时不亮答案提示。</p>
+<div class="tg-actions tg-runs"><button id="tg-play-a" class="tg-primary">听 A</button><button id="tg-play-b" class="tg-primary">听 B</button><button id="tg-stop" disabled>停止</button><label for="tg-voice">试听分轨 <select id="tg-voice"><option value="both">上下声部</option><option value="high">上声部</option><option value="low">下声部</option></select></label><label><input type="checkbox" id="tg-mute"> 静音</label></div>
+<p id="tg-audio" class="tg-live" role="status"></p><div id="tg-plates"></div>
+</section>
+<section class="tg-desk" id="tg-desk" aria-labelledby="tg-case"><nav class="tg-actions"><button id="tg-coach" aria-pressed="true">01 引导对照</button><button id="tg-transfer" aria-pressed="false" disabled>02 独立对照</button></nav>
+<h2 id="tg-case" tabindex="-1"></h2><p id="tg-task"></p>
+<div id="tg-answers"></div><button id="tg-submit" class="tg-primary" disabled>分别核对两件证据</button><p id="tg-progress" class="tg-live" role="status"></p>
+<section id="tg-feedback" hidden><h3 id="tg-result" tabindex="-1"></h3><ul id="tg-proof"></ul></section>
+<footer>年代、体裁及作品名只是已有背景，不是听觉答案。这里比较的是门牌指定的两段局部材料；同一历史时期、同一作曲家都可用多种织体。谱面是独立绘制的音高／时值摘录，配本地合成音，不嵌入藏馆图片、商业乐谱或历史录音。</footer>
+</section></div></main></body></html>

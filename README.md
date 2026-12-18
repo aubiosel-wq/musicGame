@@ -212,6 +212,10 @@ Choose **音源权利交接库**. Build an auditable recording-only source recor
 
 Choose **录音修复台**. Restore controlled hum and clicks added to two documented CC0 piano performances, then export a measured PCM WAV.
 
+## 3D Technique Gallery
+
+Choose **作品技法观测厅**. Mark both audible technique and exact score location in four traceable historical excerpts.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

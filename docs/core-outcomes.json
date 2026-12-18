@@ -1271,11 +1271,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "用可识别的音乐手段区分两段带明确时代标签的曲目。",
-      "mechanism": "给有出处的录音和谱面设置可核对的比较题。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "在 3D 观测厅聆听与标记限定原谱重构，独立题更换两首作品及两类证据。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "technique-gallery",
+        "entry": "technique-gallery.html"
+      },
       "evidence": {
-        "criterion": "不用无来源片段概括整个时期或地域。",
+        "criterion": "用作品中可听且有确切谱位的手段区别具名时代例段；猜时代、写对技法但位置错均不通过。",
+        "unit": {
+          "file": "test/technique-gallery.test.js",
+          "testName": "a correct era label or technique with incorrect timestamp cannot pass; scores split feature from place"
+        },
+        "browser": {
+          "file": "qa/technique-gallery.cjs",
+          "probe": "rejected era and wrong location"
+        },
         "external": null
       }
     },
