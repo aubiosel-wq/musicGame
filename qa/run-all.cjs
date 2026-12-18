@@ -1,6 +1,7 @@
 // Run from any directory: BROWSER_EXECUTABLE=/path/to/chromium node qa/run-all.cjs
 // Playwright is a QA-only dependency supplied in NODE_PATH (or installed separately).
 const { spawnSync } = require('node:child_process');
+const { fixtureDeadline } = require('./browser-suite-deadline.cjs');
 const { access } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -19,7 +20,7 @@ const { pathToFileURL } = require('node:url');
     await access(entry);
     console.log('');
     console.log('=== ' + name + ' ===');
-    const result = spawnSync(process.execPath, [entry], { cwd: root, stdio: 'inherit', timeout: 90_000 });
+    const result = spawnSync(process.execPath, [entry], { cwd: root, stdio: 'inherit', timeout: fixtureDeadline(name, FIELD_STUDIES.length) });
     if (result.error) throw result.error;
     if (result.status !== 0) throw Error('Browser fixture failed: ' + name);
   }
