@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#293b48">
+<title>铜管分句排练室 · Overtone Music Academy</title>
+<link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/brass-breath-studio.css">
+<script type="module" src="/src/brass-breath-studio-game.js"></script>
+</head>
+<body class="bb-page">
+<a class="bb-skip" href="#bb-editor">跳到分句编辑台</a>
+<header class="bb-bar"><a href="/">← Overtone Music Academy</a><span>C06.06 · BRASS PHRASE AND BREATH PLANNING</span></header>
+<main class="bb-main">
+<header class="bb-intro"><p class="bb-tag">铜管排练 / RELEASE WITHOUT MOVING THE ENTRANCE</p><h1>铜管分句排练室</h1>
+<p>在合奏入口之前替铜管找一处气口。可以用原有休止，也可以在乐句收尾提前释放，但不能把下一个音往后挪。</p></header>
+<div class="bb-layout">
+  <section class="bb-stage" aria-labelledby="bb-stage-title">
+    <div class="bb-stage-head"><h2 id="bb-stage-title">合奏句法台</h2><span id="bb-work"></span></div>
+    <canvas id="bb-canvas" aria-hidden="true"></canvas>
+    <p class="bb-detail" id="bb-fallback" hidden>立体轨道不可用。下方原生音符、音尾编辑、试听和核对仍可用。</p>
+    <p class="bb-detail">点音垫选择音尾；向左拖缩短、向右拖恢复。绿色「入」是固定合奏入口。横线变短表示音尾提前，不代表后一音迟到。</p>
+    <p class="bb-score" id="bb-entry"></p>
+  </section>
+  <section class="bb-desk" aria-labelledby="bb-desk-title">
+    <p class="bb-tag" id="bb-mode"></p><h2 id="bb-desk-title">合奏工单</h2>
+    <p class="bb-detail" id="bb-brief"></p>
+    <div class="bb-actions" role="group" aria-label="选排练段">
+      <button type="button" id="bb-guide" aria-pressed="true">钟楼导练</button>
+      <button type="button" id="bb-transfer" aria-pressed="false">河湾迁移</button>
+    </div>
+    <div class="bb-actions" role="group" aria-label="分层对照试听">
+      <button type="button" data-play="baseline">原句和伴奏</button>
+      <button type="button" data-play="draft" class="bb-primary">我的完整排练</button>
+      <button type="button" data-play="solo">只听我的铜管</button>
+      <button type="button" data-play="accomp">只听固定伴奏</button>
+      <button type="button" id="bb-stop">停止声音</button>
+    </div>
+    <div class="bb-actions" id="bb-demos">
+      <button type="button" data-play="existing">示范：使用已有休止</button>
+      <button type="button" data-play="release">示范：提前放掉句尾</button>
+    </div>
+    <p class="bb-status" id="bb-audio" role="status" aria-atomic="true">合成铜管和伴奏用于比较书写；不是演奏者的原声录音。</p>
+    <p class="bb-detail">完整听过本轮原句和伴奏，再核对。为一个完整气口写一至两格，必须都落在音尾与下一起音之间。数值是本关的谱面约束，不是呼吸时长建议。</p>
+  </section>
+</div>
+
+<section class="bb-editor" id="bb-editor" tabindex="-1" aria-labelledby="bb-editor-title">
+  <div class="bb-editor-head"><h2 id="bb-editor-title">谱面分句板</h2><p id="bb-selected"></p></div>
+  <div id="bb-notes" class="bb-notes"></div>
+  <div class="bb-actions">
+    <label>提前释放 <select id="bb-cut"><option value="0">不缩短</option><option value="1">缩短 1 格</option><option value="2">缩短 2 格</option></select></label>
+    <label>写入的气口 <select id="bb-gap"><option value="1">1 格</option><option value="2">2 格</option></select></label>
+    <label>分句依据 <select id="bb-reason"><option value="">请选择</option><option value="rest">这里已有句末休止</option><option value="release">完整分句收尾，可提前释放</option><option value="inside">句中任意短停都一样</option></select></label>
+    <button type="button" id="bb-submit" class="bb-primary">核对分句</button>
+    <button type="button" id="bb-clear">重置本轮</button>
+  </div>
+  <p class="bb-detail">每格半拍。左右方向键逐音移动。每次尝试只选一个气口，并保留后续音高、起音和伴奏对齐。</p>
+  <p class="bb-status" id="bb-result" role="status" aria-atomic="true">核对分别看时长、分句依据和入口。</p>
+  <ul id="bb-evidence"></ul>
+</section>
+<details class="bb-boundary">
+  <summary>这是谱面排练，不是呼吸训练</summary>
+  <p>时值和句尾是本关的原创固定示例；作品、奏法、气量和演奏者可以不同。软件不推断身体状况或演奏技能，也不采集麦克风数据。</p>
+</details>
+<noscript><p>需要 JavaScript 才能试听与编辑。<a href="/">回到学院</a></p></noscript>
+</main></body></html>

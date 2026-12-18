@@ -1,0 +1,37 @@
+.bb-page{--ink:#f5eee1;--soft:#d0d9dd;--gold:#f8d8a9;--teal:#b8ead7;--line:#788a94;--panel:#2d414e;min-width:0;margin:0;padding:clamp(10px,2.7vw,38px);background:radial-gradient(ellipse at 50% -14%,#5f5866,transparent 57%),#27323e;color:var(--ink);color-scheme:dark}
+.bb-page [hidden]{display:none!important}.bb-page :focus-visible{outline:2px solid #ffe3ae;outline-offset:3px}
+.bb-skip{position:absolute;inset:0 auto auto 0;translate:0 -150%;padding:8px;background:#456272;z-index:3}.bb-skip:focus{translate:none}
+.bb-main,.bb-bar{max-width:1370px;margin-inline:auto}
+.bb-bar,.bb-stage,.bb-desk,.bb-editor,.bb-boundary{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow-wrap:anywhere}
+.bb-bar{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 11px;padding:10px 13px}.bb-bar a{color:var(--gold);font-weight:750}
+.bb-bar span,.bb-tag{font:730 .73rem/1.42 var(--mono,monospace);color:var(--gold);letter-spacing:.124em}
+.bb-intro{display:grid;gap:5px;padding:clamp(12px,2.77vw,32px) 0 13px}.bb-intro h1{font-size:clamp(32px,5.14vw,64px);line-height:1.04;letter-spacing:-.046em}
+.bb-intro p:last-child,.bb-detail,.bb-boundary p{color:var(--soft);line-height:1.48}
+.bb-layout{display:grid;gap:10px;align-items:start}.bb-stage{overflow:hidden}
+.bb-stage-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;padding:8px 10px;background:#425964;color:var(--teal)}
+.bb-stage-head h2{font-size:1rem}.bb-stage-head span{font-size:.78rem}
+#bb-canvas{display:block;width:100%;height:auto;aspect-ratio:2.16;min-height:156px;background:#2d3c4a;touch-action:none}
+.bb-detail,.bb-status,.bb-score,.bb-editor-head p,#bb-evidence{font-size:.82rem}.bb-stage>.bb-detail,.bb-score{margin:6px 10px}
+.bb-score{padding:6px 0;border-top:1px solid #72868e;color:var(--teal)}
+.bb-desk,.bb-editor{display:grid;gap:8px;padding:clamp(10px,1.6vw,16px);background:linear-gradient(144deg,#3c5362,#2d3e4d)}
+.bb-desk h2,.bb-editor h2{font-size:clamp(18px,2.23vw,25px);line-height:1.22}
+.bb-actions{display:flex;flex-wrap:wrap;align-items:end;gap:5px}
+.bb-page button,.bb-page select{min-width:44px;min-height:44px;padding:4px 8px;border:1px solid #95a8b0;border-radius:7px;background:#3d576a;color:var(--ink);font:730 .8rem/1.3 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.bb-page button:not(:disabled):hover{border-color:var(--gold)}.bb-page button:disabled{opacity:.61;cursor:not-allowed}
+.bb-page button[aria-pressed=true],.bb-page .bb-primary{background:linear-gradient(144deg,#ffe5b5,#d0ab87);color:#273441;border-color:#ffe5b5}
+.bb-page button[data-play][aria-pressed=true]{background:#bfe5da;color:#273d49;border-color:#e6fff2}
+.bb-status{color:var(--teal);min-height:1.42em;line-height:1.48}
+.bb-editor,.bb-boundary{margin-top:10px}.bb-editor-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 8px}.bb-editor-head p{color:var(--teal)}
+.bb-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.bb-notes button{min-width:0;min-height:53px;display:grid;align-content:center;justify-items:center;padding:3px 2px}
+.bb-notes button span:last-child{font:.7rem/1.23 var(--mono,monospace)}.bb-notes button[data-entry="1"]{border-block-start:2px solid #afe9d3}
+.bb-actions label{display:grid;gap:3px;font-size:.81rem;color:var(--teal)}
+#bb-evidence{display:grid;gap:4px;list-style:none;padding:0;color:var(--soft);line-height:1.47}
+#bb-evidence li{padding:5px 6px;border:1px solid #8399a2;border-radius:5px}
+#bb-evidence li[data-pass=true]{border-left:3px solid #b9e5d6}#bb-evidence li[data-pass=false]{border-left:3px solid #efbb95}
+.bb-boundary{padding:0 11px 8px;margin-bottom:9px;font-size:.83rem}.bb-boundary summary{cursor:pointer;min-height:44px;align-content:center;color:var(--gold)}
+@media(min-width:920px){.bb-layout{grid-template-columns:minmax(0,1.67fr) minmax(330px,1fr)}}
+@media(max-width:650px){.bb-notes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:510px){#bb-canvas{aspect-ratio:1.66}}
+@media(prefers-reduced-motion:reduce){.bb-page *,.bb-page *::before,.bb-page *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
+@media(forced-colors:active){.bb-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}

@@ -1525,16 +1525,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在给定铜管短句指出可留气且不改变入口的分句位置。",
-      "mechanism": "对照停顿、短奏及整体回放。",
-      "status": "practice",
+      "mechanism": "在 3D 排练台调整气口，保持下游起音，用另一拍号和带干扰的短休止验证。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/ensemble/articulation",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "brass-breath-studio",
+        "entry": "brass-breath-studio.html"
       },
       "evidence": {
-        "criterion": "固定选项，不测演奏呼吸。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在给定铜管乐句选原生休止或可早收尾的句末，保护入口及伴奏；不评真人呼吸或训练技巧。",
+        "unit": {
+          "file": "test/brass-breath-studio.test.js",
+          "testName": "the protected entry, its duration, and every downstream attack remain invariant"
+        },
+        "browser": {
+          "file": "qa/brass-breath-studio.cjs",
+          "probe": "unshiftedAttacksAndBacking:true"
+        },
         "external": null
       }
     },

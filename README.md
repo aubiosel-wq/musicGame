@@ -258,6 +258,10 @@ Choose **六八拍潮汐室**. Mark two dotted-quarter beats per bar on a tidal 
 
 Choose **四拍组装室**. Patch four equal quarter-note modules with new subdivisions, then hear the seam stay in time.
 
+## 3D Brass Breath Studio
+
+Choose **铜管分句排练室**. Plan an appropriate brass breath without moving the protected entrance or accompaniment.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
