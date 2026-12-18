@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293745">
+<title>合唱元音共振台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/vowel-resonance-bridge.css">
+<script type="module" src="./src/vowel-resonance-bridge-game.js"></script>
+</head><body>
+<a class="vrb-skip" href="#vrb-stage">跳到两段共振</a>
+<header class="vrb-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#vowel-resonance-bridge">返回学院图谱</a></header>
+<main>
+<header class="vrb-hero">
+<p class="vrb-kicker">VOCAL LAB / SAME NOTES, DIFFERENT RESONANCE</p><h1>合唱元音共振台</h1>
+<p>音符照原样唱过。只改两个共振区中的一段，比对合成音色，不改变这段乐句的音高与时点。</p>
+<div class="vrb-controls" role="group" aria-label="选择原创乐句"><button id="vrb-guide" type="button" aria-pressed="true">双音导练</button><button id="vrb-transfer" type="button" aria-pressed="false" disabled>三音换例</button></div>
+</header>
+<div class="vrb-dock" role="group" aria-label="共振设定与共用试听">
+<div class="vrb-tuning">
+ <label>声明变化带<select id="vrb-axis" autocomplete="off"><option value="">尚未声明</option><option value="f1">F1</option><option value="f2">F2</option></select></label>
+ <label>较低带 F1<select id="vrb-f1" autocomplete="off"></select></label>
+ <label>较高带 F2<select id="vrb-f2" autocomplete="off"></select></label>
+</div>
+<div class="vrb-auditions">
+ <button id="vrb-play-anchor" type="button" aria-label="试听基准音色">基准</button><button id="vrb-play-reference" type="button" aria-label="试听目标音色">目标</button><button id="vrb-play-draft" type="button" aria-label="试听我的接法">草稿</button><button id="vrb-stop" type="button" disabled>停止</button>
+</div>
+</div>
+<div class="vrb-grid">
+<section class="vrb-card vrb-score-card" aria-labelledby="vrb-title">
+<p class="vrb-kicker">01 / SAME ORIGINAL PHRASE</p><h2 id="vrb-title">原始短句</h2><p id="vrb-brief"></p>
+<div class="vrb-paper"><div id="vrb-score" role="img" aria-label="原始乐句音高与秒标：三种试听用同一份谱"></div></div>
+<p class="vrb-small">谱头只标音高，不表示标准音符时值。条带和秒标说明真实起止；三种试听都保留它们。</p>
+<details class="vrb-reading"><summary>文字读谱：实音与起止秒</summary><ol id="vrb-score-text"></ol></details>
+<a class="vrb-link" href="#vrb-stage">到两段共振通道</a>
+</section>
+<section id="vrb-stage" class="vrb-card" aria-labelledby="vrb-stage-title">
+<p class="vrb-kicker">02 / TWO VIRTUAL RESONANCE BANDS</p><h2 id="vrb-stage-title">两个共振腔</h2>
+<canvas id="vrb-canvas" tabindex="0" aria-label="同一周期声源连接两个虚拟共振腔。上排是 F1，下排是 F2。声明变化带和设置中心是不同操作；左右翻页只浏览候选频率。方向键选择，回车操作。上方原生控件可以做同样设置。" aria-describedby="vrb-stage-key"></canvas>
+<p id="vrb-fallback" hidden>立体共振台不可用。上方原生控件仍可设置两处频带、声明变化、试听或检查。</p>
+<p id="vrb-stage-key" class="vrb-small">实际中心沿各自标尺移动。画面只显示你的设置，不展示目标频谱或试听中的声音能量。共振腔是合成控制示意，不是人体模型。</p>
+<p id="vrb-selection" class="vrb-status" aria-live="polite">还未声明变化带。</p>
+<div class="vrb-controls"><label>共用试听级<select id="vrb-level" autocomplete="off"><option value="soft">较轻</option><option value="normal" selected>标准</option><option value="clear">较清楚</option></select></label><label class="vrb-check"><input id="vrb-muted" type="checkbox">静音</label><button id="vrb-reset" type="button">还原基准设置</button></div>
+<p id="vrb-audio" class="vrb-status" role="status">主动选择试听前没有声音。</p>
+</section>
+<section class="vrb-card vrb-evidence-card" aria-labelledby="vrb-evidence-title">
+<p class="vrb-kicker">03 / CHOOSE HOW TO COMPARE</p><h2 id="vrb-evidence-title">试听或数字对照</h2>
+<p>基准、目标和草稿不会改变音符的音高、开始与结束。共用试听级也不作为“猜频带”的提示。</p>
+<div class="vrb-controls"><button id="vrb-numeric-toggle" type="button" aria-controls="vrb-numeric-panel" aria-expanded="false">展开数字对照</button></div>
+<div id="vrb-numeric-panel" class="vrb-evidence" hidden><p>采用数字对照后，本轮按数字练习记录，不验证实际听辨。</p><ul id="vrb-numeric-evidence"></ul></div>
+<div class="vrb-controls"><button id="vrb-check" type="button" class="vrb-primary">检查我的接法</button></div>
+<p id="vrb-result" class="vrb-status" role="status"></p><ul id="vrb-errors"></ul>
+</section>
+</div>
+<footer>只使用原创合成音，未接入麦克风。不标定具体人声元音，不评估歌手、声带、听力或身体健康。</footer>
+</main></body></html>
