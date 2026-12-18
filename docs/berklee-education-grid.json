@@ -1,0 +1,468 @@
+{
+  "scopeId": "OVT-BERKLEE-EDU-PDF-MISMATCH-v1",
+  "checkedOn": "2026-12-18",
+  "sources": {
+    "grid": "https://college.berklee.edu/sites/default/files/2026-05/2026f-music-education-degree-grid.pdf",
+    "program": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-music-education",
+    "registrar": "https://college.berklee.edu/registrar/major-grids-search"
+  },
+  "observedVersions": {
+    "pdfFilenameLabel": "2026F",
+    "pdfPrintedCatalogYear": "2025F",
+    "programPageCurriculumLabel": "2024F",
+    "resolvedCohort": null
+  },
+  "programCode": "BM4.MUED",
+  "degreeCredits": 132,
+  "gridBlocks": {
+    "musicEducationCore": 50,
+    "majorSpecificCore": 23,
+    "coreMusic": 35,
+    "liberalArtsAndAfricanaStudies": 24
+  },
+  "programPageBlocks": {
+    "major": 50,
+    "bmCoreMusic": 41,
+    "liberalArts": 43
+  },
+  "semesterTotals": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    15,
+    15,
+    16,
+    6
+  ],
+  "brassNaming": {
+    "grid": {
+      "ISBR-221": "high",
+      "ISBR-231": "low"
+    },
+    "programPage": {
+      "ISBR-221": "low",
+      "ISBR-231": "high"
+    },
+    "resolved": null
+  },
+  "educationCoreRows": [
+    {
+      "row": "ME-111",
+      "topic": "教学导论",
+      "semesters": [
+        [
+          2,
+          1
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "teaching-studio"
+      ]
+    },
+    {
+      "row": "ME-152",
+      "topic": "音乐教育计算机应用",
+      "semesters": [
+        [
+          2,
+          2
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-326",
+      "topic": "课堂音乐技术与流行音乐方法",
+      "semesters": [
+        [
+          3,
+          2
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ENVC-361",
+      "topic": "音乐教育合唱团",
+      "semesters": [
+        [
+          4,
+          1
+        ]
+      ],
+      "match": "field",
+      "routes": []
+    },
+    {
+      "row": "ISKB-sequence",
+      "topic": "教学键盘四门",
+      "semesters": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "two-hand-lab",
+        "keyboard-voicelab"
+      ],
+      "courseCodes": [
+        "ISKB-221",
+        "ISKB-222",
+        "ISKB-321",
+        "ISKB-322"
+      ]
+    },
+    {
+      "row": "ISWD-222",
+      "topic": "教学用单簧教材与实奏",
+      "semesters": [
+        [
+          4,
+          1
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ISBR-choice",
+      "topic": "高音或低音铜管择一",
+      "semesters": [
+        [
+          6,
+          1
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "brass-breath-studio"
+      ],
+      "courseCodes": [
+        "ISBR-221",
+        "ISBR-231"
+      ]
+    },
+    {
+      "row": "COND-221",
+      "topic": "合唱指挥",
+      "semesters": [
+        [
+          4,
+          2
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "conducting-lab",
+        "entrance-gallery"
+      ]
+    },
+    {
+      "row": "COND-321",
+      "topic": "合唱排练方法",
+      "semesters": [
+        [
+          5,
+          2
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "evidence-rehearsal-desk",
+        "rehearsal-equity"
+      ]
+    },
+    {
+      "row": "COND-222",
+      "topic": "器乐指挥",
+      "semesters": [
+        [
+          6,
+          2
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "conducting-lab",
+        "entrance-gallery"
+      ]
+    },
+    {
+      "row": "COND-322",
+      "topic": "器乐排练方法",
+      "semesters": [
+        [
+          7,
+          2
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "concert-hall",
+        "ensemble-residency"
+      ]
+    },
+    {
+      "row": "ME-211",
+      "topic": "小学课堂方法",
+      "semesters": [
+        [
+          4,
+          3
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-212",
+      "topic": "课堂方法与教材",
+      "semesters": [
+        [
+          5,
+          2
+        ]
+      ],
+      "match": "partial",
+      "routes": [
+        "rehearsal-equity"
+      ]
+    },
+    {
+      "row": "ME-311",
+      "topic": "中学课堂方法",
+      "semesters": [
+        [
+          5,
+          3
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "PIxx-311-and-312",
+      "topic": "主项个别课五和六级",
+      "semesters": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "match": "field",
+      "routes": [],
+      "courseCodes": [
+        "PIxx-311",
+        "PIxx-312"
+      ]
+    },
+    {
+      "row": "ME-341",
+      "topic": "多文化教学",
+      "semesters": [
+        [
+          6,
+          2
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-321",
+      "topic": "合唱教学方法与材料",
+      "semesters": [
+        [
+          7,
+          1
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-383",
+      "topic": "合唱文献",
+      "semesters": [
+        [
+          7,
+          1
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-381",
+      "topic": "器乐文献",
+      "semesters": [
+        [
+          6,
+          1
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-431",
+      "topic": "器乐教学方法和材料",
+      "semesters": [
+        [
+          6,
+          1
+        ]
+      ],
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "row": "ME-475",
+      "topic": "实习前见习与研讨",
+      "semesters": [
+        [
+          8,
+          1
+        ]
+      ],
+      "match": "field",
+      "routes": []
+    },
+    {
+      "row": "PSME-311",
+      "topic": "音乐教育学生演奏会课堂",
+      "semesters": [
+        [
+          8,
+          1
+        ]
+      ],
+      "match": "field",
+      "routes": []
+    },
+    {
+      "row": "ME-495",
+      "topic": "完成课程后的教学实习研讨",
+      "semesters": [
+        [
+          9,
+          6
+        ]
+      ],
+      "match": "field",
+      "routes": []
+    },
+    {
+      "row": "elective-slots",
+      "topic": "专业选修要求",
+      "semesters": [
+        [
+          3,
+          1
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "match": "choice",
+      "routes": []
+    }
+  ],
+  "statedProgramGoals": [
+    {
+      "id": "context",
+      "goal": "跨历史与不同文化解释音乐",
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "id": "pedagogies",
+      "goal": "在学校课堂实际使用成形的教学法",
+      "match": "unmapped",
+      "routes": []
+    },
+    {
+      "id": "stakeholders",
+      "goal": "与学习者、管理方或社区协商",
+      "match": "partial",
+      "routes": [
+        "community-rehearsal"
+      ]
+    },
+    {
+      "id": "instruction",
+      "goal": "依据清楚目标设计教学",
+      "match": "partial",
+      "routes": [
+        "teaching-studio",
+        "rehearsal-equity"
+      ]
+    },
+    {
+      "id": "assessment",
+      "goal": "从音乐证据设计评估与复核",
+      "match": "partial",
+      "routes": [
+        "evidence-rehearsal-desk"
+      ]
+    },
+    {
+      "id": "critique",
+      "goal": "审视教学让作品选择与分析更清楚",
+      "match": "partial",
+      "routes": [
+        "evidence-rehearsal-desk"
+      ]
+    },
+    {
+      "id": "equity",
+      "goal": "保同一目标而调整学习路径",
+      "match": "partial",
+      "routes": [
+        "rehearsal-equity",
+        "community-rehearsal"
+      ]
+    },
+    {
+      "id": "ethical-role",
+      "goal": "在可观察情境里尊重权责和同意",
+      "match": "partial",
+      "routes": [
+        "community-rehearsal"
+      ]
+    },
+    {
+      "id": "advocacy",
+      "goal": "真实机构中的社区带领与倡导",
+      "match": "field",
+      "routes": []
+    }
+  ],
+  "gameCredits": null,
+  "degreeCoverage": null,
+  "licensureStatus": null
+}
