@@ -246,6 +246,10 @@ Choose **共鸣锻造坊**. Tune and listen to individual voices, then identify 
 
 Choose **摇摆时间工坊**. Move independent offbeat trolleys without changing the pulse or bar length, then match a fresh swing phrase.
 
+## 3D Syncopation Workshop
+
+Choose **切分重构台**. Reconstruct syncopated attacks and sustains over a fixed pulse, where an onset and a tie are independently scored.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

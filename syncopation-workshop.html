@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>切分重构台 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/syncopation-workshop.css"><script type="module" src="/src/syncopation-workshop-game.js"></script></head>
+<body class="sy"><header><a href="/learning-atlas.html">← 学院图谱</a><span>OVERTONE · 4/4 SYNCOPATION</span></header><main>
+<h1>切分重构台</h1><p>跟着固定的四四拍，把听到的起音、休止和跨拍持续重新写出来。切分改变的是声部，不是底层的拍子。</p>
+<div class="sy-layout"><section aria-label="立体时间轨"><canvas id="sw-canvas" aria-hidden="true"></canvas><p id="sw-fallback" hidden>立体轨道不可用，仍可用原生时间格和声音。</p>
+<p>远轨第 1–8 格，近轨第 9–16 格。点轨道选择时间，在下方设置持续格数。</p></section>
+<section><h2>试听与对照</h2><p id="sw-case"></p>
+<div class="sy-controls"><button id="sw-guide" type="button" aria-pressed="true">导练</button><button id="sw-transfer" type="button" aria-pressed="false">新节奏盲听</button></div>
+<div class="sy-controls"><button type="button" data-play="pulse">只听底拍</button><button type="button" data-play="ref">听参考加底拍</button><button type="button" data-play="draft">听我的草稿加底拍</button><button type="button" id="sw-stop">停止声音</button></div>
+<label id="sw-hint-label"><input type="checkbox" id="sw-hint"> 显示导练参考起音</label><p id="sw-audio" role="status">所有版本都以等距拍点和独立小节重音对照。</p></section></div>
+<section aria-labelledby="sw-title"><h2 id="sw-title">原生时间轨</h2><p id="sw-pick"></p><div class="sy-grid" id="sw-grid"></div>
+<div class="sy-controls"><label>时值 <select id="sw-len"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option></select></label>
+<button type="button" id="sw-add">写入起音</button><button type="button" id="sw-remove">擦掉该音</button><button type="button" id="sw-clear">清空本轮</button><button class="primary" type="button" id="sw-check">核对节奏</button></div>
+<p id="sw-result" role="status"></p><ul id="sw-detail"></ul></section>
+<details><summary>何谓固定拍上的切分？</summary><p>每格为八分音符。弱位起音持续越过后续强位，延续格不重新发声；空格为休止。软件核对精确录入，不衡量真实演奏或设备延迟。</p></details>
+</main></body></html>

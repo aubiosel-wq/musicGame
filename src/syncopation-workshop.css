@@ -1,0 +1,12 @@
+body.sy{margin:0;padding:clamp(10px,2.6vw,32px);background:radial-gradient(ellipse at 52% -10%,#47616b,transparent 59%),#21323f;color:#f4eadc;color-scheme:dark}
+.sy [hidden]{display:none!important}.sy a{color:#ffdba9;text-underline-offset:.2em}
+.sy main,.sy header{max-width:1200px;margin:auto}.sy header,.sy section,.sy details{border:1px solid #82969c;border-radius:12px;padding:10px;background:#304653;margin-bottom:8px;min-width:0}
+.sy header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.sy header span{font:700 .75rem/1.3 monospace;color:#e8c89a}
+.sy h1{font-size:clamp(30px,5.2vw,58px);line-height:1.04;margin:12px 0}.sy p{line-height:1.48;color:#d4e1e0;margin-block:6px 10px}.sy-layout{display:grid;gap:8px}
+.sy canvas{display:block;width:100%;height:auto;aspect-ratio:2.2;min-height:168px;border:1px solid #819994;border-radius:8px;touch-action:manipulation}
+.sy-controls,.sy-grid{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.sy button,.sy select{min-width:44px;min-height:44px;padding:5px 8px;border:1px solid #9cabb1;border-radius:7px;background:#3d5969;color:#f7eee1;font:720 .8rem/1.3 system-ui;cursor:pointer}
+.sy button[aria-pressed=true],.sy button.primary{background:#f4d3a1;color:#243744}.sy button:disabled{opacity:.6}.sy :focus-visible{outline:2px solid #ffe7ad;outline-offset:3px}
+.sy-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-block:4px}.sy-grid button{min-width:0;min-height:48px;padding:2px}
+.sy-grid button[data-attack='1']:not([aria-pressed=true]){border-color:#a6dcbf}.sy-grid button[data-held='1']:not([aria-pressed=true]){background:#485270}
+.sy-grid button[data-hint='1']{outline:1px dashed #ffe5b3;outline-offset:-4px}.sy p[role=status]{color:#bce6d9}.sy details{font-size:.86rem}.sy details summary{min-height:44px;align-content:center;cursor:pointer}
+@media(min-width:900px){.sy-layout{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr)}}@media(max-width:620px){.sy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sy canvas{aspect-ratio:1.68}}

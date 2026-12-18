@@ -310,16 +310,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "在保持基本拍的前提下重建给定切分起音。",
-      "mechanism": "在步进台中让弱拍轨与地板脉冲相对照。",
-      "status": "practice",
+      "mechanism": "在双层时间轨听真实调度的参考，独立重建新的切分节奏，错误切分与漏掉延续分开反馈。",
+      "status": "software-assessed",
       "route": {
         "kind": "field-study",
-        "id": "meter-engine",
-        "entry": "meter-engine.html"
+        "id": "syncopation-workshop",
+        "entry": "syncopation-workshop.html"
       },
       "evidence": {
-        "criterion": "可在同一旋律按不同拍架辨识和标记跨拍起音；不是在空白时序中独立重建，不计软件分子。",
-        "sourceFile": "src/meter-engine-model.js",
+        "criterion": "在固定底拍上重建休止、离拍起音及跨拍持续，保持起音与时值分别判分。",
+        "unit": {
+          "file": "test/syncopation-workshop.test.js",
+          "testName": "shortening a held syncopation keeps the attacks, but loses the cross-bar sustain and changes a rest"
+        },
+        "browser": {
+          "file": "qa/syncopation-workshop.cjs",
+          "probe": "shortenedTieRejected:true"
+        },
         "external": null
       }
     },
