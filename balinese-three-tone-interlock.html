@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2d363c">
+<title>巴厘三音交织台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/balinese-three-tone-interlock.css">
+<script type="module" src="./src/balinese-three-tone-interlock-game.js"></script>
+</head><body>
+<a class="bti-skip" href="#bti-stage">跳到交织台</a>
+<header class="bti-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#balinese-three-tone-interlock">返回学院图谱</a></header>
+<main>
+<header class="bti-hero">
+<p class="bti-kicker">ENSEMBLE WORKSHOP / TWO RACKS, ONE LINE</p><h1>巴厘三音交织台</h1>
+<p>两架在同一时线上交替入声。混合后相同的音，不一定由同一架来弹。</p>
+<div class="bti-controls" role="group" aria-label="选择原创练习"><button id="bti-guide" type="button" aria-pressed="true">导练</button><button id="bti-transfer" type="button" aria-pressed="false" disabled>独立换例</button></div>
+</header>
+<div class="bti-dock" role="group" aria-label="选架、拍格、音和写入">
+<div class="bti-write-fields">
+ <label>木架<select id="bti-voice" autocomplete="off"><option value="A">A 架</option><option value="B">B 架</option></select></label>
+ <label>时间格<select id="bti-tick" autocomplete="off"></select></label>
+ <label>选音<select id="bti-pitch" autocomplete="off"><option value="">未选</option><option value="L">低音 L</option><option value="M">中音 M</option><option value="H">高音 H</option></select></label>
+ <label>试听部分<select id="bti-part" autocomplete="off"><option value="full">合听</option><option value="composite">交织</option><option value="lower">下声</option><option value="A">A 架</option><option value="B">B 架</option></select></label>
+</div>
+<div class="bti-write-buttons"><button id="bti-commit" type="button" class="bti-primary" aria-label="写入本格">写入</button><button id="bti-remove" type="button" aria-label="清除本格" disabled>清除</button><button id="bti-play-reference" type="button" aria-label="听目标组合">目标</button><button id="bti-play-draft" type="button" aria-label="听我的写法">草稿</button><button id="bti-stop" type="button" disabled>停止</button></div>
+<p id="bti-preview" class="bti-preview" role="status" aria-live="polite" aria-atomic="true">键盘预览：1 时间格 · 2 选音 · 3 翻窗</p>
+</div>
+<div class="bti-grid">
+<section id="bti-stage" class="bti-card" aria-labelledby="bti-title">
+<p class="bti-kicker">01 / WRITE A REAL STRIKE ON A REAL TICK</p><h2 id="bti-title">同一条时间线</h2>
+<p id="bti-brief"></p>
+<div class="bti-controls" role="group" aria-label="立体台当前工作">
+<button id="bti-tool-notes" type="button" aria-pressed="true">写两架</button><button id="bti-tool-cue" type="button" aria-pressed="false">标起句会合</button><button id="bti-tool-landing" type="button" aria-pressed="false">标最后会合</button>
+</div>
+<canvas id="bti-canvas" tabindex="0" aria-label="两列木架共用一条时间线。按左右翻窗选实际时间格，点 A 或 B 的格并选同一组 L、M、H 音，只预选；要用写入本格固定。选会合工具再点时格，才设置对应标记。键盘 1 时间格，2 选音，3 翻窗。时间格左右移时点，上下换架。标记模式只用左右。回车操作当前预览；音符仍须明确写入。" aria-describedby="bti-stage-key bti-keyboard-help"></canvas>
+<p id="bti-fallback" hidden>三维操作不可用。上方原生表单仍可在每一实际拍格写两个架的音，下方两个会合标记也可独立选择。</p>
+<p id="bti-stage-key" class="bti-small">第 1 格是开头，翻窗不改变时点。立体台只画你的两架和你写的会合标记，不画目标或下方参考。</p>
+<p id="bti-keyboard-help" class="bti-small">聚焦立体台后：1 时间格（左右换时点、上下换架）；2 选音（左右）；3 翻窗（左右）。会合工具的时间格只用左右。上方预览不写入，回车才选中；音符仍需按“写入”。</p>
+<p id="bti-selection" class="bti-status" aria-live="polite">尚未写入本格。</p>
+<p id="bti-state" class="bti-status" role="status"></p>
+<p id="bti-audio" class="bti-status" role="status">主动选择后才试听。不会自动播放。</p>
+</section>
+<section class="bti-card" aria-labelledby="bti-witness-title">
+<p class="bti-kicker">02 / MARK TWO POINTS OF MEETING</p><h2 id="bti-witness-title">单独标出会合</h2>
+<p>分别找起句和最后一次与下方参考同音、同时的时点。设置标记不替你写 A 或 B。</p>
+<div class="bti-fields"><label>起句会合<select id="bti-cue" autocomplete="off"></select></label><label>最后会合<select id="bti-landing" autocomplete="off"></select></label></div>
+<a class="bti-link" href="#bti-stage">到立体时间线</a>
+<h3>我的原始时格记录</h3><div id="bti-draft-score" class="bti-draft-score" aria-label="按实际时点排列的自写两架"></div>
+<details class="bti-reading"><summary>按绝对格读取两架草稿</summary><ol id="bti-draft-text"></ol></details><ol id="bti-rows"></ol>
+<div class="bti-controls"><button id="bti-reset" type="button">清空两架与标记</button></div>
+</section>
+<section class="bti-card bti-listen-card" aria-labelledby="bti-listen-title">
+<p class="bti-kicker">03 / HEAR THE MIX OR EXAMINE THE SCORE</p><h2 id="bti-listen-title">听合成声部，或用数字时格</h2>
+<p>用上方的试听控件。下声是同一句固定参考，不属于 A/B 草稿。</p>
+<div class="bti-controls"><label class="bti-check"><input id="bti-muted" type="checkbox">静音</label></div>
+<div class="bti-controls"><button id="bti-notation-toggle" type="button" aria-controls="bti-notation-panel" aria-expanded="false">展开时格对照</button></div>
+<div id="bti-notation-panel" class="bti-evidence" hidden><p>展开后按时格阅读练习记录，不代表听辨。</p><ul id="bti-notation-data"></ul></div>
+<div class="bti-controls"><button id="bti-check" type="button" class="bti-primary">检查组合、分工与会合</button></div>
+<p id="bti-result" class="bti-status" role="status"></p><ul id="bti-errors"></ul>
+</section>
+</div>
+<footer>取材于一类有文献记载的三音交织思路。本室是原创抽象练习，使用合成音和通用木条图示，不代表真实甘美兰调律、声音、仪式或特定演奏传统。</footer>
+</main></body></html>
