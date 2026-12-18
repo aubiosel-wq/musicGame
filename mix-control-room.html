@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17262a">
+<meta name="description" content="在三维录音控制室移动声源和拾音器，比较距离与反射，再以真实 Web Audio 完成增益、高通和声像的 A/B。">
+<title>录音控制室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/mix-control-room.css">
+<script type="module" src="./src/mix-control-room-game.js"></script>
+</head>
+<body class="mx-page">
+<a class="mx-skip" href="#mx-main">跳到录音工作台</a>
+<header class="mx-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><p>录音 / SIGNAL ENGINEERING <strong>13</strong></p></header>
+<main id="mx-main" class="mx-main">
+<header class="mx-intro"><p class="mx-kicker">PRODUCTION ATELIER / SIGNAL PATH</p><h1>录音控制室</h1><p>先决定声源和拾音点，再调混音链。同一段合成素材，为什么换个位置、加点高通，就不一样了？</p></header>
+<nav class="mx-modes" aria-label="录音工单">
+ <button data-room="practice" type="button" aria-pressed="true">01 近场录音间</button>
+ <button data-room="transfer" type="button" id="mx-transfer" aria-pressed="false" disabled>02 玻璃副控间</button>
+</nav>
+<div class="mx-layout">
+<section class="mx-room" aria-label="三维录音间">
+ <div class="mx-room-top"><span>ACOUSTIC STAGE / METERS</span><span id="mx-room-label"></span></div>
+ <canvas id="mx-canvas" aria-hidden="true"></canvas><p id="mx-fallback" class="mx-fallback" hidden>此浏览器无法绘制场景。位置滑块、A/B、测量值和工单仍可用。</p>
+ <div class="mx-legend"><span class="mx-sage">● 拾音点 / 实线直达</span><span class="mx-gold">◆ 声源 / 虚线反射</span><span>点或拖动拾音点、声源，或使用下方滑块。</span></div>
+ <div class="mx-position">
+  <fieldset><legend>声源位置</legend><label for="mx-sx">横向 X <output id="mx-sx-out">—</output></label><input id="mx-sx" type="range" min=".25" max="6.75" step=".05">
+  <label for="mx-sz">离反射墙 Z <output id="mx-sz-out">—</output></label><input id="mx-sz" type="range" min=".25" max="4.75" step=".05"></fieldset>
+  <fieldset><legend>拾音点位置</legend><label for="mx-mx">横向 X <output id="mx-mx-out">—</output></label><input id="mx-mx" type="range" min=".25" max="6.75" step=".05">
+  <label for="mx-mz">离反射墙 Z <output id="mx-mz-out">—</output></label><input id="mx-mz" type="range" min=".25" max="4.75" step=".05"></fieldset>
+ </div>
+</section>
+<aside class="mx-card" aria-labelledby="mx-title">
+ <p class="mx-kicker">MIX DESK / 工单</p>
+ <h2 id="mx-title">近场录音间</h2>
+ <p id="mx-brief">保留主体同时做干净的居中合成声。</p>
+ <ol id="mx-goals" class="mx-targets"></ol>
+ <p id="mx-hint" class="mx-hint">练习提示：移动拾音点降低反射比例，再用增益补回电平。声像不能降低录音时已经捕获的反射。</p>
+ <div class="mx-console" role="group" aria-label="B 链的混音参数">
+ <label for="mx-gain">增益 <output id="mx-gain-out">0 dB</output></label><input id="mx-gain" type="range" min="-18" max="18" step=".5">
+ <label for="mx-cutoff">二阶高通 <output id="mx-cutoff-out">48 Hz</output></label><input id="mx-cutoff" type="range" min="25" max="280" step="1">
+ <label for="mx-pan">声像 <output id="mx-pan-out">中央</output></label><input id="mx-pan" type="range" min="-1" max="1" step=".01">
+ </div>
+ <div class="mx-actions"><button type="button" id="mx-play" class="mx-primary" aria-pressed="false">播放测试素材</button><button type="button" id="mx-grade">验收 B 链</button><button type="button" id="mx-reset">恢复初始设置</button></div>
+ <div class="mx-actions" role="group" aria-label="A/B 监听"><button type="button" data-chain="A" aria-pressed="false">A · 旁通</button><button type="button" data-chain="B" aria-pressed="true">B · 处理</button></div>
+ <p class="mx-status" id="mx-status" role="status">准备就绪；声音只有按下播放后才开启。</p>
+ <section id="mx-result" class="mx-result" aria-labelledby="mx-result-title" hidden><h3 tabindex="-1" id="mx-result-title">验收记录</h3><ul id="mx-checks"></ul></section>
+</aside>
+</div>
+<section class="mx-signals" aria-labelledby="mx-signals-title">
+ <header><h2 id="mx-signals-title">信号与测量</h2><p>房间数值是路径推算；EQ 数值是响应幅度；浏览器表头才是当前合成录音的样本测量。</p></header>
+ <div class="mx-signal-grid">
+ <section aria-labelledby="mx-model-title"><h3 id="mx-model-title">录音位置 / 解析模型</h3><dl><dt>直达距离</dt><dd id="mx-dist">—</dd><dt>直达峰参考</dt><dd id="mx-direct">—</dd><dt>反射相对直达</dt><dd id="mx-echo">—</dd><dt>首反射额外延迟</dt><dd id="mx-delay">—</dd></dl></section>
+ <section aria-labelledby="mx-processing-title"><h3 id="mx-processing-title">B 链 / 计算与滤波响应</h3><dl><dt>估算峰上界（不含 EQ）</dt><dd id="mx-peak">—</dd><dt>55 Hz 相对电平</dt><dd id="mx-low">—</dd><dt>225 Hz 相对电平</dt><dd id="mx-detail">—</dd><dt>响应依据</dt><dd id="mx-eq-label">模拟估算</dd></dl></section>
+ <section aria-labelledby="mx-live-title"><h3 id="mx-live-title">当前 A/B / 本地样本</h3><dl><dt>选中链路</dt><dd id="mx-live-chain">B</dd><dt>双声道样本峰值</dt><dd id="mx-live">— dBFS</dd></dl><meter id="mx-meter" min="0" max="1" value="0" aria-label="当前输出样本峰值"></meter><p>约半秒取较大值，输出保护前；不代表真实声压、硬件削波或真峰值。</p></section>
+ </div>
+</section>
+<details class="mx-notes" open><summary>模型边界与 A/B 定义</summary>
+ <p>以约 20 ℃ 时的 343 m/s 为声速；在理想自由场，压力幅度随距离约按 1/r 衰减。低于 0.5 m 的衰减采用近距上限；实际房间的指向性、频率依赖吸收、其他反射和底噪均未模拟。镜像声源只计算 Z=0 墙一次反射，标出的是路程差，不保证听成分离回声。</p>
+ <p>A 和 B 都用眼前的位置与同一段本地合成素材；A 旁通混音，B 应用实际 Web Audio 增益、二阶高通及单声道等功率声像。估算峰上界使用同相叠加且不含 EQ，仅作电平预算；高通可能改变瞬态，表头只测当前生成的数字信号。监听出口另有限幅和音量衰减，未使用麦克风权限。</p>
+ <p>参考：<a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity">OpenStax §17.3：声强和距离</a>；<a target="_blank" rel="noopener noreferrer" href="https://www.w3.org/TR/webaudio/">W3C Web Audio API</a>。</p>
+</details>
+</main>
+<noscript>请开启 JavaScript 使用录音控制室。</noscript>
+</body>
+</html>

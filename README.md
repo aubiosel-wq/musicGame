@@ -68,6 +68,10 @@ The Concert Hall and Score Pavilion offer a voluntary tap-count check. Hall scor
 
 Choose **节奏十字路口**. Listen to separate roles at three seats, reconstruct Cuban son-clave orientation and a documented Bulgarian Răcenica grouping, then compare your own timing with the reference. The in-app sources distinguish tradition from its synthetic teaching examples and distinguish the modern contrast pattern from the cited dance form.
 
+## 3D Mix Control Room
+
+Choose **录音控制室**. Move the source and virtual microphone, compare one direct and one reflected path, and process actual Web Audio with gain, high-pass and pan. The analytic estimates are separate from the browser’s measured digital sample peaks; there is no physical microphone input or room measurement.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.
