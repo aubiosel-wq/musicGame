@@ -238,15 +238,22 @@
       "mapping": "inferred-game-atom",
       "goal": "听过预备小节后，在新的 7/8 分组强位入拍。",
       "mechanism": "根据换位乐手与共享拍钟，在无高亮模式入拍。",
-      "status": "practice",
+      "status": "software-assessed",
       "route": {
         "kind": "field-study",
         "id": "concert-hall",
         "entry": "concert-hall.html"
       },
       "evidence": {
-        "criterion": "有换组与速度的数字评分及单测；当前仓内浏览器烟测只打开 7/8 界面，未独立执行 7/8 迁移，不计软件分子。",
-        "sourceFile": "src/concert-hall-game.js",
+        "criterion": "在新的 7/8 分组和速度上测试足量命中；使用同速的旧分组会失败。不是人体或设备时钟测试。",
+        "unit": {
+          "file": "test/concert-hall.test.js",
+          "testName": "retry changes both grouping and tempo and preserves the first held-out plan"
+        },
+        "browser": {
+          "file": "qa/concert-hall-seven.cjs",
+          "probe": "independentSevenTransfer"
+        },
         "external": null
       }
     },

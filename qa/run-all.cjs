@@ -13,7 +13,7 @@ const { pathToFileURL } = require('node:url');
     throw Error('Unknown field study: ' + filters.join(', '));
   }
   const selected = FIELD_STUDIES.filter(({ id }) => !filters.length || filters.includes(id));
-  const scripts = selected.map(({ id }) => (id === 'concert-hall' ? 'concert-hall-poly' : id) + '.cjs');
+  const scripts = selected.flatMap(({ id }) => id === 'concert-hall' ? ['concert-hall-poly.cjs', 'concert-hall-seven.cjs'] : [id + '.cjs']);
   for (const name of ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs'])]) {
     const entry = resolve(__dirname, name);
     await access(entry);
