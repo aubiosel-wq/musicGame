@@ -76,7 +76,7 @@ const {createHash}=require('node:crypto');
       await p.locator('#sr-stop').click();
       return {count:rows.length,liveDelta};
     }
-    async function exportAndRead(room,draft){
+    async function exportAndRead(room){
       const pending=p.waitForEvent('download');
       await p.locator('#sr-export').click();
       const d=await pending;
@@ -99,8 +99,20 @@ const {createHash}=require('node:crypto');
       }
       assert.ok(stereo&&max>1000&&max<32767&&soundingSamples>10000&&silentSamples>45000);
       assert.equal(await d.failure(),null);
-      return {frames,silentSamples,soundingSamples,length:wav.length,hash:createHash('sha256').update(wav).digest('hex')};
+      return {wav,report:{frames,silentSamples,soundingSamples,length:wav.length,hash:createHash('sha256').update(wav).digest('hex')}};
     }
+    const compareWav=(a,b)=>{
+      assert.deepEqual(a.subarray(0,44),b.subarray(0,44));
+      assert.equal(a.length,b.length);
+      let modified=0,peak=0,square=0;
+      for(let at=44;at<a.length;at+=2){
+        const delta=Math.abs(a.readInt16LE(at)-b.readInt16LE(at));
+        if(delta)modified++;
+        peak=Math.max(delta,peak);
+        square+=delta*delta;
+      }
+      return {modified,peak,rms:Math.sqrt(square/((a.length-44)/2))};
+    };
     await expect({spot:false,silence:false,boundary:false,arrange:false});
     await p.setViewportSize({width:390,height:970});
     await set(p,g0.map(c=>({...c,hit:c.hit+1})));
@@ -116,10 +128,17 @@ const {createHash}=require('node:crypto');
     await set(p,invalid);await expect({...pass,silence:false});
     await set(p,t0.map((c,i)=>i===1?{...c,start:22,fade:0}:c));await expect({...pass,boundary:false});
     await set(p,t0);await expect(pass);
-    const liveC=await sound(transfer,t0),wavA=await exportAndRead(transfer,t0);
+    const liveC=await sound(transfer,t0),wavA=await exportAndRead(transfer);
+    const repeatA=compareWav(wavA.wav,(await exportAndRead(transfer)).wav);
     await set(p,t1);await expect(pass);
-    const liveD=await sound(transfer,t1),wavB=await exportAndRead(transfer,t1);
-    assert.notEqual(wavA.hash,wavB.hash);assert.equal(wavA.silentSamples,wavB.silentSamples);
+    const liveD=await sound(transfer,t1),wavB=await exportAndRead(transfer);
+    const repeatB=compareWav(wavB.wav,(await exportAndRead(transfer)).wav);
+    const different=compareWav(wavA.wav,wavB.wav);
+    // Offline Web Audio may round a few 16-bit samples differently. Repeats
+    // must still be acoustically equivalent, not just have the right header.
+    for(const r of [repeatA,repeatB])assert.ok(r.peak<=2&&r.rms<.05,'repeat PCM '+JSON.stringify(r));
+    assert.ok(different.modified>10000&&different.rms>100,'authored contrast PCM '+JSON.stringify(different));
+    assert.equal(wavA.report.silentSamples,wavB.report.silentSamples);
     await p.setViewportSize({width:1440,height:950});
     const phase=p.locator('#sr-playhead');
     await phase.focus();
@@ -139,6 +158,6 @@ const {createHash}=require('node:crypto');
     await fallback.locator('#sr-picture').press('Enter');
     assert.equal(await fallback.locator('#sr-picture').getAttribute('aria-pressed'),'true');
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({probe:'spottingRoomLinearMusicDelivery',result:'PASS',exactAudioStarts:[liveA,liveB,liveC,liveD].map(x=>x.count),webAudioRelativePictureFollowingMs:Math.round(liveA.liveDelta*1000),accepted:[2,2],wav:[wavA,wavB],controls:['390 projected cue spotting','1440 keyboard scrub','320 no Canvas/no Audio solution and silent picture'],pageErrors:errors.length}));
+    console.log(JSON.stringify({probe:'spottingRoomLinearMusicDelivery',result:'PASS',exactAudioStarts:[liveA,liveB,liveC,liveD].map(x=>x.count),webAudioRelativePictureFollowingMs:Math.round(liveA.liveDelta*1000),accepted:[2,2],wav:[wavA.report,wavB.report],pcm:{repeatA,repeatB,different},controls:['390 projected cue spotting','1440 keyboard scrub','320 no Canvas/no Audio solution and silent picture'],pageErrors:errors.length}));
   } finally {await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
