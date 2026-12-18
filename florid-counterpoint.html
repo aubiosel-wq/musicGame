@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242d3a">
+<title>复合节奏对位织架 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/florid-counterpoint.css">
+<script type="module" src="./src/florid-counterpoint-game.js"></script>
+</head><body>
+<a class="fc-skip" href="#fc-editor">跳到原生上声部编辑</a>
+<header class="fc-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
+<main>
+<header class="fc-hero">
+<p class="fc-kicker">OVERTONE / FLORID COUNTERPOINT</p>
+<h1>复合节奏对位织架</h1>
+<p>让同一个音穿过小节线，或在新小节重新发音。两种写法即便音高相同，听起来也不一样。这里把它们放在同一台织架上比较。</p>
+<div class="fc-actions" role="group" aria-label="练习素材">
+<button id="fc-guide" type="button" aria-pressed="true">导练</button>
+<button id="fc-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="fc-deck">
+<section id="fc-stage" class="fc-card fc-stage" tabindex="-1" aria-labelledby="fc-title">
+<div class="fc-stage-head"><div><p class="fc-kicker">HOLD / REATTACK / MARK</p><h2 id="fc-title">跨过小节线的两条声部</h2></div><p id="fc-location">等待装入织架</p></div>
+<div class="fc-actions fc-audition" role="group" aria-label="试听分轨">
+<button id="fc-cantus-audio" class="fc-primary" type="button">听固定定旋律</button>
+<button id="fc-upper-audio" type="button">听我的上声部</button>
+<button id="fc-mix-audio" type="button">听两声部</button>
+<button id="fc-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<div class="fc-paging" role="group" aria-label="查看相邻小节">
+<button id="fc-prev-bar" type="button" aria-disabled="true">← 前一小节</button>
+<button id="fc-next-bar" type="button">后一小节 →</button>
+</div>
+<canvas id="fc-canvas" tabindex="0" aria-describedby="fc-key" aria-label="复合节奏织架。金色是固定低声部，青色是所写上声部，宽度按时值，高度按音高。木接缝是小节线。有桥且不断开的音是持续；单独的圆头表示重新发音。可点击下方选格或用左右箭头移动，同样的编辑操作在下方。"></canvas>
+<p id="fc-fallback" class="fc-subtle" hidden>织架无法绘制。下方原生编辑、草稿与结构读数同样可用。</p>
+<p class="fc-force-note fc-subtle">高对比模式使用下方原生编辑、草稿与结构读数。</p>
+<p id="fc-key" class="fc-subtle"><strong>连续带</strong>跨过小节线且只有一个发音起点；<strong>断开的双圆头</strong>是两次发音。空心标旗只表示你标的位置，不代表答案。</p>
+<a class="fc-jump" href="#fc-editor">去当前拍编辑、加弧或标旗 ↓</a>
+</section>
+<section class="fc-card fc-source" aria-labelledby="fc-source-title">
+<p class="fc-kicker">FIXED CANTUS / YOUR EVIDENCE</p>
+<h2 id="fc-source-title">先听重拍，再决定在哪标旗</h2>
+<p id="fc-brief">低声部每小节延续四拍，上声部从一、二、四拍中选时值。延音弧接续同一音高，不是所有跨线的延音都会产生需要解决的不协和。</p>
+<p>标旗是你对<strong>有准备、在强拍形成不协和并随后解决</strong>这一位置的判断。另一个跨线处可以是协和延音；它不自动成为你的证据。</p>
+<label class="fc-mute"><input id="fc-muted" type="checkbox"> 本页静音</label>
+<p id="fc-audio" class="fc-status" role="status">尚未试听。</p>
+<section class="fc-source-read" aria-labelledby="fc-cantus-title">
+<h3 id="fc-cantus-title">固定定旋律（不可编辑）</h3><p id="fc-cantus-text" class="fc-read"></p>
+<h3>当前的发音与标旗读数</h3><p id="fc-interval" class="fc-read"></p>
+</section>
+</section>
+</div>
+<section id="fc-editor" class="fc-card fc-work" tabindex="-1" aria-labelledby="fc-editor-title">
+<p class="fc-kicker">PLACE / CONNECT / CLAIM</p><h2 id="fc-editor-title">写音、接续与标旗</h2>
+<p>每拍都可选作写入起点。四拍音从小节起点写入；跨小节持续用两段写音和它们之间的延音弧。标旗独立操作，不会自动添写或接续任何音。</p>
+<div class="fc-fields">
+<label>小节<select id="fc-bar"></select></label>
+<label>拍（当前小节内）<select id="fc-slot"></select></label>
+<label>上声部音高（含八度）<select id="fc-pitch"></select></label>
+<label>上声部时值<select id="fc-length"><option value="1">1 拍</option><option value="2">2 拍</option><option value="4">4 拍</option></select></label>
+</div>
+<div class="fc-tools">
+<section aria-labelledby="fc-note-tools"><h3 id="fc-note-tools">1. 写音片</h3>
+<div class="fc-actions"><button id="fc-write" type="button" class="fc-primary">在当前拍写音</button><button id="fc-clear" type="button">撤下当前音片</button></div>
+</section>
+<section aria-labelledby="fc-tie-tools"><h3 id="fc-tie-tools">2. 接续同音</h3>
+<div class="fc-actions"><button id="fc-tie" type="button">从当前音接出延音弧</button><button id="fc-untie" type="button">取消接出的弧，重新发音</button></div>
+</section>
+<section aria-labelledby="fc-mark-tools"><h3 id="fc-mark-tools">3. 提交前自己标证据</h3>
+<div class="fc-actions"><button id="fc-mark" type="button">在当前拍标旗</button><button id="fc-unmark" type="button">移除标旗</button></div>
+</section>
+</div>
+<p id="fc-state" class="fc-status" role="status"></p>
+<details><summary>读出我写的全部上声部</summary><p id="fc-draft-text" class="fc-read"></p></details>
+<a class="fc-jump" href="#fc-stage">返回织架与试听 ↑</a>
+<div class="fc-actions"><button id="fc-check" type="button" class="fc-primary">检查上声部与标旗</button><button id="fc-reset" type="button">清空上声部与标旗</button></div>
+<p id="fc-result" class="fc-status" role="status"></p><ul id="fc-errors"></ul>
+</section>
+<footer><p>这是短篇第五类对位练习，只检查本题说明的写法与证据，不判断作曲审美、真实演奏或院校成绩。使用原创定旋律与合成声，不借用谱图或音频。</p></footer>
+</main>
+</body></html>
