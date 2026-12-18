@@ -421,8 +421,8 @@
         {
           "id": "S07.community-design",
           "outcome": "社区协作、无障碍参与和反馈设计",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "community-rehearsal",
           "acceptance": "对两个模拟参加情境区分访问障碍与学习目标，明确谁可以作决定。",
           "notEvidence": "真实需求、同意和社区影响由参与者验证。"
         },

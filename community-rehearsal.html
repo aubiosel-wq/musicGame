@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14232b">
+<title>社区共奏协商台 · Overtone</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="src/community-rehearsal.css">
+</head>
+<body>
+<main class="cr-shell">
+<nav aria-label="全校导航"><a href="index.html">返回学院</a> <a href="learning-atlas.html">课程地图</a></nav>
+<header><p>音乐教育 · 社区实践 · S07</p><h1>社区共奏协商台</h1><p>换一种能进入合奏的提示，不把学习目标换掉。所有人和场次均为虚构，不录音、不传输也不推断个人情况。</p></header>
+<section aria-labelledby="cr-brief"><h2 id="cr-brief">场地与请求</h2>
+<div class="cr-controls"><button id="cr-library" aria-pressed="true">图书馆共奏</button><button id="cr-atrium" aria-pressed="false">连廊轮奏</button></div>
+<p id="cr-barrier"></p><p id="cr-goal"></p>
+</section>
+<section aria-labelledby="cr-stage"><h2 id="cr-stage">搭建共奏拍点</h2>
+<canvas id="cr-desk" aria-hidden="true"></canvas>
+<p id="cr-signals">在舞台标选一个实际入拍点，也可用下方的原生选项。图和声音使用同一份安排。</p>
+<div class="cr-controls"><button id="cr-hear">试听提示</button><button id="cr-watch">看无声提示</button><button id="cr-stop" disabled>停止</button></div>
+<p id="cr-playing" role="status" aria-live="polite"></p>
+<form id="cr-form">
+<label>标出拍点<select id="cr-mark"></select></label>
+<label>怎么改变提示<select id="cr-bridge"></select></label>
+<label>谁有权确认<select id="cr-voice"></select></label>
+<label>现在如何处理录制或公开<select id="cr-consent"></select></label>
+<button type="submit">审查接入方案</button>
+</form>
+<p id="cr-result" role="status"></p>
+</section>
+<aside>这里只审查给出的音乐动作和情境约束，不评参与者，不代表真实需求、同意或社区结果。</aside>
+</main>
+<script type="module" src="src/community-rehearsal-game.js"></script>
+</body>
+</html>
