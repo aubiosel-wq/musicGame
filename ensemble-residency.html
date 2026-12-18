@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222e45"><title>合奏驻场排练 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/ensemble-residency.css"><script type="module" src="/src/ensemble-residency-game.js"></script></head>
+<body class="en-page"><a class="en-skip" href="#en-desk">跳到总谱与排练操作</a><header class="en-top"><a href="/">← Overtone Music Academy</a><span>ENSEMBLE RESIDENCY / 86</span></header>
+<main class="en-main"><header class="en-intro"><span>S01 演奏与合作专项试点 · 一首曲 / 三次排练</span><h1>合奏驻场排练</h1><p>四把椅子，一首十二小节原创曲。先接住主题的入口，再把主题交给另一席，最后在新音区调整入口与衬托；三段在同一张时间谱和同一个播放时钟上。</p></header>
+<nav id="en-rooms" aria-label="排练空间"></nav>
+<div class="en-layout"><section class="en-stage" aria-labelledby="en-stage-title"><div class="en-stage-head"><h2 id="en-stage-title"></h2><span id="en-stage-tag"></span></div>
+<canvas id="en-canvas" aria-hidden="true"></canvas><p id="en-fallback" class="en-note" hidden>无法显示立体排练厅，仍可使用总谱、席位选单和所有试听。</p>
+<p id="en-scene-help" class="en-note"></p><p class="en-note en-legend">衬托起音轨：● 播放　× 入场前跳过　○ 未分配席位。完整候选音仍保留在总谱中。</p><div class="en-actions"><button id="en-play" class="en-primary">演奏当前四小节</button><button id="en-all">从头连排十二小节</button><button id="en-stop" aria-keyshortcuts="Escape" disabled>停止</button><label><input type="checkbox" id="en-mute"> 静音</label></div><p id="en-audio" class="en-live" role="status"></p></section>
+<section class="en-desk" id="en-desk" aria-labelledby="en-title"><h2 id="en-title" tabindex="-1"></h2><p id="en-brief" class="en-note"></p>
+<div id="en-score" role="group" aria-label="当前四小节的总谱事件"></div>
+<fieldset id="en-cue-field"><legend>主题第一入口的指挥提示</legend><div id="en-cues"></div></fieldset>
+<section id="en-arrange" aria-label="编辑领奏和衬托席">
+<div class="en-fields"><label>领奏席<select id="en-lead"></select></label><label>衬托席<select id="en-bed"></select></label><label>衬托席入场<select id="en-entry"></select></label><label>衬托相对增益<select id="en-level"></select></label></div>
+<details><summary>本厅合成器音区与职责</summary><ul id="en-ranges"></ul><p>大提琴在三段都承担固定低音。剩下的三席可被安排为领奏、衬托或等待；同一席不得同时承担两条线。</p></details></section>
+<p id="en-draft" class="en-live" role="status"></p>
+<div class="en-actions"><button id="en-check" class="en-primary">核对本段排练</button><button id="en-next" hidden>移步下一厅</button><button id="en-clear">恢复本段初稿</button></div>
+<section id="en-feedback" hidden><h3 id="en-result" tabindex="-1"></h3><ul id="en-proof"></ul></section>
+</section></div>
+<section class="en-overview" aria-labelledby="en-over-title"><h2 id="en-over-title">《橙灯交接》总时间谱</h2><ol id="en-timeline"></ol><p class="en-note">预听整曲可以听见三段草稿接续；未安排的席保持安静。返回上游修改后，需重新核对受到影响的阶段。</p></section>
+<footer>参考 <a href="https://andrewhugill.com/OrchestraManual/layouts.html" target="_blank" rel="noopener noreferrer">Andrew Hugill · The Orchestra: A User's Manual 的小节编号与演奏提示</a>以及<a href="https://musictheory.pugetsound.edu/mt21c/Texture.html" target="_blank" rel="noopener noreferrer">University of Puget Sound · 旋律与伴奏织体</a>。全曲为原创合成；音区、百分比和进场窗口是这一虚构委托的规则，不是现实演奏者的能力、配器定律或现场混音规范。不计入基础 72 项。</footer>
+</main><aside id="en-dock" aria-label="移动排练播放控制" hidden><span>排练试听 · Esc 可停止</span><button id="en-dock-stop" type="button" aria-keyshortcuts="Escape">停止演奏</button></aside></body></html>

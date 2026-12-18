@@ -328,6 +328,10 @@ Choose **弦乐四重奏记谱台**. Notate articulations in two original quarte
 
 Choose **早期反射测绘室**. Trace valid first-order reflection paths and listen to dry and wet signals in two virtual rooms. This is a specialist pilot, not part of the frozen common-core numerator.
 
+## 3D Ensemble Residency
+
+Choose **室内乐排练驻场**. Read and act on entrance decisions against one continuous transport with three original phrase variants. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

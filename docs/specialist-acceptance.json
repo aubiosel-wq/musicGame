@@ -80,8 +80,8 @@
         {
           "id": "S01.ensemble-entry",
           "outcome": "长段合奏中的提示、进入与退出",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "ensemble-residency",
           "acceptance": "同一传输时钟中按谱完成进入／退出，分开排练与新配器；连续检查声音尾部。",
           "notEvidence": "真实乐手对视、反应和长期耐力仍须另验。"
         },
