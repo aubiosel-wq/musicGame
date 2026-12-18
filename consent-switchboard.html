@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#312439"><meta name="description" content="在虚构田野档案中查阅分段同意、核对重叠发声、选择有证据的使用范围。">
+<title>田野同意调度站 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/consent-switchboard.css">
+<script type="module" src="./src/consent-switchboard-game.js"></script>
+</head><body class="cs-page">
+<a class="cs-skip" href="#cs-main">跳到调度台</a>
+<header class="cs-nav"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>FIELDWORK / <b>67</b></span></header>
+<main class="cs-main" id="cs-main">
+<header class="cs-head"><p class="cs-kicker">CONSENT SWITCHBOARD / FIELD ARCHIVE</p><h1>田野同意调度站</h1>
+<p>从模拟录音里取出一段，核对其中是谁在发声、哪些签署件仍适用，再把它分配到最开放但不超出同意的出口。</p></header>
+<p class="cs-sim">模拟演练：人物、录音日志、签署件和机构均为虚构。这里不播放或采集真人音频，不上传、不公开任何录音，不认定真实授权，也不提供法律意见。</p>
+<section class="cs-brief" aria-labelledby="cs-case-title"><div class="cs-buttons" role="group" aria-label="选择卷宗"><button id="cs-guide" type="button" aria-pressed="true">01 · 引导卷宗</button><button id="cs-transfer" type="button" aria-pressed="false" disabled>02 · 独立卷宗</button></div>
+<div><p class="cs-kicker" id="cs-code"></p><h2 id="cs-case-title"></h2><p id="cs-asof"></p></div></section>
+<div class="cs-layout">
+ <section class="cs-stage" aria-labelledby="cs-stage-title">
+  <div class="cs-caption"><h2 id="cs-stage-title">三维调度台</h2><span>只保存本练习中的决定</span></div>
+  <canvas id="cs-canvas" aria-hidden="true"></canvas>
+  <p id="cs-fallback" hidden>三维绘图不可用。下面的原生片段菜单、证据框和出口菜单仍可完成所有步骤。</p>
+  <p class="cs-note">先从后排挑选卷段，再点击前排编号出口。亮色只表示你放过的标签，不表示正确。所有选择都可用右侧原生窗体调整。</p>
+  <ol class="cs-key" id="cs-port-key" aria-label="调度出口编号"></ol>
+ </section>
+ <section class="cs-controls" aria-labelledby="cs-form-title">
+  <p class="cs-kicker">INVESTIGATION / 片段与证据</p><h2 id="cs-form-title">制作调度记录</h2>
+  <label for="cs-part">选取片段<select id="cs-part"></select></label>
+  <p id="cs-time" class="cs-time"></p><p id="cs-log" class="cs-log"></p>
+  <label for="cs-route">模拟调度出口<select id="cs-route"></select></label><p class="cs-note" id="cs-route-note"></p>
+  <label for="cs-finding">决策依据<select id="cs-finding"></select></label>
+  <fieldset id="cs-proof-wrap"><legend>附上仍适用的本人签署版本</legend><div id="cs-proof"></div></fieldset>
+  <p class="cs-note">受影响的已确认参与者都要核对。若遇同级冲突，请附两份，不能挑更开放的那份。身份不明的重叠声无从附本人同意，可记不确定。</p>
+ </section>
+</div>
+<section class="cs-ledger" aria-labelledby="cs-review-title">
+ <div class="cs-report-head"><div><p class="cs-kicker">DISPATCH / 本卷宗回执</p><h2 id="cs-review-title">核对六段记录</h2></div><div class="cs-buttons"><button id="cs-check" type="button" class="cs-primary">审核本卷宗</button><button id="cs-reset" type="button">清空本卷宗</button></div></div>
+ <p id="cs-result" class="cs-note" role="status"></p><ol id="cs-receipts"></ol>
+</section>
+<details class="cs-ledger cs-rules"><summary>本模拟的核对规则</summary>
+<p>以卷宗注明的日期为限，只采用对应片段的本人签署；组织者不能代别的参与者扩大许可。已生效的高版本替代同一个人的低版本。同一版本有矛盾的两个签署件且没有证据知道哪份失效时，要记录两份并暂缓。</p>
+<p>明确同时发声的每个人都受同意约束；能确认部分人并不意味着能替身份不明者决定。当前签署明确撤回时按模拟流程停用；有期限的暂停也不凭日期经过就自动放行。其他情况须遵守最窄适用范围。这里的存档和停止使用不是删除按钮，也不规定真实机构应如何留存、删改或取得同意。</p></details>
+</main><noscript><p>需要 JavaScript 记录卷段与证据。</p></noscript>
+</body></html>

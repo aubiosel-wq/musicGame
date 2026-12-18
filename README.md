@@ -266,6 +266,10 @@ Choose **铜管分句排练室**. Plan an appropriate brass breath without movin
 
 Choose **对比段工坊**. Compose a contrasting B between two exact A statements in a new key and tempo.
 
+## 3D Consent Switchboard
+
+Choose **田野同意调度站**. Route fictional field-recording excerpts by documented consent, scope and evidence rather than the most permissive form.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

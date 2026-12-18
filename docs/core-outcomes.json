@@ -2140,16 +2140,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "为模拟田野录音选择与参与者同意相符的公开决定。",
-      "mechanism": "查看互不相同的录音权限卡，标注能否公开。",
-      "status": "practice",
+      "mechanism": "在 3D 调度站给六段练习材料设置正确出口与本人证据，新组合含未知身份和同级冲突。",
+      "status": "software-assessed",
       "route": {
-        "kind": "legacy",
-        "anchor": "#graduate/world/fieldwork",
-        "entry": "index.html"
+        "kind": "field-study",
+        "id": "consent-switchboard",
+        "entry": "consent-switchboard.html"
       },
       "evidence": {
-        "criterion": "已有虚构案例，真实同意文字由训练有素的人核实。",
-        "sourceFile": "src/graduate-courses.js",
+        "criterion": "在虚构录音工作单中分别核对参与者签署版本、针对片段的用途和去向；旧版、更晚或代理授权不能默认替代。",
+        "unit": {
+          "file": "test/consent-switchboard.test.js",
+          "testName": "held-out checks the older permissive consent, effective narrower scope and future permissive version"
+        },
+        "browser": {
+          "file": "qa/consent-switchboard.cjs",
+          "probe": "oldOrFutureOrOrganizerNotConsent:true"
+        },
         "external": null
       }
     },
