@@ -204,10 +204,10 @@
         {
           "id": "S03.large-form",
           "outcome": "较长曲式、多次修订与多版对照",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "large-form-rehearsal",
           "acceptance": "依据不同编制重写一个 8–16 小节片段，保留 A/B 版本、时间索引和决策说明。",
-          "notEvidence": "结构、原创性与审美需要导师复审。"
+          "notEvidence": "软件只评同一会话的实音骨架、两版配置和有时间索引的局部证据；跨会话存档、结构和审美、真实作品集仍需另验。"
         },
         {
           "id": "S03.orchestration-reading",

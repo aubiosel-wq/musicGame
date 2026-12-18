@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172830"><meta name="description" content="用两版配器保持同一首十六小节作品的音符、和声及结构，以真实 A/B 音频核验两处局部决策。">
+<title>长曲式双版排练舱 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/large-form-rehearsal.css">
+<script type="module" src="./src/large-form-rehearsal-game.js"></script></head>
+<body class="lf-page"><a class="lf-skip" href="#lf-main">跳到长曲式双版排练舱</a>
+<header class="lf-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>FORM REHEARSAL / S03</span></header>
+<main class="lf-main" id="lf-main"><header class="lf-hero">
+<p class="lf-kicker">DUAL EDITIONS / 双版本试听</p><h1>长曲式双版排练舱</h1><p>用两种配器排练同一首十六小节作品。保留主旋律的实音、起音和时值，再在两个不同的谱位解释你改变了哪一层。</p></header>
+<div class="lf-actions lf-case" aria-label="排练题目"><button type="button" aria-pressed="true" data-case="guide">01 潮塔 · 引导</button><button type="button" aria-pressed="false" data-case="transfer" disabled>02 岛脊 · 迁移</button></div>
+<div class="lf-grid">
+<section class="lf-stage" aria-labelledby="lf-stage-title"><header class="lf-bar">
+<div><p class="lf-kicker">REHEARSAL FLOOR / 四段双轨</p><h2 id="lf-stage-title"></h2></div><span>16 小节 · 4/4</span>
+</header><canvas id="lf-scene" aria-hidden="true"></canvas>
+<p class="lf-small lf-fallback" id="lf-fallback" hidden>画布不可用。右侧版本和段落选项可完成相同的配器。</p>
+<div class="lf-stage-controls"><p class="lf-small">点任一轨道的段落去编辑。全段试听使用相同完整和声骨架，不是在播放几个片段。</p>
+<div class="lf-actions" aria-label="全段试听"><button type="button" data-whole="a">全曲 A</button><button type="button" data-whole="b">全曲 B</button><button type="button" id="lf-stop">停止试听</button></div>
+<p class="lf-small" id="lf-audio" data-state="idle" role="status">等待试听。</p><p id="lf-clock" class="lf-clock" aria-live="off"></p>
+</div></section>
+<section class="lf-editor" aria-labelledby="lf-editor-title">
+<p class="lf-kicker">ORCHESTRATION / 配器</p><h2 id="lf-editor-title">独立改写 A 与 B</h2>
+<div class="lf-field-grid"><label>版本<select id="lf-version"><option value="a">A</option><option value="b">B</option></select></label>
+<label>段落<select id="lf-block"></select></label>
+<label>主奏音色<select id="lf-carrier"></select></label>
+<label>主奏实音<select id="lf-octave"><option value="0">按原谱实音</option><option value="12">移高一个八度</option></select></label>
+<label>伴奏密度<select id="lf-density"><option value="space">每小节一次 · 稀疏</option><option value="pulse">每小节四次 · 脉冲</option></select></label>
+<label>支撑音色<select id="lf-support"></select></label></div>
+<p id="lf-edit-label" class="lf-small"></p>
+<details><summary>固定结构与和声锚点</summary><p id="lf-anchor"></p>
+<ol id="lf-harmony" class="lf-harmony"></ol></details>
+</section></div>
+<div class="lf-grid lf-windows">
+<section class="lf-card" id="lf-compare" aria-labelledby="lf-compare-title">
+<p class="lf-kicker">TIME-LOCAL A/B / 听辨定位</p><h2 id="lf-compare-title">只改变一个层面</h2>
+<div id="lf-pairs"></div>
+</section>
+<section class="lf-card" aria-labelledby="lf-proof-title"><p class="lf-kicker">EVIDENCE / 排练回执</p><h2 id="lf-proof-title">保留的是哪一首曲？</h2>
+<p class="lf-small">界面不评分审美。试听对照完成后再写局部判断，修改任一版本都会令旧试听证据失效。</p>
+<button id="lf-check" class="lf-primary" type="button">核查实音、结构与听辨</button><p id="lf-result" data-state="ready" role="status"></p><ol id="lf-receipt"></ol>
+<p id="lf-wholes" class="lf-small"></p></section></div>
+<details class="lf-card lf-limit"><summary>试听与曲式边界</summary><p>两首十六小节乐曲和全部音色都在此项目原创生成。配器改变可听的音色、伴奏协作或密度，不改变锁定的和声骨架。这里只验证三个数据层：旋律身份、可复核的结构/和声锚点、两个指定局部听辨。不评真实乐团写作、演奏水平、风格归类或审美；不录音、不联网，也不颁发学院积分。离开页面会停止音频。</p></details>
+</main><noscript>此处需要 JavaScript 生成原声音并验证节奏。</noscript></body></html>
