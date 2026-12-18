@@ -5,6 +5,13 @@ import {mountBranch} from './branch-score-studio-scene.js';
 const $=id=>document.getElementById(id),controls=[...document.querySelectorAll('[data-policy]')];
 const status=$('bs-run'), clock=$('bs-clock'), grade=$('bs-grade'), eventList=$('bs-log');
 const entered={a:null,b:null};
+const clockText=document.createTextNode('');
+clock.append(clockText);
+let journalTrace=null,journalCount=-1,journalDone=false;
+function setClock(text){if(clockText.data!==text)clockText.data=text;}
+function clearJournal(){
+ journalTrace=null;journalCount=-1;journalDone=false;eventList.replaceChildren();
+}
 let current=newPolicy(),ctx=null,active=null,raf=null,epoch=0,muting=false;
 let scene=null,latest=-1;
 const local=Object.freeze({
@@ -48,10 +55,16 @@ function view(trace,t,done=false){
  const {state}=trace.transitions.filter(m=>m.t<=t).at(-1);
  const bar=1+Math.floor(t/BAR), beat=1+Math.floor(t% BAR/BEAT);
  scene?.render({id:trace.id,t,state,done,policy:current});
- clock.textContent=done?'路线 '+trace.id.toUpperCase()+' 完成 · 终点刻 '+trace.end+' 不发声':
-  '第 '+bar+' 小节 · 第 '+beat+' 拍 · 刻 '+Math.max(0,t)+' / '+STATES[state].name;
+ // The accessible label changes at a beat head, not at each animation tick.
+ // The transport and 3D scene above still use the exact AudioContext-derived tick.
+ const head=t-t%BEAT;
+ setClock(done?'路线 '+trace.id.toUpperCase()+' 完成 · 终点刻 '+trace.end+' 不发声':
+  '第 '+bar+' 小节 · 第 '+beat+' 拍 · 拍头刻 '+Math.max(0,head)+' / '+STATES[state].name);
  const events=trace.log.filter(e=>e.t<=t && (e.kind==='world'||(e.kind!=='queued'&&local[e.kind])));
  const cues=trace.notes.filter(e=>e.t<=t&&e.lane==='cue');
+ const count=events.length+cues.length;
+ if(journalTrace===trace&&journalCount===count&&journalDone===done)return;
+ journalTrace=trace;journalCount=count;journalDone=done;
  const ordered=[...events.map(e=>[e.t,(local[e.kind==='world'?e.type:e.kind]||e.kind)+(e.id?' / '+e.id:'')]),
   ...cues.map(e=>[e.t,'短句音符 · MIDI '+e.pitch+' / '+e.id])].sort((a,b)=>a[0]-b[0]);
  const rows=(done?ordered:ordered.slice(-8)).map(([t,s])=>{const li=document.createElement('li');li.textContent='刻 '+t+' · '+s;return li;});
@@ -66,7 +79,7 @@ function stop(reason='试听已停止；未完成的部分不入验收。',compl
   prev.player.stop();
   if(complete){entered[prev.trace.id]=prev.trace;view(prev.trace,prev.trace.end,true);}
  }
- if(!complete)clock.textContent='等待下一次进场。';
+ if(!complete)setClock('等待下一次进场。');
  notice(complete?'complete':'idle',reason);fields();
 }
 function tick(id){
@@ -80,7 +93,7 @@ function tick(id){
 async function walk(id){
  const route=ROUTES[id];if(!route||document.hidden)return;
  stop();
- entered[id]=null;feedback('ready','');eventList.replaceChildren();
+ entered[id]=null;feedback('ready','');clearJournal();
  const token=epoch;muting=true;fields();notice('loading','正在启用本地合成声音。');
  try{
   const C=window.AudioContext||window.webkitAudioContext;
@@ -98,7 +111,7 @@ async function walk(id){
 }
 function reset(){
  stop('规则已修改。请重新走过两条路线。');
- entered.a=entered.b=null;eventList.replaceChildren();feedback('ready','');refreshReceipts();
+ entered.a=entered.b=null;clearJournal();feedback('ready','');refreshReceipts();
  scene?.render({id:null,t:0,state:'calm',done:false,policy:current});
 }
 function onScene(id){
