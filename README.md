@@ -196,6 +196,10 @@ Choose **改编接力工坊**. Reorchestrate an unchanged fourteen-note melody i
 
 Choose **版本证据扫描室**. Compare three traceable BWV 846 source witnesses at a virtual scanner, locate one variant and identify exactly which edition supports it.
 
+## 3D Soundcheck Observatory
+
+Choose **试音观测室**. Operate a digital fader, then compare two independent fictional measurements to see why dBFS does not determine acoustic sound pressure or a safety verdict.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

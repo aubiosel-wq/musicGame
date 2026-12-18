@@ -2103,11 +2103,23 @@
       ],
       "mapping": "inferred-game-atom",
       "goal": "区分数字峰值与实际声压，以免从数字刻度推断听力安全。",
-      "mechanism": "在模拟调音厅选择正确单位、指出未知物理声压。",
-      "status": "not-present",
-      "route": null,
+      "mechanism": "操作 3D 数字推子，比较同一数字信号的不同虚拟声压读数；迁移换房、换读数并拒绝错误推断。",
+      "status": "software-assessed",
+      "route": {
+        "kind": "field-study",
+        "id": "soundcheck-observatory",
+        "entry": "soundcheck-observatory.html"
+      },
       "evidence": {
-        "criterion": "录音控制室只显示数字与距离模型，未做听力安全任务。",
+        "criterion": "独立区分数字满刻度峰值和指定测点的模拟声压记录，拒绝由前者推断听力安全；不测实际声压。",
+        "unit": {
+          "file": "test/soundcheck-observatory.test.js",
+          "testName": "assessment requires both same-reference records, separate units and refusal of an unsupported verdict"
+        },
+        "browser": {
+          "file": "qa/soundcheck-observatory.cjs",
+          "probe": "unsafeInferenceRejected:true"
+        },
         "external": null
       }
     },

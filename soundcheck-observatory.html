@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2d4650"><meta name="description" content="在三维试音观测室分别检查数字峰值和虚构声级计记录，不把一个刻度当成另一个或当作安全结论。">
+<title>试音观测室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/soundcheck-observatory.css">
+<script type="module" src="./src/soundcheck-observatory-game.js"></script>
+</head>
+<body class="sc-page"><a class="sc-skip" href="#sc-main">跳到试音工作台</a>
+<header class="sc-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>音频证据 / DIGITAL ≠ ACOUSTIC <b>47</b></span></header>
+<main class="sc-main" id="sc-main">
+<header class="sc-intro"><p class="sc-kicker">SOUNDCHECK OBSERVATORY / TWO METERS</p><h1>试音观测室</h1><p>同一个数字峰值，两个测点的声压可以不同。调整控制台的数字电平，再查两张独立的模拟声级计记录，看清哪些结论不能从一个刻度推出。</p></header>
+<section class="sc-case" aria-label="选一个试音工单">
+ <div class="sc-tools" role="group" aria-label="工单"><button id="sc-guide" type="button" aria-pressed="true">01 · 前厅 / 引导</button><button id="sc-transfer" type="button" aria-pressed="false">02 · 拱顶 / 迁移</button></div>
+ <div><p id="sc-code" class="sc-kicker"></p><h2 id="sc-title"></h2><p id="sc-brief"></p></div>
+</section>
+<div class="sc-layout">
+<section class="sc-stage" aria-labelledby="sc-stage-title">
+ <div class="sc-bar"><h2 id="sc-stage-title">双测点 / OBSERVATORY</h2><span>虚构声级计，不读取本机</span></div>
+ <canvas id="sc-canvas" aria-hidden="true"></canvas><p id="sc-fallback" class="sc-note" hidden>绘图不可用。下方数字推子与测点按钮仍能完成试音、查档和验收。</p>
+ <div class="sc-digital">
+  <label for="sc-trim">相对数字增益 <output id="sc-trim-value" for="sc-trim"></output><input id="sc-trim" type="range" min="-24" max="0" step="1" value="-18"></label>
+  <div class="sc-peak"><span>播放器前级 · 采样峰值</span><output id="sc-digital"></output></div>
+ </div>
+ <div class="sc-tools sc-transport"><button id="sc-play" type="button" class="sc-primary">试听短合成声</button><button id="sc-stop" type="button">停止</button></div>
+ <p class="sc-note sc-live" id="sc-audio" role="status"></p>
+ <p class="sc-note sc-legend">可拖动 3D 推子或点选测点仪表。试听经固定数字衰减，只供比较相对数字变化；不会模拟两地的实际声量。</p>
+</section>
+<section class="sc-console" aria-labelledby="sc-evidence-title">
+ <p class="sc-kicker">CASE FILE / 调阅记录</p><h2 id="sc-evidence-title">查两张模拟读数</h2>
+ <div class="sc-tools" role="group" aria-label="选择测点"><button id="sc-bay-a" type="button" aria-pressed="true">测点 A</button><button id="sc-bay-b" type="button" aria-pressed="false">测点 B</button></div>
+ <p id="sc-station" class="sc-note"></p>
+ <button id="sc-record" type="button" class="sc-primary">调阅当前测点的模拟记录</button>
+ <p id="sc-file-status" class="sc-note sc-live" role="status"></p>
+ <dl id="sc-records" class="sc-records"></dl>
+ <p class="sc-note">档案只保留工单参考电平的两张虚构读数；其他电平以及未测点 C 均没有记录，也不做换算。</p>
+</section>
+</div>
+<div class="sc-review">
+<section class="sc-paper" aria-labelledby="sc-answer-title">
+ <h2 id="sc-answer-title">写一份有边界的试音回执</h2>
+ <div id="sc-choices"></div>
+ <div class="sc-tools sc-submit"><button id="sc-submit" type="button" class="sc-primary">验收判断</button><button id="sc-reset" type="button">重置工单</button></div>
+ <p id="sc-status" class="sc-note sc-live" role="status"></p>
+</section>
+<section class="sc-paper" aria-labelledby="sc-result-title">
+ <h2 id="sc-result-title">检验回执</h2><p id="sc-result"></p><ul id="sc-issues"></ul>
+</section>
+</div>
+<details class="sc-paper sc-notes"><summary>单位、资料来源和不会做的事</summary>
+ <p>数字表使用当前短声资产在数字增益之后、固定监音衰减之前的最大采样绝对值，按绝对满刻度 1 表示为采样峰值 dBFS。不是 RMS、dBTP、LUFS 或物理声压。音频输出的固定衰减不改变前级读数。</p>
+ <p>两份假想档案的声级计在情境中已校准，设定为相同的 Z 计权、1 秒等效声压级（L<sub>Zeq,1s</sub>，dB SPL，参考 20 µPa）。距离与外部增益档同时变化，只能比较所记录地点的读数，不能把差异归给其中单一因素。示例不是测量软件，不请求麦克风、不校准、不把 dBFS 换算为实际声压，也不给听力安全或暴露时间结论。</p>
+ <p>直接资料：<a href="https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports">ITU-T H.872 §3.1.6 · 数字满刻度定义</a>；<a href="https://www.who.int/publications/i/item/9789240108028">WHO／ITU · 游戏和电子竞技的全球标准范围</a>；<a href="https://www.cdc.gov/niosh/noise/prevent/understand.html">NIOSH · 声级计测点与校准（职业噪声语境）</a>。</p>
+</details>
+</main><noscript><p>本关需要 JavaScript 计算数字峰值与查阅模拟记录。</p></noscript>
+</body></html>
