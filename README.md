@@ -300,6 +300,10 @@ Choose **尺八谱读谱室**. Read an original vertical score and use five virt
 
 Choose **音乐会登台路线** to connect contour, engraving and small-ensemble arranging. Only an accepted independent task advances the route. It is a local session activity, not a credential or a replacement for the existing campaign.
 
+## 3D Listening Experiment
+
+Choose **听辨实验设计舱**. Design a controlled, counterbalanced listening comparison with measured nuisance cues. This is a specialist pilot, not part of the frozen common-core numerator.
+
 ## Campaign
 
 1. **Foundations** starts with a drum loop, score reading, and writing a melody.

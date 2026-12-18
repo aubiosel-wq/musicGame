@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#273841"><meta name="description" content="在三维听辨舱隔离实验变量、测量合成音频、安排顺序平衡和辨认混杂材料。">
+<title>听辨实验设计舱 · Overtone Music Academy</title><link rel="icon" href="./assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/listening-experiment.css">
+<script type="module" src="./src/listening-experiment-game.js"></script></head><body class="le-page">
+<a class="le-skip" href="#le-main">跳到设计舱</a><header class="le-nav"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>MUSICOLOGY LAB / <b>75</b></span></header>
+<main id="le-main" class="le-main">
+<header class="le-intro"><p class="le-kicker">LISTENING EXPERIMENT / ISOLATE &amp; COUNTERBALANCE</p><h1>听辨实验设计舱</h1><p>为 A/B 对照只改变一个条件，并让两个条件同样常出现在第一个位置。试听、测量，再判断哪对材料把多个变化混在了一起。</p></header>
+<p class="le-sim">本关只使用本地合成片段和四个虚拟席位，不招募或记录受试者。配平顺序并不消除所有学习、疲劳或残留效应，也不能证明听觉效果或替代伦理审查。</p>
+<section class="le-brief"><div class="le-buttons" role="group" aria-label="研究任务"><button id="le-guide" type="button" aria-pressed="true">01 琥珀舱 · 引导</button><button id="le-transfer" type="button" aria-pressed="false" disabled>02 月光舱 · 迁移</button></div><div><p id="le-code" class="le-kicker"></p><h2 id="le-title"></h2><p id="le-question"></p></div></section>
+<div class="le-layout">
+ <section class="le-stage" aria-labelledby="le-stage-title">
+  <div class="le-caption"><h2 id="le-stage-title">三维控制舱</h2><span>A 参考固定 · B 可接线路</span></div>
+  <canvas id="le-canvas" aria-hidden="true"></canvas><p id="le-fallback" class="le-note" hidden>绘图不可用。仍可用旁边的复选框、顺序菜单、试听和样本检查完成任务。</p>
+  <p class="le-note">上排拨钮改变 B 的声音，前排四个席位轮换「未排、AB、BA」。亮光只表示你已开启的线路或已排的席位。</p>
+  <div class="le-buttons le-transport" role="group" aria-label="试听当前刺激">
+   <button id="le-a" type="button">只听 A</button><button id="le-b" type="button">只听 B</button><button id="le-ab" type="button" class="le-primary">试听当前 A → B</button><button id="le-stop" type="button" disabled>停止试听</button>
+  </div><p class="le-note" id="le-sound" role="status"></p>
+ </section>
+ <section class="le-controls" aria-labelledby="le-patch-title">
+  <p class="le-kicker">PATCH / 控制变量</p><h2 id="le-patch-title">制作 B</h2><div id="le-patch"></div>
+  <h3>四个虚拟席位</h3><p class="le-note">让 A 与 B 各有两次在第一位、两次在第二位。哪两个席位先听 A 由你定。</p>
+  <div class="le-seats" id="le-seats"></div>
+  <div class="le-buttons le-order"><label for="le-seat-audition">核对席位 <select id="le-seat-audition"></select></label><button id="le-preview-seat" type="button">按该席位试听</button></div>
+ </section>
+</div>
+<section class="le-sheet" aria-labelledby="le-meter-title"><div class="le-report-head"><div><p class="le-kicker">PCM / 从合成样本测量</p><h2 id="le-meter-title">样本检查台</h2></div><label for="le-meter">正在检查<select id="le-meter"></select></label></div>
+<p class="le-note">不是扬声器实测：匹配的是单声道数字 RMS 和原始样本。匹配数字电平不保证等主观响度。谐波比为第二谐波对基频的幅度比。</p><div id="le-measures"></div>
+</section>
+<section class="le-sheet" aria-labelledby="le-review-title"><p class="le-kicker">INTAKE / 样本入库检查</p><h2 id="le-review-title">识别混杂对照</h2><p class="le-note">每对都是一条独立的原始合成对照。可试听，或将其送入检查台。若目标没变化，就不是检验目标的对照，即使其他因素变化。</p>
+<div id="le-bank" class="le-bank"></div><div class="le-buttons"><button id="le-check" type="button" class="le-primary">验收实验计划</button><button id="le-reset" type="button">重置本次设置</button></div><p id="le-result" class="le-note" role="status"></p><ul id="le-result-list"></ul>
+</section><details class="le-sheet"><summary>条件隔离、顺序配平与证据边界</summary>
+<p>引导只移动中间两个音的开始时刻；第一音与末音的起点、音高次序、单音包络和总样本长度保持不变。迁移对调内部两个音的音高位置，但音高集合、起音间隔、合成器参数、单音时值和样本长度保持不变。前后声学环境或实际响度知觉不能由这台模拟舱验证。</p>
+<p>四席各经过两个条件。两个 AB、两个 BA 只平衡本设计里的位置，不能保证消除人群差异或复杂残留。没有真人参与、听测数据、统计效应或研究伦理审批。</p>
+<p>阅读：<a href="https://online.stat.psu.edu/stat502/Lesson12">宾州州立大学 · 交叉的重复测量</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/22799624/">Brooks · 顺序与残留效应研究</a>。</p>
+</details></main><noscript><p>需要 JavaScript 合成片段并审阅对照设计。</p></noscript></body></html>
