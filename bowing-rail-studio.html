@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#242629">
+<title>弓段轨台 · Overtone 音乐学院</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/bowing-rail-studio.css">
+<script type="module" src="./src/bowing-rail-studio-game.js"></script>
+</head><body>
+<a class="brs-skip" href="#brs-editor">跳到端点编辑</a>
+<header class="brs-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#bowing-rail-studio">返回学院图谱</a></header>
+<main>
+<header class="brs-hero">
+<p class="brs-kicker">STRING WORKSHOP / BOW TRAVEL</p>
+<h1>弓段轨台</h1>
+<p>同一把弓经过几枚不同的音。沿时间和弓位摆好端点，把休止中的无声预备留在谱上已经写出的空格。</p>
+</header>
+<div class="brs-layout">
+ <section class="brs-card brs-score-card" aria-labelledby="brs-title">
+  <p class="brs-kicker">01 / READ THE PRINT</p>
+  <h2 id="brs-title">弓段练习</h2>
+  <div class="brs-controls" role="group" aria-label="谱例">
+   <button id="brs-guide" type="button" aria-pressed="true">导练</button>
+   <button id="brs-transfer" type="button" aria-pressed="false" disabled>独立换谱</button>
+  </div>
+  <p id="brs-brief"></p>
+  <div class="brs-sheet">
+   <div id="brs-score" aria-label="固定的主奏谱面" role="img"></div>
+   <ul id="brs-marks" aria-label="印刷连线和弓向"></ul>
+  </div>
+  <details class="brs-reading"><summary>文字读谱：音、休止和印刷弓向</summary><ol id="brs-score-text"></ol></details>
+  <p class="brs-small">谱面音高、节拍和休止固定。没印弓向不等于不受轨道约束。</p>
+  <a class="brs-link" href="#brs-stage">到立体弓轨</a>
+ </section>
+ <section class="brs-card brs-stage-card" id="brs-stage" aria-labelledby="brs-stage-title">
+  <p class="brs-kicker">02 / POSITION IN SPACE</p>
+  <h2 id="brs-stage-title">时间 × 弓位</h2>
+  <div class="brs-controls" role="group" aria-label="轨台当前编辑端">
+   <button id="brs-edit-start" type="button" aria-pressed="true">选起点</button>
+   <button id="brs-edit-end" type="button" aria-pressed="false">选止点</button>
+  </div>
+  <canvas id="brs-canvas" tabindex="0" aria-label="立体弓轨。上方是全谱时间和弓位，下方是所选端点的局部坐标网格。点选一个坐标，只更改表单，按写入才生效。方向键移动光标，回车或空格选择。原生数字表单也能完成同样操作。" aria-describedby="brs-stage-key"></canvas>
+  <p id="brs-fallback" hidden>立体显示不可用。仍可用下方表单逐项填写起止端点，所有谱面、试听和检查都保留。</p>
+  <p id="brs-stage-key" class="brs-small">实线＝发声弓段；抬高的虚线＝休止中的无声预备。弓根 0，弓尖 12。本轨道不是实物尺寸。</p>
+  <p id="brs-location" class="brs-status" aria-live="polite">先选起点或止点，再选局部坐标。</p>
+  <a class="brs-link" href="#brs-editor">到端点表单与写入</a>
+ </section>
+ <section class="brs-card" id="brs-editor" aria-labelledby="brs-edit-title">
+  <p class="brs-kicker">03 / SET BOTH ENDS</p>
+  <h2 id="brs-edit-title">把两端写入手稿</h2>
+  <div class="brs-fields">
+   <label>操作<select id="brs-mode" autocomplete="off"><option value="sound">发声弓段</option><option value="retake">无声预备</option></select></label>
+   <label>拟用弓向<select id="brs-direction" autocomplete="off"><option value="D">D · 下弓</option><option value="U">U · 上弓</option></select></label>
+  </div>
+  <div class="brs-endpoints">
+   <fieldset><legend>起点</legend>
+    <label>谱面时间<select id="brs-start-tick" autocomplete="off"></select></label>
+    <label>接触弓位<select id="brs-start-pos" autocomplete="off"></select></label>
+   </fieldset>
+   <fieldset><legend>止点</legend>
+    <label>谱面时间<select id="brs-end-tick" autocomplete="off"></select></label>
+    <label>接触弓位<select id="brs-end-pos" autocomplete="off"></select></label>
+   </fieldset>
+  </div>
+  <div class="brs-controls"><button id="brs-commit" type="button" class="brs-primary">写入当前弓段</button><button id="brs-undo" type="button" disabled>撤回上一步</button></div>
+  <p id="brs-state" class="brs-status" role="status">选坐标还不会改动手稿。</p>
+  <h3>我的弓段手稿</h3><ol id="brs-strokes"></ol>
+  <div class="brs-fields">
+   <label>选要删除的一段<select id="brs-selected-stroke" autocomplete="off"><option value="">未选择</option></select></label>
+   <button id="brs-remove" type="button" disabled>删除所选</button>
+   <button id="brs-reset" type="button">清空手稿</button>
+  </div>
+  <a class="brs-link" href="#brs-stage">回到立体弓轨</a>
+ </section>
+ <section class="brs-card" aria-labelledby="brs-play-title">
+  <p class="brs-kicker">04 / LISTEN, THEN CHECK</p>
+  <h2 id="brs-play-title">听开始处，不猜方向</h2>
+  <p>中性试听只读固定的原始音符，用来对照手稿。不把上弓、下弓的方向伪装成声音谜题。</p>
+  <div class="brs-fields">
+   <label>试听声部<select id="brs-voice" autocomplete="off"><option value="both">主奏和伴奏</option><option value="bow">只听主奏</option><option value="support">只听伴奏</option></select></label>
+   <label class="brs-check"><input id="brs-muted" type="checkbox">静音</label>
+  </div>
+  <div class="brs-controls">
+   <button id="brs-plain" type="button">听固定谱面</button>
+   <button id="brs-play" type="button">听我的手稿</button>
+   <button id="brs-stop" type="button" disabled>停止</button>
+  </div>
+  <p id="brs-audio" class="brs-status" role="status">试听只在主动选择后开始。</p>
+  <div class="brs-controls"><button id="brs-check" type="button" class="brs-primary">检查弓段与预备</button></div>
+  <p id="brs-result" class="brs-status" role="status"></p><ul id="brs-errors"></ul>
+ </section>
+</div>
+<footer>原创合成练习，训练读谱与规划，不评定真实用弓技术、演奏水平或身体用力。</footer>
+</main></body></html>
