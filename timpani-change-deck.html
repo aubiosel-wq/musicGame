@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#272b34">
+<title>定音鼓换音工作台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/timpani-change-deck.css">
+<script type="module" src="./src/timpani-change-deck-game.js"></script>
+</head><body>
+<a class="tcd-skip" href="#tcd-editor">跳到原生鼓位与调音窗</a>
+<header class="tcd-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#timpani-change-deck">返回学院图谱</a></header>
+<main>
+<header class="tcd-hero">
+<p class="tcd-kicker">OVERTONE / TIMPANI · FOUR BOWL STATIONS</p>
+<h1>定音鼓换音工作台</h1>
+<p>给原谱的击奏和滚奏选鼓，再安排哪段空出来的时间能换定音。选中鼓、事件或时间格只是在定位；要明确写入才会改变草稿。</p>
+<div class="tcd-actions" role="group" aria-label="练习素材">
+<button id="tcd-guide" type="button" aria-pressed="true">导练</button>
+<button id="tcd-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="tcd-deck">
+<section id="tcd-stage" class="tcd-card tcd-stage" tabindex="-1" aria-labelledby="tcd-title">
+<div class="tcd-stage-head"><div><p class="tcd-kicker">BOWL DECK / FIXED SCORE</p><h2 id="tcd-title">四只鼓与不可移动的原谱</h2></div><p id="tcd-location">等待选鼓与原谱事件。</p></div>
+<canvas id="tcd-canvas" tabindex="0" aria-describedby="tcd-stage-key" aria-label="四个鼓位的透视图和有统一刻度的时间台。可点鼓面、原谱事件卡或时间格定位；左右箭头移动当前时间边界。只选中不会提交。下方有同等原生工具。"></canvas>
+<p id="tcd-fallback" class="tcd-subtle" hidden>鼓台透视不可用。原谱、书写音域、分配、定音时间选单和试听仍可使用。</p>
+<p class="tcd-force-note tcd-subtle">高对比模式使用原生鼓位、原谱和完整时间选单。</p>
+<div class="tcd-actions tcd-markers" role="group" aria-label="用时间格选择窗口哪一端">
+<button id="tcd-mark-start" type="button" aria-pressed="true">选窗口开始</button>
+<button id="tcd-mark-end" type="button" aria-pressed="false">选窗口结束</button>
+</div>
+<p id="tcd-stage-key" class="tcd-subtle">白线上的事件来自原谱，鼓位轨只画自己的分配和调音窗。长纹表示持续滚奏；带斜纹的铜色段是所写时间窗。位置只描述草稿，不验收。</p>
+<a class="tcd-link" href="#tcd-editor">去原生分配和写调音窗 ↓</a>
+</section>
+<aside class="tcd-card tcd-listen" aria-labelledby="tcd-listen-title">
+<p class="tcd-kicker">REFERENCE / YOUR ORCHESTRATION</p><h2 id="tcd-listen-title">先核对原谱，再听我的安排</h2>
+<p id="tcd-brief">原谱试听不指示鼓位。选择不同型号后，从它各自的书写音域安排新定音；换例会改变原谱、速度与拍号。</p>
+<div class="tcd-actions" role="group" aria-label="试听控制">
+<button id="tcd-reference" class="tcd-primary" type="button">只听原谱（不标鼓位）</button>
+<button id="tcd-draft-audio" type="button">听我的完整草稿</button>
+<button id="tcd-drum-audio" type="button">只听选中的鼓</button>
+<button id="tcd-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+<label class="tcd-mute"><input id="tcd-muted" type="checkbox"> 本页静音</label>
+<p id="tcd-audio" class="tcd-status" role="status">尚未试听。</p>
+<section class="tcd-readout" aria-labelledby="tcd-readout-title">
+<h3 id="tcd-readout-title">原谱读数（不可改写）</h3><p id="tcd-score-text" class="tcd-read"></p>
+<h3>所选型号的书写音域</h3><p id="tcd-range" class="tcd-read"></p>
+</section>
+</aside>
+</div>
+<section id="tcd-editor" class="tcd-card tcd-work" tabindex="-1" aria-labelledby="tcd-editor-title">
+<p class="tcd-kicker">ASSIGN A BOWL / RESERVE A WINDOW</p><h2 id="tcd-editor-title">分配鼓位与定音窗</h2>
+<section class="tcd-tools" aria-labelledby="tcd-assign-title">
+<h3 id="tcd-assign-title">1. 为原谱事件分配一只鼓</h3>
+<div class="tcd-fields">
+<label>选择原谱事件<select id="tcd-event" autocomplete="off"><option value="">请选择原谱事件</option></select></label>
+<label>当前鼓位<select id="tcd-drum" autocomplete="off"><option value="">请选择鼓位</option></select></label>
+</div>
+<div class="tcd-actions">
+<button id="tcd-assign" class="tcd-primary" type="button">为当前事件分配选中的鼓</button>
+<button id="tcd-unassign" type="button">撤下这条分配</button>
+</div>
+</section>
+<section class="tcd-tools" aria-labelledby="tcd-window-title">
+<h3 id="tcd-window-title">2. 给当前鼓位预留换音时间</h3>
+<p>结束边界之后新定音才生效。这里的最低准备时长和唯一操作位是课堂约束，不是普遍演奏标准。</p>
+<div class="tcd-fields">
+<label>窗口开始<select id="tcd-start" autocomplete="off"><option value="0">第 0 格</option></select></label>
+<label>窗口结束<select id="tcd-end" autocomplete="off"><option value="0">第 0 格</option></select></label>
+<label>结束之后的新定音<select id="tcd-pitch" autocomplete="off"><option value="">请选择音高</option></select></label>
+</div>
+<div class="tcd-actions"><button id="tcd-save-change" class="tcd-primary" type="button">写入新的调音窗</button></div>
+<div class="tcd-fields">
+<label>已写的调音窗<select id="tcd-change-id" autocomplete="off"><option value="">不选已写窗口</option></select></label>
+<button id="tcd-remove-change" type="button">删除选中的窗口</button>
+</div>
+<ul id="tcd-changes"></ul>
+</section>
+<p id="tcd-state" class="tcd-status" role="status"></p>
+<details><summary>读出我的完整鼓位安排</summary><p id="tcd-draft-text" class="tcd-read"></p></details>
+<a class="tcd-link" href="#tcd-stage">返回鼓台和试听 ↑</a>
+<div class="tcd-actions">
+<button id="tcd-check" class="tcd-primary" type="button">检查分配、实音与时窗</button>
+<button id="tcd-reset" type="button">清空当前草稿</button>
+</div>
+<p id="tcd-result" class="tcd-status" role="status"></p><ul id="tcd-errors"></ul>
+</section>
+<footer><p>四个书写音域对应本题明确标出的 TP‑4300R 系列型号，不概括其他鼓、调校或材料。鼓台外观与合成试听均为原创简化，不模拟实物触感、技法或负荷。</p></footer>
+</main>
+</body></html>

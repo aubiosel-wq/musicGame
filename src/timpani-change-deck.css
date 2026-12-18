@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--ink:#f1ece2;--quiet:#d7d1c9;--gold:#fed198;--mint:#c7eedd;--base:#252d38;background:var(--base);color:var(--ink);font:16px/1.56 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 24% 0,#50453e 0,transparent 49rem),var(--base)}
+a{color:var(--gold);text-underline-offset:.18em;overflow-wrap:anywhere}button,select,input{font:inherit;color:inherit;accent-color:var(--mint)}
+button,select{min-height:44px;max-width:100%;border:1px solid #99a4a4;border-radius:.48rem;padding:.48rem .64rem;background:#3b4e59;color:var(--ink)}
+button{cursor:pointer;line-height:1.21}button:is([aria-pressed=true],.tcd-primary){background:#f0ca9b;color:#2d2930;border-color:#fce3be;font-weight:780}
+button:is(:disabled,[aria-disabled=true]){background:#35404a;color:#c9c2bc;border-color:#858988;cursor:default}
+button:not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.09)}:focus-visible{outline:3px solid #ffe0a7;outline-offset:3px}
+main,.tcd-bar{width:min(1170px,calc(100% - 1.36rem));margin:auto}.tcd-bar{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:.57rem;border-bottom:1px solid #998478;font-size:.87rem}.tcd-bar a{display:inline-flex;align-items:center;min-height:44px}
+.tcd-skip{position:fixed;inset:.45rem auto auto .45rem;z-index:9;transform:translateY(-160%);background:#374852;padding:.64rem}.tcd-skip:focus{transform:none}
+.tcd-hero{padding:clamp(.96rem,3.06vw,2.5rem) 0 clamp(.76rem,1.83vw,1.19rem)}
+.tcd-hero h1{font:750 clamp(1.98rem,4.58vw,3.94rem)/1.14 Georgia,serif;letter-spacing:.034em;margin:.18em 0 .28em}
+.tcd-hero p:not(.tcd-kicker){max-width:48em;color:#f5dfc7;margin:.4rem 0 .72rem}
+.tcd-kicker{margin:0;color:#f5c697;font:745 .74rem/1.42 ui-monospace,monospace;letter-spacing:.102em}
+.tcd-deck{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);gap:.86rem;align-items:start;margin-bottom:.83rem}
+.tcd-card{min-width:0;padding:clamp(.66rem,1.71vw,1.14rem);background:linear-gradient(147deg,#3a414b,#293b47);border:1px solid #89989a;border-radius:.84rem;box-shadow:0 .38rem 1.2rem #151d266e}.tcd-card p:not(.tcd-kicker),footer{color:var(--quiet)}
+h2{font-size:clamp(1.23rem,2.44vw,1.71rem);line-height:1.24;margin:.23rem 0 .62rem}h3{font-size:1rem;margin:.36rem 0 .4rem}
+.tcd-actions,.tcd-fields,.tcd-stage-head{display:flex;flex-wrap:wrap;gap:.47rem;align-items:end}.tcd-stage-head{justify-content:space-between}
+.tcd-stage-head #tcd-location{color:var(--mint);margin:.17rem 0 .55rem;font-size:.88rem}
+canvas{display:block;width:100%;height:clamp(464px,46vw,548px);border:1px solid #989f98;border-radius:.66rem;background:#253745;touch-action:manipulation}
+.tcd-force-note{display:none}.tcd-subtle{font-size:.89rem;margin:.55rem 0 0}.tcd-markers{margin-top:.51rem}
+.tcd-link{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:720}
+.tcd-mute{min-height:44px;display:inline-flex;align-items:center;gap:.46rem;margin-top:.24rem}.tcd-mute input{width:17px;height:17px}
+.tcd-status{min-height:1.5em;margin:.49rem 0}.tcd-read{overflow-wrap:anywhere;font-size:.93rem;margin:.34rem 0 .73rem}
+.tcd-fields{margin:.55rem 0 .7rem}.tcd-fields label{min-width:0;max-width:100%;display:grid;font-size:.93rem;gap:.22rem}.tcd-fields select{min-width:min(8.6em,100%)}
+.tcd-readout,.tcd-tools{border:1px solid #879396;border-radius:.55rem;background:#2e414b;padding:.56rem .64rem .39rem}.tcd-tools{margin:.63rem 0}.tcd-tools p{margin:.35rem 0 .53rem;font-size:.92rem}
+.tcd-work details{border-top:1px solid #819398;padding-top:.35rem;margin-top:.66rem}.tcd-work summary{min-height:44px;align-content:center;color:var(--gold);cursor:pointer}
+#tcd-stage,#tcd-editor{scroll-margin-top:.59rem}#tcd-result[data-pass=true]{color:#d7f1db;font-weight:780}#tcd-result[data-pass=false]{color:#ffdec4}
+ul:empty{display:none}footer{font-size:.89rem;margin:1.25rem 0 2.47rem}
+@media(max-width:852px){.tcd-deck{grid-template-columns:minmax(0,1fr);gap:.66rem}}
+@media(max-width:450px){canvas{height:469px}.tcd-kicker{font-size:.71rem;letter-spacing:.073em}.tcd-actions,.tcd-fields{gap:.38rem}}
+@media(forced-colors:active){canvas{display:none}.tcd-force-note{display:block}.tcd-card,.tcd-readout,.tcd-tools{border-color:CanvasText}button[aria-pressed=true]{border:2px solid Highlight}button[aria-disabled=true]{color:GrayText}:focus-visible{outline-color:Highlight}}
