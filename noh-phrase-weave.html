@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#272c34">
+<title>能乐囃子：同拍与留白 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/noh-phrase-weave.css">
+<script type="module" src="./src/noh-phrase-weave-game.js"></script>
+</head><body>
+<a class="nw-skip" href="#nw-editor">跳到原生证据编辑</a>
+<header class="nw-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#noh-phrase-weave">返回学院图谱</a></header>
+<main>
+<header class="nw-hero">
+<p class="nw-kicker">OVERTONE / TWO TAKES · ONE LOCAL PROBE</p>
+<h1>能乐囃子：同拍与留白</h1>
+<p>两份原态完全一样。让同一组局部拍点变化作用于两份短段，再比较哪条发音线随拍点挪动，哪条保留自己的时机。不跟拍不等于出了错。</p>
+<div class="nw-actions" role="group" aria-label="练习素材">
+<button id="nw-guide" type="button" aria-pressed="true">导练</button>
+<button id="nw-transfer" type="button" aria-pressed="false">独立换例</button>
+</div>
+</header>
+<div class="nw-deck">
+<section id="nw-stage" class="nw-card nw-stage" tabindex="-1" aria-labelledby="nw-title">
+<div class="nw-stage-head"><div><p class="nw-kicker">COUPLED BENCH / TWO IDENTICAL TAKES</p><h2 id="nw-title">用一根拨杆，对照双案</h2></div><p id="nw-location">A 案 · 原态</p></div>
+<canvas id="nw-canvas" tabindex="0" aria-describedby="nw-key" aria-label="两座相同的抽象排练台，一根共同拨杆，下方两条共用绝对秒尺。可选择 A 案、B 案，原态或局部挪拍。秒尺只画自己放置的移动与保持标记，不显示真实发音。左右箭头微调当前标点，原生控制在下方。"></canvas>
+<p id="nw-fallback" class="nw-subtle" hidden>透视图不可用。原生比较探针、试听控制和两套独立的绝对时间填表仍可使用。</p>
+<p class="nw-force-note nw-subtle">高对比模式使用下方原生探针与证据工具，无需画布。</p>
+<div class="nw-actions nw-marker-mode" role="group" aria-label="正在放置的时间证据">
+<button id="nw-marker-moved" type="button" aria-pressed="true">标移动的发音</button>
+<button id="nw-marker-held" type="button" aria-pressed="false">标保持的发音</button>
+</div>
+<p id="nw-key" class="nw-subtle">上下两尺是 A、B 两案相同的绝对秒数。图上粗选，或用左右键 / 原生数值精确到 0.05 秒。拨杆改变比较版本，不会自动播放或描出正确起点。</p>
+<a class="nw-link" href="#nw-editor">去原生探针与证据编辑 ↓</a>
+</section>
+<aside class="nw-card nw-listen" aria-labelledby="nw-listen-title">
+<p class="nw-kicker">BEFORE / LOCAL DEFORMATION</p><h2 id="nw-listen-title">先听相同原态，再切换探针</h2>
+<p id="nw-brief">局部挪拍同时作用于两案，保留共同起点和终点。先后分别试听 A、B，再标一个发生移动的发音和另一个仍在原时刻的发音。</p>
+<div class="nw-tools">
+<div class="nw-actions" role="group" aria-label="选择比较案">
+<button id="nw-take-a" type="button" aria-pressed="true">A 案</button>
+<button id="nw-take-b" type="button" aria-pressed="false">B 案</button>
+</div>
+<div class="nw-actions" role="group" aria-label="原态与共同探针">
+<button id="nw-before" type="button" aria-pressed="true">切到原态</button>
+<button id="nw-probe" type="button" aria-pressed="false">启用局部挪拍</button>
+</div>
+<div class="nw-actions" role="group" aria-label="试听控制">
+<button id="nw-reference" class="nw-primary" type="button">试听当前案与版本</button>
+<button id="nw-local" type="button" disabled>试听所标时点附近</button>
+<button id="nw-stop" type="button" disabled>停止试听（Esc）</button>
+</div>
+</div>
+<label class="nw-mute"><input id="nw-muted" type="checkbox"> 本页静音</label>
+<p id="nw-audio" class="nw-status" role="status">未开始试听。</p>
+</aside>
+</div>
+<section id="nw-editor" class="nw-card nw-work" tabindex="-1" aria-labelledby="nw-editor-title">
+<p class="nw-kicker">COMPARE / PLACE / VERIFY</p><h2 id="nw-editor-title">写下哪条随拍，并放两个证据</h2>
+<p>选你见证的发音序号（只数合成发音，不数敲击），填写局部挪拍后它在整段中的绝对秒数。「移动」和「保持」分别选择，不自动复制。</p>
+<div class="nw-fields">
+<label>随局部拍点变化的一案<select id="nw-following">
+<option value="">请选择</option><option>A</option><option>B</option>
+</select></label>
+</div>
+<div class="nw-evidence-form">
+<fieldset><legend>证据 1 · 发音移动</legend><div class="nw-fields">
+<label>哪一案<select id="nw-moved-take"><option value="">请选择</option><option>A</option><option>B</option></select></label>
+<label>发音序号<select id="nw-moved-token"><option value="">请选择</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+<label>挪拍后的绝对秒数<input id="nw-moved-time" type="number" min="0" step="0.05" inputmode="decimal"></label>
+</div></fieldset>
+<fieldset><legend>证据 2 · 发音保持</legend><div class="nw-fields">
+<label>哪一案<select id="nw-held-take"><option value="">请选择</option><option>A</option><option>B</option></select></label>
+<label>发音序号<select id="nw-held-token"><option value="">请选择</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+<label>挪拍后的绝对秒数<input id="nw-held-time" type="number" min="0" step="0.05" inputmode="decimal"></label>
+</div></fieldset>
+</div>
+<div class="nw-actions nw-precision" role="group" aria-label="微调当前正在放置的证据">
+<button id="nw-earlier" type="button">当前标点早 0.05 秒</button>
+<button id="nw-later" type="button">当前标点晚 0.05 秒</button>
+</div>
+<p id="nw-state" class="nw-status" role="status"></p>
+<div class="nw-text">
+<button id="nw-text-mode" type="button" aria-pressed="false">改用文字证据</button>
+<p class="nw-subtle">读表可替代试听。使用后标为读表证据，不把它当作听辨结果。</p>
+<div id="nw-text-evidence" hidden></div>
+</div>
+<a class="nw-link" href="#nw-stage">返回双案与比较 ↑</a>
+<div class="nw-actions"><button id="nw-check" class="nw-primary" type="button">检查判断和两个证据</button><button id="nw-reset" type="button">清空证据</button></div>
+<p id="nw-result" class="nw-status" role="status"></p><ul id="nw-errors"></ul>
+</section>
+<footer><p>这是一段关于「与节奏相合」和「不受局部拍点约束」的原创数字类比。没有真实唱词、鼓谱、传承动作、流派音色、舞台复原或能乐演奏录音，也不评价表演能力。</p></footer>
+</main>
+</body></html>

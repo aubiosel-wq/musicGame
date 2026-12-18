@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--ink:#f4e9dc;--quiet:#dfd0c3;--gold:#f3ce9b;--base:#252d36;--jade:#c8e7dc;background:var(--base);color:var(--ink);font:16px/1.56 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 30% 0,#57433e 0,transparent 48rem),var(--base)}
+a{color:var(--gold);text-underline-offset:.17em;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;accent-color:var(--jade)}
+button,select,input[type=number]{min-height:44px;max-width:100%;border:1px solid #a29486;border-radius:.47rem;padding:.47rem .61rem;background:#394a53;color:var(--ink)}
+button{cursor:pointer;line-height:1.2}button:is([aria-pressed=true],.nw-primary){background:#efcb98;color:#2e2930;border-color:#f8dfb3;font-weight:790}
+button:is(:disabled,[aria-disabled=true]){background:#35404a;color:#c8bcb5;border-color:#8a7e78;cursor:default}
+button:not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.09)}:focus-visible{outline:3px solid #ffe0a4;outline-offset:3px}
+main,.nw-bar{width:min(1170px,calc(100% - 1.36rem));margin:auto}.nw-bar{min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:.61rem;border-bottom:1px solid #987e6e;font-size:.87rem}.nw-bar a{display:inline-flex;min-height:44px;align-items:center}
+.nw-skip{position:fixed;inset:.45rem auto auto .45rem;z-index:9;transform:translateY(-155%);background:#38434a;padding:.63rem}.nw-skip:focus{transform:none}
+.nw-hero{padding:clamp(.96rem,3.04vw,2.49rem) 0 clamp(.73rem,1.75vw,1.19rem)}
+.nw-hero h1{font:760 clamp(1.87rem,4.55vw,3.88rem)/1.15 Georgia,serif;letter-spacing:.036em;margin:.17em 0 .28em}
+.nw-hero p:not(.nw-kicker){max-width:46em;color:#f2dfcb;margin:.42rem 0 .73rem}
+.nw-kicker{margin:0;color:#f1c49b;font:740 .74rem/1.43 ui-monospace,monospace;letter-spacing:.103em}
+.nw-deck{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(0,1fr);align-items:start;gap:.84rem;margin-bottom:.84rem}
+.nw-card{min-width:0;background:linear-gradient(145deg,#3d373f,#273a46);border:1px solid #8f928d;border-radius:.83rem;padding:clamp(.67rem,1.67vw,1.12rem);box-shadow:0 .37rem 1.21rem #101a246e}.nw-card p:not(.nw-kicker),footer{color:var(--quiet)}
+h2{font-size:clamp(1.22rem,2.41vw,1.68rem);line-height:1.25;margin:.23rem 0 .6rem}
+.nw-actions,.nw-fields,.nw-stage-head{display:flex;flex-wrap:wrap;align-items:end;gap:.48rem}.nw-stage-head{justify-content:space-between}
+.nw-stage-head #nw-location{color:var(--jade);font-size:.9rem;margin:.18rem 0 .55rem}
+canvas{display:block;width:100%;height:clamp(418px,43vw,519px);border:1px solid #9f9284;border-radius:.66rem;background:#293944;touch-action:manipulation}
+.nw-force-note{display:none}.nw-subtle{font-size:.89rem;margin:.54rem 0 0}.nw-marker-mode{margin-top:.49rem}
+.nw-link{display:inline-flex;min-height:44px;align-items:center;font-size:.94rem;font-weight:700}
+.nw-mute{display:inline-flex;min-height:44px;align-items:center;gap:.45rem;margin-top:.27rem}.nw-mute input{width:17px;height:17px}
+.nw-tools{display:grid;gap:.55rem}.nw-status{min-height:1.5em;margin:.47rem 0}.nw-fields{margin:.51rem 0}
+.nw-fields label{display:grid;gap:.23rem;min-width:0;max-width:100%;font-size:.93rem}.nw-fields :is(select,input){min-width:min(7.3em,100%)}
+.nw-evidence-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.53rem;margin:.65rem 0 .74rem}
+.nw-evidence-form fieldset,.nw-text{min-width:0;border:1px solid #8d8b80;border-radius:.51rem;background:#2d3e48;padding:.42rem .63rem .54rem;margin:0}
+.nw-evidence-form legend{padding:0 .29rem;color:var(--gold);font-size:.95rem;font-weight:740}.nw-evidence-form input{width:min(10rem,100%)}
+#nw-stage,#nw-editor{scroll-margin-top:.58rem}#nw-result[data-pass=true]{color:#d8f0db;font-weight:790}#nw-result[data-pass=false]{color:#ffd9bf}
+ul:empty{display:none}footer{font-size:.89rem;margin:1.24rem 0 2.45rem}
+@media(max-width:834px){.nw-deck{grid-template-columns:minmax(0,1fr);gap:.66rem}}
+@media(max-width:580px){.nw-evidence-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:450px){canvas{height:423px}.nw-kicker{font-size:.71rem;letter-spacing:.077em}.nw-actions,.nw-fields{gap:.37rem}}
+@media(forced-colors:active){canvas{display:none}.nw-force-note{display:block}.nw-card,.nw-evidence-form fieldset,.nw-text{border-color:CanvasText}button[aria-pressed=true]{border:2px solid Highlight}button[aria-disabled=true]{color:GrayText}:focus-visible{outline-color:Highlight}}
