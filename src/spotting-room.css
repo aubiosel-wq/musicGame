@@ -47,3 +47,7 @@
 @media(max-width:850px){.sr-grid{grid-template-columns:minmax(0,1fr)}.sr-intro{padding-top:1.4rem}}
 @media(max-width:390px){.sr-main{width:calc(100% - 1rem)}.sr-top{padding-inline:.65rem}.sr-panel,.sr-editor,.sr-bar{padding-inline:.65rem}.sr-page button{padding-inline:.51rem}}
 @media(prefers-reduced-motion:reduce){.sr-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Native room navigation: return to this portal without rewriting any room state. */
+.sr-top .room-route-nav { display: inline-flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: 2px .75rem; }
+.sr-top .room-atlas-return { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--gold); font-size: .84rem; font-weight: 750; letter-spacing: 0; text-decoration: underline; text-underline-offset: .23em; }

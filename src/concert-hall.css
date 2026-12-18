@@ -313,3 +313,7 @@ body.hall-page { width: 100%; max-width: none; }
 @media (forced-colors: active) {
   .hall-poly-pad[data-state="active"] { outline: 3px solid Highlight; outline-offset: -5px; }
 }
+
+/* Native room navigation: return to this portal without rewriting any room state. */
+.hall-header .room-route-nav { display: inline-flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: 2px .75rem; }
+.hall-header .room-atlas-return { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--hall-amber); font-size: .84rem; font-weight: 750; letter-spacing: 0; text-decoration: underline; text-underline-offset: .23em; }
