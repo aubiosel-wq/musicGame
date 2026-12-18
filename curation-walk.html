@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181c2c"><title>策展动线排演场 · Overtone</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="src/curation-walk.css">
+</head>
+<body><main class="cw-shell">
+<nav aria-label="学院导航"><a href="index.html">返回学院</a> <a href="learning-atlas.html">课程地图</a> <a href="festival-workshop.html">排期与场地</a></nav>
+<header><p>S08 · 演出策展</p><h1>策展动线排演场</h1><p>让同一场节目在故障前后都能按时到达。场馆、预算及观众请求均为虚构。</p></header>
+<section aria-labelledby="cw-kit"><h2 id="cw-kit">共赏席｜场次条件</h2>
+<div class="cw-row"><button type="button" id="cw-matinee" aria-pressed="true">午间室内乐</button><button type="button" id="cw-evening" aria-pressed="false">晚间新作导聆</button></div>
+<p id="cw-brief"></p><fieldset id="cw-support"><legend>可及支持</legend></fieldset>
+<label class="cw-line"><input id="cw-mitigate" type="checkbox"> 将临时扩声移出通过路径（此模拟不增加成本）</label>
+<p id="cw-budget"></p>
+</section>
+<section aria-labelledby="cw-map-title"><h2 id="cw-map-title">搭建两条独立动线</h2>
+<div class="cw-row"><button type="button" id="cw-primary" aria-pressed="true">常态动线</button><button type="button" id="cw-backup" aria-pressed="false">故障动线</button></div>
+<canvas id="cw-map" aria-hidden="true"></canvas>
+<p>点选下一站，或用原生按钮。演练会沿每段走行；同一入口分支不能当作备用。</p>
+<div class="cw-row" id="cw-nodes" aria-label="添加下一站"></div>
+<div class="cw-row"><button id="cw-undo">撤回一站</button><button id="cw-check">审查两路</button><button id="cw-walk">排演选中的动线</button><button id="cw-stop" disabled>停止排演</button></div>
+<div id="cw-path" aria-live="polite"></div>
+<p id="cw-report" role="status"></p><p id="cw-traveler" role="status"></p>
+</section>
+<aside>这里不模拟真实票房，也不会预订、发布或联系任何场馆。真实无障碍动线由场馆和当事人复核。</aside>
+</main><script type="module" src="src/curation-walk-game.js"></script></body></html>

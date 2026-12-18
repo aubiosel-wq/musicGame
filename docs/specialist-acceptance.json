@@ -471,8 +471,8 @@
         {
           "id": "S08.curation",
           "outcome": "策展、观众可及性与突发备选",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "curation-walk",
           "acceptance": "用同一场地在两份预算与访问约束下重排演出，并保留失败备选。",
           "notEvidence": "不把模拟观众变成真实票房、需求或反馈。"
         },

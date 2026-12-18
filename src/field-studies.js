@@ -111,6 +111,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'score-roadmap-promenade', file: 'score-roadmap-promenade.html', title: '反复谱廊', icon: 'route', area: 'score' }),
   Object.freeze({ id: 'bowing-rail-studio', file: 'bowing-rail-studio.html', title: '弓路工坊', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'reed-clef-rehearsal', file: 'reed-clef-rehearsal.html', title: '三簧分谱校台', icon: 'layers' }),
+  Object.freeze({ id: 'curation-walk', file: 'curation-walk.html', title: '策展动线排演场', icon: 'route' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

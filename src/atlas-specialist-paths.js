@@ -48,6 +48,7 @@ export const SPECIALIST_PATHS=f([
  path('S08','产业与交付','模拟署名、版本、依赖和成本决策，不进行真实发布。',[
   ['release-handoff','在新停场和预算约束下重排母带、分轨及署名校读。','产业 交付 母带 录音 分轨 排程 预算'],
   ['royalty-reconciliation-room','分开核对作品和录音两种台账，保留待证或重复记录。','版权 版税 对账 凭证 对照 待证'],
+  ['curation-walk','为同一节目实际走行为无台阶、低噪及可及支持设计的两条动线。','策展 观众 动线 坡道 低噪 字幕 预算 故障'],
  ]),
 ]);
 export const SPECIALIST_BY_ROOM=new Map(SPECIALIST_PATHS.flatMap(path=>path.rooms.map(room=>[room.id,
