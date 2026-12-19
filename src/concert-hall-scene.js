@@ -306,49 +306,59 @@ export function mountConcertHall(canvas) {
   }
 
   const faces = geometry();
-  const buffer = canvas.ownerDocument?.createElement?.('canvas');
-  const bufferCtx = buffer?.getContext?.('2d', { alpha: false });
-  const win = canvas.ownerDocument?.defaultView;
-  let w = 0, h = 0, ratio = 1, project, disposed = false, needsSize = true;
-  let current = {};
-  let lastStillPaint = null;
-  let observer;
-  const size = () => {
+  const doc = canvas.ownerDocument;
+  const buffer = doc?.createElement?.('canvas');
+  let bufferCtx;
+  try { bufferCtx = buffer?.getContext?.('2d', { alpha: false }); } catch { /* Paint on the visible canvas instead. */ }
+  const win = doc?.defaultView;
+  const quietIdle = Symbol('quiet-idle'), quietFinish = Symbol('quiet-finish');
+  let w = 0, h = 0, ratio = 1, measuredDpr = 1, project, disposed = false, needsSize = true;
+  let current = {}, lastPaint = null, observer;
+  let visibleLost = false, bufferLost = false, resetTransform = false, resetBackplate = false;
+  const size = (dpr) => {
     const rect = canvas.getBoundingClientRect();
     const nextW = Math.max(1, Math.round(rect.width));
     const nextH = Math.max(1, Math.round(rect.height));
-    const nextRatio = clamp(win?.devicePixelRatio || 1, 1, Math.min(1.75, 1760 / nextW));
-    if (nextW === w && nextH === h && nextRatio === ratio) { needsSize = false; return; }
-    w = nextW; h = nextH; ratio = nextRatio;
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    lastStillPaint = null; // Changing the backing store clears any cached visible frame.
-    project = camera(w, h);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (bufferCtx) {
+    const nextRatio = clamp(dpr, 1, Math.min(1.75, 1760 / nextW));
+    measuredDpr = dpr;
+    if (nextW !== w || nextH !== h || nextRatio !== ratio) {
+      w = nextW; h = nextH; ratio = nextRatio;
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      lastPaint = null;
+      project = camera(w, h);
+      resetTransform = resetBackplate = true;
+    }
+    if (resetTransform) {
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      resetTransform = false;
+    }
+    if (bufferCtx && !bufferLost && resetBackplate) {
       buffer.width = canvas.width;
       buffer.height = canvas.height;
       bufferCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
       background(bufferCtx, w, h, project, faces);
+      resetBackplate = false;
     }
     needsSize = false;
   };
 
   const draw = () => {
-    if (disposed) return;
-    if (needsSize || !observer) size();
+    if (disposed || visibleLost) return;
+    const dpr = win?.devicePixelRatio || 1;
+    if (needsSize || !observer || measuredDpr !== dpr) size(dpr);
     if (w < 2 || h < 2) return;
     const still = Boolean(current.reducedMotion);
-    // The baton/pulse is not painted in this mode. Do not suppress app ticks,
-    // audio, or input; only skip canvas writes whose pixels are already current.
-    if (still) {
-      const signature = stillEnsemble(current.groupA) + 3 * stillEnsemble(current.groupB) + (current.finish ? 9 : 0);
-      if (signature === lastStillPaint) return;
-      lastStillPaint = signature;
-    } else {
-      lastStillPaint = null;
-    }
-    if (bufferCtx) ctx.drawImage(buffer, 0, 0, w, h);
+    // Keep the caller's clock and feedback ticks. In ordinary motion only
+    // identical quiet stages may reuse pixels: even a faint fading self-hit
+    // changes the light, and finishing changes the podium color.
+    const signature = still
+      ? stillEnsemble(current.groupA) + 3 * stillEnsemble(current.groupB) + (current.finish ? 9 : 0)
+      : !current.running && energy(current.groupA) === 0 && energy(current.groupB) === 0
+        ? (current.finish ? quietFinish : quietIdle) : null;
+    if (signature !== null && signature === lastPaint) return;
+    lastPaint = null;
+    if (bufferCtx && !bufferLost) ctx.drawImage(buffer, 0, 0, w, h);
     else background(ctx, w, h, project, faces);
     const pulse = current.running ? energy(current.pulse) : 0;
     lightEnsemble(ctx, project, w, ENSEMBLES[0], current.groupA, still);
@@ -362,7 +372,46 @@ export function mountConcertHall(canvas) {
       line(ctx, base, tip, '#f8e0bc', Math.max(1.4, w * .0018));
       radial(ctx, tip[0], tip[1], Math.max(6, w * .021), '#ffe0a5ab', '#ffd38d00');
     }
+    lastPaint = signature;
   };
+
+  // A restored 2D context may have cleared its pixels and transform without
+  // changing its CSS size. Treat a loss/restoration as a new paint surface.
+  const onVisibleLost = () => {
+    visibleLost = true;
+    lastPaint = null;
+  };
+  const onVisibleRestored = () => {
+    visibleLost = false;
+    resetTransform = resetBackplate = needsSize = true;
+    lastPaint = null;
+    draw();
+  };
+  const onBufferLost = () => {
+    bufferLost = true;
+    lastPaint = null;
+    draw(); // The visible surface can still paint the unchanged geometry.
+  };
+  const onBufferRestored = () => {
+    bufferLost = false;
+    resetBackplate = needsSize = true;
+    lastPaint = null;
+    draw();
+  };
+  const onVisibility = () => {
+    lastPaint = null;
+    if (!doc.hidden) {
+      resetTransform = needsSize = true;
+      draw();
+    }
+  };
+  canvas.addEventListener?.('contextlost', onVisibleLost);
+  canvas.addEventListener?.('contextrestored', onVisibleRestored);
+  if (bufferCtx) {
+    buffer.addEventListener?.('contextlost', onBufferLost);
+    buffer.addEventListener?.('contextrestored', onBufferRestored);
+  }
+  doc?.addEventListener?.('visibilitychange', onVisibility);
   if (typeof win?.ResizeObserver === 'function') {
     observer = new win.ResizeObserver(() => { needsSize = true; draw(); });
     observer.observe(canvas);
@@ -372,6 +421,16 @@ export function mountConcertHall(canvas) {
   return {
     available: true,
     render(state = {}) { current = state; draw(); },
-    dispose() { disposed = true; observer?.disconnect(); },
+    dispose() {
+      disposed = true;
+      observer?.disconnect();
+      canvas.removeEventListener?.('contextlost', onVisibleLost);
+      canvas.removeEventListener?.('contextrestored', onVisibleRestored);
+      if (bufferCtx) {
+        buffer.removeEventListener?.('contextlost', onBufferLost);
+        buffer.removeEventListener?.('contextrestored', onBufferRestored);
+      }
+      doc?.removeEventListener?.('visibilitychange', onVisibility);
+    },
   };
 }

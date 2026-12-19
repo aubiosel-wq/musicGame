@@ -35,6 +35,8 @@ node qa/concert-hall-quality-probe.cjs --repo "$repo" --dist "$scratch/dist" --s
 
 依赖本地已有 Playwright 和所选浏览器；默认不写文件，选 `--output` 也不会覆写现有报告。运行时不采集参与者、输入内容、实际收听、屏幕录像或环境标识；只测本机回环。冷启动指新浏览器上下文、无 HTTP 缓存，不是磁盘冷启动。Canvas 计数是完成的目标 `drawImage` 调用，不等于显示器呈现帧；调度回调的最大空隙、首尾未覆盖区与 p95 都分开看。至少 20 个正相邻空隙且覆盖 ≥80% 才计算窗口描述性 p95，不合并相关帧；启动到应用显示播放中的时间不等于音箱发声。探针和另一场长期测试同机时，记录为并发下的功能检查，不能当成安静匹配环境的性能对比。
 
+另用 `node qa/concert-hall-neutral-frame-cache.cjs` 做可复跑的 Canvas 正确性检查。它在 320→390 CSS px 的测试视口内驱动原有 7/8 与 3:2 操作，核对预备动作、静止背板、终场和自击渐隐的像素，以及原有音符排程和评分。画面静止不抑制应用回调。控制时钟的软件对照只报告重复画布写入；模拟上下文恢复的单元测试不代替真实硬件、浏览器恢复或显示帧率。可对上一版本源码设置 `QA_APP_ROOT` 与 `QA_EXPECT_OLD=1` 作反证，每个引擎分别比较。
+
 **设备（O）**：[实际安装 Safari 的操作检查与空白回执](concert-hall-physical-check.md)。**学习（L）**：[首次试玩流程与记录边界](concert-hall-learner-pilot.md)。三条证据不互相顶替；设备和真人未执行的项目仍标未测。
 
 ## Recent interactive rooms: opt-in measurements
