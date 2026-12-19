@@ -389,8 +389,8 @@ function animatePoly(round, elapsed) {
   const beat = polyVisualBeat(poly, index);
   if (round.displayBar !== period) {
     round.displayBar = period;
-    if (beat.demo) status('示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES + '：先听，暂不记分。');
-    else if (period === POLY_DEMO_CYCLES) status('开始演奏。现在记录你的击打。');
+    if (beat.demo) status('示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES + '：先听，准备跟拍。');
+    else if (period === POLY_DEMO_CYCLES) status('进入演奏阶段，请按听到的周期击打。');
     phase(beat.demo ? '示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES :
       poly.guided ? '演奏周期 ' + (period - POLY_DEMO_CYCLES + 1) + ' / ' + POLY_PLAY_CYCLES : '独立演奏');
   }
