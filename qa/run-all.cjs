@@ -30,7 +30,7 @@ const { pathToFileURL } = require('node:url');
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs', 'showcase-journey-depth.cjs'])];
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs'])];
   const summary = await runFixtures(planned, async (name) => {
     const entry = resolve(__dirname, name);
     console.log('\n=== ' + name + ' ===');

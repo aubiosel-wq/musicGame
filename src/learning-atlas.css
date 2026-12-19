@@ -101,3 +101,5 @@
 @media(forced-colors:active){.atlas-specialist-panel :focus-visible{outline-color:Highlight}}
 
 .atlas-practice{margin:.8rem 0 .45rem;padding:.65rem .78rem;border:1px solid currentColor;border-radius:.55rem}.atlas-practice h3,.atlas-practice p{margin:.18rem 0 .42rem}.atlas-practice ul{padding-inline-start:1.12rem}.atlas-practice button{min-block-size:44px}.atlas-practice[hidden]{display:none}
+
+.atlas-specialist-panel .atlas-source-route a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.19em}

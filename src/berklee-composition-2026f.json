@@ -1,0 +1,1190 @@
+{
+  "schema": "otv-berklee-composition-crosswalk-v1",
+  "title": "Berklee 作曲本科 · 2026F 课程对照",
+  "version": "2026F",
+  "programCode": "BM4.COMP",
+  "campus": "Berklee College of Music, Boston",
+  "source": "https://college.berklee.edu/sites/default/files/2026-05/2026f-composition-degree-grid.pdf#page=1",
+  "checkedOn": "2026-12-19",
+  "scopeNote": "仅对照 2026F 波士顿作曲本科的专业与专业指定共修。技能由本项目提炼，不是校方逐项教学大纲；局部游戏证据不能换算学分、完整课程、学位覆盖或教师验收。",
+  "sources": {
+    "grid": "https://college.berklee.edu/sites/default/files/2026-05/2026f-composition-degree-grid.pdf#page=1",
+    "gridSHA256": "e1e3c4ba759f4322db70d24c4d175d183f7f35e61e14a3319ae5a0242e256eea",
+    "programOverview": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-composition",
+    "registrar": "https://college.berklee.edu/registrar/major-grids-search",
+    "requirementsPriority": "2026F 学位网格优先；官网专业概览目前标注 2024F，用于培养方向，不替换目录版本。课程页分别用于主要内容。"
+  },
+  "creditAccounting": {
+    "major": 32,
+    "majorSpecificCore": 22,
+    "outsideMusicCore": 35,
+    "outsideLiberalArtsAfricana": 24,
+    "outsideGeneralElectives": 7,
+    "institutionTotal": 120,
+    "gameCredit": 0
+  },
+  "statuses": {
+    "software-slice": "窄能力已有可玩的提交及独立软件验收；不代表一门课完成。",
+    "partial": "已有可核实的直接组成部分；目标仍缺作品体量、证据模态或内容宽度。",
+    "next": "软件可继续实现，但当前没有足够直接证据。",
+    "external": "须真人演奏／指导、学校登记或审美／社会文化评审；不可由软件代为验收。"
+  },
+  "slots": [
+    {
+      "id": "ISKB-211",
+      "code": "ISKB-211",
+      "title": "Basic Keyboard Techniques 1",
+      "credits": 1,
+      "term": "第 3 学期",
+      "termPlan": [
+        {
+          "semester": 3,
+          "credits": 1
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/iskb-211",
+      "scopeNote": "面向非钢琴主修的基础键盘课；官网列伴奏、和声连贯、三和弦／七和弦、旋律与常见歌曲结构。",
+      "targets": [
+        {
+          "id": "bass-link",
+          "action": "在两组新谱中选择低音转位与连接音，保留上方旋律和和声轨。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "functional-keyboard",
+              "model": "src/functional-keyboard-model.js",
+              "tests": "test/functional-keyboard.test.js",
+              "criterion": "转位强拍、真正连接音、跳进限制与固定伴奏分别验收。"
+            }
+          ],
+          "limit": "仅固定和声的低音任务，不是完整双手伴奏或布鲁斯实奏。"
+        },
+        {
+          "id": "comping-blues",
+          "action": "对一首原创十二小节布鲁斯写并弹可变奏的柱式／切分伴奏。",
+          "status": "next",
+          "evidence": [],
+          "limit": "尚无经核对的开放伴奏和完整布鲁斯轮次，现有读谱不替代。"
+        }
+      ]
+    },
+    {
+      "id": "ISKB-212",
+      "code": "ISKB-212",
+      "title": "Basic Keyboard Techniques 2",
+      "credits": 1,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 1
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/iskb-212",
+      "scopeNote": "在前序键盘课上加入更难的伴奏、配位及旋律配伴奏；不能以读谱短练习代替现场钢琴。",
+      "targets": [
+        {
+          "id": "paired-hands",
+          "action": "按原创左右手谱独立记录音高、时值、对齐与连贯，不把另一手的同音误算。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "two-hand-lab",
+              "model": "src/two-hand-lab-model.js",
+              "tests": "test/two-hand-lab.test.js",
+              "criterion": "错手、正确时差但连贯性失败，以及跨拍真实延音分别拒绝。"
+            }
+          ],
+          "limit": "软件输入和合成回放；不是手型、琴键触感、力度或真人独立弹奏验收。"
+        },
+        {
+          "id": "voicing-choice",
+          "action": "给陌生旋律选择两套可弹的伴奏配位，录出节奏与声部取舍。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "keyboard-voicelab",
+              "model": "src/keyboard-voicelab-model.js",
+              "tests": "test/keyboard-voicelab.test.js",
+              "criterion": "三声部真实起止；错音、短长音及未离键各自拒绝，已有谱不等于自行写配位。"
+            }
+          ],
+          "limit": "三声部谱练可测发音与离键，玩家自由伴奏和教师评估的配位尚缺。"
+        }
+      ]
+    },
+    {
+      "id": "CM-221",
+      "code": "CM-221",
+      "title": "Techniques of Tonal Writing",
+      "credits": 2,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/cm-221",
+      "scopeNote": "官方涵盖浪漫／后浪漫写作，延伸到印象主义与二十世纪调性；包括多个作品及带分析的课堂呈现。",
+      "targets": [
+        {
+          "id": "chromatic-resolution",
+          "action": "为两个不同小调写出增六和弦及其真实声部解决，分辨相同音响但异名写法。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "augmented-sixth-junction",
+              "model": "src/augmented-sixth-junction-model.js",
+              "tests": "test/augmented-sixth-junction.test.js",
+              "criterion": "三类增六及德式经终止四六；拼写、实响八度和各声部路径分开。"
+            }
+          ],
+          "limit": "所验是有界和声连接，不代表写完任何一首浪漫或印象主义作品。"
+        },
+        {
+          "id": "style-miniatures",
+          "action": "为不同具名风格各写一首原创小品，用带谱位的分析解释具体选择。",
+          "status": "next",
+          "evidence": [],
+          "limit": "尚未有多风格短作品序列及曲目/作品对照；短终止式不能充当风格范作。"
+        },
+        {
+          "id": "presentation",
+          "action": "在同行课堂呈现一份原创作品及随谱分析，并根据反馈修订。",
+          "status": "external",
+          "evidence": [],
+          "limit": "同侪讨论与教师评审不由游戏打分。"
+        }
+      ]
+    },
+    {
+      "id": "CP-215",
+      "code": "CP-215",
+      "title": "The Art of Counterpoint 2",
+      "credits": 2,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/cp-215",
+      "scopeNote": "官网聚焦传统的二声部创意曲、三声部小交响曲，并联系巴赫作品中的模仿程序。",
+      "targets": [
+        {
+          "id": "imitation-exposition",
+          "action": "在新拍号写真实或调性答题，在下一次进入保留对题的真实时点与音域。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "fugue-answer-atelier",
+              "model": "src/fugue-answer-atelier-model.js",
+              "tests": "test/fugue-answer-atelier.test.js",
+              "criterion": "答题音高、起拍位置、对题带入和与固定声部重叠为独立验收。"
+            }
+          ],
+          "limit": "仅三次进入的原创开头；并非完整巴赫式创意曲、小交响曲或赋格。"
+        },
+        {
+          "id": "register-exchange",
+          "action": "将双声部的音域对换，再查第五度改为第四度及跨线延音是否仍连贯。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "octave-exchange-atelier",
+              "model": "src/octave-exchange-atelier-model.js",
+              "tests": "test/octave-exchange-atelier.test.js",
+              "criterion": "主辅声部时间、八度位置、可逆音程以及真实连线可区别于伪重起。"
+            }
+          ],
+          "limit": "限八度互换和原创局部规则，不代表主修对位全覆盖。"
+        },
+        {
+          "id": "invention-sinfonia",
+          "action": "从乐谱辨出两到三声部进入及情节并创作完整小品，留下试听和清晰总谱。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "technique-gallery",
+              "model": "src/technique-gallery-model.js",
+              "tests": "test/technique-gallery.test.js",
+              "criterion": "巴赫局部模仿音程与真实进入位置分开判定；题中并未创作整首。"
+            }
+          ],
+          "limit": "有真实来源定位小练习，没有完整独立创作及曲目分析。"
+        }
+      ]
+    },
+    {
+      "id": "CM-231",
+      "code": "CM-231",
+      "title": "Instrumentation and Score Preparation",
+      "credits": 2,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "orchestration",
+      "courseHref": "https://college.berklee.edu/courses/cm-231",
+      "scopeNote": "官方把谱面、乐器音域与技法、弓法／表现标记及可用总分谱并列。",
+      "targets": [
+        {
+          "id": "page-turn",
+          "action": "为同一真实计划内的原创分谱选打印分页与可用的翻页区间。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "part-page-turn-studio",
+              "model": "src/part-page-turn-studio-model.js",
+              "tests": "test/part-page-turn-studio.test.js",
+              "criterion": "分页容量、实秒休止、跨页延音与下一入口分别验证，播放原谱不变。"
+            }
+          ],
+          "limit": "以本题假设计算，未证实真人能转页、台灯照明或实体谱架。"
+        },
+        {
+          "id": "instrument-path",
+          "action": "按两端实响写长号滑管位置及共享分音，并对照有或无连续滑奏。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "trombone-slide-studio",
+              "model": "src/trombone-slide-studio-model.js",
+              "tests": "test/trombone-slide-studio.test.js",
+              "criterion": "两端音同而分音不同的方案实际为两段出声，不能冒充单声连续。"
+            }
+          ],
+          "limit": "简化无转阀次中音长号 ET 时序模型，不代表全乐器音域、现场音准或发音。"
+        },
+        {
+          "id": "parts-export",
+          "action": "写弦乐短谱的奏法和连线，导出可复核的多分谱。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "quartet-expression-room",
+              "model": "src/quartet-expression-room-model.js",
+              "tests": "test/quartet-expression-room.test.js",
+              "criterion": "MusicXML 保留时值、累积起点和拼写，并查平衡连线与真实模拟发音。"
+            }
+          ],
+          "limit": "四重奏有界谱面导出，不是完整管弦乐职业制谱或真实试读。"
+        }
+      ]
+    },
+    {
+      "id": "MLAN-311",
+      "code": "MLAN-311",
+      "title": "Analysis of Classical and Romantic Music",
+      "credits": 2,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/mlan-311",
+      "scopeNote": "分析古典—浪漫作品与社会文化环境；官网还包括个人分析和小组呈现。",
+      "targets": [
+        {
+          "id": "sonata-evidence",
+          "action": "对照主题同一、调性替换与终止位置，重建呈示与再现的听觉证据。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "sonata-gallery",
+              "model": "src/sonata-gallery-model.js",
+              "tests": "test/sonata-gallery.test.js",
+              "criterion": "主副题身份、调性版本、明确标签独立打分；留置了新的调、动机与时钟。"
+            }
+          ],
+          "limit": "是带两组原创仿型的可测分析，不是历史古典或浪漫曲目的系统分析。"
+        },
+        {
+          "id": "historical-analysis",
+          "action": "持一份古典与一份浪漫经许可谱例，提交带小节定位的形式论证与社会史解释。",
+          "status": "next",
+          "evidence": [],
+          "limit": "现有原创仿型不足以推断真实作品语境，分组演示由人评。"
+        }
+      ]
+    },
+    {
+      "id": "CM-311",
+      "code": "CM-311",
+      "title": "Contemporary Techniques in Composition 1",
+      "credits": 2,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/cm-311",
+      "scopeNote": "关注二十世纪前半及相关技法；官网例及非功能和声、多调性、自由无调性、十二音、变拍、复节奏与非传统形式。",
+      "targets": [
+        {
+          "id": "row-transform",
+          "action": "逐格写指定锚点的十二音倒影和逆行倒影，再用实响对照原列。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "row-mirror-gallery",
+              "model": "src/row-mirror-gallery-model.js",
+              "tests": "test/row-mirror-gallery.test.js",
+              "criterion": "齐全聚合、相邻音程变换、首／终音锚点独立；错同锚点的逆行不能过。"
+            }
+          ],
+          "limit": "十二个有序音高类，不含偷换八度、整首序列作曲或无调性风格评分。"
+        },
+        {
+          "id": "polyrhythm",
+          "action": "在改慢／加速的不同原创网格实际跟打 3:2 两声部并区分各声部和合拍。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "concert-hall",
+              "model": "src/concert-hall-poly.js",
+              "tests": "test/concert-hall.test.js",
+              "criterion": "听辨、3:2 双部网格、个别命中和共同相位按实际时间核对。"
+            }
+          ],
+          "limit": "局部表演及听辨，不代替写出更长复节奏乐章。"
+        },
+        {
+          "id": "nonfunctional-compose",
+          "action": "为长于单和弦的原创段落写可分层听辨的双调或非功能和声，并标出确切声部证据。",
+          "status": "next",
+          "evidence": [],
+          "limit": "没有经审计的自由无调性／双调段落写作验收，也未枚举所有历史手法。"
+        }
+      ]
+    },
+    {
+      "id": "CM-312",
+      "code": "CM-312",
+      "title": "Contemporary Techniques in Composition 2",
+      "credits": 2,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/cm-312",
+      "scopeNote": "关注二十世纪后半与二十一世纪：官网例及极简、微分音、频谱、新复杂性、扩展技巧及图形谱。",
+      "targets": [
+        {
+          "id": "tuning-design",
+          "action": "把指定比率、十二平均律音高和可闻拍频区分开，再选择调音方案。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "temperament-tribunal",
+              "model": "src/temperament-tribunal-model.js",
+              "tests": "test/temperament-tribunal.test.js",
+              "criterion": "分开验证 5:4 对照、真实频率改变及纯律／十二平均律声部证据。"
+            }
+          ],
+          "limit": "目前可操纵调音并观察频率；没有开放式微分音段落写作或演奏者试读。"
+        },
+        {
+          "id": "extended-string",
+          "action": "选择实际弦泛音实现指定音高，区分相同最终音高的空弦和技术实现。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "string-harmonic-luthier",
+              "model": "src/string-harmonic-luthier-model.js",
+              "tests": "test/string-harmonic-luthier.test.js",
+              "criterion": "凭独立整数节点和实际产出比较，不让同响音高抹去触点和技法差别。"
+            }
+          ],
+          "limit": "只测指定弦与节点，既不覆盖图形谱、频谱写作，也不保证实琴可达性。"
+        },
+        {
+          "id": "composing-workshop",
+          "action": "写一个过程明确的极简／频谱／图形谱小品，保留分析再试排。",
+          "status": "next",
+          "evidence": [],
+          "limit": "没有这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
+        }
+      ]
+    },
+    {
+      "id": "CM-441",
+      "code": "CM-441",
+      "title": "Scoring for Full Orchestra",
+      "credits": 2,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "orchestration",
+      "courseHref": "https://college.berklee.edu/courses/cm-441",
+      "scopeNote": "官网要求面向完整交响乐团的配器：学习各家族，讨论谱例并进行频繁写作。",
+      "targets": [
+        {
+          "id": "section-balance",
+          "action": "对固定旋律片段改变席位、相对响度、音区与遮蔽，比较多个可行配器。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "orchestra-stage",
+              "model": "src/orchestra-stage-model.js",
+              "tests": "test/orchestra-stage.test.js",
+              "criterion": "多种局部配置可通过；堆叠席位、失衡音区和错误主次独立失败。"
+            }
+          ],
+          "limit": "原型只覆盖少量虚拟分部及位置/电平，不是全交响配置或实录。"
+        },
+        {
+          "id": "orchestra-score",
+          "action": "将具名原创钢琴／室内乐段落扩成完整交响编制，交付总谱、全套分谱和试读记录。",
+          "status": "next",
+          "evidence": [],
+          "limit": "尚无完整家族、多段全管弦骨架、谱面导出与合奏人员验收。"
+        }
+      ]
+    },
+    {
+      "id": "MLAN-312",
+      "code": "MLAN-312",
+      "title": "Analysis of 20th- and 21st-Century Music",
+      "credits": 2,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/mlan-312",
+      "scopeNote": "分析多种近现代作品、技法风格和社会文化环境；按 2026F 目录为专业行，不受选课网页名称变化替换。",
+      "targets": [
+        {
+          "id": "row-analysis",
+          "action": "在确切谱位以相邻音程找出未知片段的音列形式并解释其结构作用。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "row-mirror-gallery",
+              "model": "src/row-mirror-gallery-model.js",
+              "tests": "test/row-mirror-gallery.test.js",
+              "criterion": "调换零散音高或同锚点逆行不等于逆行倒影；现有关卡是写，不是乐曲分析。"
+            }
+          ],
+          "limit": "有原创音列变换和严格辨别错误顺序，但并未定位或分析具名作品片段。"
+        },
+        {
+          "id": "context-synthesis",
+          "action": "对两部背景不同的二十或二十一世纪作品提交可复核的谱位、时间与社会语境分析。",
+          "status": "next",
+          "evidence": [],
+          "limit": "需已授权版本、具体证据和同侪讨论，不从小练习推断风格广度。"
+        }
+      ]
+    },
+    {
+      "id": "CM-398",
+      "code": "CM-398",
+      "title": "Directed Study in Composition 1",
+      "credits": 1,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 1
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "courseHref": "https://college.berklee.edu/courses/cm-398",
+      "scopeNote": "30 分钟私人作曲课（独奏／室内乐，可含声乐），并参加每周研讨；个性和成品取舍由教师参与。",
+      "targets": [
+        {
+          "id": "draft-and-revise",
+          "action": "保留原创动机，写有限小节的续展，保存修改前后并复听差异。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "development-editor",
+              "model": "src/development-editor-model.js",
+              "tests": "test/development-editor.test.js",
+              "criterion": "八小节固定开头、编辑事件、可听前后版本及草稿无成绩导入。"
+            }
+          ],
+          "limit": "有可审计草稿修订，但教师指导、独奏或室内乐成品及研讨均未被替代。"
+        },
+        {
+          "id": "private-study-1",
+          "action": "带原创独奏或室内乐总谱及问题参加个人指导与每周讨论，记录修订。",
+          "status": "external",
+          "evidence": [],
+          "limit": "必须教师和同侪，非自动验收。"
+        }
+      ]
+    },
+    {
+      "id": "CM-497",
+      "code": "CM-497",
+      "title": "Directed Study in Composition 2",
+      "credits": 1,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 1
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "courseHref": "https://college.berklee.edu/courses/cm-497",
+      "scopeNote": "延续私人指导，扩大声乐／合奏的织体、体量和风格多样性。",
+      "targets": [
+        {
+          "id": "voice-ensemble-revision",
+          "action": "将不同织体与声部安排落实到可辨识的 A/B 小节和不变素材。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "quartet-expression-room",
+              "model": "src/quartet-expression-room-model.js",
+              "tests": "test/quartet-expression-room.test.js",
+              "criterion": "不同谱面标记改变实际合成发音；输出仍限本题四重奏。"
+            }
+          ],
+          "limit": "短弦乐模拟可测发音及乐谱，不是更长声乐与合奏作曲作品。"
+        },
+        {
+          "id": "private-study-2",
+          "action": "为人声或更大合奏发展并试读一首原作，跟老师审阅整体与不同织体。",
+          "status": "external",
+          "evidence": [],
+          "limit": "真实阅读、体量及审美交流由师生承担。"
+        }
+      ]
+    },
+    {
+      "id": "CM-498",
+      "code": "CM-498",
+      "title": "Directed Study in Composition 3",
+      "credits": 2,
+      "term": "第 7 学期",
+      "termPlan": [
+        {
+          "semester": 7,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "courseHref": "https://college.berklee.edu/courses/cm-498",
+      "scopeNote": "官网实际课程为管弦乐或大合奏作品的个人指导与研讨，不是虚拟试音工具。",
+      "targets": [
+        {
+          "id": "large-form-revision",
+          "action": "保留长段落的主题识别，实际并排试听两个不同配器或织体版本。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "large-form-rehearsal",
+              "model": "src/large-form-rehearsal-model.js",
+              "tests": "test/large-form-rehearsal.test.js",
+              "criterion": "整体 16 小节和复现段落不变，调整担当、密度、陪衬并逐项听辨。"
+            }
+          ],
+          "limit": "只实现两组十六小节与局部调整，不是大合奏作曲作品和研讨。"
+        },
+        {
+          "id": "directed-large-ensemble",
+          "action": "和教师、演奏者反复排练及修订一首管弦／大合奏原创作品。",
+          "status": "external",
+          "evidence": [],
+          "limit": "需要真实合奏、导师审阅和成品交接。"
+        }
+      ]
+    },
+    {
+      "id": "CM-490",
+      "code": "CM-490",
+      "title": "Advanced Projects in Composition",
+      "credits": 2,
+      "term": "第 8 学期",
+      "termPlan": [
+        {
+          "semester": 8,
+          "credits": 2
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "courseHref": "https://college.berklee.edu/courses/cm-490",
+      "scopeNote": "最后阶段个性化作曲项目的导师指导，可涉及不同声乐与器乐编制及电子。",
+      "targets": [
+        {
+          "id": "project-handoff-asset",
+          "action": "把原创短作草稿整理成可查时间轴、可交接文件与证据范围。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "screen-motif-atelier",
+              "model": "src/screen-motif-handoff.js",
+              "tests": "test/screen-motif-handoff.test.js",
+              "criterion": "两场原创线索可导 MIDI 与提示清单。草稿导出没有审核成绩或听过的凭据。"
+            }
+          ],
+          "limit": "银幕试点示范可复核的 MIDI 与时间清单，只是局部交付技能；不等于音乐会毕业项目或电子作品。"
+        },
+        {
+          "id": "advanced-mentorship",
+          "action": "提出个人创作项目、接受导师反馈并完成作品、排练／录音或呈现。",
+          "status": "external",
+          "evidence": [],
+          "limit": "需要独立创作、专业实践和审美验收。"
+        }
+      ]
+    },
+    {
+      "id": "MAJOR-ELECTIVES",
+      "code": "MAJOR-ELECTIVES",
+      "title": "Major Electives",
+      "credits": 8,
+      "term": "第 5 学期（2 学分）；第 7 学期（2 学分）；第 8 学期（4 学分）",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 2
+        },
+        {
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "semester": 8,
+          "credits": 4
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "scopeNote": "一个 8 学分选修组，不替玩家选课；5/7/8 学期数字只是官方建议列。",
+      "targets": [
+        {
+          "id": "elective-selection",
+          "action": "与校方确认未重复计入专业的合资格选修，以及重复修读是否适用。",
+          "status": "external",
+          "evidence": [],
+          "limit": "课位选择与学分由学校处理；游戏中的题材不能替代任何选修。"
+        }
+      ],
+      "group": {
+        "kind": "elective-pool",
+        "allowedPrefixes": [
+          "CM",
+          "CP",
+          "COND",
+          "MLAN",
+          "MHIS"
+        ],
+        "namedAlternatives": [
+          "CW-247",
+          "CW-257",
+          "ENCL-406",
+          "ENCL-407",
+          "ILPN-210",
+          "IN-495",
+          "PSVC-343",
+          "SW-345"
+        ],
+        "repeatCreditNotes": "CM-398 可作为选修再修一次；ENCL-406、ENCL-407 可再次用于选修。遵守 2026F 网格原注，不宣称任何选课已完成。"
+      }
+    },
+    {
+      "id": "COMPOSITION-PORTFOLIO",
+      "code": "COMPOSITION-PORTFOLIO",
+      "title": "Composition Portfolio",
+      "credits": 0,
+      "term": "第 8 学期（非学分，必须满意完成）",
+      "termPlan": [
+        {
+          "semester": 8,
+          "credits": 0
+        }
+      ],
+      "block": "major",
+      "gallery": "portfolio",
+      "scopeNote": "网格明确要求满意完成；项目作品集范围及具体提交方式以作曲系为准，不把非学分事项误删。",
+      "targets": [
+        {
+          "id": "score-package",
+          "action": "用可复核谱面与修订对照构成提交材料的一小部分。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "quartet-expression-room",
+              "model": "src/quartet-expression-room-model.js",
+              "tests": "test/quartet-expression-room.test.js",
+              "criterion": "有限弦乐分谱导出可验证；不存在作品集评级。"
+            }
+          ],
+          "limit": "MusicXML 与草稿文件仅是可交付的文件证据，不是独奏、室内乐、声乐与交响原作的完整作品集。"
+        },
+        {
+          "id": "portfolio-review",
+          "action": "汇集多类原创总谱、试排或录音材料，取得系方作品集评审。",
+          "status": "external",
+          "evidence": [],
+          "limit": "独立风格、体裁广度和学校批准由人判断。"
+        }
+      ],
+      "group": {
+        "kind": "required-noncredit",
+        "note": "周期指示第八学期，无学分，仍须满意完成。"
+      }
+    },
+    {
+      "id": "ET-231",
+      "code": "ET-231",
+      "title": "Solfege 1",
+      "credits": 2,
+      "term": "第 3 学期",
+      "termPlan": [
+        {
+          "semester": 3,
+          "credits": 2
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/et-231",
+      "scopeNote": "专业特定共修；官网移动 do、大小调、以高低音谱号练视唱并涉及声部与听写。",
+      "targets": [
+        {
+          "id": "phrase-voice",
+          "action": "对陌生短谱用本地输入观察音高、两端起止、稳定发声与实测休止。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "sightsinging-phrase-studio",
+              "model": "src/sightsinging-phrase-model.js",
+              "tests": "test/sightsinging-phrase-model.test.js",
+              "criterion": "连续窗口、正确八度、实际静音、起止和丢帧分别核对。"
+            }
+          ],
+          "limit": "仅两段原创及软件周期性；不判断唱名体系、现场声音身份或全调视唱能力。"
+        },
+        {
+          "id": "movable-do-range",
+          "action": "在多个调的完整活动中随调转唱唱名，并完成真实分声部练习。",
+          "status": "next",
+          "evidence": [],
+          "limit": "没有移动 do 全调的独立考核。"
+        }
+      ]
+    },
+    {
+      "id": "ET-232",
+      "code": "ET-232",
+      "title": "Solfege 2",
+      "credits": 2,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 2
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/et-232",
+      "scopeNote": "专业特定共修；增加所有大小调、C 谱号练习及更复杂的节奏图样。",
+      "targets": [
+        {
+          "id": "clef-sounding-reading",
+          "action": "从含 C 谱号的两段新听例分别写回实际音高与起止。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "clef-listening-passage",
+              "model": "src/clef-listening-passage-model.js",
+              "tests": "test/clef-listening-passage.test.js",
+              "criterion": "中／次中音等谱号中的同位置不同响音；错谱号虽有正确形状不能过。"
+            }
+          ],
+          "limit": "已有溯写与谱号判断，不等于 C 谱号开口视唱或所有大小调。"
+        },
+        {
+          "id": "contrasting-meter-voice",
+          "action": "以不同节拍／全调活动实际视唱陌生谱，记录可复核读谱与发声过程。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "sightsinging-phrase-studio",
+              "model": "src/sightsinging-phrase-model.js",
+              "tests": "test/sightsinging-phrase-model.test.js",
+              "criterion": "4/4 与 6/8 不同原创谱及改变休止、换音；不是全调课程。"
+            }
+          ],
+          "limit": "复拍短句仅提供局部软件证据；扩充节型、调性和多声部仍需。"
+        }
+      ]
+    },
+    {
+      "id": "COND-211-OR-COND-216",
+      "code": "COND-211-OR-COND-216",
+      "title": "Conducting 1 or Conducting 1 with Live Keyboard Ensemble",
+      "credits": 1,
+      "term": "第 4 学期",
+      "termPlan": [
+        {
+          "semester": 4,
+          "credits": 1
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "orchestration",
+      "courseHref": "https://college.berklee.edu/courses/cond-211",
+      "courseSources": [
+        {
+          "code": "COND-211",
+          "href": "https://college.berklee.edu/courses/cond-211"
+        },
+        {
+          "code": "COND-216",
+          "href": "https://college.berklee.edu/courses/cond-216"
+        }
+      ],
+      "scopeNote": "一个任选其一的学分槽位；216 有真实键盘合奏，未当作 211 再计一次。",
+      "targets": [
+        {
+          "id": "basic-beat-path",
+          "action": "沿 4/4 路径写连续落点和入场，遇新起始拍仍保持顺序与释放。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "conducting-lab",
+              "model": "src/conducting-lab-model.js",
+              "tests": "test/conducting-lab.test.js",
+              "criterion": "准备和连续轨迹、跳跃、节时、顺序及释放独立验证。"
+            }
+          ],
+          "limit": "指针或键盘输入证据，不是体态与真实击拍手势评分。"
+        },
+        {
+          "id": "live-keyboards-1",
+          "action": "在排练中指挥真人键盘合奏并针对听到的回应修订。",
+          "status": "external",
+          "evidence": [],
+          "limit": "真合奏、领导、音色及互动不是虚拟手势的结果。"
+        }
+      ],
+      "group": {
+        "kind": "choose-one",
+        "options": [
+          "COND-211",
+          "COND-216"
+        ]
+      }
+    },
+    {
+      "id": "COND-212-OR-COND-217",
+      "code": "COND-212-OR-COND-217",
+      "title": "Conducting 2 or Conducting 2 with Live Keyboard Ensemble",
+      "credits": 1,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 1
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "orchestration",
+      "courseHref": "https://college.berklee.edu/courses/cond-212",
+      "courseSources": [
+        {
+          "code": "COND-212",
+          "href": "https://college.berklee.edu/courses/cond-212"
+        },
+        {
+          "code": "COND-217",
+          "href": "https://college.berklee.edu/courses/cond-217"
+        }
+      ],
+      "scopeNote": "任选一门；官网涵盖独奏协奏、声乐、频繁换拍，217 另有真实键盘与影片提示。",
+      "targets": [
+        {
+          "id": "new-additive-meter",
+          "action": "在改变分组和拍速的听觉任务给出正确 7/8 落点，再独立进盲测。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "concert-hall",
+              "model": "src/concert-hall-model.js",
+              "tests": "test/concert-hall-conducting-visual.test.js",
+              "criterion": "3:2 和 7/8 分离；7/8 盲测用中性视觉，不从灯记分。"
+            }
+          ],
+          "limit": "固定加法拍号候选不等于长篇频繁换拍、协奏或真实乐团指挥。"
+        },
+        {
+          "id": "first-entrant",
+          "action": "在换拍和同时事件里找对入场乐器与首次真实发音，不能重算跨线延音。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "entrance-gallery",
+              "model": "src/entrance-gallery-model.js",
+              "tests": "test/entrance-gallery.test.js",
+              "criterion": "错乐器、连线、后续进入、真实休止与相对时间分开。"
+            }
+          ],
+          "limit": "仅原创合奏谱读入场；没有和真人独奏者协调速度与呼吸。"
+        },
+        {
+          "id": "live-conducting-2",
+          "action": "伴随真人独奏、声乐和现场合奏指挥，处理更长变拍或画面项目。",
+          "status": "external",
+          "evidence": [],
+          "limit": "必须真人排演、校方选择具体选项和现场教学反馈。"
+        }
+      ],
+      "group": {
+        "kind": "choose-one",
+        "options": [
+          "COND-212",
+          "COND-217"
+        ]
+      }
+    },
+    {
+      "id": "LMSC-LEVEL-200-PLUS",
+      "code": "LMSC-LEVEL-200-PLUS",
+      "title": "Mathematics/Natural Sciences (level 200 or higher)",
+      "credits": 3,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 3
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "portfolio",
+      "scopeNote": "专业特定文理槽位，不选择具体 LMSC 课。",
+      "targets": [
+        {
+          "id": "approved-math-natural-science",
+          "action": "选择并完成校方认可的 LMSC 200 级或以上课程。",
+          "status": "external",
+          "evidence": [],
+          "limit": "驻波等游戏科学短任务不冒称校方数学/自然科学课或学分。"
+        }
+      ],
+      "group": {
+        "kind": "level-pool",
+        "prefix": "LMSC",
+        "minimumLevel": 200
+      }
+    },
+    {
+      "id": "LSOC-OR-ASOC",
+      "code": "LSOC-OR-ASOC",
+      "title": "Social Science",
+      "credits": 3,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 3
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "portfolio",
+      "scopeNote": "LSOC 或 ASOC 类别共一个专业特定社会科学槽位。",
+      "targets": [
+        {
+          "id": "approved-social-science",
+          "action": "选择认可的社会科学课程并提交实际学科要求的作业。",
+          "status": "external",
+          "evidence": [],
+          "limit": "没有课程匹配、作业互认或文理学分。"
+        }
+      ],
+      "group": {
+        "kind": "choose-category",
+        "options": [
+          "LSOC",
+          "ASOC"
+        ]
+      }
+    },
+    {
+      "id": "MHIS-251",
+      "code": "MHIS-251",
+      "title": "General Music History 1",
+      "credits": 2,
+      "term": "第 5 学期",
+      "termPlan": [
+        {
+          "semester": 5,
+          "credits": 2
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/mhis-251",
+      "scopeNote": "专业特定共修；课程覆盖约公元 600 年至巴洛克末的西洋音乐。",
+      "targets": [
+        {
+          "id": "baroque-source-difference",
+          "action": "对照巴洛克同一作品的谱本，定位印本插入或简写并说明史料证据范围。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "version-scanner",
+              "model": "src/version-scanner-model.js",
+              "tests": "test/version-scanner.test.js",
+              "criterion": "手稿／印本来源、巴关联、插入与简写、演出释义分开判定。"
+            }
+          ],
+          "limit": "单一来源考证活动，不是 600 年至巴洛克体裁、社会史和作品的广度。"
+        },
+        {
+          "id": "historical-survey-1",
+          "action": "基于不同时期的具名谱例、唱本与历史资料做跨期比较。",
+          "status": "next",
+          "evidence": [],
+          "limit": "尚不能用一组版本材料覆盖跨时代曲目、历史和政策语境。"
+        }
+      ]
+    },
+    {
+      "id": "MHIS-252",
+      "code": "MHIS-252",
+      "title": "General Music History 2",
+      "credits": 2,
+      "term": "第 6 学期",
+      "termPlan": [
+        {
+          "semester": 6,
+          "credits": 2
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "structure",
+      "courseHref": "https://college.berklee.edu/courses/mhis-252",
+      "scopeNote": "专业特定共修：古典时期以来的西洋与非西洋音乐通史。",
+      "targets": [
+        {
+          "id": "documentary-vs-performance",
+          "action": "区分作曲文献、后来解释和后来录音，用同一段落的史料限定结论。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "tempo-witness-archive",
+              "model": "src/tempo-witness-archive-model.js",
+              "tests": "test/tempo-witness-archive.test.js",
+              "criterion": "重建确切拍单位/值并分别听对照和一段后世真实录音；错误来源与正确时钟分开。"
+            }
+          ],
+          "limit": "贝多芬一例不是通史，也不以一段现代录音证明历史唯一意图。"
+        },
+        {
+          "id": "cross-cultural-historical-reading",
+          "action": "对两种并不等同的音乐传统分别核定听证的录制/乐谱来源，连接精确的历史解释。",
+          "status": "partial",
+          "evidence": [
+            {
+              "roomId": "japanese-score-listening-desk",
+              "model": "src/japanese-score-listening-desk-model.js",
+              "tests": "test/japanese-score-listening-desk.test.js",
+              "criterion": "分开官方谱本／录音条目和本地合成的声部，错误来源可听效果一样仍失败。"
+            }
+          ],
+          "limit": "现有和乐题可测文献归属；页面展示的原创合成音不是真实类型的听证。"
+        }
+      ]
+    },
+    {
+      "id": "LIBERAL-ARTS-AFRICANA-ELECTIVES",
+      "code": "LIBERAL-ARTS-AFRICANA-ELECTIVES",
+      "title": "Liberal Arts and Sciences / Africana Studies Electives",
+      "credits": 6,
+      "term": "第 7 学期（3 学分）；第 8 学期（3 学分）",
+      "termPlan": [
+        {
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "semester": 8,
+          "credits": 3
+        }
+      ],
+      "block": "major-specific-core",
+      "gallery": "portfolio",
+      "scopeNote": "同一文理／非裔研究选修组；网格列合资格学科类别，两个三学分栏不指定课程。",
+      "targets": [
+        {
+          "id": "approved-libarts-africana",
+          "action": "由学校确认两门各三学分的合资格文理／非裔研究选修。",
+          "status": "external",
+          "evidence": [],
+          "limit": "不替玩家选课；音乐项目不提供文理／非裔研究学分。"
+        }
+      ],
+      "group": {
+        "kind": "elective-pool",
+        "courseCreditUnit": 3,
+        "allowedPrefixes": [
+          "AFST",
+          "AHIS",
+          "AHUM",
+          "ASOC",
+          "AMAS",
+          "LENG",
+          "LMSC",
+          "LHIS",
+          "LSOC",
+          "LVIS",
+          "LMAS",
+          "LFRN",
+          "LJPN",
+          "LHUM",
+          "LPHL",
+          "LSPN"
+        ]
+      }
+    }
+  ]
+}

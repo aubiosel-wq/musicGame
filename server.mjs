@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FIELD_STUDY_FILES } from './src/field-studies.js';
+import { CAMPUS_REFERENCE_FILES } from './src/campus-reference-files.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const portFlag = process.argv.indexOf('--port');
@@ -38,7 +39,7 @@ createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
-    const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES,
+    const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES, ...CAMPUS_REFERENCE_FILES,
       'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav',
       'assets/tempo-witness-papalin-presto.mp3', 'assets/aria-prosody-oneill-reference.mp3'].includes(file) || goldbergMedia.has(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);

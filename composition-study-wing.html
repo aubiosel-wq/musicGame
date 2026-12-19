@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24353b">
+<title>作曲研习翼 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/composition-study-wing.css">
+<script type="module" src="./src/composition-study-wing-game.js"></script>
+</head>
+<body>
+<a class="csw-skip" href="#csw-controls">跳到研习条目</a>
+<header class="csw-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#composition-study-wing">学院图谱</a></header>
+<main>
+<header class="csw-intro">
+  <p class="csw-kicker">学院导览 / 作曲证据地图</p>
+  <h1>作曲研习翼</h1>
+  <p>从结构、音色或写作进入作曲研习清单。这里区分已经有软件练习证据的内容、只覆盖一部分的内容，以及仍需要作品或导师处理的内容。</p>
+  <p class="csw-boundary">这是研习导览，不是新关卡、入学要求、学分证明或作曲专业完成认定。</p>
+</header>
+<div class="csw-workspace">
+  <section class="csw-panel csw-stage" aria-labelledby="csw-stage-title">
+    <div class="csw-heading"><div><p class="csw-kicker">01 / 望向三个方向</p><h2 id="csw-stage-title">作曲研习三廊</h2></div><span class="csw-badge csw-gallery-badge">只预览证据</span></div>
+    <p id="csw-stage-key">从左到右是结构与对位、音色与配器、写作与作品集。选择一扇门只切换旁边的清单，不自动打开房间或网页。</p>
+    <canvas id="csw-canvas" tabindex="0" aria-label="作曲研习翼的三座可选展廊" aria-describedby="csw-stage-key csw-stage-keys"></canvas>
+    <p id="csw-fallback" hidden>未使用画布。使用下方展廊菜单可以选择同样的三个方向，查看相同的文字证据。</p>
+    <p id="csw-stage-keys" class="csw-note">聚焦展廊时，左右键选廊，Home／End 到最左或最右。</p>
+    <p class="csw-return"><a id="csw-return-controls" href="#csw-controls">回到展廊及条目 ↓</a></p>
+  </section>
+  <section class="csw-panel" id="csw-controls" tabindex="-1" aria-labelledby="csw-controls-title">
+    <p class="csw-kicker">02 / 查阅当前展廊</p>
+    <h2 id="csw-controls-title">研习清单</h2>
+    <label class="csw-control">查看哪个展廊<select id="csw-gallery" aria-label="查看哪个展廊"><option value="structure">结构与对位</option><option value="orchestration">音色与配器</option><option value="portfolio">写作与作品集</option></select></label>
+    <p id="csw-selection">当前展廊：结构与对位。</p>
+    <p id="csw-summary">选择展廊以查看当前来源和研习证据。</p>
+    <p id="csw-status" role="status"></p>
+    <ul id="csw-evidence-list" aria-label="当前展廊的研习证据"></ul>
+    <div id="csw-source" aria-label="当前展廊可核对的官方来源"></div>
+  </section>
+</div>
+<section class="csw-panel csw-legend" id="csw-legend" aria-labelledby="csw-legend-title">
+  <p class="csw-kicker">03 / 如何读这份地图</p>
+  <h2 id="csw-legend-title">证据标记的意思</h2>
+  <dl class="csw-legend-items">
+    <div><dt>软件练习</dt><dd>有范围明确的可操作练习；证明的是该练习的机制，不是整个课程或学生能力。</dd></div>
+    <div><dt>部分覆盖</dt><dd>已有相关内容，但缺少整段创作、排练、迁移或其他环节。</dd></div>
+    <div><dt>后续建设</dt><dd>目前没有可作为这一项证据的练习，不把它记成已覆盖。</dd></div>
+    <div><dt>导师评阅</dt><dd>需要作品、反馈或实际合奏等人工判断，软件记录不能替代。</dd></div>
+  </dl>
+</section>
+<footer>展廊只整理本项目的练习与清晰标明的来源，不代表院校认可。 <a href="./learning-atlas.html#composition-study-wing">回学院图谱</a></footer>
+</main>
+</body>
+</html>
