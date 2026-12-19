@@ -18,6 +18,7 @@ export const SPECIALIST_PATHS=f([
   ['sightsinging-pitch-studio','根据给出的首音逐音唱谱，只在主动开启的本地采样中核对音高与八度。','视唱 唱名 练耳 单声部 首音 音高 八度 麦克风'],
   ['phrase-gallery','顺着原创谱处理三句进出，给其他声部留下空间。','声乐 乐句 唱词 句末 力度'],
   ['italian-stop-diction-studio','在固定歌谱上安排 /t/ 与 /tt/ 的闭塞时长；本题长、短各一次释放，下一元音仍落在写定拍点。','意大利语 声乐 咬字 辅音 闭塞 双辅音 起音 元音 Italian diction gemination'],
+  ['italian-phrase-link-studio','在选定的连读惯例下，比较 a tavola 与 la tavola 的词间闭塞，保持下一元音准时落拍。','意大利语 声乐 咬字 词间 跨词 双辅音 连读 Italian syntactic gemination'],
   ['german-lied-underlay','对准谱面起音标记词的音节，在同一轨上分开判断词重音和谱音长短。','德语 艺术歌曲 词谱 唱词 重音 音节 对谱 Lied underlay'],
   ['german-lyric-bridge','在两个词版本里标对元音，保持跨小节连音并给辅音安排交接。','德语 声乐 艺术歌曲 元音 连音 国际音标 IPA Lied'],
   ['lyric-prosody-stage','不改变原旋律，比较不同音节边界和词义重心。','唱词 重音 延展 语意 重读 melisma'],

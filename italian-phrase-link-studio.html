@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243b43">
+<title>意大利语跨词连读台 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/italian-phrase-link-studio.css"><script type="module" src="./src/italian-phrase-link-studio-game.js"></script>
+</head><body>
+<a class="ipl-skip" href="#ipl-controls">跳到词牌和接缝写入</a>
+<header class="ipl-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#italian-phrase-link-studio">学院图谱</a></header>
+<main>
+<header class="ipl-hero"><p class="ipl-kicker">VOCAL WING / CONNECTED WORDS ON ONE CLOCK</p><h1>意大利语跨词连读台</h1>
+<p>保留接词的写法，换前面的词牌，排练跨词边界的短闭塞与长闭塞。这里用一种意大利中部／托斯卡纳连读约定；不假定所有地区、语速和歌者都一样。</p>
+<div class="ipl-actions" role="group" aria-label="练习短语"><button type="button" id="ipl-guide" aria-pressed="true">导练</button><button type="button" id="ipl-transfer" aria-pressed="false" disabled>独立换短语</button></div>
+</header>
+<section class="ipl-controls" id="ipl-controls" tabindex="-1" aria-label="选择词牌并安排实际接缝">
+<div class="ipl-inputs"><label>写入版本<select id="ipl-take"></select></label><label>上游词牌<select id="ipl-word"></select></label><label>前元音结束<select id="ipl-cut"></select></label><label>下一元音开始<select id="ipl-next"></select></label><label>释放次数<select id="ipl-release"></select></label></div>
+<div class="ipl-actions"><button type="button" id="ipl-commit" class="ipl-primary" disabled>写入词牌与接缝</button><button type="button" id="ipl-clear" disabled>清除此版</button><button type="button" id="ipl-reference">听固定谱钟</button><button type="button" id="ipl-play-a">听 A</button><button type="button" id="ipl-play-b">听 B</button><button type="button" id="ipl-stop" disabled>停止</button><label class="ipl-mute"><input type="checkbox" id="ipl-mute">静音</label></div>
+<p id="ipl-selection" role="status"></p>
+</section>
+<div class="ipl-grid">
+<section class="ipl-card ipl-stage" id="ipl-stage" aria-labelledby="ipl-stage-title">
+<p class="ipl-kicker">01 / MOVE A WORD ACROSS THE DESK</p><h2 id="ipl-stage-title">曲谱长桌 · 词牌接缝桥</h2>
+<p id="ipl-stage-key">在前桌选词牌，在接缝桥选择要落笔的时点或释放次数。点选只预览，按写入才改变草稿。试听时，谱钟仍走原来的轨道。</p>
+<div class="ipl-stage-options" aria-label="观察的时标"><label>时轨标记<select id="ipl-rail"><option value="cut">前元音结束</option><option value="next">下一元音开始</option></select></label><label>时段<select id="ipl-time-bank"></select></label></div>
+<canvas id="ipl-canvas" tabindex="0" aria-label="立体曲谱长桌，词牌、跨词接缝桥和时间轨" aria-describedby="ipl-stage-key ipl-stage-keys"></canvas>
+<p id="ipl-fallback" hidden>未使用画布；仍可用上方选择词牌和时点，在下方查看谱面、试听与核对。</p>
+<p id="ipl-stage-keys" class="ipl-small">舞台键盘：A / L 选 a / la，↑↓ 换标记，←→ 换时点，1 / 2 选释放次数，Enter 回到写入。</p>
+<p class="ipl-return"><a id="ipl-return-controls" href="#ipl-controls">↑ 返回词牌、时点和试听</a></p>
+<p id="ipl-audio" role="status" data-active="false" data-mode="">尚未播放。词牌是书面语境；声音只含合成节拍、元音标记与短释放脉冲。</p><p id="ipl-play-proof"></p>
+</section>
+<section class="ipl-card" aria-labelledby="ipl-score-title"><p class="ipl-kicker">02 / WORD CONTEXT AND THE FIXED BEAT</p><h2 id="ipl-score-title">短语语境与固定谱面</h2><p id="ipl-brief"></p>
+<ul id="ipl-contexts" aria-label="两种短语语境"></ul><ul id="ipl-source" aria-label="实际固定谱钟与元音音高"></ul><div id="ipl-trajectories" aria-label="两版实际编排的合成时序"></div></section>
+<section class="ipl-card" aria-labelledby="ipl-check-title"><p class="ipl-kicker">03 / CHECK CONTEXT SEPARATELY FROM SOUND</p><h2 id="ipl-check-title">核对词牌、闭塞和节拍</h2>
+<p>词牌与时钟要各自对齐。即使某两次试听时距相同，选错前面的词牌也不能替代正确的短语语境；这个合成练习的每版只安排一次释放。</p>
+<div class="ipl-actions"><button type="button" id="ipl-check" class="ipl-primary">核对 A 和 B</button><button type="button" id="ipl-reset">清空本题</button></div>
+<p id="ipl-result" role="status"></p><ul id="ipl-feedback"></ul></section>
+</div>
+<footer>不播放完整词音，不访问麦克风，不评判真实意大利语发音或演唱技巧。<a href="./italian-stop-diction-studio.html">上一站：词内双辅音排练</a></footer>
+</main></body></html>
