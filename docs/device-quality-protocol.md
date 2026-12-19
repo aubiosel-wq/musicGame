@@ -22,6 +22,28 @@ node qa/device-quality-capture.cjs --engine webkit --headed --mode operator-decl
 
 This declaration is not verified or inferred. Headed Playwright still uses automation, and a short browser viewport is not a phone. Linux headless Chromium/WebKit reports are software probes, not iOS Safari or real-device results. Use the same artifact and fixture hashes, browser build, dimensions/DPR, motion preference, trial count and runner conditions for comparisons. Do not compare headless and declared-physical runs as if only one variable changed.
 
+## Recent interactive rooms: opt-in measurements
+
+The default Atlas / Restoration / Tempo matrix stays unchanged. Use a narrower viewport and enough independent fresh browser contexts to describe a p95 in the three newer editing rooms:
+
+```sh
+npm run build
+node qa/device-quality-capture.cjs --rooms modern --engine chromium --viewport 320x568 --samples 20 --source-commit "$(git rev-parse HEAD)" --output recent-chromium.json
+node qa/device-quality-capture.cjs --rooms modern --engine webkit --viewport 320x568 --samples 20 --source-commit "$(git rev-parse HEAD)" --output recent-webkit.json
+```
+
+The `modern` preset selects `root-bass,fugue,cadence`. You can also provide a comma-separated subset using those IDs or the legacy IDs `atlas,restoration,tempo`. Keep candidate comparisons otherwise matched. The recent-room sample is not an all-Academy benchmark and does not submit an answer, award a grade, save learner data, or measure audio latency.
+
+Use the full `--source-commit` or `--source-tree` ID when available. Before running against an unpublished stage, stage the exact files and pass `--source-tree "$(git write-tree)"` after rebuilding from those public files. If both pins are supplied, they must agree. This validates matching public captured paths and Git blob bytes (not all files in the Git tree, the working copy, or physical-device identity). The sorted captured build fingerprint is reported separately; changing the build, even if the operator supplied the same Git label, must not be called a match.
+
+Independently check the modern 320×568 software receipt against the Git tree and build, without opening the browser:
+
+```sh
+node qa/recent-rooms-quality-check.cjs --report recent-chromium.json --tree "$(git rev-parse 'HEAD^{tree}')" --samples 20 --engine chromium
+```
+
+Touch and keyboard reachability are a separate functional check: `node qa/short-viewport-writing-canvas.cjs` exercises the short-screen canvas, its return-to-controls focus target, and one explicit write in M207/M208. It also covers the native fallback and tall sticky layout. A trusted synthetic touch is still not a physical touch test.
+
 ## What each route measures
 
 | Route | First meaningful DOM state | First interactive DOM state | Automated trusted action and end of turn |
@@ -29,6 +51,9 @@ This declaration is not verified or inferred. Headed Playwright still uses autom
 | Learning Atlas | Chosen room has a name and the map renderer or fallback is initialized | Native Next Portal can be used and the Enter link points to a room | Activate Next Portal with Enter; wait for the Enter link's target to change |
 | Restoration Bench | Source verification has completed and the before waveform exists | Native Process control is enabled | Click Process with default settings; wait for the after waveform element, without reading grades, scores, or PCM |
 | Tempo Trajectory | Scenario label and renderer/fallback exist | Native Start control is enabled | Click Start; wait for the entry control to arm, without entering a tap or completing a scored exercise |
+| Root/Bass Transcription | Source room and scene/draft surface initialize | Native draft editing controls are responsive | Prepare one ordinary draft choice outside the interval; activate native Write with Enter; wait for the specific changed draft witness |
+| Fugue Answer Atelier | Room and scene/draft surface initialize | Native draft editing controls are responsive | Prepare one candidate pitch; time native Write with Enter until that draft note is present, not until an answer passes |
+| Cadence Workshop | Room and public timeline/draft surface initialize | Native marker controls are populated | Prepare one candidate time; time native Write with Enter until its separate marker is present, without opening notation or playing audio |
 
 The Atlas uses native keyboard activation on purpose: short-screen pointer auto-scroll can be unstable in headless engines. This measurement is not a test of touch reachability. Entry measurements are relative to the document's performance origin; they are explicit DOM milestones, not pixel accuracy, readiness of every feature, or first audio heard. Browser FCP is reported when available, otherwise null. The browser delivers these Playwright activations as trusted click events; it does not measure human reaction, microphone-to-output, Bluetooth, or real input hardware latency. The dispatch-to-ready interval starts inside a capture listener, not at an OS input queue or Playwright command. Compatible DOM event-to-ready/queue measures are reported separately when the browser provides a usable relative event timestamp.
 

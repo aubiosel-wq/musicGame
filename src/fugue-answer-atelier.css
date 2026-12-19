@@ -86,3 +86,16 @@ footer{padding:.75rem 0 0;font-size:.83rem}
 }
 
 @media(max-width:520px){.faa-transport select{flex-grow:1.52}.faa-transport button{flex-grow:.76}}
+
+/* Compact heights: the projected board, not a tall overlay, owns the viewport. */
+.faa-return-line{display:none}
+#faa-controls{scroll-margin-top:.45rem}
+.faa-return-line a{display:inline-flex;align-items:center;min-height:44px;padding:.15rem .6rem;background:#483751;border:1px solid var(--edge);border-radius:.44rem;font-weight:675}
+@media(max-width:720px) and (max-height:640px){
+  :root{--faa-gap:.66rem}
+  .faa-dock{position:static}
+  #faa-canvas{height:clamp(522px,calc(100vh - 27px),570px);height:clamp(522px,calc(100svh - 27px),570px)}
+}
+@media(max-height:485px),(max-width:720px) and (max-height:640px){
+  .faa-return-line{display:block;margin:.45rem 0}
+}

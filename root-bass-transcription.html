@@ -23,7 +23,7 @@
       <button id="rbt-guide" type="button" aria-pressed="true">两版导练</button><button id="rbt-transfer" type="button" aria-pressed="false" disabled>换调独立例</button>
     </div>
   </header>
-  <div class="rbt-dock" role="group" aria-label="独立标针、关系与试听">
+  <div class="rbt-dock" id="rbt-controls" tabindex="-1" role="group" aria-label="独立标针、关系与试听">
     <div class="rbt-operands">
       <label>操作<select id="rbt-tool" autocomplete="off"><option value="pins">写标针</option><option value="relations">写对照关系</option></select></label>
       <label>对象<select id="rbt-role" autocomplete="off"><option value="bass">实音低音</option><option value="root">根音音级</option></select></label>
@@ -50,6 +50,7 @@
       <p id="rbt-stage-key" class="rbt-small">四块基座标出两组真实时段，不展示原声音高。实音低针在标尺上保留八度；根音环只有十二个位置，同名根音的两个八度落在同一格。</p>
       <canvas id="rbt-canvas" tabindex="0" aria-label="四个和弦的独立低音与根音标针。原声音高不显示。舞台选择是预选，上方写入才修改谱面。" aria-describedby="rbt-stage-key rbt-keys"></canvas>
       <p id="rbt-fallback" hidden>立体台不可用。上方原生控件仍可完成两类标针、两组关系、试听和检查。</p>
+      <p class="rbt-return-line"><a id="rbt-return-controls" href="#rbt-controls">↑ 回到写入与试听</a></p>
       <p id="rbt-keys" class="rbt-small">舞台键盘：1 选对象，2 选时位或比较组，3 选音高或关系。左右键预览，Page Up／Down 翻窗，回车只选择，上方「写入」才提交。</p>
       <div class="rbt-actions"><label class="rbt-mute"><input type="checkbox" id="rbt-muted">静音</label><button type="button" id="rbt-reset">清空本版草稿</button></div>
       <p id="rbt-audio" role="status" class="rbt-status">主动选择试听前没有声音。</p>

@@ -34,13 +34,14 @@
 .fk-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .fk-slots>fieldset,.fk-keys>fieldset{min-width:0;border:1px solid #78909c;border-radius:6px;padding:3px 4px 5px;margin:0}
 .fk-slots legend,.fk-keys legend{font-size:.76rem;color:#f3d5ae;padding:0 4px}
-.fk-slots fieldset>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-.fk-slots button{width:100%;min-width:0;min-height:50px;padding:2px 1px;font-size:.74rem;display:grid;align-content:center}
+/* Limit grid density to the available fieldset width, not the viewport's guess. */
+.fk-slots fieldset>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(44px,calc((100% - 6px) / 3)),1fr));gap:3px}
+.fk-slots button{width:100%;min-width:44px;min-height:50px;padding:2px 1px;font-size:.74rem;display:grid;align-content:center}
 .fk-slots button span:nth-child(2){font:760 .73rem/1.3 var(--mono,monospace)}.fk-slots button[data-sounding="1"]{outline:2px solid #acf0d8;outline-offset:-3px}
 .fk-keyhead label{color:var(--soft);font-size:.81rem;margin-inline-start:auto}
 .fk-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.fk-keys fieldset>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
-.fk-keys button{width:100%;min-width:0;padding:2px 1px;min-height:46px;background:#e9e0cf;color:#283843;border-color:#b4b7ad}
+.fk-keys fieldset>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(44px,calc((100% - 15px) / 6)),1fr));gap:3px}
+.fk-keys button{width:100%;min-width:44px;padding:2px 1px;min-height:46px;background:#e9e0cf;color:#283843;border-color:#b4b7ad}
 .fk-keys button[data-dark="1"]{background:#232c3a;color:#f5eddc;border-color:#97a3b2}
 .fk-keys button[data-last="1"]{background:#b7e5d4;color:#223944;border-color:#d6fff0}
 .fk-keys button[data-hint="1"]{outline:2px dashed #b07834;outline-offset:-4px;background:#f8d6a2;color:#2a3542}
@@ -52,6 +53,6 @@
 @media(max-width:790px){#fk-melody,.fk-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.fk-keys{grid-template-columns:1fr}}
 @media(max-width:520px){#fk-canvas{aspect-ratio:1.61}}
-@media(max-width:360px){.fk-slots{grid-template-columns:1fr}.fk-keys fieldset>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){.fk-slots{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fk-page *,.fk-page *::before,.fk-page *::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
 @media(forced-colors:active){.fk-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}

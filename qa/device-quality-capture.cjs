@@ -1,19 +1,32 @@
 // Local, nonpersistent release instrumentation. See docs/device-quality-protocol.md.
 const { createHash } = require('node:crypto');
+const { execFile } = require('node:child_process');
+const { promisify } = require('node:util');
 const { lstat, readdir, readFile, writeFile } = require('node:fs/promises');
 const { createServer } = require('node:http');
 const { once } = require('node:events');
 const { resolve, extname } = require('node:path');
 const { arch, platform, release } = require('node:os');
 
-const cases = [
+const coreCases = [
   { id: 'atlas', path: '/learning-atlas.html', button: '#atlas-next', input: 'Enter on native button', action: 'next portal' },
   { id: 'restoration', path: '/restoration-bench.html', button: '#rb-run', action: 'process default settings, wait for after waveform' },
   { id: 'tempo', path: '/tempo-trajectory.html', button: '#tempo-start', action: 'start accompaniment, wait for entry button to arm' },
 ];
 const EARLY_FIELD = { id:'early-field', path:'/early-field.html', button:'[data-play=mix]', link:'.ef-top a',
   game:'/src/early-field-game.js', kind:'buffer', frameWindowMs:22000 };
-const TEMPO_LIFECYCLE = { path:cases[2].path, button:cases[2].button, link:'.tempo-bar a', game:'/src/tempo-trajectory-game.js', kind:'oscillator' };
+const TEMPO_LIFECYCLE = { path:coreCases[2].path, button:coreCases[2].button, link:'.tempo-bar a', game:'/src/tempo-trajectory-game.js', kind:'oscillator' };
+const recentCases = [
+  { id: 'root-bass', path: '/root-bass-transcription.html', prefix: 'rbt', prepare: '#rbt-pitch',
+    receipt: '#rbt-rows [data-slot="0"][data-bass]', action: 'commit the first draft bass pin; observe its draft row' },
+  { id: 'fugue', path: '/fugue-answer-atelier.html', prefix: 'faa', prepare: '#faa-pitch',
+    receipt: '#faa-rows [data-lane="answer"][data-slot="0"][data-midi]', action: 'commit the first draft answer note; observe its draft row' },
+  { id: 'cadence', path: '/cadence-workshop.html', prefix: 'cad', prepare: '#cad-tick',
+    receipt: '#cad-score [data-marker="promised"]', action: 'commit the first draft expected-arrival marker; observe its score marker' },
+].map((item) => ({ ...item, button: '#' + item.prefix + '-commit', input: 'Enter on native Commit' }));
+const byId = new Map([...coreCases,...recentCases].map((item) => [item.id,item]));
+const publicFlatPath = /^(?:[a-z][a-z0-9-]*\.html|styles\.css|src\/[a-z0-9-]+\.(?:js|css)|assets\/[a-z0-9-]+\.(?:svg|png|jpg|webp|woff2|wav))$/i;
+const fullObjectId = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.woff2': 'font/woff2', '.wav': 'audio/wav' };
@@ -24,7 +37,8 @@ function args(argv) {
   const values = { engine: 'chromium', mode: 'software-probe', dist: resolve(__dirname, '..', 'dist'),
     viewport: '390x844', dpr: '1', samples: '3', headed: false, raw: false, earlyField: false, reducedMotion: 'no-preference' };
   const switches = { engine: 'engine', mode: 'mode', dist: 'dist', viewport: 'viewport', dpr: 'dpr',
-    samples: 'samples', output: 'output', executable: 'executable', 'reduced-motion': 'reducedMotion' };
+    samples: 'samples', output: 'output', executable: 'executable', 'reduced-motion': 'reducedMotion',
+    rooms: 'rooms', 'source-commit': 'sourceCommit', 'source-tree': 'sourceTree' };
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i].replace(/^--/, '');
     if (!argv[i].startsWith('--')) throw Error('Unexpected argument');
@@ -43,10 +57,16 @@ function args(argv) {
       || !Number.isFinite(values.dpr) || values.dpr < 1 || values.dpr > 4
       || !Number.isInteger(values.samples) || values.samples < 1 || values.samples > 30
       || values.mode === 'operator-declared-physical' && !values.headed) throw Error('Capture settings out of range; physical declaration requires --headed');
-  return values;
+  const selected = values.rooms === 'modern' ? recentCases.map(({ id }) => id) :
+    values.rooms == null ? coreCases.map(({ id }) => id) : values.rooms.split(',');
+  if (!selected.length || new Set(selected).size !== selected.length || selected.some((id) => !byId.has(id)))
+    throw Error('Invalid room selection');
+  if ([values.sourceCommit,values.sourceTree].some((pin) => pin !== undefined && !fullObjectId.test(pin)))
+    throw Error('Use a full lowercase Git object ID');
+  return { ...values, selected: selected.map((id) => byId.get(id)) };
 }
 
-async function manifest(root, includeEarlyField) {
+async function manifest(root, config) {
   const files = new Map();
   const candidates = [];
   for (const area of ['', 'src/', 'assets/']) {
@@ -55,7 +75,7 @@ async function manifest(root, includeEarlyField) {
     for (const file of await readdir(dir, { withFileTypes: true })) {
       if (!file.isFile()) continue; // No directory recursion or symlinks into a private workspace.
       const path = area + file.name;
-      if (/^(?:[a-z][a-z0-9-]*\.html|styles\.css|src\/[a-z0-9-]+\.(?:js|css)|assets\/[a-z0-9-]+\.(?:svg|png|jpg|webp|woff2|wav))$/i.test(path)) candidates.push(path);
+      if (publicFlatPath.test(path)) candidates.push(path);
     }
   }
   const digest = createHash('sha256');
@@ -67,9 +87,41 @@ async function manifest(root, includeEarlyField) {
     bytes += data.length;
     files.set('/' + path, { data, type: MIME[extname(path).toLowerCase()] });
   }
-  for (const path of ['/index.html', ...cases.map((item) => item.path), ...(includeEarlyField?[EARLY_FIELD.path]:[])])
+  for (const path of ['/index.html', ...config.selected.map((item) => item.path), ...(config.earlyField?[EARLY_FIELD.path]:[])])
     if (!files.has(path)) throw Error('Selected release routes missing; run npm run build first');
   return { files, identity: { sha256: digest.digest('hex'), fileCount: files.size, bytes } };
+}
+
+// Pin only local Git objects; verify captured public bytes against them, not an
+// operator label nor the fixture's source file. No Git fetch or worktree writes.
+async function pinSource(config, files) {
+  if (!config.sourceCommit && !config.sourceTree) return null;
+  const cwd=resolve(__dirname,'..'), env={...Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith('GIT_'))),GIT_NO_LAZY_FETCH:'1',GIT_NO_REPLACE_OBJECTS:'1'};
+  const git=async(...argv)=>(await promisify(execFile)('git',argv,{cwd,env,timeout:12000,maxBuffer:2*1024*1024})).stdout;
+  const commit=config.sourceCommit??null, expected=config.sourceTree??null;
+  if (commit && (await git('rev-parse','--verify',commit+'^{commit}')).trim()!==commit)
+    throw Error('Source commit did not resolve exactly');
+  const tree=(await git('rev-parse','--verify',(commit??expected)+'^{tree}')).trim();
+  if (!fullObjectId.test(tree) || expected && tree!==expected)
+    throw Error('Source tree did not resolve exactly');
+  const objectFormat=tree.length===40?'sha1':'sha256', tracked=new Map();
+  for (const prefix of ['', 'src/', 'assets/']) {
+    const entries=await git('ls-tree','-z',prefix?tree+':'+prefix.slice(0,-1):tree);
+    for (const line of entries.split('\0').filter(Boolean)) {
+      const entry=/^([0-7]{6}) blob ([0-9a-f]+)\t([^/]+)$/.exec(line);
+      if (!entry) continue;
+      const [,mode,id,name]=entry, path=prefix+name;
+      if (!publicFlatPath.test(path)) continue;
+      if (!['100644','100755'].includes(mode) || id.length!==tree.length) throw Error('Not a regular tracked public file');
+      tracked.set('/'+path,id);
+    }
+  }
+  if (tracked.size!==files.size) throw Error('Pinned source file set differs from captured artifact');
+  for (const [path,{data}] of files) {
+    const blob=createHash(objectFormat).update('blob '+data.length+'\0').update(data).digest('hex');
+    if (tracked.get(path)!==blob) throw Error('Pinned source bytes differ from captured artifact');
+  }
+  return { status:'verified',commit,tree,objectFormat,artifactScope:'allowlisted-public-flat-files',publicFilesCompared:files.size };
 }
 
 async function serve(files) {
@@ -112,12 +164,21 @@ function stats(values, withRaw = false) {
 }
 
 // Only DOM state/relative clocks. Do not inspect storage, field values, grade attributes, media or credentials.
-function attachProbe({ id, button, windowMs }) {
+function attachProbe({ id, button, windowMs, prefix, prepare, receipt }) {
   const get = (selector) => document.querySelector(selector);
-  const renderer = () => id==='early-field'
-    ? (get('#ef-canvas')?.hidden ? 'native' : get('#ef-canvas')?.dataset.depth ?? null)
-    : get('canvas')?.dataset.renderer ?? get('canvas')?.dataset.atlasRenderer ?? null;
+  const renderer = () => {
+    if (prefix) {
+      const fallback=get('#'+prefix+'-fallback'), canvas=get('#'+prefix+'-canvas');
+      if (fallback && !fallback.hidden && fallback.getClientRects().length) return 'native';
+      // A room below the fold intentionally defers its first Canvas paint.
+      // Report the selected DOM surface; do not infer ready pixels from it.
+      return canvas && !canvas.hidden && canvas.getClientRects().length ? 'canvas' : null;
+    }
+    if (id==='early-field') return get('#ef-canvas')?.hidden ? 'native' : get('#ef-canvas')?.dataset.depth ?? null;
+    return get('canvas')?.dataset.renderer ?? get('canvas')?.dataset.atlasRenderer ?? null;
+  };
   const meaningful = () => {
+    if (prefix) return Boolean(get('#'+prefix+'-brief')?.textContent?.trim() && get('#'+prefix+'-score svg') && renderer());
     if (id === 'atlas') return Boolean(renderer() && get('#atlas-room')?.textContent);
     if (id === 'early-field') return Boolean(renderer()&&get('#ef-paths tr')&&get('#ef-room')?.textContent);
     if (id === 'restoration') return Boolean(renderer() && get('#rb-wave .rb-before'));
@@ -126,6 +187,7 @@ function attachProbe({ id, button, windowMs }) {
   const usable = () => {
     const control = get(button);
     if (!control || control.disabled) return false;
+    if (prefix) return Boolean(!get(prepare)?.disabled && get(prepare+' option:nth-child(2):not(:disabled)'));
     return id === 'atlas' ? Boolean(get('#atlas-enter')?.dataset.open) : true;
   };
   const entry = { meaningfulMs: null, interactiveMs: null };
@@ -137,7 +199,7 @@ function attachProbe({ id, button, windowMs }) {
     if (entry.interactiveMs !== null) entryObserver.disconnect();
   };
   const options = { subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['disabled', 'data-open', 'aria-disabled', 'data-renderer', 'data-atlas-renderer', 'data-depth', 'hidden', 'class'] };
+    attributeFilter: ['disabled', 'data-open', 'aria-disabled', 'data-renderer', 'data-atlas-renderer', 'data-depth', 'hidden', 'class', 'data-bass', 'data-midi', 'data-marker'] };
   const entryObserver = new MutationObserver(ready);
   entryObserver.observe(document, options);
   document.addEventListener('DOMContentLoaded', ready, { once: true });
@@ -152,8 +214,10 @@ function attachProbe({ id, button, windowMs }) {
         browserFirstContentfulPaintMs: performance.getEntriesByName('first-contentful-paint', 'paint')[0]?.startTime ?? null };
     },
     arm() {
+      if (receipt && get(receipt)) return false; // Timing may not use an already existing draft witness.
       const originalPortal = id === 'atlas' ? get('#atlas-enter')?.dataset.open : null;
       const changed = () => {
+        if (receipt) return Boolean(get(receipt));
         if (id === 'atlas') return Boolean(get('#atlas-enter')?.dataset.open && get('#atlas-enter').dataset.open !== originalPortal);
         if (id === 'restoration') return Boolean(get('#rb-wave .rb-after'));
         return get('#tempo-entrance')?.getAttribute('aria-disabled') === 'false';
@@ -194,6 +258,7 @@ function attachProbe({ id, button, windowMs }) {
         }, windowMs);
         setTimeout(() => obs.disconnect(), 6500);
       }, true);
+      return true;
     },
     turn: () => turn,
   };
@@ -278,9 +343,10 @@ const blankEntry = () => ({ meaningfulMs: null, interactiveMs: null, domContentL
 async function measure(browser, host, config, item, trial) {
   const seen = counters(), { context, page } = await open(browser, host, config, seen);
   const from = host.observations.length;
-  let last = from, failure = null, entry = blankEntry(), turn = null;
+  let last=from, turnFrom=from, failure=null, entry=blankEntry(), turn=null;
   try {
-    await page.addInitScript(attachProbe, { id: item.id, button: item.button, windowMs: FRAME_WINDOW });
+    const { id,button,prefix,prepare,receipt }=item;
+    await page.addInitScript(attachProbe,{ id,button,prefix,prepare,receipt,windowMs:FRAME_WINDOW });
     try { await page.goto(host.origin + item.path, { waitUntil: 'domcontentloaded', timeout: 10000 }); }
     catch { failure = 'entry-navigation-failed'; }
     if (!failure) {
@@ -290,9 +356,17 @@ async function measure(browser, host, config, item, trial) {
     try { entry = await page.evaluate(() => window.__qualityProbe?.entry()) ?? entry; }
     catch { /* no functional document */ }
     last = host.observations.length;
+    if (!failure && item.prepare) {
+      // Browser-driven initial selection on a fresh fixture draft; not timed and
+      // not read back into our report. Only the trusted Commit starts timing.
+      try { await page.locator(item.prepare).selectOption({ index:1 },{ timeout:6000 }); }
+      catch { failure='fixture-selection-unavailable'; }
+    }
+    turnFrom=host.observations.length;
     if (!failure) {
-      try { await page.evaluate(() => __qualityProbe.arm()); }
-      catch { failure = 'turn-instrumentation-unavailable'; }
+      try {
+        if (!await page.evaluate(() => __qualityProbe.arm())) failure='draft-receipt-preexisted';
+      } catch { failure = 'turn-instrumentation-unavailable'; }
       if (!failure) {
         try {
           const control = page.locator(item.button);
@@ -326,7 +400,8 @@ async function measure(browser, host, config, item, trial) {
         requestedFrameWindowMs: FRAME_WINDOW, observedWindowMs: round(turn?.frameWindowObservedMs),
         frameGaps: turn?.started ? stats(turn.gaps, config.raw) : null,
         missingReason: !turn?.started ? failure ?? 'not-observed' : !turn?.done ? 'frame-window-incomplete' : null,
-        resources: turn?.started ? resources(host.observations.slice(last)) : null,
+        receiptMissingReason: turn?.complete ? null : failure ?? 'turn-milestone-not-observed',
+        resources: turn?.started ? resources(host.observations.slice(turnFrom)) : null,
       }, ...seen,
     };
   } finally { await context.close(); }
@@ -478,7 +553,8 @@ async function lifecycle(browser, host, config, item=TEMPO_LIFECYCLE) {
 
 (async () => {
   const config = args(process.argv.slice(2));
-  const build = await manifest(config.dist,config.earlyField);
+  const build = await manifest(config.dist,config);
+  const source = await pinSource(config,build.files);
   const fixtureSha256 = createHash('sha256').update(await readFile(__filename)).digest('hex');
   const host = await serve(build.files);
   const report = {
@@ -487,9 +563,10 @@ async function lifecycle(browser, host, config, item=TEMPO_LIFECYCLE) {
     runner: { os: platform(), kernelRelease: release(), arch: arch() },
     environment: { origin: 'ephemeral-loopback', artifactPublicFlatPathsOnly: true, ephemeralContextPerTrial: true,
       browserHttpCacheDisabled: true, serviceWorkersBlocked: true, networkAllowed: 'fixture-origin-GET-only', reducedMotion: config.reducedMotion },
-    viewport: { ...config.viewport, deviceScaleFactor: config.dpr }, release: build.identity,
-    config: { requestedTrialsPerRoom: config.samples, frameWindowMs: FRAME_WINDOW, p95MinimumCount: P95_MIN },
-    rooms: [], lifecycle: null, earlyField: null, failure: null,
+    viewport: { ...config.viewport, deviceScaleFactor: config.dpr }, release: build.identity, source,
+    config: { requestedTrialsPerRoom: config.samples, frameWindowMs: FRAME_WINDOW, p95MinimumCount: P95_MIN, rooms: config.selected.map(({id})=>id) },
+    rooms: [], lifecycle: null, lifecycleSkippedReason: config.selected.some(({id})=>id==='tempo')?null:'tempo-route-not-selected',
+    earlyField: null, failure: null,
   };
   let browser;
   try {
@@ -502,19 +579,21 @@ async function lifecycle(browser, host, config, item=TEMPO_LIFECYCLE) {
     } catch { report.failure = 'browser-unavailable'; }
     if (browser) {
       report.browser.version = browser.version();
-      for (const item of cases) {
+      for (const item of config.selected) {
         const trials = [];
         for (let trial = 1; trial <= config.samples; trial++) {
           try { trials.push(await measure(browser, host, config, item, trial)); }
           catch { trials.push({ trial, status: 'failed', failure: 'browser-context-unavailable', entry: null, turn: null }); }
         }
         const ok = trials.filter(({ status }) => status === 'ok');
-        report.rooms.push({ path: item.path, action: item.action, input: item.input ?? 'pointer click', successfulTrials: ok.length, missingOrFailedTrials: trials.length - ok.length,
+        report.rooms.push({ id:item.id, path: item.path, action: item.action, input: item.input ?? 'pointer click', successfulTrials: ok.length, missingOrFailedTrials: trials.length - ok.length,
           interactiveReady: stats(ok.map((trial) => trial.entry.interactiveMs), config.raw),
           dispatchToReady: stats(ok.map((trial) => trial.turn.dispatchToReadyMs), config.raw), trials });
       }
-      try { report.lifecycle = await lifecycle(browser, host, config); }
-      catch { report.lifecycle = { status: 'failed', reason: 'browser-context-unavailable' }; }
+      if (!report.lifecycleSkippedReason) {
+        try { report.lifecycle = await lifecycle(browser, host, config); }
+        catch { report.lifecycle = { status: 'failed', reason: 'browser-context-unavailable' }; }
+      }
       if(config.earlyField){
         try{
           const repeated=[];
@@ -530,7 +609,7 @@ async function lifecycle(browser, host, config, item=TEMPO_LIFECYCLE) {
   const json = JSON.stringify(report, null, 2) + '\n';
   if (config.output) await writeFile(config.output, json, { encoding: 'utf8', flag: 'wx' });
   else process.stdout.write(json);
-  if (report.failure || report.rooms.some(({ missingOrFailedTrials }) => missingOrFailedTrials) || report.lifecycle?.status !== 'ok' || config.earlyField&&(report.earlyField?.lifecycle?.status!=='ok'||report.earlyField?.trials?.some(x=>x.status!=='ok'))) process.exitCode = 1;
+  if (report.failure || report.rooms.some(({ missingOrFailedTrials }) => missingOrFailedTrials) || (!report.lifecycleSkippedReason && report.lifecycle?.status !== 'ok') || config.earlyField&&(report.earlyField?.lifecycle?.status!=='ok'||report.earlyField?.trials?.some(x=>x.status!=='ok'))) process.exitCode = 1;
 })().catch(() => {
   // Do not print raw exception strings: they can contain workspace or browser paths.
   process.stderr.write('Capture could not start. Check arguments, dist build, browser installation and output location.\n');

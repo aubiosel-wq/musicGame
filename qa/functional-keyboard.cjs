@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const playwright=require('playwright');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const {once}=require('node:events');
@@ -6,16 +6,19 @@ const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
 
 (async()=>{
+  const engine=process.env.QA_BROWSER||'chromium';
+  if(!['chromium','webkit'].includes(engine))throw Error('Use chromium or webkit');
   const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4374),url='http://127.0.0.1:'+port+'/functional-keyboard.html';
   const model=await import(pathToFileURL(resolve(root,'src/functional-keyboard-model.js')));
   const {keyboardStageTargets}=await import(pathToFileURL(resolve(root,'src/functional-keyboard-scene.js')));
   const host=process.env.FK_STATIC
     ?spawn('python',['-u','-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root})
     :spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});
+  const testedWidths=[1440,930,791,790,681,680,432,390,361,360,320];
   let browser;
   try{
     await once(host.stdout,'data');
-    browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+    browser=await playwright[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
     const p=await browser.newPage({viewport:{width:1440,height:950},hasTouch:true,reducedMotion:'reduce'});
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.addInitScript(()=>{
@@ -129,12 +132,22 @@ const {pathToFileURL}=require('node:url');
     assert.match(await slot(3).getAttribute('aria-label'),/A2$/);
     await p.locator('#fk-transfer').click();
     assert.match(await slot(0).getAttribute('aria-label'),/D2$/);
-    for(const width of [1440,390,320]){
-      await p.setViewportSize({width,height:900});
+    for(const width of testedWidths){
+      await p.setViewportSize({width,height:width<=390?568:900});
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
       const metrics=await p.locator('#fk-slots button,#fk-keys button').evaluateAll(
         list=>Math.min(...list.flatMap(x=>[x.getBoundingClientRect().width,x.getBoundingClientRect().height])));
       assert.ok(metrics>=44,'native hit dimension at '+width+'px: '+metrics);
+      if(width===390||width===320){
+        await slot(0).tap();
+        await key(50).scrollIntoViewIfNeeded();
+        assert.equal(await key(50).evaluate(e=>{
+          const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+          return e===hit||e.contains(hit);
+        }),true,'native center hit at '+width+'px');
+        await key(50).tap();
+        assert.match(await slot(0).getAttribute('aria-label'),note(0,50));
+      }
     }
     await p.setViewportSize({width:1440,height:950});
     if(process.env.FK_SCREENSHOTS)await p.screenshot({path:'/tmp/functional-keyboard-desktop.png',fullPage:true});
@@ -158,6 +171,6 @@ const {pathToFileURL}=require('node:url');
     console.log(JSON.stringify({actualWebAudio:'isolated and combined oscillator schedules; no hardware',
       guidedOscillators:{reference:guideRef.oscillators,bass:guideBass.oscillators,together:guideTogether.oscillators},
       realTouchCanvasKeysAndSlots:true,slashBassRejected:true,transferSolutions:2,transferReferenceUnchanged:true,neutralTransfer:true,
-      independentDrafts:true,nativeKeyboard:true,nativeNoCanvas:true,blockedAudioStillEditable:true,widths:[1440,390,320],errors}));
+      independentDrafts:true,nativeKeyboard:true,nativeNoCanvas:true,blockedAudioStillEditable:true,nativeCentersHit:[390,320],widths:testedWidths,engine,errors}));
   }finally{await browser?.close();host.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

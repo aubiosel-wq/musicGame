@@ -19,7 +19,7 @@
  </details>
  <div class="faa-actions" role="group" aria-label="选择原创赋格谱例"><button id="faa-guide" type="button" aria-pressed="true">原谱导练</button><button id="faa-transfer" type="button" aria-pressed="false" disabled>换拍独立题</button></div>
 </header>
-<div class="faa-dock" role="group" aria-label="写谱、见证与实际试听">
+<div class="faa-dock" id="faa-controls" tabindex="-1" role="group" aria-label="写谱、见证与实际试听">
  <div class="faa-forms">
    <label>操作<select id="faa-tool" autocomplete="off"><option value="answer">写 B 答题</option><option value="counter">写 A 对题</option><option value="transfer">移入 B 对题</option><option value="witness">写分类和证据</option></select></label>
    <label>音符位置<select id="faa-slot" autocomplete="off"><option value="">选择音符</option></select></label>
@@ -42,6 +42,7 @@
  <p id="faa-stage-key" class="faa-small">横向是原谱时格，纵向是实际音高。A 的源主题和 C 的回主不动；A 对题移入 B 时保留原音型，但会在你选的时间与音区发声。音符的头表示起音，横线表示继续发声；A 持音跨过 B 的边界时，没有第二个音头。</p>
  <canvas id="faa-canvas" tabindex="0" aria-label="A 主题、B 答题与 C 回主的固定时钟及实际音高。织架只预选，不改草稿。" aria-describedby="faa-stage-key faa-keys"></canvas>
  <p id="faa-fallback" hidden>立体织架不可用。上方原生控件仍可写入全部音符、进场、对题转交和见证，也可以试听。</p>
+ <p class="faa-return-line"><a id="faa-return-controls" href="#faa-controls">↑ 回到写入与试听</a></p>
  <p id="faa-keys" class="faa-small">键盘在舞台：1 选音位或见证点，2 选音高或移位，3 选进场或答题类型。方向键预览，Page Up / Down 翻窗，回车只选择；上方「写入」才改草稿。</p>
  <div class="faa-actions"><label class="faa-mute"><input type="checkbox" id="faa-muted">静音</label><button type="button" id="faa-reset">清空这份草稿</button></div>
  <p id="faa-audio" role="status" class="faa-status">主动选择试听前没有声音。</p>
