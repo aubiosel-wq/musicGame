@@ -71,6 +71,26 @@
     <div id="sma-result" tabindex="-1">尚未检查。</div>
   </section>
 </div>
+<section class="sma-panel sma-handoff" aria-labelledby="sma-handoff-title">
+  <div class="sma-handoff-intro">
+    <p class="sma-kicker">05 / 保存本案材料</p>
+    <h2 id="sma-handoff-title">交付工作台</h2>
+    <p id="sma-handoff-note">两个镜头都写完即可下载，未核对也可保留为练习草稿。声音版核对和仅画面与谱面核对会分别标明，不把看过记成听过。</p>
+    <p class="sma-note">仅在此设备生成文件，不上传。文件不含原片、录音或个人资料，不代表课程学分或真实制作交付。</p>
+  </div>
+  <div class="sma-handoff-sheet">
+    <h3 id="sma-handoff-preview-title">本次交付预览</h3>
+    <div id="sma-handoff-preview" aria-labelledby="sma-handoff-preview-title">
+      <p>完成两个镜头后，这里会预览实际写入的乐句与画面时间。</p>
+    </div>
+    <p id="sma-handoff-status" role="status">写完两个镜头后，才可下载。</p>
+    <div class="sma-actions sma-handoff-actions" aria-label="本机下载" role="group">
+      <button id="sma-export-midi" type="button" aria-describedby="sma-handoff-formats" disabled>下载配乐 MIDI（.mid）</button>
+      <button id="sma-export-cues" type="button" aria-describedby="sma-handoff-formats" disabled>下载动作时间表（.json）</button>
+    </div>
+    <p id="sma-handoff-formats" class="sma-note">文件名含案例：<code>guide</code> 为引导，<code>transfer</code> 为迁移。时间表记录原创画面动作与草稿的实际入点。</p>
+  </div>
+</section>
 <footer>分镜和声音均为本项目原创教学示意，不含电影片段、现成配乐或演奏录音。<a href="./learning-atlas.html#screen-motif-atelier">回学院图谱</a></footer>
 </main>
 </body>

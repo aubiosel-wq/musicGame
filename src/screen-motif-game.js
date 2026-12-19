@@ -1,4 +1,5 @@
 import { getStudy, emptyDraft, update, grade, auditionPlan } from './screen-motif-model.js';
+import { createScreenMotifHandoff } from './screen-motif-handoff.js';
 import { createScreenMotifTransport } from './screen-motif-audio.js';
 import { projectScreenMotifScene, hitScreenMotifScene, drawScreenMotifScene } from './screen-motif-scene.js';
 
@@ -43,10 +44,60 @@ function showProof() {
     (have < 2 ? '仅完整播放当前版本才会计入。' : '可以校验当前谱稿。'));
   get('check').disabled = Boolean(active) || !mainGrade().complete || have !== 2;
   get('stop').disabled = !active;
+  showHandoff();
   for(const k of ['a','b','both'])text(startButtons[k],visualOnly.checked
     ? (k==='both'?'连看两镜':'看画面 '+k.toUpperCase())
     : (k==='both'?'连播两个镜头':'试听镜头 '+k.toUpperCase()));
   text(startButtons.reference,visualOnly.checked?'读原动机':'听原动机');
+}
+function showHandoff() {
+  const midi=get('export-midi'),cues=get('export-cues'),output=get('handoff-preview');
+  if(!midi||!cues||!output)return;
+  const complete=Boolean(mainGrade().complete);
+  midi.disabled=cues.disabled=!complete||Boolean(active);
+  if (!complete) {
+    output.textContent='写完两镜的音高、乐句起点和音色后，可预览文件内容。';
+    text('handoff-status','当前草稿未写完，不会生成文件。');
+    return;
+  }
+  const review=get('result'),state=review.dataset.modality;
+  const proof=state==='audio'?'本版已做声音版软件核对':
+    state==='visual'?'本版已做仅谱面与画面软件核对':'本版尚未做软件核对';
+  const status=review.dataset.passed==='true'?'（符合本题）':review.dataset.passed==='false'?'（继续修订）':'';
+  const title=document.createElement('strong');
+  title.textContent='练习草稿 · '+proof+status;
+  const plan=auditionPlan(id,draft,'both'), list=document.createElement('ul');
+  for (const spot of plan.scenes) {
+    const item=document.createElement('li'),notes=plan.events.filter(n=>n.scene===spot.id);
+    const cue=spot.anchors.find(a=>a.id===spot.cueAnchorId),cueAt=notes.at(-1).atMs;
+    item.textContent=spot.label+'：'+notes.map(n=>tone(n.midi)).join(' / ')+
+      '；末音起音：本镜 '+(cueAt-spot.baseMs)+' ms，连播 '+cueAt+' ms。委托动作「'+cue.label+
+      '」本镜 '+(cue.startMs-spot.baseMs)+'–'+(cue.endMs-spot.baseMs)+' ms，不含结束时刻。';
+    list.append(item);
+  }
+  output.replaceChildren(title,list);
+  text('handoff-status',active?'播放结束或停止后可下载。':'可分别下载当前练习草稿；文件不带听过或外部审阅凭证。');
+}
+function saveHandoff(kind,event) {
+  if(!event.isTrusted||active||!mainGrade().complete)return;
+  const bundle=createScreenMotifHandoff(id,draft);
+  const file=bundle?.files?.[kind], data=file?.bytes ?? file?.text;
+  if(!file||!data){text('handoff-status','这份草稿暂不能生成交付文件。');return;}
+  let url,anchor;
+  try {
+    url=URL.createObjectURL(new Blob([data],{type:file.mime}));
+    anchor=document.createElement('a');
+    anchor.href=url;anchor.download=file.filename;anchor.hidden=true;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    text('handoff-status','已请求下载 '+file.filename+'。请在浏览器下载列表中查看。');
+  } catch {
+    text('handoff-status','浏览器未能启动下载，当前草稿未改变。');
+  } finally {
+    anchor?.remove();
+    if(url)setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
 }
 function clearResult() {
   get('result').hidden = true;
@@ -250,6 +301,7 @@ function showResult() {
   result.dataset.passed=String(score.passed);
   result.dataset.modality=visualOnly.checked?'visual':'audio';
   result.hidden=false;
+  showHandoff();
   heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest'});
 }
 for(const b of modeButtons)b.addEventListener('click',()=>chooseStudy(b.dataset.study));
@@ -264,6 +316,8 @@ get('reset').addEventListener('click',()=>chooseStudy(id));
 for(const [scope,key] of Object.entries(startButtons))get(key)?.addEventListener('click',()=>play(scope));
 get('stop').addEventListener('click',()=>{stop();text('status','已停止；未完成的这条不计入。');});
 get('check').addEventListener('click',showResult);
+get('export-midi')?.addEventListener('click',e=>saveHandoff('midi',e));
+get('export-cues')?.addEventListener('click',e=>saveHandoff('cues',e));
 canvas.addEventListener('click',event=>{
   if (!ctx||!projection||active) return;
   const rect=canvas.getBoundingClientRect();

@@ -60,3 +60,19 @@ footer a{margin-inline-start:.3rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
 #sma-draft>li+li{margin-top:.26rem}#sma-result>ul{padding-inline-start:1.16rem;margin-block:.4rem}
+
+/* The handoff is below the existing check; it never shifts the first viewport. */
+.sma-handoff{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);gap:clamp(.58rem,2.05vw,1.55rem);margin-top:.84rem}
+.sma-handoff-intro,.sma-handoff-sheet{min-width:0}
+.sma-handoff-intro>p:not(.sma-kicker){color:var(--sma-soft)}
+.sma-handoff-intro .sma-note,.sma-handoff-sheet .sma-note,#sma-handoff-status{font-size:.82rem}
+.sma-handoff-sheet{padding:.62rem .68rem;border:1px solid #8d746d;border-inline-start:3px solid #c79d76;border-radius:8px;background:#202733}
+#sma-handoff-preview{font-size:.85rem;color:var(--sma-soft);overflow-wrap:anywhere}
+#sma-handoff-preview :is(ol,ul){padding-inline-start:1.13rem;margin-block:.28rem .48rem}
+#sma-handoff-preview li+li{margin-top:.23rem}
+#sma-handoff-status{margin-top:.6rem;color:#f3d8b0}
+.sma-handoff-actions{margin:.45rem 0 .52rem}
+#sma-handoff-formats{margin:0;color:var(--sma-soft)}
+@media(max-width:850px){.sma-handoff{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){.sma-handoff-actions>button{flex:1 1 170px;white-space:normal;text-align:start}}
+@media(forced-colors:active){.sma-handoff-sheet{border-color:CanvasText;background:Canvas;color:CanvasText}}
