@@ -77,6 +77,7 @@ S02 声乐可参照[东京艺术大学 2026 本科声乐科证据清单](geidai-
 | S02 德语艺术歌曲／词谱准备 | [德语艺术歌曲词谱剧场](../german-lied-underlay.html) | 用已核对的舒伯特短句与原创三拍式迁移，分开验证音节起音、续响与词内重音。[版本出处和导师复核](german-lied-underlay.md)；不作朗诵、发音或演唱评估。 |
 | C08 / S06 节目响度与技术交付 | [节目响度交付舱](../loudness-delivery-booth.html) | 对原创节目按实际样本复测整段响度和采样峰值，分别提交增益与交付判断；在固定增益无解时写可复核的返工证据。[练习边界](loudness-delivery-booth.md)。不判真峰、听感或平台合规。 |
 | C08 / S06 重建峰值估计 | [峰间重建实验台](../intersample-peak-lab.html) | 在固定的原始点和重建网格上定位峰间过线证据，换声道和频率验证；[方法与边界](intersample-peak-lab.md)。静默校准，不是仪表或平台验收。 |
+| C02 / S02 逐音视唱 | [视唱音高排练台](../sightsinging-pitch-studio.html) | 给定参照音后逐音读唱，分开实际音高、错八度与无可用输入；无麦演示不冒充声学证据。[课源与隐私边界](sightsinging-pitch-studio.md) |
 | C03 / C06 / S01 颤音琴止音 | [颤音琴止音台](../vibraphone-damping-studio.html) | 在固定和声下写触止或清踏板事件，验证只结束选定发音、全部结束或保留低声部的不同结果。[课源与边界](vibraphone-damping-studio.md) |
 | C03 / C06 / S01 吉他分声部延音 | [吉他余音接续台](../guitar-sustain-atelier.html) | 保留固定实音和起音；自己写弦、品及释放点，从真实截短的试听区分非法同弦重叠与合法接续。[课源与边界](guitar-sustain-atelier.md) |
 | C03 / C04 / S01 吉他配位 | [吉他指板配位台](../guitar-voicing-workshop.html) | 在不同弦与品位实现同一组实音并单验转位，不把同音名、争用同一弦或手形相似当成同一配位。[课源与边界](guitar-voicing-workshop.md) |

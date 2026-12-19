@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#273c49">
+<title>视唱音高排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/sightsinging-pitch-studio.css"><script type="module" src="./src/sightsinging-pitch-studio-game.js"></script>
+</head><body>
+<a class="sps-skip" href="#sps-stage">跳到三音排练台</a>
+<header class="sps-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#sightsinging-pitch-studio">学院图谱</a></header>
+<main>
+ <header class="sps-hero"><p class="sps-kicker">THREE NOTES / PITCH REHEARSAL</p><h1>视唱音高排练台</h1>
+ <p>按谱依次找三个音。可以先听合成参考，再逐音自愿用麦克风检查音高；不用麦克风也能做独立的合成音对照。</p>
+ <div class="sps-actions" role="group" aria-label="选择视唱谱例"><button type="button" id="sps-guide" aria-pressed="true">导练音列</button><button type="button" id="sps-transfer" aria-pressed="false">独立换谱</button></div>
+ </header>
+ <section class="sps-dock" id="sps-controls" tabindex="-1" aria-label="音位与练习方式">
+  <label>当前音位<select id="sps-note"></select></label>
+  <div class="sps-actions" role="group" aria-label="试听与输入方式">
+   <button type="button" id="sps-reference">听三音谱面</button><button type="button" id="sps-reference-note">听当前音</button>
+   <button type="button" id="sps-demo-mode" aria-pressed="true">无麦练习</button><button type="button" id="sps-mic-mode" aria-pressed="false">麦克风方式</button>
+   <button type="button" id="sps-stop" disabled>停止／取消</button>
+  </div>
+ </section>
+ <div class="sps-grid">
+ <section class="sps-card sps-stage-card" id="sps-stage" aria-labelledby="sps-stage-title">
+  <p class="sps-kicker">01 / THREE PITCH SEATS</p><h2 id="sps-stage-title">三座音高台</h2>
+  <p id="sps-stage-key">从左到右是谱面顺序；台面高度是相对音高，不是响度。选择音位不会播放或开启麦克风。</p>
+  <canvas id="sps-canvas" tabindex="0" aria-label="三座按谱面顺序和实际音高排列的台" aria-describedby="sps-stage-key sps-stage-keys"></canvas>
+  <p id="sps-fallback" hidden>此显示不使用画布。仍可在上方选择音位，或在下方按固定谱面一起练习。</p>
+  <p class="sps-small" id="sps-stage-keys">舞台键盘：左右换音位，Enter 回到音位菜单。</p>
+  <p id="sps-selection" role="status"></p><p class="sps-return"><a id="sps-return-controls" href="#sps-controls">↑ 回到音位与试听</a></p>
+  <div id="sps-score" aria-label="固定谱面音高和我听到的参考时值"></div>
+ </section>
+ <section class="sps-card" aria-labelledby="sps-input-title">
+  <p class="sps-kicker">02 / OPTIONAL INPUT</p><h2 id="sps-input-title">选择如何练这个音</h2>
+  <div id="sps-demo" aria-label="无麦练习">
+   <p>选择一个合成音试听或对照。这里不会开启麦克风，也不作为视唱通过证据。</p>
+   <div class="sps-actions sps-demo-actions"><label>候选合成音<select id="sps-demo-pitch"></select></label><button type="button" id="sps-demo-hear">试听候选</button><button type="button" id="sps-demo-submit" class="sps-primary">对照当前音</button></div>
+   <p id="sps-demo-result" role="status" data-source="demo"></p>
+  </div>
+  <div id="sps-mic-panel" hidden aria-label="本地麦克风练习">
+   <p>按下面的按钮才会向浏览器申请麦克风。每次只检查一个音，约 1.65 秒；先安静准备，再用舒服的音量发声。参考音会先停止。</p>
+   <p class="sps-small">只在本页即时分析音高；不录制、不保存、不上传、不回放你的声音。切换谱面、停止或离开时会释放输入。授权后也可随时取消。</p>
+   <button type="button" id="sps-capture" class="sps-primary">开启麦克风并检查当前音</button>
+   <progress id="sps-capture-progress" max="1" value="0" hidden aria-label="当前音的检查进度"></progress>
+  </div>
+  <p id="sps-input-status" role="status" data-input-state="idle" data-source="">主动操作前不播放，也不会开启麦克风。</p>
+ </section>
+ <section class="sps-card" aria-labelledby="sps-check-title">
+  <p class="sps-kicker">03 / PITCH EVIDENCE, NOT PERFORMANCE</p><h2 id="sps-check-title">核对逐音检查</h2>
+  <p>这里只检查几帧持续而接近目标的稳定音高，不测音色、节奏、咬字、健康或演唱能力。没有可靠音高帧时，不判为唱错。</p>
+  <ol id="sps-results" aria-label="逐音本地输入结果"></ol>
+  <button type="button" id="sps-check" class="sps-primary">核对音高练习</button><p id="sps-result" role="status"></p>
+ </section>
+ </div>
+ <footer>原创三音示范；麦克风路径需要浏览器支持。本台不是声乐考试，不提供医学或演唱能力判断。</footer>
+</main></body></html>
