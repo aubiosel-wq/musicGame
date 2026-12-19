@@ -13,6 +13,7 @@ export const SPECIALIST_PATHS=f([
  ]),
  path('S02','声乐与舞台','把歌词、谱上动作和合作者的发声时机分开。',[
   ['phrase-gallery','顺着原创谱处理三句进出，给其他声部留下空间。','声乐 乐句 唱词 句末 力度'],
+  ['german-lyric-bridge','在两个词版本里标对元音，保持跨小节连音并给辅音安排交接。','德语 声乐 艺术歌曲 元音 连音 国际音标 IPA Lied'],
   ['lyric-prosody-stage','不改变原旋律，比较不同音节边界和词义重心。','唱词 重音 延展 语意 重读 melisma'],
   ['duet-blocking-studio','保持原谱，对照两种不能遮词或挡道的走位。','二重唱 走位 视线 舞台 合作'],
  ]),

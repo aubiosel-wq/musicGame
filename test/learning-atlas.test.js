@@ -101,3 +101,16 @@ test('title matches rank above description-only matches, with stable order among
   ]));
   assert.deepEqual(searchAtlas(catalog,'等音').map(x=>x.id),['enharmonic-1','enharmonic-2','spelling-studio']);
 });
+
+test('German lyric bridge is discoverable in S02 without a completion or mastery prerequisite',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='german-lyric-bridge');
+  assert.equal(room.file,'german-lyric-bridge.html');
+  assert.equal(room.area,'stage');
+  assert.equal(room.specialist?.id,'S02');
+  assert.deepEqual(room.before,['lyric-prosody-stage','french-word-boundary-route']);
+  assert.equal(searchAtlas(catalog,'德语 艺术歌曲 IPA')[0]?.id,room.id);
+  const visited=updateAtlas(blankAtlas(),'opened',room.id,catalog);
+  assert.deepEqual(visited.visits,[room.id]);
+  assert.equal(Object.hasOwn(visited,'mastery'),false);
+});

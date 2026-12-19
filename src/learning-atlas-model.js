@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'german-lyric-bridge': { area:'stage', focus:'在双轨舞台保留词义不同的首元音，按谱跨连音线续唱，并在交接窗标记辅音。', before:['lyric-prosody-stage','french-word-boundary-route'] },
   'cadence-workshop': { area:'score', focus:'辨识欺骗终止与终止回避：分开标记预期到达与本句收束，听低音与高声部证据。', before:['harmony-forge','form-archive'] },
   'transmission-stages': { area:'culture', focus:'沿走廊穿门分别就座，比较雅乐三管与能乐随拍的独立教学模型；两室预览不计分。', before:[] },
   'concert-hall': { area:'pulse', focus:'通过两组打击乐练双声部节奏，再用预备拍指挥七拍子。', before:[] },

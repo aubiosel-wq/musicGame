@@ -1,0 +1,41 @@
+:root{color-scheme:dark;--glb-ink:#f4edff;--glb-soft:#c8d8e3;--glb-card:#222740;--glb-edge:#818aa8;--glb-gold:#ffd696;--glb-aqua:#a8e6db}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-block-start:.6rem}
+body{margin:0;color:var(--glb-ink);background:radial-gradient(ellipse at top,#364255,#1d243d 31rem,#15182b 70rem);font:400 1rem/1.55 system-ui,sans-serif}
+a{color:var(--glb-gold);text-underline-offset:.21em}a:hover{color:#fff}
+a:focus-visible,button:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffda9d;outline-offset:3px}
+.glb-skip{position:absolute;left:.6rem;top:-8rem;padding:.5rem;background:#172037;border:1px solid var(--glb-edge);z-index:9}.glb-skip:focus{top:.65rem}
+main,.glb-bar{width:min(100%,78rem);margin-inline:auto}
+main{padding:0 clamp(.5rem,2.2vw,1.5rem) 1.4rem}
+.glb-bar{padding:.72rem clamp(.5rem,2.2vw,1.5rem);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem;font-size:.86rem;font-weight:650}
+.glb-hero,.glb-dock,.glb-card{border:1px solid var(--glb-edge);border-radius:.84rem;padding:clamp(.56rem,2vw,1.45rem);min-width:0}
+.glb-hero{background:radial-gradient(ellipse at 80% 7%,#68506188,transparent 68%),linear-gradient(132deg,#34495d,#2c304d 58%,#282642);margin-block-end:.7rem}
+.glb-hero>p,.glb-hero details{max-width:62ch}
+h1,h2{margin:.12em 0 .38em;line-height:1.18;font-family:Georgia,system-ui,serif}
+h1{font-size:clamp(1.7rem,5vw,3.7rem)}h2{font-size:clamp(1.25rem,3vw,1.72rem)}
+p,ul{margin:.42rem 0 .65rem}
+.glb-kicker{margin:.05rem 0 .28rem;color:var(--glb-gold);letter-spacing:.15em;font-size:.7rem;font-weight:750}
+.glb-small,footer{font-size:.84rem;color:var(--glb-soft)}
+.glb-hero summary,.glb-card summary{color:var(--glb-gold);cursor:pointer;margin-bottom:.45rem;text-wrap:pretty}
+.glb-dock{padding:.52rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:.45rem;align-items:end;background:#343a58;margin-bottom:.65rem}
+.glb-fields{min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.36rem;align-items:end}
+.glb-fields label{min-width:0;display:grid;gap:.15rem;font-size:.8rem;color:var(--glb-soft)}
+button,select{font:660 .89rem/1.25 system-ui,sans-serif;color:var(--glb-ink);min-height:44px;min-width:44px;max-width:100%;padding:.3rem .55rem;border:1px solid #a49db8;border-radius:.5rem;background:#414862}
+.glb-fields select{min-width:0;width:100%}button{cursor:pointer}button:disabled{opacity:.66;cursor:default}
+button:hover:not(:disabled){background:#565876}
+button[aria-pressed=true],#glb-commit,#glb-check{color:#2c2937;background:#f4cf9e;border-color:#ffeac9}
+button[aria-pressed=true]:hover,#glb-commit:hover,#glb-check:hover{background:#ffe4b3}
+.glb-row{display:flex;align-items:center;gap:.36rem;flex-wrap:wrap}.glb-dock .glb-row>button{flex:1 1 max-content}
+.glb-status{color:var(--glb-gold);font-weight:650;min-height:1.2em}
+#glb-selection,#glb-hover{grid-column:1/-1;margin:.1rem 0;overflow-wrap:anywhere}
+.glb-court{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(16rem,1fr);gap:.64rem;align-items:start}
+.glb-stage{grid-row:span 2}.glb-card{background:linear-gradient(145deg,#33435a,var(--glb-card) 72%)}
+.glb-card ul{padding-inline-start:1.15em}.glb-card li+li{margin-top:.3rem}.glb-card li[aria-current=true]{color:var(--glb-gold)}
+#glb-canvas{display:block;width:100%;height:clamp(475px,51vw,565px);border:1px solid #839ab1;border-radius:.62rem;background:#273452;touch-action:manipulation}
+.glb-mute{display:flex;gap:.4rem;align-items:center;min-height:44px;padding:.15rem .55rem;border:1px solid var(--glb-edge);border-radius:.5rem}
+.glb-mute input{width:1.12rem;height:1.12rem}footer{padding-block-start:.8rem}
+@media(max-width:860px){.glb-court,.glb-dock{grid-template-columns:1fr}.glb-stage{grid-row:auto}}
+@media(max-width:520px){#glb-canvas{height:clamp(475px,calc(100svh - 22px),540px)}button,select{font-size:.8rem;padding:.29rem .31rem}}
+@media(forced-colors:active){.glb-hero,.glb-dock,.glb-card{background:Canvas;color:CanvasText;border-color:CanvasText}.glb-kicker,.glb-small,.glb-status,footer{color:CanvasText}#glb-canvas{display:none}:focus-visible{outline-color:Highlight}button[aria-pressed=true]{border:2px solid Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

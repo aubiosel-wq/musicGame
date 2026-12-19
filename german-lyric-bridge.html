@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b31"><title>德语诗歌元音桥 · Overtone</title>
+<link rel="icon" href="./assets/overtone.svg"><link rel="stylesheet" href="./src/german-lyric-bridge.css">
+<script type="module" src="./src/german-lyric-bridge-game.js"></script>
+</head><body>
+<a class="glb-skip" href="#glb-stage">跳到诗歌桥</a>
+<header class="glb-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#german-lyric-bridge">返回学院图谱</a></header>
+<main>
+<header class="glb-hero">
+<p class="glb-kicker">LIED STUDIO / HOLD THE SYLLABLE</p><h1>德语诗歌元音桥</h1>
+<p>同样长的谱音，也可能承载不同的德语元音。为两条词语写首元音，决定跨小节是否续住，再按乐谱把辅音交给下一音节。</p>
+<details><summary>先读规则与声音边界</summary>
+<p lang="zh-CN">音标中的长短属于词的元音对比，不是指挥手上的节拍秒数。同音延音线后不是重新起音，也不自动开始下一音节。这里的辅音窗由两份原创排练稿约定，不是所有德语歌曲的统一时值。</p>
+<p>导练对照：<span lang="de">bieten</span> 里 <b>[iː]</b> 是较闭的长 i；<span lang="de">bitten</span> 里 <b>[ɪ]</b> 是较松、更开放的短 i。请在同一时钟重建这个对比，不要把短元音写成短谱音。独立题还会用到一对圆唇元音：较闭长 <b>[yː]</b> 和较松短 <b>[ʏ]</b>。</p>
+<p>试听是正弦谱音、伴奏和单音时位标记，不包含人声，也不会根据 IPA 合成发音。可不播放，直接按词义和谱面完成书面练习。</p></details>
+<div class="glb-row" role="group" aria-label="选择练习材料"><button type="button" id="glb-guide" aria-pressed="true">四拍导练</button><button type="button" id="glb-transfer" aria-pressed="false" disabled>三拍独立题</button></div>
+</header>
+<section class="glb-dock" id="glb-controls" tabindex="-1" aria-label="写入草稿与试听">
+<div class="glb-fields"><label>词语<select id="glb-word"></select></label>
+<label>操作<select id="glb-kind"><option value="ipa">首元音</option><option value="carry">跨线方式</option><option value="bridge">辅音入口</option></select></label>
+<label>草稿候选<select id="glb-choice"></select></label></div>
+<div class="glb-row"><button id="glb-commit" type="button">写入</button><button id="glb-source" type="button">听固定原谱</button><button id="glb-preview" type="button">听稿件时点</button><button id="glb-stop" type="button" disabled>停止</button></div>
+<p id="glb-selection" class="glb-status" aria-live="polite"></p><p id="glb-hover" class="glb-small" role="status"></p>
+</section>
+<div class="glb-court">
+<section class="glb-card glb-stage" id="glb-stage" aria-labelledby="glb-stage-title">
+<p class="glb-kicker">01 / SAME PITCH, DISTINCT VOWELS</p><h2 id="glb-stage-title">双线元音桥</h2>
+<p id="glb-stage-key">亮色长梁是第一音节写定音高，竖线是跨小节的同音延音线；短梁是下一音节。浅色框是本排练稿的辅音交接窗，不随 IPA 改变。</p>
+<canvas id="glb-canvas" tabindex="0" aria-label="两条可选择的词语轨道及草稿候选" aria-describedby="glb-stage-key glb-keys"></canvas>
+<p id="glb-fallback" hidden>立体桥不可用；上方原生控件和下方的可读时间表仍可完成这堂课。</p>
+<p class="glb-small" id="glb-keys">舞台键盘：左右键移动候选焦点，回车预选。可用后方「回到写入与试听」链接回原生控件；只有「写入」会修改草稿。</p>
+<p><a id="glb-return-controls" href="#glb-controls">↑ 回到写入与试听</a></p>
+</section>
+<section class="glb-card" aria-labelledby="glb-title">
+<p class="glb-kicker">02 / PRINTED CUE SHEET</p><h2 id="glb-title"></h2><p id="glb-brief"></p>
+<details open><summary>原谱四个时点与我的草稿</summary><ul id="glb-rows"></ul></details>
+<div class="glb-row"><label class="glb-mute"><input type="checkbox" id="glb-muted">静音</label><button id="glb-reset" type="button">重做本题</button></div>
+<p id="glb-audio" class="glb-status" role="status">主动选择试听前没有声音。</p>
+</section>
+<section class="glb-card" aria-labelledby="glb-result-title">
+<p class="glb-kicker">03 / INDEPENDENT CHECKS</p><h2 id="glb-result-title">逐词检查</h2>
+<p>首元音、跨线和辅音入口分别计。先完成四拍导练才开启三拍独立题。</p>
+<button id="glb-check" type="button">核对两条草稿</button>
+<p id="glb-result" role="status"></p><ul id="glb-feedback"></ul>
+</section></div>
+<footer>只检查写下的 IPA 和原创谱稿位置；不采集麦克风，不评分实际发音、听力或演唱。</footer>
+</main>
+</body></html>
