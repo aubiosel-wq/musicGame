@@ -34,3 +34,5 @@ node qa/cadence-workshop-pcm.cjs
 在同机安装了相应浏览器的前提下，可给入口、玩法和 PCM 测试设置 `QA_BROWSER=webkit`；Chromium 可用 `BROWSER_EXECUTABLE` 指定。320×568 触摸仿真、Linux WebKit 和 48 kHz 原生采样都不是手机或真实听力验收。任一固定版本一旦打开原谱，重置标记也不会把它记回未见听辨。
 
 另用 `node qa/cadence-workshop-frame-readiness.cjs` 回归首次绘制：故意延后观察回调，先确认原有的 300×150 空白位图不算有效，再在 1× / 2× 实际画布上比较 A/B 的完整像素图。主动展开原谱必须使图像改变，收起后恢复相同图像。这里比较的是同一浏览器内已经绘制的位图，并不是实体屏幕刷新测量。
+
+窄屏静态操作区回归：`node qa/cadence-workshop-preview-layout.cjs`。这项测试检查预览文字清除不移动页面、原生写入焦点和画布降级；不测真实屏幕刷帧。

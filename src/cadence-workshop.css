@@ -85,6 +85,7 @@ footer{padding:.74rem 0 0;font-size:.83rem}
 @media(max-width:720px) and (max-height:640px){
  :root{--cad-jump:.66rem}
  .cad-dock{position:static}
+ .cad-preview:empty{min-height:1.28em}
  #cad-canvas{height:clamp(492px,calc(100vh - 27px),548px);height:clamp(492px,calc(100svh - 27px),548px)}
  .cad-return-line{display:block;margin:.45rem 0}
 }
