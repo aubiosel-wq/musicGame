@@ -44,6 +44,13 @@
 <p id="vuh-preview" role="status"></p><p class="vuh-return"><a id="vuh-return-controls" href="#vuh-controls">↑ 回到写入与试听</a></p>
 <div class="vuh-actions"><button id="vuh-play-player" type="button">只听当前演奏员</button><button id="vuh-play-desk" type="button">只听当前谱桌</button><label class="vuh-mute"><input id="vuh-mute" type="checkbox">静音</label><button id="vuh-reset" type="button">清空本题</button></div>
 <p id="vuh-audio" role="status" data-active="false" data-mode="" data-scope="">主动启动前不播放；这里只使用合成音。</p><p id="vuh-play-proof"></p>
+<details id="vuh-replay" class="vuh-replay" data-state="empty" hidden>
+ <summary id="vuh-replay-toggle">刚听完的发声记录</summary>
+ <p id="vuh-replay-meta"></p>
+ <div id="vuh-replay-timeline" aria-hidden="true"></div>
+ <ol id="vuh-replay-rows" aria-label="本遍各座位的发声记录"></ol>
+ <p class="vuh-small vuh-replay-note">只复查本次完整播放的合成事件。准备提示不发声，不进入记录；这里不核对对错，也不测设备或实际演奏。</p>
+</details>
 </section>
 <section class="vuh-card" aria-labelledby="vuh-score-title">
 <p class="vuh-kicker">02 / ORIGINAL CLOCK</p><h2 id="vuh-score-title">固定总谱与分工记录</h2>

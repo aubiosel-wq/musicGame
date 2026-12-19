@@ -4,6 +4,7 @@ import {createViolinUnisonHandoffAudio} from './violin-unison-handoff-audio.js';
 import {drawViolinUnisonHandoff,hitViolinUnisonHandoff} from './violin-unison-handoff-scene.js';
 import {createViolinDivisiStageDepth} from './violin-divisi-stage-depth.js';
 import {deriveViolinUnisonStageEvidence} from './violin-unison-stage-evidence.js';
+import {makeViolinUnisonReplay} from './violin-unison-replay-model.js';
 
 const $=id=>document.getElementById('vuh-'+id),canvas=$('canvas'),audio=createViolinUnisonHandoffAudio();
 const forced=matchMedia('(forced-colors: active)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,12 +92,79 @@ function writeHandoff(e){
  if(!roles){closeHandoff('unavailable','准备单已过期，没有写入。仍可直接练习。');renderHandoff();return;}
  const next=applyHandoffRoles('guide','a',cases.guide.a,roles);
  if(!next){closeHandoff('blocked','导练 A 已有写入内容，没有带入，也不会覆盖原草稿。');renderHandoff();return;}
- cases.guide.a=next;
+ cases.guide.a=next;clearReplay();
  if(take==='a')pending={...pending,split:chair(next,person()).split};
  closeHandoff('applied','已将四个座位的高／低声部分工写入导练 A；固定总谱、起音、准备提示、B 和已有核对均不变。');
  reflect();$('handoff-status').focus({preventScroll:true});
 }
 
+const replayColors={p1:'#9bd5e1',p2:'#77b7d2',p3:'#ecc188',p4:'#d99a78'};
+const replayKeys=['mode','scope','study','player','desk','seamMs','eventCount'];
+const names=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const pitchLabel=m=>names[m%12]+(Math.floor(m/12)-1);
+const signedMs=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' ms';
+function clearReplay(){
+ const box=$('replay');
+ if(box.dataset.state==='empty')return;
+ box.hidden=true;box.open=false;data(box,'state','empty');
+ for(const key of replayKeys)delete box.dataset[key];
+ $('replay-timeline').replaceChildren();$('replay-rows').replaceChildren();text($('replay-meta'),'');
+}
+function replayChart(review){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),height=review.rows.length*23+49;
+ svg.setAttribute('viewBox','0 0 430 '+height);svg.setAttribute('focusable','false');
+ const add=(name,attrs,copy)=>{
+  const n=document.createElementNS(ns,name);
+  for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);
+  if(copy!==undefined)n.textContent=copy;svg.append(n);return n;
+ };
+ const x=t=>38+369*t/review.durationMs,seam=x(review.seamMs);
+ const line=(x1,y1,x2,y2,stroke,width=1,dash='')=>add('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash});
+ const mark=(text,x,y,align='start',color='#dce3d6')=>add('text',{x,y,'text-anchor':align,fill:color,'font-size':12,'font-weight':650},text);
+ line(seam,23,seam,height-18,'#f0cc8f',1.5,'4 3');
+ mark('接缝 '+review.seamMs+' ms',seam,17,'middle','#ffe1ad');
+ for(const [i,r] of review.rows.entries()){
+  const y=33+i*23,color=replayColors[r.player];
+  mark(r.player.toUpperCase(),8,y+4,'start',color);line(x(0),y,x(review.durationMs),y,'#66838c');
+  for(const ev of r.spans){
+   const focused=ev.eventId===r.eventId,ink=focused?'#ffe7aa':color;
+   line(x(ev.startMs),y,x(ev.endMs),y,ink,focused?6:4);
+   add('circle',{cx:x(ev.startMs),cy:y,r:focused?3.8:2.8,fill:ink});
+   if(ev.tiedAcross)add('path',{d:'M '+(seam-7)+' '+(y-5)+' Q '+seam+' '+(y-13)+' '+(seam+7)+' '+(y-5),stroke:'#b2e6cf',fill:'none','stroke-width':1.5});
+  }
+ }
+ mark('0 ms',x(0),height-6);mark(review.durationMs+' ms',x(review.durationMs),height-6,'end');
+ return svg;
+}
+function renderReplay(review){
+ if(!review)return;
+ const box=$('replay'),scopeLabel=review.scope==='player'?study.players.find(p=>p.id===review.player).label:
+  review.scope==='desk'?'第 '+review.desk+' 谱桌':'全部座位';
+ for(const key of replayKeys)data(box,key,key==='eventCount'?review.rows.reduce((n,r)=>n+r.spans.length,0):review[key]);
+ text($('replay-meta'),takeName[review.mode]+' / '+scopeLabel+' · 固定归齐接缝 '+review.seamMs+' ms。括号内的起音偏移以接缝为零，音段时间从本遍开头计。');
+ $('replay-timeline').replaceChildren(replayChart(review));
+ $('replay-rows').replaceChildren(...review.rows.map(r=>{
+  const li=document.createElement('li'),heading=document.createElement('p'),spans=document.createElement('p');
+  for(const key of ['player','desk','kind','eventId','startMs','endMs','offsetMs'])data(li,key,r[key]);
+  const detail=r.kind==='held'?'跨接缝持续，未重新起音（原起音 '+signedMs(r.offsetMs)+'）':
+   r.kind==='omitted'?'无归齐起音或跨接缝持续':
+   r.kind==='exact'?'在接缝起音（0 ms）':(r.kind==='early'?'提前':'拖后')+'起音（'+signedMs(r.offsetMs)+'）';
+  heading.className='vuh-replay-row-title';text(heading,study.players.find(p=>p.id===r.player).label+'：'+detail+'。');
+  spans.className='vuh-replay-spans';
+  if(!r.spans.length)text(spans,'本遍该席未发声。');
+  else{
+   text(spans,'实际音段：');
+   r.spans.forEach((ev,i)=>{
+    const mark=document.createElement('span');
+    for(const key of ['eventId','phase','part','midi','startMs','endMs','tiedAcross'])data(mark,key,ev[key]);
+    text(mark,pitchLabel(ev.midi)+' '+ev.startMs+'–'+ev.endMs+' ms'+(ev.tiedAcross?'（持续过接缝）':''));
+    if(i)spans.append('、');spans.append(mark);
+   });
+  }
+  li.append(heading,spans);return li;
+ }));
+ data(box,'state','complete');box.hidden=false;
+}
 function describe(r){
  return label(study.splitRoles,r.split)+' / '+label(study.entryModes,r.mode)+(r.mode==='fresh'&&r.tick!==null?' '+time(r.tick):'');
 }
@@ -313,7 +381,7 @@ function selectTake(next){
 function selectCase(next){
  if(next===id||next==='transfer'&&!unlocked)return;
  if(handoff)closeHandoff();
- stop('已换谱。重新选择试听才会播放。');
+ clearReplay();stop('已换谱。重新选择试听才会播放。');
  id=next;study=getStudy(id);player='p1';take='b';rail='entry';proof=null;
  caseInputs();clearResult();reflect();
 }
@@ -334,6 +402,7 @@ function changed(newDraft,affectsAudio){
   else playback.cueTick=newDraft.cueTick; // a silent prep mark changes only the visual trace
  }
  state()[take]=newDraft;
+ if(affectsAudio)clearReplay();
  if(affectsAudio&&take==='b'){
   state().revisionB++;state().heardB=null;
   if(proof?.mode==='b')proof=null;
@@ -361,7 +430,8 @@ async function play(mode,scope='all'){
   text($('audio'),'这份选区还没有可试听的分奏／归齐写入。');return;
  }
  const token=++version,here=id,rev=state().revisionB;
- const run={whole,plan:{...whole,events},mode,scope,who:scope==='player'?p.id:null,desk:scope==='desk'?p.desk:null,
+ const audiblePlan=Object.freeze({...whole,events:Object.freeze(events.map(e=>Object.freeze({...e})))});
+ const run={whole,plan:audiblePlan,mode,scope,seamMs:seamMs(),who:scope==='player'?p.id:null,desk:scope==='desk'?p.desk:null,
   cueTick:mode==='fixed'?null:cuePlan(id,state()[mode]).cueTick,run:null};
  playback=run;proof=null;text($('audio'),'正在准备合成试听…');reflect();
  try{
@@ -371,11 +441,14 @@ async function play(mode,scope='all'){
    if(completed&&!(document.hidden||$('mute').checked)&&mode==='b'&&scope==='all'&&id===here&&state().revisionB===rev)
     state().heardB=rev;
    if(proof)proof.completed=completed;
-   text($('audio'),completed?'试听已完整结束。':'音频中断；本次试听未完整结束。');reflect();
+   const review=completed&&run.run&&stageInPage&&id===here&&!document.hidden&&!$('mute').checked?
+    makeViolinUnisonReplay({completed:true,plan:run.plan,mode:run.mode,scope:run.scope,player:run.who,desk:run.desk,seamMs:run.seamMs}):null;
+   if(review)renderReplay(review);
+   text($('audio'),review?'试听已完整结束，可展开刚听完的发声记录。':completed?'试听已完整结束。':'音频中断；本次试听未完整结束。');reflect();
   });
   if(version!==token||playback!==run)return;
   if(!started){stop('未启动试听。');return;}
-  run.run=started;
+  run.run=started;clearReplay();
   const labelScope=scope==='player'?p.label:scope==='desk'?'第 '+p.desk+' 谱桌':'全部四张椅子';
   const tieCount=events.filter(e=>e.tiedAcross).length;
   proof={mode,scope,eventCount:events.length,tieCount,completed:false,
@@ -420,7 +493,7 @@ $('mute').addEventListener('change',()=>stop($('mute').checked?'已静音。':'�
 $('check').addEventListener('click',check);
 $('reset').addEventListener('click',()=>{
  if(handoffState)closeHandoff();
- stop('已清空本题的 A 与 B 草稿。');const s=state();s.a=emptyDraft(id);s.b=emptyDraft(id);s.revisionB++;s.heardB=null;proof=null;loadSelection();clearResult();reflect();
+ clearReplay();stop('已清空本题的 A 与 B 草稿。');const s=state();s.a=emptyDraft(id);s.b=emptyDraft(id);s.revisionB++;s.heardB=null;proof=null;loadSelection();clearResult();reflect();
 });
 $('return-controls').addEventListener('click',e=>{e.preventDefault();selectAnchor();});
 function canvasHit(e){
@@ -458,7 +531,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(stageInPage)enableCanvas();
 });
 window.addEventListener('pagehide',()=>{
- stageInPage=false;discardDepth();pointer=null;if(handoff)closeHandoff();stop('已离开，试听停止。');
+ stageInPage=false;discardDepth();clearReplay();pointer=null;if(handoff)closeHandoff();stop('已离开，试听停止。');
 });
 window.addEventListener('pageshow',()=>{if(!stageInPage){stageInPage=true;enableCanvas();}});
 if(typeof ResizeObserver==='function')new ResizeObserver(doDraw).observe(canvas);else window.addEventListener('resize',doDraw);
