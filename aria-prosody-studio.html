@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#352f40">
+<title>意大利咏叹词重音台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/aria-prosody-studio.css"><script type="module" src="./src/aria-prosody-studio-game.js"></script>
+</head><body>
+<a class="aps-skip" href="#aps-controls">跳到谱位写入</a>
+<header class="aps-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#aria-prosody-studio">学院图谱</a></header>
+<main>
+<header class="aps-hero"><p class="aps-kicker">VOICE WING / BEFORE THE VOWEL CHANGES</p><h1>意大利咏叹词重音台</h1>
+<p>把词片升到正确谱位，再决定一个音里面何时换元音。钢琴脉冲和写定音高不随你移动；正确读词、在位和在时是不同的练习。</p>
+<div class="aps-actions" role="group" aria-label="谱例"><button id="aps-guide" type="button" aria-pressed="true">导练谱例</button><button id="aps-transfer" type="button" aria-pressed="false" disabled>独立换谱</button></div>
+</header>
+<section id="aps-controls" class="aps-controls" tabindex="-1" aria-label="素材与谱位写入">
+<div class="aps-inputs"><label>谱音<select id="aps-note"></select></label><label>要写的轨<select id="aps-field"></select></label><label>预放的词片或时刻<select id="aps-value"></select></label></div>
+<div class="aps-actions"><button id="aps-commit" class="aps-primary" type="button" disabled>把词谱牌写上去</button><button id="aps-clear" type="button" disabled>撤去此牌</button></div>
+<p id="aps-selection" role="status"></p>
+</section>
+<div class="aps-grid">
+<section class="aps-card aps-stage" aria-labelledby="aps-stage-title"><p class="aps-kicker">01 / SCORE LIFTS · PIANO CLOCK</p><h2 id="aps-stage-title">排练钢琴与词谱升降架</h2>
+<p id="aps-stage-key">点声部台上的谱位，再预放下方的词片。按写入才挂上牌。轨道灯只跟随当前原创合成出现的实际事件。</p>
+<div class="aps-banks"><label>显示谱位<select id="aps-note-bank"></select></label><label>显示可用词片／时刻<select id="aps-value-bank"></select></label></div>
+<canvas id="aps-canvas" tabindex="0" aria-label="钢琴、声部谱位、重音和一个音中的元音切换坐标" aria-describedby="aps-stage-key aps-stage-keys"></canvas>
+<p id="aps-fallback" hidden>没有使用画布；仍可通过上方控制选全部谱位、词片与精确时刻，并播放和核对。</p>
+<p id="aps-stage-keys" class="aps-small">舞台键盘：↑↓ 选谱位，←→ 选词片或时刻，Enter 返回写入。</p>
+<p class="aps-return"><a id="aps-return-controls" href="#aps-controls">↑ 返回谱位写入</a></p>
+</section>
+<section class="aps-card" aria-labelledby="aps-score-title"><p class="aps-kicker">02 / READ THE PASSED-DOWN SCORE</p><h2 id="aps-score-title">写定谱与当前词片</h2>
+<p id="aps-brief"></p><div id="aps-score"></div><div id="aps-draft"></div>
+</section>
+<section class="aps-card" aria-labelledby="aps-listen-title"><p class="aps-kicker">03 / HEAR ONLY THIS REHEARSAL TRAY</p><h2 id="aps-listen-title">试听谱点与词谱轨</h2>
+<p>原创合成的元音色和钢琴脉冲只作结构提示，不是歌唱、读词录音或历史校准。</p>
+<div class="aps-actions"><button id="aps-play-fixed" type="button">听固定谱点</button><button id="aps-play-draft" type="button">听当前写入</button><button id="aps-stop" type="button" disabled>停止</button><label class="aps-mute"><input id="aps-mute" type="checkbox">静音</label></div>
+<p id="aps-audio" role="status" data-active="false" data-mode=""></p><p id="aps-play-proof"></p>
+<div id="aps-comparison"></div>
+</section>
+<section id="aps-recording" class="aps-card aps-source-audio" aria-labelledby="aps-recording-title"><p class="aps-kicker">04 / CREDITED RECORDING · SEPARATE CLOCK</p><h2 id="aps-recording-title">专业录音参考 · 独立时钟</h2>
+<p>这份表演只作独立聆听，不套入上方刻度、不改变其速度或音高，也不计你的词谱成绩。</p>
+<div class="aps-actions"><button id="aps-play-recording" type="button">听专业录音参考</button><button id="aps-recording-stop" type="button" disabled>停止录音参考</button></div>
+<p id="aps-recording-status" role="status" data-active="false" data-complete="false"></p><progress id="aps-recording-progress" aria-label="仅此录音片段的播放进度" max="1" value="0"></progress><div id="aps-recording-credit"></div>
+<div id="aps-reference-check" hidden><h3>只对照开头四个可辨音高中心</h3><p id="aps-reference-evidence"></p><div class="aps-inputs aps-reference-inputs"><label>音高中心的关系<select id="aps-reference-contour"></select></label><label>能作证的范围<select id="aps-reference-scope"></select></label></div><button id="aps-write-reference" class="aps-primary" type="button" disabled>写入独立录音对照</button><p id="aps-reference-result"></p></div>
+</section>
+<section class="aps-card" aria-labelledby="aps-check-title"><p class="aps-kicker">05 / CHECK ONLY YOUR NOTATED ACTION</p><h2 id="aps-check-title">核对词位、重音和连续性</h2>
+<p>分别核对你写的谱音与词片、以及独立录音对照的证据范围。没有使用麦克风，不判断发音、演唱或表达质量。</p>
+<div class="aps-actions"><button id="aps-check" class="aps-primary" type="button">核对当前写入</button><button id="aps-reset" type="button">清空本谱</button></div>
+<p id="aps-result" role="status"></p><ul id="aps-feedback"></ul>
+</section>
+</div>
+<footer>教学合成和专业录音使用彼此独立的时钟。<a href="./italian-stop-diction-studio.html">延伸：意大利声乐双辅音排练台</a></footer>
+</main></body></html>

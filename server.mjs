@@ -40,7 +40,7 @@ createServer(async (request, response) => {
     const file = path === '/' ? 'index.html' : path.slice(1);
     const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES,
       'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav',
-      'assets/tempo-witness-papalin-presto.mp3'].includes(file) || goldbergMedia.has(file) ||
+      'assets/tempo-witness-papalin-presto.mp3', 'assets/aria-prosody-oneill-reference.mp3'].includes(file) || goldbergMedia.has(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(404).end();

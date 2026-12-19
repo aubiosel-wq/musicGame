@@ -135,6 +135,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'german-lyric-bridge', file: 'german-lyric-bridge.html', title: '德语诗歌元音桥', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'italian-stop-diction-studio', file: 'italian-stop-diction-studio.html', title: '意大利双辅音排练台', icon: 'ear', area: 'stage' }),
   Object.freeze({ id: 'italian-phrase-link-studio', file: 'italian-phrase-link-studio.html', title: '意大利语跨词连读台', icon: 'ear', area: 'stage' }),
+  Object.freeze({ id: 'aria-prosody-studio', file: 'aria-prosody-studio.html', title: '意大利咏叹词重音台', icon: 'ear', area: 'stage' }),
   Object.freeze({ id: 'german-lied-underlay', file: 'german-lied-underlay.html', title: '德语艺术歌曲词谱剧场', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'loudness-delivery-booth', file: 'loudness-delivery-booth.html', title: '节目响度交付舱', icon: 'studio', area: 'sound' }),
   Object.freeze({ id: 'intersample-peak-lab', file: 'intersample-peak-lab.html', title: '峰间重建实验台', icon: 'studio', area: 'sound' }),

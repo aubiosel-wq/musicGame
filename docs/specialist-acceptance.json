@@ -138,8 +138,8 @@
         {
           "id": "S02.lyric-diction",
           "outcome": "歌词、语音与谱面关系",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "aria-prosody-studio",
           "acceptance": "在舞台按语言约定对齐歌词重音、元音和句法，与具名来源和受审录音比较。",
           "notEvidence": "不得将合成示范用作真实发音评估。"
         },

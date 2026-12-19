@@ -80,6 +80,7 @@ S02 声乐可参照[东京艺术大学 2026 本科声乐科证据清单](geidai-
 | C04 / C05 欺骗终止与终止回避 | [终止辨听工坊](../cadence-workshop.html) | 用原声中相同低音 / 和弦但不同的高声部分组，以及独立拍号的迁移题，标记预期到达、实际收束及临界前后的原谱事件。只评这四个原创短谱，不将局部判断推广为历史作品定论。 |
 | S02 声乐舞台语／意大利长短塞音 | [意大利双辅音排练台](../italian-stop-diction-studio.html) | 两个原创片段，固定谱上元音落点，比较 /t/ 和 /tt/ 的闭塞与一个释放，并通过真实听音辨认误加释放或拖后起音。[资料与限制](italian-stop-diction-studio.md) |
 | S02 声乐舞台语／意大利语词间闭塞 | [意大利语跨词连读台](../italian-phrase-link-studio.html) | 比较 a tavola / la tavola，再转换到 a terra / la terra。相同书写词首 t 在选定的连读惯例中，因先行词不同而采用不同闭塞；谱面落拍仍独立检查。[资料与限制](italian-phrase-link-studio.md) |
+| S02 歌词、语音与谱面 | [意大利咏叹词重音台](../aria-prosody-studio.html) | 分开多音节词的重读、同一个音上两个元音的连续与下一落拍；具名谱与许可录音还须做真实的独立听辨对照。软件不核验真人口腔动作或口音。[资料与许可](aria-prosody-studio.md) |
 | S02 声乐舞台语／德语元音 | [德语诗歌元音桥](../german-lyric-bridge.html) | 用两段原创双轨练习，分别处理首重读元音、跨小节保持与辅音交接；[可复核来源与界限](german-lyric-bridge.md)。合成提示不是演唱或真人发音证据。 |
 | S02 德语艺术歌曲／词谱准备 | [德语艺术歌曲词谱剧场](../german-lied-underlay.html) | 用已核对的舒伯特短句与原创三拍式迁移，分开验证音节起音、续响与词内重音。[版本出处和导师复核](german-lied-underlay.md)；不作朗诵、发音或演唱评估。 |
 | C08 / S06 节目响度与技术交付 | [节目响度交付舱](../loudness-delivery-booth.html) | 对原创节目按实际样本复测整段响度和采样峰值，分别提交增益与交付判断；在固定增益无解时写可复核的返工证据。[练习边界](loudness-delivery-booth.md)。不判真峰、听感或平台合规。 |
