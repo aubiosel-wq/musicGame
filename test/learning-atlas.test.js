@@ -114,3 +114,14 @@ test('German lyric bridge is discoverable in S02 without a completion or mastery
   assert.deepEqual(visited.visits,[room.id]);
   assert.equal(Object.hasOwn(visited,'mastery'),false);
 });
+
+test('Lied score theatre is discoverable as a distinct voice practice route',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='german-lied-underlay');
+  assert.equal(room.file,'german-lied-underlay.html');
+  assert.equal(room.area,'stage');
+  assert.equal(room.specialist?.id,'S02');
+  assert.deepEqual(room.before,['german-lyric-bridge','lyric-prosody-stage']);
+  assert.equal(searchAtlas(catalog,'艺术歌曲 唱词 对谱')[0]?.id,room.id);
+  assert.notEqual(room.id,catalog.find(row=>row.id==='german-lyric-bridge').id);
+});

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#201828">
+ <title>德语艺术歌曲词谱剧场 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/german-lied-underlay.css">
+ <script type="module" src="./src/german-lied-underlay-game.js"></script>
+</head>
+<body>
+<a class="glu-skip" href="#glu-stage">跳到词谱舞台</a>
+<header class="glu-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#german-lied-underlay">返回学院图谱</a></header>
+<main>
+ <header class="glu-hero">
+  <div><p class="glu-kicker">LIED STAGE / TEXT AGAINST TIME</p><h1>德语艺术歌曲词谱剧场</h1>
+   <p>把字放在起音，把词的重音放回正确的音节。谱架不移动任何原音；持续最久的那个音也不一定带着词重音。</p></div>
+  <ol aria-label="排演顺序"><li>沿谱轨放音节</li><li>独立标词重音</li><li>把乐句留给导师</li></ol>
+  <div class="glu-actions" role="group" aria-label="选择谱例"><button id="glu-guide" type="button" aria-pressed="true">舒伯特原谱导练</button><button id="glu-transfer" type="button" aria-pressed="false" disabled>独立迁移</button></div>
+ </header>
+ <section class="glu-controls" id="glu-controls" tabindex="-1" aria-label="原生写入控件与试听">
+  <div class="glu-inputs">
+   <label>轨道<select id="glu-tool"><option value="underlay">音节落点</option><option value="stress">词重音</option><option value="phrase">导师乐句笔记</option></select></label>
+   <label id="glu-index-label">选择谱位<select id="glu-index"><option value="0">第 1 格</option></select></label>
+   <label id="glu-value-label">选择材料<select id="glu-value"><option value="">未选</option></select></label>
+   <label id="glu-anchor-label" hidden>选实际起音<select id="glu-anchor" disabled><option value="">未选</option></select></label>
+  </div>
+  <div class="glu-transport">
+   <button type="button" class="glu-primary" id="glu-commit">写入</button>
+   <label>音轨<select id="glu-part"><option value="reference">原谱合成音</option><option value="annotation">草稿标记声</option></select></label>
+   <button type="button" id="glu-play">试听</button><button type="button" id="glu-stop" disabled>停止</button>
+  </div>
+  <p id="glu-selection" class="glu-selection" role="status" aria-live="polite"></p>
+ </section>
+ <div class="glu-grid">
+  <section id="glu-stage" class="glu-card glu-stage" aria-labelledby="glu-stage-title">
+   <p class="glu-kicker">01 / IMMUTABLE SCORE TRACK</p><h2 id="glu-stage-title">起音台与字桥</h2>
+   <p id="glu-stage-key">竖灯是原谱起音，长轨是实际持续。同一声跨格不能再起音；重音标在真正承载音节的起音。舞台上的选择只是预选，写入后才进入草稿。</p>
+   <canvas id="glu-canvas" tabindex="0" aria-label="可选择原谱起音、音节与重音落点的立体谱轨" aria-describedby="glu-stage-key glu-keys"></canvas>
+   <p id="glu-fallback" hidden>没有绘图时，可用上方原生控件：选择谱位与材料，使用「写入」，再用下方乐谱和文字核对。原有试听照常。</p>
+   <p id="glu-preview" class="glu-preview" role="status" aria-live="polite"></p>
+   <p class="glu-return"><a id="glu-return-controls" href="#glu-controls">↑ 回到写入与试听</a></p>
+   <p id="glu-keys" class="glu-small">舞台键盘：1 选谱位或单词，2 选音节／笔记类型，3 选重音起音。左右方向键移动，Page Up / Down 翻页，Enter 只预选。<span class="glu-direct-help"> 宽屏也可直接点谱轨。</span></p>
+   <div class="glu-actions"><label class="glu-mute"><input id="glu-muted" type="checkbox">静音</label><button id="glu-reset" type="button">清空本题草稿</button></div>
+   <p id="glu-audio" class="glu-status" role="status">主动试听前没有声音。只有合成音符与时点提示，不播放德语发音。</p>
+  </section>
+  <section class="glu-card" aria-labelledby="glu-title">
+   <p class="glu-kicker">02 / TEXT AND SCORE</p><h2 id="glu-title">德语词谱</h2><p id="glu-brief"></p>
+   <ul id="glu-words" class="glu-words" aria-label="本题的词与音节"></ul>
+   <div id="glu-score" class="glu-paper" role="img" aria-label="固定谱时与学习者已写入的音节和词重音"></div>
+   <details><summary>按谱位读固定音与草稿</summary><ol id="glu-score-text"></ol></details>
+   <span id="glu-source" class="glu-small"></span>
+  </section>
+  <section class="glu-card" aria-labelledby="glu-result-title">
+   <p class="glu-kicker">03 / TWO INDEPENDENT CHECKS</p><h2 id="glu-result-title">核对字与重音</h2>
+   <p>词重音核对音节身份与实际起音两件事；乐句、气口与发声不纳入自动评分。</p>
+   <ul id="glu-rows" aria-label="音节与重音草稿"></ul>
+   <button id="glu-check" type="button" class="glu-primary">检查音节与词重音</button>
+   <p id="glu-result" class="glu-status" role="status"></p><ul id="glu-feedback"></ul>
+  </section>
+  <section class="glu-card glu-mentor" aria-labelledby="glu-mentor-title">
+   <p class="glu-kicker">04 / TEACHER REVIEW ONLY</p><h2 id="glu-mentor-title">乐句笔记 · 导师复核</h2>
+   <p>写下你想试的气口、连贯性或语义处理。只在本页暂存，不记录通过与否，也不推断唱得如何。</p>
+   <p id="glu-phrase-summary" class="glu-small">未选择导师讨论点。</p>
+   <label for="glu-mentor" class="glu-small">备注（最多 320 字符）</label><textarea id="glu-mentor" maxlength="320" rows="4" autocomplete="off"></textarea>
+  </section>
+ </div>
+ <footer>舒伯特声乐原谱选段、原创迁移与合成参考音，不含真人录音。书面结果不代表德语发音、真人演唱或历史诠释资格。</footer>
+</main>
+</body>
+</html>
