@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30262b"><title>箏松押余音室 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/koto-release-studio.css"><script type="module" src="./src/koto-release-studio-game.js"></script>
+</head><body>
+<a class="krs-skip" href="#krs-controls">跳到松押工作台</a>
+<header class="krs-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#koto-release-studio">学院图谱</a></header>
+<main>
+<header class="krs-hero"><p class="krs-kicker">KOTO WING / BRIDGE, RELEASE, RING</p><h1>箏松押余音室</h1>
+<p>筝柱不动。左侧从预先抬高的状态慢慢松开，右侧仍在响的弦便落回原音。比较拨前松押、拨后松押，以及另加止音：最后的音高可以相同，余音不一定相同。</p>
+<div class="krs-actions" role="group" aria-label="练习谱面"><button id="krs-guide" type="button" aria-pressed="true">导练</button><button id="krs-transfer" type="button" aria-pressed="false" disabled>独立换弦</button></div>
+</header>
+<section class="krs-controls" id="krs-controls" tabindex="-1" aria-label="松押动作和时点">
+<div class="krs-inputs"><label>写入版本<select id="krs-take"></select></label><label>松押弦<select id="krs-string"></select></label><label>松开时点<select id="krs-start"></select></label><label>回到原音时点<select id="krs-reach"></select></label><label>固定起始抬高<output id="krs-amount"></output></label><label>另加止音（可选试验）<select id="krs-damp"></select></label></div>
+<div class="krs-actions"><button type="button" id="krs-commit" class="krs-primary" disabled>写入这次松押</button><button type="button" id="krs-clear" disabled>清除此版</button><button type="button" id="krs-reference">听固定基准</button><button type="button" id="krs-play-a">听 A</button><button type="button" id="krs-play-b">听 B</button><button type="button" id="krs-stop" disabled>停止</button><label class="krs-mute"><input type="checkbox" id="krs-mute">静音</label></div>
+<p id="krs-selection" role="status"></p>
+</section>
+<div class="krs-grid">
+<section class="krs-card krs-stage" id="krs-stage" aria-labelledby="krs-stage-title">
+<p class="krs-kicker">01 / EASING CONTACT, CONTINUING RESONANCE</p><h2 id="krs-stage-title">余音台 · 松押侧与发声侧</h2>
+<p id="krs-stage-key">点左侧弦牌换弦，用下方时轨安排松开与回到原音。亮线表示弦仍在响；另加止音时亮线会在截断处结束。</p>
+<div class="krs-stage-options" aria-label="缩放木台与时轨（不写入草稿）"><label>放大弦组<select id="krs-string-bank"></select></label><label>时轨标记<select id="krs-rail"><option value="start">开始松押</option><option value="reach">回到原音</option><option value="damp">另加止音</option></select></label><label>时段<select id="krs-time-bank"></select></label></div>
+<canvas id="krs-canvas" tabindex="0" aria-label="立体筝木台、松押接触点和持续发声弦段" aria-describedby="krs-stage-key krs-stage-keys"></canvas>
+<p id="krs-fallback" hidden>未使用画布，仍可用上方控件逐项写入，下方查看固定谱面与音高轨迹。</p>
+<div class="krs-tail-key"><span>亮弦：仍在发声</span><span>断线：另加止音后不再发声</span></div><p id="krs-stage-keys" class="krs-small">舞台键盘：↑↓ 换弦，←→ 换时点，Home / End 到时轨两端，Enter 回到写入。</p>
+<p class="krs-return"><a id="krs-return-controls" href="#krs-controls">↑ 返回松押动作、写入和试听</a></p>
+<p id="krs-audio" role="status" data-active="false" data-mode="">尚未播放。这是原创合成音，不是示范演奏录音。</p>
+<p id="krs-play-proof"></p>
+</section>
+<section class="krs-card" aria-labelledby="krs-score-title">
+<p class="krs-kicker">02 / PITCH FALL OR SOUND CUT</p><h2 id="krs-score-title">固定拨弦、回落与余音</h2>
+<p id="krs-brief"></p>
+<ul id="krs-source" aria-label="固定拨弦时间与基准音"></ul>
+<div id="krs-trajectories" aria-label="按实际草稿生成的两版音高轨迹"></div>
+</section>
+<section class="krs-card" aria-labelledby="krs-check-title">
+<p class="krs-kicker">03 / KEEP THE NOTE RINGING</p><h2 id="krs-check-title">核对落回原音与保留余音</h2>
+<p>松错弦不会改变主弦。松押改变的是同一次拨弦的音高；止音截断这次声音，不能把余音的提前消失当作已经松回原音。</p>
+<div class="krs-actions"><button type="button" id="krs-check" class="krs-primary">核对 A 和 B</button><button type="button" id="krs-reset">清空本题</button></div>
+<p id="krs-result" role="status"></p><ul id="krs-feedback"></ul>
+</section>
+</div>
+<footer>这里只比较名义音分、松开时点和可听余音，不测真实指力或具体流派的演奏。<a href="./koto-press-studio.html">上一站：箏押手工坊</a></footer>
+</main></body></html>
