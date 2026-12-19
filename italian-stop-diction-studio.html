@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a3444">
+<title>意大利声乐双辅音排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/italian-stop-diction-studio.css"><script type="module" src="./src/italian-stop-diction-studio-game.js"></script>
+</head><body>
+<a class="ids-skip" href="#ids-controls">跳到闭塞时轨工作台</a>
+<header class="ids-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#italian-stop-diction-studio">学院图谱</a></header>
+<main>
+<header class="ids-hero"><p class="ids-kicker">VOCAL WING / VOWEL, CLOSURE, RELEASE</p><h1>意大利声乐双辅音排练台</h1>
+<p>前一元音先结束，闭塞留出一段时距，释放只响一次。比较短闭塞和长闭塞，本合成练习每版只用一次释放，下一元音仍落在谱面时点。</p>
+<div class="ids-actions" role="group" aria-label="练习谱面"><button id="ids-guide" type="button" aria-pressed="true">导练</button><button id="ids-transfer" type="button" aria-pressed="false" disabled>独立换词</button></div>
+</header>
+<section class="ids-controls" id="ids-controls" tabindex="-1" aria-label="元音和闭塞时点">
+<div class="ids-inputs"><label>写入版本<select id="ids-take"></select></label><label>前元音结束<select id="ids-cut"></select></label><label>释放次数<select id="ids-release"></select></label><label>下一元音开始<select id="ids-next"></select></label></div>
+<div class="ids-actions"><button type="button" id="ids-commit" class="ids-primary" disabled>写入这版时点</button><button type="button" id="ids-clear" disabled>清除此版</button><button type="button" id="ids-reference">听固定谱钟</button><button type="button" id="ids-play-a">听 A 短闭塞</button><button type="button" id="ids-play-b">听 B 长闭塞</button><button type="button" id="ids-stop" disabled>停止</button><label class="ids-mute"><input type="checkbox" id="ids-mute">静音</label></div>
+<p id="ids-selection" role="status"></p>
+</section>
+<div class="ids-grid">
+<section class="ids-card ids-stage" id="ids-stage" aria-labelledby="ids-stage-title">
+<p class="ids-kicker">01 / REHEARSAL BOOTH AND SCORE CLOCK</p><h2 id="ids-stage-title">发声廊与闭塞门</h2>
+<p id="ids-stage-key">点左右站牌选择要编辑的元音时点，再点光轨；闭塞门的按钮选择释放次数。光脉冲只跟随主动试听的合成事件；写入前时点只是预选。</p>
+<div class="ids-stage-options"><label>时轨标记<select id="ids-rail"><option value="cut">前元音结束</option><option value="next">下一元音</option></select></label><label>时段<select id="ids-time-bank"></select></label></div>
+<canvas id="ids-canvas" tabindex="0" aria-label="立体发声廊，闭塞门与钢琴时轨" aria-describedby="ids-stage-key ids-stage-keys"></canvas>
+<p id="ids-fallback" hidden>未使用画布；使用上方原生控件可完成同样的编辑、试听与核对。</p>
+<p id="ids-stage-keys" class="ids-small">舞台键盘：↑↓ 换标记，←→ 换时点，Home / End 到两端，1 / 2 选释放次数，Enter 回到写入。</p>
+<p class="ids-return"><a id="ids-return-controls" href="#ids-controls">↑ 返回写入与试听</a></p>
+<p id="ids-audio" role="status" data-active="false" data-mode="">尚未播放。此处只有合成元音标记、短释放声与谱钟，不是发音示范录音。</p><p id="ids-play-proof"></p>
+</section>
+<section class="ids-card" aria-labelledby="ids-score-title"><p class="ids-kicker">02 / TWO VOWELS, ONE WRITTEN BEAT</p><h2 id="ids-score-title">固定音高与两版闭塞时钟</h2><p id="ids-brief"></p>
+<ul id="ids-source" aria-label="固定谱钟与元音谱面"></ul><div id="ids-trajectories" aria-label="两版合成时序"></div></section>
+<section class="ids-card" aria-labelledby="ids-check-title"><p class="ids-kicker">03 / SINGLE RELEASE, DIFFERENT SPACE</p><h2 id="ids-check-title">核对闭塞、释放和下一拍</h2>
+<p>听前一元音何时停、释放响几次，再听后一元音是否仍与固定谱钟对齐。这里只比较这个练习的时距，不把它当作所有歌词、语速或歌者的标准。</p>
+<div class="ids-actions"><button type="button" id="ids-check" class="ids-primary">核对 A 和 B</button><button type="button" id="ids-reset">清空本题</button></div>
+<p id="ids-result" role="status"></p><ul id="ids-feedback"></ul></section>
+</div>
+<footer>这是声乐咬字的合成时序练习；未合成词首辅音，不是完整词音。不识别声音、不访问麦克风，不评判真实意大利语发音或演唱技巧。<a href="./vowel-resonance-bridge.html">延伸练习：元音共鸣桥</a></footer>
+</main></body></html>
