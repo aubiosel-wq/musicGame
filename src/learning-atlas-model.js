@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'cadence-workshop': { area:'score', focus:'辨识欺骗终止与终止回避：分开标记预期到达与本句收束，听低音与高声部证据。', before:['harmony-forge','form-archive'] },
   'transmission-stages': { area:'culture', focus:'沿走廊穿门分别就座，比较雅乐三管与能乐随拍的独立教学模型；两室预览不计分。', before:[] },
   'concert-hall': { area:'pulse', focus:'通过两组打击乐练双声部节奏，再用预备拍指挥七拍子。', before:[] },
   'rhythm-crossroads': { area:'pulse', focus:'探索不同循环和分组，看节奏如何变化并在同一周期相遇。', before:['concert-hall'] },

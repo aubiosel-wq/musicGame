@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172739">
+ <title>终止辨听工坊 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/cadence-workshop.css">
+ <script type="module" src="./src/cadence-workshop-game.js"></script>
+</head>
+<body>
+<a class="cad-skip" href="#cad-stage">跳到终止走廊</a>
+<header class="cad-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#cadence-workshop">返回学院图谱</a></header>
+<main>
+<header class="cad-hero">
+ <p class="cad-kicker">PHRASE HALL / WHERE DID IT LAND?</p><h1>终止辨听工坊</h1>
+ <p>你预期乐句在哪里到达？实际听到它在哪里结束？先分开写下两个位置，再把临近的低音和高声部作为证据，检验是欺骗解决还是终止回避。</p>
+ <details class="cad-intro"><summary>先读两种落点的区别</summary>
+  <p>欺骗解决先看原本指向主和弦的进行实际去了哪里。终止回避还要检查原有乐句有没有真正关闭，以及新分组是不是从那个时点就开始。只认出一个和弦或只看到旋律移动，不足以判清两种写法。</p>
+ </details>
+ <p class="cad-small">原创导练 A、B 都通过才解锁换拍独立题。</p>
+ <div class="cad-actions" role="group" aria-label="选择不同材料"><button id="cad-guide" type="button" aria-pressed="true">原创导练</button><button id="cad-transfer" type="button" aria-pressed="false" disabled>换拍独立题</button></div>
+</header>
+<div class="cad-dock" id="cad-controls" tabindex="-1" role="group" aria-label="写入草稿与真实试听">
+ <div class="cad-fields">
+  <label>录例<select id="cad-take" autocomplete="off"><option value="a">A 版</option><option value="b">B 版</option></select></label>
+  <label>操作<select id="cad-tool" autocomplete="off">
+   <option value="promised">预期到达</option><option value="actual">实际收束</option><option value="outcome">终止判断</option><option value="grouping">乐句归属</option>
+   <option value="bassBefore">低音前证据</option><option value="bassAt">低音入点证据</option><option value="sopranoBefore">高声部前证据</option><option value="sopranoAt">高声部入点证据</option>
+  </select></label>
+  <label>原谱时位<select id="cad-tick" autocomplete="off"><option value="">未选</option></select></label>
+  <label>本项判断<select id="cad-choice" autocomplete="off" disabled><option value="">未选</option></select></label>
+  <label>真实事件<select id="cad-event" autocomplete="off" disabled><option value="">未选</option></select></label>
+ </div>
+ <div class="cad-transport">
+  <div class="cad-actions cad-primary-row"><button type="button" class="cad-primary" id="cad-commit">写入</button><select id="cad-part" aria-label="选择原声的实际声部" autocomplete="off"><option value="all">全奏（含内声部）</option><option value="bass">低音</option><option value="soprano">高声部</option></select><button type="button" id="cad-play">听全段</button><button type="button" id="cad-stop" disabled>停止</button></div>
+  <div class="cad-actions cad-cues"><button type="button" id="cad-play-promised" disabled>听预期点附近</button><button type="button" id="cad-play-actual" disabled>听收束点附近</button></div>
+ </div>
+ <p id="cad-selection" class="cad-readout" aria-live="polite"></p><p id="cad-preview" class="cad-readout cad-preview" role="status"></p>
+</div>
+<div class="cad-grid">
+<section class="cad-card cad-stage" id="cad-stage" aria-labelledby="cad-stage-title">
+ <p class="cad-kicker">01 / TWO MARKS, SAME CLOCK</p><h2 id="cad-stage-title">两个落点，一条走廊</h2>
+ <p id="cad-stage-key" class="cad-small">◆ 是你写的预期点，■ 是你写的实际收束点。它们各有自己的轨道，就算写在同一拍也不会合并。棋盘上的格只是原谱时钟，不标哪一格是正确答案。</p>
+ <canvas id="cad-canvas" tabindex="0" aria-label="可以分别预选预期、实际收束和其他证据。横轴是同一个真实时钟；上方写入才改变草稿。" aria-describedby="cad-stage-key cad-keys"></canvas>
+ <p id="cad-fallback" hidden>立体走廊不可用。上方原生控件仍可选择、写入、试听和检验。</p>
+ <p id="cad-keys" class="cad-small">键盘在舞台：左右方向键预览，Page Up / Down 翻候选页，回车只预选。上方「写入」才改草稿。</p>
+ <p class="cad-return-line"><a id="cad-return-controls" href="#cad-controls">↑ 回到写入与试听</a></p>
+ <div class="cad-actions"><label class="cad-mute"><input id="cad-muted" type="checkbox">静音</label><button id="cad-reset" type="button">清空本版草稿</button></div>
+ <p id="cad-audio" class="cad-status" role="status">主动选择试听前没有声音。</p>
+</section>
+<section class="cad-card" aria-labelledby="cad-title">
+ <p class="cad-kicker">02 / YOUR TWO LOCATIONS</p><h2 id="cad-title">你的两条边界</h2><p id="cad-brief"></p>
+ <div id="cad-score" class="cad-paper" role="img" aria-label="同一时钟上的本人预期标记与实际收束标记"></div>
+ <details><summary>按时钟读我的草稿</summary><ol id="cad-score-text"></ol></details>
+ <a href="#cad-stage" class="cad-link">回到终止走廊</a>
+</section>
+<section class="cad-card" aria-labelledby="cad-check-title">
+ <p class="cad-kicker">03 / LISTEN OR READ THE EVIDENCE</p><h2 id="cad-check-title">分别检验和声与乐句</h2>
+ <p>听觉路径请先完整播放全奏（含内声部）。随后可独听声部或回听两个独立标记。也可明确打开谱面，按书面证据完成；这不是未见听写。</p>
+ <button id="cad-notation-toggle" type="button" aria-expanded="false" aria-controls="cad-notation-panel">打开原始逐音时点</button>
+ <div id="cad-notation-panel" class="cad-evidence" hidden><p>原谱只给音高、时值与声部，不替你解释终止类别或乐句归属。读谱不会验证听辨。</p><ul id="cad-notation-data"></ul></div>
+ <p id="cad-inspect" class="cad-small">完整试听或明确打开谱面后，可查取事件证据。</p>
+ <ul id="cad-rows" aria-label="自己写入的边界与事件"></ul>
+ <div class="cad-actions"><button id="cad-check" class="cad-primary" type="button">检查两条边界与证据</button></div>
+ <p id="cad-result" class="cad-status" role="status"></p><ul id="cad-errors"></ul>
+</section>
+</div>
+<footer>原创短谱与合成声部。仅检查这两组原创录例的局部证据，不认证真实听力，也不把同一种终止处理当成所有风格的规则。</footer>
+</main>
+</body>
+</html>
