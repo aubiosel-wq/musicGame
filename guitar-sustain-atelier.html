@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263e47">
+ <title>吉他余音接续台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/guitar-sustain-atelier.css"><script type="module" src="./src/guitar-sustain-atelier-game.js"></script>
+</head><body>
+<a class="gsa-skip" href="#gsa-stage">跳到六弦时轨</a>
+<header class="gsa-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#guitar-sustain-atelier">学院图谱</a></header>
+<main>
+ <header class="gsa-hero"><p class="gsa-kicker">SIX STRINGS / TWO VOICES IN TIME</p><h1>吉他余音接续台</h1>
+ <p>让低音持续，同时把旋律接下去。分别写弦品和计划松弦时点；如果新音提前占了同一弦，上一音的余音会在新起音处截断。</p>
+ <div class="gsa-actions" role="group" aria-label="选择谱例"><button type="button" id="gsa-guide" aria-pressed="true">导练双声部</button><button type="button" id="gsa-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+ </header>
+ <section class="gsa-dock" id="gsa-controls" tabindex="-1" aria-label="写弦品和松弦">
+  <div class="gsa-inputs"><label>音位<select id="gsa-note"></select></label>
+   <label>舞台工具<select id="gsa-tool"><option value="position">弦品</option><option value="release">松弦</option></select></label>
+   <label>哪根弦<select id="gsa-string"></select></label><label>哪一品<select id="gsa-fret"></select></label><label>结束刻<select id="gsa-release"></select></label>
+  </div>
+  <div class="gsa-actions"><button type="button" id="gsa-commit-position" class="gsa-primary" disabled>写入弦品</button><button type="button" id="gsa-commit-release" class="gsa-primary" disabled>写入松弦</button>
+   <button type="button" id="gsa-reference">听固定谱面</button><button type="button" id="gsa-play-draft">听实际草稿</button><button type="button" id="gsa-stop" disabled>停止</button>
+  </div><p id="gsa-selection" role="status"></p>
+ </section>
+ <div class="gsa-grid">
+ <section class="gsa-card gsa-stage-card" id="gsa-stage" aria-labelledby="gsa-stage-title">
+  <p class="gsa-kicker">01 / SOUND RUNS ALONG EACH STRING</p><h2 id="gsa-stage-title">六弦时轨与松弦刻</h2>
+  <p id="gsa-stage-key">左侧选弦，底部选品或松弦刻。长条是已写计划；打开实际轨迹后，短条显示实响，虚线标出被截去的尾音。不写入就不改草稿。</p>
+  <canvas id="gsa-canvas" tabindex="0" aria-label="六根有深度的弦轨、品位和松弦刻" aria-describedby="gsa-stage-key gsa-stage-keys"></canvas>
+  <p id="gsa-fallback" hidden>无画布时可在上方原生控件写入弦品和松弦；也可在下方听草稿或查看实际轨迹。</p>
+  <p id="gsa-stage-keys" class="gsa-small">舞台键盘：上下选弦，左右选品或时间，Page Up / Down 换窗，Enter 返回相应写入。</p>
+  <p id="gsa-preview" role="status"></p><p class="gsa-return"><a id="gsa-return-controls" href="#gsa-controls">↑ 回到写入与播放</a></p>
+  <div class="gsa-actions"><button id="gsa-trace" type="button" aria-pressed="false">查看实际轨迹</button><label class="gsa-mute"><input id="gsa-mute" type="checkbox">静音</label><button id="gsa-reset" type="button">清空本题</button></div>
+  <p id="gsa-audio" role="status" data-active="false" data-mode="">主动操作前不播放。音色是合成近似。</p>
+  <p id="gsa-trace-status" role="status"></p>
+ </section>
+ <section class="gsa-card" aria-labelledby="gsa-score-title">
+  <p class="gsa-kicker">02 / SAME SCORE, DIFFERENT SOUNDING TAIL</p><h2 id="gsa-score-title">两声部固定谱面与接续草稿</h2>
+  <p id="gsa-brief"></p><div id="gsa-score" aria-label="固定谱面音名与原始时间"></div>
+  <ol id="gsa-rows" class="gsa-rows" aria-label="已写的四个音位"></ol>
+ </section>
+ <section class="gsa-card" aria-labelledby="gsa-check-title">
+  <p class="gsa-kicker">03 / INTENT AND PHYSICAL SOUND</p><h2 id="gsa-check-title">核对计划和真正唱响的尾音</h2>
+  <p>计划正好在下一次同弦起音前结束，交接可以成立；要求保持更长时，同弦新起音会截断上一音。写了正确时值不代表实际响了这么久。</p>
+  <button type="button" id="gsa-check" class="gsa-primary">核对接续</button><p id="gsa-result" role="status"></p><ul id="gsa-feedback"></ul>
+ </section>
+ </div>
+ <footer>固定谱例是两段原创合成示范。用标准调弦和有限的同时跨度模型；不检测真吉他、指法顺畅度、自然衰减或真人演奏水平。</footer>
+</main></body></html>
