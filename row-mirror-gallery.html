@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242638">
+<title>十二音列镜廊 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/row-mirror-gallery.css">
+<script type="module" src="./src/row-mirror-gallery-game.js"></script>
+</head>
+<body>
+<a class="rmg-skip" href="#rmg-controls">跳到音列写入</a>
+<header class="rmg-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#row-mirror-gallery">学院图谱</a></header>
+<main>
+<header class="rmg-intro">
+  <p class="rmg-kicker">作曲工坊 / 音级与顺序</p>
+  <h1>十二音列镜廊</h1>
+  <p>沿十二音级环选择音，再把它们依次写进自己的十二个位置。把原列的音程方向翻到镜中，或在镜像以后从另一端读回去。</p>
+  <div class="rmg-actions rmg-cases" role="group" aria-label="选择作曲案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 反行（倒影）I</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 逆行反行 RI</button>
+  </div>
+  <p id="rmg-mode-note" class="rmg-note">音级相同不要求在同一八度；十二个音级每个只用一次，也不等于顺序正确。</p>
+</header>
+<div class="rmg-workspace">
+  <section class="rmg-panel rmg-stage" aria-labelledby="rmg-stage-title">
+    <div class="rmg-heading"><div><p class="rmg-kicker">01 / 音级环与写入长廊</p><h2 id="rmg-stage-title">镜中转身</h2></div><span class="rmg-badge">只描绘已写音</span></div>
+    <p id="rmg-stage-key">环上十二席相隔一个半音，下方十二格保留先后顺序。画面只预选音级与位置，不自行生成镜像或写答案。</p>
+    <canvas id="rmg-canvas" tabindex="0" aria-label="十二音级圆环、固定原列和十二个草稿位置" aria-describedby="rmg-stage-key rmg-stage-keys"></canvas>
+    <p id="rmg-fallback" hidden>未使用画布。下方有同样的音级、位置和完整原列；可以独立完成写入和核对。</p>
+    <p id="rmg-stage-keys" class="rmg-note">聚焦镜廊后，左右键切换草稿位置，上下键变换预选音级。</p>
+    <p class="rmg-return"><a id="rmg-return-controls" href="#rmg-controls">回到写入控件 ↓</a></p>
+  </section>
+  <section id="rmg-controls" class="rmg-panel" tabindex="-1" aria-labelledby="rmg-controls-title">
+    <p class="rmg-kicker">02 / 保留顺序，再写镜像</p>
+    <h2 id="rmg-controls-title">写自己的十二音列</h2>
+    <div id="rmg-summary" aria-label="当前案例的原列和锚点说明"></div>
+    <div id="rmg-source" aria-label="原列固定顺序"></div>
+    <div class="rmg-fields">
+      <label>要编辑的位置<select id="rmg-slot" aria-label="要编辑的位置"></select></label>
+      <label>预选音级<select id="rmg-pitch" aria-label="预选音级"></select></label>
+    </div>
+    <div class="rmg-actions"><button type="button" id="rmg-commit" class="rmg-primary" disabled>把音级写到此格</button><button type="button" id="rmg-clear" disabled>清除此格</button></div>
+    <p id="rmg-status" role="status">先选位置与音级，再写入。</p>
+    <div id="rmg-draft" aria-label="我写入的十二个位置"></div>
+  </section>
+</div>
+<div class="rmg-workspace rmg-review">
+  <section class="rmg-panel" aria-labelledby="rmg-listen-title">
+    <p class="rmg-kicker">03 / 分清相同音级与不同走向</p>
+    <h2 id="rmg-listen-title">试听原列与我的音列</h2>
+    <p>未写的格仍然留空，重复的音级也会照写法播放。换试听音域只改变发声八度，不改写入。</p>
+    <label class="rmg-register">试听音域<select id="rmg-register" aria-label="试听音域"><option value="home">原试听音域</option><option value="octave-up">高一个八度</option></select></label>
+    <div class="rmg-actions rmg-transport"><button type="button" id="rmg-play-source">听原列</button><button type="button" id="rmg-play-draft" class="rmg-primary">听我的音列</button><button type="button" id="rmg-stop" disabled>停止试听</button></div>
+    <label class="rmg-visual-only"><input type="checkbox" id="rmg-visual-only"> 仅看音列，不记作听过</label>
+    <p id="rmg-playhead">试听时间尺待命。</p>
+    <p id="rmg-play-proof">当前写法尚未完整试听。</p>
+  </section>
+  <section class="rmg-panel" aria-labelledby="rmg-check-title">
+    <p class="rmg-kicker">04 / 独立核对</p>
+    <h2 id="rmg-check-title">都是十二音，顺序也对吗？</h2>
+    <p>把音级是否各用一次、锚点和具体变形分别核对。本题不以这种操作替代其他作曲方法或风格判断。</p>
+    <div class="rmg-actions"><button type="button" id="rmg-check" class="rmg-primary" disabled>核对当前音列</button><button type="button" id="rmg-reset">清空本案草稿</button></div>
+    <div id="rmg-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>原列与合成声音均为原创教学示意，不引用商业作品、录音或影视素材。 <a href="./learning-atlas.html#row-mirror-gallery">回学院图谱</a></footer>
+</main>
+</body>
+</html>
