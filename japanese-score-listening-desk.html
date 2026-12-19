@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#393b40">
+<title>和乐谱听证台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/japanese-score-listening-desk.css"><script type="module" src="./src/japanese-score-listening-desk-game.js"></script>
+</head><body>
+<a class="jsl-skip" href="#jsl-controls">跳到展台写入</a>
+<header class="jsl-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#japanese-score-listening-desk">学院图谱</a></header>
+<main>
+<header class="jsl-hero"><p class="jsl-kicker">COLLECTION WING / WHAT THE SIGN MEANS</p><h1>和乐谱听证台</h1>
+<p>同一个形状，放到不同谱架会变成不同的动作。先在筝乐与管絃两桌读谱，再把谱本、单声部演示和合奏见证放到各自的证据槽。</p>
+<p class="jsl-return"><a id="jsl-corridor-return" href="./koto-practice-corridor.html" referrerpolicy="no-referrer">← 回筝弦排练长廊入口</a> · <a href="./koto-lineage-gallery.html">筝曲版本与传承厅</a></p>
+<div class="jsl-actions" role="group" aria-label="切换练习"><button id="jsl-guide" type="button" aria-pressed="true">导练</button><button id="jsl-transfer" type="button" aria-pressed="false" disabled>换一组例子</button></div>
+</header>
+<section id="jsl-controls" class="jsl-controls" tabindex="-1" aria-label="展台与证据写入">
+<div id="jsl-inputs" class="jsl-inputs"><label>展台<select id="jsl-board"></select></label><label>证据槽位<select id="jsl-field"></select></label><label>要放上的牌<select id="jsl-value"></select></label></div>
+<div class="jsl-actions"><button id="jsl-commit" type="button" class="jsl-primary" disabled>把牌放进当前槽位</button><button id="jsl-clear" type="button" disabled>撤回当前牌</button></div>
+<p id="jsl-selection" role="status"></p>
+</section>
+<div class="jsl-grid">
+<section class="jsl-card jsl-stage" aria-labelledby="jsl-stage-title"><p class="jsl-kicker">01 / TWO PHYSICAL READING BAYS</p><h2 id="jsl-stage-title">筝乐谱架与管絃席位</h2><p id="jsl-active-bay" aria-live="polite"></p>
+<p id="jsl-stage-key">选择一个谱架和牌位，再预选牌面；写入才把牌放过去。灯只跟随本页原创模型，不会跟随外部录音。</p>
+<div class="jsl-stage-options"><label>显示牌位<select id="jsl-field-bank"></select></label><label>显示牌面<select id="jsl-value-bank"></select></label></div>
+<canvas id="jsl-canvas" tabindex="0" aria-label="筝乐与管絃谱架、可移动的证据牌和独立原创提示轨" aria-describedby="jsl-stage-key jsl-stage-keys"></canvas>
+<p id="jsl-fallback" hidden>此处不使用画布；同样可用上方原生控件预选、放牌和试听。</p>
+<p id="jsl-stage-keys" class="jsl-small">舞台键盘：1 / 2 换台，↑↓ 选槽位，←→ 选牌面，Enter 返回写入。</p>
+<p class="jsl-return"><a id="jsl-return-controls" href="#jsl-controls">↑ 返回展台写入</a></p>
+</section>
+<section class="jsl-card" aria-labelledby="jsl-source-title"><p class="jsl-kicker">02 / PRIMARY SOURCE, SEPARATE WINDOWS</p><h2 id="jsl-source-title">在出处读谱、听原演示</h2>
+<p>链接会打开独立来源。本页不下载、嵌入或自动播放原演出，也不知道外部页面是否播放完毕。</p>
+<div id="jsl-sources"></div><div id="jsl-drafts"></div>
+</section>
+<section class="jsl-card" aria-labelledby="jsl-audio-title"><p class="jsl-kicker">03 / LOCAL SYNTHETIC MODEL ONLY</p><h2 id="jsl-audio-title">只听两座展台的原创提示</h2>
+<p>这些是本页自编的弦音与管絃分工色标，不是《六段调》或《越天乐》的实际旋律、录音或演奏复原。</p>
+<div class="jsl-actions"><button id="jsl-play-a" type="button">听 A 台原创提示</button><button id="jsl-play-b" type="button">听 B 台原创提示</button><button id="jsl-play-b-without-bed" type="button">听 B 台撤去背景声层</button><button id="jsl-stop" type="button" disabled>停止</button><label class="jsl-mute"><input id="jsl-mute" type="checkbox">静音</label></div>
+<p id="jsl-audio" role="status" data-active="false" data-mode=""></p><p id="jsl-play-proof"></p><div id="jsl-program"></div>
+</section>
+<section class="jsl-card" aria-labelledby="jsl-check-title"><p class="jsl-kicker">04 / CHECK THE EVIDENCE, NOT THE TRADITION</p><h2 id="jsl-check-title">写出这批来源能证明的范围</h2>
+<p>记谱系统、单独演示、原处演出的证明范围不同。原创合成不算原演出，打开来源不算已听完。</p>
+<div id="jsl-claims" class="jsl-inputs"><label>年代能说明什么<select id="jsl-date"></select></label><label>这份演示中有什么<select id="jsl-performance"></select></label><label>能外推到何处<select id="jsl-scope"></select></label></div>
+<div class="jsl-actions"><button id="jsl-write-claim" type="button" class="jsl-primary">写入证据说明</button><button id="jsl-check" type="button" class="jsl-primary">核对本次比较</button><button id="jsl-reset" type="button">清空本次摆放</button></div>
+<p id="jsl-written-claim"></p><p id="jsl-result" role="status"></p><ul id="jsl-feedback"></ul>
+</section>
+</div>
+<footer>这里只核对这几份谱例和来源证据，不概括流派或评定真实演奏。<a href="./koto-practice-corridor.html" referrerpolicy="no-referrer">回筝弦排练长廊入口</a></footer>
+</main></body></html>
