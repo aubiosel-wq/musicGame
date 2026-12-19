@@ -22,6 +22,21 @@ node qa/device-quality-capture.cjs --engine webkit --headed --mode operator-decl
 
 This declaration is not verified or inferred. Headed Playwright still uses automation, and a short browser viewport is not a phone. Linux headless Chromium/WebKit reports are software probes, not iOS Safari or real-device results. Use the same artifact and fixture hashes, browser build, dimensions/DPR, motion preference, trial count and runner conditions for comparisons. Do not compare headless and declared-physical runs as if only one variable changed.
 
+## 合奏排练厅：软件比较、实机操作、首次试玩分开
+
+**软件（S）**：独立的 Hall 探针只服务与指定 Git 树逐文件匹配的公开资源及本地 Canvas 对照。默认三个独立的配对上下文，顺序交替；初次加载、静置、启动试听三个观察点分开。另用 `--scenario guided-cue` 测实际指导预备小节，不执行敲击或写入成绩。本探针不测试窗口缩放、后台唤回、实体触控或声卡延迟。
+
+从干净提交导出到专用临时目录，在**副本**中执行 `node build.mjs`，不覆盖正在使用的旧构建。按需要以原仓库为 Git 来源：
+
+```sh
+node qa/concert-hall-quality-probe.cjs --repo "$repo" --dist "$scratch/dist" --source-commit "$commit"
+node qa/concert-hall-quality-probe.cjs --repo "$repo" --dist "$scratch/dist" --source-commit "$commit" --engine webkit --scenario guided-cue
+```
+
+依赖本地已有 Playwright 和所选浏览器；默认不写文件，选 `--output` 也不会覆写现有报告。运行时不采集参与者、输入内容、实际收听、屏幕录像或环境标识；只测本机回环。冷启动指新浏览器上下文、无 HTTP 缓存，不是磁盘冷启动。Canvas 计数是完成的目标 `drawImage` 调用，不等于显示器呈现帧；调度回调的最大空隙、首尾未覆盖区与 p95 都分开看。至少 20 个正相邻空隙且覆盖 ≥80% 才计算窗口描述性 p95，不合并相关帧；启动到应用显示播放中的时间不等于音箱发声。探针和另一场长期测试同机时，记录为并发下的功能检查，不能当成安静匹配环境的性能对比。
+
+**设备（O）**：[实际安装 Safari 的操作检查与空白回执](concert-hall-physical-check.md)。**学习（L）**：[首次试玩流程与记录边界](concert-hall-learner-pilot.md)。三条证据不互相顶替；设备和真人未执行的项目仍标未测。
+
 ## Recent interactive rooms: opt-in measurements
 
 The default Atlas / Restoration / Tempo matrix stays unchanged. Use a narrower viewport and enough independent fresh browser contexts to describe a p95 in the three newer editing rooms:
