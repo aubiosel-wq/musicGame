@@ -1,0 +1,88 @@
+:root{color-scheme:dark;--bg:#202034;--panel:#29263e;--layer:#3c3454;--edge:#81738c;--word:#fff2d9;--muted:#eee0e6;--gold:#f8c997;--mint:#d5c7fc;--paper:#f3e5d4;--dk:#2c263f;--ring:#f3c79c;--faa-gap:7rem}
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:0;scroll-padding-top:var(--faa-gap)}
+body{margin:0;min-width:0;background:radial-gradient(ellipse at top,#473b57 0,#29263e 39rem,var(--bg) 78rem);color:var(--word);font:400 1rem/1.6 system-ui,"Noto Sans SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--gold);text-underline-offset:.25em}
+a:hover{color:white}
+.faa-skip{position:absolute;z-index:5;left:1rem;top:-7rem;padding:.7rem;background:var(--dk)}
+.faa-skip:focus{top:1rem}
+.faa-bar,main{width:min(100%,78rem);margin-inline:auto}
+.faa-bar{display:flex;gap:.7rem 1rem;flex-wrap:wrap;justify-content:space-between;padding:.6rem clamp(.55rem,2vw,1.55rem);font-size:.85rem;font-weight:640}
+main{padding:0 clamp(.55rem,2vw,1.55rem) 1.7rem}
+.faa-hero{padding:clamp(.65rem,3vw,1.95rem);margin:0 0 .75rem;border:1px solid var(--edge);border-radius:1rem;background:radial-gradient(ellipse at top right,#7c4e4c99,transparent 65%),linear-gradient(115deg,#4c3759,#332948 57%,#39324d)}
+.faa-kicker{color:var(--gold);font-size:.68rem;font-weight:720;letter-spacing:.15em;margin:0 0 .35rem;overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,"Noto Serif SC",serif;line-height:1.19}
+h1{font-size:clamp(1.85rem,5vw,3.75rem);margin:.12rem 0 .62rem;font-weight:710;letter-spacing:.015em}
+h2{font-size:clamp(1.21rem,2.75vw,1.76rem);margin:.12rem 0 .49rem}
+p{margin:.42rem 0 .67rem}
+.faa-hero>p:not(.faa-kicker){max-width:65ch;color:var(--muted)}
+.faa-intro{max-width:65ch;margin-bottom:.63rem}
+.faa-intro summary{width:fit-content;color:var(--gold);cursor:pointer;font-weight:600}
+.faa-intro p{font-size:.92rem}
+.faa-actions,.faa-transport{display:flex;align-items:stretch;flex-wrap:wrap;gap:.35rem}
+button,select{min-height:44px;min-width:44px;max-width:100%;border:1px solid #9980a0;border-radius:.47rem;background:#433751;color:#fff2dc;padding:.33rem .65rem;font:600 .86rem/1.2 system-ui,sans-serif}
+button{cursor:pointer}
+button:hover:not(:disabled),select:hover:not(:disabled){background:#594265;border-color:var(--gold)}
+button[aria-pressed=true],.faa-primary{background:#f6cf89;color:#2c263e;border-color:#ffdd9d}
+button[aria-pressed=true]:hover,.faa-primary:hover:not(:disabled){background:#ffe0a6;color:#202034}
+button:disabled,select:disabled{opacity:.72;cursor:default}
+:focus-visible{outline:3px solid #fff1c5;outline-offset:3px}
+.faa-dock{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:minmax(15rem,1.6fr) minmax(12rem,1fr);gap:.3rem .58rem;align-items:end;padding:.47rem;margin-bottom:.66rem;border:1px solid #9980a0;border-radius:.7rem;background:#483751;box-shadow:0 .32rem .8rem #1d162699;min-width:0}
+.faa-forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.29rem;grid-row:auto}
+.faa-forms label{min-width:0;display:grid;gap:.1rem;align-content:end;color:var(--muted);font-size:.72rem;font-weight:650}
+.faa-forms select{width:100%;min-width:0}
+.faa-transport{min-width:0;flex-wrap:nowrap;align-items:stretch}
+
+.faa-transport>*{flex:1 1 0;min-width:0;padding-inline:.24rem;white-space:nowrap}
+.faa-readout{grid-column:1/-1;margin:0;min-width:0;min-height:1.2em;font-size:.87rem;font-weight:630;line-height:1.28;overflow-wrap:anywhere;color:var(--gold)}
+.faa-preview{font-size:.76rem;color:var(--muted)}
+.faa-preview:empty{min-height:.13rem}
+.faa-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,.8fr);align-items:start;gap:.62rem}
+.faa-stage-card{grid-row:span 2}
+.faa-card{min-width:0;padding:clamp(.42rem,1.48vw,1.22rem);border:1px solid var(--edge);border-radius:.75rem;background:linear-gradient(155deg,#3e344e,var(--panel) 65%)}
+.faa-card p:not(.faa-kicker),footer{color:var(--muted)}
+.faa-card ul,.faa-card ol{padding-left:1.28em;margin:.42rem 0 .6rem}
+.faa-card li+li{margin-top:.18rem}
+.faa-card :is(button,select,a,canvas,summary){scroll-margin-top:1rem}
+.faa-small{font-size:.85rem}
+#faa-canvas{display:block;width:100%;height:clamp(566px,52vw,680px);border:1px solid #a17a9a;border-radius:.59rem;background:#3d3250;touch-action:manipulation}
+.faa-status{min-height:1.2em;font-weight:640;overflow-wrap:anywhere}
+.faa-mute{display:flex;align-items:center;min-height:44px;gap:.36rem;padding:.15rem .6rem;border:1px solid var(--edge);border-radius:.45rem}
+.faa-mute input{accent-color:var(--gold);width:1.15rem;height:1.15rem}
+.faa-paper{overflow:hidden;background:var(--paper);color:var(--dk);border:1px solid #f1d5a0;border-radius:.53rem;min-height:6.25rem;margin:.4rem 0 .52rem}
+.faa-paper svg{display:block;width:100%;height:auto}
+.faa-evidence{padding:.42rem .53rem;margin:.54rem 0;background:#4d3c59;border-inline-start:3px solid var(--gold);font-size:.91rem}
+.faa-link{display:inline-block;margin:.4rem 0}
+footer{padding:.75rem 0 0;font-size:.83rem}
+@media(max-width:900px){
+  :root{--faa-gap:14rem}
+  .faa-grid,.faa-dock{grid-template-columns:1fr}
+  .faa-forms{grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .faa-stage-card{grid-row:auto}
+  .faa-transport{max-width:27rem}
+}
+@supports selector(label:has(> select:disabled)){
+  .faa-forms>label:has(>select:disabled){display:none}
+}
+@media(max-width:520px){
+  .faa-forms label,.faa-readout{font-size:.78rem}
+  button,select{font-size:.77rem;padding-inline:.29rem}
+  .faa-transport{gap:.29rem}
+  #faa-canvas{height:570px}
+}
+@media(max-height:485px){
+  :root{--faa-gap:1rem}
+  .faa-dock{position:static}
+}
+@media(forced-colors:active){
+  .faa-card,.faa-hero,.faa-dock,.faa-paper,.faa-evidence{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}
+  .faa-kicker,.faa-card p:not(.faa-kicker),.faa-forms label,.faa-readout,footer{color:CanvasText}
+  [aria-pressed=true]{border:2px solid Highlight}
+  :focus-visible{outline:3px solid Highlight}
+  #faa-canvas{display:none}
+  .faa-paper svg text{fill:CanvasText}
+  .faa-paper svg :is(path,line,rect,ellipse,circle){stroke:CanvasText;fill:none}
+}
+
+@media(max-width:520px){.faa-transport select{flex-grow:1.52}.faa-transport button{flex-grow:.76}}

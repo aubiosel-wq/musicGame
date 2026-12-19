@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#282741">
+ <title>赋格答题工坊 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/fugue-answer-atelier.css">
+ <script type="module" src="./src/fugue-answer-atelier-game.js"></script>
+</head>
+<body>
+<a class="faa-skip" href="#faa-stage">跳到三声部织架</a>
+<header class="faa-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#fugue-answer-atelier">返回学院图谱</a></header>
+<main>
+<header class="faa-hero">
+ <p class="faa-kicker">FUGAL EXPOSITION / THREE REAL ENTRANCES</p><h1>赋格答题工坊</h1>
+ <p>三次进入共用一个时钟。A 是固定主题，B 是你写的答题，C 是固定回主。再写一段 A 对题，把同一段移交给 B，让它在 C 进入后的确切时点和音区重新出现。</p>
+ <details class="faa-intro"><summary>先看实答、调性答题和连续持音</summary>
+   <p>实答保持每个音之间的音程；调性答题会调整个别音，维持特定的主属关系。先在自己的 B 声部实际写和听，再标明与逐音上移纯五度相比，有哪个音真正改变。A 跨过第二入口的尾音一直响，不因 B 进入而重新发声。</p>
+ </details>
+ <div class="faa-actions" role="group" aria-label="选择原创赋格谱例"><button id="faa-guide" type="button" aria-pressed="true">原谱导练</button><button id="faa-transfer" type="button" aria-pressed="false" disabled>换拍独立题</button></div>
+</header>
+<div class="faa-dock" role="group" aria-label="写谱、见证与实际试听">
+ <div class="faa-forms">
+   <label>操作<select id="faa-tool" autocomplete="off"><option value="answer">写 B 答题</option><option value="counter">写 A 对题</option><option value="transfer">移入 B 对题</option><option value="witness">写分类和证据</option></select></label>
+   <label>音符位置<select id="faa-slot" autocomplete="off"><option value="">选择音符</option></select></label>
+   <label>写入音高<select id="faa-pitch" autocomplete="off"><option value="">未写</option></select></label>
+   <label>进入时格<select id="faa-launch" autocomplete="off"><option value="">选择进入</option></select></label>
+   <label>对题音区<select id="faa-register" autocomplete="off" disabled><option value="">选择移位</option></select></label>
+   <label>答题分类<select id="faa-answer-kind" autocomplete="off" disabled><option value="unset">未声明</option><option value="real">实答／完全移位</option><option value="tonal">调性答题</option></select></label>
+   <label>变化证据<select id="faa-witness" autocomplete="off" disabled><option value="">未声明</option><option value="none">没有变化音符</option></select></label>
+ </div>
+ <div class="faa-transport">
+   <button type="button" class="faa-primary" id="faa-commit">写入</button>
+   <select id="faa-part" aria-label="试听哪条实际声部或材料" autocomplete="off"><option value="all">合听</option><option value="a">A 声部</option><option value="b">B 声部</option><option value="c">C 声部</option><option value="answer">只听答题</option><option value="counter">只听 A 对题</option><option value="carry">只听 B 承接</option></select>
+   <button type="button" id="faa-play">试听</button><button type="button" id="faa-stop" disabled>停止</button>
+ </div>
+ <p id="faa-selection" class="faa-readout" aria-live="polite"></p><p id="faa-preview" class="faa-readout faa-preview" role="status"></p>
+</div>
+<div class="faa-grid">
+<section class="faa-card faa-stage-card" id="faa-stage" aria-labelledby="faa-stage-title">
+ <p class="faa-kicker">01 / FIXED ENTRIES, ONE SHARED CLOCK</p><h2 id="faa-stage-title">三声部织架</h2>
+ <p id="faa-stage-key" class="faa-small">横向是原谱时格，纵向是实际音高。A 的源主题和 C 的回主不动；A 对题移入 B 时保留原音型，但会在你选的时间与音区发声。音符的头表示起音，横线表示继续发声；A 持音跨过 B 的边界时，没有第二个音头。</p>
+ <canvas id="faa-canvas" tabindex="0" aria-label="A 主题、B 答题与 C 回主的固定时钟及实际音高。织架只预选，不改草稿。" aria-describedby="faa-stage-key faa-keys"></canvas>
+ <p id="faa-fallback" hidden>立体织架不可用。上方原生控件仍可写入全部音符、进场、对题转交和见证，也可以试听。</p>
+ <p id="faa-keys" class="faa-small">键盘在舞台：1 选音位或见证点，2 选音高或移位，3 选进场或答题类型。方向键预览，Page Up / Down 翻窗，回车只选择；上方「写入」才改草稿。</p>
+ <div class="faa-actions"><label class="faa-mute"><input type="checkbox" id="faa-muted">静音</label><button type="button" id="faa-reset">清空这份草稿</button></div>
+ <p id="faa-audio" role="status" class="faa-status">主动选择试听前没有声音。</p>
+</section>
+<section class="faa-card faa-score-card" aria-labelledby="faa-title">
+ <p class="faa-kicker">02 / UNCHANGED AND AUTHORED MATERIAL</p><h2 id="faa-title">三条真实声部</h2><p id="faa-brief"></p>
+ <div id="faa-score" class="faa-paper" role="img" aria-label="固定和已写声部的实际音高、时格、连续持音与对题转交"></div>
+ <details><summary>按原始时格读三条声部</summary><ol id="faa-score-text"></ol></details><a class="faa-link" href="#faa-stage">到三声部织架</a>
+</section>
+<section class="faa-card faa-check-card" aria-labelledby="faa-check-title">
+ <p class="faa-kicker">03 / CLASSIFY AND ANCHOR A WITNESS</p><h2 id="faa-check-title">实答、调性答题与对题转交</h2>
+ <p>先声明自己的分类。再从实际写出的答题里找与逐音上移纯五度不同的位置；如果没有调整，明确选择「没有变化音符」。对题的时点、移位和新声部另外核对。</p>
+ <ul id="faa-rows" aria-label="当前答题、对题及承接草稿"></ul>
+ <div class="faa-actions"><button type="button" class="faa-primary" id="faa-check">检查实际三次进入</button></div>
+ <p id="faa-result" class="faa-status" role="status"></p><ul id="faa-errors"></ul>
+</section>
+</div>
+<footer>仅使用原创短谱与合成声部。这里核对明确的赋格操作，不认证所有历史赋格风格、作曲或演奏能力。</footer>
+</main>
+</body></html>
