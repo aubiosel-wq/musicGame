@@ -1,5 +1,8 @@
 import {ROOMS,LOW_HZ,DETAIL_HZ,clamp,linear,decibels,roomPoint,initialSettings,summarize,gradeRoom,sourceSamples} from './mix-control-room-model.js';
 import {mountMixScene} from './mix-control-room-scene.js';
+import {
+ MIX_METER_FFT_SIZE,MIX_METER_TAU_SECONDS,beginMixMeterEpoch,closeMixMeterEpoch,createMixMeterClock,observeMixMeter
+} from './mix-meter-clock-model.js';
 
 const $=(id)=>document.getElementById('mx-'+id);
 const rooms=[...document.querySelectorAll('[data-room]')],chains=[...document.querySelectorAll('[data-chain]')];
@@ -14,7 +17,8 @@ const checkNames={
  detail:'225 Hz 主体保留',pan:'声像位置',
 };
 let roomID='practice', settings=initialSettings(roomID), chain='B', unlocked=false;
-let context=null, buffer=null, playing=null, scene=null, request=0, frame=0, meterSeries=[];
+let context=null, buffer=null, playing=null, scene=null, request=0, frame=0;
+let meterClock=createMixMeterClock(),meterInactive='idle',meterAutomationAt=null;
 const currentRoom=()=>ROOMS[roomID];
 const stats=()=>summarize(currentRoom(),settings);
 const option=(name)=>name==='sx'?settings.source[0]:name==='sz'?settings.source[1]:name==='mx'?settings.mic[0]:name==='mz'?settings.mic[1]:settings[name];
@@ -31,7 +35,7 @@ function model(p){
  text('echo',level(p.paths.echoDb));
  text('delay',p.paths.delayMs.toFixed(2)+' ms');
  text('peak',level(p.peakDb,'dBFS'));
- if(!playing){text('low',level(p.lowDb));text('detail',level(p.detailDb));text('eq-label','模拟估算');}
+ if(!playing||context?.state!=='running'){text('low',level(p.lowDb));text('detail',level(p.detailDb));text('eq-label','模拟估算');}
 }
 function refresh(){
  const room=currentRoom(), p=stats();
@@ -44,6 +48,7 @@ function refresh(){
  }
  model(p);
  text('live-chain',chain+' · '+(chain==='A'?'旁通':'处理'));
+ if(meterClock.status==='closed')paintMeter('inactive');
  for(const b of chains)b.setAttribute('aria-pressed',String(b.dataset.chain===chain));
  $('play').setAttribute('aria-pressed',String(Boolean(playing)));
  text('play',playing?'停止播放':'播放测试素材');
@@ -63,12 +68,45 @@ function objectives(){
  ];
  $('goals').replaceChildren(...rows.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
 }
-function clearMeter(){
- meterSeries=[];$('meter').value=0;text('live','— dBFS');
+function data(node,key,value){
+ if(value===null||value===undefined){if(node.dataset[key]!==undefined)delete node.dataset[key];return;}
+ const string=String(value);if(node.dataset[key]!==string)node.dataset[key]=string;
+}
+function paintMeter(state,peak=null,readAt=null){
+ const bar=$('meter'),live=$('live'),panel=$('meter-panel'),badge=$('meter-status');
+ for(const node of [bar,live,panel]){
+  data(node,'meterState',state);data(node,'meterChain',chain);data(node,'meterEpoch',meterClock.generation);
+ }
+ data(bar,'meterAudioAt',meterClock.audioAt);
+ data(bar,'meterAutomationAt',meterAutomationAt);
+ data(bar,'meterSourceAt',meterClock.status==='open'?playing?.audioStartAt:null);
+ data(bar,'meterReadyAt',meterClock.readyAt);
+ data(bar,'meterSampleRate',meterClock.sampleRate);
+ data(bar,'meterReadAt',readAt);
+ data(bar,'meterAudioTime',readAt);
+ const message=chain+' 链'+(state==='settling'?'等待链路稳定与新采样窗。':state==='ready'?'样本测量已更新。':
+   meterInactive==='nonrunning'?'的音频时钟未运行，不显示旧测量。':'未测量。');
+ if(badge.textContent!==message)badge.textContent=message;
+ if(state==='ready'){
+  const amount=level(decibels(peak),'dBFS');
+  if(live.textContent!==amount)live.textContent=amount;
+  bar.value=clamp(peak,0,1);bar.setAttribute('aria-valuetext',amount);bar.hidden=false;
+ }else{
+  bar.hidden=true;bar.value=0;bar.removeAttribute('aria-valuetext');
+  if(live.textContent!=='— dBFS')live.textContent='— dBFS';
+ }
+}
+function closeMeter(reason='idle'){
+ meterClock=closeMixMeterEpoch(meterClock);meterInactive=reason;meterAutomationAt=null;paintMeter('inactive');
+}
+function openMeter(v,at,automationAt=null){
+ if(context.state!=='running'||document.hidden){closeMeter('nonrunning');return;}
+ meterClock=beginMixMeterEpoch(meterClock,{audioAt:Math.max(at,v.audioStartAt),sampleRate:context.sampleRate,chain,identity:v.token});
+ meterAutomationAt=automationAt;v.lastMeterUI=-Infinity;
+ paintMeter(meterClock.status==='open'?'settling':'inactive');
 }
 function afterEdit(){
  $('result').hidden=true;
- meterSeries=[];
  updateAudio();
  refresh();
 }
@@ -80,7 +118,7 @@ function setControl(name,v){
 }
 function setChain(value){
  if(!['A','B'].includes(value)||value===chain)return;
- chain=value;clearMeter();updateAudio();refresh();
+ chain=value;updateAudio();refresh();
  say(value==='A'?'监听 A：同一位置的录音，旁通增益、高通和声像。':'监听 B：应用增益、高通和声像。');
 }
 function selectRoom(value){
@@ -100,53 +138,77 @@ function score(){
  say(pass?roomID==='practice'?'近场录音通过。已解锁不同反射、EQ 和声像要求的副控间。':'副控间验收通过。只验证给定目标，不代表真实房间校准。':'请按工单继续调整。验收使用同一组解析目标，不把听感喜好算作失败。');
  $('result-title').focus({preventScroll:true});
 }
-function ramp(p,value){
- const at=context.currentTime;
+function ramp(p,value,at){
  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(at);else p.cancelScheduledValues(at);
- p.setTargetAtTime(value,at,.025);
+ p.setTargetAtTime(value,at,MIX_METER_TAU_SECONDS);
 }
 function updateAudio(){
  if(!playing)return;
- const response=stats(),v=playing;
- ramp(v.direct.gain,response.paths.directAmp);
- ramp(v.echo.gain,response.paths.echoAmp);
- ramp(v.delay.delayTime,response.paths.delayMs/1000);
- ramp(v.trim.gain,linear(settings.gain));
- ramp(v.filter.frequency,settings.cutoff);
- ramp(v.panner.pan,settings.pan);
- ramp(v.a.gain,chain==='A'?1:0);
- ramp(v.b.gain,chain==='B'?1:0);
+ const response=stats(),v=playing,at=context.currentTime;
+ ramp(v.direct.gain,response.paths.directAmp,at);
+ ramp(v.echo.gain,response.paths.echoAmp,at);
+ ramp(v.delay.delayTime,response.paths.delayMs/1000,at);
+ ramp(v.trim.gain,linear(settings.gain),at);
+ ramp(v.filter.frequency,settings.cutoff,at);
+ ramp(v.panner.pan,settings.pan,at);
+ ramp(v.a.gain,chain==='A'?1:0,at);
+ ramp(v.b.gain,chain==='B'?1:0,at);
+ openMeter(v,at,at);
 }
 function measureResponse(v){
  const gains=new Float32Array(2),phases=new Float32Array(2);
  v.filter.getFrequencyResponse(new Float32Array([LOW_HZ,DETAIL_HZ]),gains,phases);
  text('low',level(decibels(gains[0])));text('detail',level(decibels(gains[1])));text('eq-label','数字滤波器系数响应');
 }
-function renderMeter(v,token,time){
- if(playing!==v||token!==request)return;
- let peak=0;
- for(const analyzer of v.analyzers){
-  analyzer.getFloatTimeDomainData(v.samples);
-  for(let j=0;j<v.samples.length;j++)peak=Math.max(peak,Math.abs(v.samples[j]));
+function renderMeter(v){
+ if(playing!==v||v.token!==request)return;
+ if(context.state!=='running'||document.hidden){closeMeter('nonrunning');refresh();return;}
+ const audioNow=context.currentTime;
+ if(audioNow>=meterClock.readyAt&&meterClock.status==='open'&&
+   (meterClock.lastObservedAt===null||audioNow>meterClock.lastObservedAt)){
+  let peak=0;
+  for(const analyzer of v.analyzers){
+   analyzer.getFloatTimeDomainData(v.samples);
+   for(let j=0;j<v.samples.length;j++)peak=Math.max(peak,Math.abs(v.samples[j]));
+  }
+  const sample=observeMixMeter(meterClock,{
+   generation:meterClock.generation,chain,identity:v.token,audioNow,contextState:context.state,peak,
+  });
+  meterClock=sample.epoch;
+  if(sample.accepted&&audioNow-v.lastMeterUI>=.087){
+   paintMeter('ready',sample.peak,audioNow);v.lastMeterUI=audioNow;
+  }
  }
- meterSeries.push([time,peak]);meterSeries=meterSeries.filter(([t])=>time-t<500);
- if(time-v.lastUI>87){
-  const top=Math.max(0,...meterSeries.map(x=>x[1]));
-  $('meter').value=clamp(top,0,1);
-  text('live',level(decibels(top),'dBFS'));
-  measureResponse(v);v.lastUI=time;
+ if(audioNow-v.lastResponseAt>=.087){measureResponse(v);v.lastResponseAt=audioNow;}
+ scheduleMeter(v);
+}
+function scheduleMeter(v){
+ if(frame)return;
+ const booked=requestAnimationFrame(()=>{
+  if(frame!==booked)return;
+  frame=0;renderMeter(v);
+ });
+ frame=booked;
+}
+function onContextState(owner){
+ if(context!==owner||!playing)return;
+ if(owner.state!=='running'||document.hidden){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;closeMeter('nonrunning');refresh();
+ }else if(meterClock.status==='closed'){
+  openMeter(playing,owner.currentTime);
+  playing.lastResponseAt=-Infinity;scheduleMeter(playing);
  }
- frame=requestAnimationFrame(t=>renderMeter(v,token,t));
 }
 function stopAudio(){
- request++;cancelAnimationFrame(frame);
+ request++;if(frame)cancelAnimationFrame(frame);frame=0;
  if(playing&&context){
   const v=playing;playing=null;
-  ramp(v.volume.gain,0);
-  try{v.input.stop(context.currentTime+.11);}catch{}
+  const at=context.currentTime;ramp(v.volume.gain,0,at);
+  try{v.input.stop(at+.11);}catch{}
   setTimeout(()=>{for(const node of v.nodes)node.disconnect();},180);
  }
- clearMeter();
+ closeMeter();
  refresh();
 }
 async function startAudio(){
@@ -155,7 +217,10 @@ async function startAudio(){
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio)throw new Error();
-  context??=new Audio({latencyHint:'interactive'});
+  if(!context||context.state==='closed'){
+   const owner=context=new Audio({latencyHint:'interactive'});buffer=null;
+   owner.addEventListener('statechange',()=>onContextState(owner));
+  }
   if(context.state!=='running')await context.resume();
   if(token!==request||document.hidden)return;
   if(context.state!=='running')throw new Error();
@@ -175,15 +240,18 @@ async function startAudio(){
   a.gain.value=chain==='A'?1:0;b.gain.value=chain==='B'?1:0;
   input.connect(direct).connect(dry);input.connect(delay).connect(echo).connect(dry);
   dry.connect(a).connect(sum);dry.connect(trim).connect(filter).connect(panner).connect(b).connect(sum);
-  sum.connect(split);analyzers.forEach((node,i)=>{node.fftSize=2048;split.connect(node,i);});
+  sum.connect(split);analyzers.forEach((node,i)=>{node.fftSize=MIX_METER_FFT_SIZE;split.connect(node,i);});
   protection.threshold.value=-10;protection.knee.value=10;protection.ratio.value=12;protection.attack.value=.005;protection.release.value=.18;
   volume.gain.value=0;sum.connect(protection).connect(volume).connect(context.destination);
-  const v={input,direct,echo,delay,trim,filter,panner,a,b,volume,analyzers,samples:new Float32Array(2048),lastUI:0,
+  const audioStartAt=context.currentTime+.045;
+  const v={input,direct,echo,delay,trim,filter,panner,a,b,volume,analyzers,
+   samples:new Float32Array(MIX_METER_FFT_SIZE),lastMeterUI:-Infinity,lastResponseAt:-Infinity,token,audioStartAt,
    nodes:[input,direct,echo,delay,dry,trim,filter,panner,a,b,sum,split,...analyzers,protection,volume]};
   playing=v;
-  input.start(context.currentTime+.045);ramp(volume.gain,.32);
+  input.start(audioStartAt);ramp(volume.gain,.32,context.currentTime);
+  openMeter(v,audioStartAt);
   refresh();say('正在播放本地合成素材。A/B 共用录音位置；B 通过实际滤波器和声像。');
-  frame=requestAnimationFrame(t=>renderMeter(v,token,t));
+  scheduleMeter(v);
  }catch{
   if(token===request){stopAudio();say('浏览器未能开启完整音频路径。仍可用模型验收并比较设置。');}
  }

@@ -25,3 +25,9 @@ input[type=range]{min-height:33px;width:100%;margin:0;accent-color:var(--sage);c
 @media(max-width:470px){.mx-modes button{flex:1 0 39%;font-size:.8rem}.mx-top p{font-size:.68rem}#mx-canvas{aspect-ratio:1.54}.mx-position{gap:.28rem;padding:.6rem .54rem}.mx-position fieldset{padding-inline:.41rem}.mx-position label,.mx-console label{font-size:.76rem}input[type=range]{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){button,.mx-room,.mx-card,.mx-console,.mx-result{border-color:CanvasText}}
+
+.mx-meter-slot{min-height:.9rem}
+.mx-signal-grid #mx-meter{display:block;height:.83rem}
+.mx-signal-grid #mx-meter-status{min-height:1.38em;color:var(--sage);margin:.1rem 0 .29rem}
+.mx-signal-grid #mx-meter-panel[data-meter-state=settling] #mx-meter-status{color:var(--gold)}
+@media(forced-colors:active){.mx-signal-grid #mx-meter-panel #mx-meter-status{color:CanvasText}}

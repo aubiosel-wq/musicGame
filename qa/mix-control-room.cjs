@@ -57,11 +57,19 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const realLow=parseFloat((await p.locator('#mx-low').textContent()).replace('−','-'));
   assert.ok(Math.abs(realLow-(-12.746))<.2);
   await p.locator('#mx-gain').fill('15');await p.locator('#mx-pan').fill('0.4');
-  await p.waitForFunction(()=>mixAudit.pan.pan.value>.38);await p.waitForTimeout(570);
-  const B=await p.evaluate(()=>document.querySelector('#mx-meter').value);
-  await p.locator('[data-chain=A]').click();await p.waitForTimeout(570);
-  const A=await p.evaluate(()=>document.querySelector('#mx-meter').value);
-  assert.ok(B>A*1.7,JSON.stringify({A,B}));
+  await p.waitForFunction(()=>mixAudit.pan.pan.value>.38);
+  const bSample=await p.waitForFunction(()=>{const m=document.querySelector('#mx-meter'),v=m.value;
+   return m.dataset.meterState==='ready'&&m.dataset.meterChain==='B'&&v>.69?v:false;
+  },null,{timeout:9000});
+  const B=await bSample.jsonValue();await bSample.dispose();
+  await p.locator('[data-chain=A]').click();
+  const aSample=await p.waitForFunction(()=>{const m=document.querySelector('#mx-meter'),v=m.value;
+   return m.dataset.meterState==='ready'&&m.dataset.meterChain==='A'&&v>.025?v:false;
+  },null,{timeout:9000});
+  const A=await aSample.jsonValue();await aSample.dispose();
+  // A (unity audition) cannot exceed the normalized source times the sum of
+  // the modeled direct and reflected gains, plus a small settling tolerance.
+  assert.ok(A<.1751&&B>A*1.7,JSON.stringify({A,B}));
   await settings(practice);await p.locator('[data-chain=B]').click();await p.locator('#mx-grade').click();
   assert.equal(await p.locator('#mx-result').getAttribute('data-state'),'pass');
   if(process.env.MIX_SCREENSHOTS)await p.screenshot({path:'/tmp/musicgame-mix-desktop.png',fullPage:true});

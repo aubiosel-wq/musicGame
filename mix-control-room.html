@@ -52,7 +52,13 @@
  <div class="mx-signal-grid">
  <section aria-labelledby="mx-model-title"><h3 id="mx-model-title">录音位置 / 解析模型</h3><dl><dt>直达距离</dt><dd id="mx-dist">—</dd><dt>直达峰参考</dt><dd id="mx-direct">—</dd><dt>反射相对直达</dt><dd id="mx-echo">—</dd><dt>首反射额外延迟</dt><dd id="mx-delay">—</dd></dl></section>
  <section aria-labelledby="mx-processing-title"><h3 id="mx-processing-title">B 链 / 计算与滤波响应</h3><dl><dt>估算峰上界（不含 EQ）</dt><dd id="mx-peak">—</dd><dt>55 Hz 相对电平</dt><dd id="mx-low">—</dd><dt>225 Hz 相对电平</dt><dd id="mx-detail">—</dd><dt>响应依据</dt><dd id="mx-eq-label">模拟估算</dd></dl></section>
- <section aria-labelledby="mx-live-title"><h3 id="mx-live-title">当前 A/B / 本地样本</h3><dl><dt>选中链路</dt><dd id="mx-live-chain">B</dd><dt>双声道样本峰值</dt><dd id="mx-live">— dBFS</dd></dl><meter id="mx-meter" min="0" max="1" value="0" aria-label="当前输出样本峰值"></meter><p>约半秒取较大值，输出保护前；不代表真实声压、硬件削波或真峰值。</p></section>
+ <section id="mx-meter-panel" aria-labelledby="mx-live-title">
+  <h3 id="mx-live-title">当前 A/B / 本地样本</h3>
+  <dl><dt>选中链路</dt><dd id="mx-live-chain">B</dd><dt>双声道样本峰值</dt><dd id="mx-live">— dBFS</dd></dl>
+  <div class="mx-meter-slot"><meter id="mx-meter" min="0" max="1" value="0" hidden aria-label="当前链路样本峰值" aria-describedby="mx-meter-status"></meter></div>
+  <p id="mx-meter-status" aria-live="polite" aria-atomic="true">B 链未测量。</p>
+  <p>切换或调整后，等链路和采样窗刷新才显示数值。之后只取当前链路最近半秒内测到的最大样本（输出保护前）。不是声压、硬件削波或真峰值。</p>
+ </section>
  </div>
 </section>
 <details class="mx-notes" open><summary>模型边界与 A/B 定义</summary>
