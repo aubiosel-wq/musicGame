@@ -11,6 +11,7 @@ export const DISTRICTS = Object.freeze([
 
 const DESCRIPTIONS = Object.freeze({
   'adi-tala-entry-court': { area:'culture', focus:'在卡纳提克 Ādi tāḷa 八拍环标手势，再分辨乐句入拍与跨环后的新起音。', before:['rhythm-crossroads','balinese-three-tone-interlock'] },
+  'violin-divisi-studio': { area:'stage', focus:'在两个小提琴谱架间实际分配双音或分奏，按固定实音比较每位乐手承担的声部。', before:['string-harmonic-luthier','orchestra-stage'] },
   'sightsinging-pitch-studio': { area:'ear', focus:'根据给出的基准音读谱逐音唱；本地麦克风测量与无麦练习明确分列。', before:['ear-observatory','inner-hearing-lab'] },
   'vibraphone-damping-studio': { area:'stage', focus:'实操仅触止一条音与清除全部共鸣，在旋律换音时保留仍应响起的低声部。', before:['guitar-sustain-atelier','damper-pedal-rail'] },
   'guitar-sustain-atelier': { area:'stage', focus:'在弦与时间的立体谱台安排低音留响，区分允许的同弦接续与过早切断。', before:['guitar-voicing-workshop','tie-engraving'] },

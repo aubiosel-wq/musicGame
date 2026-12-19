@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2d424d">
+ <title>弦乐分奏排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/violin-divisi-studio.css"><script type="module" src="./src/violin-divisi-studio-game.js"></script>
+</head><body>
+<a class="vdi-skip" href="#vdi-stage">跳到两桌小提琴</a>
+<header class="vdi-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#violin-divisi-studio">学院图谱</a></header>
+<main>
+ <header class="vdi-hero"><p class="vdi-kicker">TWO DESKS / ONE FIXED SCORE</p><h1>弦乐分奏排练台</h1>
+ <p>不改总谱的两个实音和时间。比较每名小提琴手都拉两个音，和两人负责下声部、两人负责上声部；把某个音写给四个人，不等于谱上多了四个声部。</p>
+ <div class="vdi-actions" role="group" aria-label="选择谱面"><button type="button" id="vdi-guide" aria-pressed="true">导练两桌</button><button type="button" id="vdi-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+ </header>
+ <section class="vdi-dock" id="vdi-controls" tabindex="-1" aria-label="选取谱槽并写入演奏员">
+  <div class="vdi-inputs"><label>方案<select id="vdi-take"><option value="a">A · 双音尝试</option><option value="b">B · 分奏方案</option></select></label>
+  <label>谱槽<select id="vdi-slot"></select></label><label>演奏员<select id="vdi-player"></select></label><label>分工<select id="vdi-assignment"></select></label></div>
+  <div class="vdi-actions"><button type="button" id="vdi-commit-player" class="vdi-primary" disabled>写入此人分工</button><button type="button" id="vdi-clear-player" disabled>清除此人</button>
+  <button type="button" id="vdi-reference">听固定谱面</button><button type="button" id="vdi-play-a">听 A 全部</button><button type="button" id="vdi-play-b">听 B 全部</button><button type="button" id="vdi-stop" disabled>停止</button></div>
+  <p id="vdi-selection" role="status"></p>
+ </section>
+ <div class="vdi-grid">
+ <section class="vdi-card vdi-stage-card" id="vdi-stage" aria-labelledby="vdi-stage-title">
+  <p class="vdi-kicker">01 / VIOLIN SEATS AND THE TWO LINES</p><h2 id="vdi-stage-title">两桌、四个实际发声位</h2>
+  <p id="vdi-stage-key">点座位预选演奏员，点下方谱槽或分工牌；按写入才改变草稿。座位位置只是合成试听的分布，不是真实舞台声学。</p>
+  <canvas id="vdi-canvas" tabindex="0" aria-label="立体两桌小提琴、谱槽和声部分配" aria-describedby="vdi-stage-key vdi-stage-keys"></canvas>
+  <p id="vdi-fallback" hidden>不使用画布仍可在上方选演奏员与谱槽、写分工，并在下方试听与核对。</p>
+  <p id="vdi-stage-keys" class="vdi-small">舞台键盘：上下换座位，左右换分工，Page Up / Down 换谱槽，Enter 回到写入。</p>
+  <p id="vdi-preview" role="status"></p><p class="vdi-return"><a id="vdi-return-controls" href="#vdi-controls">↑ 回到写入与试听</a></p>
+  <div class="vdi-actions"><button type="button" id="vdi-play-player">只听所选演奏员</button><button type="button" id="vdi-play-desk">只听所在谱桌</button>
+  <label class="vdi-mute"><input id="vdi-mute" type="checkbox">静音</label><button type="button" id="vdi-reset">清空本题</button></div>
+  <p id="vdi-audio" role="status" data-active="false" data-mode="" data-scope="">主动操作前不播放。使用合成弦乐音色。</p><p id="vdi-play-proof"></p>
+ </section>
+ <section class="vdi-card" aria-labelledby="vdi-score-title">
+  <p class="vdi-kicker">02 / THE SCORE IS NOT THE HEADCOUNT</p><h2 id="vdi-score-title">固定双音谱面与各人分工</h2>
+  <p id="vdi-brief"></p><div id="vdi-score" aria-label="固定的双声部实音与时间"></div>
+  <div id="vdi-rows" class="vdi-rows" aria-label="两版中四名演奏员的写入分工"></div>
+ </section>
+ <section class="vdi-card" aria-labelledby="vdi-check-title">
+  <p class="vdi-kicker">03 / TECHNIQUE, COVERAGE AND BALANCE</p><h2 id="vdi-check-title">核对当前谱槽的演奏方式</h2>
+  <p>在本题的限定手位里，若一人需要在同一根弦同时拉两个实音，不能把这对音当作一人的合法双音。可按当前谱槽明确写“不在本手位尝试”。</p>
+  <div class="vdi-edit-row"><label>演奏方式<select id="vdi-method"></select></label><button type="button" id="vdi-commit-method" class="vdi-primary" disabled>写入此谱槽方式</button></div>
+  <p id="vdi-written-method" data-value="">尚未写入方式。</p>
+  <button type="button" id="vdi-check" class="vdi-primary">核对 A 和 B</button><p id="vdi-result" role="status"></p><ul id="vdi-feedback"></ul>
+ </section>
+ </div>
+ <footer>本练习约束的是这一手位下的弦与声部安排。合成音不代表真实小提琴、乐手技巧、演奏难度测量或乐团响度。</footer>
+</main></body></html>
