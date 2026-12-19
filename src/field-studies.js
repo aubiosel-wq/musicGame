@@ -95,6 +95,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'duet-blocking-studio', file: 'duet-blocking-studio.html', title: '二重唱走位台', icon: 'pitch' }),
   Object.freeze({ id: 'goldberg-return', file: 'goldberg-return.html', title: '哥德堡：同曲两次归来', icon: 'library' }),
   Object.freeze({ id: 'damper-pedal-rail', file: 'damper-pedal-rail.html', title: '延音踏板轨道台', icon: 'pitch' }),
+  Object.freeze({ id: 'sostenuto-select-studio', file: 'sostenuto-select-studio.html', title: '中踏板选留室', icon: 'pitch' }),
   Object.freeze({ id: 'jazz-comping-stand', file: 'jazz-comping-stand.html', title: '爵士伴奏接力台', icon: 'harmony' }),
   Object.freeze({ id: 'choir-tuning-loft', file: 'choir-tuning-loft.html', title: '合唱音准阁楼', icon: 'pitch' }),
   Object.freeze({ id: 'reed-breath-bridge', file: 'reed-breath-bridge.html', title: '木管换气连桥', icon: 'harmony' }),

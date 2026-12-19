@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242833">
+<title>中踏板选留室 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/sostenuto-select-studio.css">
+<script type="module" src="./src/sostenuto-select-studio-game.js"></script>
+</head>
+<body>
+<a class="sos-skip" href="#sos-controls">跳到踏板写入</a>
+<header class="sos-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#sostenuto-select-studio">学院图谱</a></header>
+<main>
+<header class="sos-intro">
+  <p class="sos-kicker">键盘侦听 / 选择延音</p>
+  <h1>中踏板选留室</h1>
+  <p>手离开低音键之后，能不能留住低音又使后来弹的高音短而清楚？对照同一段原创短谱的中踏板、右踏板和不用踏板三种听法。</p>
+  <div class="sos-actions sos-cases" role="group" aria-label="选择踏板案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 单个保留音</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 两个支撑音</button>
+  </div>
+  <p id="sos-mode-note" class="sos-note">这里模拟带选择延音结构的三角钢琴。不同琴的中踏板用途不完全相同。</p>
+</header>
+<div class="sos-workspace">
+  <section class="sos-panel sos-stage" aria-labelledby="sos-stage-title">
+    <div class="sos-heading"><div><p class="sos-kicker">01 / 键、弦与踏板</p><h2 id="sos-stage-title">打开琴台观察</h2></div><span class="sos-badge">本案琴键剖面</span></div>
+    <p id="sos-stage-key">琴台只画本段用到的键。金色小卡是已写中踏板下踩一刻、当时按住的琴键，不是过关提示。时间轨将规定的手按与试听后的实际发声分开。</p>
+    <canvas id="sos-canvas" tabindex="0" aria-label="三角琴琴键、中心踏板与右踏板及时间尺" aria-describedby="sos-stage-key sos-stage-keys"></canvas>
+    <p id="sos-fallback" hidden>未使用画布。可用下方时间格定位；同样的下踩快照和发声区间可在文字表内核对。</p>
+    <p id="sos-stage-keys" class="sos-note">画布上的时间格只定位。聚焦琴台后可用左右键逐格移动。</p>
+    <div class="sos-actions sos-stage-step" role="group" aria-label="逐格查看"><button type="button" id="sos-prev">前一格</button><button type="button" id="sos-next">后一格</button><a id="sos-return-controls" href="#sos-controls">回到写入 ↓</a></div>
+  </section>
+  <section class="sos-panel" id="sos-controls" tabindex="-1" aria-labelledby="sos-controls-title">
+    <p class="sos-kicker">02 / 写下脚的动作</p>
+    <h2 id="sos-controls-title">选踏板，再写起落</h2>
+    <div id="sos-summary" aria-label="当前短谱的原始音和任务"></div>
+    <div class="sos-fields">
+      <label>写入所用踏板<select id="sos-pedal" aria-label="写入所用踏板"><option value="">未选择</option><option value="dry">不用踏板</option><option value="center">中踏板 · 选择延音</option><option value="right">右踏板 · 整体延音</option></select></label>
+      <label>定位时间格<select id="sos-tick" aria-label="定位时间格"></select></label>
+    </div>
+    <div class="sos-actions"><button type="button" id="sos-commit-pedal" class="sos-primary">写入踏板类型</button><button type="button" id="sos-down">在此格写下踩</button><button type="button" id="sos-lift">在此格写抬起</button><button type="button" id="sos-clear" disabled>清除此格接点</button></div>
+    <p id="sos-status" role="status">未选择踏板。定位时间只是查看，并不会改变写好的脚法。</p>
+    <div id="sos-snapshot" aria-label="已写入中踏板下踩的一刻"></div>
+    <div id="sos-draft" aria-label="我写入的踏板与起落"></div>
+  </section>
+</div>
+<div class="sos-workspace sos-review">
+  <section class="sos-panel" aria-labelledby="sos-listen-title">
+    <p class="sos-kicker">03 / 比较同一谱面</p>
+    <h2 id="sos-listen-title">听清哪些音被留下</h2>
+    <p>按同一谱面和已写时间对照。比较按钮只试听对应踏板，不改我的写法；核对依据的是当前版本。不会自动播放。</p>
+    <div class="sos-actions sos-transport">
+      <button type="button" id="sos-play-dry">听不用踏板</button><button type="button" id="sos-play-center">对照中踏板</button><button type="button" id="sos-play-right">对照右踏板</button>
+      <button type="button" id="sos-play-draft" class="sos-primary">听当前写法</button><button type="button" id="sos-stop" disabled>停止试听</button>
+    </div>
+    <label class="sos-visual-only"><input type="checkbox" id="sos-visual-only"> 仅按谱面查看，不记作听过</label>
+    <p id="sos-playhead">时间轨待命。</p>
+    <p id="sos-play-proof">当前写法尚未完整试听。</p>
+  </section>
+  <section class="sos-panel" aria-labelledby="sos-check-title">
+    <p class="sos-kicker">04 / 核对这一种踏法</p>
+    <h2 id="sos-check-title">低音稳住，高音收清</h2>
+    <p>分别核对支撑音的持续、后来短音的收音和脚法本身。不把本题的离键时长换算为真实琴的声场或脚法能力。</p>
+    <div class="sos-actions"><button type="button" id="sos-check" class="sos-primary" disabled>核对当前踏法</button><button type="button" id="sos-reset">清空本案草稿</button></div>
+    <div id="sos-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<section class="sos-panel sos-ledger" aria-labelledby="sos-ledger-title">
+  <p class="sos-kicker">05 / 音符追踪表</p>
+  <h2 id="sos-ledger-title">从手按区间到发声截止</h2>
+  <div id="sos-ledger" aria-label="逐音时间和实际结束位置"></div>
+</section>
+<footer>原创谱例与合成近似，不读取麦克风、MIDI 或硬件踏板。<a href="./damper-pedal-rail.html">去右踏板轨道台</a> <a href="./learning-atlas.html#sostenuto-select-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>
