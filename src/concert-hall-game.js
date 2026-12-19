@@ -2,6 +2,7 @@ import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visible
 import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
 import { auditionMixAt, freshAuditionMix, transitionAuditionMix } from './concert-hall-audition-mix.js';
+import { polyRecovery } from './concert-hall-recovery.js';
 import { createAudioEventClock, correctedTaps } from './timing-calibration-model.js';
 import { mountTimingCalibration } from './timing-calibration.js';
 
@@ -14,6 +15,8 @@ const el = {
   summary: $('hall-summary'), results: $('hall-results'), mute: $('hall-mute'),
   polyControls: $('hall-poly-controls'), polyStart: $('hall-poly-start'),
   polyFocus: $('hall-poly-focus'), polyFocusLabel: $('hall-poly-focus-label'),
+  recovery: $('hall-poly-recovery'), recoveryNote: $('hall-poly-recovery-note'),
+  recoveryAction: $('hall-poly-recovery-action'),
 };
 const auditionRadios = Array.from(el.auditionScope.querySelectorAll('input[type=radio]'));
 const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
@@ -62,6 +65,7 @@ let transferOpen = false;
 let transferAttempts = 0;
 let polyTransferOpen = false;
 let polyAttempts = 0;
+let recovery;
 let pulseLabel = '';
 const idle = { pulse: 0, groupA: 0, groupB: 0, running: false, finish: false };
 const rehearsalGain = .52;
@@ -95,6 +99,25 @@ function reflectAudition(round) {
   if (!round) return;
   const label = el.mute.checked ? '试听 · 已静音' : '试听 · ' + auditionNames[scope];
   status(label + '。切换声部不会重播。');
+}
+
+function showRecovery(action) {
+  recovery = action;
+  el.recovery.hidden = !action;
+  el.recoveryNote.textContent = action?.note ?? '';
+  el.recoveryAction.textContent = action?.label ?? '';
+  if (action) el.recoveryAction.dataset.action = action.id;
+  else delete el.recoveryAction.dataset.action;
+}
+
+function prepareRecovery() {
+  if (!recovery || el.feedback.hidden || el.recovery.hidden || active || pendingAudition || document.hidden) return;
+  const action = recovery;
+  if (action.mode === 'poly-transfer' && !polyTransferOpen) return;
+  select(action.mode);
+  if (action.focus) el.polyFocus.value = action.focus;
+  el.polyStart.focus({ preventScroll: true });
+  el.polyStart.scrollIntoView({ block: 'nearest' });
 }
 
 function resetButtons() {
@@ -138,6 +161,7 @@ function stop({ finished = false } = {}) {
   }
   phase(finished ? '排练结束' : '待命');
   resetButtons();
+  showRecovery();
   if (returnAuditionFocus) el.listen.focus({ preventScroll: true });
   renderStage({ ...idle, finish: finished });
 }
@@ -310,7 +334,7 @@ function showFeedback(round) {
   }
 }
 
-function showPolyFeedback(round) {
+function showPolyFeedback(round, focusResult) {
   const { poly, polyTaps } = round;
   const corrected = Object.fromEntries(['a', 'b'].map((voice) => [voice,
     judgedTimes(round, polyTaps[voice], poly.start - poly.tolerance, poly.duration)]));
@@ -348,10 +372,12 @@ function showPolyFeedback(round) {
       (delta === null ? '有声部漏拍' : '相差 ' + delta + ' 毫秒'), delta !== null && delta <= 80));
   }
   el.results.replaceChildren(...notes);
+  showRecovery(polyRecovery({ mode: round.mode, voices: poly.voices, score, transferOpen: polyTransferOpen }));
   el.feedback.hidden = false;
   status('演奏结束：' + outcome + '。');
-  if (polyPads.includes(document.activeElement) || document.activeElement === document.body) {
+  if (focusResult && !document.hidden) {
     el.resultsTitle.focus({ preventScroll: true });
+    el.resultsTitle.scrollIntoView({ block: 'center' });
   }
 }
 
@@ -391,8 +417,11 @@ function animate(round) {
   if (active !== round) return;
   const elapsed = audioClock.read().seconds - round.start;
   if (elapsed >= round.duration) {
+    // Capture ownership while the performance controls still hold focus.
+    // Resetting their disabled state can otherwise move focus to the body.
+    const focusResult = round.poly && el.polyControls.contains(document.activeElement);
     stop({ finished: true });
-    if (round.poly) showPolyFeedback(round);
+    if (round.poly) showPolyFeedback(round, focusResult);
     else if (round.plan) showFeedback(round);
     else status('排练片段结束。可重播比较声部，或进入双声部排练。');
     return;
@@ -450,6 +479,7 @@ async function start() {
     el.listen.textContent = '取消开启声音';
   }
   el.feedback.hidden = true;
+  showRecovery();
   status('正在开启声音…');
   try {
     const audio = await audioContext();
@@ -556,6 +586,7 @@ for (const button of modeButtons) button.addEventListener('click', () => select(
 el.listen.addEventListener('click', start);
 el.start.addEventListener('click', start);
 el.polyStart.addEventListener('click', start);
+el.recoveryAction.addEventListener('click', prepareRecovery);
 el.auditionScope.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
   if (el.mute.checked) calibration.cancel('测量因静音停止。');

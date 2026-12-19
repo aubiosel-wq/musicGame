@@ -223,6 +223,61 @@
 }
 .hall-feedback:empty { display: none; }
 
+/* The actionable recommendation precedes the per-beat detail list. */
+#hall-feedback:has(#hall-poly-recovery:not([hidden])) { scroll-margin-block: 12px; }
+#hall-poly-recovery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  margin-block: 3px;
+  padding: 10px 11px;
+  border: 1px solid #9c806e;
+  border-inline-start: 3px solid #e6ba82;
+  border-radius: 7px;
+  background: linear-gradient(132deg, #38313b, #292935);
+}
+#hall-poly-recovery-title {
+  margin: 0;
+  color: #f3d4a7;
+  font-size: .77rem;
+  letter-spacing: .06em;
+}
+#hall-poly-recovery-note {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  color: #f6e9db;
+  font-size: .84rem;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+#hall-poly-recovery-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: .68rem;
+  color: #fff1d7;
+  background: #4b3941;
+  border-color: #bc967f;
+  font-size: .85rem;
+  white-space: normal;
+}
+#hall-poly-recovery-action:focus-visible { outline-offset: 2px; }
+@media (max-width: 580px) {
+  #hall-poly-recovery { grid-template-columns: minmax(0, 1fr); }
+  #hall-poly-recovery-action { grid-column: 1; grid-row: auto; margin-top: 2px; }
+}
+@media (forced-colors: active) {
+  #hall-poly-recovery { background: Canvas; border-color: CanvasText; }
+  #hall-poly-recovery-title, #hall-poly-recovery-note { color: CanvasText; }
+  #hall-poly-recovery-action { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+  #hall-poly-recovery-action:focus-visible { outline-color: Highlight; }
+}
+
+
 @media (max-width: 700px) {
   .hall-canvas, .concert-hall-canvas { aspect-ratio: 1.57; min-height: 165px; }
   .hall-controls .hall-button { flex: 1 1 120px; }
