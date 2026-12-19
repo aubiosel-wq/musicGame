@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#373644">
+ <title>颤音琴止音台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/vibraphone-damping-studio.css"><script type="module" src="./src/vibraphone-damping-studio-game.js"></script>
+</head><body>
+<a class="vds-skip" href="#vds-stage">跳到琴条与时轨</a>
+<header class="vds-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#vibraphone-damping-studio">学院图谱</a></header>
+<main>
+ <header class="vds-hero"><p class="vds-kicker">VIBRAPHONE / LET ONE RING</p><h1>颤音琴止音台</h1>
+ <p>让底音继续响，同时用槌止住已经结束的旋律琴条。等到所有仍响的音都需要清掉，再安排一次踏板清音。</p>
+ <div class="vds-actions" role="group" aria-label="选择谱例"><button type="button" id="vds-guide" aria-pressed="true">导练留住底音</button><button type="button" id="vds-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+ </header>
+ <section class="vds-dock" id="vds-controls" tabindex="-1" aria-label="编辑槽与试听">
+  <div class="vds-inputs">
+   <label>动作槽<select id="vds-action"></select></label><label>止音方式<select id="vds-tool"></select></label>
+   <label>琴条<select id="vds-bar"></select></label><label>止音刻<select id="vds-tick"></select></label>
+  </div>
+  <div class="vds-actions"><button type="button" id="vds-commit" class="vds-primary" disabled>写入动作</button><button type="button" id="vds-remove" disabled>删除此槽动作</button>
+   <button type="button" id="vds-reference">听固定谱面</button><button type="button" id="vds-play-draft">听实际草稿</button><button type="button" id="vds-stop" disabled>停止</button>
+  </div><p id="vds-selection" role="status"></p>
+ </section>
+ <div class="vds-grid">
+ <section class="vds-card vds-stage-card" id="vds-stage" aria-labelledby="vds-stage-title">
+  <p class="vds-kicker">01 / MALLET BARS AND THE DAMPER RAIL</p><h2 id="vds-stage-title">琴条与止音时轨</h2>
+  <p id="vds-stage-key">点琴条选局部止音对象，点下方刻盘选动作时间；写入前只是预选。踏板清音影响当时仍响的所有琴条，不选择琴条。</p>
+  <canvas id="vds-canvas" tabindex="0" aria-label="立体琴条和止音时轨" aria-describedby="vds-stage-key vds-stage-keys"></canvas>
+  <p id="vds-fallback" hidden>没有画布仍可用上方的原生控件选琴条、止音方式与时间；试听及核对照常使用。</p>
+  <p id="vds-stage-keys" class="vds-small">舞台键盘：上下选琴条，左右选时间；Page Up / Down 换时间窗，Enter 回到写入。</p>
+  <p id="vds-preview" role="status"></p><p class="vds-return"><a id="vds-return-controls" href="#vds-controls">↑ 回到写入与试听</a></p>
+  <div class="vds-actions"><button type="button" id="vds-trace" aria-pressed="false">查看实际轨迹</button><label class="vds-mute"><input id="vds-mute" type="checkbox">静音</label><button type="button" id="vds-reset">清空本题</button></div>
+  <p id="vds-audio" role="status" data-active="false" data-mode="">主动操作前不播放。音色为合成近似。</p><p id="vds-trace-status" role="status"></p>
+ </section>
+ <section class="vds-card" aria-labelledby="vds-score-title">
+  <p class="vds-kicker">02 / A FIXED SCORE AND WHAT ACTUALLY RANG</p><h2 id="vds-score-title">固定谱面与实际止音</h2><p id="vds-brief"></p>
+  <div id="vds-score" aria-label="固定谱面音高与时间"></div>
+  <ol id="vds-rows" class="vds-rows" aria-label="固定起音与实际结束记录"></ol>
+ </section>
+ <section class="vds-card" aria-labelledby="vds-check-title">
+  <p class="vds-kicker">03 / SPECIFIC BAR OR ALL CURRENT TAILS</p><h2 id="vds-check-title">核对结束时点与止音方式</h2>
+  <p>同刻先槌止音、再踏板清音，最后才响起新音。清音若越早，会把仍需要的底音一起止住。本题用瞬时清音示意，不评估踏板脚法。</p>
+  <ol id="vds-actions" class="vds-actions-list" aria-label="已写止音动作"></ol>
+  <button type="button" id="vds-check" class="vds-primary">核对止音</button><p id="vds-result" role="status"></p><ul id="vds-feedback"></ul>
+ </section>
+ </div>
+ <footer>原创合成谱例。槌止音只影响一个琴条；踏板清音瞬时结束已有余音。不模拟转子、实际衰减、真人槌法或真实器材检测。</footer>
+</main></body></html>
