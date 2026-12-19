@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233746">
+ <title>阿迪塔拉入拍庭 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/adi-tala-entry-court.css"><script type="module" src="./src/adi-tala-entry-court-game.js"></script>
+</head><body>
+<a class="ate-skip" href="#ate-stage">跳到节拍庭</a>
+<header class="ate-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#adi-tala-entry-court">返回学院图谱</a></header>
+<main>
+ <header class="ate-hero"><p class="ate-kicker">RHYTHM COURT / ĀDI TĀḶA</p><h1>阿迪塔拉入拍庭</h1>
+ <p>绕过八座手势台，分别写入拍型与短句的进点。循环起点 samam 固定，旋律起点 eḍuppu 不一定在那里。</p>
+ <div class="ate-actions" role="group" aria-label="选择练习"><button id="ate-guide" type="button" aria-pressed="true">八拍导练</button><button id="ate-transfer" type="button" aria-pressed="false" disabled>独立换分拍</button></div></header>
+ <section class="ate-dock" id="ate-controls" tabindex="-1" aria-label="预选与写入">
+  <div class="ate-inputs">
+   <label>编辑对象<select id="ate-tool"><option value="grouping">分组</option><option value="gesture" selected>手势</option><option value="entry">第一轮入点</option><option value="return">跨轮后新起音</option></select></label>
+   <label>第几拍<select id="ate-station"></select></label>
+   <label id="ate-value-label"><span>手势</span><select id="ate-value"></select></label>
+  </div>
+  <div class="ate-actions">
+   <button id="ate-commit" class="ate-primary" type="button" disabled>写入预选</button><button id="ate-source" type="button">完整听源</button>
+   <button id="ate-gesture-audio" type="button">听草稿的拍掌</button><button id="ate-stop" type="button" disabled>停止</button>
+  </div><p id="ate-selection" role="status"></p>
+ </section>
+ <div class="ate-grid">
+  <section id="ate-stage" class="ate-card ate-stage" aria-labelledby="ate-stage-title">
+   <p class="ate-kicker">01 / THREE ARCS, EIGHT STATIONS</p><h2 id="ate-stage-title">八拍环与分拍石</h2>
+   <p id="ate-stage-key">圆环有八拍。第一拍是固定起点；选择分组后，连线才显示三个组成部分。点一座手势台，再在底部选石；场景只能预选，按「写入预选」才改草稿。</p>
+   <canvas id="ate-canvas" tabindex="0" aria-label="有八座可选节拍台与所选拍的分拍石" aria-describedby="ate-stage-key ate-stage-keys"></canvas>
+   <p id="ate-fallback" hidden>不用画布也能在上方选择同一拍、手势或位置。不影响播放、写入或检查。</p>
+   <p id="ate-stage-keys" class="ate-small">舞台键盘：左右键换拍，上下键换预选石，Enter 回到写入控件。</p>
+   <p id="ate-preview" aria-live="polite"></p><p class="ate-return"><a id="ate-return-controls" href="#ate-controls">↑ 回到写入与播放</a></p>
+   <div class="ate-actions"><label class="ate-mute"><input id="ate-mute" type="checkbox">静音</label><button id="ate-reset" type="button">清空本题</button><button id="ate-lesson" type="button">打开导练谱例</button><button id="ate-assist" type="button">查看原始事件（谱面辅助）</button></div>
+   <ol id="ate-lesson-notes" hidden aria-label="导练手势示例"></ol><table id="ate-assist-events" hidden><caption>原始旋律：合成长音与重起位置（不是听辨完成）</caption><thead><tr><th>事件</th><th>绝对起点</th><th>绝对终点</th></tr></thead><tbody></tbody></table><p id="ate-audio" role="status" data-source-complete="false" data-active="false">主动操作前不播放。合成参考音，听源时不显示播放位置。</p>
+  </section>
+  <section class="ate-card" aria-labelledby="ate-log-title">
+   <p class="ate-kicker">02 / FOUR SEPARATE WITNESSES</p><h2 id="ate-log-title">分组、手势与两个起音</h2>
+   <p id="ate-brief"></p><p id="ate-guide-hint" class="ate-small"></p>
+   <ol id="ate-rows" aria-label="已写的八拍手势"></ol>
+   <div class="ate-receipts"><p id="ate-grouping" data-value="">循环分组：未写入</p><p id="ate-entry" data-value="">第一轮入点：未写入</p><p id="ate-return" data-value="">跨轮后新起音：未写入</p></div>
+   <button id="ate-check" class="ate-primary" type="button">核对四类证据</button>
+   <p id="ate-result" role="status"></p><ul id="ate-feedback"></ul>
+  </section>
+ </div>
+ <footer>按本课所用手势和分拍练习阿迪塔拉。均匀的脉冲和短句是原创合成参考，不是传统乐器录音，也不是文化、演奏能力或师承认证。</footer>
+</main></body></html>

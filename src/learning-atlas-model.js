@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'adi-tala-entry-court': { area:'culture', focus:'在卡纳提克 Ādi tāḷa 八拍环标手势，再分辨乐句入拍与跨环后的新起音。', before:['rhythm-crossroads','balinese-three-tone-interlock'] },
   'part-page-turn-studio': { area:'score', focus:'在固定乐谱上排三页，分别检验版面容量、静默翻页和下一次起音前的读谱余量。', before:['orchestral-part-prep','score-roadmap-promenade'] },
   'intersample-peak-lab': { area:'sound', focus:'在两个真实样点之间定位重建峰值，再按样本与估计真峰值两条限制判断余量。', before:['loudness-delivery-booth','soundcheck-observatory'] },
   'loudness-delivery-booth': { area:'sound', focus:'用合成节目实测整段响度和数字采样峰值，写出交付增益或指出需要返工的理由。', before:['soundcheck-observatory','compressor-studio'] },

@@ -155,3 +155,23 @@ test('printed part page-turn lab has its own navigable score-route and S03 searc
   assert.deepEqual(room.before,['orchestral-part-prep','score-roadmap-promenade']);
   assert.equal(searchAtlas(catalog,'分谱 翻页 排版')[0]?.id,room.id);
 });
+
+test('Ādi cycle lesson appears as its own catalogued world-music practice',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='adi-tala-entry-court');
+  assert.equal(room.area,'culture');
+  assert.equal(room.specialist?.id,'S04');
+  assert.equal(room.file,'adi-tala-entry-court.html');
+  assert.deepEqual(room.before,['rhythm-crossroads','balinese-three-tone-interlock']);
+  assert.equal(searchAtlas(catalog,'卡纳提克 塔拉 入拍')[0]?.id,room.id);
+});
+
+test('Ādi court is a separately sourced cultural route, not renamed Western meter',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='adi-tala-entry-court');
+  assert.equal(room.area,'culture');
+  assert.equal(room.file,'adi-tala-entry-court.html');
+  assert.equal(room.specialist?.id,'S04');
+  assert.deepEqual(room.before,['rhythm-crossroads','balinese-three-tone-interlock']);
+  assert.equal(searchAtlas(catalog,'卡纳提克 阿迪 入拍')[0]?.id,room.id);
+});
