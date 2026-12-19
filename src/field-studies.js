@@ -108,6 +108,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'transmission-stages', file: 'transmission-stages.html', title: '传习堂双舞台', icon: 'route', area: 'culture' }),
   Object.freeze({ id: 'augmented-sixth-junction', file: 'augmented-sixth-junction.html', title: '增六和弦引力台', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'interpretation-pleading-room', file: 'interpretation-pleading-room.html', title: '演绎辩读室', icon: 'book' }),
+  Object.freeze({ id: 'interpretation-rehearsal-pair', file: 'interpretation-rehearsal-pair.html', title: '双厅诠释排练台', icon: 'ear', area: 'stage' }),
   Object.freeze({ id: 'timpani-change-deck', file: 'timpani-change-deck.html', title: '定音鼓调音台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'community-rehearsal', file: 'community-rehearsal.html', title: '社区共奏协商台', icon: 'book' }),
   Object.freeze({ id: 'score-roadmap-promenade', file: 'score-roadmap-promenade.html', title: '反复谱廊', icon: 'route', area: 'score' }),

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293741">
+<title>双厅诠释排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/interpretation-rehearsal-pair.css"><script type="module" src="./src/interpretation-rehearsal-pair-game.js"></script>
+</head><body>
+<a class="irp-skip" href="#irp-controls">跳到演奏写入</a>
+<header class="irp-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#interpretation-rehearsal-pair">学院图谱</a></header>
+<main>
+<header class="irp-hero"><p class="irp-kicker">PIANO WING / TWO LISTENING POSITIONS</p><h1>双厅诠释排练台</h1>
+<p>一张谱，两处听位。先调整乐句局部间距，再决定哪一击应突出或后退、哪个音应收得更早；固定的音高、声部与下一入口不随你拖动。</p>
+<div class="irp-actions" role="group" aria-label="选择谱面"><button id="irp-guide" type="button" aria-pressed="true">导练谱面</button><button id="irp-transfer" type="button" aria-pressed="false" disabled>独立换谱</button></div>
+</header>
+<section id="irp-controls" class="irp-controls" tabindex="-1" aria-label="听位与谱面写入">
+<div class="irp-inputs"><label>听位与草稿<select id="irp-room"></select></label><label>谱面事件<select id="irp-note"></select></label><label>调整轴<select id="irp-field"></select></label><label>预选值<select id="irp-value"></select></label></div>
+<div class="irp-actions"><button id="irp-commit" class="irp-primary" type="button" disabled>写入此音调整</button><button id="irp-clear" type="button" disabled>撤回此项</button><button id="irp-reference" type="button">听固定谱面</button><button id="irp-play-room" type="button">试听当前听位</button><button id="irp-play-direct" type="button">只听直达声</button><button id="irp-play-contrast" type="button">听本厅单项对照</button><button id="irp-stop" type="button" disabled>停止</button><label class="irp-mute"><input id="irp-mute" type="checkbox">静音</label></div>
+<p id="irp-selection" role="status"></p>
+</section>
+<div class="irp-grid">
+<section class="irp-card irp-stage" id="irp-stage" aria-labelledby="irp-stage-title">
+<p class="irp-kicker">01 / MOVE THE LISTENER AND EDIT THE SCORE</p><h2 id="irp-stage-title">毡面听音间与木饰反射厅</h2>
+<p id="irp-stage-key">点两处听位换到对应草稿；点谱片，再选下面的数值轨。写入前只预选，两厅都不会自动发声。亮点只表示合成计划当前的发声或到达。</p>
+<div class="irp-stage-options"><label>显示谱片<select id="irp-note-bank"></select></label><label>显示数值<select id="irp-value-bank"></select></label></div>
+<canvas id="irp-canvas" tabindex="0" aria-label="近场听音间、反射厅、听位与谱面编辑时轨" aria-describedby="irp-stage-key irp-stage-keys"></canvas>
+<p id="irp-fallback" hidden>未使用画布；仍可用上方选择听位、谱音、数值，试听并核对。</p>
+<p id="irp-stage-keys" class="irp-small">舞台键盘：1 / 2 换听位，↑↓ 换谱片，←→ 换数值，Home / End 到两端，Enter 回到写入。</p>
+<p class="irp-return"><a id="irp-return-controls" href="#irp-controls">↑ 返回谱片与试听</a></p>
+<p id="irp-audio" role="status" data-active="false" data-mode="">尚未播放。这里只试听原创合成的直达声与模型反射。</p><p id="irp-play-proof"></p><p class="irp-small">近场对照只撤去本版力度调整；反射厅的对照只撤去本版收音调整。对答声部仍在，其他写入不变。</p>
+</section>
+<section class="irp-card" aria-labelledby="irp-score-title">
+<p class="irp-kicker">02 / ONE SCORE, INDEPENDENT CHANGES</p><h2 id="irp-score-title">固定谱片与两厅草稿</h2>
+<p id="irp-brief"></p><div id="irp-score" aria-label="不可更改的写定音符"></div><div id="irp-drafts" aria-label="两厅写入的起音、力度和止音"></div>
+</section>
+<section class="irp-card" aria-labelledby="irp-check-title">
+<p class="irp-kicker">03 / TIE A REASON TO WHAT ACTUALLY PLAYED</p><h2 id="irp-check-title">写排练理由，核对实际比较</h2>
+<p>理由要指向听到的事件或时间窗。只检查明确写入并听完的证据，不给诠释风格打分。</p>
+<div class="irp-rationale"><label>所指谱片<select id="irp-witness"></select></label><label>声部<select id="irp-reason-part"></select></label><label>听辨窗口<select id="irp-reason-window"></select></label><label>听到的变化<select id="irp-reason"></select></label><button id="irp-reason-commit" type="button" class="irp-primary">写入本厅理由</button></div>
+<p id="irp-written-reason"></p>
+<div class="irp-actions"><button id="irp-check" type="button" class="irp-primary">核对两厅</button><button id="irp-reset" type="button">清空本题</button></div>
+<p id="irp-result" role="status"></p><ul id="irp-feedback"></ul>
+</section>
+</div>
+<footer>两厅只模拟直达与按时抵达的同源反射，不测真实空间、乐手或艺术水平。<a href="./interpretation-studio.html">延伸练习：诠释工作室</a></footer>
+</main></body></html>

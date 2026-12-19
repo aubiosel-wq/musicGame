@@ -13,6 +13,7 @@ export const SPECIALIST_PATHS=f([
   ['jazz-comping-stand','写实际爵士伴奏声部并给固定主奏保留安静窗口。','爵士 配音 伴奏 切分 独奏 合奏'],
   ['reed-clef-rehearsal','在保留实际音高前提下校正单簧管移调与大管换谱号。','木管 单簧管 双簧管 大管 低音谱号 次中音谱号 分谱'],
   ['ensemble-residency','同一首排练中辨别候选入口和实际入场。','驻场 合奏 持续排练 单一传输'],
+  ['interpretation-rehearsal-pair','两间模拟声学空间里排练同一短谱。实际写入局部速度、重音和收音，听过两个草稿再核对证据。','器乐 音乐诠释 排练 收音 反射 重音 节奏 performance interpretation rehearsal articulation acoustic'],
  ]),
  path('S02','声乐与舞台','把歌词、谱上动作和合作者的发声时机分开。',[
   ['sightsinging-pitch-studio','根据给出的首音逐音唱谱，只在主动开启的本地采样中核对音高与八度。','视唱 唱名 练耳 单声部 首音 音高 八度 麦克风'],

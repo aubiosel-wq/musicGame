@@ -88,8 +88,8 @@
         {
           "id": "S01.score-interpretation",
           "outcome": "器乐诠释与变化控制",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "interpretation-rehearsal-pair",
           "acceptance": "同一短谱在两个新声学／编制场景中比较节奏、重音与乐句，提交选择依据。",
           "notEvidence": "判分只能确认谱面决策和音频输出，不自动判美感。"
         },
