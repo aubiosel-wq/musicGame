@@ -40,6 +40,7 @@ export const SPECIALIST_PATHS=f([
   ['japanese-genre-cue-archive','分别操作管絃的持续层与地歌手事的歌声留白，并标明资料缺损。','邦乐 雅乐 管絃 地歌 手事 文献 同意 休止'],
   ['koto-release-studio','按住弦时先拨，再让音高沿原声回落；明确区分松押、提前松开与止音。','箏 筝 邦乐 松押 押し放し 留响 回落 止音'],
   ['koto-lineage-gallery','重建两份作品的具名档案和台上岗位、辨明器乐改编与没有确切年代的传承。','筝曲 邦乐 春之海 六段 伝承 版本 改编 三曲 宫城道雄 koto lineage provenance'],
+  ['koto-practice-corridor','沿同一条排练长廊分别听押弦、松押，再到与档案有关的文献台；只比较本地示意。','筝 邦乐 长廊 排练 空间 押弦 松押 筝曲 传承 koto practice corridor'],
   ['koto-press-studio','在固定筝柱旁安排押手和拨弦，分开听已押好的高起音与同弦余音的连续升高。','箏 筝 邦乐 押手 弱押し 強押し 拨后抬音 变音'],
   ['shakuhachi-notation-room','在限定的具名入门惯例中读竖谱、按五孔并区分重新起音。','日本音乐 尺八 竖谱 五孔 邦乐'],
   ['string-bamboo-exchange','对照不同乐器的符号和实际音高，标出无法对音的例子。','箏 筝 尺八 调弦 对音 弦号 五孔'],

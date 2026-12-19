@@ -1,0 +1,35 @@
+[hidden]{display:none!important}
+:root{color-scheme:dark;--page:#283b37;--ink:#f5eed5;--soft:#dfdfca;--trim:#aba286;--brass:#f1d69e;--panel:#364943;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 120% 72% at 56% 4%,#62705b,#40554b 52%,var(--page) 95%);color:var(--ink);line-height:1.5}
+a{color:#ffe1aa}a:hover{color:#fff0c3}
+.kpc-skip{position:absolute;left:.38rem;top:.38rem;transform:translateY(-170%);z-index:8;background:#3d4b46;padding:.55rem}.kpc-skip:focus{transform:none}
+button,select{min-width:44px;min-height:44px;max-width:100%;font:inherit;color:var(--ink);background:#46594f;border:1px solid #b8a687;border-radius:7px}
+button{font-weight:670;cursor:pointer;padding:.42rem .6rem}button:hover:not(:disabled){border-color:#f2d6a0;background:#576952}button:disabled{opacity:.53;cursor:default}
+.kpc-primary{background:#e5c994;color:#363930;border-color:#fff0bc}.kpc-primary:hover:not(:disabled){background:#f3d9a3;color:#30362b}
+:focus-visible{outline:3px solid #ffe4aa;outline-offset:2px}select:focus-visible{outline-offset:-4px}
+.kpc-nav{max-width:1300px;margin:auto;display:flex;justify-content:space-between;gap:.45rem;padding:.27rem .82rem;border-bottom:1px solid #b9ad85;font-size:.86rem}
+.kpc-nav a,footer a,.kpc-return a,#kpc-direct a{display:inline-flex;align-items:center;min-height:44px}
+main{max-width:1300px;margin:auto;padding:0 .83rem 1.5rem}
+.kpc-hero{padding:1.14rem 0 .77rem;max-width:51rem}.kpc-hero h1{font:650 clamp(1.98rem,5vw,4.2rem)/1.16 Georgia,"Songti SC",serif;letter-spacing:.055em}
+h1,h2,p{margin:0 0 .4rem}h2{font-size:clamp(1.15rem,2.1vw,1.48rem);line-height:1.22}
+.kpc-kicker{font-size:.74rem;letter-spacing:.16em;font-weight:760;color:#eed4a4}
+.kpc-hero>p:not(.kpc-kicker),.kpc-card>p:not(.kpc-kicker){color:var(--soft)}
+.kpc-layout{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:.85rem;align-items:start}
+.kpc-side{min-width:0;display:grid;gap:.85rem;align-content:start}
+.kpc-card{min-width:0;padding:clamp(.52rem,1.62vw,1rem);background:linear-gradient(137deg,#45594e,var(--panel));border:1px solid var(--trim);border-radius:12px;box-shadow:0 11px 24px #182a2b9e}
+.kpc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem}#kpc-arrival-mark{padding:.21rem .41rem;border:1px solid #a99e79;border-radius:5px;color:var(--brass);font-size:.77rem;white-space:nowrap}
+#kpc-canvas{display:block;width:100%;height:clamp(415px,61vh,640px);border:1px solid #b6a180;border-radius:8px;background:#3e4c40;touch-action:pan-y;outline-offset:-4px}
+.kpc-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.33rem;margin-top:.37rem}.kpc-actions label{display:flex;align-items:center;gap:.35rem;min-height:44px;font-size:.87rem}
+.kpc-control{display:grid;min-width:0;gap:.16rem;overflow:clip;font-size:.83rem}.kpc-control select{width:100%;min-width:0;padding-inline:.28rem}
+.kpc-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.37rem;margin:.46rem 0}
+.kpc-micro,#kpc-stage-key,#kpc-written-choice,#kpc-evidence,#kpc-library-note,#kpc-audio,#kpc-position{font-size:.83rem}
+#kpc-position,#kpc-evidence,#kpc-audio{margin:.53rem 0 .27rem;min-height:1.48rem}
+.kpc-return{margin-bottom:0}.kpc-return a{font-size:.86rem}footer{padding-top:.71rem;font-size:.83rem;color:#e0ddc5}
+#kpc-direct{margin-top:.48rem;padding:.18rem .36rem;border:1px solid #a49174;border-radius:6px;font-size:.82rem}
+#kpc-direct summary{min-height:44px;padding:.52rem 0;cursor:pointer}#kpc-direct ul{margin:.2rem 0;padding-inline-start:1.1rem}
+@media(max-width:850px){.kpc-layout{grid-template-columns:1fr}.kpc-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:.63rem}.kpc-card{padding:.57rem}}
+@media(max-width:580px){main{padding-inline:.53rem}.kpc-hero{padding-top:.87rem}.kpc-side{grid-template-columns:1fr}.kpc-side .kpc-card{padding:.55rem}#kpc-canvas{height:clamp(388px,68vh,455px)}}
+@media(forced-colors:active){#kpc-canvas,#kpc-stage-keys{display:none}.kpc-card,button,select{border-color:CanvasText}.kpc-primary{background:Highlight;color:HighlightText}}
+.kpc-stage-status{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;justify-content:end}
+#kpc-stage-stop{font-size:.82rem;background:#665943;min-height:44px}

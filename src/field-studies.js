@@ -23,6 +23,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'inner-voice-chamber', file: 'inner-voice-chamber.html', title: '双声部听写室', icon: 'ear' }),
   Object.freeze({ id: 'koto-release-studio', file: 'koto-release-studio.html', title: '箏松押余音室', icon: 'pitch', area: 'culture' }),
   Object.freeze({ id: 'koto-lineage-gallery', file: 'koto-lineage-gallery.html', title: '筝曲版本与传承厅', icon: 'library', area: 'culture' }),
+  Object.freeze({ id: 'koto-practice-corridor', file: 'koto-practice-corridor.html', title: '筝弦排练长廊', icon: 'layers', area: 'culture' }),
   Object.freeze({ id: 'koto-press-studio', file: 'koto-press-studio.html', title: '箏押手工坊', icon: 'pitch', area: 'culture' }),
   Object.freeze({ id: 'koto-room', file: 'koto-room.html', title: '筝柱听辨室', icon: 'pitch' }),
   Object.freeze({ id: 'festival-workshop', file: 'festival-workshop.html', title: '音乐节制作工坊', icon: 'route' }),
