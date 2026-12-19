@@ -2,6 +2,8 @@ import {getStudy,emptyDraft,update,grade,auditionPlan,cuePlan} from './violin-un
 import {CHAIR_HANDOFF_KEY,parseHandoffToken,readHandoffTicket,canApplyHandoffRoles,applyHandoffRoles} from './violin-chair-handoff-model.js';
 import {createViolinUnisonHandoffAudio} from './violin-unison-handoff-audio.js';
 import {drawViolinUnisonHandoff,hitViolinUnisonHandoff} from './violin-unison-handoff-scene.js';
+import {createViolinDivisiStageDepth} from './violin-divisi-stage-depth.js';
+import {deriveViolinUnisonStageEvidence} from './violin-unison-stage-evidence.js';
 
 const $=id=>document.getElementById('vuh-'+id),canvas=$('canvas'),audio=createViolinUnisonHandoffAudio();
 const forced=matchMedia('(forced-colors: active)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +14,7 @@ let ctx;try{ctx=canvas.getContext('2d',{alpha:false});}catch{}
 let id='guide',study=getStudy(id),take='b',player='p1',rail='entry',pending={},queuedCue=null,unlocked=false;
 let fit=null,playback=null,version=0,frame=0,pointer=null,proof=null,visual=null;
 let rows={};
+let depth=null,depthSnapshot=null,depthKey='',depthIssue='',depthEpoch=0,simpleStage=false,stageInPage=true;
 const state=()=>cases[id],draft=()=>state()[take];
 const person=()=>study.players.find(p=>p.id===player);
 const data=(n,k,v)=>{const s=String(v??'');if(n.dataset[k]!==s)n.dataset[k]=s;};
@@ -98,17 +101,96 @@ function describe(r){
  return label(study.splitRoles,r.split)+' / '+label(study.entryModes,r.mode)+(r.mode==='fresh'&&r.tick!==null?' '+time(r.tick):'');
 }
 function clearResult(){const n=$('result');for(const k of ['pass','a','b','reason'])delete n.dataset[k];text(n,'');$('feedback').replaceChildren();}
+function discardDepth(){
+ depthEpoch++;
+ const previous=depth;depth=null;depthKey='';depthSnapshot=null;
+ try{previous?.dispose();}catch{/* original 2D remains */ }
+}
+function stagePresentation(mode){
+ const control=$('stage-quality'),full=mode==='webgl2',native=mode==='native';
+ data(canvas,'stageRenderer',mode);data($('stage'),'stageRenderer',mode);
+ control.hidden=native;control.disabled=native||reduced.matches;
+ data(control,'action',full?'simplify':'retry');
+ text(control,full?'简化舞台画面':simpleStage?'启用立体布景':'重试立体布景');
+ text($('stage-presentation'),native?'使用原生控制；可在试听时读取座位活动。':
+  reduced.matches?'按减少动态效果偏好使用静态画面；可主动读取座位。':
+  full?'立体布景已开启，不改变音符、座位或声音。':
+  simpleStage?'舞台画面已简化，本页可重新启用立体布景。':
+  depthIssue==='lost'?'立体布景已中断；继续用简化画面，可重试。':
+  depthIssue==='size'?'当前窗口使用简化画面；合适的尺寸可恢复立体布景。':
+  '当前使用简化画面。可重试；谱面与试听不受影响。');
+}
+function stageBackdrop(w,h,dpr){
+ if(!stageInPage||simpleStage||forced.matches||reduced.matches||depthIssue==='lost'||depthIssue==='unavailable')return null;
+ if(document.hidden)return depthSnapshot;
+ if(depth?.status==='lost'){depthIssue='lost';discardDepth();return null;}
+ const density=Math.min(1.5,dpr),key=[w,h,density].join('/');
+ if(key===depthKey)return depthSnapshot;
+ if(!depth){
+  const epoch=++depthEpoch;
+  try{
+   depth=createViolinDivisiStageDepth({onInvalidate:()=>{
+    if(epoch!==depthEpoch||!stageInPage)return;
+    depthIssue='lost';discardDepth();doDraw();
+   }});
+  }catch{depthIssue='unavailable';return null;}
+ }
+ const owner=depth;depthKey=key;
+ try{
+  const snapshot=owner.frame(w,h,density);
+  if(owner!==depth)return null;
+  depthSnapshot=snapshot;
+ }catch{depthIssue='unavailable';discardDepth();return null;}
+ if(depthSnapshot)depthIssue='';
+ else if(owner.status==='unavailable'||owner.status==='lost'){depthIssue=owner.status;discardDepth();}
+ else depthIssue='size';
+ return depthSnapshot;
+}
+function currentStageTime(){
+ if(!stageInPage||document.hidden)return null;
+ const now=playback?.run?.now();
+ return Number.isFinite(now)&&now>=0?now:null;
+}
+const seamMs=()=>study.seamTick*study.tickMs;
+function stageLamps(ms){
+ return Number.isFinite(ms)&&playback?.run?deriveViolinUnisonStageEvidence(playback.plan.events,ms,seamMs()):[];
+}
+function evidenceData(node,lamps,running){
+ data(node,'running',running);
+ for(const [key,flag] of [['activeChairs','active'],['attackChairs','attack'],['heldChairs','heldAcross']])
+  data(node,key,lamps.filter(item=>item[flag]).map(item=>item.player).join(' '));
+}
+function reflectEvidenceControl(){
+ const ready=Boolean(playback?.run)&&stageInPage&&!document.hidden;
+ $('read-stage').disabled=!ready;
+ if(!ready){
+  evidenceData($('stage-readout'),[],false);text($('stage-readout'),'');
+  evidenceData($('stage-evidence'),[],false);
+ }
+}
+function readStage(event){
+ if(!event.isTrusted||$('read-stage').disabled)return;
+ const t=currentStageTime(),lamps=stageLamps(t),node=$('stage-readout');
+ evidenceData(node,lamps,t!==null);
+ const active=lamps.filter(l=>l.active);
+ const descriptions={attack:'正在起音',sustain:'持续发声',held:'跨接缝持续，没有新的起音'};
+ const heard=active.map(l=>study.players.find(p=>p.id===l.player).label+'：'+descriptions[l.state]);
+ text(node,t===null?'声音尚未开始。':heard.length?'读取时刻：'+heard.join('；')+'。':'读取时刻没有发声的座位。');
+}
 function doDraw(){
  if(!ctx||canvas.hidden||forced.matches)return;
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  const dpr=Math.min(2,Math.max(1,devicePixelRatio||1)),bw=Math.round(w*dpr),bh=Math.round(h*dpr);
  if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
  ctx.setTransform(bw/w,0,0,bh/h,0,0);
- const raw=playback?.run?.now(),t=typeof raw==='number'&&raw>=0?raw:null;
+ const t=reduced.matches?null:currentStageTime(),lamps=stageLamps(t);
+ const backplate=stageBackdrop(w,Math.ceil(Math.max(187,h*.405)),dpr);
+ stagePresentation(backplate?'webgl2':'canvas2d');
+ evidenceData($('stage-evidence'),lamps,t!==null);
  const panel=playback?.whole??visual;
  fit=drawViolinUnisonHandoff(ctx,w,h,{study,player,take:playback?.mode??take,rail,
   selectedTick:pending.tick,selectedCue:queuedCue,cueTick:playback?playback.cueTick:draft().cueTick,
-  playMs:reduced.matches?null:t,events:panel?.events??[],audioEvents:playback?.plan.events??[]});
+  playMs:t,events:panel?.events??[],lamps,backplate});
 }
 function stopFrames(){if(frame)cancelAnimationFrame(frame);frame=0;}
 function pulse(loop){
@@ -118,10 +200,14 @@ function pulse(loop){
   frame=requestAnimationFrame(()=>pulse(loop));
 }
 function enableCanvas(){
- const yes=Boolean(ctx&&!forced.matches);
+ const yes=Boolean(ctx&&!forced.matches),focusLost=(!yes&&document.activeElement===canvas)||
+  ((!yes||reduced.matches)&&document.activeElement===$('stage-quality'));
  canvas.hidden=!yes;$('fallback').hidden=yes;$('stage-keys').hidden=!yes;
  pointer=null;stopFrames();
- if(yes){doDraw();if(playback?.run&&!reduced.matches&&!document.hidden)pulse(playback);}
+ if(!yes||reduced.matches){discardDepth();evidenceData($('stage-evidence'),[],false);}
+ if(yes){doDraw();if(stageInPage&&playback?.run&&!reduced.matches&&!document.hidden)pulse(playback);}
+ else stagePresentation('native');
+ if(focusLost)$('player').focus({preventScroll:true});
 }
 function scorePreview(){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),list=document.createElement('ul');
@@ -207,7 +293,7 @@ function reflect(){
  const n=$('play-proof');data(n,'bComplete',bHeard());
  for(const k of ['mode','scope','eventCount','tieCount','completed'])data(n,k,proof?.[k]);
  text(n,proof?.text??(bHeard()?'已完成当前 B 草稿的完整试听。':'核对前请完整试听当前 B 草稿。'));
- renderHandoff();visual=auditionPlan(id,'draft',draft());doDraw();
+ renderHandoff();reflectEvidenceControl();visual=auditionPlan(id,'draft',draft());doDraw();
 }
 function stop(message){
  version++;audio.stop();playback=null;stopFrames();
@@ -361,9 +447,19 @@ canvas.addEventListener('keydown',e=>{
  else if(e.key==='Enter')selectAnchor();else return;
  e.preventDefault();
 });
-forced.addEventListener('change',enableCanvas);
-reduced.addEventListener('change',()=>{stopFrames();doDraw();if(!reduced.matches&&playback?.run&&!canvas.hidden)pulse(playback);});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;stop('页面已隐藏，试听停止。');}});
-window.addEventListener('pagehide',()=>{pointer=null;if(handoff)closeHandoff();stop('已离开，试听停止。');});
+forced.addEventListener('change',enableCanvas);reduced.addEventListener('change',enableCanvas);
+$('read-stage').addEventListener('click',readStage);
+$('stage-quality').addEventListener('click',event=>{
+ if(!event.isTrusted||!stageInPage||!ctx||forced.matches||reduced.matches)return;
+ simpleStage=canvas.dataset.stageRenderer==='webgl2';depthIssue='';discardDepth();doDraw();
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){pointer=null;stop('页面已隐藏，试听停止。');}
+ else if(stageInPage)enableCanvas();
+});
+window.addEventListener('pagehide',()=>{
+ stageInPage=false;discardDepth();pointer=null;if(handoff)closeHandoff();stop('已离开，试听停止。');
+});
+window.addEventListener('pageshow',()=>{if(!stageInPage){stageInPage=true;enableCanvas();}});
 if(typeof ResizeObserver==='function')new ResizeObserver(doDraw).observe(canvas);else window.addEventListener('resize',doDraw);
 caseInputs();receiveHandoff();reflect();enableCanvas();

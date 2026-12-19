@@ -28,15 +28,38 @@ function plate(c,t,selected,active){
 function targetTime(e,study){
  return [(e.atMs??e.startTick*study.tickMs)/study.tickMs,((e.atMs??e.startTick*study.tickMs)+(e.durationMs??(e.endTick-e.startTick)*study.tickMs))/study.tickMs];
 }
-const isPlaying=(e,ms)=>Number.isFinite(ms)&&e.atMs<=ms&&ms<e.atMs+e.durationMs;
+function drawLamp(c,seat,evidence){
+ const x=seat.right-8,y=seat.top+8;
+ if(evidence?.active){
+  const glow=c.createRadialGradient(x,y,0,x,y,evidence.attack?13:8);
+  glow.addColorStop(0,evidence.attack?'#ffe5a68c':'#a6ead268');glow.addColorStop(1,'#fff0ad00');
+  c.fillStyle=glow;c.fillRect(x-13,y-13,26,26);
+ }
+ if(evidence?.heldAcross&&!evidence.attack){
+  polygon(c,[[x,y-4],[x+4,y],[x,y+4],[x-4,y]],'#b3f0d0','#33594f');
+ }else{
+  c.beginPath();c.arc(x,y,3,0,2*Math.PI);c.fillStyle=evidence?.attack?'#ffe6af':evidence?.active?'#a8eacf':'#839397';c.fill();
+ }
+ if(evidence?.attack){
+  c.beginPath();c.arc(x,y,6.1,0,2*Math.PI);c.strokeStyle='#ffedbe';c.lineWidth=1.3;c.stroke();
+ }
+}
 export function drawViolinUnisonHandoff(ctx,w,h,view){
  const scene=projectViolinUnisonHandoff(w,h,view),{study}=view;
  const {left,right,areaTop,areaBottom,trackYs,project}=scene;
  const field=ctx.createLinearGradient(0,0,0,h);field.addColorStop(0,'#24383f');field.addColorStop(.48,'#2f5051');field.addColorStop(1,'#172a37');ctx.fillStyle=field;ctx.fillRect(0,0,w,h);
- const light=ctx.createRadialGradient(w/2,areaTop*.32,1,w/2,areaTop*.4,w*.64);light.addColorStop(0,'#74765766');light.addColorStop(1,'#17293000');ctx.fillStyle=light;ctx.fillRect(0,0,w,areaTop);
- polygon(ctx,[[w*.28,29],[w*.72,29],[w-1,areaTop-5],[1,areaTop-5]],'#3a4c50','#739187');
- for(let i=0;i<=12;i++)line(ctx,w*(.29+i*.034),31,w*i/12,areaTop-6,i%3?'#56736a':'#7e8873');
- for(const f of [.25,.49,.76,.94]){const y=29+(areaTop-34)*f,edge=(w*.28)*(1-f);line(ctx,edge,y,w-edge,y,'#78918766');}
+ if(view.backplate){
+  // Architecture occupies only the old upper room; the clock rail stays matte.
+  ctx.drawImage(view.backplate,0,0,w,areaTop);
+  const wash=ctx.createLinearGradient(0,0,0,areaTop);
+  wash.addColorStop(0,'#192b37a8');wash.addColorStop(.42,'#22303e36');wash.addColorStop(1,'#172b38a6');
+  ctx.fillStyle=wash;ctx.fillRect(0,0,w,areaTop);
+ }else{
+  const light=ctx.createRadialGradient(w/2,areaTop*.32,1,w/2,areaTop*.4,w*.64);light.addColorStop(0,'#74765766');light.addColorStop(1,'#17293000');ctx.fillStyle=light;ctx.fillRect(0,0,w,areaTop);
+  polygon(ctx,[[w*.28,29],[w*.72,29],[w-1,areaTop-5],[1,areaTop-5]],'#3a4c50','#739187');
+  for(let i=0;i<=12;i++)line(ctx,w*(.29+i*.034),31,w*i/12,areaTop-6,i%3?'#56736a':'#7e8873');
+  for(const f of [.25,.49,.76,.94]){const y=29+(areaTop-34)*f,edge=(w*.28)*(1-f);line(ctx,edge,y,w-edge,y,'#78918766');}
+ }
  for(const i of [0,1]){
   const sign=i===0?-1:1,cx=w/2+sign*w*.27,q=w*.105,y=areaTop*.45;
   polygon(ctx,[[cx-q,y],[cx+q,y],[cx+q*1.25,y+20],[cx-q*1.25,y+20]],'#6f5952','#dbad86');
@@ -44,13 +67,13 @@ export function drawViolinUnisonHandoff(ctx,w,h,view){
   const dy=areaTop-25;tx(ctx,'0'+(i+1)+' / 谱桌',cx,dy,'#fff0cf','center',11);
  }
  tx(ctx,'两桌排练 / 每张椅子有自己的弓路',w/2,19,quiet,'center',11);
- const sounding=Array.isArray(view.audioEvents)?view.audioEvents:[],events=Array.isArray(view.events)?view.events:[];
+ const lamps=Array.isArray(view.lamps)?view.lamps:[],events=Array.isArray(view.events)?view.events:[];
  for(const seat of scene.seats){
-  const active=sounding.some(e=>e.player===seat.value&&isPlaying(e,view.playMs)),selected=seat.value===view.player;
+  const lamp=lamps.find(l=>l.player===seat.value),selected=seat.value===view.player;
   ctx.fillStyle='#14232ba3';ctx.beginPath();ctx.ellipse(seat.x,seat.y+17,30,9,0,0,2*Math.PI);ctx.fill();
-  plate(ctx,seat,selected,active);
-  tx(ctx,seat.value.toUpperCase(),seat.x,seat.y+4,selected||active?'#283b42':ink);
-  ctx.fillStyle=chairColor[seat.value];ctx.fillRect(seat.x-8,seat.y+11,16,3);
+  plate(ctx,seat,selected,false);
+  tx(ctx,seat.value.toUpperCase(),seat.x,seat.y+4,selected?'#283b42':ink);
+  ctx.fillStyle=chairColor[seat.value];ctx.fillRect(seat.x-8,seat.y+11,16,3);drawLamp(ctx,seat,lamp);
  }
  const br=areaTop-2;ctx.fillStyle='#1f3643';ctx.fillRect(0,br,w,areaBottom-br+8);
  tx(ctx,'接缝弓路 / '+(view.take==='fixed'?'固定总谱':view.take==='b'?'B':'A'),left,areaTop+10,quiet,'left',11);
@@ -64,17 +87,18 @@ export function drawViolinUnisonHandoff(ctx,w,h,view){
   const cy=areaTop+20;polygon(ctx,[[cx,cy],[cx+4,cy+5],[cx,cy+10],[cx-4,cy+5]],'#9de4d8');
  }
  for(const [i,id] of chairs.entries()){
-  const y=trackYs[i],color=chairColor[id],selected=id===view.player;
+  const y=trackYs[i],color=chairColor[id],selected=id===view.player,lamp=lamps.find(l=>l.player===id);
   if(selected){ctx.fillStyle='#5071795c';ctx.fillRect(2,y-8,w-4,16);}
   tx(ctx,id.toUpperCase(),left-4,y+4,color,'right',10,selected?800:650);
   line(ctx,left,y,right,y,'#7c9497',1);
   for(const e of events.filter(e=>e.player===id)){
    const [from,to]=targetTime(e,study);
    if(!Number.isFinite(from)||!Number.isFinite(to)||from<0||from>=to)continue;
-   const x=project(from),end=project(to),active=sounding.some(item=>item.id===e.id&&isPlaying(item,view.playMs));
+   const x=project(from),end=project(to),active=lamp?.active&&lamp.eventId===e.id;
    const isLow=e.part==='low',laneY=y+(to<=study.seamTick||from<study.seamTick?(isLow?3:-3):0);
    line(ctx,x,laneY,end,laneY,active?'#fff0b4':color,active?7:4);
    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,laneY,3.3,0,Math.PI*2);ctx.fill();
+   if(active&&lamp.attack){ctx.beginPath();ctx.arc(x,laneY,6,0,2*Math.PI);ctx.strokeStyle='#ffeabc';ctx.lineWidth=1;ctx.stroke();}
    if(from<study.seamTick&&to>study.seamTick){
     const kink=y-laneY;ctx.strokeStyle=active?'#fff0b4':color;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(seam-7,laneY-5);ctx.quadraticCurveTo(seam,laneY-11+kink,seam+7,laneY-5);ctx.stroke();
    }

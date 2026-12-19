@@ -38,3 +38,13 @@ footer{padding-top:.9rem;color:#dfd9ce;font-size:.83rem}
 .vuh-handoff li{overflow-wrap:anywhere}.vuh-handoff button{min-width:44px}.vuh-handoff #vuh-handoff-conflict{color:#ffe0aa}
 .vuh-handoff #vuh-handoff-status:focus{outline:2px solid #ffdfaa;outline-offset:2px}
 @media(forced-colors:active){.vuh-handoff{border-color:CanvasText}}
+
+.vuh-stage-presentation{display:flex;align-items:center;gap:.29rem .52rem;flex-wrap:wrap;margin:.37rem 0}
+.vuh-stage-presentation button,.vuh-stage-evidence button{min-width:44px;min-height:44px}
+#vuh-stage-presentation{flex:1 1 12rem;color:#dfded2;margin:0;font-size:.81rem}
+.vuh-stage-evidence{padding:.46rem .57rem;margin:.45rem 0 .52rem;border:1px solid #718e93;border-radius:8px;background:#233947}
+#vuh-stage-evidence-title{font-size:.91rem;color:#f4d49f;font-weight:730;margin-bottom:.17rem}
+.vuh-stage-evidence .vuh-small,#vuh-stage-readout{margin:0 0 .27rem;color:#e3e5db}
+#vuh-stage-readout{font-size:.82rem;margin:.32rem 0 0}#vuh-stage-readout:empty{display:none}
+@media(max-width:432px){.vuh-stage-presentation button,.vuh-stage-evidence button{font-size:.82rem}}
+@media(forced-colors:active){.vuh-stage-evidence{color:CanvasText;border-color:CanvasText}#vuh-stage-evidence-title,#vuh-stage-readout,#vuh-stage-presentation{color:CanvasText}}
