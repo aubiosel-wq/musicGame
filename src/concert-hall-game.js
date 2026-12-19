@@ -57,11 +57,16 @@ let mode = 'listen';
 let context;
 const audioClock = createAudioEventClock(() => context);
 const calibration = mountTimingCalibration($('hall-calibration'), {
-  clock: audioClock, ensureAudio: audioContext, isMuted: () => el.mute.checked,
+  clock: audioClock,
+  ensureAudio: () => {
+    const version = generation;
+    return audioContext(() => version === generation && !document.hidden && calibration.busy());
+  },
+  isMuted: () => el.mute.checked,
   onStart: () => { stop(); el.feedback.hidden = true; status('跟拍测量中，排练已暂停。'); },
 });
 let active;
-let pendingAudition = false;
+let pendingStart = false;
 let generation = 0;
 let frame = 0;
 let transferOpen = false;
@@ -115,7 +120,7 @@ function showRecovery(action) {
 }
 
 function prepareRecovery() {
-  if (!recovery || el.feedback.hidden || el.recovery.hidden || active || pendingAudition || document.hidden) return;
+  if (!recovery || el.feedback.hidden || el.recovery.hidden || active || pendingStart || document.hidden) return;
   const action = recovery;
   if (action.mode === 'poly-transfer' && !polyTransferOpen) return;
   select(action.mode);
@@ -134,7 +139,7 @@ function showConductingRecovery(action) {
 }
 
 function prepareConductingRecovery() {
-  if (!conductNext || el.feedback.hidden || el.conductRecovery.hidden || active || pendingAudition ||
+  if (!conductNext || el.feedback.hidden || el.conductRecovery.hidden || active || pendingStart ||
       document.hidden || (mode !== 'guided' && mode !== 'transfer')) return;
   const { mode: destination } = conductNext;
   if (destination === 'transfer' && !transferOpen) return;
@@ -156,38 +161,65 @@ function resetButtons() {
   }
 }
 
-function stop({ finished = false } = {}) {
-  const returnAuditionFocus = finished && active?.auditionMix && el.auditionScope.contains(document.activeElement);
+function stop({ finished = false, hard = false } = {}) {
+  const round = active;
+  const disconnectNow = round && (hard || context?.state !== 'running');
+  // A suspended round must not reach the result path, even when suspension
+  // is observed one check after the frame first read its scoring clock.
+  if (finished && disconnectNow) {
+    interruptRound(round);
+    return false;
+  }
+  const returnAuditionFocus = finished && round?.auditionMix && el.auditionScope.contains(document.activeElement);
   generation++;
-  pendingAudition = false;
+  pendingStart = false;
   cancelAnimationFrame(frame);
-  if (active) {
-    const { master, sources } = active;
-    if (active.auditionMix && context.state !== 'running') {
-      // A suspended audio clock cannot complete a fade; break the output path
-      // now so a later browser/device resume cannot revive this audition.
-      master.disconnect();
+  active = undefined;
+  if (round) {
+    const { master, sources } = round;
+    if (disconnectNow) {
+      // A stopped audio clock cannot complete a fade. Break the output path
+      // first so resuming the context cannot revive any scheduled source.
+      try { master.disconnect(); } catch { /* already disconnected */ }
       for (const source of sources) {
         try { source.stop(); } catch { /* already ended */ }
       }
     } else {
-      if (context) {
-        master.gain.cancelScheduledValues(context.currentTime);
-        master.gain.setTargetAtTime(0, context.currentTime, .008);
-        for (const source of sources) {
-          try { source.stop(context.currentTime + .04); } catch { /* already ended */ }
-        }
+      master.gain.cancelScheduledValues(context.currentTime);
+      master.gain.setTargetAtTime(0, context.currentTime, .008);
+      for (const source of sources) {
+        try { source.stop(context.currentTime + .04); } catch { /* already ended */ }
       }
       setTimeout(() => { master.disconnect(); }, 90);
     }
-    active = undefined;
   }
   phase(finished ? '排练结束' : '待命');
   resetButtons();
   showRecovery();
   showConductingRecovery();
-  if (returnAuditionFocus) el.listen.focus({ preventScroll: true });
+  if (returnAuditionFocus && !document.hidden) el.listen.focus({ preventScroll: true });
   renderStage({ ...idle, finish: finished });
+  return true;
+}
+
+function interruptRound(round) {
+  if (!round || active !== round) return;
+  const focused = document.activeElement;
+  const retry = round.auditionMix && auditionRadios.includes(focused) ? el.listen :
+    round.poly && polyPads.includes(focused) && !focused.disabled ? el.polyStart :
+      round.plan && focused === el.tap && !el.tap.disabled ? el.start : null;
+  stop({ hard: true });
+  el.feedback.hidden = true;
+  status(round.auditionMix ? '声音中断，试听已停止；可重新播放。' :
+    '声音中断，本轮未记分。声音恢复后请重新开始。');
+  if (retry && !document.hidden) retry.focus({ preventScroll: true });
+}
+
+function roundIsRunning(round) {
+  if (!round || active !== round) return false;
+  if (context?.state === 'running') return true;
+  interruptRound(round);
+  return false;
 }
 
 function select(next) {
@@ -208,24 +240,23 @@ function select(next) {
       polyMode(next) ? '准备就绪。点「开始演奏」听两轮示范。' : '准备就绪。点「开始指挥」听预备拍。');
 }
 
-async function audioContext() {
+async function audioContext(ownsResume = () => true) {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) throw new Error('Web Audio unavailable');
-  if (!context) {
+  if (!context || context.state === 'closed') {
     context = new Audio({ latencyHint: 'interactive' });
-    context.addEventListener('statechange', () => {
-      if (context.state !== 'running' && active?.auditionMix) {
-        stop();
-        status('声音中断，试听已停止；可重新播放。');
-      }
+    const observed = context;
+    observed.addEventListener('statechange', () => {
+      if (context === observed && observed.state !== 'running') interruptRound(active);
     });
   }
-  if (context.state !== 'running') {
-    await context.resume();
-    audioClock.markResume();
+  const requested = context;
+  if (requested.state !== 'running') {
+    await requested.resume();
+    if (context === requested && ownsResume()) audioClock.markResume(requested);
   }
-  if (context.state !== 'running') throw new Error('Web Audio not started');
-  return context;
+  if (requested.state !== 'running') throw new Error('Web Audio not started');
+  return requested;
 }
 
 function addVoice(round, out, start, notes, peakScale = 1) {
@@ -256,7 +287,8 @@ const emphasis = [[495, .16, .12, 'sine'], [801, .045, .062, 'sine']];
 function mix(event) {
   const round = active;
   const radio = event.target;
-  if (!round?.auditionMix || el.auditionScope.disabled || !auditionRadios.includes(radio) || !radio.checked) return;
+  if (!round?.auditionMix || el.auditionScope.disabled || !auditionRadios.includes(radio) || !radio.checked ||
+      !roundIsRunning(round)) return;
   const next = transitionAuditionMix(round.auditionMix, radio.value, context.currentTime);
   if (!next || next === round.auditionMix) { reflectAudition(round); return; }
   try {
@@ -441,14 +473,15 @@ function animatePoly(round, elapsed) {
 }
 
 function animate(round) {
-  if (active !== round) return;
+  if (!roundIsRunning(round)) return;
   const elapsed = audioClock.read().seconds - round.start;
+  if (!roundIsRunning(round)) return;
   if (elapsed >= round.duration) {
     // Capture ownership while the performance controls still hold focus.
     // Resetting their disabled state can otherwise move focus to the body.
     const focusResult = round.poly && el.polyControls.contains(document.activeElement);
     const focusConductResult = round.plan && el.conductControls.contains(document.activeElement);
-    stop({ finished: true });
+    if (!stop({ finished: true })) return;
     if (round.poly) showPolyFeedback(round, focusResult);
     else if (round.plan) showFeedback(round, focusConductResult);
     else status('排练片段结束。可重播比较声部，或进入双声部排练。');
@@ -490,7 +523,8 @@ function animate(round) {
 
 async function start() {
   calibration.cancel('测量停止。');
-  if (active || pendingAudition) {
+  if (active || pendingStart) {
+    if (active && !roundIsRunning(active)) return;
     stop();
     status(patternName[mode] + '已停止。可随时重来。');
     return;
@@ -502,20 +536,25 @@ async function start() {
   }
   const version = ++generation;
   const current = mode;
-  if (current === 'listen') {
-    pendingAudition = true;
-    el.listen.textContent = '取消开启声音';
-  }
+  const transport = current === 'listen' ? el.listen : polyMode(current) ? el.polyStart : el.start;
+  pendingStart = true;
+  transport.textContent = '取消开启声音';
   el.feedback.hidden = true;
   showRecovery();
   showConductingRecovery();
   status('正在开启声音…');
   try {
-    const audio = await audioContext();
+    const audio = await audioContext(() => version === generation && current === mode && !document.hidden);
     if (version !== generation || current !== mode) return;
     if (document.hidden) { stop(); return; }
-    pendingAudition = false;
+    if (audio.state !== 'running') {
+      stop();
+      status('声音中断，本轮未开始。声音恢复后请重新开始。');
+      return;
+    }
+    pendingStart = false;
     if (testMode(current) && el.mute.checked) {
+      stop();
       status('迁移测验需要听见预备拍，请先取消静音。');
       return;
     }
@@ -566,7 +605,7 @@ async function start() {
       el.listen.textContent = '停止排练';
       reflectAudition(round);
     }
-    frame = requestAnimationFrame(() => animate(round));
+    if (roundIsRunning(round)) frame = requestAnimationFrame(() => animate(round));
   } catch {
     if (version !== generation || current !== mode) return;
     stop();
@@ -576,8 +615,9 @@ async function start() {
 
 function tap(event) {
   const round = active;
-  if (!round?.plan) return;
+  if (!round?.plan || !roundIsRunning(round)) return;
   const { raw, input, compatible } = readInput(round, event);
+  if (!roundIsRunning(round)) return;
   const start = round.plan.barSeconds - .13, end = round.plan.duration;
   if ((insideTimingWindow(input, start, end) || insideTimingWindow(raw, start, end)) && round.taps.length < 60) {
     if (round.calibrationProfile && !compatible) round.clockChanged = true;
@@ -587,9 +627,10 @@ function tap(event) {
 
 function playPolyPad(event, pad) {
   const round = active;
-  if (!round?.poly) return;
+  if (!round?.poly || !roundIsRunning(round)) return;
   const { poly, polyTaps } = round;
   const { raw, input, compatible } = readInput(round, event);
+  if (!roundIsRunning(round)) return;
   if (!insideTimingWindow(input, poly.start - poly.tolerance, poly.duration) &&
       !insideTimingWindow(raw, poly.start - poly.tolerance, poly.duration)) return;
   const voices = pad === 'both' ? ['a', 'b'] : [pad];
@@ -620,9 +661,11 @@ el.conductRecoveryAction.addEventListener('click', prepareConductingRecovery);
 el.auditionScope.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
   if (el.mute.checked) calibration.cancel('测量因静音停止。');
-  if (el.mute.checked && testMode(active?.mode)) {
+  if (active && !roundIsRunning(active)) return;
+  if (el.mute.checked && (testMode(active?.mode) || (pendingStart && testMode(mode)))) {
+    const wasPlaying = Boolean(active);
     stop();
-    status('迁移测验已暂停。取消静音后可以重来。');
+    status(wasPlaying ? '迁移测验已暂停。取消静音后可以重来。' : '迁移测验需要听见预备拍，请先取消静音。');
     return;
   }
   if (active) active.master.gain.setTargetAtTime(el.mute.checked ? 0 : rehearsalGain, context.currentTime, .013);
@@ -650,7 +693,7 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) calibration.cancel('测量因离开页面停止。');
-  if (document.hidden && (active || pendingAudition)) {
+  if (document.hidden && (active || pendingStart)) {
     stop();
     status('离开页面时已停止排练。返回后可重来。');
   }
