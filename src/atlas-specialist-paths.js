@@ -19,6 +19,7 @@ export const SPECIALIST_PATHS=f([
   ['duet-blocking-studio','保持原谱，对照两种不能遮词或挡道的走位。','二重唱 走位 视线 舞台 合作'],
  ]),
  path('S03','作曲与配器','用新材料写声部与结构，再听改稿为什么产生差别。',[
+  ['part-page-turn-studio','保持声部原谱不动，在分谱上选页界并重算换页到读谱的真实时间。','分谱 翻页 排版 休止 读谱 起音 版面 管弦'],
   ['suspension-workshop','写真的延留与逐级解决，拒绝同音重起。','延留 延音 对位 四种对位 解决'],
   ['quartet-expression-room','为四条分谱选演奏符号并试听，导出四个真实谱部。','配器 四重奏 断奏 连奏 MusicXML'],
   ['development-editor','发展并再现一个八小节动机，保留两个可比较的版本。','动机 作曲 曲式 移调 增值 相对节奏'],

@@ -145,3 +145,13 @@ test('intersample peak lab is distinct from the sample-only delivery booth',()=>
   assert.deepEqual(room.before,['loudness-delivery-booth','soundcheck-observatory']);
   assert.equal(searchAtlas(catalog,'峰间 dBTP 过采样')[0]?.id,room.id);
 });
+
+test('printed part page-turn lab has its own navigable score-route and S03 search focus',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='part-page-turn-studio');
+  assert.equal(room.area,'score');
+  assert.equal(room.specialist?.id,'S03');
+  assert.equal(room.file,'part-page-turn-studio.html');
+  assert.deepEqual(room.before,['orchestral-part-prep','score-roadmap-promenade']);
+  assert.equal(searchAtlas(catalog,'分谱 翻页 排版')[0]?.id,room.id);
+});

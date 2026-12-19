@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#283440"><title>演奏分谱翻页台 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/part-page-turn-studio.css">
+ <script type="module" src="./src/part-page-turn-studio-game.js"></script>
+</head>
+<body>
+<a class="pts-skip" href="#pts-stage">跳到分谱台</a>
+<header class="pts-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#part-page-turn-studio">返回学院图谱</a></header>
+<main>
+ <header class="pts-hero">
+  <p class="pts-kicker">PLAYER’S DESK / PAPER IN TIME</p><h1>演奏分谱翻页台</h1>
+  <p>把同一条原谱排成三页，再为两次翻页预留动作和恢复时间。纸张边界和翻页时点分别写入，不改变原来的音高、休止或速度。</p>
+  <div class="pts-actions" role="group" aria-label="选择分谱"><button id="pts-guide" type="button" aria-pressed="true">原作导练</button><button type="button" id="pts-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+ </header>
+ <section class="pts-dock" id="pts-controls" tabindex="-1" aria-label="写入翻页位置与分谱排练">
+  <div class="pts-inputs">
+   <label>哪次翻页<select id="pts-hinge"><option value="0">第一次</option><option value="1">第二次</option></select></label>
+   <label>操作<select id="pts-tool"><option value="break">纸页边界</option><option value="turn">预约时点</option></select></label>
+   <label id="pts-value-label"><span>页末小节</span><select id="pts-value"><option value="">未选</option></select></label>
+  </div>
+  <div class="pts-transport">
+   <button id="pts-commit" class="pts-primary" type="button">写入</button><button id="pts-play-source" type="button">听原谱</button>
+   <button id="pts-rehearse" type="button" disabled>排练翻页</button><button id="pts-stop" type="button" disabled>停止</button>
+  </div>
+  <p id="pts-selection" class="pts-selection" role="status"></p>
+ </section>
+ <div class="pts-grid">
+  <section id="pts-stage" class="pts-card pts-stage" aria-labelledby="pts-stage-title">
+   <p class="pts-kicker">01 / HINGES AND REST WINDOWS</p><h2 id="pts-stage-title">纸谱铰链与真实时轨</h2>
+   <p id="pts-stage-key">长线是实际原音，浅色框是主奏休止，三角是固定提示。立起的铰链标出已写纸页边界，圆点是预约时点。二者可以不同，但都必须符合这份原谱。</p>
+   <canvas id="pts-canvas" tabindex="0" aria-label="立体分谱台，标出纸页边界及按原谱时间的翻页位置" aria-describedby="pts-stage-key pts-stage-keys"></canvas>
+   <p id="pts-fallback" hidden>无画布时也可用上方原生控件和下方分谱编辑、听原曲、排练翻页并核对。</p>
+   <p id="pts-preview" class="pts-preview" role="status"></p>
+   <p class="pts-return"><a id="pts-return-controls" href="#pts-controls">↑ 回到写入与排练</a></p>
+   <p id="pts-stage-keys" class="pts-small">舞台键盘：左右键预览，Page Up / Down 翻窗，Enter 只预选。选择休止内的具体时点仍需明确写入。</p>
+   <div class="pts-actions"><label class="pts-mute"><input id="pts-muted" type="checkbox">静音</label><button id="pts-reset" type="button">清空本题草稿</button></div>
+   <p id="pts-audio" class="pts-status" role="status">主动操作前不播放。本台使用合成参考音。</p>
+  </section>
+  <section class="pts-card pts-print-card" aria-labelledby="pts-title">
+   <p class="pts-kicker">02 / A PHYSICAL PAGE STATE</p><h2 id="pts-title">三页教学缩谱</h2><p id="pts-brief"></p><p class="pts-small">缩谱用音头和持续线展示排版，不是出版版分谱。</p>
+   <div class="pts-spread" id="pts-spread" data-page="1" data-turning="false" aria-label="当前排练纸页">
+    <div class="pts-leaf"><p id="pts-active-page" role="status">第 1 页</p><div id="pts-active-score"></div></div>
+   </div>
+   <p id="pts-trial" class="pts-status" role="status">原谱未播放。</p>
+   <button id="pts-print" type="button" disabled>打印三页缩谱</button>
+   <div id="pts-pages" class="pts-pages" aria-label="已写的完整分谱"></div>
+   <details><summary>按小节读取原谱时点和载量</summary><ol id="pts-source-rows"></ol></details>
+  </section>
+  <section class="pts-card" aria-labelledby="pts-check-title">
+   <p class="pts-kicker">03 / TWO INDEPENDENT CHECKS</p><h2 id="pts-check-title">核对排版与翻页动作</h2>
+   <p>每页是否放得下，和演奏时能不能翻，是两个问题。这里只核对本练习的容量、动作时间和恢复余量。</p>
+   <ul id="pts-rows" aria-label="已经写入的二次翻页草稿"></ul>
+   <button id="pts-check" type="button" class="pts-primary">检查两类证据</button>
+   <p id="pts-result" class="pts-status" role="status"></p><ul id="pts-feedback"></ul>
+  </section>
+ </div>
+ <footer>原创模拟分谱，合成音没有真人乐器或场地证据。时长和容量为本题所设，不是各类乐器或演出的普遍规则。</footer>
+</main>
+</body>
+</html>
