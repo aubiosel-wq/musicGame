@@ -3,6 +3,7 @@ const f=Object.freeze;
 const path=(id,title,aim,rooms)=>f({id,title,aim,rooms:f(rooms.map(([id,focus,terms])=>f({id,focus,terms})))});
 export const SPECIALIST_PATHS=f([
  path('S01','键盘与合奏','先分辨各声部，再在不中断的排练中处理不同入口。',[
+  ['guitar-voicing-workshop','用不同弦和品位得到同一配位，分开检查可发声、八度和最低音转位。','吉他 指板 弦 品位 配位 和弦 转位 实音 EADGBE'],
   ['keyboard-voicelab','听三声部并分别核对实音、起音与时长。','三声部 功能键盘 键盘演奏 Web MIDI'],
   ['figured-bass-workshop','冻结两条外声，在实际四声部中写多解的内声。','数字低音 四声部 键盘 和声 导音'],
   ['damper-pedal-rail','写触点来辨别手仍按住的音与踏板余音。','钢琴 延音 踏板 和声污染 触点'],

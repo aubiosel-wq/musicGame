@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#302834">
+<title>吉他指板配位台 · Overtone 音乐学院</title><link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/guitar-voicing-workshop.css"><script type="module" src="./src/guitar-voicing-workshop-game.js"></script>
+</head><body>
+<a class="gvw-skip" href="#gvw-stage">跳到六弦指板</a>
+<header class="gvw-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#guitar-voicing-workshop">学院图谱</a></header>
+<main>
+<header class="gvw-hero"><p class="gvw-kicker">SIX STRINGS / SAME VOICING</p><h1>吉他指板配位台</h1>
+<p>给固定的三个实际音各找一根弦和一个品位。换个把位，演奏同一组三度叠置和弦，听弦色如何变化，同时保持实音、起音、时值和最低音不变。</p>
+<div class="gvw-actions" role="group" aria-label="选择练习"><button type="button" id="gvw-guide" aria-pressed="true">原位导练</button><button type="button" id="gvw-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+</header>
+<section class="gvw-dock" id="gvw-controls" tabindex="-1" aria-label="预选并写入弦品位置">
+ <div class="gvw-inputs">
+  <label>桌面<select id="gvw-position"><option value="low">A · 低把位</option><option value="high">B · 高把位</option></select></label>
+  <label>音位<select id="gvw-voice"></select></label>
+  <label>弦号<select id="gvw-string"></select></label><label>品位<select id="gvw-fret"></select></label>
+ </div>
+ <div class="gvw-actions"><button id="gvw-commit" class="gvw-primary" type="button" disabled>写入弦与品</button><button id="gvw-remove" type="button" disabled>清除这个音位</button>
+ <button type="button" id="gvw-reference">听固定谱面</button><button type="button" id="gvw-play-a">听 A</button><button type="button" id="gvw-play-b">听 B</button><button type="button" id="gvw-stop" disabled>停止</button></div>
+ <p id="gvw-selection" role="status"></p>
+</section>
+<div class="gvw-grid">
+ <section class="gvw-card gvw-stage-card" id="gvw-stage" aria-labelledby="gvw-stage-title">
+ <p class="gvw-kicker">01 / PLACE EACH SOUND</p><h2 id="gvw-stage-title">弦与品的六条实路</h2>
+ <p id="gvw-stage-key">从上到下是粗到细的第 6–1 弦。点交叉点预选这一整对弦与品；写入后才标注音位。同一根弦同一时刻不能发两个音。</p>
+ <canvas id="gvw-canvas" tabindex="0" aria-label="立体六弦和可选品位" aria-describedby="gvw-stage-key gvw-stage-keys"></canvas>
+ <p id="gvw-fallback" hidden>不使用画布也可在上方选择同一音位、弦号和品位；核对或播放不受影响。</p>
+ <p id="gvw-stage-keys" class="gvw-small">指板键盘：方向键在弦品格移动，Page Up / Down 换品窗，Enter 预选后回到写入按钮。</p>
+ <p id="gvw-preview" role="status"></p><p class="gvw-return"><a id="gvw-return-controls" href="#gvw-controls">↑ 回到写入与试听</a></p>
+ <div class="gvw-actions"><label class="gvw-mute"><input id="gvw-mute" type="checkbox">静音</label><button id="gvw-reset" type="button">清空本题草稿</button></div>
+ <p id="gvw-audio" role="status" data-active="false" data-mode="">主动操作前不播放。音色为合成近似。</p>
+ </section>
+ <section class="gvw-card" aria-labelledby="gvw-score-title">
+ <p class="gvw-kicker">02 / THE SCORE NEVER MOVES</p><h2 id="gvw-score-title">固定谱面与两份配位</h2>
+ <p id="gvw-brief"></p><div id="gvw-score" aria-label="固定实际音高与时值"></div>
+ <p class="gvw-small">两份写入都需要保持这三个实音及分配。数字音名含八度；转位按实际最低音判断，不按把位高低判断。</p>
+ <div id="gvw-rows" class="gvw-rows" aria-label="写入的两种配位"></div>
+ </section>
+ <section class="gvw-card" aria-labelledby="gvw-review-title">
+ <p class="gvw-kicker">03 / SOUND, FRETBOARD AND BASS</p><h2 id="gvw-review-title">核对和声与弦品</h2>
+ <div class="gvw-actions gvw-inversions"><label>和弦转位<select id="gvw-inversion"></select></label><button id="gvw-commit-inversion" type="button" disabled>写入转位</button></div>
+ <p id="gvw-inversion-written" data-value="">转位未写入。</p>
+ <button type="button" id="gvw-check" class="gvw-primary">核对两种配位</button>
+ <p id="gvw-result" role="status"></p><ul id="gvw-feedback"></ul>
+ </section>
+</div>
+<footer>标准调弦与有限的指距模型。听到的是合成拨弦近似，不是原声吉他录音；本台不判断手型、连贯换把、按弦力度或真实可奏性。</footer>
+</main></body></html>
