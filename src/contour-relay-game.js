@@ -144,4 +144,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',()=>stop());
 enter(0);
 
-restoreShowcase('contour-relay');
+restoreShowcase('contour-relay',{beforeLeaving:()=>stop('已停止。未播完的轨道不会计为已听。')});

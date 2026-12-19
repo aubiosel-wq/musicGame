@@ -1,8 +1,10 @@
-import {awardShowcase,restoreShowcase} from './showcase-journey-bridge.js';
+import {awardShowcase,readShowcaseRoom,restoreShowcase} from './showcase-journey-bridge.js';
+import {TIE_DRAFT_KEY,belongsToTieDraft,encodeTieDraft,readTieDraft,updateTieDraft} from './showcase-tie-draft-model.js';
 import {CASES,assess,events,hz,validDraft,tiesTo} from './tie-engraving-model.js';
 import {mountTie} from './tie-engraving-scene.js';
 const $=id=>document.getElementById('te-'+id);
-let index=0,c=CASES[index],rows=[],active=c.start,context,voices=[],epoch=0;
+let index=0,c=CASES[index],rows=[],active=c.start,context,voices=[],epoch=0,scopedToken=null;
+const ROOM='tie-engraving';
 const scene=mountTie($('canvas'),setSlot);
 $('fallback').hidden=$('canvas').dataset.teRenderer!=='unavailable';
 function stave(){
@@ -27,6 +29,36 @@ function stave(){
     lines+bars+notes+'</svg>';
 }
 function draw(){scene.render({c,rows,active});$('score').innerHTML=stave();}
+function saveDraft(kind,mode=index===0?'guide':'transfer'){
+  try{
+    const scope=readShowcaseRoom(ROOM);
+    if(scope?.phase!=='current'||scope.token!==scopedToken)return;
+    const before=readTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),scope.state,scope.token);
+    const next=updateTieDraft(before,scope.state,scope.token,{kind,mode,rows});
+    const encoded=encodeTieDraft(next,scope.state,scope.token);
+    if(encoded)sessionStorage.setItem(TIE_DRAFT_KEY,encoded);
+  }catch{/* local editing survives when storage isn't available */}
+}
+function restoreDraft(){
+  const scope=readShowcaseRoom(ROOM);
+  if(scope?.phase!=='current'){
+    if(scopedToken!==null&&scope?.phase!=='completed'){scopedToken=null;index=0;reset();}
+    return;
+  }
+  scopedToken=scope.token;
+  let saved;
+  try{saved=readTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),scope.state,scope.token);}catch{}
+  index=saved?.mode==='transfer'?1:0;
+  const written=saved?.[index===0?'guideRows':'transferRows'];
+  reset(written);
+  if(written?.length)$('result').textContent='已恢复本标签页这次路线的谱面，请重新核对。';
+}
+function removeDraftAfterAward(token){
+  if(!token)return;
+  try{
+    if(belongsToTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),token))sessionStorage.removeItem(TIE_DRAFT_KEY);
+  }catch{}
+}
 function setSlot(at){
   active=at;$('slot').value=String(active);
   const there=rows.find(x=>x.at===at);$('length').value=String(there?.length??1);$('tie').checked=Boolean(there?.tie);
@@ -41,10 +73,14 @@ function write(){
   if(active+length>2*c.bar){$('result').textContent='符号超出这张谱面的两小节。';return;}
   const next=[...rows.filter(x=>x.at!==active),{at:active,length,tie:$('tie').checked}].sort((a,b)=>a.at-b.at);
   if(!validDraft(c,next)){$('result').textContent='这个符号会盖住另一音的起点；先删除或缩短已有音。';return;}
-  rows=next;changed();setSlot(active);
+  rows=next;saveDraft('rows');changed();setSlot(active);
 }
 function quiet(){
-  epoch++;for(const voice of voices){try{voice.stop();}catch{/* finished */}}
+  epoch++;
+  for(const {osc,gate} of voices){
+    try{osc.stop();}catch{/* finished */}
+    try{osc.disconnect();gate.disconnect();}catch{}
+  }
   voices=[];
 }
 async function play(reference){
@@ -62,34 +98,60 @@ async function play(reference){
       osc.type='triangle';osc.frequency.value=hz(note.midi);
       gate.gain.setValueAtTime(0,at);gate.gain.linearRampToValueAtTime(.038,at+.011);
       gate.gain.setValueAtTime(.038,at+duration-.018);gate.gain.linearRampToValueAtTime(0,at+duration);
-      osc.connect(gate).connect(context.destination);osc.start(at);osc.stop(at+duration);
-      voices.push(osc);
+      osc.connect(gate).connect(context.destination);
+      const voice={osc,gate};voices.push(voice);
+      osc.addEventListener('ended',()=>{
+        try{osc.disconnect();gate.disconnect();}catch{}
+        if(epoch!==startEpoch)return;
+        voices=voices.filter(v=>v!==voice);
+        if(!voices.length)$('audio').textContent='试听结束。';
+      },{once:true});
+      osc.start(at);osc.stop(at+duration);
     }
     $('audio').textContent=reference?'正在试听目标长音。':'正在试听草稿。';
-  }catch{$('audio').textContent='无法播放声音；制谱和检查仍可使用。';}
+  }catch{if(epoch===startEpoch){quiet();$('audio').textContent='无法播放声音；制谱和检查仍可使用。';}}
 }
-function reset(){
-  c=CASES[index];rows=[];quiet();$('title').textContent=c.title;$('dispatch').textContent=c.dispatch;
+function reset(savedRows=[]){
+  c=CASES[index];rows=savedRows;quiet();$('title').textContent=c.title;$('dispatch').textContent=c.dispatch;
   $('slot').replaceChildren(...Array.from({length:c.bar*2},(_,i)=>new Option('第 '+(Math.floor(i/c.bar)+1)+' 小节 · 格 '+(i%c.bar+1),String(i))));
   $('audio').textContent='';$('result').textContent='';$('result').removeAttribute('data-state');$('transfer').disabled=true;$('transfer').hidden=index===1;
   setSlot(c.start);
 }
 $('slot').addEventListener('change',()=>setSlot(Number($('slot').value)));
 $('write').addEventListener('click',write);
-$('remove').addEventListener('click',()=>{rows=rows.filter(x=>x.at!==active);changed();setSlot(active);});
+$('remove').addEventListener('click',()=>{
+  if(!rows.some(x=>x.at===active))return;
+  rows=rows.filter(x=>x.at!==active);saveDraft('rows');changed();setSlot(active);
+});
 $('play').addEventListener('click',()=>play(false));
 $('reference').addEventListener('click',()=>play(true));
 $('stop').addEventListener('click',()=>{quiet();$('audio').textContent='已停止试听。';});
 $('submit').addEventListener('click',()=>{
   const q=assess(c,rows);
-  if(q.passed&&index>0)awardShowcase('tie-engraving');
+  if(q.passed&&index>0){
+    const scope=readShowcaseRoom(ROOM);
+    if(awardShowcase(ROOM))removeDraftAfterAward(scope?.token);
+  }
   $('result').dataset.state=q.passed?'pass':'retry';
   $('result').textContent=(q.passed?'写谱通过':'需要复查')+' · 音长 '+(q.time?'正确':'不同')+
     ' · 拍组写法 '+(q.written?'正确':'未达要求')+' · 连线 '+(q.joined?'正确':'没有连成一个完整事件')+'。';
   $('transfer').disabled=index!==0||!q.passed;
 });
-$('transfer').addEventListener('click',()=>{index=1;reset();$('slot').focus();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
+$('transfer').addEventListener('click',()=>{
+  if(index!==0||!assess(c,rows).passed)return;
+  saveDraft('mode','transfer');index=1;
+  let written;
+  try{
+    const scope=readShowcaseRoom(ROOM);
+    const saved=scope?.phase==='current'&&scope.token===scopedToken&&readTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),scope.state,scope.token);
+    written=saved?.mode==='transfer'?saved.transferRows:undefined;
+  }catch{}
+  reset(written);$('slot').focus();
+});
+const leaveRoute=()=>{quiet();$('audio').textContent='';};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveRoute();});
+window.addEventListener('pagehide',leaveRoute);
 reset();
-
-restoreShowcase('tie-engraving');
+restoreDraft();
+window.addEventListener('pageshow',event=>{if(event.persisted)restoreDraft();});
+restoreShowcase(ROOM,{beforeLeaving:leaveRoute});

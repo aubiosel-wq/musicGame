@@ -1,5 +1,6 @@
 import {JOURNEY_KEY,STOPS,readShowcase,newShowcase,nextShowcase} from './showcase-journey-model.js';
 import {mountShowcase} from './showcase-journey-scene.js';
+import {TIE_DRAFT_KEY,belongsToTieDraft} from './showcase-tie-draft-model.js';
 const $=id=>document.getElementById('sj-'+id);
 let state,available=true,preview=0;
 const cards=[];
@@ -34,8 +35,14 @@ for(const [i] of STOPS.entries()){
   const card=document.createElement('button');card.type='button';card.dataset.stop=String(i);
   card.addEventListener('click',()=>inspect(i));$('steps').append(card);cards.push(card);
 }
+function cleanDraft(owner){
+  try{
+    if(belongsToTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),owner))sessionStorage.removeItem(TIE_DRAFT_KEY);
+  }catch{/* failure cannot remove any other route's data */}
+}
 $('start').addEventListener('click',()=>{
   try{
+    if(readShowcase(sessionStorage.getItem(JOURNEY_KEY))){read();return;}
     const bytes=crypto.getRandomValues(new Uint8Array(12)),token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
     state=newShowcase(token);sessionStorage.setItem(JOURNEY_KEY,JSON.stringify(state));preview=0;
   }catch{available=false;state=null;}
@@ -43,7 +50,13 @@ $('start').addEventListener('click',()=>{
   if(!$('enter').hidden)$('enter').focus({preventScroll:true});
 });
 $('reset').addEventListener('click',()=>{
-  try{sessionStorage.removeItem(JOURNEY_KEY);}catch{available=false;}
+  try{
+    const current=readShowcase(sessionStorage.getItem(JOURNEY_KEY));
+    if(current&&current.token===state?.token){
+      sessionStorage.removeItem(JOURNEY_KEY);
+      if(sessionStorage.getItem(JOURNEY_KEY)===null)cleanDraft(current.token);
+    }
+  }catch{available=false;}
   read();if(!$('start').hidden)$('start').focus({preventScroll:true});
 });
 window.addEventListener('pageshow',()=>read());

@@ -187,4 +187,7 @@ written.addEventListener('change',()=>{
 });
 buildScore();buildStage();render();
 
-restoreShowcase('arrangement-atelier');
+const leaveRoute=()=>{halt('声音已停止。');render();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveRoute();});
+window.addEventListener('pagehide',leaveRoute);
+restoreShowcase('arrangement-atelier',{beforeLeaving:leaveRoute});
