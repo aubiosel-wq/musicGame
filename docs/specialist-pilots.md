@@ -77,6 +77,7 @@ S02 声乐可参照[东京艺术大学 2026 本科声乐科证据清单](geidai-
 | S02 德语艺术歌曲／词谱准备 | [德语艺术歌曲词谱剧场](../german-lied-underlay.html) | 用已核对的舒伯特短句与原创三拍式迁移，分开验证音节起音、续响与词内重音。[版本出处和导师复核](german-lied-underlay.md)；不作朗诵、发音或演唱评估。 |
 | C08 / S06 节目响度与技术交付 | [节目响度交付舱](../loudness-delivery-booth.html) | 对原创节目按实际样本复测整段响度和采样峰值，分别提交增益与交付判断；在固定增益无解时写可复核的返工证据。[练习边界](loudness-delivery-booth.md)。不判真峰、听感或平台合规。 |
 | C08 / S06 重建峰值估计 | [峰间重建实验台](../intersample-peak-lab.html) | 在固定的原始点和重建网格上定位峰间过线证据，换声道和频率验证；[方法与边界](intersample-peak-lab.md)。静默校准，不是仪表或平台验收。 |
+| C06 / S03 弦乐分奏归齐 | [弦乐归齐排练台](../violin-unison-handoff.html) | 四个席位的同音不等于四个起音；保留谱中指定席位的延音，另写三席的新起奏及无声提示。[课源与边界](violin-unison-handoff.md) |
 | C06 / S03 弦乐分奏 | [弦乐分奏排练台](../violin-divisi-studio.html) | 比较每位小提琴手承担双音与四人分奏；同样的谱面音高不等于相同的人员和可奏性。[课源与边界](violin-divisi-studio.md) |
 | C02 / S02 逐音视唱 | [视唱音高排练台](../sightsinging-pitch-studio.html) | 给定参照音后逐音读唱，分开实际音高、错八度与无可用输入；无麦演示不冒充声学证据。[课源与隐私边界](sightsinging-pitch-studio.md) |
 | C03 / C06 / S01 颤音琴止音 | [颤音琴止音台](../vibraphone-damping-studio.html) | 在固定和声下写触止或清踏板事件，验证只结束选定发音、全部结束或保留低声部的不同结果。[课源与边界](vibraphone-damping-studio.md) |

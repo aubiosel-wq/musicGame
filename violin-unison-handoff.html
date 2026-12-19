@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#27383f">
+<title>弦乐归齐排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/violin-unison-handoff.css"><script type="module" src="./src/violin-unison-handoff-game.js"></script>
+</head><body>
+<a class="vuh-skip" href="#vuh-controls">跳到排练写入</a>
+<header class="vuh-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#violin-unison-handoff">学院图谱</a></header>
+<main>
+<header class="vuh-hero"><p class="vuh-kicker">STRING WING / DESKS 01—02</p><h1>弦乐归齐排练台</h1>
+<p>分奏收拢到一个音，不等于四张椅子都在接缝重新起音。沿两桌的弓路对照固定谱面，安排跨接缝持续同一个音的座位，以及在接缝实际起音的另外三个座位。</p>
+<div class="vuh-actions" role="group" aria-label="选择谱面"><button type="button" id="vuh-guide" aria-pressed="true">导练乐段</button><button type="button" id="vuh-transfer" aria-pressed="false" disabled>独立换谱</button></div>
+</header>
+<section id="vuh-controls" class="vuh-dock" tabindex="-1" aria-label="安排两桌与归齐动作">
+<div class="vuh-inputs"><label>对照版本<select id="vuh-take"></select></label><label>演奏员<select id="vuh-player"></select></label><label>分奏线<select id="vuh-split"></select></label><label>归齐动作<select id="vuh-action"></select></label><label>归齐时点<select id="vuh-tick"></select></label></div>
+<div class="vuh-actions"><button id="vuh-commit" class="vuh-primary" type="button" disabled>写入此座位</button><button id="vuh-clear" type="button">清除此座位</button><button id="vuh-reference" type="button">听固定总谱</button><button id="vuh-play-a" type="button">听 A 全部</button><button id="vuh-play-b" type="button">听 B 全部</button><button id="vuh-stop" type="button" disabled>停止</button></div>
+<p id="vuh-selection" role="status"></p>
+<div class="vuh-cue-edit"><label>舞台时轨<select id="vuh-rail"><option value="entry">归齐起音</option><option value="cue">指挥准备</option></select></label><label>准备时点<select id="vuh-cue"></select></label><button id="vuh-commit-cue" class="vuh-primary" type="button">写入准备提示</button></div>
+</section>
+<div class="vuh-grid">
+<section class="vuh-card vuh-stage-card" id="vuh-stage" aria-labelledby="vuh-stage-title">
+<p class="vuh-kicker">01 / THE HANDOFF IN SPACE</p><h2 id="vuh-stage-title">两桌弓路与合奏轨</h2>
+<p id="vuh-stage-key">点椅子换演奏员，沿时轨预选落笔位置。听草稿时，亮轨跟随已排定的实际声部；指挥准备线不是一个起音。选择与试听都不会写入答案。</p>
+<canvas id="vuh-canvas" tabindex="0" aria-label="两个谱桌、四条弓路与归齐时间轨" aria-describedby="vuh-stage-key vuh-stage-keys"></canvas>
+<p id="vuh-fallback" hidden>不使用画布仍可在上方选座位、动作与时间，在下方查看固定总谱和已写记录。</p>
+<p id="vuh-stage-keys" class="vuh-small">舞台键盘：↑↓ 换座位，←→ 换时点，Home / End 到时轨两端，Enter 回到写入。</p>
+<p id="vuh-preview" role="status"></p><p class="vuh-return"><a id="vuh-return-controls" href="#vuh-controls">↑ 回到写入与试听</a></p>
+<div class="vuh-actions"><button id="vuh-play-player" type="button">只听当前演奏员</button><button id="vuh-play-desk" type="button">只听当前谱桌</button><label class="vuh-mute"><input id="vuh-mute" type="checkbox">静音</label><button id="vuh-reset" type="button">清空本题</button></div>
+<p id="vuh-audio" role="status" data-active="false" data-mode="" data-scope="">主动启动前不播放；这里只使用合成音。</p><p id="vuh-play-proof"></p>
+</section>
+<section class="vuh-card" aria-labelledby="vuh-score-title">
+<p class="vuh-kicker">02 / ORIGINAL CLOCK</p><h2 id="vuh-score-title">固定总谱与分工记录</h2>
+<p id="vuh-brief"></p><div id="vuh-score" aria-label="固定总谱和准备提示"></div>
+<div id="vuh-rows" class="vuh-rows" aria-label="A 与 B 的座位记录"></div>
+</section>
+<section class="vuh-card" aria-labelledby="vuh-check-title">
+<p class="vuh-kicker">03 / LISTEN TO THE SEAM</p><h2 id="vuh-check-title">核对归齐接缝</h2>
+<p>总谱决定何时响起哪些音；分工再决定谁在接缝保持发声或真正起音。相同的整体音高不能替代各座位的起止核对。A 可保留一个比较草稿；B 用来核对。延音线表示本题没有新的写定起音，不是“不换弓”的指令。</p>
+<button id="vuh-check" class="vuh-primary" type="button">核对 B 的归齐</button><p id="vuh-result" role="status"></p><ul id="vuh-feedback"></ul>
+</section>
+</div>
+<footer>合成声部只用于检查本题固定谱面的时点与归齐分工，不测实际弓法、协作能力或乐团音响。<a href="./violin-divisi-studio.html">回到前一站：弦乐分奏排练台</a></footer>
+</main></body></html>

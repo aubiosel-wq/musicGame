@@ -1,0 +1,291 @@
+import {getStudy,emptyDraft,update,grade,auditionPlan,cuePlan} from './violin-unison-handoff-model.js';
+import {createViolinUnisonHandoffAudio} from './violin-unison-handoff-audio.js';
+import {drawViolinUnisonHandoff,hitViolinUnisonHandoff} from './violin-unison-handoff-scene.js';
+
+const $=id=>document.getElementById('vuh-'+id),canvas=$('canvas'),audio=createViolinUnisonHandoffAudio();
+const forced=matchMedia('(forced-colors: active)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const takeName={a:'A · 自选对照',b:'B · 核对草稿',fixed:'固定总谱'};
+const blank=()=>({a:emptyDraft('guide'),b:emptyDraft('guide'),revisionB:0,heardB:null});
+const cases={guide:blank(),transfer:{a:emptyDraft('transfer'),b:emptyDraft('transfer'),revisionB:0,heardB:null}};
+let ctx;try{ctx=canvas.getContext('2d',{alpha:false});}catch{}
+let id='guide',study=getStudy(id),take='b',player='p1',rail='entry',pending={},queuedCue=null,unlocked=false;
+let fit=null,playback=null,version=0,frame=0,pointer=null,proof=null,visual=null;
+let rows={};
+const state=()=>cases[id],draft=()=>state()[take];
+const person=()=>study.players.find(p=>p.id===player);
+const data=(n,k,v)=>{const s=String(v??'');if(n.dataset[k]!==s)n.dataset[k]=s;};
+const text=(n,v)=>{if(n.textContent!==v)n.textContent=v;};
+const time=t=>'t'+t+' · '+t*study.tickMs+' ms';
+const label=(list,k)=>list.find(a=>a.id===k)?.label??'未写';
+const chair=(d,p)=>({split:d.split[p.index],mode:d.entries[p.index].mode,tick:d.entries[p.index].tick});
+const cueDescription=t=>t===null?'未写准备提示':time(t)+' 准备（不发声）';
+const bHeard=()=>state().heardB===state().revisionB;
+function describe(r){
+ return label(study.splitRoles,r.split)+' / '+label(study.entryModes,r.mode)+(r.mode==='fresh'&&r.tick!==null?' '+time(r.tick):'');
+}
+function clearResult(){const n=$('result');for(const k of ['pass','a','b','reason'])delete n.dataset[k];text(n,'');$('feedback').replaceChildren();}
+function doDraw(){
+ if(!ctx||canvas.hidden||forced.matches)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const dpr=Math.min(2,Math.max(1,devicePixelRatio||1)),bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+ if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
+ ctx.setTransform(bw/w,0,0,bh/h,0,0);
+ const raw=playback?.run?.now(),t=typeof raw==='number'&&raw>=0?raw:null;
+ const panel=playback?.whole??visual;
+ fit=drawViolinUnisonHandoff(ctx,w,h,{study,player,take:playback?.mode??take,rail,
+  selectedTick:pending.tick,selectedCue:queuedCue,cueTick:playback?playback.cueTick:draft().cueTick,
+  playMs:reduced.matches?null:t,events:panel?.events??[],audioEvents:playback?.plan.events??[]});
+}
+function stopFrames(){if(frame)cancelAnimationFrame(frame);frame=0;}
+function pulse(loop){
+ if(playback!==loop)return;
+ frame=0;doDraw();
+ if(playback===loop&&!canvas.hidden&&!reduced.matches&&!document.hidden)
+  frame=requestAnimationFrame(()=>pulse(loop));
+}
+function enableCanvas(){
+ const yes=Boolean(ctx&&!forced.matches);
+ canvas.hidden=!yes;$('fallback').hidden=yes;$('stage-keys').hidden=!yes;
+ pointer=null;stopFrames();
+ if(yes){doDraw();if(playback?.run&&!reduced.matches&&!document.hidden)pulse(playback);}
+}
+function scorePreview(){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),list=document.createElement('ul');
+ svg.setAttribute('viewBox','0 0 468 117');svg.setAttribute('aria-hidden','true');
+ const add=(tag,props,value)=>{
+  const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))e.setAttribute(k,v);
+  if(value!==undefined)e.textContent=value;svg.append(e);return e;
+ };
+ const x=t=>66+377*t/study.totalTicks;
+ const s=study.seamTick,groupNames={low:'下声部',high:'上声部',unison:'齐奏'};
+ const line=(x1,y1,x2,y2,stroke,w=1)=>add('line',{x1,y1,x2,y2,stroke,'stroke-width':w});
+ line(x(s),14,x(s),98,'#f9c997',2);
+ add('text',{x:x(s),y:12,'text-anchor':'middle',fill:'#fee1a8','font-size':10},'归齐 t'+s);
+ for(const [part,yy,events] of [['high',20,study.pre.high],['low',46,study.pre.low],['unison',73,[study.unison,...study.post]]]){
+  add('text',{x:11,y:yy+13,fill:'#ecf0e6','font-size':11},groupNames[part]);
+  line(x(0),yy+15,x(study.totalTicks),yy+15,'#658089');
+  for(const ev of events){
+   const at=x(ev.startTick),end=x(ev.endTick);
+   const bar=add('rect',{x:at,y:yy,width:end-at,height:18,rx:4,fill:part==='low'?'#9acecd':part==='high'?'#ecc790':'#e6dbc5'});
+   for(const [k,v] of Object.entries({part,midi:ev.midi,startTick:ev.startTick,endTick:ev.endTick}))data(bar,k,v);
+   add('text',{x:(at+end)/2,y:yy+12,'text-anchor':'middle',fill:'#253642','font-size':11},ev.pitch);
+  }
+  const li=document.createElement('li');data(li,'part',part);
+  text(li,groupNames[part]+'：'+events.map(ev=>ev.pitch+'（t'+ev.startTick+'–'+ev.endTick+'）').join('、'));list.append(li);
+ }
+ const prev=study.pre[study.carryRole].find(e=>e.endTick===s&&e.midi===study.commonMidi),p=study.players.find(p=>p.id===study.carryPlayer);
+ if(prev){
+  const yy=study.carryRole==='low'?62:36;
+  add('path',{d:'M '+(x(s)-13)+' '+yy+' Q '+(x(s)+9)+' '+(yy+4)+' '+(x(s)+15)+' 73',fill:'none',stroke:'#fee0ab','stroke-width':1.4});
+ }
+ add('text',{x:x(0),y:108,fill:'#d9e7e3','font-size':10},'t0');
+ add('text',{x:x(study.totalTicks),y:108,'text-anchor':'end',fill:'#d9e7e3','font-size':10},'t'+study.totalTicks);
+ const tie=document.createElement('li');data(tie,'carrier',study.carryPlayer);
+ text(tie,p.label+'的 '+study.commonPitch+' 按总谱从 t'+(prev?.startTick??s)+' 连到 t'+study.unisonEndTick+'，归齐处没有新的写定起音。');list.append(tie);
+ $('score').replaceChildren(svg,list);
+}
+function setupRows(){
+ rows={};
+ $('rows').replaceChildren(...['a','b'].map(t=>{
+  const sec=document.createElement('section'),h=document.createElement('h3'),list=document.createElement('ol'),cue=document.createElement('p');
+  text(h,takeName[t]);sec.append(h,list,cue);data(cue,'cueTake',t);
+  rows[t]={cue,players:study.players.map(p=>{
+   const li=document.createElement('li');data(li,'take',t);data(li,'player',p.id);data(li,'desk',p.desk);list.append(li);return li;
+  })};return sec;
+ }));
+}
+function chooseOption(list){return [new Option('未写',''),...list.map(x=>new Option(x.label,x.id))];}
+function loadSelection(){
+ pending=chair(draft(),person());queuedCue=draft().cueTick;
+}
+function caseInputs(){
+ $('take').replaceChildren(...['a','b'].map(t=>new Option(takeName[t],t)));
+ $('player').replaceChildren(...study.players.map(p=>new Option(p.label+' / 第'+p.desk+'桌',p.id)));
+ $('split').replaceChildren(...chooseOption(study.splitRoles));$('action').replaceChildren(...chooseOption(study.entryModes));
+ for(const [key,slots] of [['tick',study.onsetSlots],['cue',study.cueSlots]])
+  $(key).replaceChildren(new Option('未写',''),...slots.map(t=>new Option(time(t),t)));
+ setupRows();scorePreview();loadSelection();
+ text($('brief'),study.title+' · '+study.meter+'，每个八分格 '+study.tickMs+' ms。先保持两把下声部、两把上声部；齐奏实音 '+study.commonPitch+'。本练习的指挥准备放在归齐前一至两个八分格；它不发声、不移动音符。');
+}
+function reflect(){
+ const p=person(),written=chair(draft(),p);
+ for(const [key,value] of Object.entries({take,player,rail,split:pending.split,action:pending.mode,tick:pending.tick,cue:queuedCue}))
+  $(key).value=value??'';
+ $('tick').disabled=pending.mode!=='fresh';
+ $('commit').disabled=JSON.stringify(pending)===JSON.stringify(written);
+ $('clear').disabled=!written.split&&!written.mode;
+ $('commit-cue').disabled=queuedCue===draft().cueTick;
+ const mute=$('mute').checked;
+ for(const key of ['reference','play-a','play-b','play-player','play-desk'])$(key).disabled=mute;
+ $('stop').disabled=!playback;
+ $('guide').setAttribute('aria-pressed',String(id==='guide'));$('transfer').setAttribute('aria-pressed',String(id==='transfer'));$('transfer').disabled=!unlocked;
+ const status=$('audio');data(status,'active',Boolean(playback));data(status,'mode',playback?.mode);
+ data(status,'scope',playback?.scope);data(status,'player',playback?.who);data(status,'desk',playback?.desk);data(status,'cueTick',playback?.cueTick);
+ text($('selection'),takeName[take]+' · '+p.label+'：'+describe(pending)+(JSON.stringify(pending)!==JSON.stringify(written)?'（预选尚未写入）':''));
+ text($('preview'),queuedCue===draft().cueTick?'当前版：'+cueDescription(draft().cueTick)+'。':'准备预选：'+cueDescription(queuedCue)+'（未写入）。');
+ for(const t of ['a','b']){
+  const d=state()[t];for(const p of study.players){
+   const li=rows[t].players[p.index],r=chair(d,p);
+   data(li,'split',r.split);data(li,'mode',r.mode);data(li,'tick',r.tick);text(li,p.label+'：'+describe(r));
+  }
+  data(rows[t].cue,'tick',d.cueTick);text(rows[t].cue,cueDescription(d.cueTick)+'。');
+ }
+ const n=$('play-proof');data(n,'bComplete',bHeard());
+ for(const k of ['mode','scope','eventCount','tieCount','completed'])data(n,k,proof?.[k]);
+ text(n,proof?.text??(bHeard()?'已完成当前 B 草稿的完整试听。':'核对前请完整试听当前 B 草稿。'));
+ visual=auditionPlan(id,'draft',draft());doDraw();
+}
+function stop(message){
+ version++;audio.stop();playback=null;stopFrames();
+ if(message)text($('audio'),message);reflect();
+}
+function selectPlayer(next){
+ if(!study.players.some(p=>p.id===next)||player===next)return;
+ const desk=study.players.find(p=>p.id===next).desk;
+ if(playback&&(playback.scope==='player'||playback.scope==='desk'&&playback.desk!==desk))stop('已停止上一座位的试听。');
+ player=next;pending=chair(draft(),person());reflect();
+}
+function selectTake(next){
+ if(!['a','b'].includes(next)||take===next)return;
+ if(playback&&playback.mode!=='fixed')stop('已停止上一个草稿的试听。');
+ take=next;loadSelection();reflect();
+}
+function selectCase(next){
+ if(next===id||next==='transfer'&&!unlocked)return;
+ stop('已换谱。重新选择试听才会播放。');
+ id=next;study=getStudy(id);player='p1';take='b';rail='entry';proof=null;
+ caseInputs();clearResult();reflect();
+}
+function selectTick(next){
+ const t=next===null?null:Number(next);
+ if(rail==='cue'){
+  if(t===null||study.cueSlots.includes(t))queuedCue=t;
+ }else if(t===null||study.onsetSlots.includes(t)){
+  if(t!==null&&pending.mode!=='fresh')pending.mode='fresh';
+  pending.tick=t;
+ }
+ reflect();
+}
+function changed(newDraft,affectsAudio){
+ if(JSON.stringify(newDraft)===JSON.stringify(draft()))return;
+ if(playback?.mode===take){
+  if(affectsAudio)stop('草稿已修改；没有自动重新播放。');
+  else playback.cueTick=newDraft.cueTick; // a silent prep mark changes only the visual trace
+ }
+ state()[take]=newDraft;
+ if(affectsAudio&&take==='b'){
+  state().revisionB++;state().heardB=null;
+  if(proof?.mode==='b')proof=null;
+ }
+ loadSelection();clearResult();reflect();
+}
+function editChair(values){
+ let d=draft();
+ const edit=(kind,value)=>{d=update(id,d,{kind,player,value});};
+ for(const [kind,value] of [['split',values.split],['entry',values.mode],...(values.mode==='fresh'?[['onset',values.tick]]:[])])edit(kind,value);
+ changed(d,true);
+}
+function selectAnchor(){
+ const n=$('commit'),target=n.disabled?$('action'):n;
+ target.focus({preventScroll:true});$('controls').scrollIntoView({block:'nearest'});
+}
+async function play(mode,scope='all'){
+ if($('mute').checked||document.hidden)return;
+ stop();
+ const whole=auditionPlan(id,mode==='fixed'?'fixed':'draft',mode==='fixed'?undefined:state()[mode]),p=person();
+ const events=whole.events.filter(e=>scope==='all'||(scope==='player'?e.player===p.id:e.desk===p.desk));
+ // Sparse or empty drafts still have the authored closing cue notes, but not a
+ // draft we should label as an audition of the seam when it has no chair writes.
+ if((mode!=='fixed'&&!state()[mode].split.some(Boolean)&&!state()[mode].entries.some(e=>e.mode))||!events.length){
+  text($('audio'),'这份选区还没有可试听的分奏／归齐写入。');return;
+ }
+ const token=++version,here=id,rev=state().revisionB;
+ const run={whole,plan:{...whole,events},mode,scope,who:scope==='player'?p.id:null,desk:scope==='desk'?p.desk:null,
+  cueTick:mode==='fixed'?null:cuePlan(id,state()[mode]).cueTick,run:null};
+ playback=run;proof=null;text($('audio'),'正在准备合成试听…');reflect();
+ try{
+  const started=await audio.play(run.plan,({completed})=>{
+   if(version!==token||playback!==run)return;
+   playback=null;stopFrames();
+   if(completed&&!(document.hidden||$('mute').checked)&&mode==='b'&&scope==='all'&&id===here&&state().revisionB===rev)
+    state().heardB=rev;
+   if(proof)proof.completed=completed;
+   text($('audio'),completed?'试听已完整结束。':'音频中断；本次试听未完整结束。');reflect();
+  });
+  if(version!==token||playback!==run)return;
+  if(!started){stop('未启动试听。');return;}
+  run.run=started;
+  const labelScope=scope==='player'?p.label:scope==='desk'?'第 '+p.desk+' 谱桌':'全部四张椅子';
+  const tieCount=events.filter(e=>e.tiedAcross).length;
+  proof={mode,scope,eventCount:events.length,tieCount,completed:false,
+   text:labelScope+' · '+events.length+' 段合成音。跨接缝的持续段不添加第二个起音；准备提示没有额外音符。'};
+  text($('audio'),'正在试听 '+takeName[mode]+' / '+labelScope+'。');
+  reflect();if(!reduced.matches&&!canvas.hidden)pulse(run);
+ }catch{if(version===token)stop('无法启动浏览器音频；可继续查看草稿与谱面。');}
+}
+function check(){
+ clearResult();const out=$('result'),a=state().a,b=grade(id,state().b);
+ const before=(reason,msg)=>{data(out,'pass',false);data(out,'reason',reason);text(out,msg);};
+ if(!bHeard()){before('listen','请先完整听完当前 B 草稿。固定参考、A、独奏或谱桌试听不替代它。');return;}
+ if(!b.complete){before('incomplete','B 的四个座位与准备提示还未写全；写全后再完整试听并核对。');return;}
+ const aStarted=a.split.some(Boolean)||a.entries.some(e=>e.mode)||a.cueTick!==null;
+ data(out,'pass',b.pass);data(out,'a',aStarted?grade(id,a).pass:null);data(out,'b',b.pass);data(out,'reason',b.pass?'pass':'review');
+ if(b.pass&&id==='guide')unlocked=true;
+ text(out,b.pass?(id==='guide'?'B 的分奏、持续、三个新起音和准备均已核对。现在可切换独立换谱。':'B 通过此谱面的四项核对。'):'B 的部分证据没有对齐；按下面四类逐项复查。');
+ const notes=[
+  [b.splitPass&&b.carrierPass,'归齐前的上下声部分工与总谱指定的持续座位'],
+  [b.tiePass,'接缝持续同音且不再起音'],
+  [b.onsetPass,'另外三个座位在合谱时点真正起音'],
+  [b.cuePass,'独立的无声准备提示'],
+ ];
+ $('feedback').replaceChildren(...notes.map(([ok,n])=>{const li=document.createElement('li');text(li,(ok?'已对齐：':'复查：')+n+'。');return li;}));reflect();
+}
+$('take').addEventListener('change',e=>selectTake(e.target.value));
+$('player').addEventListener('change',e=>selectPlayer(e.target.value));
+$('split').addEventListener('change',e=>{pending.split=e.target.value||null;reflect();});
+$('action').addEventListener('change',e=>{pending.mode=e.target.value||null;if(pending.mode!=='fresh')pending.tick=null;reflect();});
+$('tick').addEventListener('change',e=>{pending.tick=e.target.value===''?null:Number(e.target.value);reflect();});
+$('rail').addEventListener('change',e=>{rail=e.target.value;reflect();});
+$('cue').addEventListener('change',e=>{queuedCue=e.target.value===''?null:Number(e.target.value);reflect();});
+$('commit').addEventListener('click',()=>editChair(pending));$('clear').addEventListener('click',()=>editChair({split:null,mode:null,tick:null}));
+$('commit-cue').addEventListener('click',()=>changed(update(id,draft(),{kind:'cue',value:queuedCue}),false));
+$('guide').addEventListener('click',()=>selectCase('guide'));$('transfer').addEventListener('click',()=>selectCase('transfer'));
+$('reference').addEventListener('click',()=>play('fixed'));$('play-a').addEventListener('click',()=>play('a'));$('play-b').addEventListener('click',()=>play('b'));
+$('play-player').addEventListener('click',()=>play(take,'player'));$('play-desk').addEventListener('click',()=>play(take,'desk'));
+$('stop').addEventListener('click',()=>stop('已停止；未听完的试听不计。'));
+$('mute').addEventListener('change',()=>stop($('mute').checked?'已静音。':'已退出静音；没有自动恢复播放。'));
+$('check').addEventListener('click',check);
+$('reset').addEventListener('click',()=>{
+ stop('已清空本题的 A 与 B 草稿。');const s=state();s.a=emptyDraft(id);s.b=emptyDraft(id);s.revisionB++;s.heardB=null;proof=null;loadSelection();clearResult();reflect();
+});
+$('return-controls').addEventListener('click',e=>{e.preventDefault();selectAnchor();});
+function canvasHit(e){
+ const rect=canvas.getBoundingClientRect();
+ return fit&&hitViolinUnisonHandoff(fit,e.clientX-rect.left-canvas.clientLeft,e.clientY-rect.top-canvas.clientTop);
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isTrusted||!e.isPrimary||e.button!==0)return;
+ const hit=canvasHit(e);pointer=hit?{id:e.pointerId,kind:hit.kind,value:hit.value,x:e.clientX,y:e.clientY}:null;
+});
+canvas.addEventListener('pointerup',e=>{
+ const old=pointer;pointer=null;if(!e.isTrusted||!e.isPrimary||!old||old.id!==e.pointerId||Math.hypot(e.clientX-old.x,e.clientY-old.y)>11)return;
+ const hit=canvasHit(e);if(!hit||hit.kind!==old.kind||hit.value!==old.value)return;
+ if(hit.kind==='player')selectPlayer(hit.value);else selectTick(hit.value);
+});
+for(const event of ['pointerleave','pointercancel','blur'])canvas.addEventListener(event,()=>{pointer=null;});
+canvas.addEventListener('keydown',e=>{
+ if(!e.isTrusted||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey)return;
+ const i=person().index,current=rail==='cue'?queuedCue:pending.tick,slots=rail==='cue'?study.cueSlots:study.onsetSlots;
+ const index=slots.indexOf(current),clamp=(x,n)=>Math.max(0,Math.min(n-1,x));
+ if(e.key==='ArrowDown'||e.key==='ArrowUp')selectPlayer(study.players[clamp(i+(e.key==='ArrowDown'?1:-1),4)].id);
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight')selectTick(slots[clamp(index+(e.key==='ArrowRight'?1:-1),slots.length)]);
+ else if(e.key==='Home'||e.key==='End')selectTick(slots[e.key==='Home'?0:slots.length-1]);
+ else if(e.key==='Enter')selectAnchor();else return;
+ e.preventDefault();
+});
+forced.addEventListener('change',enableCanvas);
+reduced.addEventListener('change',()=>{stopFrames();doDraw();if(!reduced.matches&&playback?.run&&!canvas.hidden)pulse(playback);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;stop('页面已隐藏，试听停止。');}});
+window.addEventListener('pagehide',()=>{pointer=null;stop('已离开，试听停止。');});
+if(typeof ResizeObserver==='function')new ResizeObserver(doDraw).observe(canvas);else window.addEventListener('resize',doDraw);
+caseInputs();reflect();enableCanvas();
