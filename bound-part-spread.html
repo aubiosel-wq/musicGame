@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2c3043">
+ <title>双页谱架排练台 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/bound-part-spread.css"><script type="module" src="./src/bound-part-spread-game.js"></script>
+</head><body>
+<a class="bps-skip" href="#bps-stage">跳到谱架</a>
+<header class="bps-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./part-page-turn-studio.html">单面翻页台</a><a href="./learning-atlas.html#bound-part-spread">学院图谱</a></header>
+<main>
+ <header class="bps-hero"><p class="bps-kicker">THE BOUND PART / FACING PAGES</p><h1>双页谱架排练台</h1>
+ <p>同一份三张乐谱，从右页或左页开始，哪道页边才需要动手翻？比较两种装订，再按原谱的发声、休止与固定提示安排动作。</p>
+ <div class="bps-actions" role="group" aria-label="选择原谱"><button type="button" id="bps-guide" aria-pressed="true">三拍导练</button><button type="button" id="bps-transfer" aria-pressed="false" disabled>独立换谱</button></div></header>
+ <section class="bps-dock" id="bps-controls" tabindex="-1" aria-label="谱架草稿与试听">
+  <div class="bps-inputs"><label>编辑<select id="bps-tool"><option value="layout">起始装订</option><option value="decision">过边方式</option><option value="turn">翻页时点</option></select></label>
+  <label>哪道页边<select id="bps-edge"><option value="0">第一道</option><option value="1">第二道</option></select></label>
+  <label id="bps-value-label"><span>选装订</span><select id="bps-value"></select></label></div>
+  <div class="bps-actions"><button id="bps-commit" class="bps-primary" type="button" disabled>写入预选</button><button id="bps-audition" type="button">听固定原谱</button>
+  <button id="bps-rehearse" type="button" disabled>带动作排练</button><button id="bps-stop" type="button" disabled>停止</button></div>
+  <p id="bps-selection" role="status"></p>
+ </section>
+ <div class="bps-grid">
+  <section class="bps-card bps-stage-card" id="bps-stage" aria-labelledby="bps-stage-title">
+   <p class="bps-kicker">01 / OPEN THE STAND</p><h2 id="bps-stage-title">打开的谱架</h2>
+   <p id="bps-key">三维谱架上的左右谱页和空面都是真实装订位置。点页签或时轨预选，写入后才改变草稿。谱架上的光不会提示该选哪个休止。</p>
+   <canvas tabindex="0" id="bps-canvas" aria-label="互动双页谱架、页边和动作时轨" aria-describedby="bps-key bps-keys"></canvas>
+   <p id="bps-fallback" hidden>画布不可用或处于强制色彩。上方原生控件有相同选项，下方双页谱、预览和排练结果照常显示。</p>
+   <p class="bps-small" id="bps-keys">舞台键盘：左右移预选，Page Up / Down 翻时轨段，Enter 预选并回到写入。</p>
+   <p id="bps-preview" role="status"></p><p class="bps-return"><a id="bps-return-controls" href="#bps-controls">↑ 回到写入与排练</a></p>
+   <div class="bps-actions"><label class="bps-mute"><input id="bps-mute" type="checkbox">静音</label><button id="bps-reset" type="button">清空本谱草稿</button></div>
+   <p id="bps-audio" role="status" data-active="false">主动操作前不播放。使用同一首合成原谱。</p>
+  </section>
+  <section class="bps-card" aria-labelledby="bps-pages-title">
+   <p class="bps-kicker">02 / TWO FACING PAGES</p><h2 id="bps-pages-title">比较装订与当前实开谱面</h2>
+   <p id="bps-brief"></p>
+   <div class="bps-options" aria-label="两个装订选择">
+    <button type="button" id="bps-layout-1"><span>页码 1 起 · 右页</span><small>起始：空白｜第 1 张；翻后：第 2 张｜第 3 张。</small></button>
+    <button type="button" id="bps-layout-2"><span>页码 2 起 · 左页</span><small>起始：第 1 张｜第 2 张；翻后：第 3 张｜空白。</small></button>
+   </div>
+   <div class="bps-spread" id="bps-spread" data-layout="" data-leaf="" data-left="" data-right="" data-turning="false" aria-label="当前打开的左右谱面">
+    <div id="bps-paper-left" class="bps-paper" aria-label="左页"></div><div id="bps-paper-right" class="bps-paper" aria-label="右页"></div>
+   </div>
+   <p id="bps-event" class="bps-event" role="status" data-event="idle">写入装订后查看打开的谱面。</p>
+   <p class="bps-small">页码会变，音符和页间的音乐边界不会变。换读对页不安排手翻时间，但演奏者仍要提前读谱。</p>
+   <details><summary>按原谱读取小节、声部和固定提示</summary><ol id="bps-source"></ol></details>
+  </section>
+  <section class="bps-card" aria-labelledby="bps-check-title">
+   <p class="bps-kicker">03 / VISIBILITY, HAND TIME AND CUE</p><h2 id="bps-check-title">核对谱面与手部动作</h2>
+   <p>先判断下一张是否已经看得见，再查需要手翻的动作：不盖住仍在演奏的音，留出恢复时间，并赶在原谱提示前。</p>
+   <ul id="bps-rows" aria-label="两道已写页边"></ul>
+   <button class="bps-primary" id="bps-check" type="button">核对草稿</button><p id="bps-result" role="status"></p><ul id="bps-feedback"></ul>
+  </section>
+ </div>
+ <footer>两份沿用同一原谱的合成示范，无真人演奏或纸张装订验证。谱面是教学示意，并非职业出版分谱。手翻与恢复时间限于本练习。</footer>
+</main></body></html>
