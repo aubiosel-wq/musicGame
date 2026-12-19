@@ -71,6 +71,9 @@ let generation = 0;
 let frame = 0;
 let transferOpen = false;
 let polyTransferOpen = false;
+// A Space press on the focused conducting button is already handled on
+// keydown. Own its matching release so native activation cannot add a tap.
+let conductingSpaceOwner = null;
 let polyAttempts = 0;
 let recovery;
 let conductNext;
@@ -161,6 +164,7 @@ function resetButtons() {
 }
 
 function stop({ finished = false, hard = false } = {}) {
+  conductingSpaceOwner = null;
   const round = active;
   const disconnectNow = round && (hard || context?.state !== 'running');
   // A suspended round must not reach the result path, even when suspension
@@ -690,8 +694,18 @@ document.addEventListener('keydown', (event) => {
   }
   if (event.code !== 'Space' || !active?.plan || (event.target !== document.body && event.target !== el.tap)) return;
   event.preventDefault();
-  if (!event.repeat) tap(event);
+  if (!event.repeat) {
+    if (event.target === el.tap) conductingSpaceOwner = active;
+    tap(event);
+  }
 });
+document.addEventListener('keyup', (event) => {
+  if (event.code !== 'Space' || !conductingSpaceOwner) return;
+  const owner = conductingSpaceOwner;
+  conductingSpaceOwner = null;
+  if (owner === active && event.target === el.tap) event.preventDefault();
+});
+window.addEventListener('blur', () => { conductingSpaceOwner = null; });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) calibration.cancel('测量因离开页面停止。');
   if (document.hidden && (active || pendingStart)) {

@@ -395,3 +395,28 @@ test('explicit retry after terminal close creates a fresh graph; late events on 
   assert.match(f.el('start').textContent, /停止/);
   noResult(f);
 });
+
+test('only the focused conducting Space release is owned; replacement and blur discard it', async () => {
+  const f=fixture(),audio=await unlockConduct(f);
+  const focus=f.el('tap'),outer=f.el('listen');
+  const release=async(target,code='Space')=>{
+    let calls=0;
+    await f.document.emit('keyup',{target,code,preventDefault(){calls++;}});
+    return calls;
+  };
+  await f.choose('guided');await f.click('start');
+  const at=audio.oscillators.at(-30).at;
+  assert.equal(await release(focus),0,'an unowned release does not suppress activation');
+  await f.keypad(at,focus);
+  assert.equal(await release(focus,'Enter'),0,'other keys retain native behavior');
+  assert.equal(await release(focus),1,'a handled Space release must not generate a duplicate click');
+  assert.equal(await release(focus),0,'ownership is consumed only once');
+  await f.keypad(at,focus);
+  assert.equal(await release(outer),0,'an unrelated button must keep its native click');
+  assert.equal(await release(focus),0,'ownership is discarded when the focus is elsewhere');
+  await f.keypad(at,focus);await f.window.emit('blur');
+  assert.equal(await release(focus),0);
+  await f.keypad(at,focus);await f.click('start');await f.click('start');
+  assert.equal(await release(focus),0,'the new round cannot inherit earlier key ownership');
+  await f.click('start');
+});
