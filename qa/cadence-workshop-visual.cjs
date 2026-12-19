@@ -1,5 +1,6 @@
 const {spawn}=require('node:child_process'),{once}=require('node:events'),{join}=require('node:path');
 const assert=require('node:assert/strict'),pw=require('playwright');
+const {paintedCadenceFrame,freshCadenceFrame}=require('./cadence-workshop-frame.cjs');
 const port=+(process.env.QA_PORT||5444),base='http://127.0.0.1:'+port;
 const q=p=>k=>p.locator('#cad-'+k);
 async function boot(p,{deny=false}={}){
@@ -11,9 +12,7 @@ async function boot(p,{deny=false}={}){
  return ()=>{assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);};
 }
 async function clickTime(p,t,method){
- const $=q(p),cv=$('canvas');
- await cv.scrollIntoViewIfNeeded();
- await p.waitForFunction(()=>document.getElementById('cad-canvas').width>255);
+ await paintedCadenceFrame(p,{bitmap:false});
  const locate=()=>p.evaluate(async tick=>{
   const e=document.getElementById('cad-canvas'),r=e.getBoundingClientRect();
   const {publicMeta,newDraft}=await import('/src/cadence-workshop-model.js');
@@ -38,8 +37,8 @@ async function mobile(browser){
  assert.equal(await $('controls').evaluate(e=>getComputedStyle(e).position),'sticky');
  assert.ok(await $('check').isDisabled());assert.ok(await $('play-promised').isDisabled());assert.ok(await $('play-actual').isDisabled());
  assert.equal(await $('score').locator('[data-event]').count(),0);assert.equal(await $('notation-data').textContent(),'');
- await $('canvas').scrollIntoViewIfNeeded();const initial=await $('canvas').evaluate(x=>x.toDataURL());
- await $('take').selectOption('b');const next=await $('canvas').evaluate(x=>x.toDataURL());assert.equal(initial,next,'blank A and B exact same image');
+ const initial=await freshCadenceFrame(p);
+ await $('take').selectOption('b');const next=await freshCadenceFrame(p);assert.deepEqual(initial,next,'sealed A and B exact same painted image');
  await $('take').selectOption('a');
  await clickTime(p,1,'touch');assert.equal(await $('tick').inputValue(),'1');assert.equal(await mark(p,'promised').count(),0);
  assert.match(await $('selection').innerText(),/尚未写入/);

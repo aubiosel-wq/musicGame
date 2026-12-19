@@ -1,5 +1,7 @@
 'use strict';
 const A=require('node:assert/strict'),P=require('node:path'),{spawn}=require('node:child_process'),{once}=require('node:events'),PW=require('playwright');
+const {createHash}=require('node:crypto');
+const {paintedCadenceFrame,freshCadenceFrame}=require('./cadence-workshop-frame.cjs');
 const tree=P.resolve(process.env.QA_TREE||P.join(__dirname,'..')),engine=process.env.QA_BROWSER||'chromium',binary=process.env.BROWSER_EXECUTABLE;
 const port=+(process.env.QA_PORT||5292),origin='http://127.0.0.1:'+port,NAV='qa-m209-real-navigation-native-cancel';
 const $=p=>id=>p.locator('#cad-'+id);
@@ -54,13 +56,19 @@ async function sealed(p){
  await r('tool').selectOption('promised');
 }
 async function blindFingerprint(p,hasCanvas){
- const r=$(p),out={paper:await r('score').innerHTML(),description:await r('score-text').textContent()};
- if(hasCanvas){
-  const cv=r('canvas');await cv.scrollIntoViewIfNeeded();
-  await p.waitForFunction(()=>document.getElementById('cad-canvas').width>=250);
-  out.canvas=await cv.evaluate(n=>n.toDataURL());
- }
+ const r=$(p),frame=hasCanvas?await freshCadenceFrame(p):null;
+ const out={paper:await r('score').innerHTML(),description:await r('score-text').textContent()};
+ if(frame){out.size=[frame.width,frame.height];out.canvas=frame.png;}
  return out;
+}
+function assertBlindFingerprint(actual,expected,context){
+ const {canvas:now,...actualState}=actual,{canvas:before,...expectedState}=expected;
+ A.deepEqual(actualState,expectedState,context+' (DOM or frame geometry)');
+ if(now===before)return;
+ const digest=x=>createHash('sha256').update(x??'').digest('hex');
+ // Equality is against the complete PNG string. Emit only digest diagnostics
+ // so a real difference below Node's error-string truncation stays auditable.
+ A.fail(context+' (painted PNG SHA-256 '+digest(now)+' != '+digest(before)+')');
 }
 async function set(p,mode,v){
  const r=$(p);await r('tool').selectOption(mode);
@@ -79,7 +87,7 @@ async function grade(p,pass,route){
  return feedback;
 }
 async function projected(p,touch){
- const r=$(p),cv=r('canvas');await cv.scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.getElementById('cad-canvas').width>=250);
+ const r=$(p),cv=r('canvas');await paintedCadenceFrame(p,{bitmap:false});
  await cv.focus();await cv.press('ArrowRight');
  A.match(await r('preview').textContent(),/第 1 小节第 1 拍/);await cv.press('Enter');
  A.equal(await r('tick').inputValue(),'0');A.equal(await field(p,'promised').getAttribute('data-value'),null);
@@ -152,12 +160,14 @@ async function fullRoute(p,opt){
  A.ok(await r('transfer').isDisabled());
  await sealed(p);await noAuto(p);
  const fa=await blindFingerprint(p,!fallback);
- await r('take').selectOption('b');await sealed(p);A.deepEqual(await blindFingerprint(p,!fallback),fa,'guide A/B have identical sealed visual detail, despite signed audible differences');
+ await r('take').selectOption('b');await sealed(p);assertBlindFingerprint(await blindFingerprint(p,!fallback),fa,'guide A/B have identical sealed visual detail, despite signed audible differences');
  await r('take').selectOption('a');await noAuto(p);
  if(!fallback){
   const active=await play(p,'play',120);
   A.ok(await r('check').isDisabled());
-  A.deepEqual(await blindFingerprint(p,true),fa,'no pitch flashes/time indicators exposing the source while playing');
+  assertBlindFingerprint(await blindFingerprint(p,true),fa,'no pitch flashes/time indicators exposing the source while playing');
+  A.ok(await r('stop').isEnabled()&&await r('check').isDisabled(),'comparison completed within actual active uncut hearing, not after completion');
+  A.match(await r('audio').textContent(),/^正在试听/);
   await r('stop').press('Enter');
   A.ok((await probe(p)).cuts>active.cuts,'stopping an early full original actually cancels current oscillators');
   await sealed(p);

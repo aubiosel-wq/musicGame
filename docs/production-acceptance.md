@@ -25,7 +25,7 @@ node qa/specialist-acceptance.cjs
 
 可选的跨引擎烟测：`BROWSER_EXECUTABLE=/path/to/chromium node qa/cross-engine-campus.cjs`（需本机安装 Playwright Chromium 和 WebKit，或用 `CAMPUS_ENGINES` 选择）。在 Linux 检查实际 Canvas 绘制、窄屏横向布局、原生键盘搜索与 Web Audio 离线采样；不宣称 Safari/iOS 实机或所有玩法双引擎验收。
 
-Playwright 由质检环境提供，不列入玩家端依赖。测试建议在干净的待提交快照复跑，独立保存软件版本、命令、失败输入和修订结果。合成负载永远标注为合成。查看某一关时可传给 `qa/run-all.cjs` 一个场景 ID；不传则跑注册列表。
+Playwright 由质检环境提供，不列入玩家端依赖。测试建议在干净的待提交快照复跑，独立保存软件版本、命令、失败输入和修订结果。合成负载永远标注为合成。查看某一关时可传给 `qa/run-all.cjs` 一个场景 ID；不传则跑注册列表。默认遇到第一个失败即停止；长程复核可加 `--keep-going`，它会继续未跑的关卡但保留非零退出状态。末尾 JSON 回执分开记录成功、失败、超时和未运行；节拍校准与路由烟测不提高场景通过数。
 
 实际教师和试玩招募启动前，使用[真人教学与试玩复核单](learner-review-protocol.md)冻结任务、区分失败与缺失，并保留外部评审边界。
 

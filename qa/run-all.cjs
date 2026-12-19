@@ -2,6 +2,7 @@
 // Playwright is a QA-only dependency supplied in NODE_PATH (or installed separately).
 const { spawnSync } = require('node:child_process');
 const { fixtureDeadline } = require('./browser-suite-deadline.cjs');
+const { runFixtures } = require('./browser-suite-results.cjs');
 const { access } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -9,22 +10,37 @@ const { pathToFileURL } = require('node:url');
 (async () => {
   const root = resolve(__dirname, '..');
   const { FIELD_STUDIES } = await import(pathToFileURL(resolve(root, 'src/field-studies.js')).href);
-  const filters = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const keepGoing = args.includes('--keep-going');
+  const filters = args.filter(arg => arg !== '--keep-going');
   if (filters.some((id) => !FIELD_STUDIES.some((study) => study.id === id))) {
     throw Error('Unknown field study: ' + filters.join(', '));
   }
   const selected = FIELD_STUDIES.filter(({ id }) => !filters.length || filters.includes(id));
-  const scripts = selected.flatMap(({ id }) => id === 'concert-hall' ? ['concert-hall-poly.cjs', 'concert-hall-seven.cjs'] : [id + '.cjs']);
-  for (const name of ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs'])]) {
+  const filesFor = ({ id }) => {
+    if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs'];
+    if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop.cjs'];
+    return [id + '.cjs'];
+  };
+  const scripts = selected.flatMap(filesFor);
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs'])];
+  const summary = await runFixtures(planned, async (name) => {
     const entry = resolve(__dirname, name);
+    console.log('\n=== ' + name + ' ===');
     await access(entry);
-    console.log('');
-    console.log('=== ' + name + ' ===');
-    const result = spawnSync(process.execPath, [entry], { cwd: root, stdio: 'inherit', timeout: fixtureDeadline(name, FIELD_STUDIES.length) });
-    if (result.error) throw result.error;
-    if (result.status !== 0) throw Error('Browser fixture failed: ' + name);
-  }
-  console.log('Passed scene-specific fixtures: ' + selected.length + '/' + selected.length);
+    return spawnSync(process.execPath, [entry], {
+      cwd: root, stdio: 'inherit', timeout: fixtureDeadline(name, FIELD_STUDIES.length)
+    });
+  }, (row) => {
+    if (row.outcome !== 'passed') console.error('Browser fixture ' + row.outcome + ': ' + row.name + ' (' + row.detail + ')');
+  }, keepGoing);
+  const passed = new Set(summary.checks.filter(row => row.outcome === 'passed').map(row => row.name));
+  const passedRooms = selected.filter(room => filesFor(room).every(name => passed.has(name))).length;
+  console.log('Passed scene-specific fixtures: ' + passedRooms + '/' + selected.length);
+  console.log('Browser fixture receipt: ' + JSON.stringify({
+    scope: filters.length ? 'selected' : 'all', requiredRooms: selected.length, passedRooms, ...summary
+  }));
+  if (!summary.ok) process.exitCode = 1;
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
