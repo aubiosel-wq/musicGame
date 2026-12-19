@@ -1,4 +1,4 @@
-import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visibleBeat } from './concert-hall-model.js';
+import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, conductingVisualBeat } from './concert-hall-model.js';
 import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
 import { auditionMixAt, freshAuditionMix, transitionAuditionMix } from './concert-hall-audition-mix.js';
@@ -441,19 +441,19 @@ function animate(round) {
   } else if (elapsed >= 0 && round.poly) {
     animatePoly(round, elapsed);
   } else if (elapsed >= 0 && round.plan) {
-    const beat = visibleBeat(round.plan, elapsed);
+    const beat = conductingVisualBeat(round.plan, elapsed);
     const position = elapsed / round.plan.step;
     const unguided = round.mode === 'transfer' && beat.bar > 0;
     phase(beat.bar === 0 ? '预备小节' : unguided ? '独立击拍' : '击拍小节 ' + beat.bar + ' / 2');
     if (round.displayBar !== beat.bar) {
       round.displayBar = beat.bar;
-      if (beat.bar === 0) status('预备小节：先听，不计分。');
+      if (beat.bar === 0) status('预备小节：先听，准备击拍。');
       else if (beat.bar === 1 || !unguided) status(unguided ? '独立击拍开始。' : '第 ' + beat.bar + ' 小节：开始击拍。');
     }
     renderStage({
       pulse: unguided ? 0 : (position % round.plan.subdivisions) / round.plan.subdivisions,
-      groupA: flash(position % 1, beat.accent),
-      groupB: flash(position % 1, beat.coached && !beat.accent),
+      groupA: flash(position % 1, beat.a),
+      groupB: flash(position % 1, beat.b),
       running: !unguided, finish: false,
     });
   }

@@ -97,3 +97,11 @@ export function visibleBeat(round, elapsed) {
   const coached = bar === 0 || round.coached;
   return { bar, localStep, coached, accent: coached && round.accents.includes(localStep) };
 }
+
+// The pickup is genuinely accented in audio, but only the guided conductor
+// may turn that pattern into stage lights. The visible bar/clock stays common.
+export function conductingVisualBeat(round, elapsed) {
+  const { bar, coached, accent } = visibleBeat(round, elapsed);
+  const showGrouping = round.coached === true;
+  return { bar, a: showGrouping && accent, b: showGrouping && coached && !accent };
+}

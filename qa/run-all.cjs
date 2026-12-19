@@ -18,7 +18,7 @@ const { pathToFileURL } = require('node:url');
   }
   const selected = FIELD_STUDIES.filter(({ id }) => !filters.length || filters.includes(id));
   const filesFor = ({ id }) => {
-    if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs', 'concert-hall-entry-blind-demo.cjs'];
+    if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs', 'concert-hall-entry-blind-demo.cjs', 'concert-hall-seven-early-blind.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'violin-divisi-studio') return ['violin-divisi-studio.cjs','violin-rehearsal-route.cjs'];
