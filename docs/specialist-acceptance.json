@@ -262,8 +262,8 @@
         {
           "id": "S04.historical-context",
           "outcome": "传承语境、命名与出处",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "koto-lineage-gallery",
           "acceptance": "为两个带来源的资料重建版本与演奏语境，并标记不能跨流派推断的结论。",
           "notEvidence": "单一学习材料不代表整个文化。"
         },

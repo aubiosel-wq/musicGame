@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#353535">
+<title>筝曲版本与传承厅 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/koto-lineage-gallery.css"><script type="module" src="./src/koto-lineage-gallery-game.js"></script>
+</head><body>
+<a class="klg-skip" href="#klg-controls">跳到展台写入</a>
+<header class="klg-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#koto-lineage-gallery">学院图谱</a></header>
+<main>
+<header class="klg-hero"><p class="klg-kicker">COLLECTION WING / KOTO LINEAGES</p><h1>筝曲版本与传承厅</h1>
+<p>在两座展台上重建有据可查的作品版本：档号对应哪件材料、谁被署为作曲者、谁是演奏者，分别写在各自的位置。</p>
+<div class="klg-actions" role="group" aria-label="展览路线"><button id="klg-guide" type="button" aria-pressed="true">春の海</button><button id="klg-transfer" type="button" aria-pressed="false" disabled>独立布展：六段调</button></div>
+</header>
+<section id="klg-controls" class="klg-controls" tabindex="-1" aria-label="展件与署名编辑">
+<div class="klg-inputs"><label>展台<select id="klg-board"></select></label><label>档案展件<select id="klg-item"></select></label><label>标签或署名席<select id="klg-role"></select></label><label>牌面内容<select id="klg-actor"></select></label></div>
+<div class="klg-actions"><button id="klg-write-item" class="klg-primary" type="button" disabled>挂上档号牌</button><button id="klg-commit" class="klg-primary" type="button" disabled>写入展台牌</button></div>
+<p id="klg-selection" role="status"></p>
+</section>
+<div class="klg-grid">
+<section id="klg-stage" class="klg-card klg-stage" aria-labelledby="klg-stage-title"><p class="klg-kicker">01 / REBUILD TWO COLLECTION STANDS</p><h2 id="klg-stage-title">双展台与传承谱架</h2>
+<p id="klg-stage-key">先选展台、展件与标签席，再把不同的牌挂上。预选不会改变模型发声；展台灯只见证这次合成试听。</p>
+<div class="klg-stage-options"><label>显示标签席<select id="klg-seat-bank"><option value="0">第 1–4 席</option><option value="1">第 5–8 席</option></select></label></div>
+<canvas id="klg-canvas" tabindex="0" aria-label="双展台、署名席、教学模型音轨" aria-describedby="klg-stage-key klg-stage-keys"></canvas>
+<p id="klg-fallback" hidden>未使用画布。仍可用上方同名控件挂档号牌、放署名牌并核对。</p>
+<p id="klg-stage-keys" class="klg-small">舞台键盘：1 / 2 换展台，↑↓ 换档号，←→ 换署名席，Enter 回到写入。</p>
+<p class="klg-return"><a id="klg-return-controls" href="#klg-controls">↑ 返回展台写入</a></p>
+</section>
+<section class="klg-card" aria-labelledby="klg-source-title"><p class="klg-kicker">02 / COLLECTED OBJECT, NOT ORIGINAL TUNE</p><h2 id="klg-source-title">馆藏索引与已建展台</h2>
+<p id="klg-brief"></p><div id="klg-sources"></div><div id="klg-drafts"></div>
+</section>
+<section class="klg-card" aria-labelledby="klg-audio-title"><p class="klg-kicker">03 / HEAR ONLY THE LOCAL CONSTRUCTION</p><h2 id="klg-audio-title">听本次布展的合成声音</h2>
+<p id="klg-audio-scope">只听本项目自编短音与各席位的合成音色。它不是《春の海》或《六段调》的实际旋律，也不是馆藏唱片或历史乐器的声学复现。</p>
+<div class="klg-actions"><button id="klg-play-a" type="button">试听 A 台教学模型</button><button id="klg-play-b" type="button">试听 B 台教学模型</button><button id="klg-stop" type="button" disabled>停止</button><label class="klg-mute"><input id="klg-mute" type="checkbox">静音</label></div>
+<p id="klg-audio" role="status" data-active="false" data-mode=""></p><p id="klg-play-proof"></p><div id="klg-program"></div>
+</section>
+<section class="klg-card" aria-labelledby="klg-check-title"><p class="klg-kicker">04 / KEEP THE UNKNOWN ON THE LABEL</p><h2 id="klg-check-title">写展签并核对边界</h2>
+<p>文献和录音标签能写出不同类型的证据。编曲、演奏、编辑与作曲不能合成一个署名；出版时间不是创作或录音时间。</p>
+<div id="klg-claims" class="klg-inputs klg-claims"></div>
+<div class="klg-actions"><button id="klg-write-claim" class="klg-primary" type="button">写入展签</button><button id="klg-check" class="klg-primary" type="button">核对这套展览</button><button id="klg-reset" type="button">清空这套展览</button></div>
+<p id="klg-written-claim"></p><p id="klg-result" role="status"></p><ul id="klg-feedback"></ul>
+</section>
+</div>
+<footer>馆藏展件是引用，不含馆藏录音或扫描。<a href="./koto-press-studio.html">延伸：箏押手工坊</a> ｜ <a href="./koto-release-studio.html">箏松押余音室</a></footer>
+</main></body></html>

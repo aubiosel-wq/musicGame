@@ -49,6 +49,7 @@ const DESCRIPTIONS = Object.freeze({
   'teaching-studio': { area:'field', focus:'根据乐句练习选择反馈与下一步教学行动。', before:[] },
   'inner-voice-chamber': { area:'sound', focus:'从双声部音响中分辨较低声部的音高与独立起音。', before:['ear-observatory'] },
   'koto-release-studio': { area:'culture', focus:'比较拨前松开与拨后松押，用同一次起音回到原音；止音会截短发声。', before:['koto-press-studio','koto-room'] },
+  'koto-lineage-gallery': { area:'culture', focus:'在展台重建《春の海》与《六段》的具名资料；分清作品、演奏版本、出版时间与仍未知的来历。', before:['koto-room','japanese-genre-cue-archive'] },
   'koto-press-studio': { area:'culture', focus:'选练习弦、按拨弦时间安排弱押或强押，再听预押和拨后押的不同音高轨迹。', before:['koto-room','string-bamboo-exchange'] },
   'koto-room': { area:'culture', focus:'在简化的筝柱模型上比较弦音配置和音高，了解模拟的边界。', before:['ear-observatory'] },
   'orchestration-desk': { area:'stage', focus:'重新安排室内乐乐器的角色与音域，比较不同配器。', before:['orchestra-stage'] },
