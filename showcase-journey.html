@@ -18,6 +18,13 @@
 </div>
 <details><summary>路线、本地记录与限制</summary><p>进入房间不会自动记完成。必须通过该房间的独立练习；引导、自记排练或直接输入 URL 都不计。记录不上传、不是证书，不会封锁任何普通教室。</p>
 <button id="sj-reset" type="button" disabled>清除此标签页的路线</button></details></section>
-<section class="sj-panel sj-map" aria-label="登台路线 3D 场馆"><canvas id="sj-canvas" aria-hidden="true"></canvas>
+<section class="sj-panel sj-map" aria-label="登台路线 3D 场馆"><div class="sj-stage" id="sj-stage">
+  <canvas id="sj-depth-canvas" aria-hidden="true" hidden></canvas>
+  <canvas id="sj-canvas" aria-hidden="true"></canvas>
+</div>
+<div class="sj-look">
+  <button id="sj-depth-toggle" type="button" aria-pressed="false" aria-describedby="sj-depth-status">启用沉浸布景</button>
+  <p id="sj-depth-status" aria-live="polite" aria-atomic="true">经典视图。可选立体灯光与布景，不改变路线。</p>
+</div>
 <p id="sj-fallback" hidden>立体场馆未绘制。仍可用下方席位检视，也可在上方直接进入或查看到达状态。</p>
 <p id="sj-map-arrival" hidden><span id="sj-map-message"></span> <a id="sj-map-entry" href="#sj-enter">回到教室入口</a></p><div id="sj-steps" class="sj-steps" role="group" aria-label="路线的三个席位"></div></section></div></main></body></html>

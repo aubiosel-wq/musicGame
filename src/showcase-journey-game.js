@@ -1,5 +1,6 @@
 import {JOURNEY_KEY,STOPS,readShowcase,newShowcase,nextShowcase} from './showcase-journey-model.js';
 import {mountShowcase} from './showcase-journey-scene.js';
+import {mountShowcasePresentation} from './showcase-journey-presentation.js';
 import {createShowcaseWalk,showcaseWalkArrived,updateShowcaseWalk} from './showcase-walk-model.js';
 import {TIE_DRAFT_KEY,belongsToTieDraft} from './showcase-tie-draft-model.js';
 import {ARRANGEMENT_HANDOFF_KEY,belongsToArrangementHandoff,readArrangementHandoff} from './showcase-arrangement-handoff-model.js';
@@ -8,8 +9,13 @@ const SOUNDCHECK='/showcase-soundcheck.html';
 let state,available=true,preview=0,walk=createShowcaseWalk(null),frame=0,lastTime=null,lastScopeCheck=0;
 let followEntryFocus=false,walkMessage=null;
 const cards=[];
-const scene=mountShowcase($('canvas'),inspect);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
+const presentation=mountShowcasePresentation({
+  stage:$('stage'),canvas:$('depth-canvas'),toggle:$('depth-toggle'),status:$('depth-status'),reduced,forced,
+  supportsOverlay:()=>$('canvas').dataset.sjRenderer==='perspective',
+  redraw:()=>paintWalk(),
+});
+const scene=mountShowcase($('canvas'),inspect,presentation.draw);
 const gait=3.45; // world units per second; always sampled along the connected aisle
 function fresh(){
   try{const saved=readShowcase(sessionStorage.getItem(JOURNEY_KEY));available=true;return saved;}
@@ -112,6 +118,7 @@ function pauseWalk(message='步行已暂停。可以继续，或直接进入当�
   followEntryFocus=false;reflectWalk();
 }
 function preferences(){
+  presentation.preferences();
   if(walk.status==='walking'&&!canAnimate()){
     if(!syncScope())return;
     walk=updateShowcaseWalk(state,walk,{kind:'advance',distance:walk.totalDistance});
@@ -197,9 +204,14 @@ document.addEventListener('keydown',event=>{
     event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),dialog[open]'))return;
   event.preventDefault();pauseWalk();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseWalk('已切到后台；步行已暂停。');});
-window.addEventListener('pagehide',()=>pauseWalk('已离开场馆；步行已暂停。'));
-window.addEventListener('pageshow',read);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)pauseWalk('已切到后台；步行已暂停。');
+  else paintWalk();
+});
+window.addEventListener('pagehide',()=>{
+  pauseWalk('已离开场馆；步行已暂停。');presentation.leave();
+});
+window.addEventListener('pageshow',()=>{read();presentation.preferences();});
 reduced.addEventListener?.('change',preferences);
 forced.addEventListener?.('change',preferences);
 read();
