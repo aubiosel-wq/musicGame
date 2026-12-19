@@ -1,6 +1,7 @@
 import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visibleBeat } from './concert-hall-model.js';
 import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
+import { auditionMixAt, freshAuditionMix, transitionAuditionMix } from './concert-hall-audition-mix.js';
 import { createAudioEventClock, correctedTaps } from './timing-calibration-model.js';
 import { mountTimingCalibration } from './timing-calibration.js';
 
@@ -8,12 +9,13 @@ const $ = (id) => document.getElementById(id);
 const el = {
   phases: $('hall-phase'), title: $('hall-exercise-title'), instructions: $('hall-instructions'),
   status: $('hall-status'), listenControls: $('hall-listen-controls'), conductControls: $('hall-conduct-controls'),
-  listen: $('hall-listen'), start: $('hall-start'), tap: $('hall-tap'), voiceA: $('hall-voice-a'),
-  voiceB: $('hall-voice-b'), feedback: $('hall-feedback'), resultsTitle: $('hall-results-title'),
+  listen: $('hall-listen'), auditionScope: $('hall-audition-scope'), start: $('hall-start'), tap: $('hall-tap'),
+  feedback: $('hall-feedback'), resultsTitle: $('hall-results-title'),
   summary: $('hall-summary'), results: $('hall-results'), mute: $('hall-mute'),
   polyControls: $('hall-poly-controls'), polyStart: $('hall-poly-start'),
   polyFocus: $('hall-poly-focus'), polyFocusLabel: $('hall-poly-focus-label'),
 };
+const auditionRadios = Array.from(el.auditionScope.querySelectorAll('input[type=radio]'));
 const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
 const polyPads = Array.from(document.querySelectorAll('[data-pad]'));
 const polyMode = (value) => value === 'poly-guided' || value === 'poly-transfer';
@@ -29,7 +31,7 @@ try {
 
 const copy = {
   listen: ['三对二：一同起步，不同分组',
-    '木音把六个等时脉冲分成三份，金属音分成两份。先独听，再合听，找出两个声部重新相遇的位置。'],
+    '木音把六个等时脉冲分成三份，金属音分成两份。同一轮里切换合听和独听，找出两个声部重新相遇的位置。'],
   'poly-guided': ['双声部排练：三对二',
     '跟木音敲 A（每两格一次），跟金属音敲 B（每三格一次）。可以先练一个声部，再用双声部演奏解锁迁移。'],
   'poly-transfer': ['复节奏迁移：提示撤除',
@@ -39,6 +41,7 @@ const copy = {
   transfer: ['迁移测验：听见新分组',
     '速度和分组都变了。预备小节会演示新分组，之后两小节只剩等距脉冲，不显示重音答案。请根据听见的分组击拍。'],
 };
+const auditionNames = { mix: '合听 A + B', a: '只听 A · 木音', b: '只听 B · 金属音' };
 const patternName = { listen: '复节奏排练', 'poly-guided': '双声部排练', 'poly-transfer': '复节奏迁移',
   guided: '指挥练习', transfer: '指挥迁移' };
 const formatError = (value) => value === null ? '漏拍' : value === 0 ? '正拍 · 0 毫秒' :
@@ -52,6 +55,7 @@ const calibration = mountTimingCalibration($('hall-calibration'), {
   onStart: () => { stop(); el.feedback.hidden = true; status('跟拍测量中，排练已暂停。'); },
 });
 let active;
+let pendingAudition = false;
 let generation = 0;
 let frame = 0;
 let transferOpen = false;
@@ -82,8 +86,20 @@ function renderStage(state = idle) {
   scene?.render({ ...state, reducedMotion: reducedMotion.matches });
 }
 
+function reflectAudition(round) {
+  const scope = round?.auditionMix.scope ?? 'mix';
+  el.auditionScope.disabled = !round;
+  el.auditionScope.dataset.active = String(Boolean(round));
+  el.auditionScope.dataset.scope = scope;
+  for (const radio of auditionRadios) radio.checked = radio.value === scope;
+  if (!round) return;
+  const label = el.mute.checked ? '试听 · 已静音' : '试听 · ' + auditionNames[scope];
+  status(label + '。切换声部不会重播。');
+}
+
 function resetButtons() {
   el.listen.textContent = '播放排练';
+  reflectAudition();
   el.start.textContent = '开始指挥';
   el.tap.disabled = true;
   el.polyStart.textContent = '开始演奏';
@@ -95,22 +111,34 @@ function resetButtons() {
 }
 
 function stop({ finished = false } = {}) {
+  const returnAuditionFocus = finished && active?.auditionMix && el.auditionScope.contains(document.activeElement);
   generation++;
+  pendingAudition = false;
   cancelAnimationFrame(frame);
   if (active) {
     const { master, sources } = active;
-    if (context) {
-      master.gain.cancelScheduledValues(context.currentTime);
-      master.gain.setTargetAtTime(0, context.currentTime, .008);
+    if (active.auditionMix && context.state !== 'running') {
+      // A suspended audio clock cannot complete a fade; break the output path
+      // now so a later browser/device resume cannot revive this audition.
+      master.disconnect();
       for (const source of sources) {
-        try { source.stop(context.currentTime + .04); } catch { /* already ended */ }
+        try { source.stop(); } catch { /* already ended */ }
       }
+    } else {
+      if (context) {
+        master.gain.cancelScheduledValues(context.currentTime);
+        master.gain.setTargetAtTime(0, context.currentTime, .008);
+        for (const source of sources) {
+          try { source.stop(context.currentTime + .04); } catch { /* already ended */ }
+        }
+      }
+      setTimeout(() => { master.disconnect(); }, 90);
     }
-    setTimeout(() => { master.disconnect(); }, 90);
     active = undefined;
   }
   phase(finished ? '排练结束' : '待命');
   resetButtons();
+  if (returnAuditionFocus) el.listen.focus({ preventScroll: true });
   renderStage({ ...idle, finish: finished });
 }
 
@@ -135,7 +163,15 @@ function select(next) {
 async function audioContext() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) throw new Error('Web Audio unavailable');
-  context ??= new Audio({ latencyHint: 'interactive' });
+  if (!context) {
+    context = new Audio({ latencyHint: 'interactive' });
+    context.addEventListener('statechange', () => {
+      if (context.state !== 'running' && active?.auditionMix) {
+        stop();
+        status('声音中断，试听已停止；可重新播放。');
+      }
+    });
+  }
   if (context.state !== 'running') {
     await context.resume();
     audioClock.markResume();
@@ -169,11 +205,27 @@ const bell = [[495, .13, .16, 'sine'], [801, .04, .11, 'sine']];
 const tick = [[320, .085, .044, 'sine']];
 const emphasis = [[495, .16, .12, 'sine'], [801, .045, .062, 'sine']];
 
-function mix() {
-  if (!active || active.mode !== 'listen') return;
-  const { a, b } = active;
-  a.gain.setTargetAtTime(Number(el.voiceA.checked), context.currentTime, .013);
-  b.gain.setTargetAtTime(Number(el.voiceB.checked), context.currentTime, .013);
+function mix(event) {
+  const round = active;
+  const radio = event.target;
+  if (!round?.auditionMix || el.auditionScope.disabled || !auditionRadios.includes(radio) || !radio.checked) return;
+  const next = transitionAuditionMix(round.auditionMix, radio.value, context.currentTime);
+  if (!next || next === round.auditionMix) { reflectAudition(round); return; }
+  try {
+    for (const voice of ['a', 'b']) {
+      const gain = round[voice].gain;
+      // Pin the value of the interrupted ramp on the same AudioContext clock
+      // before scheduling the new endpoint; do not change source phase/transport.
+      gain.cancelScheduledValues(next.start);
+      gain.setValueAtTime(next.from[voice], next.start);
+      gain.linearRampToValueAtTime(next.to[voice], next.end);
+    }
+    round.auditionMix = next;
+    reflectAudition(round);
+  } catch {
+    stop();
+    status('无法切换声部，试听已停止；可重新播放。');
+  }
 }
 
 function audition(round) {
@@ -342,17 +394,19 @@ function animate(round) {
     stop({ finished: true });
     if (round.poly) showPolyFeedback(round);
     else if (round.plan) showFeedback(round);
-    else status('排练片段结束。可以关闭一个声部再比较，或进入指挥练习。');
+    else status('排练片段结束。可重播比较声部，或进入双声部排练。');
     return;
   }
   if (elapsed >= 0 && round.mode === 'listen') {
     const position = elapsed / POLYRHYTHM.step;
     const step = Math.floor(position) % 6;
-    phase('复节奏 · 双声部');
+    const silent = el.mute.checked;
+    const gains = auditionMixAt(round.auditionMix, context.currentTime);
+    phase(silent ? '复节奏 · 已静音' : '复节奏 · ' + auditionNames[round.auditionMix.scope]);
     renderStage({
       pulse: (position % 6) / 6,
-      groupA: flash(position % 1, el.voiceA.checked && POLYRHYTHM.groupsA.includes(step)),
-      groupB: flash(position % 1, el.voiceB.checked && POLYRHYTHM.groupsB.includes(step)),
+      groupA: silent ? 0 : gains.a * flash(position % 1, POLYRHYTHM.groupsA.includes(step)),
+      groupB: silent ? 0 : gains.b * flash(position % 1, POLYRHYTHM.groupsB.includes(step)),
       running: true, finish: false,
     });
   } else if (elapsed >= 0 && round.poly) {
@@ -379,7 +433,7 @@ function animate(round) {
 
 async function start() {
   calibration.cancel('测量停止。');
-  if (active) {
+  if (active || pendingAudition) {
     stop();
     status(patternName[mode] + '已停止。可随时重来。');
     return;
@@ -391,11 +445,17 @@ async function start() {
   }
   const version = ++generation;
   const current = mode;
+  if (current === 'listen') {
+    pendingAudition = true;
+    el.listen.textContent = '取消开启声音';
+  }
   el.feedback.hidden = true;
   status('正在开启声音…');
   try {
     const audio = await audioContext();
-    if (version !== generation || current !== mode || document.hidden) return;
+    if (version !== generation || current !== mode) return;
+    if (document.hidden) { stop(); return; }
+    pendingAudition = false;
     if (testMode(current) && el.mute.checked) {
       status('迁移测验需要听见预备拍，请先取消静音。');
       return;
@@ -442,13 +502,14 @@ async function start() {
       scheduleConducting(round);
       if (current === 'transfer') transferAttempts++;
     } else {
-      mix();
-      el.listen.textContent = '停止排练';
+      round.auditionMix = freshAuditionMix(audio.currentTime);
       audition(round);
-      status('排练播放中。可开关两个声部比较。');
+      el.listen.textContent = '停止排练';
+      reflectAudition(round);
     }
     frame = requestAnimationFrame(() => animate(round));
   } catch {
+    if (version !== generation || current !== mode) return;
     stop();
     status('未能播放声音。请检查浏览器音频权限后重试。');
   }
@@ -495,8 +556,7 @@ for (const button of modeButtons) button.addEventListener('click', () => select(
 el.listen.addEventListener('click', start);
 el.start.addEventListener('click', start);
 el.polyStart.addEventListener('click', start);
-el.voiceA.addEventListener('change', mix);
-el.voiceB.addEventListener('change', mix);
+el.auditionScope.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
   if (el.mute.checked) calibration.cancel('测量因静音停止。');
   if (el.mute.checked && testMode(active?.mode)) {
@@ -505,7 +565,8 @@ el.mute.addEventListener('change', () => {
     return;
   }
   if (active) active.master.gain.setTargetAtTime(el.mute.checked ? 0 : rehearsalGain, context.currentTime, .013);
-  status(el.mute.checked ? '排练厅已静音。' : '排练厅声音已开启。');
+  if (active?.auditionMix) reflectAudition(active);
+  else status(el.mute.checked ? '排练厅已静音。' : '排练厅声音已开启。');
 });
 el.tap.addEventListener('pointerdown', (event) => {
   if (event.isPrimary !== false && event.button === 0) tap(event);
@@ -528,7 +589,7 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) calibration.cancel('测量因离开页面停止。');
-  if (document.hidden && active) {
+  if (document.hidden && (active || pendingAudition)) {
     stop();
     status('离开页面时已停止排练。返回后可重来。');
   }
@@ -545,4 +606,5 @@ window.addEventListener('pageshow', (event) => {
 });
 reducedMotion.addEventListener('change', () => { if (!active) renderStage(); });
 if (el.mute.checked) status('排练厅已沿用学院静音设置。可在此开启声音。');
+reflectAudition();
 renderStage();

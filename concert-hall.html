@@ -31,8 +31,15 @@
       </div>
       <div class="hall-controls hall-stage-listen" id="hall-listen-controls" role="group" aria-label="试听与声部选择">
         <button type="button" class="hall-button hall-primary" id="hall-listen" aria-describedby="hall-instructions">播放排练</button>
-        <label><input type="checkbox" id="hall-voice-a" checked> 木音 · 三等分</label>
-        <label><input type="checkbox" id="hall-voice-b" checked> 金属音 · 二等分</label>
+        <fieldset id="hall-audition-scope" disabled aria-describedby="hall-audition-note">
+          <legend>同轮试听范围</legend>
+          <div class="hall-audition-options">
+            <label data-audition-seat="a"><input type="radio" name="hall-audition-scope" id="hall-voice-a" value="a"><span>木音 A<small>舞台左侧</small></span></label>
+            <label data-audition-seat="mix"><input type="radio" name="hall-audition-scope" id="hall-voice-mix" value="mix" checked><span>合听<small>木音＋金属音</small></span></label>
+            <label data-audition-seat="b"><input type="radio" name="hall-audition-scope" id="hall-voice-b" value="b"><span>金属音 B<small>舞台右侧</small></span></label>
+          </div>
+        </fieldset>
+        <p id="hall-audition-note">先点击播放，再切换。两个声部仍在同一轮排练；切换不会从头播放。</p>
       </div>
     </section>
     <section class="hall-console" aria-labelledby="hall-exercise-title">

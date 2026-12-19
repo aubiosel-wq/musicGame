@@ -52,10 +52,79 @@
 .hall-stage > p,
 .hall-stage > [role="status"] { padding-inline: 14px; }
 
-.hall-stage-listen {
-  padding: 7px 10px 8px;
+/* Seating order mirrors the existing stage and uses one native radio group. */
+.hall-controls.hall-stage-listen {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 12px;
+  padding: 7px 10px 9px;
   border-top: 1px solid #4e4049;
   background: #25242f;
+}
+#hall-audition-scope {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#hall-audition-scope legend {
+  padding: 0 0 3px;
+  color: #e8d9cf;
+  font-size: .79rem;
+  font-weight: 650;
+}
+.hall-audition-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#hall-audition-scope .hall-audition-options label {
+  --seat-ink: var(--hall-amber);
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 9px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px clamp(4px, .8vw, 10px);
+  color: var(--seat-ink);
+  background: #282632;
+  border: 1px solid #71606b;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: .78rem;
+  line-height: 1.22;
+}
+#hall-audition-scope label[data-audition-seat="a"] { --seat-ink: var(--hall-a); }
+#hall-audition-scope label[data-audition-seat="b"] { --seat-ink: var(--hall-b); }
+#hall-audition-scope input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--seat-ink);
+}
+#hall-audition-scope small {
+  display: block;
+  margin-top: 2px;
+  color: #d8ccda;
+  font-size: .68rem;
+  overflow-wrap: anywhere;
+}
+#hall-audition-scope label:has(input:checked) {
+  border-color: var(--seat-ink);
+  box-shadow: inset 0 -2px var(--seat-ink);
+}
+#hall-audition-scope label:has(input:focus-visible) {
+  outline: 2px solid var(--hall-amber);
+  outline-offset: -3px;
+}
+#hall-audition-scope[disabled] label { cursor: default; }
+#hall-audition-note {
+  grid-column: 2;
+  margin: 0;
+  color: var(--hall-muted);
+  font-size: .74rem;
+  line-height: 1.32;
 }
 .hall-canvas,
 .concert-hall-canvas {
@@ -269,10 +338,14 @@ body.hall-page {
 body.hall-page { width: 100%; max-width: none; }
 .hall-page > .hall-header, .hall-page > .hall-main { width: min(100%, 1360px); margin-inline: auto; }
 .hall-stage > .hall-canvas[data-hall-renderer="unavailable"] { display: none; }
-@media (max-width: 460px) {
-  #hall-listen-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #hall-listen-controls .hall-primary { grid-column: 1 / -1; }
-  #hall-listen-controls label { padding-inline: 2px; }
+@media (max-width: 700px) {
+  #hall-listen-controls { grid-template-columns: minmax(0, 1fr); }
+  #hall-audition-note { grid-column: 1; }
+}
+@media (forced-colors: active) {
+  #hall-audition-scope .hall-audition-options label { color: CanvasText; background: Canvas; border-color: CanvasText; }
+  #hall-audition-scope label:has(input:checked) { border-color: Highlight; }
+  #hall-audition-scope label:has(input:focus-visible) { outline-color: Highlight; }
 }
 
 /* The two physical sections remain distinct even without color or motion. */

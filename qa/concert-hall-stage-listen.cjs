@@ -86,14 +86,22 @@ async function native(b,base){
  const {p,check}=await prepare(b,base,320,568,{reduced:true,noCanvas:true,force:true});
  await p.goto(base+'/concert-hall.html');await $(p,'listen').waitFor();
  assert.ok(await p.locator('.hall-canvas').isHidden());
- for(const selector of ['.hall-brand','.room-atlas-return','#hall-listen','#hall-voice-a','#hall-voice-b']){
+ for(const selector of ['.hall-brand','.room-atlas-return','#hall-listen']){
   await p.keyboard.press('Tab');assert.ok(await p.locator(selector).evaluate(e=>e===document.activeElement),selector);
  }
- await p.keyboard.press('Shift+Tab');await p.keyboard.press('Shift+Tab');
- assert.equal(await p.evaluate(()=>document.activeElement.id),'hall-listen');
+ const scope=$(p,'audition-scope'),mix=$(p,'voice-mix');
+ assert.equal(await scope.evaluate(e=>e.disabled),true);assert.equal(await mix.isChecked(),true);
  await p.keyboard.press('Enter');await play(p);await shot(p,'keyboard-fallback');
  const active=await p.evaluate(()=>matchMedia('(forced-colors:active)').matches);
  assert.ok(await $(p,'listen').evaluate(e=>parseFloat(getComputedStyle(e).outlineWidth)>=2));
+ await p.keyboard.press('Tab');
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'hall-voice-mix');
+ for(const [key,seat] of [['ArrowLeft','a'],['ArrowRight','mix'],['ArrowRight','b'],['ArrowLeft','mix']]){
+  await p.keyboard.press(key);assert.equal(await $(p,'voice-'+seat).isChecked(),true);
+  assert.equal(await p.evaluate(()=>stageProbe.audioStarts),60);
+ }
+ await p.keyboard.press('Shift+Tab');assert.equal(await p.evaluate(()=>document.activeElement.id),'hall-listen');
+ await p.keyboard.press('Enter');assert.equal(await scope.evaluate(e=>e.disabled),true);assert.equal(await mix.isChecked(),true);
  check();await p.close();
  return {nativeTabOrder:true,fallbackPlayed:true,forcedColorsEmulated:active};
 }
