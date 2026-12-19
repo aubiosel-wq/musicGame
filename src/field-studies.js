@@ -128,6 +128,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'cadence-workshop', file: 'cadence-workshop.html', title: '终止辨听工坊', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'german-lyric-bridge', file: 'german-lyric-bridge.html', title: '德语诗歌元音桥', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'german-lied-underlay', file: 'german-lied-underlay.html', title: '德语艺术歌曲词谱剧场', icon: 'pitch', area: 'stage' }),
+  Object.freeze({ id: 'loudness-delivery-booth', file: 'loudness-delivery-booth.html', title: '节目响度交付舱', icon: 'studio', area: 'sound' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

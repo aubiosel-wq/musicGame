@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'loudness-delivery-booth': { area:'sound', focus:'用合成节目实测整段响度和数字采样峰值，写出交付增益或指出需要返工的理由。', before:['soundcheck-observatory','compressor-studio'] },
   'german-lied-underlay': { area:'stage', focus:'在固定歌谱上写音节落点，再独立标记德语词重音，避免把长音当作语言重音。', before:['german-lyric-bridge','lyric-prosody-stage'] },
   'german-lyric-bridge': { area:'stage', focus:'在双轨舞台保留词义不同的首元音，按谱跨连音线续唱，并在交接窗标记辅音。', before:['lyric-prosody-stage','french-word-boundary-route'] },
   'cadence-workshop': { area:'score', focus:'辨识欺骗终止与终止回避：分开标记预期到达与本句收束，听低音与高声部证据。', before:['harmony-forge','form-archive'] },

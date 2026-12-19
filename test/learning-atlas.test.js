@@ -125,3 +125,13 @@ test('Lied score theatre is discoverable as a distinct voice practice route',()=
   assert.equal(searchAtlas(catalog,'艺术歌曲 唱词 对谱')[0]?.id,room.id);
   assert.notEqual(room.id,catalog.find(row=>row.id==='german-lyric-bridge').id);
 });
+
+test('programme loudness delivery booth is a registered S06 follow-on to basic meters',()=>{
+  const atlas=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=atlas.find(row=>row.id==='loudness-delivery-booth');
+  assert.equal(room.file,'loudness-delivery-booth.html');
+  assert.equal(room.area,'sound');
+  assert.equal(room.specialist?.id,'S06');
+  assert.deepEqual(room.before,['soundcheck-observatory','compressor-studio']);
+  assert.equal(searchAtlas(atlas,'响度 LUFS 返工')[0]?.id,room.id);
+});

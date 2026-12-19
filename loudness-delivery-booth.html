@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#192925">
+ <title>节目响度交付舱 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/loudness-delivery-booth.css">
+ <script type="module" src="./src/loudness-delivery-booth-game.js"></script>
+</head>
+<body>
+<a href="#ldb-stage" class="ldb-skip">跳到能量台</a>
+<header class="ldb-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#loudness-delivery-booth">返回学院图谱</a></header>
+<main>
+ <header class="ldb-hero">
+  <p class="ldb-kicker">POST STUDIO / DELIVERY CHECK</p>
+  <h1>节目响度交付舱</h1>
+  <p>在同一段节目里，积分响度和单个最高样本不会互相替代。先量原轨，再试增益，最后决定这版能否交付。</p>
+  <div class="ldb-actions" role="group" aria-label="选择节目场次">
+   <button id="ldb-guide" type="button" aria-pressed="true">控制室导练</button>
+   <button id="ldb-transfer" type="button" aria-pressed="false" disabled>独立交付单</button>
+  </div>
+ </header>
+ <section class="ldb-controls" id="ldb-controls" tabindex="-1" aria-label="写入增益或交付决定与试听">
+  <div class="ldb-selectors">
+   <label>节目<select id="ldb-track"><option value="a">节目 A</option><option value="b">节目 B</option></select></label>
+   <label>操作<select id="ldb-tool"><option value="gain">写增益</option><option value="decision">写交付决定</option></select></label>
+   <label id="ldb-value-label"><span>增益选择</span><select id="ldb-value"><option value="">未选</option></select></label>
+   <label>试听时窗<select id="ldb-window"><option value="all">全段</option><option value="0">0–2 秒</option><option value="2">2–4 秒</option><option value="4">4–6 秒</option><option value="6">6–8 秒</option></select></label>
+  </div>
+  <div class="ldb-transport">
+   <button id="ldb-commit" class="ldb-primary" type="button">写入</button>
+   <button id="ldb-play-source" type="button">听原轨</button>
+   <button id="ldb-play-draft" type="button" disabled>听已写</button>
+   <button id="ldb-play-preview" type="button" disabled>听预选</button>
+   <button id="ldb-stop" type="button" disabled>停止</button>
+  </div>
+  <p id="ldb-selection" role="status" class="ldb-selection"></p>
+ </section>
+ <div class="ldb-grid">
+  <section class="ldb-card ldb-stage" id="ldb-stage" aria-labelledby="ldb-stage-title">
+   <p class="ldb-kicker">01 / TWO LANES, ONE CLOCK</p><h2 id="ldb-stage-title">左右声道能量台</h2>
+   <p>两条轨使用同一个时钟。刻度块来自 PCM；蓝绿为左，金色为右。选中的时窗只改变试听，整段的交付读数不变。</p>
+   <canvas id="ldb-canvas" tabindex="0" aria-label="原轨与已写轨的左右声道能量时间图，含试听时窗与操作预选" aria-describedby="ldb-stage-keys"></canvas>
+   <p id="ldb-fallback" hidden>画布不可用。用上方原生控件选时窗、预选并写入，下方能量摘要和指标仍可查阅。</p>
+   <p id="ldb-preview" class="ldb-preview" role="status"></p>
+   <p class="ldb-return"><a id="ldb-return-controls" href="#ldb-controls">↑ 回到写入与试听</a></p>
+   <p id="ldb-stage-keys" class="ldb-small">舞台键盘：1 选时窗，2 选增益或交付决定；左右键移动，Page Up / Down 翻页，Enter 预选。改变草稿需单独「写入」。</p>
+   <div class="ldb-actions"><label class="ldb-mute"><input type="checkbox" id="ldb-muted">静音</label><button type="button" id="ldb-reset">清空本场草稿</button></div>
+   <p id="ldb-audio" aria-live="polite">不会自动播放。原轨、预选和已写音频使用同一固定监听衰减。</p>
+  </section>
+  <section class="ldb-card" aria-labelledby="ldb-title">
+   <p class="ldb-kicker">02 / SEPARATE METERS</p><h2 id="ldb-title">全段测量</h2>
+   <p id="ldb-brief"></p>
+   <div id="ldb-meters" class="ldb-meters">
+    <div class="ldb-meter"><strong>原轨</strong><div id="ldb-source-meter"></div></div>
+    <div class="ldb-meter"><strong>已写增益</strong><div id="ldb-draft-meter"></div></div>
+    <div class="ldb-meter"><strong>未写的预选</strong><div id="ldb-preview-meter"></div></div>
+   </div>
+   <details><summary>读所选时窗的能量摘要</summary><ul id="ldb-energy"></ul></details>
+   <p class="ldb-small">积分响度用 LUFS；这里的峰值只读数字样本（dBFS），不是重建波形真峰值。试听有固定衰减，不作为设备或听感证据。</p>
+  </section>
+  <section class="ldb-card" aria-labelledby="ldb-check-title">
+   <p class="ldb-kicker">03 / HANDOFF DECISION</p><h2 id="ldb-check-title">交付回执</h2>
+   <p>分别写两份节目的增益与决定。命中响度窗口不代表留足样本峰值余量；有时必须回到制作环节。</p>
+   <ul id="ldb-rows" aria-label="已经写入的两份交付记录"></ul>
+   <button id="ldb-check" type="button" class="ldb-primary">核对交付单</button>
+   <p id="ldb-result" role="status"></p><ul id="ldb-feedback"></ul>
+  </section>
+ </div>
+ <footer>本关只用原创合成 PCM。目标与样本上限是本次工单，不是平台规范、真峰值或标准合规认证。</footer>
+</main>
+</body>
+</html>

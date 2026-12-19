@@ -1,0 +1,49 @@
+:root{color-scheme:dark;--bg:#111c1b;--panel:#21302c;--ink:#fff0d2;--dim:#dce7d8;--line:#819b8c;--warm:#ffd18e;--cool:#a8ecd3;--offset:10rem}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:var(--offset)}
+body{margin:0;min-width:0;background:radial-gradient(ellipse at top,#3c5548,#1b2c28 43rem,var(--bg) 78rem);color:var(--ink);font:400 1rem/1.58 system-ui,"Noto Sans SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--warm);text-underline-offset:.24em}a:hover{color:#fff}
+:focus-visible{outline:3px solid #fbdb9d;outline-offset:3px}
+.ldb-skip{position:absolute;top:-7rem;left:.55rem;z-index:5;background:#20382d;padding:.6rem}.ldb-skip:focus{top:.55rem}
+.ldb-nav,main{width:min(100%,77rem);margin:auto}
+.ldb-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;padding:.61rem clamp(.62rem,2vw,1.45rem);font-size:.84rem;font-weight:675}
+main{padding:0 clamp(.55rem,2vw,1.45rem) 1.7rem}
+.ldb-hero{padding:clamp(.75rem,2.7vw,1.9rem);margin-bottom:.71rem;border:1px solid var(--line);border-radius:.86rem;background:radial-gradient(ellipse at top right,#88724f90,transparent 59%),linear-gradient(127deg,#345449,#24382f 70%)}
+.ldb-hero p:not(.ldb-kicker){max-width:60ch;color:var(--dim);margin:.43rem 0 .62rem}
+.ldb-kicker{margin:0 0 .31rem;color:var(--warm);font-size:.68rem;font-weight:736;letter-spacing:.142em;overflow-wrap:anywhere}
+h1,h2{margin:.08rem 0 .46rem;font:710 clamp(1.83rem,5vw,3.56rem)/1.17 Georgia,"Noto Serif SC",serif}h2{font-size:clamp(1.25rem,2.75vw,1.7rem)}
+.ldb-actions{display:flex;flex-wrap:wrap;gap:.34rem;align-items:center}
+button,select{min-height:44px;max-width:100%;padding:.31rem .55rem;border:1px solid #a3bbab;border-radius:.44rem;background:#3a5144;color:var(--ink);font:650 .84rem/1.2 system-ui,sans-serif}
+button{cursor:pointer}button:hover:not(:disabled),select:hover:not(:disabled){background:#4b6254;border-color:var(--warm)}
+button[aria-pressed=true],.ldb-primary{background:var(--warm);border-color:#ffe4b5;color:#334336}
+button[aria-pressed=true]:hover,.ldb-primary:hover:not(:disabled){background:#ffe6b9;color:#29392e}
+button:disabled,select:disabled{opacity:.68;cursor:default}
+.ldb-controls{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:minmax(0,1.21fr) minmax(15rem,1fr);align-items:end;gap:.29rem .52rem;padding:.46rem;margin-bottom:.7rem;border:1px solid var(--line);border-radius:.7rem;background:#314a3e;box-shadow:0 .36rem .71rem #131e18ac;scroll-margin-top:.4rem}
+.ldb-selectors,.ldb-transport{display:grid;gap:.34rem;min-width:0}
+.ldb-selectors{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ldb-selectors label{display:grid;gap:.09rem;align-content:end;min-width:0;font-size:.74rem;color:var(--dim);overflow:hidden;overflow:clip}
+.ldb-selectors select{width:100%;min-width:0;text-overflow:ellipsis}
+.ldb-selectors select:focus-visible{outline-offset:-3px}
+.ldb-transport{grid-template-columns:repeat(5,minmax(0,1fr))}.ldb-transport button{min-width:0;white-space:nowrap;padding-inline:.27rem}
+.ldb-selection{grid-column:1/-1;min-height:2.57em;height:2.57em;overflow:auto;margin:0;color:var(--warm);font-size:.85rem;line-height:1.27}
+.ldb-grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(16rem,1fr);align-items:start;gap:.64rem}
+.ldb-stage{grid-row:span 2}.ldb-card{min-width:0;padding:clamp(.47rem,1.4vw,1.07rem);border:1px solid var(--line);border-radius:.72rem;background:linear-gradient(143deg,#30463b,var(--panel) 70%);overflow-wrap:anywhere}
+.ldb-card p:not(.ldb-kicker),footer{color:var(--dim);margin:.37rem 0 .57rem}
+.ldb-card :is(button,summary,a,canvas){scroll-margin-top:.77rem}.ldb-card ul{margin:.36rem 0 .59rem;padding-inline-start:1.25em}.ldb-card li+li{margin-top:.24rem}
+#ldb-canvas{display:block;width:100%;height:clamp(518px,47vw,626px);border:1px solid var(--line);border-radius:.56rem;background:#243c32;touch-action:manipulation}
+.ldb-preview{min-height:2.6em;color:var(--cool)!important;font-size:.84rem}
+.ldb-return{display:none}.ldb-return a{display:inline-flex;align-items:center;min-height:44px;padding:.13rem .52rem;background:#3e594a;border:1px solid var(--line);border-radius:.43rem;font-weight:670}
+.ldb-small{font-size:.83rem}.ldb-mute{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;border:1px solid var(--line);padding:.15rem .47rem;border-radius:.45rem}
+.ldb-mute input{width:1.12rem;height:1.12rem;accent-color:var(--warm)}
+.ldb-meters{display:grid;gap:.35rem;margin:.42rem 0}.ldb-meter{padding:.41rem .48rem;border:1px solid #829f8d;border-radius:.43rem;background:#283e33}
+.ldb-meter strong{color:var(--warm);font-size:.78rem}.ldb-meter dl{margin:.14rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.11rem .26rem}
+.ldb-meter dt{grid-row:1;color:var(--dim);font-size:.73rem}.ldb-meter dd{grid-row:2;margin:0;font-size:1rem;font-variant-numeric:tabular-nums;font-weight:670}.ldb-meter p{font-size:.74rem;margin:.22rem 0 0!important}
+.ldb-meter[data-unsafe=true]{border-style:dashed}#ldb-result{min-height:1.23em;font-weight:670}
+footer{font-size:.81rem;padding-top:.72rem}
+@media(max-width:900px){:root{--offset:14rem}.ldb-grid,.ldb-controls{grid-template-columns:1fr}.ldb-stage{grid-row:auto}.ldb-transport{width:min(100%,30rem)}}
+@media(max-width:520px){.ldb-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}.ldb-transport{gap:.25rem}button,select{font-size:.77rem;padding-inline:.23rem}}
+@media(max-width:720px) and (max-height:650px){:root{--offset:.55rem}.ldb-controls{position:static}#ldb-canvas{height:clamp(490px,calc(100vh - 27px),534px);height:clamp(490px,calc(100svh - 27px),534px)}.ldb-return{display:block}}
+@media(max-height:480px){:root{--offset:.55rem}.ldb-controls{position:static}.ldb-return{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.ldb-controls,.ldb-card,.ldb-hero,.ldb-meter{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.ldb-kicker,.ldb-selection,.ldb-preview,.ldb-card p,.ldb-meter dt,.ldb-meter strong{color:CanvasText!important}button[aria-pressed=true]{border:2px solid Highlight}:focus-visible{outline-color:Highlight}#ldb-canvas{display:none}}
