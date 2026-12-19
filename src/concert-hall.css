@@ -224,8 +224,8 @@
 .hall-feedback:empty { display: none; }
 
 /* The actionable recommendation precedes the per-beat detail list. */
-#hall-feedback:has(#hall-poly-recovery:not([hidden])) { scroll-margin-block: 12px; }
-#hall-poly-recovery {
+#hall-feedback:has(:is(#hall-poly-recovery, #hall-conduct-recovery):not([hidden])) { scroll-margin-block: 12px; }
+:is(#hall-poly-recovery, #hall-conduct-recovery) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -237,13 +237,13 @@
   border-radius: 7px;
   background: linear-gradient(132deg, #38313b, #292935);
 }
-#hall-poly-recovery-title {
+:is(#hall-poly-recovery-title, #hall-conduct-recovery-title) {
   margin: 0;
   color: #f3d4a7;
   font-size: .77rem;
   letter-spacing: .06em;
 }
-#hall-poly-recovery-note {
+:is(#hall-poly-recovery-note, #hall-conduct-recovery-note) {
   grid-column: 1;
   min-width: 0;
   margin: 0;
@@ -252,7 +252,7 @@
   line-height: 1.38;
   overflow-wrap: anywhere;
 }
-#hall-poly-recovery-action {
+:is(#hall-poly-recovery-action, #hall-conduct-recovery-action) {
   grid-column: 2;
   grid-row: 1 / span 2;
   min-width: 44px;
@@ -265,16 +265,16 @@
   font-size: .85rem;
   white-space: normal;
 }
-#hall-poly-recovery-action:focus-visible { outline-offset: 2px; }
+:is(#hall-poly-recovery-action, #hall-conduct-recovery-action):focus-visible { outline-offset: 2px; }
 @media (max-width: 580px) {
-  #hall-poly-recovery { grid-template-columns: minmax(0, 1fr); }
-  #hall-poly-recovery-action { grid-column: 1; grid-row: auto; margin-top: 2px; }
+  :is(#hall-poly-recovery, #hall-conduct-recovery) { grid-template-columns: minmax(0, 1fr); }
+  :is(#hall-poly-recovery-action, #hall-conduct-recovery-action) { grid-column: 1; grid-row: auto; margin-top: 2px; }
 }
 @media (forced-colors: active) {
-  #hall-poly-recovery { background: Canvas; border-color: CanvasText; }
-  #hall-poly-recovery-title, #hall-poly-recovery-note { color: CanvasText; }
-  #hall-poly-recovery-action { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
-  #hall-poly-recovery-action:focus-visible { outline-color: Highlight; }
+  :is(#hall-poly-recovery, #hall-conduct-recovery) { background: Canvas; border-color: CanvasText; }
+  :is(#hall-poly-recovery-title, #hall-conduct-recovery-title), :is(#hall-poly-recovery-note, #hall-conduct-recovery-note) { color: CanvasText; }
+  :is(#hall-poly-recovery-action, #hall-conduct-recovery-action) { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+  :is(#hall-poly-recovery-action, #hall-conduct-recovery-action):focus-visible { outline-color: Highlight; }
 }
 
 

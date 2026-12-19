@@ -3,6 +3,7 @@ import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, po
 import { mountConcertHall } from './concert-hall-scene.js';
 import { auditionMixAt, freshAuditionMix, transitionAuditionMix } from './concert-hall-audition-mix.js';
 import { polyRecovery } from './concert-hall-recovery.js';
+import { conductingRecovery } from './concert-hall-conduct-recovery.js';
 import { createAudioEventClock, correctedTaps } from './timing-calibration-model.js';
 import { mountTimingCalibration } from './timing-calibration.js';
 
@@ -17,6 +18,8 @@ const el = {
   polyFocus: $('hall-poly-focus'), polyFocusLabel: $('hall-poly-focus-label'),
   recovery: $('hall-poly-recovery'), recoveryNote: $('hall-poly-recovery-note'),
   recoveryAction: $('hall-poly-recovery-action'),
+  conductRecovery: $('hall-conduct-recovery'), conductRecoveryNote: $('hall-conduct-recovery-note'),
+  conductRecoveryAction: $('hall-conduct-recovery-action'),
 };
 const auditionRadios = Array.from(el.auditionScope.querySelectorAll('input[type=radio]'));
 const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
@@ -66,6 +69,7 @@ let transferAttempts = 0;
 let polyTransferOpen = false;
 let polyAttempts = 0;
 let recovery;
+let conductNext;
 let pulseLabel = '';
 const idle = { pulse: 0, groupA: 0, groupB: 0, running: false, finish: false };
 const rehearsalGain = .52;
@@ -120,6 +124,25 @@ function prepareRecovery() {
   el.polyStart.scrollIntoView({ block: 'nearest' });
 }
 
+function showConductingRecovery(action) {
+  conductNext = action;
+  el.conductRecovery.hidden = !action;
+  el.conductRecoveryNote.textContent = action?.note ?? '';
+  el.conductRecoveryAction.textContent = action?.label ?? '';
+  if (action) el.conductRecoveryAction.dataset.action = action.id;
+  else delete el.conductRecoveryAction.dataset.action;
+}
+
+function prepareConductingRecovery() {
+  if (!conductNext || el.feedback.hidden || el.conductRecovery.hidden || active || pendingAudition ||
+      document.hidden || (mode !== 'guided' && mode !== 'transfer')) return;
+  const { mode: destination } = conductNext;
+  if (destination === 'transfer' && !transferOpen) return;
+  select(destination);
+  el.start.focus({ preventScroll: true });
+  el.start.scrollIntoView({ block: 'nearest' });
+}
+
 function resetButtons() {
   el.listen.textContent = '播放排练';
   reflectAudition();
@@ -162,6 +185,7 @@ function stop({ finished = false } = {}) {
   phase(finished ? '排练结束' : '待命');
   resetButtons();
   showRecovery();
+  showConductingRecovery();
   if (returnAuditionFocus) el.listen.focus({ preventScroll: true });
   renderStage({ ...idle, finish: finished });
 }
@@ -308,9 +332,10 @@ function flash(phaseWithinStep, on) {
   return on ? Math.max(0, 1 - (phaseWithinStep / .7)) ** 2 : 0;
 }
 
-function showFeedback(round) {
-  const { hits, extras, meanError, matched, passed } = scoreRound(round.plan.targets,
+function showFeedback(round, focusConductResult) {
+  const score = scoreRound(round.plan.targets,
     judgedTimes(round, round.taps, round.plan.barSeconds - .13, round.plan.duration));
+  const { hits, extras, meanError, matched, passed } = score;
   if (passed && round.mode === 'guided' && !transferOpen) {
     transferOpen = true;
     modeButtons.find((button) => button.dataset.mode === 'transfer').disabled = false;
@@ -327,10 +352,12 @@ function showFeedback(round) {
     item.textContent = '第 ' + (1 + Math.floor(i / 3)) + ' 小节 / 第 ' + (1 + i % 3) + ' 击：' + formatError(error);
     return item;
   }));
+  showConductingRecovery(conductingRecovery({ mode: round.mode, score, transferOpen }));
   el.feedback.hidden = false;
   status('排练结束：' + outcome + '。');
-  if (document.activeElement === el.tap || document.activeElement === document.body) {
+  if (focusConductResult && !document.hidden) {
     el.resultsTitle.focus({ preventScroll: true });
+    el.resultsTitle.scrollIntoView({ block: 'center' });
   }
 }
 
@@ -420,9 +447,10 @@ function animate(round) {
     // Capture ownership while the performance controls still hold focus.
     // Resetting their disabled state can otherwise move focus to the body.
     const focusResult = round.poly && el.polyControls.contains(document.activeElement);
+    const focusConductResult = round.plan && el.conductControls.contains(document.activeElement);
     stop({ finished: true });
     if (round.poly) showPolyFeedback(round, focusResult);
-    else if (round.plan) showFeedback(round);
+    else if (round.plan) showFeedback(round, focusConductResult);
     else status('排练片段结束。可重播比较声部，或进入双声部排练。');
     return;
   }
@@ -480,6 +508,7 @@ async function start() {
   }
   el.feedback.hidden = true;
   showRecovery();
+  showConductingRecovery();
   status('正在开启声音…');
   try {
     const audio = await audioContext();
@@ -587,6 +616,7 @@ el.listen.addEventListener('click', start);
 el.start.addEventListener('click', start);
 el.polyStart.addEventListener('click', start);
 el.recoveryAction.addEventListener('click', prepareRecovery);
+el.conductRecoveryAction.addEventListener('click', prepareConductingRecovery);
 el.auditionScope.addEventListener('change', mix);
 el.mute.addEventListener('change', () => {
   if (el.mute.checked) calibration.cancel('测量因静音停止。');
