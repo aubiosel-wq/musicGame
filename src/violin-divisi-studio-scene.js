@@ -9,7 +9,8 @@ export function projectViolinDivisi(w,h,_view={}){
  const players=centers.map((x,i)=>({...pick('player','p'+(i+1),x,i%2?second:first,56,52),desk:i<2?1:2,index:i}));
  const slots=[0,1].map(i=>pick('slot',i,cx+(i-.5)*94,h-124,87,44));
  const roles=['low','high','both'].map((s,i)=>pick('assignment',s,cx+(i-1)*71,h-54,65,44));
- return {w,h,cx,first,second,players,slots,roles,targets:[...players,...slots,...roles]};
+ const portal=w>=260?pick('portal','unison',w*.455,56,46,44):pick('portal','unison',cx,second+56,44,44);
+ return {w,h,cx,first,second,players,slots,roles,portal,targets:[...players,...slots,...roles,portal]};
 }
 export function hitViolinDivisi(p,x,y){
  return p.targets.find(t=>t.left<=x&&x<=t.right&&t.top<=y&&y<=t.bottom)??null;
@@ -32,7 +33,7 @@ function button(c,t,copy,active,focus){
  label(c,copy,t.x,t.y,active?'#342d36':'#f1e8d3',11,t.w-5);
 }
 export function drawViolinDivisi(c,p,study,draft,view){
- const {w,h,cx,players,slots,roles}=p,active=study.slots[view.slot],
+ const {w,h,cx,players,slots,roles,portal}=p,active=study.slots[view.slot],
   take=draft.takes.find(t=>t.id===view.take),layer=take.slots[view.slot];
  const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#47616a');bg.addColorStop(.42,'#304c56');bg.addColorStop(1,'#252b3d');
  c.fillStyle=bg;c.fillRect(0,0,w,h);
@@ -52,6 +53,15 @@ export function drawViolinDivisi(c,p,study,draft,view){
   label(c,'第 '+n+' 桌',x,top-13,'#e3dabe',11,100);
  }
  const deckY=p.second+64,base=Math.min(h-162,deckY+39),focused=t=>view.focus?.kind===t.kind&&view.focus.value===t.value;
+ const door=view.passageStatus??'locked',pLeft=portal.left+2,pRight=portal.right-2,pTop=portal.top+3,pBottom=portal.bottom-2;
+ const open=door==='staged'||door==='unavailable',ready=door!=='locked',rim=focused(portal)?'#fff5bc':ready?'#f2cc95':'#b5beb7';
+ // Architectural doorway is an optional preview station, not a navigation surface.
+ path(c,[[portal.x-12,pBottom-2],[portal.x+10,pBottom-2],[portal.x+23,pBottom+17],[portal.x-19,pBottom+17]],'#d5c0872a',ready?'#d1ba7b88':'#9ba59958',1,[3,3]);
+ path(c,[[pLeft,pTop+6],[pRight-5,pTop],[pRight,pBottom],[pLeft,pBottom]],open?'#8f774f':'#263e47',rim,focused(portal)?2:1);
+ path(c,[[pLeft+6,pTop+17],[pRight-9,pTop+14],[pRight-6,pBottom-2],[pLeft+6,pBottom-2]],open?'#e1c491':'#435e60',rim);
+ if(open)path(c,[[pLeft+7,pTop+18],[portal.x,pTop+22],[portal.x,pBottom-5],[pLeft+7,pBottom-2]],'#614b43',rim);
+ oval(c,pRight-12,pTop+24,2.6,2.6,ready?'#ffd596':'#a9b6af');
+ label(c,'归齐门',portal.x,pTop+10,ready?'#fff0c2':'#e1e5dd',9,portal.w-7);
  for(const p of players){
   const assignment=layer.players[p.index],selected=view.player===p.value,ink=tones[p.index],x=p.x,y=p.y;
   const dark=layer.method==='blocked';

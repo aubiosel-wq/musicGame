@@ -1,6 +1,7 @@
 import {getStudy,emptyDraft,update,grade,auditionPlan,localStringOptions} from './violin-divisi-studio-model.js';
 import {createViolinDivisiAudio} from './violin-divisi-studio-audio.js';
 import {projectViolinDivisi,hitViolinDivisi,drawViolinDivisi} from './violin-divisi-studio-scene.js';
+import {CHAIR_HANDOFF_KEY,createSourceCheck,sourceHandoffRoles,createHandoffTicket,handoffHash} from './violin-chair-handoff-model.js';
 
 const $=id=>document.getElementById('vdi-'+id),canvas=$('canvas'),audio=createViolinDivisiAudio();
 const forced=matchMedia('(forced-colors: active)');
@@ -16,6 +17,7 @@ let ctx;try{ctx=canvas.getContext('2d',{alpha:false});}catch{}
 let id='guide',study=getStudy(id),draft=draftByStudy[id],take='a',slot=0,player='p1',pendingAssignment=null,pendingMethod=null;
 let focus=null,fit=null,pointer=null,playing=null,version=0,unlocked=false,playProofText='';
 const table={a:[],b:[]};
+let sourceCheck=null,passageOpen=false,passageIssue='',passageSending=false,shownRoles='',portalTap=null;
 const put=(n,k,v)=>{const s=String(v??'');if(n.dataset[k]!==s)n.dataset[k]=s;};
 const say=(n,v)=>{if(n.textContent!==v)n.textContent=v;};
 const current=()=>draft.takes[take==='a'?0:1].slots[slot];
@@ -27,7 +29,7 @@ function draw(){
  const dpr=Math.min(2,Math.max(1,devicePixelRatio||1)),bw=Math.round(w*dpr),bh=Math.round(h*dpr);
  if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
  ctx.setTransform(bw/w,0,0,bh/h,0,0);
- const view={take,slot,player,pendingAssignment,focus};
+ const view={take,slot,player,pendingAssignment,focus,passageStatus:$('passage').dataset.state};
  fit=projectViolinDivisi(w,h,view);drawViolinDivisi(ctx,fit,study,draft,view);
 }
 function useCanvas(){
@@ -35,6 +37,7 @@ function useCanvas(){
  if(visible)draw();
 }
 function clearGrade(){
+ sourceCheck=null;passageOpen=false;passageIssue='';
  const n=$('result');for(const k of ['pass','a','b'])delete n.dataset[k];n.textContent='';$('feedback').replaceChildren();
 }
 function showScore(){
@@ -102,7 +105,7 @@ function refresh(){
  }
  const proof=$('play-proof');
  if(!playProofText)for(const k of ['mode','scope','carrierCount','omitted'])delete proof.dataset[k];
- say(proof,playProofText);draw();
+ say(proof,playProofText);reflectPassage();draw();
 }
 function readInputs(){
  take='a';slot=0;player='p1';pendingAssignment=null;pendingMethod=null;focus=null;playProofText='';
@@ -139,6 +142,7 @@ function nextCase(next){
  readInputs();clearGrade();refresh();say($('audio'),'换谱后未播放，两份草稿分别保留。');
 }
 function choose(h){
+ if(h.kind==='portal'){openPassage();return;}
  if(h.kind==='player')choosePlayer(h.value);
  else if(h.kind==='slot')chooseSlot(h.value);
  else chooseAssignment(h.value);
@@ -183,9 +187,12 @@ function play(mode,scope){
  }).then(ok=>{if(ok&&token===version&&playing)say($('audio'),'正在播放：'+caption+'。');})
  .catch(()=>{if(token===version){playing=null;refresh();say($('audio'),'声音不可用，仍可用固定谱面和分配表核对。');}});
 }
-function check(){
+function check(e){
  const g=grade(id,draft),n=$('result');put(n,'pass',g.pass);put(n,'a',g.takes[0].pass);put(n,'b',g.takes[1].pass);
- if(g.pass&&id==='guide')unlocked=true;
+ if(g.pass&&id==='guide'){
+  unlocked=true;
+  if(e?.isTrusted)sourceCheck=createSourceCheck(id,draft);
+ }else{sourceCheck=null;passageOpen=false;passageIssue='';}
  say(n,g.pass?'A 与 B 的写法、发声位和谱面都通过本题。':g.complete?'检查到未满足的分配或手位条件。':'还有谱槽的方式或四名演奏员分工未写完。');
  const lines=g.takes.flatMap(t=>t.slots.flatMap(s=>{
   const base=takeLabel[t.id]+' 槽 '+(s.index+1)+'：';
@@ -198,6 +205,70 @@ function check(){
  }));
  $('feedback').replaceChildren(...lines.map(line=>{const li=document.createElement('li');li.textContent=line;return li;}));refresh();
 }
+function reflectPassage(){
+ const roles=sourceCheck?sourceHandoffRoles(id,draft,sourceCheck):null;
+ if(!roles)passageOpen=false;
+ const staged=Boolean(roles&&passageOpen),section=$('passage'),list=$('passage-roles');
+ put(section,'state',passageSending?'sending':passageIssue?'unavailable':staged?'staged':roles?'ready':'locked');
+ $('passage-preview').setAttribute('aria-expanded',String(staged));list.hidden=!staged;
+ $('passage-send').hidden=!staged;$('passage-send').disabled=passageSending;$('passage-cancel').hidden=!staged;
+ const key=staged?roles.join(' '):'';
+ if(key!==shownRoles){
+  shownRoles=key;list.replaceChildren(...(staged?roles:[]).map((role,i)=>{
+   const p=study.players[i],n=document.createElement('li');put(n,'player',p.id);put(n,'role',role);
+   say(n,p.label+'：'+(role==='low'?'下声部':'上声部'));return n;
+  }));
+ }
+ const msg=passageIssue||(passageSending?'正在通过本标签页交接，请稍候。':
+  staged?'这是已写入的 B 第一谱槽分工。按下方按钮才离开；下一室还须明确选择应用。':
+  roles?'当前导练已核对通过。可查看四把椅子的交接预览。':
+  '请先核对并通过当前导练；不带草稿的普通入口随时可用。');
+ say($('passage-status'),msg);
+}
+function focusPassage(){
+ const status=$('passage-status');status.focus({preventScroll:true});status.scrollIntoView({block:'nearest'});
+}
+function openPassage(){
+ passageIssue='';passageOpen=Boolean(sourceHandoffRoles(id,draft,sourceCheck));
+ reflectPassage();draw();focusPassage();
+}
+function sendPassage(event){
+ if(!event.isTrusted||passageSending||!passageOpen||!sourceCheck)return;
+ if(!sourceHandoffRoles(id,draft,sourceCheck)){passageOpen=false;refresh();focusPassage();return;}
+ let raw,stored=false;
+ try{
+  const bytes=globalThis.crypto.getRandomValues(new Uint8Array(16));
+  const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join(''),hash=handoffHash(token);
+  raw=createHandoffTicket(id,draft,sourceCheck,token,Date.now());
+  if(!raw||!hash)throw new Error('Invalid chair handoff');
+  const storage=window.sessionStorage;
+  storage.setItem(CHAIR_HANDOFF_KEY,raw);stored=true;
+  if(storage.getItem(CHAIR_HANDOFF_KEY)!==raw)throw new Error('Chair handoff write was not observed');
+  passageIssue='';passageSending=true;
+  stop('试听已停止；带座位分工去归齐排练台。');
+  window.location.assign(new URL('./violin-unison-handoff.html'+hash,window.location.href).href);
+ }catch{
+  if(stored)try{
+   // Do not remove a different record if the current document lost ownership.
+   if(sessionStorage.getItem(CHAIR_HANDOFF_KEY)===raw)sessionStorage.removeItem(CHAIR_HANDOFF_KEY);
+  }catch{}
+  passageSending=false;passageIssue='无法在本标签页交接。原草稿仍在；可重试，或使用不带草稿的普通入口。';refresh();focusPassage();
+ }
+}
+$('passage-preview').addEventListener('click',e=>{if(e.isTrusted)openPassage();});
+$('passage-send').addEventListener('click',sendPassage);
+$('passage-direct').addEventListener('click',e=>{
+ if(e.isTrusted&&!e.defaultPrevented&&e.button===0&&!(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey))
+  stop('试听已停止；不带草稿去归齐排练台。');
+});
+$('passage-cancel').addEventListener('click',()=>{
+ passageOpen=false;passageIssue='';reflectPassage();draw();$('passage-preview').focus({preventScroll:true});
+});
+// BFCache may restore the room, but never an already-confirmed outbound preview.
+window.addEventListener('pageshow',()=>{
+ if(!passageSending)return;
+ passageSending=false;passageOpen=false;passageIssue='';reflectPassage();draw();
+});
 function returnControls(){
  ($('commit-player').disabled?$('player'):$('commit-player')).focus({preventScroll:true});$('controls').scrollIntoView({block:'nearest'});
 }
@@ -220,13 +291,26 @@ function under(e){
  const r=canvas.getBoundingClientRect();return hitViolinDivisi(fit,e.clientX-r.left-canvas.clientLeft,e.clientY-r.top-canvas.clientTop);
 }
 canvas.addEventListener('pointerdown',e=>{
+ portalTap=null;
  const t=e.isPrimary&&e.button===0?under(e):null;
  pointer=t?{id:e.pointerId,t,x:e.clientX,y:e.clientY}:null;
 });
 canvas.addEventListener('pointerup',e=>{
  const a=pointer,t=under(e);pointer=null;
- if(a&&a.id===e.pointerId&&t?.kind===a.t.kind&&t.value===a.t.value&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<13)choose(t);
+ if(!a||a.id!==e.pointerId||t?.kind!==a.t.kind||t.value!==a.t.value||Math.hypot(e.clientX-a.x,e.clientY-a.y)>=13)return;
+ if(t.kind!=='portal'){choose(t);return;}
+ // Wait for the real compatibility click to target the canvas before scrolling.
+ // Changing page position on touch pointerup can retarget the following click to
+ // unrelated controls (including Play) at the old viewport coordinates.
+ if(e.isTrusted)portalTap={x:e.clientX,y:e.clientY,at:performance.now()};
 });
+canvas.addEventListener('click',e=>{
+ const tap=portalTap;portalTap=null;
+ if(!tap||!e.isTrusted||e.detail<1||performance.now()-tap.at>900||
+    Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=13||under(e)?.kind!=='portal')return;
+ e.preventDefault();openPassage();
+});
+canvas.addEventListener('pointercancel',()=>{portalTap=null;});
 for(const ev of ['pointercancel','pointerleave','blur'])canvas.addEventListener(ev,()=>{pointer=null;});
 canvas.addEventListener('keydown',e=>{
  if(!fit)return;
@@ -236,8 +320,12 @@ canvas.addEventListener('keydown',e=>{
   focus=opts[i<0?(offset>0?0:opts.length-1):(i+offset+opts.length)%opts.length];draw();
  }else if(e.key==='PageUp'||e.key==='PageDown'){
   e.preventDefault();chooseSlot(e.key==='PageUp'?0:1);
+ }else if(e.key==='Home'&&e.isTrusted){
+  e.preventDefault();focus=fit.portal;draw();
  }else if(e.key==='Enter'){
-  e.preventDefault();if(focus)choose(focus);returnControls();
+  e.preventDefault();
+  if(focus?.kind==='portal'){if(e.isTrusted)choose(focus);return;}
+  if(focus)choose(focus);returnControls();
  }
 });
 window.addEventListener('resize',draw,{passive:true});if(globalThis.ResizeObserver)new ResizeObserver(draw).observe(canvas);

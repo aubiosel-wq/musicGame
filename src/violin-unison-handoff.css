@@ -32,3 +32,9 @@ footer{padding-top:.9rem;color:#dfd9ce;font-size:.83rem}
 
 .vuh-cue-edit{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.95fr) auto;gap:.37rem;align-items:end;margin-top:.2rem}.vuh-cue-edit button{height:max-content}.vuh-cue-edit select{font-size:.84rem}.vuh-cue-edit label{min-width:0}
 @media(max-width:393px){.vuh-cue-edit{grid-template-columns:repeat(2,minmax(0,1fr))}.vuh-cue-edit button{justify-self:start}.vuh-inputs select{padding-inline:.18rem}}
+
+.vuh-handoff{margin:0 0 .8rem;padding:.65rem .75rem;border:1px solid #829598;border-radius:12px;background:#30464e}
+.vuh-handoff ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .7rem;margin:.35rem 0 .55rem;padding-inline-start:1.14rem}
+.vuh-handoff li{overflow-wrap:anywhere}.vuh-handoff button{min-width:44px}.vuh-handoff #vuh-handoff-conflict{color:#ffe0aa}
+.vuh-handoff #vuh-handoff-status:focus{outline:2px solid #ffdfaa;outline-offset:2px}
+@media(forced-colors:active){.vuh-handoff{border-color:CanvasText}}

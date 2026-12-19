@@ -1,4 +1,5 @@
 import {getStudy,emptyDraft,update,grade,auditionPlan,cuePlan} from './violin-unison-handoff-model.js';
+import {CHAIR_HANDOFF_KEY,parseHandoffToken,readHandoffTicket,canApplyHandoffRoles,applyHandoffRoles} from './violin-chair-handoff-model.js';
 import {createViolinUnisonHandoffAudio} from './violin-unison-handoff-audio.js';
 import {drawViolinUnisonHandoff,hitViolinUnisonHandoff} from './violin-unison-handoff-scene.js';
 
@@ -20,6 +21,79 @@ const label=(list,k)=>list.find(a=>a.id===k)?.label??'未写';
 const chair=(d,p)=>({split:d.split[p.index],mode:d.entries[p.index].mode,tick:d.entries[p.index].tick});
 const cueDescription=t=>t===null?'未写准备提示':time(t)+' 准备（不发声）';
 const bHeard=()=>state().heardB===state().revisionB;
+let handoff=null,handoffState='',handoffTimer=0,handoffMessage='';
+const handoffTip='上一站的高／低声部分工只可带入尚未写入的导练 A。不会移动音符、写入 B 或代替核对。';
+function closeHandoff(state='',message=''){
+ if(handoffTimer)clearTimeout(handoffTimer);
+ handoffTimer=0;handoff=null;handoffState=state;handoffMessage=message;
+ $('handoff-roles').replaceChildren();
+}
+function pendingInGuideA(){
+ if(id!=='guide'||take!=='a')return false;
+ const a=cases.guide.a;
+ return queuedCue!==a.cueTick||JSON.stringify(pending)!==JSON.stringify(chair(a,person()));
+}
+function renderHandoff(){
+ const box=$('handoff'),status=$('handoff-status'),guideA=cases.guide.a;
+ if(handoff&&!readHandoffTicket(handoff.raw,handoff.token,Date.now()))
+  closeHandoff('unavailable','准备单已过期，没有写入。仍可直接练习。');
+ if(handoff&&!canApplyHandoffRoles('guide','a',guideA))
+  closeHandoff('blocked','导练 A 已有写入内容，没有带入，也不会覆盖原草稿。');
+ const offered=!!handoff&&id==='guide'&&!pendingInGuideA();
+ box.hidden=!handoffState||id!=='guide';
+ data(box,'state',handoff&&!offered?'blocked':handoffState);
+ $('handoff-roles').hidden=!offered;
+ $('handoff-conflict').hidden=!offered||!handoff?.conflict;
+ $('handoff-apply').hidden=!offered;$('handoff-apply').disabled=!offered;
+ $('handoff-dismiss').hidden=!handoff;
+ text(status,offered?handoffTip:handoff?'先处理导练 A 未写入的预选；不会替换你正在编辑的内容。':handoffMessage);
+}
+function receiveHandoff(){
+ const hash=location.hash;
+ if(!/^#chair-handoff(?:=|$)/.test(hash))return;
+ const onFailure='没有可带入的分工。这份准备单可能已失效或无法读取，仍可直接练习。';
+ const token=parseHandoffToken(hash);
+ let raw=null,record=null,roles=null,consumed=false;
+ if(token)try{
+  const store=sessionStorage;
+  raw=store.getItem(CHAIR_HANDOFF_KEY);
+  try{if(typeof raw==='string'&&raw.length<=2048)record=JSON.parse(raw);}catch{}
+  if(record?.token===token){
+   roles=readHandoffTicket(raw,token,Date.now());
+   store.removeItem(CHAIR_HANDOFF_KEY);
+   consumed=store.getItem(CHAIR_HANDOFF_KEY)===null;
+  }
+ }catch{}
+ try{history.replaceState(history.state,'',location.pathname+location.search);}
+ catch{closeHandoff('unavailable',onFailure);return;}
+ if(!consumed||!roles){closeHandoff('unavailable',onFailure);return;}
+ if(!canApplyHandoffRoles('guide','a',cases.guide.a)){
+  closeHandoff('blocked','导练 A 已有写入内容，没有带入，也不会覆盖原草稿。');return;
+ }
+ const g=getStudy('guide'),carrier=g.players.find(p=>p.id===g.carryPlayer);
+ handoff={raw,token,conflict:roles[carrier.index]!==g.carryRole};handoffState='ready';
+ $('handoff-roles').replaceChildren(...g.players.map((p,i)=>{
+  const li=document.createElement('li');
+  data(li,'player',p.id);data(li,'split',roles[i]);
+  text(li,p.label+' · '+(roles[i]==='low'?'低声部':'高声部'));return li;
+ }));
+ handoffTimer=setTimeout(()=>{
+  if(!handoff)return;
+  closeHandoff('unavailable','准备单已过期，没有写入。仍可直接练习。');renderHandoff();
+ },Math.max(0,record.expiresAt-Date.now()+1));
+}
+function writeHandoff(e){
+ if(!e.isTrusted||!handoff||id!=='guide'||pendingInGuideA())return;
+ const roles=readHandoffTicket(handoff.raw,handoff.token,Date.now());
+ if(!roles){closeHandoff('unavailable','准备单已过期，没有写入。仍可直接练习。');renderHandoff();return;}
+ const next=applyHandoffRoles('guide','a',cases.guide.a,roles);
+ if(!next){closeHandoff('blocked','导练 A 已有写入内容，没有带入，也不会覆盖原草稿。');renderHandoff();return;}
+ cases.guide.a=next;
+ if(take==='a')pending={...pending,split:chair(next,person()).split};
+ closeHandoff('applied','已将四个座位的高／低声部分工写入导练 A；固定总谱、起音、准备提示、B 和已有核对均不变。');
+ reflect();$('handoff-status').focus({preventScroll:true});
+}
+
 function describe(r){
  return label(study.splitRoles,r.split)+' / '+label(study.entryModes,r.mode)+(r.mode==='fresh'&&r.tick!==null?' '+time(r.tick):'');
 }
@@ -133,7 +207,7 @@ function reflect(){
  const n=$('play-proof');data(n,'bComplete',bHeard());
  for(const k of ['mode','scope','eventCount','tieCount','completed'])data(n,k,proof?.[k]);
  text(n,proof?.text??(bHeard()?'已完成当前 B 草稿的完整试听。':'核对前请完整试听当前 B 草稿。'));
- visual=auditionPlan(id,'draft',draft());doDraw();
+ renderHandoff();visual=auditionPlan(id,'draft',draft());doDraw();
 }
 function stop(message){
  version++;audio.stop();playback=null;stopFrames();
@@ -152,6 +226,7 @@ function selectTake(next){
 }
 function selectCase(next){
  if(next===id||next==='transfer'&&!unlocked)return;
+ if(handoff)closeHandoff();
  stop('已换谱。重新选择试听才会播放。');
  id=next;study=getStudy(id);player='p1';take='b';rail='entry';proof=null;
  caseInputs();clearResult();reflect();
@@ -240,6 +315,8 @@ function check(){
  ];
  $('feedback').replaceChildren(...notes.map(([ok,n])=>{const li=document.createElement('li');text(li,(ok?'已对齐：':'复查：')+n+'。');return li;}));reflect();
 }
+$('handoff-apply').addEventListener('click',writeHandoff);
+$('handoff-dismiss').addEventListener('click',()=>{if(!handoff)return;closeHandoff('dismissed','没有带入分工，原草稿不变。');renderHandoff();$('handoff-status').focus({preventScroll:true});});
 $('take').addEventListener('change',e=>selectTake(e.target.value));
 $('player').addEventListener('change',e=>selectPlayer(e.target.value));
 $('split').addEventListener('change',e=>{pending.split=e.target.value||null;reflect();});
@@ -256,6 +333,7 @@ $('stop').addEventListener('click',()=>stop('已停止；未听完的试听不�
 $('mute').addEventListener('change',()=>stop($('mute').checked?'已静音。':'已退出静音；没有自动恢复播放。'));
 $('check').addEventListener('click',check);
 $('reset').addEventListener('click',()=>{
+ if(handoffState)closeHandoff();
  stop('已清空本题的 A 与 B 草稿。');const s=state();s.a=emptyDraft(id);s.b=emptyDraft(id);s.revisionB++;s.heardB=null;proof=null;loadSelection();clearResult();reflect();
 });
 $('return-controls').addEventListener('click',e=>{e.preventDefault();selectAnchor();});
@@ -286,6 +364,6 @@ canvas.addEventListener('keydown',e=>{
 forced.addEventListener('change',enableCanvas);
 reduced.addEventListener('change',()=>{stopFrames();doDraw();if(!reduced.matches&&playback?.run&&!canvas.hidden)pulse(playback);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;stop('页面已隐藏，试听停止。');}});
-window.addEventListener('pagehide',()=>{pointer=null;stop('已离开，试听停止。');});
+window.addEventListener('pagehide',()=>{pointer=null;if(handoff)closeHandoff();stop('已离开，试听停止。');});
 if(typeof ResizeObserver==='function')new ResizeObserver(doDraw).observe(canvas);else window.addEventListener('resize',doDraw);
-caseInputs();reflect();enableCanvas();
+caseInputs();receiveHandoff();reflect();enableCanvas();

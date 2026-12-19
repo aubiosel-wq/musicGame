@@ -48,3 +48,13 @@ h1,h2,p{margin:0 0 .48rem}h1{font-family:Georgia,"Songti SC",serif;font-size:cla
 .vdi-rows li{min-height:1.8rem;padding:.15rem .11rem;border-bottom:1px solid #536a74}
 #vdi-play-proof,#vdi-written-method{min-height:2.35em;font-size:.82rem}
 @media(max-width:396px){.vdi-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.vdi-passage{margin-top:.85rem;padding:.6rem;border:1px solid #9fa9a1;border-radius:9px;background:linear-gradient(127deg,#354b4d,#303a4e)}
+.vdi-passage h3{font-size:1.04rem;margin:0 0 .38rem}.vdi-passage > p:not(.vdi-kicker){color:#e1ddd4;font-size:.84rem}
+.vdi-passage .vdi-actions a{min-height:44px;display:inline-flex;align-items:center;padding-inline:.22rem;overflow-wrap:anywhere;font-size:.84rem}
+.vdi-passage button{min-width:44px}.vdi-passage ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.31rem;list-style:none;padding:0;margin:.39rem 0 .52rem}
+.vdi-passage li{font-size:.81rem;padding:.33rem;border:1px solid #879f9c;border-radius:5px;background:#2c3e4b}
+.vdi-passage li[data-role=high]{border-inline-start:3px solid #e8bd87}.vdi-passage li[data-role=low]{border-inline-start:3px solid #8fc7c7}
+#vdi-passage-status{margin:.45rem 0 .15rem;min-height:1.45em;scroll-margin-block:.6rem}
+#vdi-passage-status:focus-visible{outline-offset:1px}
+@media(forced-colors:active){.vdi-passage,.vdi-passage li{border-color:CanvasText}}

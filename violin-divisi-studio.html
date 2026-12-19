@@ -21,14 +21,29 @@
  <div class="vdi-grid">
  <section class="vdi-card vdi-stage-card" id="vdi-stage" aria-labelledby="vdi-stage-title">
   <p class="vdi-kicker">01 / VIOLIN SEATS AND THE TWO LINES</p><h2 id="vdi-stage-title">两桌、四个实际发声位</h2>
-  <p id="vdi-stage-key">点座位预选演奏员，点下方谱槽或分工牌；按写入才改变草稿。座位位置只是合成试听的分布，不是真实舞台声学。</p>
+  <p id="vdi-stage-key">点座位预选演奏员，点下方谱槽或分工牌；按写入才改变草稿。座位位置只是合成试听的分布，不是真实舞台声学。门牌只打开交接预览，不会直接离开。</p>
   <canvas id="vdi-canvas" tabindex="0" aria-label="立体两桌小提琴、谱槽和声部分配" aria-describedby="vdi-stage-key vdi-stage-keys"></canvas>
   <p id="vdi-fallback" hidden>不使用画布仍可在上方选演奏员与谱槽、写分工，并在下方试听与核对。</p>
-  <p id="vdi-stage-keys" class="vdi-small">舞台键盘：上下换座位，左右换分工，Page Up / Down 换谱槽，Enter 回到写入。</p>
+  <p id="vdi-stage-keys" class="vdi-small">舞台键盘：上下换座位，左右换分工，Page Up / Down 换谱槽；Home 选门牌，Enter 确认所选。未选门牌时可回到写入。</p>
   <p id="vdi-preview" role="status"></p><p class="vdi-return"><a id="vdi-return-controls" href="#vdi-controls">↑ 回到写入与试听</a></p>
   <div class="vdi-actions"><button type="button" id="vdi-play-player">只听所选演奏员</button><button type="button" id="vdi-play-desk">只听所在谱桌</button>
   <label class="vdi-mute"><input id="vdi-mute" type="checkbox">静音</label><button type="button" id="vdi-reset">清空本题</button></div>
   <p id="vdi-audio" role="status" data-active="false" data-mode="" data-scope="">主动操作前不播放。使用合成弦乐音色。</p><p id="vdi-play-proof"></p>
+  <section class="vdi-passage" id="vdi-passage" data-state="locked" aria-labelledby="vdi-passage-title">
+   <p class="vdi-kicker">WING DOOR / REHEARSAL HANDOFF</p>
+   <h3 id="vdi-passage-title">走廊：弦乐归齐排练台</h3>
+   <p>可把本室导练的 B 第一谱槽，只带四把椅子的高、低声部分工。谱面、时点、试听记录和评分不随行。</p>
+   <div class="vdi-actions">
+    <button type="button" id="vdi-passage-preview" aria-controls="vdi-passage-roles" aria-expanded="false">查看交接门牌</button>
+    <a id="vdi-passage-direct" href="./violin-unison-handoff.html">不带草稿，直接去归齐排练台</a>
+   </div>
+   <p id="vdi-passage-status" role="status" tabindex="-1">核对并通过当前导练后，可预览 B 第一谱槽的座位分工。</p>
+   <ul id="vdi-passage-roles" aria-label="交接前预览的四把椅子分工" hidden></ul>
+   <div class="vdi-actions">
+    <button type="button" class="vdi-primary" id="vdi-passage-send" hidden>带 B 第一谱槽席位去归齐排练台</button>
+    <button type="button" id="vdi-passage-cancel" hidden>取消交接预览</button>
+   </div>
+  </section>
  </section>
  <section class="vdi-card" aria-labelledby="vdi-score-title">
   <p class="vdi-kicker">02 / THE SCORE IS NOT THE HEADCOUNT</p><h2 id="vdi-score-title">固定双音谱面与各人分工</h2>

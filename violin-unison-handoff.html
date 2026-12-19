@@ -11,6 +11,13 @@
 <p>分奏收拢到一个音，不等于四张椅子都在接缝重新起音。沿两桌的弓路对照固定谱面，安排跨接缝持续同一个音的座位，以及在接缝实际起音的另外三个座位。</p>
 <div class="vuh-actions" role="group" aria-label="选择谱面"><button type="button" id="vuh-guide" aria-pressed="true">导练乐段</button><button type="button" id="vuh-transfer" aria-pressed="false" disabled>独立换谱</button></div>
 </header>
+<section id="vuh-handoff" class="vuh-handoff" aria-labelledby="vuh-handoff-title" hidden>
+<h2 id="vuh-handoff-title">带入上一站的座位分工</h2>
+<p id="vuh-handoff-status" role="status" tabindex="-1"></p>
+<ul id="vuh-handoff-roles" aria-label="来自弦乐分奏排练台的四个座位"></ul>
+<p id="vuh-handoff-conflict" hidden>这份分工与本题固定持续席位的声部条件不一致。带入只保留原分工，不会替你改写或判定正确。</p>
+<div class="vuh-actions"><button id="vuh-handoff-apply" type="button" class="vuh-primary">写入导练 A 分工</button><button id="vuh-handoff-dismiss" type="button">不带入</button></div>
+</section>
 <section id="vuh-controls" class="vuh-dock" tabindex="-1" aria-label="安排两桌与归齐动作">
 <div class="vuh-inputs"><label>对照版本<select id="vuh-take"></select></label><label>演奏员<select id="vuh-player"></select></label><label>分奏线<select id="vuh-split"></select></label><label>归齐动作<select id="vuh-action"></select></label><label>归齐时点<select id="vuh-tick"></select></label></div>
 <div class="vuh-actions"><button id="vuh-commit" class="vuh-primary" type="button" disabled>写入此座位</button><button id="vuh-clear" type="button">清除此座位</button><button id="vuh-reference" type="button">听固定总谱</button><button id="vuh-play-a" type="button">听 A 全部</button><button id="vuh-play-b" type="button">听 B 全部</button><button id="vuh-stop" type="button" disabled>停止</button></div>
