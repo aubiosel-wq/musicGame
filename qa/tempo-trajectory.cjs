@@ -20,7 +20,14 @@ const {pathToFileURL}=require('node:url');
     const errors=[];p.on('pageerror',error=>errors.push(error.message));
     await p.addInitScript(()=>{
       window.tempoOscillators=[];
-      window.tempoOutputSample=null;
+      window.tempoInjectedSample=null;
+      window.tempoFrozenVisualSeconds=null;
+      window.tempoNativeEntry=null;
+      document.addEventListener('pointerdown',event=>{
+        if(event.target.closest?.('#tempo-entrance'))window.tempoNativeEntry={
+          trusted:event.isTrusted,pointerType:event.pointerType,primary:event.isPrimary,
+        };
+      },true);
       const original=OscillatorNode.prototype.start;
       OscillatorNode.prototype.start=function(when,...args){
         window.tempoContext=this.context;
@@ -29,7 +36,13 @@ const {pathToFileURL}=require('node:url');
       };
       const stamp=AudioContext.prototype.getOutputTimestamp;
       AudioContext.prototype.getOutputTimestamp=function(){
-        if(window.tempoOutputSample!==null)return {contextTime:window.tempoOutputSample,performanceTime:performance.now()};
+        if(window.tempoInjectedSample){
+          window.tempoInjectedSample.reads++;
+          return window.tempoInjectedSample.pair;
+        }
+        // A separate non-graded visual freeze; never active on an injected entry.
+        if(window.tempoFrozenVisualSeconds!==null)
+          return {contextTime:window.tempoFrozenVisualSeconds,performanceTime:performance.now()};
         return stamp.call(this);
       };
     });
@@ -51,31 +64,68 @@ const {pathToFileURL}=require('node:url');
     };
     const cueMilliseconds=(cues,base)=>cues.map(e=>Math.round((e.when-base)*1000));
     const waitAt=(when)=>p.waitForFunction((t)=>window.tempoContext.currentTime>=t+.022,when);
+    const injected=[];
     async function inject(seconds,{hit=null,key=' ',repeat=false}={}){
-      await waitAt(seconds);
-      await p.evaluate(({seconds,hit,key,repeat})=>{
-        window.tempoOutputSample=seconds;
+      const delayMs=hit?61:37,sampleAdvanceMs=hit?61:-37;
+      // Even the later pointer pair is in the real context's elapsed audio time.
+      await waitAt(seconds+Math.max(0,sampleAdvanceMs)/1000);
+      const witness=await p.evaluate(async ({seconds,hit,key,repeat,delayMs,sampleAdvanceMs})=>{
         const common={bubbles:true,cancelable:true};
+        let target,event;
         if(hit){
-          const canvas=document.querySelector('#tempo-canvas'),r=canvas.getBoundingClientRect();
-          canvas.dispatchEvent(new PointerEvent('pointerdown',{...common,button:0,isPrimary:true,pointerType:'touch',
-            clientX:r.left+hit.x,clientY:r.top+hit.y}));
-        }else document.querySelector('#tempo-entrance').dispatchEvent(new KeyboardEvent('keydown',{...common,key,repeat}));
-        window.tempoOutputSample=null;
-      },{seconds,hit,key,repeat});
+          target=document.querySelector('#tempo-canvas');
+          const r=target.getBoundingClientRect();
+          event=new PointerEvent('pointerdown',{...common,button:0,isPrimary:true,pointerType:'touch',
+            clientX:r.left+hit.x,clientY:r.top+hit.y});
+        }else{
+          target=document.querySelector('#tempo-entrance');
+          event=new KeyboardEvent('keydown',{...common,key,repeat});
+        }
+        // Make dispatch observably newer than the real Event timestamp. Timer
+        // overshoot is irrelevant: these two sample coordinates describe the
+        // SAME moment on their respective clocks, not the time of the read.
+        let ageMs;
+        while((ageMs=performance.now()-event.timeStamp)<delayMs)
+          await new Promise(done=>setTimeout(done,Math.ceil(delayMs-ageMs)));
+        if(!(ageMs<1000))throw new Error('synthetic tempo event exceeded the production timestamp window: '+ageMs+' ms');
+        if(window.tempoFrozenVisualSeconds!==null)throw new Error('cannot grade while visual clock is frozen');
+        // Exercise forward projection from an earlier key sample, and
+        // backward projection from a later pointer sample.
+        const pair={contextTime:seconds+sampleAdvanceMs/1000,performanceTime:event.timeStamp+sampleAdvanceMs};
+        const audioReachedPair=window.tempoContext.currentTime>=pair.contextTime;
+        if(!audioReachedPair)throw new Error('real AudioContext has not reached the synthetic sample');
+        const sample={pair,reads:0};
+        window.tempoInjectedSample=sample;
+        try{target.dispatchEvent(event);}finally{window.tempoInjectedSample=null;}
+        return {kind:hit?'pointerdown':'keydown',repeat,trusted:event.isTrusted,requestedDelayMs:delayMs,
+          eventAgeMs:ageMs,sampleAdvanceMs,audioReachedPair,reads:sample.reads,
+          projectedSeconds:pair.contextTime+(event.timeStamp-pair.performanceTime)/1000};
+      },{seconds,hit,key,repeat,delayMs,sampleAdvanceMs});
+      assert.equal(witness.trusted,false);
+      assert.ok(witness.eventAgeMs>=witness.requestedDelayMs);
+      assert.equal(witness.sampleAdvanceMs,hit?61:-37);
+      assert.equal(witness.reads,repeat?0:1);
+      assert.ok(Math.abs(witness.projectedSeconds-seconds)<1e-12);
+      injected.push(witness);
     }
     const guide=await act('guided');
     await p.waitForFunction(()=>document.activeElement.id==='tempo-entrance');
     await entry.tap();
+    const nativeEntry=await p.evaluate(()=>window.tempoNativeEntry);
+    assert.deepEqual(nativeEntry,{trusted:true,pointerType:'touch',primary:true});
     assert.match(await p.locator('#tempo-count').textContent(),/已记录 1 次/);
     assert.ok(await p.evaluate(()=>window.tempoOscillators.some(tone=>tone.wave==='triangle'&&Math.abs(tone.pitch-329.62756)<.005)));
     const point=2.275,phaseTime=guide.start+guide.round.map.timeAt(point);
     await waitAt(phaseTime);
-    await p.evaluate((t)=>{window.tempoOutputSample=t;},phaseTime);
-    await p.waitForFunction((beat)=>Math.abs(Number(document.querySelector('#tempo-canvas').dataset.beat)-beat)<.002,point);
-    assert.ok(Math.abs(Number(await p.locator('#tempo-progress').getAttribute('value'))-point)<.002);
+    await p.evaluate((t)=>{window.tempoFrozenVisualSeconds=t;},phaseTime);
+    await p.waitForFunction((beat)=>{
+      const canvasBeat=Number(document.querySelector('#tempo-canvas').dataset.beat);
+      const progressBeat=document.querySelector('#tempo-progress').value;
+      // One browser task observes both properties under the existing tolerance.
+      return Math.abs(canvasBeat-beat)<.002&&Math.abs(progressBeat-beat)<.002;
+    },point);
     if(process.env.TEMPO_SCREENSHOTS)await p.screenshot({path:'/tmp/tempo-trajectory-desktop.png',fullPage:true});
-    await p.evaluate(()=>{window.tempoOutputSample=null;});
+    await p.evaluate(()=>{window.tempoFrozenVisualSeconds=null;});
     const [ga,gb]=guide.round.targetTimes;
     await inject(guide.start+ga.seconds-.180);
     await inject(guide.start+ga.seconds-.110,{repeat:true});
@@ -135,6 +185,8 @@ const {pathToFileURL}=require('node:url');
     console.log(JSON.stringify({sound:'real Web Audio scheduling; injected output-clock offsets do not measure hardware or human performance',
       guidedScheduled:guide.oscillators,transferScheduled:transfer.oscillators,guidedCueMs:guide.cues,transferCueMs:transfer.cues,
       sameAudioPhase:true,guideAcknowledged:{earlyMs:-180,lateMs:170,missed:1,duplicates:1,outside:1},transferOffsetsMs:[12,-28,35],
-      transferHidden:true,keyboard:true,touch:true,canvasFallback:true,audioUnavailableNeutral:true,widths:[1440,390,320],errors}));
+      transferHidden:true,keyboard:true,touch:true,nativeEntry,
+      syntheticOutputClock:{pairedToEvent:true,samples:injected.map(({projectedSeconds,...item})=>item)},
+      canvasFallback:true,audioUnavailableNeutral:true,widths:[1440,390,320],errors}));
   }finally{await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
