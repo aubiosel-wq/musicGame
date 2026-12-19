@@ -15,6 +15,8 @@ const voiceOf=k=>k.startsWith('bass')?'bass':'soprano';
 const audio=cadenceAudio(),forced=matchMedia('(forced-colors: active)'),states=new Map();
 let id='guide',take='a',tool='promised',part='all',state,meta,pick,stage,printKey;
 let active=false,away=false,owner,epoch=0,frame=0;
+const draftRows=new Map();
+let listedDraft,listedCase,listedTake;
 
 function turn(caseId,takeId){
   const k=caseId+':'+takeId;
@@ -42,6 +44,25 @@ function showPrint(){
     item.dataset.event=e.id;item.dataset.voice=e.role;return item;
   }):[]));
 }
+function showDraftRows(d){
+  if(d===listedDraft&&meta.id===listedCase&&take===listedTake)return;
+  const list=q('rows');
+  if(!list)return;
+  if(!draftRows.size)list.replaceChildren(...tools.map(k=>{
+    const item=el('li');item.dataset.field=k;draftRows.set(k,item);return item;
+  }));
+  // Preselection, audio status and opening notation do not change committed
+  // rows. Keep each list item's identity even when its written value changes.
+  for(const [k,item] of draftRows){
+    const v=d[k],label=v==null?'未选':mark(k)?tlabel(v):classify(k)?choiceLabels[v]:
+      evidenceOptions(meta.id,take,voiceOf(k)).find(x=>x.id===v)?.label??'未选';
+    const text=gateNames[k]+'：'+label;
+    if(item.textContent!==text)item.textContent=text;
+    if(v==null){if(item.hasAttribute('data-value'))item.removeAttribute('data-value');}
+    else if(item.dataset.value!==String(v))item.dataset.value=String(v);
+  }
+  listedDraft=d;listedCase=meta.id;listedTake=take;
+}
 function reflect(){
   const d=state.draft,open=evidence(),setting=classify(tool),pin=mark(tool);
   for(const k of ['guide','transfer'])q(k).setAttribute('aria-pressed',String(id===k));
@@ -65,11 +86,7 @@ function reflect(){
   const value=pin?pick.tick:setting?pick.choice:pick.event;
   const label=pin?tlabel(value):setting?(choiceLabels[value]??'未选择'):eventLabel(value);
   write('selection',gateNames[tool]+' · '+label+' · '+(d[tool]===value?'与当前标记一致':'尚未写入'));
-  if(q('rows'))q('rows').replaceChildren(...tools.map(k=>{
-    const v=d[k];const item=el('li',gateNames[k]+'：'+(v==null?'未选':mark(k)?tlabel(v):classify(k)?choiceLabels[v]:
-      evidenceOptions(id,take,voiceOf(k)).find(x=>x.id===v)?.label??'未选'));
-    item.dataset.field=k;if(v!=null)item.dataset.value=String(v);return item;
-  }));
+  showDraftRows(d);
   showPrint();
   if(!away&&!q('canvas').hidden)stage?.render({meta,draft:d,tool,selection:pick,options:pin||setting?undefined:options,raw:state.open?state.raw:null});
 }

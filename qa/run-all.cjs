@@ -19,7 +19,7 @@ const { pathToFileURL } = require('node:url');
   const selected = FIELD_STUDIES.filter(({ id }) => !filters.length || filters.includes(id));
   const filesFor = ({ id }) => {
     if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs'];
-    if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop.cjs'];
+    if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);

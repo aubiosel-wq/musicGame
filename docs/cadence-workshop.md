@@ -36,3 +36,5 @@ node qa/cadence-workshop-pcm.cjs
 另用 `node qa/cadence-workshop-frame-readiness.cjs` 回归首次绘制：故意延后观察回调，先确认原有的 300×150 空白位图不算有效，再在 1× / 2× 实际画布上比较 A/B 的完整像素图。主动展开原谱必须使图像改变，收起后恢复相同图像。这里比较的是同一浏览器内已经绘制的位图，并不是实体屏幕刷新测量。
 
 窄屏静态操作区回归：`node qa/cadence-workshop-preview-layout.cjs`。这项测试检查预览文字清除不移动页面、原生写入焦点和画布降级；不测真实屏幕刷帧。
+
+已写证据与预选是不同状态：浏览时不重建证据列表，写入、切换或重置只更新实际变动的文本或值。浏览器回归（`node qa/cadence-workshop-rows.cjs`）核对节点身份与更新范围，并验证不同版本和辅助谱面不会串证。这不等于实际读屏软件或帧性能验收。
