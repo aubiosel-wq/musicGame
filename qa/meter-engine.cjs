@@ -5,6 +5,111 @@ const {once}=require('node:events');
 const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
 
+const WIDTHS=[320,390,640,641,700,900,1440];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+
+// Wait on measured viewport/grid/button geometry, not a one-off rect
+// immediately after resize. This also works if frame delivery is throttled.
+async function settledLayout(page,width,height){
+  const deadline=Date.now()+6000;
+  let last=null,previous='',stable=0;
+  do{
+    last=await page.evaluate(()=>{
+      const native=document.getElementById('meter-native'),doc=document.documentElement,body=document.body;
+      const rect=node=>{
+        const b=node.getBoundingClientRect();
+        return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height};
+      };
+      const grid=node=>{
+        const s=getComputedStyle(node);
+        return {...rect(node),display:s.display,columns:s.gridTemplateColumns,rows:s.gridTemplateRows,
+          columnGap:s.columnGap,rowGap:s.rowGap,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth};
+      };
+      const button=node=>{
+        const style=getComputedStyle(node);
+        const visible=!node.closest('[hidden]')&&style.display!=='none'&&style.visibility!=='hidden'&&
+          style.visibility!=='collapse'&&node.getClientRects().length>0;
+        return {
+          id:node.id||null,play:node.dataset.play??null,tick:node.dataset.tick??null,
+          label:node.getAttribute('aria-label')||node.textContent.trim(),
+          number:node.dataset.tick===undefined?null:node.firstElementChild?.textContent.trim(),
+          visible,disabled:node.disabled,minWidth:style.minWidth,minHeight:style.minHeight,
+          boxSizing:style.boxSizing,...rect(node)
+        };
+      };
+      return {
+        viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,clientWidth:doc.clientWidth,
+          scrollWidth:doc.scrollWidth,bodyScrollWidth:body.scrollWidth,fonts:document.fonts?.status??'unavailable'},
+        native:grid(native),
+        groups:[...native.children].map(row=>({
+          role:row.getAttribute('role'),label:row.getAttribute('aria-label'),...grid(row),
+          buttons:[...row.querySelectorAll('button')].map(button)
+        })),
+        buttons:[...body.querySelectorAll('button')].map(button).filter(b=>b.visible)
+      };
+    });
+    const v=last.viewport;
+    const ready=v.width===width&&v.height===height&&v.fonts!=='loading'&&last.native.width>0&&
+      last.groups.length===2&&last.groups.every(g=>g.width>0&&g.buttons.length===6);
+    const fingerprint=ready?JSON.stringify(last):'';
+    stable=fingerprint ? (previous===fingerprint?stable+1:1) : 0;
+    previous=fingerprint;
+    if(stable>=3)return {...last,stableSamples:stable};
+    await pause(35);
+  }while(Date.now()<deadline);
+  assert.fail('layout did not settle at '+width+' × '+height+' (stable samples '+stable+'): '+JSON.stringify(last));
+}
+
+function proveLayout(layout,width,stage){
+  const detail=JSON.stringify({stage,requestedWidth:width,...layout});
+  const {viewport,groups,buttons,native}=layout;
+  assert.equal(viewport.scrollWidth-viewport.width,0,'document overflow: '+detail);
+  assert.ok(native.scrollWidth<=native.clientWidth,'editor overflow: '+detail);
+  assert.deepEqual(groups.map(row=>[row.role,row.label,row.buttons.map(b=>b.tick)]),[
+    ['group','第 1 小节',['0','1','2','3','4','5']],
+    ['group','第 2 小节',['6','7','8','9','10','11']]
+  ],'bar and DOM tick order: '+detail);
+  const expectedPlay=stage==='guide'?['dry','subdivision','triple','duple','accent','draft']:['dry','subdivision','hidden','draft'];
+  assert.deepEqual(buttons.flatMap(b=>b.play===null?[]:[b.play]),expectedPlay,'stage-visible playback controls: '+detail);
+  for(const id of ['meter-stop','meter-guide','meter-transfer','meter-submit','meter-clear']){
+    assert.equal(buttons.filter(b=>b.id===id).length,1,'missing visible '+id+': '+detail);
+  }
+  assert.equal(buttons.filter(b=>b.id==='meter-other').length,stage==='guide'?0:1,'blind-case navigation visibility: '+detail);
+  assert.equal(buttons.filter(b=>b.tick!==null).length,12,'all twelve native buttons must remain visible: '+detail);
+  for(const b of buttons){
+    assert.ok(b.width>=44&&b.height>=44,'undersized button '+JSON.stringify(b)+': '+detail);
+    assert.ok(b.left>=0&&b.right<=viewport.clientWidth+.01,'button overflow '+JSON.stringify(b)+': '+detail);
+  }
+  for(const row of groups){
+    assert.ok(row.scrollWidth<=row.clientWidth,'bar group overflow: '+detail);
+    for(const [i,b] of row.buttons.entries()){
+      const number=Number(b.tick)+1;
+      assert.equal(b.number,String(number),'visual tick label: '+detail);
+      assert.ok(b.label.startsWith('第 '+number+' 格，'),'accessible tick label: '+detail);
+      assert.ok(b.visible&&b.left>=row.left-.01&&b.right<=row.right+.01&&
+        b.top>=row.top-.01&&b.bottom<=row.bottom+.01,'clipped tick: '+detail);
+      const previous=row.buttons[i-1];
+      if(previous){
+        const sameRow=Math.abs(b.top-previous.top)<.01;
+        assert.ok(sameRow?b.left>=previous.right-.01:b.top>=previous.bottom-.01,'visual tick order/overlap: '+detail);
+      }
+    }
+  }
+  return {stage,width,dpr:viewport.dpr,visibleButtons:buttons.length,
+    minimumWidth:Math.min(...buttons.map(b=>b.width)),minimumHeight:Math.min(...buttons.map(b=>b.height)),
+    stableSamples:layout.stableSamples,nativeColumns:native.columns,groupColumns:groups.map(g=>g.columns)};
+}
+
+async function responsiveMatrix(page,stage){
+  const proof=[];
+  for(const width of WIDTHS){
+    await page.setViewportSize({width,height:900});
+    proof.push(proveLayout(await settledLayout(page,width,900),width,stage));
+  }
+  return proof;
+}
+
+
 (async()=>{
   const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4298),url='http://127.0.0.1:'+port+'/meter-engine.html';
   const model=await import(pathToFileURL(resolve(root,'src/meter-engine-model.js')));
@@ -93,6 +198,8 @@ const {pathToFileURL}=require('node:url');
     await submit();
     assert.equal(await verdict.getAttribute('data-pass'),'true');
     await p.locator('#meter-hints').check();
+    const guidedResponsive=await responsiveMatrix(p,'guide');
+    await p.setViewportSize({width:390,height:900});
     if(process.env.METER_SCREENSHOTS)await p.screenshot({path:'/tmp/meter-engine-mobile.png',fullPage:true});
     await p.locator('#meter-transfer').click();
     assert.equal(await p.locator('#meter-hint-option').isVisible(),false);
@@ -126,13 +233,8 @@ const {pathToFileURL}=require('node:url');
     await place('duple',[5,8]);
     await submit();
     assert.equal(await verdict.getAttribute('data-pass'),'true');
-    for(const width of [1440,390,320]){
-      await p.setViewportSize({width,height:900});
-      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-      await beats();
-      const size=await tick(0).boundingBox();
-      assert.ok(size.width>=44&&size.height>=44);
-    }
+    await beats();
+    const transferResponsive=await responsiveMatrix(p,'transfer');
     await p.setViewportSize({width:1440,height:960});
     if(process.env.METER_SCREENSHOTS)await p.screenshot({path:'/tmp/meter-engine-desktop.png',fullPage:true});
     const fallback=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
@@ -152,6 +254,6 @@ const {pathToFileURL}=require('node:url');
     console.log(JSON.stringify({audioSchedule:'real Web Audio oscillator starts; not hardware',identicalMotifOscillators:dry.motif.length,
       tripleBeatStarts:triple.pulse.slice(0,6),dupleBeatStarts:duple.pulse.slice(0,4),twoFreshAccents:true,
       guidedBoth:true,transferBoth:true,scoreTie:true,touch:true,keyboard:true,canvasFallback:true,
-      responsiveWidths:[1440,390,320],errors}));
+      responsiveWidths:WIDTHS,responsiveLayout:[...guidedResponsive,...transferResponsive],errors}));
   }finally{await browser?.close();service.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
