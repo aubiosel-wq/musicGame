@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#283039">
+<title>长号滑管剧场 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/trombone-slide-studio.css">
+<script type="module" src="./src/trombone-slide-studio-game.js"></script>
+</head>
+<body>
+<a class="tst-skip" href="#tst-controls">跳到滑管写入</a>
+<header class="tst-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#trombone-slide-studio">学院图谱</a></header>
+<main>
+<header class="tst-intro">
+  <p class="tst-kicker">铜管排练 / 滑管与分音层</p>
+  <h1>长号滑管剧场</h1>
+  <p>同样的两个目标音，可以用不同把位得到。把滑管位置和分音层分别写进两个端点，听一条连续的滑音和两次分开的起音有什么不同。</p>
+  <div class="tst-actions tst-cases" role="group" aria-label="选择滑管案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 两种滑管路径</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 换一组目标音</button>
+  </div>
+  <p id="tst-mode-note" class="tst-note">这是无附加阀门的简化示意；基频为第 1 分音。本台不测实际气息、演奏动作或乐器音准。</p>
+</header>
+<div class="tst-workspace">
+  <section class="tst-panel tst-stage" aria-labelledby="tst-stage-title">
+    <div class="tst-heading"><div><p class="tst-kicker">01 / 位置与泛音是两件事</p><h2 id="tst-stage-title">看滑管伸向哪里</h2></div><span class="tst-badge">示意，不是尺规</span></div>
+    <p id="tst-stage-key">滑管向外伸会增长管路；分音层是另一项选择。点端点、把位或分音层只预选，按写入后才改变方案。</p>
+    <canvas id="tst-canvas" tabindex="0" aria-label="长号滑管、七个把位、两个端点和四个分音层" aria-describedby="tst-stage-key tst-stage-keys"></canvas>
+    <p id="tst-fallback" hidden>未使用画布。可用下方原生选择完成同样的两个端点、把位和分音层；播放后的路径说明也有文字。</p>
+    <p id="tst-stage-keys" class="tst-note">聚焦画面后，Home／End 换端点，左右键换把位，上下键换分音层；也可直接操作下方原生菜单。</p>
+    <p class="tst-return"><a id="tst-return-controls" href="#tst-controls">回到端点写入 ↓</a></p>
+  </section>
+  <section id="tst-controls" class="tst-panel" tabindex="-1" aria-labelledby="tst-controls-title">
+    <p class="tst-kicker">02 / 只写你选择的机械路径</p>
+    <h2 id="tst-controls-title">写端点 A 与 B</h2>
+    <div id="tst-summary" aria-label="本题目标音和要求"></div>
+    <div class="tst-fields">
+      <label>当前端点<select id="tst-endpoint" aria-label="当前端点"></select></label>
+      <label>预选滑管把位<select id="tst-position" aria-label="预选滑管把位"></select></label>
+      <label>预选分音层<select id="tst-partial" aria-label="预选分音层"></select></label>
+    </div>
+    <div class="tst-actions"><button type="button" id="tst-commit" class="tst-primary" disabled>写入当前端点的两项</button><button type="button" id="tst-clear" disabled>清空当前端点</button></div>
+    <label class="tst-claim">预选路径判断<select id="tst-claim" aria-label="预选路径判断"></select></label>
+    <div class="tst-actions"><button type="button" id="tst-commit-claim" disabled>写入路径判断</button></div>
+    <p id="tst-status" role="status">把位与分音层要分别选。写入前不会替你推算或试听音高。</p>
+    <div id="tst-draft" aria-label="实际写入的两个端点和判断"></div>
+  </section>
+</div>
+<div class="tst-workspace tst-review">
+  <section class="tst-panel" aria-labelledby="tst-listen-title">
+    <p class="tst-kicker">03 / 比较实际响声</p>
+    <h2 id="tst-listen-title">听目标音，再听我的路径</h2>
+    <p>目标试听只给两个音高，不暗示把位或分音层。自己的方案按已写端点试听；两端不同层时，这里用分开的模拟起音来表现，不把它说成连续滑音。</p>
+    <div class="tst-actions tst-transport"><button type="button" id="tst-play-reference">听参考目标音</button><button type="button" id="tst-play-draft" class="tst-primary">听当前写法</button><button type="button" id="tst-stop" disabled>停止试听</button></div>
+    <label class="tst-visual-only"><input type="checkbox" id="tst-visual-only"> 仅查看路径，不记作听过</label>
+    <p id="tst-playhead">试听时尺待命。</p>
+    <p id="tst-play-proof">当前路径尚未完整试听。</p>
+  </section>
+  <section class="tst-panel" aria-labelledby="tst-check-title">
+    <p class="tst-kicker">04 / 区分端点与经过</p>
+    <h2 id="tst-check-title">两个音都对，路径也连续吗？</h2>
+    <p>分别核对实际端点音高、是否在同一分音层连续滑行，以及你写下的判断。两个案例分别以自己的端点和约束为准。</p>
+    <div class="tst-actions"><button type="button" id="tst-check" class="tst-primary" disabled>核对当前路径</button><button type="button" id="tst-reset">清空本案草稿</button></div>
+    <div id="tst-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>原谱、场景和声音均为本台原创模拟，不接入真实乐器、麦克风或 MIDI。 <a href="./learning-atlas.html#trombone-slide-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>
