@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20262c">
+<title>双轨移相廊 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/phase-walk-studio.css">
+<script type="module" src="./src/phase-walk-studio-game.js"></script>
+</head>
+<body>
+<a class="pws-skip" href="#pws-controls">跳到相位写入</a>
+<header class="pws-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#phase-walk-studio">学院图谱</a></header>
+<main>
+<header class="pws-intro">
+  <p class="pws-kicker">作曲工坊 / 循环与时间</p>
+  <h1>双轨移相廊</h1>
+  <p>两条轨道反复演奏同一串音。一条照常走，另一条用几圈改变相对位置。试着分几次赶上新的位置，再听领先量是否真的定住。</p>
+  <div class="pws-actions pws-cases" role="group" aria-label="选择移相案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 六格循环</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 五格循环</button>
+  </div>
+</header>
+<div class="pws-workspace">
+  <section class="pws-panel pws-stage" aria-labelledby="pws-stage-title">
+    <div class="pws-heading">
+      <div><p class="pws-kicker">01 / 双轨观察窗</p><h2 id="pws-stage-title">同一音型，两套时钟</h2></div>
+      <a class="pws-return" href="#pws-controls">去写入相位 ↓</a>
+    </div>
+    <p id="pws-stage-key">铜轮是固定轨，青轮是移动轨；标着「休」的位置不发声。拨片只预选一道边界，写入才改变试奏。</p>
+    <canvas id="pws-canvas" tabindex="0" aria-label="固定轨和移动轨的循环观测轮，及四道可预选的移相边界" aria-describedby="pws-stage-key pws-stage-keys"></canvas>
+    <p id="pws-stage-keys" class="pws-note">聚焦画面后，可用方向键切换边界；也能用旁边的原生选择框。</p>
+    <p id="pws-fallback" class="pws-note" hidden>不使用画布也能完成练习：使用写入控件，并看音型、边界清单和试听时钟。</p>
+  </section>
+  <section class="pws-panel" id="pws-controls" tabindex="-1" aria-labelledby="pws-edit-title">
+    <p class="pws-kicker">02 / 写入实际边界</p>
+    <h2 id="pws-edit-title">让移动轨逐步改变位置</h2>
+    <div id="pws-summary" aria-label="本案固定音型、时钟和任务"></div>
+    <div class="pws-fields">
+      <label>要编辑的边界<select id="pws-checkpoint"></select></label>
+      <label>到此处的相对位置<select id="pws-lead"></select></label>
+    </div>
+    <p class="pws-note">相对固定轨，正值是提前，负值是滞后。每次写的是边界处的总领先量，不是该圈新增的量。</p>
+    <div class="pws-actions"><button type="button" id="pws-commit" class="pws-primary" disabled>写入这道边界</button><button type="button" id="pws-clear" disabled>清除这道边界</button></div>
+    <div class="pws-finish">
+      <label>最后两圈如何走<select id="pws-finish"></select></label>
+      <button type="button" id="pws-commit-finish" disabled>写入尾段做法</button>
+    </div>
+    <p id="pws-status" role="status">选定一道边界和它的领先量，再写入。</p>
+    <div id="pws-draft" aria-label="当前已写入的边界与尾段"></div>
+  </section>
+</div>
+<div class="pws-workspace pws-review">
+  <section class="pws-panel" aria-labelledby="pws-listen-title">
+    <p class="pws-kicker">03 / 比较各轨与合奏</p>
+    <h2 id="pws-listen-title">两条轨怎样分开，又怎样并行？</h2>
+    <p>只听任一轨，或同听两轨。未写的移动轨区段不会用预设答案补上；做完后可比较尾段的相对位置。</p>
+    <div class="pws-actions pws-transport">
+      <button type="button" id="pws-play-reference">只听固定轨</button>
+      <button type="button" id="pws-play-moving">只听移动轨</button>
+      <button type="button" id="pws-play-both" class="pws-primary">一起听两轨</button>
+      <button type="button" id="pws-stop" disabled>停止试听</button>
+    </div>
+    <label class="pws-visual-only"><input type="checkbox" id="pws-visual-only"> 只看时钟与谱面，不记作听过</label>
+    <p id="pws-playhead">试听时间尺待命。</p>
+    <p id="pws-play-proof">当前写法尚未完整比较。</p>
+  </section>
+  <section class="pws-panel" aria-labelledby="pws-check-title">
+    <p class="pws-kicker">04 / 核对已写轨道</p>
+    <h2 id="pws-check-title">是逐步移开，还是最后突然跳开？</h2>
+    <p>过程和终点分开核对：只在最后一圈写到目标位置，不代表前面已经逐步移相。尾段还要检查相对位置是否保持。</p>
+    <div class="pws-actions"><button type="button" id="pws-check" class="pws-primary" disabled>核对当前写法</button><button type="button" id="pws-reset">清空本案草稿</button></div>
+    <div id="pws-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>本页为原创循环与合成声音的局部实验，不重现特定作品、录音或现场演出。 <a href="./learning-atlas.html#phase-walk-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>

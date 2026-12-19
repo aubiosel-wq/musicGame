@@ -23,3 +23,5 @@
 - **必须保留给实际实践的内容。** [CM-398](https://college.berklee.edu/courses/cm-398)、[CM-497](https://college.berklee.edu/courses/cm-497)、[CM-498](https://college.berklee.edu/courses/cm-498) 以及 [CM-490](https://college.berklee.edu/courses/cm-490) 的导师指导、研讨、实演和作品评估不能自动代劳。资料访问合规、本人独立创作、修改前后总谱及排练或录音记录，可以分别作为证据；没有真实记录就不算。
 
 这份对照不输出学位覆盖比例或学分等价，亦不自动改变现有学院图谱的专业验收卡。
+
+M274 增补：CM-312 的过程写作已有一项[原创渐进移相短练习](phase-walk-studio.md)，只补此局部。频谱、图形谱、真人试排等仍开放。

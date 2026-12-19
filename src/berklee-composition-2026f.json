@@ -426,11 +426,25 @@
           "limit": "只测指定弦与节点，既不覆盖图形谱、频谱写作，也不保证实琴可达性。"
         },
         {
+          "id": "phase-process-miniature",
+          "action": "在固定短动机上写相移的中间路径和到位后的速度，区分渐进过程与同终点的一次跳转。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "phase-walk-studio",
+              "model": "src/phase-walk-studio-model.js",
+              "tests": "test/phase-walk-studio.test.js",
+              "criterion": "改变原创双轨的实际起音，比较两个合格的渐进路径与等终点、反向、到位后仍漂移的反例。"
+            }
+          ],
+          "limit": "只验证两个原创循环的有限相移，不覆盖 Reich 曲目分析、真人演奏、完整极简作品或 CM-312 课程。"
+        },
+        {
           "id": "composing-workshop",
-          "action": "写一个过程明确的极简／频谱／图形谱小品，保留分析再试排。",
+          "action": "完成足够篇幅的独立过程作品、频谱或图形谱作品，保留分析再试排。",
           "status": "next",
           "evidence": [],
-          "limit": "没有这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
+          "limit": "现有极简相移仅为有限循环；暂无这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
         }
       ]
     },
