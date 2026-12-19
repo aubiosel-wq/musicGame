@@ -20,6 +20,7 @@ const { pathToFileURL } = require('node:url');
   const filesFor = ({ id }) => {
     if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
+    if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs'];
     if (id === 'violin-divisi-studio') return ['violin-divisi-studio.cjs','violin-rehearsal-route.cjs'];
     return [id + '.cjs'];
   };

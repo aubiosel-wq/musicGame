@@ -59,10 +59,12 @@ function cuboid(faces,p,x,z,w,d,h,side,top,front,y=0){
 function shadow(c,p,x,z,w,d,alpha){
  face(p,c,[[x-w/2,.007,z-d/2],[x+w/2,.007,z-d/2],[x+w/2+.22,.007,z+d/2],[x-w/2+.22,.007,z+d/2]],alpha,null);
 }
-function flooring(c,p,model){
- const {w,h,point}=p,g=c.createLinearGradient(0,0,w,h);
+function atmosphere(c,p){
+ const {w,h}=p,g=c.createLinearGradient(0,0,w,h);
  g.addColorStop(0,'#33423c');g.addColorStop(.4,'#556755');g.addColorStop(.73,'#3d4a3d');g.addColorStop(1,'#34423a');
  c.fillStyle=g;c.fillRect(0,0,w,h);
+}
+function flooring(c,p){
  // Skirting and the original burnished planks.
  const floor=c.createLinearGradient(0,p.floorTop,0,p.floorBottom);
  floor.addColorStop(0,'#674e3d');floor.addColorStop(.4,'#997b56');floor.addColorStop(1,'#725744');
@@ -91,10 +93,12 @@ function flooring(c,p,model){
   face(p,c,[[x,.10,zMin],[x,.10,1.1],[x,1.16,1.1],[x,1.55,zMin]],x<0?'#787f60':'#77826a','#a3946d');
   for(const z of [-2.4,-1.54,-.58,.41,1.11])face(p,c,[[x,.095,z],[x,Math.min(1.5,1.27-z*.12),z]],null,'#414739',1.4);
  }
+}
+function landmarks(c,p,model){
  // Lamp spills are fixed architecture, never notation of a correct answer.
  for(const station of model.stations??[])shadow(c,p,station.x,station.z+.34,2.08,1.16,'#5d452a44');
  for(const q of model.nodes??[]){
-  if(q.id==='hub'||q.id==='junction'){const a=point(q.x,.01,q.z);circle(c,a.x,a.y,2,'#f3d4a0');}
+  if(q.id==='hub'||q.id==='junction'){const a=p.point(q.x,.01,q.z);circle(c,a.x,a.y,2,'#f3d4a0');}
  }
 }
 function makeWorld(c,p,model,v){
@@ -150,7 +154,9 @@ function makeWorld(c,p,model,v){
  art.sort((a,b)=>b.depth-a.depth).forEach(a=>a.draw());
 }
 export function drawKotoPracticeCorridor(c,p,model,v){
- flooring(c,p,model);
+ atmosphere(c,p);
+ if(v.backplate)c.drawImage(v.backplate,0,0,p.w,p.h);else flooring(c,p);
+ landmarks(c,p,model);
  const {w,h}=p,path=v.walk?.path??[];
  const points=path.map(q=>typeof q==='string'?model.nodes.find(n=>n.id===q):q)
   .filter(q=>q&&Number.isFinite(q.x)&&Number.isFinite(q.z)).map(q=>p.point(q.x,.013,q.z));

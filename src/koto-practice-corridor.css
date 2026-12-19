@@ -33,3 +33,6 @@ h1,h2,p{margin:0 0 .4rem}h2{font-size:clamp(1.15rem,2.1vw,1.48rem);line-height:1
 @media(forced-colors:active){#kpc-canvas,#kpc-stage-keys{display:none}.kpc-card,button,select{border-color:CanvasText}.kpc-primary{background:Highlight;color:HighlightText}}
 .kpc-stage-status{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;justify-content:end}
 #kpc-stage-stop{font-size:.82rem;background:#665943;min-height:44px}
+.kpc-quality{display:flex;align-items:center;flex-wrap:wrap;gap:.33rem .56rem;margin:.28rem 0 .44rem}
+#kpc-stage-quality{font-size:.81rem;white-space:normal}
+#kpc-stage-presentation{margin:0;color:var(--soft);font-size:.8rem}

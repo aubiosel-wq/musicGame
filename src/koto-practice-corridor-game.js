@@ -1,6 +1,7 @@
 import {getCorridor,createWalk,updateWalk,entryHref,demoPlan,recordDemo,demoOutcome,chooseDocBadge} from './koto-practice-corridor-model.js';
 import {createKotoPracticeCorridorAudio,kotoPressPitchAt} from './koto-practice-corridor-audio.js';
 import {projectKotoPracticeCorridor,hitKotoPracticeCorridor,drawKotoPracticeCorridor} from './koto-practice-corridor-scene.js';
+import {createKotoCorridorDepth} from './koto-practice-corridor-depth.js';
 
 const $=id=>document.getElementById('kpc-'+id),canvas=$('canvas'),model=getCorridor(),audio=createKotoPracticeCorridorAudio();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
@@ -13,7 +14,63 @@ const blankChoice=()=>({direction:null,cutoff:null}),blankReceipts=()=>({referen
 const copy=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
 let walk=createWalk(),chosen=null,running=null,sequence=0,frame=0,previousTime=null,stage=null,project=null,tip=null,
  leaving=false,muted=false,pending=blankChoice(),written=blankChoice(),receipts=blankReceipts(),badges=[],badgeRoles=null;
+let depth=null,backdrop=null,depthKey='',depthIssue='',depthVersion=0,simple=false,densityWatch=null,projectKey='';
 const manual=()=>reduced.matches||!stage;
+function data(node,key,value){
+ const text=String(value);if(node.dataset[key]!==text)node.dataset[key]=text;
+}
+function dropDepth(){
+ depthVersion++;const old=depth;depth=null;backdrop=null;depthKey='';
+ try{old?.dispose();}catch{/* Canvas motion and audio remain authoritative. */}
+}
+function presentation(renderer){
+ const button=$('stage-quality'),native=renderer==='native',simplify=renderer==='webgl2',
+  action=simplify?'simplify':simple?'enable':'retry';
+ data(canvas,'stageRenderer',renderer);data(canvas,'stageReason',native?'native':reduced.matches?'reduced':simple?'simplified':depthIssue||'');
+ button.hidden=native;button.disabled=native||reduced.matches;
+ data(button,'action',action);
+ copy(button,simplify?'使用简化布景':simple?'启用立体材质':'重试立体材质');
+ copy($('stage-presentation'),native?'使用原生控制；步行和试听仍可用。':
+  reduced.matches?'按减少动态效果偏好使用简化布景。':
+  simplify?'立体木材与纸格布景已开启。只改变画面。':
+  simple?'现在使用简化布景，可重新启用立体材质。':
+  depthIssue==='lost'?'立体布景中断，已切换为简化画面。可重试。':
+  depthIssue==='size'?'当前尺寸使用简化布景。改变窗口大小后可恢复。':
+  '使用简化布景；可重试立体材质，步行和试听不受影响。');
+}
+function staticFrame(w,h,d,projection){
+ if(leaving||manual()||forced.matches||simple||depthIssue==='lost'||depthIssue==='unavailable')return null;
+ if(document.hidden)return backdrop;
+ if(depth?.status==='lost'){depthIssue='lost';dropDepth();return null;}
+ const ds=Math.min(1.5,d),next=[w,h,ds].join('/');
+ if(depthKey===next)return backdrop;
+ if(!depth){
+  const token=++depthVersion;
+  try{
+   depth=createKotoCorridorDepth({onInvalidate:()=>{
+    if(token!==depthVersion||leaving)return;
+    depthIssue='lost';dropDepth();redraw();
+   }});
+  }catch{depthIssue='unavailable';return null;}
+ }
+ const current=depth;depthKey=next;
+ try{
+  backdrop=current.frame(w,h,ds,projection);
+  if(current!==depth)return null;
+ }catch{depthIssue='unavailable';dropDepth();return null;}
+ if(backdrop)depthIssue='';
+ else if(['lost','unavailable'].includes(current.status)){
+  depthIssue=current.status;dropDepth();
+ }else depthIssue='size';
+ return backdrop;
+}
+function refreshDensity(){
+ densityWatch?.removeEventListener('change',densityChanged);
+ densityWatch=matchMedia('(resolution: '+(devicePixelRatio||1)+'dppx)');
+ densityWatch.addEventListener('change',densityChanged);
+}
+function densityChanged(){if(!leaving){refreshDensity();redraw();}}
+
 const atStation=()=>entryHref(walk,walk.at)?walk.at:null;
 const status=()=>walk.status;
 function pick(el,items,value,placeholder){
@@ -99,11 +156,19 @@ function redraw(){
  if(!w||!h)return;
  const d=Math.max(1,Math.min(2,devicePixelRatio||1)),pw=Math.floor(w*d),ph=Math.floor(h*d);
  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
- stage.setTransform(pw/w,0,0,ph/h,0,0);project=projectKotoPracticeCorridor(w,h,model);
+ stage.setTransform(pw/w,0,0,ph/h,0,0);
+ const key=w+'/'+h;if(!project||key!==projectKey){project=projectKotoPracticeCorridor(w,h,model);projectKey=key;}
+ const plate=staticFrame(w,h,d,project);
  const tm=running?.clock?.now(),p=running?.plan,event=p?.events[0],time=Number.isFinite(tm)&&tm>=0?tm:null;
  const sounding=!!(p&&time!==null&&(p.scope==='pitch'?kotoPressPitchAt(event,time):p.events.some(e=>time>=e.atMs&&time<e.atMs+e.durationMs)));
  const target=walk.arrived?walk.at:walk.direction==='back'?walk.from:chosen??walk.target;
- drawKotoPracticeCorridor(stage,project,model,{walk,target,station:walk.at,audible:sounding});
+ const view={walk,target,station:walk.at,audible:sounding,backplate:plate};
+ try{drawKotoPracticeCorridor(stage,project,model,view);}
+ catch(error){
+  if(!plate)throw error;
+  depthIssue='unavailable';dropDepth();view.backplate=null;drawKotoPracticeCorridor(stage,project,model,view);
+ }
+ presentation(view.backplate?'webgl2':'canvas2d');
 }
 function noFrame(){if(frame)cancelAnimationFrame(frame);frame=0;previousTime=null;}
 function schedule(){
@@ -125,8 +190,13 @@ function loop(t){
 function mode(){
  noFrame();tip=null;
  if(forced.matches)stage=null;else if(!stage){try{stage=canvas.getContext('2d');}catch{stage=null;}}
+ const focusLost=(!stage&&document.activeElement===canvas)||
+  ((!stage||reduced.matches)&&document.activeElement===$('stage-quality'));
  canvas.hidden=!stage;$('fallback').hidden=!!stage;$('direct').hidden=!!stage;$('stage-keys').hidden=!stage;
+ if(!stage||reduced.matches)dropDepth();
+ if(!stage)presentation('native');
  controls();redraw();schedule();
+ if(focusLost)($('destination').disabled?$('walk').disabled?$('stop-walk'):$('walk'):$('destination')).focus({preventScroll:true});
 }
 function stopVoice(message){
  sequence++;running=null;audio.stop();
@@ -243,10 +313,14 @@ canvas.addEventListener('keydown',e=>{
  if(e.key==='Enter')f=()=>{const k=!$('walk').disabled?'walk':!$('enter').disabled?'enter':!$('step-walk').hidden&&!$('step-walk').disabled?'step-walk':!$('stop-walk').disabled?'stop-walk':'destination';$(k).focus();};
  if(f){e.preventDefault();f();}
 });
+$('stage-quality').addEventListener('click',e=>{
+ if(!e.isTrusted||leaving||document.hidden||manual()||forced.matches)return;
+ simple=canvas.dataset.stageRenderer==='webgl2';depthIssue='';dropDepth();redraw();
+});
 forced.addEventListener('change',mode);reduced.addEventListener('change',mode);
 if(globalThis.ResizeObserver)new ResizeObserver(()=>redraw()).observe(canvas);
 window.addEventListener('resize',redraw,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(running)stopVoice('页面隐藏时已停止试听。');}else{redraw();schedule();}});
-window.addEventListener('pagehide',()=>{leaving=true;tip=null;pause();noFrame();if(running)stopVoice('离开时已停止试听。');});
-window.addEventListener('pageshow',()=>{leaving=false;mode();});
-mode();
+window.addEventListener('pagehide',()=>{leaving=true;tip=null;densityWatch?.removeEventListener('change',densityChanged);dropDepth();pause();noFrame();if(running)stopVoice('离开时已停止试听。');});
+window.addEventListener('pageshow',()=>{leaving=false;refreshDensity();mode();});
+refreshDensity();mode();
