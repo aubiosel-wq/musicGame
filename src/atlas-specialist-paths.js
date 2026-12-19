@@ -36,6 +36,7 @@ export const SPECIALIST_PATHS=f([
   ['bound-part-spread','比较第一页从左或右开始，决定哪道页界要动手，并把读谱时点与合奏提示分开。','双面 对开 装订 翻页 分谱 左右页 合奏'],
   ['part-page-turn-studio','保持声部原谱不动，在分谱上选页界并重算换页到读谱的真实时间。','分谱 翻页 排版 休止 读谱 起音 版面 管弦'],
   ['suspension-workshop','写真的延留与逐级解决，拒绝同音重起。','延留 延音 对位 四种对位 解决'],
+  ['spectral-voicing-studio','用实际音区与有正负的音分搭四个分音，听出平均律写法的残余拍频。','频谱 频谱作曲 分音 谐波 音分 拍频 spectral voicing Grisey CM-312'],
   ['phase-walk-studio','在两个循环轨上写提前量并锁住最终速度，听出同终点的突然跳转为什么不是渐进移相。','移相 极简 过程 技法 写作 循环 相位 minimalism phase Reich CM-312'],
   ['row-mirror-gallery','按真实顺序写十二格，经试听比较反行与逆行反行。','音列 十二音 反行 倒影 逆行 逆行反行 音级 作曲 serialism'],
   ['quartet-expression-room','为四条分谱选演奏符号并试听，导出四个真实谱部。','配器 四重奏 断奏 连奏 MusicXML'],

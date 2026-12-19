@@ -440,11 +440,25 @@
           "limit": "只验证两个原创循环的有限相移，不覆盖 Reich 曲目分析、真人演奏、完整极简作品或 CM-312 课程。"
         },
         {
+          "id": "ideal-spectral-voicing-miniature",
+          "action": "用最近的平均律音和有正负的音分写四个理想分音，比较最终合成与参考频谱的残余拍频。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "spectral-voicing-studio",
+              "model": "src/spectral-voicing-studio-model.js",
+              "tests": "test/spectral-voicing-studio.test.js",
+              "criterion": "核对分音身份、音区、书写修正及实际发声，再比较第七分音相对平均律的真实同步拍频。"
+            }
+          ],
+          "limit": "只覆盖两个理想合成配音；不分析真实乐器声谱，不等同频谱主义作品、演奏或完整 CM-312。"
+        },
+        {
           "id": "composing-workshop",
           "action": "完成足够篇幅的独立过程作品、频谱或图形谱作品，保留分析再试排。",
           "status": "next",
           "evidence": [],
-          "limit": "现有极简相移仅为有限循环；暂无这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
+          "limit": "现有移相和理想分音配写都是有限片段；暂无这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
         }
       ]
     },

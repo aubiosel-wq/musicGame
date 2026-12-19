@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242539">
+<title>频谱织音台 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/spectral-voicing-studio.css">
+<script type="module" src="./src/spectral-voicing-studio-game.js"></script>
+</head>
+<body>
+<a class="sva-skip" href="#sva-controls">跳到分音写入</a>
+<header class="sva-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#spectral-voicing-studio">学院图谱</a></header>
+<main>
+<header class="sva-intro">
+  <p class="sva-kicker">作曲工坊 / 频率与配音</p>
+  <h1>频谱织音台</h1>
+  <p>把同一基音的四个高分音写成四条声部。先选用十二平均律记下的音，再以音分调节，听一对很接近的频率怎么产生拍频。</p>
+  <div class="sva-actions sva-cases" role="group" aria-label="选择频谱案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 低基音</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 换基音与席序</button>
+  </div>
+</header>
+<div class="sva-workspace">
+  <section class="sva-panel sva-stage" aria-labelledby="sva-stage-title">
+    <div class="sva-heading">
+      <div><p class="sva-kicker">01 / 四个共振席</p><h2 id="sva-stage-title">同一基音，不同频率高度</h2></div>
+      <a class="sva-return" href="#sva-controls">去写入声部 ↓</a>
+    </div>
+    <p id="sva-stage-key">四个席牌只定位写入位置。灯标高度来自当前已写的音高和音分，不显示参考答案；听到自己的某个声部时，该席才会亮。</p>
+    <canvas id="sva-canvas" tabindex="0" aria-label="四个可预选的分音席和自己的频率轨道" aria-describedby="sva-stage-key sva-stage-keys"></canvas>
+    <p id="sva-stage-keys" class="sva-note">聚焦画面后，可用左右键切换声部；也可用原生选择框。</p>
+    <p id="sva-fallback" class="sva-note" hidden>不使用画布也能完成练习。各席目标、已写频率和当前试听范围都可在下方读取。</p>
+  </section>
+  <section id="sva-controls" class="sva-panel" tabindex="-1" aria-labelledby="sva-edit-title">
+    <p class="sva-kicker">02 / 独立写入三项</p>
+    <h2 id="sva-edit-title">给每席记下分音、音高和偏移</h2>
+    <div id="sva-summary" aria-label="本案基音与各席任务"></div>
+    <div class="sva-fields">
+      <label>写入位置<select id="sva-voice"></select></label>
+      <label>标注的第几分音<select id="sva-partial"></select></label>
+      <label>记写音高<select id="sva-pitch"></select></label>
+      <div class="sva-cent-field">
+        <label>比该音高偏移（音分）<select id="sva-cents"></select></label>
+        <div class="sva-cent-nudge" role="group" aria-label="微调预选音分">
+          <button type="button" id="sva-cents-down" aria-label="预选降低 1 音分">−1</button>
+          <button type="button" id="sva-cents-up" aria-label="预选升高 1 音分">+1</button>
+        </div>
+      </div>
+    </div>
+    <p class="sva-note">第 1 分音是基音。音分为正时升高，为负时降低，0 表示不改动音高。「−1」「+1」只微调预选；写入才会改变声音。</p>
+    <div class="sva-actions">
+      <button type="button" id="sva-commit" class="sva-primary" disabled>写入这一席</button>
+      <button type="button" id="sva-clear" disabled>清除这一席</button>
+    </div>
+    <p id="sva-status" role="status">先选席位，再写该席的分音、音高和音分。</p>
+    <div id="sva-draft" aria-label="当前各席实际写入的分音和频率"></div>
+  </section>
+</div>
+<div class="sva-workspace sva-review">
+  <section class="sva-panel" aria-labelledby="sva-listen-title">
+    <p class="sva-kicker">03 / 试听与逐席对照</p>
+    <h2 id="sva-listen-title">靠近，不等于已经合在一起</h2>
+    <p>先分开听基音、参考合声和自己的合声。再让当前席的参考音与你写的音同时发声；比较波动的快慢，听不同调音之间的差别。</p>
+    <div class="sva-actions sva-transport">
+      <button type="button" id="sva-play-fundamental">只听基音</button>
+      <button type="button" id="sva-play-reference">听参考合声</button>
+      <button type="button" id="sva-play-draft" class="sva-primary">听我写的合声</button>
+      <button type="button" id="sva-compare">对照当前席的拍频</button>
+      <button type="button" id="sva-stop" disabled>停止试听</button>
+    </div>
+    <label class="sva-visual-only"><input type="checkbox" id="sva-visual-only"> 只看我写的频率，不记作听过</label>
+    <p id="sva-playhead">试听待命。</p>
+    <p id="sva-play-proof">当前写法尚未完整核对。</p>
+  </section>
+  <section class="sva-panel" aria-labelledby="sva-check-title">
+    <p class="sva-kicker">04 / 核对频率和身份</p>
+    <h2 id="sva-check-title">听起来接近，写得也对吗？</h2>
+    <p>分别核对分音身份、记写音高和实际频率。整组和声相近，不保证每一席都按要求写对。</p>
+    <div class="sva-actions">
+      <button type="button" id="sva-check" class="sva-primary" disabled>核对当前写法</button>
+      <button type="button" id="sva-reset">清空本案草稿</button>
+    </div>
+    <div id="sva-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>本页为原创的正弦合成练习，不是声学测量、实体乐器调律或整门配器课。 <a href="./learning-atlas.html#spectral-voicing-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>
