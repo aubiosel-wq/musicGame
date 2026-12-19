@@ -5,7 +5,7 @@ const $=id=>document.getElementById('sc-'+id);
 const sound=makeTransport();
 const meta=Object.fromEntries(Object.entries(SCENES).map(([id,scene])=>[id,{draft:makeDraft(scene),fixed:makeDraft(scene),selected:0,played:new Set(),scoreUsed:false}]));
 const caption={reference:'原句',broken:'固定故障版',draft:'目前修复版','near-reference':'原句 · 近邻','near-draft':'修复版 · 近邻'};
-let id='guide',opened=false,epoch=0,timer=0;
+let id='guide',opened=false,epoch=0,timer=0,handoff=null;
 const state=()=>meta[id],score=()=>SCENES[id];
 const stage=mountSoundcheck($('canvas'),select);
 if($('canvas').dataset.renderer==='unavailable'){$('canvas').hidden=true;$('fallback').hidden=false;}
@@ -76,6 +76,7 @@ function submit(){
   $('result').textContent=grade.pass?'修复通过。六个实音与原句一致，且每个音位只起音一次；音色可以不同。':'修复尚未通过。继续核对确切实音和是否重新起音；不标错处，也不填写正确设置。';
 }
 async function listen(kind){
+  handoff?.stopIfPlaying('配器试听已停止；正在播放固定修复题的素材。');
   stop();const token=epoch,s=state(),scene=score(),ref=kind==='reference'||kind==='near-reference';
   const data=ref?originalDraft(scene):kind==='broken'?s.fixed:s.draft;
   const plan=makePlan(scene,data,{reference:ref,near:kind.startsWith('near')?s.selected:null});
@@ -111,3 +112,12 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.body.dataset.playing)stop('已切离页面；试听停止。');});
 window.addEventListener('pagehide',()=>stop());
 render();
+// The independent fixed exercise does not import or inspect arrangement data.
+const routeTokens=new URLSearchParams(location.search).getAll('showcase');
+if(location.pathname==='/showcase-soundcheck.html'&&routeTokens.length===1&&/^[a-f0-9]{24}$/.test(routeTokens[0])){
+  import('./showcase-soundcheck-handoff.js').then(({mountArrangementHandoff})=>{
+    handoff=mountArrangementHandoff({beforePlay:()=>{
+      if(document.body.dataset.playing)stop('固定修复题的试听已停止；未播完的版本不计入完整播放。');
+    }});
+  }).catch(()=>{/* The fixed exercise remains available without the optional listening wing. */});
+}

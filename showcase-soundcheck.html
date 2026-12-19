@@ -12,6 +12,34 @@
 <main class="sc-main">
 <header class="sc-intro"><p class="sc-kicker">SHOWCASE / FINAL SOUNDCHECK</p><h1>登台前最后校音</h1>
 <p>换演奏员可以换音色。要保留的却不只是旋律方向：实音不能挪，持续的音也不能重起。用改编席的同一段乐句作最后一次排练。</p></header>
+<template id="sc-handoff-template">
+<section class="sc-card sc-handoff" id="sc-handoff" hidden aria-labelledby="sc-handoff-title">
+  <p class="sc-kicker">PLAYER'S ARRANGEMENT / STAGE ISOLATION</p><h2 id="sc-handoff-title">带来的配器 · 乐手座席</h2>
+  <p id="sc-handoff-summary"></p>
+  <div class="sc-handoff-grid">
+    <div>
+      <canvas id="sc-handoff-canvas" tabindex="0" aria-label="立体三重奏座席：双簧管、中提琴、大管" aria-describedby="sc-handoff-keys"></canvas>
+      <p class="sc-small" id="sc-handoff-keys">点舞台上的乐手筛选事件。舞台键盘：左右选座，Enter 转到独听。声源只在按下试听后播放。</p>
+      <p class="sc-small" id="sc-handoff-fallback" hidden>画布不可用；下方原生座席按钮仍可筛选和独听同一份手稿。</p>
+      <div class="sc-actions" id="sc-handoff-seats" aria-label="选择座席"><button type="button" id="sc-handoff-all-seats" aria-pressed="true">所有座席</button></div>
+    </div>
+    <div>
+      <p class="sc-small">筛选只改变事件谱。可以比较完整配器、单独旋律和单独支撑，也可以独听一座；独听不会移动起音、重排时值或改变音色。</p>
+      <div class="sc-actions" aria-label="配器试听方式">
+        <button type="button" id="sc-handoff-all" aria-pressed="false">听完整配器</button><button type="button" id="sc-handoff-melody" aria-pressed="false">只听旋律</button>
+        <button type="button" id="sc-handoff-support" aria-pressed="false">只听支撑</button><button type="button" id="sc-handoff-solo" aria-pressed="false" disabled>独听所选座席</button>
+        <button type="button" id="sc-handoff-stop" disabled>停止配器试听</button>
+      </div>
+      <p class="sc-handoff-status" id="sc-handoff-audio" role="status" data-active="false">配器未播放。</p>
+      <p class="sc-small" id="sc-handoff-selection"></p>
+      <details id="sc-handoff-reading"><summary>查看配器事件谱（无需声音）</summary>
+        <table id="sc-handoff-events"><caption>带来的真实写入事件</caption><thead><tr><th scope="col">类别</th><th scope="col">演奏员</th><th scope="col">实音</th><th scope="col">起拍</th><th scope="col">时值</th></tr></thead><tbody></tbody></table>
+      </details>
+    </div>
+  </div>
+  <p class="sc-small">此区仅试听该标签页带来的配器，不替换下方固定修复题，不新增路线计数，也不检测实际听见或真实合奏。</p>
+</section>
+</template>
 <div class="sc-layout">
 <section class="sc-card" aria-labelledby="sc-stage-title">
   <div class="sc-head"><h2 id="sc-stage-title">六个定位台</h2><p id="sc-clock"></p></div>
@@ -48,7 +76,7 @@
   <button type="button" id="sc-score-toggle" aria-expanded="false" aria-controls="sc-score-panels">展开事件谱</button>
   <div id="sc-score-panels" hidden></div>
 </section>
-<footer class="sc-small sc-limits">素材取自 <a href="/arrangement-atelier.html">改编接力工坊</a> 的原创固定旋律，两段各保留原版前六个起音。本页合成器音色和可控故障专为排练设置。这一页可独立打开，不读取登台记录，不增加任何路线计数、星级或课程成果。</footer>
+<footer class="sc-small sc-limits">素材取自 <a href="/arrangement-atelier.html">改编接力工坊</a> 的原创固定旋律，两段各保留原版前六个起音。本页合成器音色和可控故障专为排练设置。固定修复题可独立打开，仅按自己的原句与故障版核对；本页不增加任何路线计数、星级或课程成果。</footer>
 </main>
 </body>
 </html>

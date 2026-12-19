@@ -1,7 +1,8 @@
-import {awardShowcase,restoreShowcase} from './showcase-journey-bridge.js';
+import {awardShowcase,readShowcaseRoom,restoreShowcase} from './showcase-journey-bridge.js';
 import {SCENARIOS,PHRASES,HARMONY,ORIGINAL,SUPPORT_SLOTS,SUPPORT_RANGE,noteName,writtenPitch,blankArrangement,assessArrangement,arrangementPlan} from './arrangement-atelier-model.js';
 import {atelierAudio} from './arrangement-atelier-audio.js';
 import {mountArrangement} from './arrangement-atelier-scene.js';
+import {ARRANGEMENT_HANDOFF_KEY,createArrangementHandoff,encodeArrangementHandoff} from './showcase-arrangement-handoff-model.js';
 
 const $=(key)=>document.getElementById('aa-'+key);
 const canvas=$('canvas'),stage=mountArrangement(canvas,{owner:toggle,slot:pick});
@@ -10,6 +11,8 @@ const transport=atelierAudio(),status=$('audio'),result=$('result'),feedback=$('
 const pitch=$('pitch'),piano=$('player'),written=$('transpose'),playButtons=[...document.querySelectorAll('[data-play]')];
 const drafts={guided:blankArrangement(),transfer:blankArrangement()},activeCell={guided:0,transfer:0};
 let mode='guided',active=null,token=0,raf,showSpan=null,ownerButtons=[],octaves=[],cells=[];
+const ROOM='arrangement-atelier';
+let grantToken=null,checkedHandoff=null;
 const ensemble=()=>SCENARIOS[mode],draft=()=>drafts[mode],slot=()=>activeCell[mode];
 const partById=(id)=>ensemble().players.find(part=>part.id===id);
 const descriptions={
@@ -100,7 +103,42 @@ function halt(message=null){
   for(const button of playButtons)button.setAttribute('aria-pressed','false');
   if(message)status.textContent=message;
 }
+function refreshHandoff(){
+  const scope=readShowcaseRoom(ROOM);
+  if(scope?.phase!=='completed'||scope.token!==grantToken)checkedHandoff=null;
+  const show=Boolean(checkedHandoff&&mode==='transfer');
+  $('handoff-panel').hidden=!show;
+  $('handoff').disabled=!show;
+}
+function resetHandoff(){
+  checkedHandoff=null;
+  refreshHandoff();
+  $('handoff-status').textContent='只带走此刻已核对的配器手稿。不会计为另一站完成；校音台的固定修复题也不改变。';
+}
+function assessedHandoff(){
+  const scope=readShowcaseRoom(ROOM);
+  if(scope?.phase!=='completed'||scope.token!==grantToken||mode!=='transfer')return null;
+  const record=createArrangementHandoff(scope.state,scope.token,draft());
+  const encoded=record&&encodeArrangementHandoff(record,scope.state,scope.token);
+  return encoded?{scope,encoded}:null;
+}
+function bringToSoundcheck(){
+  const now=assessedHandoff();
+  if(!checkedHandoff||!now||now.encoded!==checkedHandoff){
+    resetHandoff();return;
+  }
+  try{
+    sessionStorage.setItem(ARRANGEMENT_HANDOFF_KEY,now.encoded);
+    if(sessionStorage.getItem(ARRANGEMENT_HANDOFF_KEY)!==now.encoded)throw new Error('handoff not saved');
+  }catch{
+    $('handoff-status').textContent='本浏览器未能保存这版手稿。可以照常返回登台路线，固定修复题仍可使用。';
+    return;
+  }
+  halt('声音已停止。');
+  location.assign('/showcase-soundcheck.html?showcase='+encodeURIComponent(now.scope.token));
+}
 function mutate(){
+  resetHandoff();
   halt(active?'已修改手稿，停止了旧版本试听。':null);
   feedback.replaceChildren();delete result.dataset.passed;
   result.textContent='核对会区分实音事件、交接、音域与支撑的可奏性。';
@@ -145,7 +183,16 @@ function bullet(text){
 const slotLabel=(i)=>'第 '+(SUPPORT_SLOTS[i].bar+1)+' 小节第 '+SUPPORT_SLOTS[i].beat+' 拍';
 function check(){
   const report=assessArrangement(ensemble(),draft()),{contour}=report;
-  if(report.passed&&mode==='transfer')awardShowcase('arrangement-atelier');
+  resetHandoff();
+  if(report.passed&&mode==='transfer'){
+    const before=readShowcaseRoom(ROOM);
+    const awarded=awardShowcase(ROOM),after=readShowcaseRoom(ROOM);
+    if(after?.phase==='completed'&&after.token===before?.token&&(awarded||before.phase==='completed')){
+      grantToken=after.token;
+      checkedHandoff=assessedHandoff()?.encoded??null;
+    }
+    refreshHandoff();
+  }
   feedback.replaceChildren();
   result.dataset.passed=String(report.passed);
   result.textContent=(report.passed?'改编核对通过。':'改编待修改。')+' 原旋律精确匹配 '+contour.matched+' / '+ORIGINAL.length+
@@ -173,6 +220,7 @@ $('reset').addEventListener('click',()=>{mutate();drafts[mode]=blankArrangement(
 piano.addEventListener('change',()=>{mutate();draft().support[slot()].player=piano.value;render();});
 pitch.addEventListener('change',()=>{mutate();draft().support[slot()].pitch=pitch.value===''?null:Number(pitch.value);render();});
 $('submit').addEventListener('click',check);
+$('handoff').addEventListener('click',bringToSoundcheck);
 $('slots').addEventListener('keydown',(event)=>{
   const i=Number(event.target.dataset.slot),which=event.key;
   if(!Number.isInteger(i)||!['ArrowLeft','ArrowRight'].includes(which)||event.altKey||event.ctrlKey||event.metaKey)return;
@@ -190,4 +238,6 @@ buildScore();buildStage();render();
 const leaveRoute=()=>{halt('声音已停止。');render();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveRoute();});
 window.addEventListener('pagehide',leaveRoute);
-restoreShowcase('arrangement-atelier',{beforeLeaving:leaveRoute});
+restoreShowcase(ROOM,{beforeLeaving:leaveRoute});
+window.addEventListener('pageshow',refreshHandoff);
+refreshHandoff();

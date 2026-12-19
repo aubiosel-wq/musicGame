@@ -1,7 +1,9 @@
 import {JOURNEY_KEY,STOPS,readShowcase,newShowcase,nextShowcase} from './showcase-journey-model.js';
 import {mountShowcase} from './showcase-journey-scene.js';
 import {TIE_DRAFT_KEY,belongsToTieDraft} from './showcase-tie-draft-model.js';
+import {ARRANGEMENT_HANDOFF_KEY,belongsToArrangementHandoff,readArrangementHandoff} from './showcase-arrangement-handoff-model.js';
 const $=id=>document.getElementById('sj-'+id);
+const SOUNDCHECK='/showcase-soundcheck.html';
 let state,available=true,preview=0;
 const cards=[];
 const scene=mountShowcase($('canvas'),inspect);
@@ -22,7 +24,11 @@ function render(){
   const fallback=available?null:{...stop,href:'/'+stop.file};
   const current=next??fallback;
   $('enter').hidden=!current;
-  $('soundcheck').hidden=count!==STOPS.length;
+  const soundcheck=$('soundcheck');soundcheck.hidden=count!==STOPS.length;
+  let own=null;
+  if(count===STOPS.length)try{own=readArrangementHandoff(sessionStorage.getItem(ARRANGEMENT_HANDOFF_KEY),state,state.token);}catch{}
+  soundcheck.href=own?SOUNDCHECK+'?showcase='+encodeURIComponent(state.token):SOUNDCHECK;
+  soundcheck.textContent=own?'可选：带上配器去校音 →':'可选：最后校音 →';
   if(current){$('enter').href=current.href;$('enter').textContent=available?'进入 '+current.title+' →':'单独打开 '+current.title+' →';}
   else $('enter').removeAttribute('href');
   $('reset').disabled=!state;
@@ -36,9 +42,10 @@ for(const [i] of STOPS.entries()){
   card.addEventListener('click',()=>inspect(i));$('steps').append(card);cards.push(card);
 }
 function cleanDraft(owner){
-  try{
-    if(belongsToTieDraft(sessionStorage.getItem(TIE_DRAFT_KEY),owner))sessionStorage.removeItem(TIE_DRAFT_KEY);
-  }catch{/* failure cannot remove any other route's data */}
+  for(const [key,belongs] of [[TIE_DRAFT_KEY,belongsToTieDraft],[ARRANGEMENT_HANDOFF_KEY,belongsToArrangementHandoff]]){
+    try{if(belongs(sessionStorage.getItem(key),owner))sessionStorage.removeItem(key);}
+    catch{/* failure cannot remove any other route's data */}
+  }
 }
 $('start').addEventListener('click',()=>{
   try{
