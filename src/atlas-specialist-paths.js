@@ -17,6 +17,7 @@ export const SPECIALIST_PATHS=f([
  ]),
  path('S02','声乐与舞台','把歌词、谱上动作和合作者的发声时机分开。',[
   ['sightsinging-pitch-studio','根据给出的首音逐音唱谱，只在主动开启的本地采样中核对音高与八度。','视唱 唱名 练耳 单声部 首音 音高 八度 麦克风'],
+  ['sightsinging-phrase-studio','读静态短谱，分开核对音位、起收与实际采样到的休止。','连续 视唱 练耳 短谱 音高 起音 收声 休止 麦克风 无麦'],
   ['phrase-gallery','顺着原创谱处理三句进出，给其他声部留下空间。','声乐 乐句 唱词 句末 力度'],
   ['italian-stop-diction-studio','在固定歌谱上安排 /t/ 与 /tt/ 的闭塞时长；本题长、短各一次释放，下一元音仍落在写定拍点。','意大利语 声乐 咬字 辅音 闭塞 双辅音 起音 元音 Italian diction gemination'],
   ['italian-phrase-link-studio','在选定的连读惯例下，比较 a tavola 与 la tavola 的词间闭塞，保持下一元音准时落拍。','意大利语 声乐 咬字 词间 跨词 双辅音 连读 Italian syntactic gemination'],

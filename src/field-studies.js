@@ -146,6 +146,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'violin-unison-handoff', file: 'violin-unison-handoff.html', title: '弦乐归齐排练台', icon: 'layers', area: 'stage' }),
   Object.freeze({ id: 'violin-divisi-studio', file: 'violin-divisi-studio.html', title: '弦乐分奏排练台', icon: 'layers', area: 'stage' }),
   Object.freeze({ id: 'sightsinging-pitch-studio', file: 'sightsinging-pitch-studio.html', title: '视唱音高排练台', icon: 'ear', area: 'ear' }),
+  Object.freeze({ id: 'sightsinging-phrase-studio', file: 'sightsinging-phrase-studio.html', title: '视唱乐句排练台', icon: 'ear', area: 'ear' }),
   Object.freeze({ id: 'vibraphone-damping-studio', file: 'vibraphone-damping-studio.html', title: '颤音琴止音台', icon: 'rhythm', area: 'stage' }),
   Object.freeze({ id: 'guitar-sustain-atelier', file: 'guitar-sustain-atelier.html', title: '吉他余音接续台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'guitar-voicing-workshop', file: 'guitar-voicing-workshop.html', title: '吉他指板配位台', icon: 'pitch', area: 'stage' }),

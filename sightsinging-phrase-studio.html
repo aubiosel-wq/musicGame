@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b2531">
+<title>视唱乐句排练台 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/sightsinging-phrase.css">
+<script type="module" src="./src/sightsinging-phrase-game.js"></script>
+</head>
+<body>
+<a class="sfp-skip" href="#sfp-controls">跳到排练控件</a>
+<header class="sfp-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#sightsinging-phrase-studio">学院图谱</a></header>
+<main>
+<header class="sfp-intro">
+  <p class="sfp-kicker">原创谱例 / 连续视唱</p>
+  <h1>视唱乐句排练台</h1>
+  <p>一次读完整个短句：音与音之间的休止有自己的时值，留足安静以后再接下一个音。谱面不会在你视唱时提示下一处。</p>
+  <div class="sfp-actions sfp-cases" role="group" aria-label="选择谱例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 短句</button>
+    <button type="button" data-study="transfer" aria-pressed="false">独立 · 换谱</button>
+  </div>
+  <p id="sfp-mode-note" class="sfp-note">不开麦也能完成独立的读谱练习；读谱与视唱输入分别记录，不互相算作证据。</p>
+</header>
+<div class="sfp-workspace">
+  <section class="sfp-panel sfp-stage" aria-labelledby="sfp-stage-title">
+    <div class="sfp-heading"><div><p class="sfp-kicker">01 / 原创短谱</p><h2 id="sfp-stage-title">静态视唱谱架</h2></div><span class="sfp-badge">读谱，不跟光点</span></div>
+    <p id="sfp-stage-key">谱页从左到右排在同一条时间尺。实心符号是发声音，留白的休止也占时。点选谱位只帮助读谱。</p>
+    <canvas id="sfp-canvas" tabindex="0" aria-label="透视谱架中的音符、休止和时间尺" aria-describedby="sfp-stage-key sfp-stage-keys"></canvas>
+    <p id="sfp-fallback" hidden>未使用画布。下方文字谱与选择控件保留同样的音高、时值和休止。</p>
+    <p id="sfp-stage-keys" class="sfp-note">聚焦谱架后，使用左右键切换谱位。</p>
+    <p id="sfp-selection" role="status">按谱面顺序查看发声音和休止。</p>
+    <div id="sfp-score" aria-label="完整文字谱：音高、时值和休止"></div>
+    <p class="sfp-return"><a id="sfp-return-controls" href="#sfp-controls">回到排练控件 ↓</a></p>
+  </section>
+  <section class="sfp-panel" id="sfp-controls" tabindex="-1" aria-labelledby="sfp-controls-title">
+    <p class="sfp-kicker">02 / 无麦读谱</p>
+    <h2 id="sfp-controls-title">先标出发声与留白</h2>
+    <p>这里是静音读谱，不需要麦克风。读出每个发声音与休止各占几格，再写入时长。这些选择不计作已唱。</p>
+    <div class="sfp-fields">
+      <label>当前谱位<select id="sfp-score-slot" aria-label="当前谱位"></select></label>
+      <label>记下时长<select id="sfp-notation-value" aria-label="记下时长"></select></label>
+    </div>
+    <div class="sfp-actions"><button id="sfp-notation-commit" type="button" class="sfp-primary" disabled>写入读谱标记</button><button id="sfp-notation-reset" type="button">清空读谱标记</button></div>
+    <p id="sfp-notation-result" role="status">当前只有谱面，没有视唱输入。</p>
+    <div class="sfp-reference">
+      <h3>需要时先听参考</h3>
+      <p>这里播放的是合成参考，不是录音。麦克风检查时不会播放参考或节拍声。</p>
+      <div class="sfp-actions" role="group" aria-label="主动播放合成参考">
+        <button id="sfp-reference" type="button">听参考起音</button><button id="sfp-demo-reference" type="button">听引导短句</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="sfp-workspace sfp-review">
+  <section class="sfp-panel sfp-mic" aria-labelledby="sfp-mic-title">
+    <p class="sfp-kicker">03 / 可选本机输入</p>
+    <h2 id="sfp-mic-title">自愿用麦克风唱完整句</h2>
+    <p id="sfp-mic-note">按下面的按钮才会向浏览器申请麦克风。开始后按静态谱唱整句；休止暂不发声，结束后会释放输入。用舒服的音量即可。</p>
+    <p id="sfp-privacy" class="sfp-note">只在本页即时分析。不录制、不保存、不上传、不回放声音；停止、换谱或离开时会释放麦克风。</p>
+    <div class="sfp-actions"><button id="sfp-capture" type="button" class="sfp-primary" aria-describedby="sfp-mic-note sfp-privacy">开启麦克风并检查整句</button><button id="sfp-stop" type="button" disabled>停止／取消</button></div>
+    <progress id="sfp-capture-progress" max="1" value="0" hidden aria-label="本次输入的整体进度"></progress>
+    <p id="sfp-input-status" role="status" data-input-state="idle" data-source="">尚未开启麦克风或播放声音。</p>
+  </section>
+  <section class="sfp-panel" aria-labelledby="sfp-result-title">
+    <p class="sfp-kicker">04 / 有限的输入反馈</p>
+    <h2 id="sfp-result-title">核对音高与休止</h2>
+    <p>这里只看可用的本地样本是否支持本题音高与休止，不判演唱能力、音色、健康或舞台表现。没有可靠输入不等于唱错。</p>
+    <ol id="sfp-results" aria-label="整句本地样本结果"></ol>
+    <div id="sfp-result">没有本次视唱检查结果。</div>
+  </section>
+</div>
+<footer>短谱与参考音均为原创教学示意。<a href="./sightsinging-pitch-studio.html">返回逐音练习</a> <a href="./learning-atlas.html#sightsinging-phrase-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>
