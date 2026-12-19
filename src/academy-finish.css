@@ -112,6 +112,45 @@
   background: #28373a;
   border-color: #94856e;
 }
+.campaign-hero .campaign-ticket {
+  display: grid;
+  grid-template-columns: clamp(53px, 10vw, 88px) minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 335px);
+  min-height: 54px;
+  margin-block: 11px 9px;
+  padding: 5px 10px 5px 5px;
+  color: #fff0d6;
+  background: linear-gradient(125deg, #38413f, #213337);
+  border: 1px solid #ab9570;
+  border-radius: 9px;
+  box-shadow: inset 0 1px #f4d5a42c;
+  text-decoration: none;
+}
+.campaign-hero .campaign-ticket:hover {
+  background: #33474a;
+  border-color: #e7bc83;
+}
+.campaign-ticket-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.campaign-ticket-copy {
+  min-width: 0;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.campaign-ticket-copy strong,.campaign-ticket-copy small { display: block; }
+.campaign-ticket-copy strong { font-size: .91rem; }
+.campaign-ticket-copy small {
+  margin-top: 3px;
+  color: #d8ded4;
+  font-size: .75rem;
+}
+.campaign-ticket > svg:last-child { color: #f0cb8d; }
 .campaign-hero .hero-record {
   background: #17252bef;
   border-color: #9e865f;
@@ -392,6 +431,17 @@
   .atlas-page .atlas-intro::after {
     display: none;
   }
+  .campaign-hero .campaign-ticket {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    padding-inline: 10px;
+    color: LinkText;
+    border-color: LinkText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .campaign-ticket-art { display: none; }
+  .campaign-ticket-copy small { color: CanvasText; }
+  .campaign-ticket > svg:last-child { color: LinkText; }
   .campaign-hero .campaign-start,
   .atlas-page .atlas-primary,
   .atlas-page .atlas-button[aria-pressed="true"] {

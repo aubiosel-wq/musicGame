@@ -45,6 +45,15 @@ export function polyBeat(plan, index) {
   };
 }
 
+// The shared clock and demo label reveal passage of time, not which voice
+// is sounding. A blind transfer's audio still demonstrates its new pickup,
+// but scripted voice lights/pad highlights belong only to guided coaching.
+export function polyVisualBeat(plan, index) {
+  const { pulse, demo, coached, a, b } = polyBeat(plan, index);
+  const showVoice = plan.guided === true;
+  return { pulse, demo, clock: coached, a: showVoice && a, b: showVoice && b };
+}
+
 export function scorePoly(plan, taps) {
   const byVoice = Object.fromEntries(plan.voices.map((voice) =>
     [voice, scoreRound(plan.targets[voice], taps[voice], plan.tolerance)]));

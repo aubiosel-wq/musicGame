@@ -1,5 +1,5 @@
 import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, visibleBeat } from './concert-hall-model.js';
-import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, scorePoly } from './concert-hall-poly.js';
+import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
 import { createAudioEventClock, correctedTaps } from './timing-calibration-model.js';
 import { mountTimingCalibration } from './timing-calibration.js';
@@ -33,7 +33,7 @@ const copy = {
   'poly-guided': ['双声部排练：三对二',
     '跟木音敲 A（每两格一次），跟金属音敲 B（每三格一次）。可以先练一个声部，再用双声部演奏解锁迁移。'],
   'poly-transfer': ['复节奏迁移：提示撤除',
-    '速度和两个声部进入的时刻都可能改变。先听完整示范，再按记住的周期演奏。演奏时只留等距节拍，舞台只回应你的击打。'],
+    '速度和两个声部进入的时刻都可能改变。先听两轮示范，声部灯不提示答案；再按记住的周期演奏。演奏时只留等距节拍，舞台只回应你的击打。'],
   guided: ['指挥练习：7/8 · 2 + 2 + 3',
     '先听一个预备小节。随后两小节，在每个分组的第一格击拍：第 1、3、5 格。也可以按空格。'],
   transfer: ['迁移测验：听见新分组',
@@ -308,7 +308,7 @@ function animatePoly(round, elapsed) {
   const position = elapsed / poly.step;
   const index = Math.floor(position);
   const period = Math.floor(index / POLY_PULSES);
-  const beat = polyBeat(poly, index);
+  const beat = polyVisualBeat(poly, index);
   if (round.displayBar !== period) {
     round.displayBar = period;
     if (beat.demo) status('示范周期 ' + (period + 1) + ' / ' + POLY_DEMO_CYCLES + '：先听，暂不记分。');
@@ -330,8 +330,8 @@ function animatePoly(round, elapsed) {
     if ((pad.dataset.state ?? '') !== state) pad.dataset.state = state;
   }
   renderStage({
-    pulse: beat.coached ? (position % POLY_PULSES) / POLY_PULSES : 0,
-    groupA: stageA, groupB: stageB, running: beat.coached, finish: false,
+    pulse: beat.clock ? (position % POLY_PULSES) / POLY_PULSES : 0,
+    groupA: stageA, groupB: stageB, running: beat.clock, finish: false,
   });
 }
 

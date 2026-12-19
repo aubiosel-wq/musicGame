@@ -32,7 +32,8 @@ const { resolve } = require('node:path');
     for (const study of FIELD_STUDIES) {
       await p.setViewportSize({ width: 1440, height: 900 });
       await p.goto(origin + '/');
-      await p.locator(`a[href="./${study.file}"]`).click();
+      // The sidebar census is independent of optional Campaign shortcuts.
+      await p.locator(`#sidebar a[href="./${study.file}"]`).click();
       assert.equal(new URL(p.url()).pathname, '/' + study.file);
       await p.locator('main').waitFor();
       const details = [];

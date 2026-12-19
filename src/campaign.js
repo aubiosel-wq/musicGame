@@ -36,6 +36,40 @@ export function lessonBanner(lesson, rewarded) {
   </section>`;
 }
 
+// A still of the hall's spatial landmarks, not a rhythm pattern.
+const rehearsalTicket = () => `<a id="campaign-rehearsal-ticket" class="campaign-ticket" href="./concert-hall.html">
+  <svg class="campaign-ticket-art" viewBox="0 0 100 56" width="100" height="56" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ticket-hall-wall" x2=".19" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#101724"/><stop offset=".58" stop-color="#242635"/><stop offset="1" stop-color="#543c38"/>
+      </linearGradient>
+      <linearGradient id="ticket-hall-bronze" x2="1" y2=".9" gradientUnits="objectBoundingBox">
+        <stop stop-color="#755343"/><stop offset=".49" stop-color="#e9c391"/><stop offset="1" stop-color="#755343"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="56" rx="5" fill="url(#ticket-hall-wall)"/>
+    <path d="M3 53V24C3 12 18 6 50 5c32 1 47 7 47 19v29h-5V24C92 14 76 9 50 8 24 9 8 14 8 24v29z" fill="url(#ticket-hall-bronze)"/>
+    <path d="M8 31v-8C8 14 24 9 50 8c26 1 42 6 42 15v8h-5v-8C87 17 74 12 50 11 26 12 13 17 13 23v8z" fill="#3b3136"/>
+    <path d="M23 16h54v21H23z" fill="#553d42"/>
+    <path d="M24 17v20m5-20v20m6-20v20m4-20v20m5-20v20m6-20v20m5-20v20m5-20v20m5-20v20m5-20v20m6-20v20" stroke="#b7917f" stroke-opacity=".45" fill="none"/>
+    <path d="M14 39h72l6 8H8z" fill="#825d53" stroke="#a18466" stroke-width=".65"/>
+    <path d="M8 45h84v3H8z" fill="#362c32"/>
+    <path d="M13 47h74" stroke="#d5aa71" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <path d="M39 55l8-10h6l8 10z" fill="#302c35"/>
+    <path d="M43 51c0-1.5 3.1-2.5 7-2.5s7 1 7 2.5v1.7c0 1.5-3.1 2.5-7 2.5s-7-1-7-2.5z" fill="#59434b" stroke="#9b7867" stroke-width=".52"/>
+    <ellipse cx="50" cy="50.8" rx="7" ry="2.1" fill="#766064"/>
+    <path d="M25 39.5c0-1.7 4.5-3 10-3s10 1.3 10 3v1.6c0 1.9-4.5 3.1-10 3.1s-10-1.2-10-3.1z" fill="#486354" stroke="#92b68a" stroke-width=".6"/>
+    <ellipse cx="35" cy="39" rx="9.8" ry="2.1" fill="#547665"/>
+    <path d="M29 38v-6h12v6m-11-4h10m-8-2v2m3-2v2m3-2v2" stroke="#e2c895" stroke-width="1.1" fill="none"/>
+    <path d="M57 39.5c0-1.7 4.5-3 10-3s10 1.3 10 3v1.6c0 1.9-4.5 3.1-10 3.1s-10-1.2-10-3.1z" fill="#53466e" stroke="#b6a1d1" stroke-width=".6"/>
+    <ellipse cx="67" cy="39" rx="9.8" ry="2.1" fill="#72628d"/>
+    <path d="M63 38v-8h8v8m-4-8v2" stroke="#dfbf96" stroke-width=".85" fill="none"/>
+    <circle cx="67" cy="34" r="2.65" fill="#cdb7eb" stroke="#775e92" stroke-width=".65"/>
+  </svg>
+  <span class="campaign-ticket-copy"><strong>Rehearsal Hall</strong><small>3:2 rhythm <span aria-hidden="true">·</span> <span lang="zh-Hans">合奏排练厅</span></small></span>
+  ${icon('arrow', 16)}
+</a>`;
+
 export function createCampaign(app) {
   function chapterCard(chapter, index, next) {
     const complete = chapter.lessons.filter((lesson) => lessonComplete(lesson, app.hasAward)).length;
@@ -67,6 +101,7 @@ export function createCampaign(app) {
       actions: `<a class="button primary campaign-start" href="${lessonHref(next)}">
         ${icon(graduated ? 'trophy' : 'play', 17)} ${graduated ? 'Open your composition' : completed ? 'Continue campaign' : 'Start campaign'} ${icon('arrow', 17)}
       </a><span class="campaign-next-title">${graduated ? 'Final Composition' : next.title}</span>
+      ${rehearsalTicket()}
       <a class="button grad-campaign-entry" href="#graduate" lang="zh-CN">${icon('graduation', 16)} 研究生研修 ${icon('arrow', 15)}</a>`,
       aside: `<div class="hero-record">
         <div class="hero-record-label">${icon('route', 15)} CAMPAIGN PROGRESS</div>
