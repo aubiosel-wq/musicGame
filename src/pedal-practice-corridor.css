@@ -1,0 +1,32 @@
+[hidden]{display:none!important}
+:root{color-scheme:dark;--ppc-ink:#f9efe2;--ppc-low:#e2dad3;--ppc-gold:#eed0a3;--ppc-pane:#2b3337;--ppc-line:#a28b80;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-width:0;background:radial-gradient(ellipse at 54% -22%,#4c5752,transparent 64%),linear-gradient(155deg,#293234,#1b2327 65%);color:var(--ppc-ink);font-size:.95rem;line-height:1.52}
+a{color:#ffe4b5;text-underline-offset:.18em}a:hover{color:#fff3dc}
+.ppc-skip{position:absolute;top:0;left:.66rem;z-index:4;min-height:44px;background:#262f35;padding:.63rem;transform:translateY(-126%)}.ppc-skip:focus{transform:none}
+:focus-visible{outline:3px solid #ffe2b0;outline-offset:2px}#ppc-canvas:focus-visible,select:focus-visible{outline-offset:-4px}
+.ppc-nav,main{width:min(100%,1362px);margin-inline:auto;padding-inline:clamp(.66rem,2.57vw,2.25rem)}
+.ppc-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .62rem;background:#263035;border-bottom:1px solid #7e6c64}
+.ppc-nav a,.ppc-return a,footer a{display:inline-flex;align-items:center;min-height:44px;font-size:.82rem}
+.ppc-intro{max-width:63rem;padding-block:clamp(.93rem,2.66vw,2.26rem) .91rem}
+h1,h2,h3,p{margin:0 0 .48rem}h1{font:690 clamp(2.03rem,5.38vw,4.59rem)/1.07 Georgia,"Songti SC",serif;letter-spacing:.025em}h2{font-size:clamp(1.12rem,2.22vw,1.51rem);line-height:1.22}h3{font-size:1rem}p{overflow-wrap:anywhere}
+.ppc-kicker{font-size:.73rem;letter-spacing:.12em;font-weight:760;color:var(--ppc-gold)}.ppc-note{font-size:.81rem;color:var(--ppc-low)}
+.ppc-intro>p:not(.ppc-kicker),.ppc-panel>p:not(.ppc-kicker){color:var(--ppc-low)}
+.ppc-workspace{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);gap:.83rem;align-items:start}.ppc-side{display:grid;gap:.83rem;min-width:0}
+.ppc-panel{min-width:0;padding:clamp(.55rem,1.45vw,1.03rem);border:1px solid var(--ppc-line);border-radius:13px;background:linear-gradient(150deg,#3d3d3f,var(--ppc-pane) 66%,#283035);box-shadow:0 14px 30px #12182276}
+.ppc-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 .60rem}
+.ppc-badge{margin:.1rem 0 .34rem;max-width:100%;overflow-wrap:anywhere;padding:.16rem .39rem;color:#ffe4b5;border:1px solid #ad9687;border-radius:5px;font-size:.75rem}
+#ppc-canvas{display:block;width:100%;height:clamp(400px,66vh,609px);border:1px solid #af9587;border-radius:8px;background:#283039;touch-action:pan-y}
+#ppc-stage-key,#ppc-stage-keys,#ppc-fallback,#ppc-status{font-size:.82rem}#ppc-stage-keys,.ppc-return{margin:.36rem 0 .10rem}#ppc-status{margin-top:.54rem;color:#f4d9ba}
+.ppc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .41rem}
+button,select{min-width:44px;min-height:44px;max-width:100%;border:1px solid #b29684;background:#434954;color:#fff3e4;border-radius:7px;font:inherit}
+button{padding:.42rem .61rem;font-size:.84rem;font-weight:690;cursor:pointer}button:disabled{opacity:.58;cursor:default}.ppc-primary{background:#eacc9f;color:#2b2830;border-color:#ffdfc0}button:not(:disabled):hover{border-color:#fff0cd}.ppc-primary:not(:disabled):hover{background:#f2d7ae}
+.ppc-choice{display:grid;gap:.15rem;margin:.55rem 0;max-width:25rem;min-width:0;overflow:clip;color:#f1dcc2;font-size:.83rem}.ppc-choice select{width:100%;min-width:0;padding-inline:.36rem}
+#ppc-route:not(:empty),.ppc-signs{padding:.36rem .58rem .39rem .53rem;border-inline-start:2px solid #c3a588;background:#2b3540;font-size:.84rem;overflow-wrap:anywhere}
+.ppc-signs{padding-inline-start:1.56rem;margin-block:.5rem}.ppc-signs li+li{margin-top:.32rem}
+#ppc-route :is(ul,ol){padding-inline-start:1.10rem;margin-block:.3rem}
+footer{padding-block:.86rem 1.33rem;color:var(--ppc-low);font-size:.81rem}footer a{margin-inline-start:.31rem}
+@media(max-width:850px){.ppc-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){.ppc-intro{padding-top:.85rem}.ppc-panel{padding:.53rem}#ppc-canvas{height:clamp(368px,65vh,474px)}}
+@media(forced-colors:active){#ppc-canvas,#ppc-stage-keys{display:none}.ppc-panel,#ppc-route,.ppc-signs,.ppc-badge{background:Canvas;border-color:CanvasText}.ppc-primary{color:HighlightText;background:Highlight}:focus-visible{outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}

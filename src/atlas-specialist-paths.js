@@ -8,6 +8,7 @@ export const SPECIALIST_PATHS=f([
   ['guitar-voicing-workshop','用不同弦和品位得到同一配位，分开检查可发声、八度和最低音转位。','吉他 指板 弦 品位 配位 和弦 转位 实音 EADGBE'],
   ['keyboard-voicelab','听三声部并分别核对实音、起音与时长。','三声部 功能键盘 键盘演奏 Web MIDI'],
   ['sostenuto-select-studio','固定同一段琴键，比较三角琴中踏板选留、右踏板延留与不踩踏板。','钢琴 中踏板 右踏板 选择性延音 sostenuto 保持 截止'],
+  ['pedal-practice-corridor','沿练习长廊走到中踏板或右踏板琴房；入口不带入旧草稿。','钢琴 练习 长廊 接续 联动 选留 踏板 右 中'],
   ['figured-bass-workshop','冻结两条外声，在实际四声部中写多解的内声。','数字低音 四声部 键盘 和声 导音'],
   ['damper-pedal-rail','写触点来辨别手仍按住的音与踏板余音。','钢琴 延音 踏板 和声污染 触点'],
   ['temperament-tribunal','实际调节赫兹并对照纯比和平均律产生的分音。','调律 分音 拍频 纯律 平均律'],

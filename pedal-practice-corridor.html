@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#232a2c">
+<title>踏板练习长廊 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/pedal-practice-corridor.css">
+<script type="module" src="./src/pedal-practice-corridor-game.js"></script>
+</head>
+<body>
+<a class="ppc-skip" href="#ppc-controls">跳到步行操作</a>
+<header class="ppc-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#pedal-practice-corridor">学院图谱</a></header>
+<main>
+<header class="ppc-intro">
+  <p class="ppc-kicker">钢琴练习区 / 双门长廊</p>
+  <h1>踏板练习长廊</h1>
+  <p>从入口先到岔口，再走向两扇不同的门：中踏板选留室，或右踏板轨道台。站到相应门前后，才可另行选择进入。</p>
+</header>
+<div class="ppc-workspace">
+  <section class="ppc-panel ppc-stage" aria-labelledby="ppc-stage-title">
+    <div class="ppc-heading"><div><p class="ppc-kicker">01 / 走近再看</p><h2 id="ppc-stage-title">双门廊内</h2></div><span id="ppc-location" class="ppc-badge">位于入口</span></div>
+    <p id="ppc-stage-key">画面是当前站位的视野。选择下一个位置只预选，不会出发；到门前仍需要明确入室。</p>
+    <canvas id="ppc-canvas" tabindex="0" aria-label="踏板长廊的当前视野与可到位置" aria-describedby="ppc-stage-key ppc-stage-keys"></canvas>
+    <p id="ppc-fallback" hidden>不使用画布时，仍可按相同的邻接路线步行。文字会列出当前站位、可去的下一处和门前状态。</p>
+    <p id="ppc-stage-keys" class="ppc-note">聚焦长廊后，左右键切换可达位置；也可在原生控件中预选。</p>
+    <p class="ppc-return"><a id="ppc-return-controls" href="#ppc-controls">回到步行操作 ↓</a></p>
+  </section>
+  <div class="ppc-side">
+    <section class="ppc-panel" id="ppc-controls" tabindex="-1" aria-labelledby="ppc-controls-title">
+      <p class="ppc-kicker">02 / 选择下一站</p>
+      <h2 id="ppc-controls-title">沿廊移动</h2>
+      <label class="ppc-choice">下一位置<select id="ppc-destination" aria-label="下一位置"></select></label>
+      <div class="ppc-actions">
+        <button id="ppc-move" type="button" class="ppc-primary" disabled>走到预选位置</button>
+        <button id="ppc-back" type="button">回学院</button>
+        <button id="ppc-enter" type="button" disabled>进入门前房间</button>
+      </div>
+      <p id="ppc-status" role="status">位于入口，还没有出发。</p>
+      <div id="ppc-route" aria-label="当前站位所能到达的地方"></div>
+    </section>
+    <section class="ppc-panel" aria-labelledby="ppc-sign-title">
+      <p class="ppc-kicker">03 / 两块门牌</p>
+      <h2 id="ppc-sign-title">中踏板与右踏板</h2>
+      <ol id="ppc-route-list" class="ppc-signs" aria-label="文字路线">
+        <li><strong>入口 → 岔口。</strong>从这里再选左、右两边。</li>
+        <li><strong>左侧铜纹门 · 中踏板选留室。</strong>有选择地留下下踩一刻已按住的音。</li>
+        <li><strong>右侧横梁门 · 右踏板轨道台。</strong>观察右踏板和手指各自怎样控制延音。</li>
+      </ol>
+      <p class="ppc-note">长廊不播放声音、不评动作，也不会把草稿、分数或进度带进任何房间。</p>
+    </section>
+  </div>
+</div>
+<footer>这是原创练习区导览，不代替院校课程或实际乐器。<a href="./learning-atlas.html#pedal-practice-corridor">回学院图谱</a></footer>
+</main>
+</body>
+</html>
