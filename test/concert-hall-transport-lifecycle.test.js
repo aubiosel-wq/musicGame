@@ -14,8 +14,8 @@ import * as conductFeedback from '../src/concert-hall-conduct-recovery.js';
 const body = readFileSync(new URL('../src/concert-hall-game.js', import.meta.url), 'utf8')
   .replace(/^import [^\n]+;\n/gm, '');
 
-function fixture() {
-  const contexts = [], frames = new Map(), waits = [], marks = [];
+function fixture(drawValues=[.5/6,4.5/6]) {
+  const contexts = [], frames = new Map(), waits = [], marks = [], draws = [];
   const elements = new Map();
   let frameId = 0, clock, calibrationHooks, calibrationBusy = false;
   class Target {
@@ -116,6 +116,9 @@ function fixture() {
   window.AudioContext = AudioContext;
   vm.runInNewContext(body, {
     ...beat, ...poly, ...mix, ...polyFeedback, ...conductFeedback, document, window,
+    sampleConductingTransfer: () => beat.sampleConductingTransfer(() => {
+      const value=drawValues[draws.length];draws.push(value);return value;
+    }),
     matchMedia: () => new Target(),
     localStorage: { getItem: () => null },
     mountConcertHall: () => ({ render() {}, dispose() {} }),
@@ -132,7 +135,7 @@ function fixture() {
     cancelAnimationFrame: id => frames.delete(id),
     setTimeout: fn => (waits.push(fn), waits.length),
   }, { filename: 'concert-hall-game.js' });
-  return { el, tabs, pads, document, window, contexts, frames, waits, marks,
+  return { el, tabs, pads, document, window, contexts, frames, waits, marks, draws,
     choose: mode => tabs[mode].emit('click'),
     click: id => el(id).emit('click'),
     startCalibration() { calibrationHooks.onStart(); calibrationBusy = true; return calibrationHooks.ensureAudio(); },
@@ -282,7 +285,7 @@ test('a stale resume or rejection from a different mode cannot change an already
   }
 });
 
-test('an interrupted started transfer consumes its existing variant; cancellation before scheduling does not', async () => {
+test('only an explicit audible transfer draws; cancellation and native resume do not', async () => {
   const f = fixture(), audio = await unlockConduct(f);
   await audio.change('suspended');
   assert.match(f.el('results-title').textContent, /已通过/, 'idle interruption does not erase old result');
@@ -293,20 +296,23 @@ test('an interrupted started transfer consumes its existing variant; cancellatio
   await audio.settle(2); // Old regression may have queued another native resume.
   await Promise.all([prepared, cancelled]);
   assert.equal(audio.oscillators.length, 30, 'cancel pending first transfer without scheduling');
+  assert.deepEqual(f.draws, []);
   await f.click('start');
   assert.equal(audio.oscillators.length, 54);
-  assert.ok(Math.abs(audio.oscillators[32].at - audio.oscillators[30].at - .29) < 1e-8);
+  assert.ok(Math.abs(audio.oscillators[32].at - audio.oscillators[30].at - .28) < 1e-8);
   await audio.change('suspended');
   noResult(f);
   await audio.change('running');
   assert.equal(audio.oscillators.length, 54, 'native resume is not explicit play');
+  assert.deepEqual(f.draws, [.5/6]);
   await f.click('start');
   assert.equal(audio.oscillators.length, 78);
   assert.ok(Math.abs(audio.oscillators[56].at - audio.oscillators[54].at - .32) < 1e-8);
+  assert.deepEqual(f.draws, [.5/6,4.5/6]);
   assert.equal(f.tabs.transfer.disabled, false);
 });
 
-test('pending blind mute is an abort with truthful inactive transport and the original first variant', async () => {
+test('pending blind mute draws nothing and leaves a truthful inactive transport', async () => {
   for (const realChange of [true, false]) {
     const f = fixture(), audio = await unlockConduct(f);
     await audio.change('suspended');
@@ -324,6 +330,7 @@ test('pending blind mute is an abort with truthful inactive transport and the or
     assert.equal(audio.oscillators.length, 30);
     assert.equal(f.frames.size, 0);
     assert.match(f.el('status').textContent, /静音/);
+    assert.deepEqual(f.draws, []);
     assert.equal(f.tabs.transfer.disabled, false);
     noResult(f);
 
@@ -331,7 +338,8 @@ test('pending blind mute is an abort with truthful inactive transport and the or
     await f.el('mute').emit('change');
     await f.click('start');
     assert.equal(audio.oscillators.length, 54);
-    assert.ok(Math.abs(audio.oscillators[32].at - audio.oscillators[30].at - .29) < 1e-8);
+    assert.ok(Math.abs(audio.oscillators[32].at - audio.oscillators[30].at - .28) < 1e-8);
+    assert.deepEqual(f.draws, [.5/6]);
   }
 });
 

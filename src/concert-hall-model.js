@@ -7,22 +7,31 @@ export const POLYRHYTHM = Object.freeze({
 const conductingPattern = (groups, step) => Object.freeze({
   groups: Object.freeze(groups), step, label: groups.join(' + '),
 });
-const TRANSFERS = [
-  conductingPattern([3, 2, 2], .29),
-  conductingPattern([2, 3, 2], .32),
-  conductingPattern([2, 2, 3], .27),
-  conductingPattern([3, 2, 2], .34),
-  conductingPattern([2, 3, 2], .25),
-  conductingPattern([2, 2, 3], .31),
-];
+const TRANSFER_GROUPS = [[3, 2, 2], [2, 3, 2], [2, 2, 3]];
+const TRANSFERS = Object.freeze([.28, .32].flatMap((step) =>
+  TRANSFER_GROUPS.map((groups) => conductingPattern(groups, step))));
+const TRANSFER_CUTS = [1, 2, 3, 4, 5].map((i) => i / TRANSFERS.length);
 
 export const CONDUCTING = Object.freeze({
   guided: conductingPattern([2, 2, 3], .36),
   transfer: TRANSFERS[0],
 });
 
-export function transferPattern(attempt) {
-  return TRANSFERS[(Number.isSafeInteger(attempt) && attempt > 0 ? attempt : 0) % TRANSFERS.length];
+// Stable fixture address only. A runtime round samples the hidden bank
+// independently; a repeated pattern is a valid result, not a redraw.
+export function transferPattern(index) {
+  return Number.isInteger(index) && index >= 0 && index < TRANSFERS.length ? TRANSFERS[index] : null;
+}
+
+export function sampleConductingTransfer(random = Math.random) {
+  if (typeof random !== 'function') return null;
+  let draw;
+  try { draw = random(); } catch { return null; }
+  if (!Number.isFinite(draw) || draw < 0 || draw >= 1) return null;
+  // Compare the bin boundaries directly: even the float just below 5/6
+  // can multiply by 6 to the integer 5 after rounding.
+  const bin = TRANSFER_CUTS.findIndex((limit) => draw < limit);
+  return TRANSFERS[bin < 0 ? TRANSFERS.length - 1 : bin];
 }
 
 export function groupStarts(groups) {

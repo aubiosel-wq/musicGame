@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, POLY_PULSES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from '../src/concert-hall-poly.js';
-import { POLYRHYTHM, CONDUCTING, roundPlan, scoreRound, transferPattern, visibleBeat } from '../src/concert-hall-model.js';
+import { POLYRHYTHM, CONDUCTING, roundPlan, sampleConductingTransfer, scoreRound, transferPattern, visibleBeat } from '../src/concert-hall-model.js';
 
 test('three against two uses evenly spaced pulses that meet only at the cycle boundary', () => {
   assert.deepEqual(POLYRHYTHM.groupsA, [0, 2, 4]);
@@ -41,21 +41,80 @@ test('timing scoring differentiates early/late, misses and extra taps', () => {
   assert.equal(scoreRound([1], []).meanError, null);
 });
 
-test('retry changes both grouping and tempo and preserves the first held-out plan', () => {
-  assert.equal(transferPattern(0), CONDUCTING.transfer);
-  const variants = Array.from({ length: 6 }, (_, attempt) => transferPattern(attempt));
-  assert.equal(new Set(variants.map(({ groups, step }) => groups.join('+') + ' @ ' + step)).size, 6);
-  for (let i = 0; i < variants.length; i++) {
-    const current = variants[i];
-    const next = variants[(i + 1) % variants.length];
-    assert.notDeepEqual(current.groups, next.groups);
-    assert.notEqual(current.step, next.step);
-    const plan = roundPlan({ ...current, coached: false });
+test('the compact blinded seven bank exposes exactly two tempi for each grouping at stable fixture addresses', () => {
+  assert.strictEqual(transferPattern(0), CONDUCTING.transfer);
+  const groups = [[3, 2, 2], [2, 3, 2], [2, 2, 3]];
+  const accents = [[0, 3, 5], [0, 2, 5], [0, 2, 4]];
+  for (let i = 0; i < 6; i++) {
+    const milliseconds = i < 3 ? 280 : 320;
+    const expected = groups[i % 3];
+    const pattern = transferPattern(i);
+    assert.deepEqual(pattern, { groups: expected, step: milliseconds / 1000, label: expected.join(' + ') });
+    assert.ok(Object.isFrozen(pattern) && Object.isFrozen(pattern.groups));
+    const plan = roundPlan({ ...pattern, coached: false });
     assert.equal(plan.subdivisions, 7);
-    assert.equal(plan.targets.length, 6);
+    assert.deepEqual(plan.accents, accents[i % 3]);
+    assert.equal(Math.round(plan.barSeconds * 1000), 7 * milliseconds);
+    assert.equal(Math.round(plan.duration * 1000), 21 * milliseconds);
+    assert.deepEqual(plan.targets.map((n) => Math.round(n * 1000)), [7, 14].flatMap((bar) =>
+      accents[i % 3].map((at) => (bar + at) * milliseconds)));
     assert.equal(visibleBeat(plan, plan.barSeconds + .01).accent, false);
+    assert.ok(scoreRound(plan.targets, plan.targets).passed);
   }
-  assert.equal(transferPattern(6), CONDUCTING.transfer);
+  for (const invalid of [-1, 6, 12, .5, NaN, Infinity, undefined, '2', []])
+    assert.equal(transferPattern(invalid), null);
+  const guide = roundPlan({ ...CONDUCTING.guided, coached: true });
+  assert.deepEqual(guide.groups, [2, 2, 3]);
+  assert.equal(guide.step, .36);
+  assert.deepEqual(guide.targets.map((n) => Math.round(n * 1000)), [2520, 3240, 3960, 5040, 5760, 6480]);
+});
+
+function floatNeighbor(value, direction) {
+  const f = new DataView(new ArrayBuffer(8));
+  f.setFloat64(0, value);
+  f.setBigUint64(0, f.getBigUint64(0) + BigInt(direction));
+  return f.getFloat64(0);
+}
+
+test('uniform half-open sampler bins have exact floating boundary behavior and one draw per call', () => {
+  let draws = 0;
+  const get = (input) => sampleConductingTransfer(() => { draws++; return input; });
+  assert.strictEqual(get(0), transferPattern(0));
+  for (let i = 1; i < 6; i++) {
+    const cut = i / 6;
+    assert.strictEqual(get(floatNeighbor(cut, -1)), transferPattern(i - 1));
+    assert.strictEqual(get(cut), transferPattern(i));
+    assert.strictEqual(get(floatNeighbor(cut, 1)), transferPattern(i));
+  }
+  assert.strictEqual(get(floatNeighbor(1, -1)), transferPattern(5));
+  assert.equal(draws, 17);
+  const counts = Array(6).fill(0);
+  const bank = Array.from({ length: 6 }, (_, i) => transferPattern(i));
+  for (let i = 0; i < 1200; i++)
+    counts[bank.indexOf(get((i + .5) / 1200))]++;
+  assert.deepEqual(counts, [200, 200, 200, 200, 200, 200]);
+  assert.equal(draws, 1217);
+});
+
+test('each blind draw remains independent: repeats and nonmonotonic returns are accepted without redraw', (t) => {
+  const values = [.92, .92, .07, .92, .51, .30, .42, .73, .92];
+  let consumed = 0;
+  const scripted = () => values[consumed++];
+  assert.deepEqual(values.map(() => sampleConductingTransfer(scripted)),
+    [5, 5, 0, 5, 3, 1, 2, 4, 5].map(transferPattern));
+  assert.equal(consumed, values.length);
+  for (const bad of [-.0001, 1, 2, NaN, Infinity, undefined, null, '.25']) {
+    let reads = 0;
+    assert.equal(sampleConductingTransfer(() => { reads++; return bad; }), null);
+    assert.equal(reads, 1);
+  }
+  assert.equal(sampleConductingTransfer(null), null);
+  let throws = 0;
+  assert.equal(sampleConductingTransfer(() => { throws++; throw Error('fake source'); }), null);
+  assert.equal(throws, 1);
+  const defaultRandom = t.mock.method(Math, 'random', () => .625);
+  assert.strictEqual(sampleConductingTransfer(), transferPattern(3));
+  assert.equal(defaultRandom.mock.callCount(), 1);
 });
 
 test('duplicate taps preserve the best hit and count the rejected tap as extra', () => {

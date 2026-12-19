@@ -245,10 +245,10 @@
         "entry": "concert-hall.html"
       },
       "evidence": {
-        "criterion": "在新的 7/8 分组和速度上测试足量命中；使用同速的旧分组会失败。不是人体或设备时钟测试。",
+        "criterion": "在独立抽取的 7/8 分组上测试足量命中；三种分组共享两种速度，同速误用另一个分组会失败。不是人体或设备时钟测试。",
         "unit": {
           "file": "test/concert-hall.test.js",
-          "testName": "retry changes both grouping and tempo and preserves the first held-out plan"
+          "testName": "the compact blinded seven bank exposes exactly two tempi for each grouping at stable fixture addresses"
         },
         "browser": {
           "file": "qa/concert-hall-seven.cjs",

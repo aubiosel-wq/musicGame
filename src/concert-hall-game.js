@@ -1,4 +1,4 @@
-import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, transferPattern, conductingVisualBeat } from './concert-hall-model.js';
+import { CONDUCTING, POLYRHYTHM, roundPlan, scoreRound, sampleConductingTransfer, conductingVisualBeat } from './concert-hall-model.js';
 import { POLY_PULSES, POLY_DEMO_CYCLES, POLY_PLAY_CYCLES, polyPlan, polyBeat, polyVisualBeat, scorePoly } from './concert-hall-poly.js';
 import { mountConcertHall } from './concert-hall-scene.js';
 import { auditionMixAt, freshAuditionMix, transitionAuditionMix } from './concert-hall-audition-mix.js';
@@ -44,8 +44,8 @@ const copy = {
     '速度和两个声部进入的时刻都可能改变。先听两轮示范，声部灯不提示答案；再按记住的周期演奏。演奏时只留等距节拍，舞台只回应你的击打。'],
   guided: ['指挥练习：7/8 · 2 + 2 + 3',
     '先听一个预备小节。随后两小节，在每个分组的第一格击拍：第 1、3、5 格。也可以按空格。'],
-  transfer: ['迁移测验：听见新分组',
-    '速度和分组都变了。预备小节会演示新分组，之后两小节只剩等距脉冲，不显示重音答案。请根据听见的分组击拍。'],
+  transfer: ['迁移测验：听辨分组',
+    '每轮从三个分组和两种速度中抽取，也可能重复。先听一个预备小节，再按听见的分组击拍。随后两个小节只剩等距脉冲，舞台不提示重音。'],
 };
 const auditionNames = { mix: '合听 A + B', a: '只听 A · 木音', b: '只听 B · 金属音' };
 const patternName = { listen: '复节奏排练', 'poly-guided': '双声部排练', 'poly-transfer': '复节奏迁移',
@@ -70,7 +70,6 @@ let pendingStart = false;
 let generation = 0;
 let frame = 0;
 let transferOpen = false;
-let transferAttempts = 0;
 let polyTransferOpen = false;
 let polyAttempts = 0;
 let recovery;
@@ -558,7 +557,10 @@ async function start() {
       status('迁移测验需要听见预备拍，请先取消静音。');
       return;
     }
-    const pattern = current === 'transfer' ? transferPattern(transferAttempts) : CONDUCTING.guided;
+    // Draw only after the user explicitly starts an audible transfer. The
+    // visit history, attempt number, comparison tempo and guide do not seed it.
+    const pattern = current === 'transfer' ? sampleConductingTransfer() : CONDUCTING.guided;
+    if (!pattern) throw Error('No conducting transfer sample');
     const plan = current === 'listen' || polyMode(current) ? undefined : roundPlan({ ...pattern, coached: current === 'guided' });
     const poly = polyMode(current) ? polyPlan(current, polyAttempts, el.polyFocus.value) : undefined;
     const master = audio.createGain();
@@ -598,7 +600,6 @@ async function start() {
       el.tap.disabled = false;
       el.tap.focus({ preventScroll: true });
       scheduleConducting(round);
-      if (current === 'transfer') transferAttempts++;
     } else {
       round.auditionMix = freshAuditionMix(audio.currentTime);
       audition(round);

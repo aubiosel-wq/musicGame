@@ -32,7 +32,7 @@ test('a genuine passing guide can prepare only the already-available intended tr
 
 test('real wrong first transfer and six held-outs return without leaking old or next patterns', () => {
   const first = roundPlan({ ...transferPattern(0), coached: false });
-  const stale = roundPlan({ ...CONDUCTING.guided, step: .29 });
+  const stale = roundPlan({ ...CONDUCTING.guided, step: first.step });
   const wrong = result('transfer', first, stale.targets, true);
   assert.deepEqual([wrong.score.matched, wrong.score.extras, wrong.score.passed], [2, 4, false]);
   const returnGuide = conductingRecovery(wrong);

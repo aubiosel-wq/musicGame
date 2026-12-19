@@ -2,7 +2,7 @@
 // Genuine browser input, actual native scheduling and Canvas. Timestamps controlled, not hardware evidence.
 const A=require('node:assert/strict'),pw=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),{resolve}=require('node:path');
 const root=resolve(process.env.QA_APP_ROOT||resolve(__dirname,'..')),port=Number(process.env.QA_PORT||6875),host='http://127.0.0.1:'+port,engine=process.env.QA_BROWSER||'chromium',old=process.env.QA_EXPECT_OLD==='1';
-const guide={step:.36,accents:[0,2,4]},tr0={step:.29,accents:[0,3,5]},tr1={step:.32,accents:[0,2,5]},indices=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+const guide={step:.36,accents:[0,2,4]},tr0={step:old?.29:.28,accents:[0,3,5]},tr1={step:.32,accents:[0,2,5]},indices=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
 const expect=(recipe,blind)=>Array.from({length:21},(_,i)=>{
  const strong=(!blind||i<7)&&recipe.accents.includes(i%7);
  return (strong?(i>=7&&i%7===0?[155,433]:[495,801]):[320]).map(hz=>[Math.round(i*recipe.step*1e6),hz]);
@@ -19,6 +19,8 @@ const targets=(recipe)=>[7,14].flatMap(start=>recipe.accents.map(i=>(start+i)*re
   return r.fulfill({contentType:'text/javascript; charset=utf-8',body:src.replace(marker,'function actualMountConcertHall')+
    '\nexport function mountConcertHall(c){const s=actualMountConcertHall(c);return {...s,render(x){window.__seven.frames.push(x);return s.render(x);}}}'});});
  await p.addInitScript(()=>{
+  const random=Math.random.bind(Math);
+  Math.random=()=>window.qaSevenDraws?.length?window.qaSevenDraws.shift():random();
   const q=window.__seven={starts:[],frames:[],inputs:[],rasters:new Map()},native=OscillatorNode.prototype.start;
   OscillatorNode.prototype.start=function(at=0,...a){const out=native.call(this,at,...a);q.ctx=this.context;q.starts.push({at,hz:this.frequency.value});return out;};
   for(const k of ['keydown','pointerdown'])document.addEventListener(k,e=>{
@@ -92,6 +94,7 @@ const targets=(recipe)=>[7,14].flatMap(start=>recipe.accents.map(i=>(start+i)*re
  await start(guide);for(const t of targets(guide))await key(t);
  const guidePass=await finish(guide);A.match(guidePass.summary,/命中 6\/6；多击 0/);A.equal(await mode('transfer').isDisabled(),false);
  await mode('transfer').press('Enter');
+ if(!old)await p.evaluate(()=>window.qaSevenDraws=[.5/6,4.5/6]);
  const attempts=[];
  for(const [k,recipe] of [tr0,tr1].entries()){
   await p.emulateMedia({reducedMotion:'no-preference'});const audioStarts=await start(recipe,true,true);
@@ -99,9 +102,9 @@ const targets=(recipe)=>[7,14].flatMap(start=>recipe.accents.map(i=>(start+i)*re
   const open=assertPrep(await frames(recipe),recipe,true,false);
   await p.emulateMedia({reducedMotion:'reduce'});const still=assertPrep(await frames(recipe),recipe,true,true);
   let edge=null;
-  if(k===0)edge=await early(recipe,[1.890,1.980],true);else{for(const t of targets(recipe))await key(t);}
+  if(k===0)edge=await early(recipe,old?[1.890,1.980]:[1.820,1.910],true);else{for(const t of targets(recipe))await key(t);}
   const r=await finish(recipe);
-  if(k===0){A.match(r.summary,/命中 1\/6；多击 0 次；平均绝对误差 50.*3 \+ 2 \+ 2/);A.match(r.details[0],/提前 50 毫秒/);A.deepEqual(r.keys,[['keydown',1890],['pointerdown',1980]]);}
+  if(k===0){A.match(r.summary,/命中 1\/6；多击 0 次；平均绝对误差 50.*3 \+ 2 \+ 2/);A.match(r.details[0],/提前 50 毫秒/);A.deepEqual(r.keys,old?[['keydown',1890],['pointerdown',1980]]:[['keydown',1820],['pointerdown',1910]]);}
   else{A.match(r.summary,/命中 6\/6；多击 0.*2 \+ 3 \+ 2/);A.match(r.title,/已通过/);}
   attempts.push({audioStarts,open,still,edge,summary:r.summary});
  }

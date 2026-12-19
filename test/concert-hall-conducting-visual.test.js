@@ -6,10 +6,10 @@ import { CONDUCTING, conductingVisualBeat, roundPlan, scoreRound, transferPatter
 // Sample each pattern at several sub-pulse phases; the blind visual clock
 // may still indicate the current bar, but neither section light may encode it.
 const baselinePickup = ['ABBABAB', 'ABABBAB', 'ABABABB', 'ABBABAB', 'ABABBAB', 'ABABABB'];
-const signedBars = [2.03, 2.24, 1.89, 2.38, 1.75, 2.17];
+const signedBars = [1.96, 1.96, 1.96, 2.24, 2.24, 2.24];
 const light = ({ a, b }) => a ? 'A' : b ? 'B' : '-';
 
-test('all six conducting transfers retain different authored pickup rhythms but no visual accents', () => {
+test('each tempo shares all three authored audible pickup rhythms but no visual accents', () => {
   for (let i = 0; i < baselinePickup.length; i++) {
     const plan = roundPlan({ ...transferPattern(i), coached: false });
     assert.ok(Math.abs(plan.barSeconds - signedBars[i]) < 1e-10);

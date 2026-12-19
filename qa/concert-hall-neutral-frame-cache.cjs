@@ -124,7 +124,8 @@ const poly = (step, blind) => events(24, i => [
     for (const t of [2.52, 3.24, 3.96, 5.04, 5.76, 6.48]) await tap(t);
     A.match(await complete(7.65), /命中 6\/6；多击 0/);
     await mode('transfer').press('Enter');
-    await begin('start', seven(.29, [0, 3, 5], true), .025);
+    if (!old) await p.evaluate(()=>{const random=Math.random.bind(Math);let first=true;Math.random=()=>{if(first){first=false;return .5/6;}return random();};});
+    await begin('start', seven(old ? .29 : .28, [0, 3, 5], true), .025);
     await canvas.scrollIntoViewIfNeeded();
     const prep = [];
     for (const t of [.2, .69, 1.16]) {
@@ -146,7 +147,7 @@ const poly = (step, blind) => events(24, i => [
     if (!old) A.deepEqual(draws, [size]); else A.ok(draws.some(s => s.join() === size.join()));
     const resized7 = await picture(); A.notEqual(resized7, neutral7);
     q.push(await quiet(2.70, 'seven-after-resize', resized7));
-    for (const t of [3.48, 4.06, 4.93, 5.51]) await tap(t);
+    for (const t of old ? [3.48, 4.06, 4.93, 5.51] : [3.36, 3.92, 4.76, 5.32]) await tap(t);
     const score = await complete(6.31); A.match(score, /命中 4\/6；多击 0.*3 \+ 2 \+ 2/);
     const finish = await picture(); A.notEqual(finish, resized7);
     await mode('poly-guided').press('Enter');

@@ -17,6 +17,8 @@ const {pathToFileURL}=require('node:url');
     const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true});
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.addInitScript(()=>{
+      const random=Math.random.bind(Math);
+      Math.random=()=>window.qaSevenDraws?.length?window.qaSevenDraws.shift():random();
       const original=OscillatorNode.prototype.start;
       OscillatorNode.prototype.start=function(time=0){
         window.sevenClock=this.context;
@@ -78,11 +80,12 @@ const {pathToFileURL}=require('node:url');
     const g=await run(guide,guide.targets);assert.ok(g.pass);assert.match(g.summary,/命中 6\/6；多击 0/);
     assert.ok(await transfer.isEnabled());
     await transfer.click();
+    await p.evaluate(()=>window.qaSevenDraws=[.5/6,4.5/6]);
     const first=M.roundPlan(M.transferPattern(0));
     const old=M.roundPlan({...M.CONDUCTING.guided,step:first.step});
     const wrong=await run(first,old.targets,{blind:true,touch:true});
     assert.equal(wrong.pass,false);assert.match(wrong.summary,/命中 2\/6；多击 4.*3 \+ 2 \+ 2/);
-    const fresh=M.roundPlan(M.transferPattern(1));
+    const fresh=M.roundPlan(M.transferPattern(4));
     const changed=await run(fresh,fresh.targets,{blind:true,touch:true});
     assert.ok(changed.pass);assert.match(changed.summary,/命中 6\/6；多击 0.*2 \+ 3 \+ 2/);
     assert.deepEqual(errors,[]);
