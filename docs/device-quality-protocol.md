@@ -59,6 +59,20 @@ The Atlas uses native keyboard activation on purpose: short-screen pointer auto-
 
 Each input starts a 650 ms **in-page** animation-frame observation window. The report includes actual observation duration, frame-gap sample count, nearest-rank p50/p95, and optional raw gaps. Descriptive p50 needs at least one sample; p95 is withheld below 20. Adjacent frame gaps in one window are correlated, and sparse or stale samples are not hardware certification. Across independent entry/turn trials, p95 therefore remains null at the default three trials; run at least 20 eligible trials if a descriptive trial p95 is required. A frame count of zero can be an observation, but unavailable time is null with a reason, never zero latency. Failed or missing trials are shown separately and excluded from route summaries. A nonzero process exit indicates a capture or functional failure, not that a latency budget was breached.
 
+## Visible Canvas response, independently of writing
+
+The 650 ms write baseline above is not a latency measure for the first update on the canvas. Inter-frame gaps alone discard time before the first callback: the same 16 ms gaps can follow either a 16 ms or a 560 ms wait. The DOM write can also finish without a frame callback, particularly when the canvas is outside the viewport.
+
+Use the separate, opt-in diagnostic on an exact local production build:
+
+```sh
+npm run build
+node qa/visible-canvas-frame-probe.cjs --engine chromium --viewport 320x568 --samples 3 --window-ms 650 --output visible-chromium.json
+node qa/visible-canvas-frame-probe.cjs --engine webkit --viewport 320x568 --samples 3 --window-ms 650 --output visible-webkit.json
+```
+
+It sets up the hit-tested visible projected target and finishes any scroll and hover feedback before arming. It then times a trusted pointer action in the Cadence Workshop and in a paired minimal canvas on the same loopback origin and browser. First and last scheduler callbacks, the number and coverage of observed callbacks and gaps, and a changed draw on the target canvas are kept separate, as is the selected UI state. The first draw call need not be the selected-state paint. The draw witness is in-window drawing and a different target backing sample after the gesture, not a measurement of when a display presented it. No screenshot or pixel data are exported. A test can succeed for input, selection and drawing while its frame result is sparse or unobserved. A trial p95 requires at least 20 positive in-window gaps and callbacks covering at least 80% of the intended window. If the minimum canvas control is sparse, a room/control comparison remains inconclusive; if only the room is sparse, investigate that application path instead of claiming a rendering rate. These short diagnostics do not measure actual touch, hearing, Bluetooth, or physical Safari/iPhone performance.
+
 ## Optional sustained Early Field run
 
 Add `--early-field` to the same command. For each requested trial, a fresh room visit captures cold DOM readiness and the observed renderer: WebGL2, Canvas or native. It then changes two real control surfaces (listening position and far wall material) over four turns paced across 22 seconds, alternating mix and reflection playback. The report keeps whole-window frame gaps and a shorter window around each control pair, including the largest observed interval. It reports active playback state, not what a participant heard. Playback and render figures are software observations, including when run with a software GPU; the fixture does not record any actual sound.

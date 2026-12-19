@@ -126,10 +126,15 @@ handle.addEventListener('pointerdown',e=>{
  if(e.button!==0||e.isPrimary===false||active?.kind!=='score')return;
  e.preventDefault();handle.focus({preventScroll:true});register(e);
 });
+const isStrikeKey=e=>[' ','Spacebar','Enter'].includes(e.key);
 handle.addEventListener('keydown',e=>{
- if(![' ','Spacebar','Enter'].includes(e.key))return;
+ if(!isStrikeKey(e))return;
  e.preventDefault();if(!e.repeat)register(e);
 });
+// Some browsers still synthesize a button click from Space release after a canceled
+// keydown. Cancel that default at its source; don't debounce real separate strikes
+// or discard a standalone non-pointer activation.
+handle.addEventListener('keyup',e=>{if(isStrikeKey(e))e.preventDefault();});
 handle.addEventListener('click',e=>{if(e.detail===0)register(e);});
 for(const [k,t]of [['preview-old','old'],['preview-new','new'],['start','score'],['review','review']])get(k).addEventListener('click',()=>void launch(t));
 get('stop').addEventListener('click',()=>{stop();count.textContent='';say('已停止，未生成新回执。');});

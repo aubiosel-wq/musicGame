@@ -96,11 +96,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await p.setViewportSize({width:320,height:900});
   if(process.env.METER_LOCK_SCREENSHOTS)await p.screenshot({path:'/tmp/musicgame-meter-lock-mobile.png',fullPage:true});
   const f=await b.newPage({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
-  await f.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
+  await f.addInitScript(()=>{
+   HTMLCanvasElement.prototype.getContext=()=>null;
+   window.mlStrikeReleaseCanceled=false;
+   document.addEventListener('keyup',e=>{
+    if(e.isTrusted&&e.target.id==='ml-hit'&&e.key===' ')window.mlStrikeReleaseCanceled=e.defaultPrevented;
+   });
+  });
   await f.goto(url);assert.ok(await f.locator('#ml-fallback').isVisible());
   await f.locator('#ml-split-3').tap();await f.locator('#ml-start').tap();await f.waitForFunction(()=>document.querySelector('#ml-hit').getAttribute('aria-disabled')==='false');
   await f.locator('#ml-hit').tap();assert.match(await f.locator('#ml-count').textContent(),/已记录 1 次/);
   await f.locator('#ml-hit').focus();await f.keyboard.press('Space');assert.match(await f.locator('#ml-count').textContent(),/已记录 2 次/);
+  assert.equal(await f.evaluate(()=>window.mlStrikeReleaseCanceled),true,'Space release must not synthesize a second strike');
   await f.locator('#ml-stop').tap();
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({widths,projectedSplitAndStrike:true,guideMatched:7,independentTransferMatched:6,firstTransferDuplicateAndStraysRejected:true,realGuideAndTransferOscillators:35,silentAroundAllTargets:true,staticCueCanvas:true,injectedGradingClock:true,realNativeTouchAndKeyboardFallback:true,errors}));
