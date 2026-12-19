@@ -123,6 +123,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'large-form-rehearsal', file: 'large-form-rehearsal.html', title: '长曲式双版排练舱', icon: 'layers' }),
   Object.freeze({ id: 'collaborative-piano-cue-room', file: 'collaborative-piano-cue-room.html', title: '钢琴伴奏交接台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'octave-exchange-atelier', file: 'octave-exchange-atelier.html', title: '两声部八度互换', icon: 'layers', area: 'score' }),
+  Object.freeze({ id: 'root-bass-transcription', file: 'root-bass-transcription.html', title: '根音与低音听写台', icon: 'harmony', area: 'score' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

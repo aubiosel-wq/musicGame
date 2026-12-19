@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#192923"><title>根音与低音听写台 · Overtone 音乐学院</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+  <link rel="stylesheet" href="./src/root-bass-transcription.css">
+  <script type="module" src="./src/root-bass-transcription-game.js"></script>
+</head>
+<body>
+<a class="rbt-skip" href="#rbt-stage">跳到双针台</a>
+<header class="rbt-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#root-bass-transcription">返回学院图谱</a></header>
+<main>
+  <header class="rbt-hero">
+    <p class="rbt-kicker">HARMONY CONSERVATORY / ROOT &amp; BASS</p>
+    <h1>根音与低音听写台</h1>
+    <p>同一个和弦，用两支针记录。实际最低的声音有明确八度；推断的和弦根音只要求音级。写出四个时位的两支针，再独立判断哪一项在变。</p>
+    <details class="rbt-intro">
+      <summary>先看两支针的区别</summary>
+      <p>举例：E3、C4、G4 同时响，最低音是 E3，三个音能排成 C–E–G，所以根音音级是 C。把低音移到 G3，根音仍可能是 C。比较时，同一个低音重新响两次，也可以算音高未变；不表示它中间一直响。</p>
+    </details>
+    <div class="rbt-actions" role="group" aria-label="选择独立的原始例子">
+      <button id="rbt-guide" type="button" aria-pressed="true">两版导练</button><button id="rbt-transfer" type="button" aria-pressed="false" disabled>换调独立例</button>
+    </div>
+  </header>
+  <div class="rbt-dock" role="group" aria-label="独立标针、关系与试听">
+    <div class="rbt-operands">
+      <label>操作<select id="rbt-tool" autocomplete="off"><option value="pins">写标针</option><option value="relations">写对照关系</option></select></label>
+      <label>对象<select id="rbt-role" autocomplete="off"><option value="bass">实音低音</option><option value="root">根音音级</option></select></label>
+      <label>实际位置<select id="rbt-slot" autocomplete="off"><option value="">选择</option></select></label>
+      <label>比较组<select id="rbt-pair" autocomplete="off" disabled><option value="">选择</option></select></label>
+      <label>音高<select id="rbt-pitch" autocomplete="off"><option value="">未写</option></select></label>
+      <label>音名写法<select id="rbt-spelling" autocomplete="off"><option value="">选择写法</option></select></label>
+      <label>关系<select id="rbt-relation" autocomplete="off" disabled><option value="">未写</option><option value="same">相同</option><option value="moves">移动</option></select></label>
+    </div>
+    <div class="rbt-listening">
+      <select id="rbt-take" aria-label="选择固定原始和弦版本" autocomplete="off"><option value="a">A 版</option><option value="b">B 版</option></select>
+      <select id="rbt-audition-scope" aria-label="原始与草稿试听的时间范围" autocomplete="off"><option value="all">全段</option><option value="slot">当前和弦</option></select>
+      <select id="rbt-part" aria-label="仅草稿试听所选标针" autocomplete="off"><option value="all">两针</option><option value="bass">低音</option><option value="root">根音</option></select>
+    </div>
+    <div class="rbt-transport">
+      <button type="button" id="rbt-commit" class="rbt-primary">写入</button><button type="button" id="rbt-play-source" aria-label="试听完整原始和弦">听原版</button><button type="button" id="rbt-play-draft" aria-label="试听自写的标针">听草稿</button><button type="button" id="rbt-play-tone" aria-label="试听标明音名的参考单音">参考音</button><button type="button" id="rbt-stop" disabled>停止</button>
+    </div>
+    <p id="rbt-selection" class="rbt-readout" aria-live="polite"></p><p id="rbt-preview" class="rbt-readout rbt-preview" role="status"></p>
+  </div>
+  <div class="rbt-grid">
+    <section class="rbt-card rbt-stage-card" id="rbt-stage" aria-labelledby="rbt-stage-title">
+      <p class="rbt-kicker">01 / TWO INDEPENDENT INSTRUMENTS</p>
+      <h2 id="rbt-stage-title">低音标尺与根音环</h2>
+      <p id="rbt-stage-key" class="rbt-small">四块基座标出两组真实时段，不展示原声音高。实音低针在标尺上保留八度；根音环只有十二个位置，同名根音的两个八度落在同一格。</p>
+      <canvas id="rbt-canvas" tabindex="0" aria-label="四个和弦的独立低音与根音标针。原声音高不显示。舞台选择是预选，上方写入才修改谱面。" aria-describedby="rbt-stage-key rbt-keys"></canvas>
+      <p id="rbt-fallback" hidden>立体台不可用。上方原生控件仍可完成两类标针、两组关系、试听和检查。</p>
+      <p id="rbt-keys" class="rbt-small">舞台键盘：1 选对象，2 选时位或比较组，3 选音高或关系。左右键预览，Page Up／Down 翻窗，回车只选择，上方「写入」才提交。</p>
+      <div class="rbt-actions"><label class="rbt-mute"><input type="checkbox" id="rbt-muted">静音</label><button type="button" id="rbt-reset">清空本版草稿</button></div>
+      <p id="rbt-audio" role="status" class="rbt-status">主动选择试听前没有声音。</p>
+    </section>
+    <section class="rbt-card rbt-score-card" aria-labelledby="rbt-title">
+      <p class="rbt-kicker">02 / YOUR PINS ONLY</p><h2 id="rbt-title">双针记录</h2><p id="rbt-brief"></p>
+      <div id="rbt-score" class="rbt-paper" role="img" aria-label="公开的和弦时位，以及你写入的标针；不显示原声答案"></div>
+      <details><summary>按位置读我的两类标针</summary><ol id="rbt-score-text"></ol></details>
+      <a href="#rbt-stage" class="rbt-link">回到标尺与根音环</a>
+    </section>
+    <section class="rbt-card rbt-check-card" aria-labelledby="rbt-check-title">
+      <p class="rbt-kicker">03 / TWO PAIRS, TWO CLAIMS EACH</p><h2 id="rbt-check-title">分开核对两组关系</h2>
+      <p>比较 I 是第 1、2 个位置，比较 II 是第 3、4 个位置。各自写低音和根音是否变动。播放原版和你写的全段，或打开原始谱面，再检查两支针。</p>
+      <div role="region" aria-label="两组低音与根音比较的独立草稿"><ul id="rbt-rows"></ul></div>
+      <button type="button" id="rbt-notation-toggle" aria-controls="rbt-notation-panel" aria-expanded="false">展开原版逐音时点</button>
+      <div id="rbt-notation-panel" class="rbt-evidence" hidden><p>这里只给三个实际音的时位和写法，不替你推断和弦根音。读谱路径不验证听辨能力。</p><ul id="rbt-notation-data"></ul></div>
+      <div class="rbt-actions"><button type="button" class="rbt-primary" id="rbt-check">检查两针与两组关系</button></div>
+      <p id="rbt-result" class="rbt-status" role="status"></p><ul id="rbt-errors"></ul>
+    </section>
+  </div>
+  <footer>仅使用原创三和弦与合成试听。不认证听力、演奏水平或任意复杂和弦的根音分析。</footer>
+</main>
+</body>
+</html>
