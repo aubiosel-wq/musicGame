@@ -18,6 +18,7 @@ const chips=[
  {id:'release',label:'松押余音',number:'02',color:'#b4d6ae'},
  {id:'lineage',label:'文献书架',number:'03',color:'#e1c598'},
 ];
+const listeningChip={id:'listening',label:'听证廊门',number:'04',color:'#b7ddd3'};
 export function projectKotoPracticeCorridor(w,h,model={}){
  const bounds=borders.map(q=>modelPoint(...q)),minX=Math.min(...bounds.map(x=>x.x)),maxX=Math.max(...bounds.map(x=>x.x)),
   minY=Math.min(...bounds.map(x=>x.y)),maxY=Math.max(...bounds.map(x=>x.y)),floorTop=58,floorBottom=h-100;
@@ -30,6 +31,13 @@ export function projectKotoPracticeCorridor(w,h,model={}){
   return {...c,kind:'station',value:c.id,x:left+chipW/2,y:top+24,w:chipW,h:48,left,right:left+chipW,top,bottom:top+48,
    anchor:station?point(station.x,.9,station.z):null};
  });
+ const gate=model.stations?.find(s=>s.id==='listening');
+ if(gate){
+  // Keep the three established floor-rail targets byte-for-byte in place.
+  // A separate upper placer points directly to the west-rear physical door.
+  const anchor=point(gate.x,1.52,gate.obstacle.maxZ),left=9,gw=Math.max(44,Math.min(96,w*.28,w-18)),top=clamp(Math.round(anchor.y-28),49,90);
+  targets.push({...listeningChip,kind:'station',value:'listening',left,right:left+gw,top,bottom:top+48,x:left+gw/2,y:top+24,w:gw,h:48,anchor});
+ }
  return {w,h,scale,point,targets,floorTop,floorBottom};
 }
 export function hitKotoPracticeCorridor(p,x,y){return p.targets.find(t=>x>=t.left&&x<=t.right&&y>=t.top&&y<=t.bottom)??null;}
@@ -96,7 +104,14 @@ function flooring(c,p){
 }
 function landmarks(c,p,model){
  // Lamp spills are fixed architecture, never notation of a correct answer.
- for(const station of model.stations??[])shadow(c,p,station.x,station.z+.34,2.08,1.16,'#5d452a44');
+ for(const station of model.stations??[]){
+  if(station.id==='listening'){
+   shadow(c,p,station.x,station.z+.25,1.77,.69,'#222e225a');
+   const {x,z}=station.approach;
+   // Twin bronze inlays frame the true landing, not a second enter target.
+   for(const off of [-.25,.25])face(p,c,[[x+off-.11,.007,z],[x+off+.11,.007,z]],null,'#d1d5a794',1);
+  }else shadow(c,p,station.x,station.z+.34,2.08,1.16,'#5d452a44');
+ }
  for(const q of model.nodes??[]){
   if(q.id==='hub'||q.id==='junction'){const a=p.point(q.x,.01,q.z);circle(c,a.x,a.y,2,'#f3d4a0');}
  }
@@ -105,6 +120,32 @@ function makeWorld(c,p,model,v){
  const faces=[],art=[];
  const box=(...x)=>cuboid(faces,p,...x);
  for(const s of model.stations??[]){
+  if(s.id==='listening'){
+   const {x,z,obstacle:o}=s,w=o.maxX-o.minX,d=o.maxZ-o.minZ;
+   const active=v.target===s.id,arrived=v.station===s.id,beacon=arrived?'#fff0ba':active?'#ccebe1':'#a2c8bc';
+   // A freestanding teal-lacquer gate with actual thickness, open center
+   // and a folded score-shaped transom. Its bounds fit wholly before the shoji.
+   for(const sign of [-1,1]){
+    box(x+sign*(w-.19)/2,z,.19,d,1.52,'#253f3d','#67867c','#3c5c55');
+    box(x+sign*(w-.30)/2,z+.062,.30,.29,.13,'#3b4942','#8f9779','#546957');
+   }
+   box(x,z,w,d, .16,'#324a45','#70958a','#476962',1.51);
+   box(x,z+.072,w-.20,.22,.062,'#3f5b53','#abbb95','#6b8b78',1.42);
+   box(x,z+.06,w-.11,.24,.045,'#4e574a','#a5aa8b','#7e8c70');
+   for(const sign of [-1,1])for(const i of [0,1,2]){
+    box(x+sign*(.51+i*.085),z-.09,.029,.105,.93,'#3f554e','#92aa91','#57796c',.16);
+   }
+   const q=p.point(x,1.52,o.maxZ+.005);
+   art.push({depth:q.d-.026,draw:()=>{
+    const front=o.maxZ+.008;
+    face(p,c,[[x-.31,1.56,front],[x,1.53,front],[x+.31,1.56,front],[x+.31,1.43,front],[x,1.40,front],[x-.31,1.43,front]],'#d8cd9f','#314740',.9);
+    face(p,c,[[x,1.53,front],[x,1.40,front]],null,'#526c5a',.9);
+    for(const sign of [-1,1])for(const height of [1.455,1.495])
+     face(p,c,[[x+sign*.057,height-.013,front],[x+sign*.252,height+.014,front]],null,'#718555',.65);
+    circle(c,q.x,q.y-4,arrived?3.4:2.05,beacon,'#324b43');
+   }});
+   continue;
+  }
   const color=s.id==='press'?['#683e32','#9d6b4c','#8b5842']:s.id==='release'?['#485945','#7a8c68','#607358']:['#766044','#ae9063','#8d734f'];
   const point=p.point(s.x,.85,s.z);
   if(s.id==='lineage'){
@@ -166,8 +207,12 @@ export function drawKotoPracticeCorridor(c,p,model,v){
  for(const x of p.targets){
   const active=v.target===x.id,at=v.station===x.id;
   if(x.anchor){
-   poly(c,[x.anchor,{x:x.x,y:x.top-6}],null,active?'#f8d99e':'#d6ca9962',active?1.2:.68,[3,3]);
-   circle(c,x.anchor.x,x.anchor.y,active?3:1.8,x.color);
+   if(x.id==='listening'){
+    poly(c,[{x:x.right+3,y:x.y},x.anchor],null,active?'#d7f2df':'#b9d7c4a0',active?1.2:.72,[3,3]);
+   }else{
+    poly(c,[x.anchor,{x:x.x,y:x.top-6}],null,active?'#f8d99e':'#d6ca9962',active?1.2:.68,[3,3]);
+    circle(c,x.anchor.x,x.anchor.y,active?3:1.8,x.color);
+   }
   }
   round(c,x.left,x.top,x.w,x.h,7,active?'#e5c994':'#495a4e',active?'#f9e2ad':'#aa9b77');
   text(c,x.number+(at?' · 已抵达':''),x.x,x.y-5,active?'#554432':x.color,9);

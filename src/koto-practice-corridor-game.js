@@ -5,7 +5,7 @@ import {createKotoCorridorDepth} from './koto-practice-corridor-depth.js';
 
 const $=id=>document.getElementById('kpc-'+id),canvas=$('canvas'),model=getCorridor(),audio=createKotoPracticeCorridorAudio();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
-const names={hub:'入口',press:'拨后押弦',release:'松押余音',lineage:'文献书架',
+const names={hub:'入口',press:'拨后押弦',release:'松押余音',lineage:'文献书架',listening:'听证廊门',
  junction:'共用过道岔口',west:'西侧廊柱',east:'东侧廊柱',middle:'中段通道'};
 const stations=model.stations.map(s=>s.id);
 const ownPosition=()=>{const q=model.nodes.find(n=>n.x===walk.position.x&&n.z===walk.position.z);return q?.id??null;};
@@ -113,7 +113,7 @@ function evidence(){
 }
 function controls(){
  travelStatus();
- const s=atStation(),moving=['walking','paused'].includes(status()),technical=s==='press'||s==='release';
+ const s=atStation(),moving=['walking','paused'].includes(status()),technical=s==='press'||s==='release',quiet=s==='listening';
  // Keep the select usable for any genuine stationary request, not for an
  // unsafe mid-edge route replacement that the model cannot authorize.
  pick($('destination'),[...stations,'hub'].map(k=>[k,names[k]]),chosen,'先选择一个席位');
@@ -128,8 +128,9 @@ function controls(){
  $('stage-stop').hidden=manual()||!['walking','paused'].includes(status());
  copy($('stage-stop'),status()==='paused'?'续走':'停步');
  $('enter').disabled=!s;$('enter').dataset.href=s?entryHref(walk,s):'';
- copy($('enter'),s?'进入 '+names[s]:'到达后进入该房间');
+ copy($('enter'),quiet?'进入和乐谱听证台':s?'进入 '+names[s]:'到达后进入该房间');
  $('technical').hidden=!technical;$('docent').hidden=s!=='lineage';
+ for(const id of ['audio-controls','audio','evidence'])$(id).hidden=quiet;
  pick($('direction'),choices.directions.map(o=>[o.id,o.label]),pending.direction,'选择拨后方向');
  pick($('damping'),choices.cutoffs.map(o=>[o.id,o.label]),pending.cutoff,'选择止音时刻');
  const badgeOptions=choices.docBadges.map(o=>[o.id,o.label]);
@@ -142,7 +143,8 @@ function controls(){
  $('badge').disabled=s!=='lineage'||!$('heard-badge').value||!$('document-badge').value||$('heard-badge').value===$('document-badge').value;
  copy($('local-task'),technical
   ?(s==='press'?'空弦先响，随后抬高音。':'先压高再拨，随后松回。')+' 模型只拨一次；你可另写方向和止音，听实际余音。'
-  :s==='lineage'?'中性提示只为区分说明牌，既不读取文档，也不演奏那些作品。':'到达一个席位后，才能亲自启动它的局部演示。');
+  :s==='lineage'?'中性提示只为区分说明牌，既不读取文档，也不演奏那些作品。'
+  :quiet?'这里是安静的廊门。进入后，在新房间里另行选择谱例和试听；本廊不会带入进度。':'到达练习席后，才能亲自启动它的局部演示。');
  copy($('written-choice'),written.direction?'当前托盘：'+option('directions',written.direction)+' · '+option('cutoffs',written.cutoff)+'。尚未播放不代表已经听见。':'当前托盘还没有写入选择。');
  copy($('library-note'),badges.length&&badgeRoles?'听觉说明：'+option('docBadges',badgeRoles.heard)+'；档案说明：'+option('docBadges',badgeRoles.document)+'。这些是你写的标记，不计成绩。':'说明牌只在这次停留显示。');
  $('stop-audio').disabled=!running;
@@ -244,7 +246,9 @@ function enter(){
  const href=entryHref(walk,walk.at);
  if(!href)return;
  stopVoice('已停下本廊声音。新房间不会接收这里的托盘、说明牌或试听凭据。');
- location.assign(href);
+ if(walk.at==='listening'){
+  const link=$('listening-entry');link.href=href;link.click();link.removeAttribute('href');
+ }else location.assign(href);
 }
 async function play(kind){
  if(leaving||document.hidden||muted)return;
@@ -308,8 +312,8 @@ for(const e of ['pointerleave','pointercancel','blur'])canvas.addEventListener(e
 canvas.addEventListener('keydown',e=>{
  if(!e.isTrusted||e.ctrlKey||e.altKey||e.metaKey)return;
  let f=null;const i=stations.indexOf(chosen);
- if(['1','2','3'].includes(e.key))f=()=>request(stations[Number(e.key)-1]);
- if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key))f=()=>request(stations[Math.max(0,Math.min(2,i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)))]);
+ if(/^[1-9]$/.test(e.key)&&stations[Number(e.key)-1])f=()=>request(stations[Number(e.key)-1]);
+ if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key))f=()=>request(stations[Math.max(0,Math.min(stations.length-1,i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)))]);
  if(e.key==='Enter')f=()=>{const k=!$('walk').disabled?'walk':!$('enter').disabled?'enter':!$('step-walk').hidden&&!$('step-walk').disabled?'step-walk':!$('stop-walk').disabled?'stop-walk':'destination';$(k).focus();};
  if(f){e.preventDefault();f();}
 });

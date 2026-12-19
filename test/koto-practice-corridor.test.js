@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import {
  getCorridor,createWalk,walkAt,updateWalk,entryHref,demoPlan,recordDemo,demoOutcome,chooseDocBadge,
 } from '../src/koto-practice-corridor-model.js';
+import {getKotoCorridorArchitecture} from '../src/koto-practice-corridor-architecture.js';
 
 const nodes={hub:[0,5.65],junction:[0,3.35],west:[-2,3.35],east:[2,3.35],
- press:[-3.25,1.60],release:[3.25,1.60],middle:[0,1.60],lineage:[0,-.40]};
+ press:[-3.25,1.60],release:[3.25,1.60],middle:[0,1.60],lineage:[0,-.40],listening:[-2.45,-.45]};
 const links={
  'hub/press':['hub','junction','west','press'],'hub/release':['hub','junction','east','release'],
  'hub/lineage':['hub','junction','middle','lineage'],'press/release':['press','west','junction','east','release'],
  'press/lineage':['press','west','junction','middle','lineage'],'release/lineage':['release','east','junction','middle','lineage'],
+ 'hub/listening':['hub','junction','middle','listening'],'press/listening':['press','west','junction','middle','listening'],
+ 'release/listening':['release','east','junction','middle','listening'],'lineage/listening':['lineage','middle','listening'],
 };
 const xy=p=>[p.x,p.z];
 const act=(w,kind,more={})=>updateWalk(w,{kind,...more});
@@ -45,11 +48,15 @@ function rectSpanClearance(a,b,r){
  return Math.min(rectDistance(a,r),rectDistance(b,r),...corners.map(p=>pointOn(p,a,b)));
 }
 
-test('every actual outbound and reversed tree segment is on the inward floor and clears all three benches with avatar width',()=>{
+test('all twenty directed routes retain their signed tree geometry and clear the floor, props, and four destination footprints',()=>{
  const room=getCorridor();
  assert.deepEqual(Object.fromEntries(room.nodes.map(n=>[n.id,xy(n)])),nodes);
  assert.equal(room.avatarRadius,.22);
- let clearance=Infinity;
+ assert.deepEqual(room.edges,[['hub','junction'],['junction','west'],['west','press'],['junction','east'],['east','release'],
+  ['junction','middle'],['middle','lineage'],['middle','listening']]);
+ const architecture=getKotoCorridorArchitecture(),staticRects=[...architecture.propKeepouts,
+  ...architecture.solids.filter(s=>s.max[1]>.01).map(s=>({minX:s.min[0],maxX:s.max[0],minZ:s.min[2],maxZ:s.max[2]}))];
+ let clearance=Infinity,legacyClearance=Infinity,obstacleClearance=Infinity,branchClearance=Infinity;
  for(const [names,ids] of Object.entries(links)){
   const [from,to]=names.split('/'),start=walkAt(from,to,0),finish=walkAt(from,to,80);
   assert.deepEqual(start.path.map(p=>p.id),ids);
@@ -58,10 +65,17 @@ test('every actual outbound and reversed tree segment is on the inward floor and
   const pairs=ids.slice(1).map((n,i)=>[nodes[ids[i]],nodes[n]]);
   const total=pairs.reduce((sum,[a,b])=>sum+Math.hypot(a[0]-b[0],a[1]-b[1]),0);
   close(start.totalDistance,total);close(walkAt(to,from,0).totalDistance,total);
-  const {minX,maxX,minZ,maxZ}=room.floor;
   for(const [a,b] of pairs){
-   for(const p of [a,b])assert.ok(p[0]>=minX+.22&&p[0]<=maxX-.22&&p[1]>=minZ+.22&&p[1]<=maxZ-.22);
-   for(const station of room.stations)clearance=Math.min(clearance,rectSpanClearance(a,b,station.obstacle));
+   for(const {minX,maxX,minZ,maxZ} of [room.floor,architecture.visualFloor])
+    for(const p of [a,b])assert.ok(p[0]>=minX+.22&&p[0]<=maxX-.22&&p[1]>=minZ+.22&&p[1]<=maxZ-.22);
+   for(const station of room.stations){
+    const c=rectSpanClearance(a,b,station.obstacle);
+    clearance=Math.min(clearance,c);
+    if([a,b].includes(nodes.listening))branchClearance=Math.min(branchClearance,c);
+    else if(station.id!=='listening')legacyClearance=Math.min(legacyClearance,c);
+   }
+   for(const r of staticRects)
+    obstacleClearance=Math.min(obstacleClearance,rectSpanClearance(a,b,r));
   }
   for(let i=0;i<=20;i++){
    const x=xy(walkAt(from,to,total*i/20).position),y=xy(walkAt(to,from,total*(20-i)/20).position);
@@ -69,8 +83,12 @@ test('every actual outbound and reversed tree segment is on the inward floor and
    assert.ok(pairs.some(([a,b])=>pointOn(x,a,b)<1e-10));
   }
  }
- close(clearance,.48);
+ close(legacyClearance,.48);
+ close(clearance,.40851123689715024);
  assert.ok(clearance>room.avatarRadius);
+ assert.ok(obstacleClearance>room.avatarRadius);
+ close(branchClearance,.40851123689715024);
+ assert.ok(branchClearance-room.avatarRadius>.18);
 });
 
 test('request, physical departure, step and actual arrival are distinct; only final explicit activation yields proper inert href',()=>{
@@ -197,4 +215,93 @@ test('readback requires exact completed applicable native plan, correct choice a
  assert.equal(demoOutcome(createWalk(),proof),null);
  assert.ok(Object.isFrozen(w)&&Object.isFrozen(plan.events[0].knots)&&Object.isFrozen(out));
  assert.deepEqual(Object.keys(out),['station','scope','direction','cutoff','attackCount','startCents','endCents','atMs','endMs','durationMs','reachedTarget','historicalEvidence']);
+});
+
+test('the fourth branch is a quiet route only, with no new synthetic note, document proof or indirect entry',()=>{
+ const model=getCorridor(),door=model.stations.at(-1);
+ assert.deepEqual(door,{id:'listening',label:'听证廊门',href:'./japanese-score-listening-desk.html',
+  x:-2.45,z:-1.55,obstacle:{minX:-3.24,maxX:-1.66,minZ:-1.79,maxZ:-1.30},approach:{x:-2.45,z:-.45}});
+ assert.equal(model.stations.length,4);
+ assert.deepEqual(Object.keys(model.options),['directions','cutoffs','docBadges']);
+ const pending=act(createWalk(),'request',{target:'listening'});
+ assert.equal(pending.status,'requested');assert.equal(entryHref(pending,'listening'),null);
+ assert.equal(act(pending,'step'),pending);
+ let w=act(pending,'depart');
+ for(const name of ['junction','middle']){
+  w=act(w,'step');
+  assert.equal(w.status,'walking');
+  assert.deepEqual(xy(w.position),nodes[name]);
+  assert.equal(entryHref(w,'listening'),null);
+ }
+ w=act(w,'step');
+ assert.deepEqual(xy(w.position),nodes.listening);
+ assert.equal(w.status,'arrived');assert.equal(w.at,'listening');
+ assert.equal(entryHref(w),'./japanese-score-listening-desk.html');
+ assert.equal(entryHref(w,'press'),null);
+ assert.equal(entryHref(w,'lineage'),null);
+ assert.equal(entryHref(structuredClone(w),'listening'),null);
+ assert.equal(demoPlan(w),null);
+ for(const {id:direction} of model.options.directions)for(const {id:cutoff} of model.options.cutoffs){
+  assert.equal(demoPlan(w,choose(direction,cutoff)),null);
+  assert.equal(recordDemo(demoPlan(w,choose(direction,cutoff)),true),null);
+ }
+ assert.deepEqual(chooseDocBadge(w,['model-only'],'cannot-prove-origin'),[]);
+ const lineage=go('lineage'),prior=recordDemo(demoPlan(lineage),true);
+ assert.ok(prior);
+ assert.equal(demoOutcome(w,prior),null);
+ assert.equal(demoOutcome(go('lineage',w),prior),null);
+ assert.equal(demoPlan(act(w,'reset')),null);
+});
+
+test('each directed route can walk outbound, pause and reverse exactly without changing legitimate legacy or quiet gates',()=>{
+ const stations=new Map(getCorridor().stations.map(s=>[s.id,s.href]));
+ for(const [key,initial] of Object.entries(links))for(const backward of [false,true]){
+  const [from,to]=backward?key.split('/').reverse():key.split('/');
+  const expected=backward?[...initial].reverse():initial;
+  const start=from==='hub'?createWalk():go(from);
+  assert.equal(start.at,from);
+  const requested=act(start,'request',{target:to});
+  assert.deepEqual(requested.path.map(x=>x.id),expected);
+  assert.equal(requested.at,from);assert.equal(entryHref(requested),null);
+  const unchanged=act(requested,'cancel');
+  assert.equal(unchanged.at,from);
+  assert.equal(entryHref(unchanged),stations.get(from)??null);
+  let w=act(requested,'depart');
+  for(const [i,next] of expected.slice(1).entries()){
+   assert.equal(entryHref(w),null);
+   w=act(w,'step');
+   assert.deepEqual(xy(w.position),nodes[next]);
+   assert.equal(w.at,i===expected.length-2?to:null);
+  }
+  assert.equal(entryHref(w),stations.get(to)??null);
+  assert.equal(w.status,to==='hub'?'idle':'arrived');
+
+  // Reverse from a true interior point, not a vertex or fabricated state.
+  w=act(requested,'depart');
+  const total=w.totalDistance,mid=total*.53;
+  for(let i=0;i<40&&mid-w.distance>1e-9;i++)w=act(w,'advance',{distance:Math.min(.73,mid-w.distance)});
+  close(w.distance,mid);
+  const q=xy(w.position),onPath=xy(walkAt(from,to,mid).position);
+  close(onPath[0],q[0]);close(onPath[1],q[1]);
+  const p=act(w,'pause');
+  assert.equal(p.status,'paused');assert.equal(act(p,'step'),p);
+  const turn=act(p,'cancel');
+  assert.equal(turn.direction,'back');
+  assert.deepEqual(xy(turn.position),q);
+  assert.equal(entryHref(turn),null);
+  w=act(turn,'depart');
+  w=act(w,'advance',{distance:.3});
+  close(w.distance,mid-.3);
+  assert.equal(entryHref(w),null);
+  for(let i=0;i<15&&w.status==='walking';i++){
+   const distance=w.distance;
+   w=act(w,'step');
+   if(w.status==='walking'){
+    assert.ok(w.distance<distance);assert.equal(entryHref(w),null);
+   }
+  }
+  assert.deepEqual(xy(w.position),nodes[from]);
+  assert.equal(w.at,from);
+  assert.equal(entryHref(w),stations.get(from)??null);
+ }
 });

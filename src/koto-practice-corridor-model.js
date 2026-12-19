@@ -4,10 +4,10 @@ const NODES=[
  {id:'hub',x:0,z:5.65},{id:'junction',x:0,z:3.35},
  {id:'west',x:-2,z:3.35},{id:'east',x:2,z:3.35},
  {id:'press',x:-3.25,z:1.60},{id:'release',x:3.25,z:1.60},
- {id:'middle',x:0,z:1.60},{id:'lineage',x:0,z:-.40},
+ {id:'middle',x:0,z:1.60},{id:'lineage',x:0,z:-.40},{id:'listening',x:-2.45,z:-.45},
 ];
 const EDGES=[['hub','junction'],['junction','west'],['west','press'],['junction','east'],['east','release'],
- ['junction','middle'],['middle','lineage']];
+ ['junction','middle'],['middle','lineage'],['middle','listening']];
 const FLOOR={minX:-5.60,maxX:5.60,minZ:-2.50,maxZ:6.60},RADIUS=.22,ADVANCE_CAP=1.25,EPS=1e-9;
 const STATIONS=[
  {id:'press',label:'拨后押弦',href:'./koto-press-studio.html',x:-3.25,z:.72,
@@ -16,6 +16,8 @@ const STATIONS=[
   obstacle:{minX:2.25,maxX:4.25,minZ:.25,maxZ:1.12}},
  {id:'lineage',label:'文献书架',href:'./koto-lineage-gallery.html',x:0,z:-1.38,
   obstacle:{minX:-1.05,maxX:1.05,minZ:-1.84,maxZ:-.94}},
+ {id:'listening',label:'听证廊门',href:'./japanese-score-listening-desk.html',x:-2.45,z:-1.55,
+  obstacle:{minX:-3.24,maxX:-1.66,minZ:-1.79,maxZ:-1.30}},
 ];
 const OPTIONS={
  directions:[{id:'up',label:'拨响后上行（起始为空弦）'},{id:'down',label:'拨响后下行（起始已押高）'},{id:'steady',label:'本台起始音高不变'}],
@@ -144,7 +146,10 @@ const document=()=>({kind:'synthetic',scope:'doc',station:'lineage',durationMs:6
 export function demoPlan(walk,choice){
  const v=visited(walk);
  if(!v)return null;
- const plan=v.station==='lineage'?document():technical(v.station,choice);
+ // Arrival opens navigation only at the quiet door. New doors must never
+ // accidentally reuse the two technique benches' synthetic evidence.
+ const plan=v.station==='lineage'?document():
+  ['press','release'].includes(v.station)?technical(v.station,choice):null;
  if(!plan)return null;
  deep(plan);PLAN_META.set(plan,{...v,plan});return plan;
 }

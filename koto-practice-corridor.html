@@ -7,14 +7,14 @@
 <header class="kpc-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#koto-practice-corridor">学院图谱</a></header>
 <main>
 <header class="kpc-hero"><p class="kpc-kicker">KOTO WING / AFTER THE PLUCK</p><h1>筝弦排练长廊</h1>
-<p>沿木格屏风绕到三处席位：先追踪一次拨弦之后的音高，再辨认何时真的止音。最后到书架前拆开“模型里听见的”和“档案能证明的”。</p></header>
+<p>沿木格屏风绕到四处席位：两个练习席听音高和止音，文献书架分清合成提示与馆藏证据。往西侧深处走，经听证廊门进入和乐谱听证台。</p></header>
 <div class="kpc-layout">
 <section class="kpc-card kpc-stage" aria-labelledby="kpc-stage-title"><div class="kpc-heading"><div><p class="kpc-kicker">01 / TIMBER ATRIUM</p><h2 id="kpc-stage-title">廊内路线</h2></div><div class="kpc-stage-status"><p id="kpc-arrival-mark">入口</p><button id="kpc-stage-stop" type="button" hidden>停步</button></div></div>
 <p id="kpc-stage-key">选席只预选目的地；点击步行才出发。须绕过格栅并到达门牌，随后可另行选择进入。</p>
 <div class="kpc-quality"><button id="kpc-stage-quality" type="button" hidden aria-describedby="kpc-stage-presentation">使用立体材质</button><p id="kpc-stage-presentation">画面设置不改变步行、试听或已写入的托盘。</p></div>
-<canvas id="kpc-canvas" tabindex="0" aria-label="可选三处席位的筝弦排练长廊" aria-describedby="kpc-stage-key kpc-stage-keys"></canvas>
+<canvas id="kpc-canvas" tabindex="0" aria-label="可选四处席位的筝弦排练长廊" aria-describedby="kpc-stage-key kpc-stage-keys"></canvas>
 <p id="kpc-fallback" hidden>不使用画布时，仍可按此路线到达各席，文字会记录目前所在与可用动作。</p>
-<p id="kpc-stage-keys" class="kpc-micro">舞台键盘：方向键或 1–3 选席；Enter 回到步行操作。</p>
+<p id="kpc-stage-keys" class="kpc-micro">舞台键盘：方向键或 1–4 选席；Enter 回到步行操作。</p>
 <p class="kpc-return"><a id="kpc-return-controls" href="#kpc-controls">返回步行与席位操作 ↑</a></p>
 </section>
 <div class="kpc-side">
@@ -22,10 +22,10 @@
 <label class="kpc-control">目的地<select id="kpc-destination"></select></label>
 <div class="kpc-actions"><button id="kpc-walk" class="kpc-primary" type="button">沿廊步行</button><button id="kpc-stop-walk" type="button" disabled>停在当前位置</button><button id="kpc-step-walk" type="button" hidden disabled>前进到下一节点</button><button id="kpc-cancel-walk" type="button" disabled>撤销行程</button></div>
 <p id="kpc-position" data-state="idle" role="status">位于入口。</p>
-<div class="kpc-actions"><button id="kpc-enter" class="kpc-primary" type="button" disabled>到达后进入该房间</button></div>
+<div class="kpc-actions"><button id="kpc-enter" class="kpc-primary" type="button" disabled>到达后进入该房间</button><a id="kpc-listening-entry" referrerpolicy="no-referrer" rel="noreferrer" hidden>进入和乐谱听证台</a></div>
 <details id="kpc-direct" hidden><summary>不使用画布，直接打开原房间</summary>
 <p>便捷入口不会记作步行抵达，不会带入长廊草稿。</p>
-<ul><li><a href="./koto-press-studio.html">拨后押弦 · 箏押手工坊</a></li><li><a href="./koto-release-studio.html">松押余音 · 箏松押余音室</a></li><li><a href="./koto-lineage-gallery.html">文献书架 · 筝曲版本与传承厅</a></li></ul>
+<ul><li><a href="./koto-press-studio.html">拨后押弦 · 箏押手工坊</a></li><li><a href="./koto-release-studio.html">松押余音 · 箏松押余音室</a></li><li><a href="./koto-lineage-gallery.html">文献书架 · 筝曲版本与传承厅</a></li><li><a href="./japanese-score-listening-desk.html" referrerpolicy="no-referrer" rel="noreferrer">听证廊门 · 和乐谱听证台</a></li></ul>
 </details>
 </section>
 <section class="kpc-card" aria-labelledby="kpc-listen-title"><p class="kpc-kicker">03 / HEAR THE SAME ORIGINAL ATTACK</p><h2 id="kpc-listen-title">当下席位的练习托盘</h2>
@@ -41,7 +41,7 @@
 <div class="kpc-actions"><button id="kpc-badge" class="kpc-primary" type="button">放置两枚说明牌</button><button id="kpc-play-docent" type="button">听书架的中性提示</button></div>
 <p id="kpc-library-note"></p>
 </div>
-<div class="kpc-actions kpc-aux"><button id="kpc-stop-audio" type="button" disabled>停下声音</button><label><input id="kpc-mute" type="checkbox">静音</label></div>
+<div id="kpc-audio-controls" class="kpc-actions kpc-aux"><button id="kpc-stop-audio" type="button" disabled>停下声音</button><label><input id="kpc-mute" type="checkbox">静音</label></div>
 <p id="kpc-audio" data-active="false" data-mode="" role="status">没有声音会随到达自动播放。</p>
 <p id="kpc-evidence"></p>
 </section>

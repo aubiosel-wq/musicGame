@@ -119,7 +119,7 @@ test('old projection is recovered across landscape, mobile, awkward aspect ratio
  const data=getCorridor();
  const solids=getKotoCorridorArchitecture().solids;
  const landmarks=[...solids.flatMap(s=>[s.min,s.max]),...data.nodes.flatMap(q=>[[q.x,0,q.z],[q.x,.56,q.z]]),
-  ...data.stations.map(q=>[q.x,.9,q.z]),[-1.17,1.03,2.48],[1.17,1.03,2.48],[.261,.47,-1.229]];
+  ...data.stations.map(q=>q.id==='listening'?[q.x,1.52,q.obstacle.maxZ]:[q.x,.9,q.z]),[-1.17,1.03,2.48],[1.17,1.03,2.48],[.261,.47,-1.229]];
  for(const [width,height] of [[320,350],[390,447],[641,370],[700,418],[900,580.25],[1440,670],[366.375,768]]){
   const p=projectKotoPracticeCorridor(width,height,data),matrix=corridorProjectionMatrix(p);
   assert.ok(matrix instanceof Float32Array&&matrix.length===16);
@@ -137,9 +137,14 @@ test('old projection is recovered across landscape, mobile, awkward aspect ratio
    assert.ok(target.w>=44&&target.h>=44);
    assert.equal(hitKotoPracticeCorridor(p,target.x,target.y),target);
    const s=byId(data.stations,target.id);
-   assert.deepEqual(target.anchor,p.point(s.x,.9,s.z));
+   assert.deepEqual(target.anchor,s.id==='listening'?p.point(s.x,1.52,s.obstacle.maxZ):p.point(s.x,.9,s.z));
+   assert.ok(target.left>=0&&target.right<=width&&target.top>=0&&target.bottom<=height);
+   for(const other of p.targets.filter(q=>q!==target))
+    assert.ok(target.right<other.left||target.left>other.right||target.bottom<other.top||target.top>other.bottom,'targets never mask one another');
   }
   assert.equal(hitKotoPracticeCorridor(p,width*.5,4),null);
+  const classic={...data,stations:data.stations.filter(s=>s.id!=='listening')};
+  assert.deepEqual(p.targets.slice(0,3),projectKotoPracticeCorridor(width,height,classic).targets);
  }
 });
 
