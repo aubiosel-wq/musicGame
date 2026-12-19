@@ -83,8 +83,8 @@
           2
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["pop-band-rehearsal"]
     },
     {
       "row": "ENVC-361",

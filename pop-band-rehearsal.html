@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b26">
+<title>现代乐队备课厅 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/pop-band-rehearsal.css">
+<script type="module" src="./src/pop-band-rehearsal-game.js"></script>
+</head>
+<body>
+<a class="pbr-skip" href="#pbr-controls">跳到备课控件</a>
+<header class="pbr-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#pop-band-rehearsal">学院图谱</a></header>
+<main>
+<header class="pbr-intro">
+  <p class="pbr-kicker">备课演练 / 现代乐队</p>
+  <h1>现代乐队备课厅</h1>
+  <p>你负责带一支模拟的学生乐队。先听鼓手怎样保持拍点，再写下学员的两个贝斯音：第一音给键盘让出入口，第二音等入口过后再回应。</p>
+  <div class="pbr-actions pbr-cases" role="group" aria-label="切换备课案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 四拍排练</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 六八拍排练</button>
+  </div>
+  <p id="pbr-mode-note" class="pbr-note">这是教师备课的角色演练。学员、教师与声音均为模拟，不采集任何人的录音或表现资料。</p>
+</header>
+<div class="pbr-workspace">
+  <section class="pbr-panel pbr-stage" aria-labelledby="pbr-stage-title">
+    <div class="pbr-panel-heading"><div><p class="pbr-kicker">01 / 乐队席位</p><h2 id="pbr-stage-title">合奏排练棚</h2></div><span class="pbr-badge">原创示意</span></div>
+    <p id="pbr-stage-key">选鼓、贝斯或键盘的实际席位，沿同一条排练尺辨认各自何时发声。选席位不启动试听，也不写入草稿。</p>
+    <canvas id="pbr-canvas" tabindex="0" aria-label="鼓手、贝斯和键盘的空间席位与排练时间" aria-describedby="pbr-stage-key pbr-stage-keys"></canvas>
+    <p id="pbr-fallback" hidden>未使用画布：下方有同样的席位选择和按角色分列的排练时间。</p>
+    <p id="pbr-stage-keys" class="pbr-note">聚焦排练棚后，左右键切换三个席位；也可用下方的原生席位选择。</p>
+    <p class="pbr-return"><a id="pbr-return-controls" href="#pbr-controls">回到备课控件 ↓</a></p>
+  </section>
+  <section class="pbr-panel pbr-sheet" id="pbr-controls" tabindex="-1" aria-labelledby="pbr-sheet-title">
+    <p class="pbr-kicker">02 / 写下学员的两音</p>
+    <h2 id="pbr-sheet-title">安排演奏与提示</h2>
+    <div id="pbr-summary" aria-label="当前案例的固定拍点和键盘入点"></div>
+    <div class="pbr-fields">
+      <label>查看席位<select id="pbr-station" aria-label="查看席位"><option value="drums">鼓手 · 固定时钟</option><option value="bass">贝斯 · 学员两音</option><option value="keys">键盘 · 固定入场</option></select></label>
+      <label>编辑项目<select id="pbr-field" aria-label="编辑项目"></select></label>
+      <label class="pbr-choice">本项预选<select id="pbr-value" aria-label="本项预选"></select></label>
+    </div>
+    <div class="pbr-actions"><button id="pbr-commit" type="button" class="pbr-primary" disabled>写入当前项目</button><button id="pbr-clear" type="button" disabled>清除此项</button></div>
+    <p id="pbr-status" role="status">选择并写入两个音的起点、时值、音高，再决定教师怎样提示。</p>
+    <ul id="pbr-draft" aria-label="实际写入的两个贝斯音和教学提示"></ul>
+  </section>
+</div>
+<div class="pbr-workspace pbr-review">
+  <section class="pbr-panel" aria-labelledby="pbr-listen-title">
+    <p class="pbr-kicker">03 / 分开听，再合起来</p>
+    <h2 id="pbr-listen-title">试听同一条排练尺</h2>
+    <p>固定声部和学员草稿使用同一条时间尺。只听学员与全队对照，才能分辨谁完成了哪一部分。试听不自动开始。</p>
+    <div class="pbr-actions pbr-transport">
+      <button type="button" id="pbr-play-clock">只听鼓点</button>
+      <button type="button" id="pbr-play-keys">只听键盘</button>
+      <button type="button" id="pbr-play-learner">只听学员贝斯</button>
+      <button type="button" id="pbr-play-full">试听全队</button>
+      <button type="button" id="pbr-stop" disabled>停止试听</button>
+    </div>
+    <label class="pbr-visual-only"><input type="checkbox" id="pbr-visual-only"> 仅核对画面和谱面，不记作听过</label>
+    <p id="pbr-playhead">排练时间尺待命。</p>
+    <p id="pbr-play-proof">当前草稿尚未完成试听。</p>
+    <div id="pbr-role-proof" aria-label="排练尺上的角色和时间"></div>
+  </section>
+  <section class="pbr-panel" aria-labelledby="pbr-check-title">
+    <p class="pbr-kicker">04 / 试教前核对</p>
+    <h2 id="pbr-check-title">学员能独立完成吗？</h2>
+    <p>核对两音在时间尺的位置、收音和音高，也留意教师是先提示，还是在学员演奏时一起发声。一段合成演练不会判断真实孩子的学习表现。</p>
+    <div class="pbr-actions"><button type="button" id="pbr-check" class="pbr-primary" disabled>核对备课方案</button><button type="button" id="pbr-reset">清空本案草稿</button></div>
+    <div id="pbr-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>乐谱、场景与声音均为原创合成教学示意。不是实际课堂录像、学生评估或通用教学认证。 <a href="./learning-atlas.html#pop-band-rehearsal">回学院图谱</a></footer>
+</main>
+</body>
+</html>
