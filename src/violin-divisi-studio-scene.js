@@ -35,21 +35,46 @@ function button(c,t,copy,active,focus){
 export function drawViolinDivisi(c,p,study,draft,view){
  const {w,h,cx,players,slots,roles,portal}=p,active=study.slots[view.slot],
   take=draft.takes.find(t=>t.id===view.take),layer=take.slots[view.slot];
- const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#47616a');bg.addColorStop(.42,'#304c56');bg.addColorStop(1,'#252b3d');
- c.fillStyle=bg;c.fillRect(0,0,w,h);
- const glow=c.createRadialGradient(cx,h*.23,8,cx,h*.27,w*.61);glow.addColorStop(0,'#f2d7a83b');glow.addColorStop(1,'#f2d7a800');
- c.fillStyle=glow;c.fillRect(0,0,w,h);
- for(let i=-6;i<=6;i++)path(c,[[cx+i*10,p.first-43],[cx+i*w*.126,h-135]],null,'#86a0a045');
- for(let j=0;j<6;j++){
-  const y=p.first-13+j*28;path(c,[[7,y],[w-7,y]],null,'#8d9f9b40');
+ if(view.backplate){
+  // Room materials are separate from all musical and interactive geometry.
+  c.fillStyle='#263944';c.fillRect(0,0,w,h);c.drawImage(view.backplate,0,0,w,h);
+  const shade=c.createLinearGradient(0,0,0,h);
+  shade.addColorStop(0,'#14252d28');shade.addColorStop(.31,'#172d3920');
+  shade.addColorStop(.62,'#1b2d3a35');shade.addColorStop(1,'#1727398c');
+  c.fillStyle=shade;c.fillRect(0,0,w,h);
+ }else{
+  const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#47616a');bg.addColorStop(.42,'#304c56');bg.addColorStop(1,'#252b3d');
+  c.fillStyle=bg;c.fillRect(0,0,w,h);
+  const glow=c.createRadialGradient(cx,h*.23,8,cx,h*.27,w*.61);glow.addColorStop(0,'#f2d7a83b');glow.addColorStop(1,'#f2d7a800');
+  c.fillStyle=glow;c.fillRect(0,0,w,h);
+  for(let i=-6;i<=6;i++)path(c,[[cx+i*10,p.first-43],[cx+i*w*.126,h-135]],null,'#86a0a045');
+  for(let j=0;j<6;j++){
+   const y=p.first-13+j*28;path(c,[[7,y],[w-7,y]],null,'#8d9f9b40');
+  }
  }
  label(c,'VIOLIN SECTION / TWO DESKS',cx,25,'#fae1ba',12,w-20);
  for(const n of [1,2]){
   const seats=players.filter(p=>p.desk===n),x=seats.reduce((sum,p)=>sum+p.x,0)/2,
    l=Math.max(14,x-Math.min(w*.16,96)),r=Math.min(w-14,x+Math.min(w*.16,96));
   const top=p.first-24,bottom=p.second+32;
-  path(c,[[l,top],[r,top-9],[r+6,bottom],[l-6,bottom]],'#3c4f55','#8c9a97');
-  path(c,[[l-6,bottom],[r+6,bottom],[r+3,bottom+7],[l-5,bottom+11]],'#263840','#627f88');
+  if(view.backplate){
+   // Ground the teaching desk in the backplate without changing its old outline,
+   // screen-space roles, hit coordinates, chips or typography.
+   const foot=Math.max(bottom+44,Math.round(h*.552)),span=r-l;
+   oval(c,x,foot+2,span*.50,Math.max(3,span*.042),'#111e296e');
+   for(const [stem,lean] of [[l+7,-5],[r-7,5]]){
+    path(c,[[stem-2,bottom-2],[stem+3,bottom-2],[stem+lean+3,foot],[stem+lean-2,foot]],
+      '#263b3e','#7c806f');
+    path(c,[[stem+3,bottom-1],[stem+lean+3,foot-1]],null,'#bda48187');
+   }
+   const glass=c.createLinearGradient(0,top,0,bottom);
+   glass.addColorStop(0,'#556461bc');glass.addColorStop(.48,'#395557a4');glass.addColorStop(1,'#2d4a5791');
+   path(c,[[l,top],[r,top-9],[r+6,bottom],[l-6,bottom]],glass,'#9eaca5');
+   path(c,[[l-6,bottom],[r+6,bottom],[r+3,bottom+7],[l-5,bottom+11]],'#344b50c7','#819591');
+  }else{
+   path(c,[[l,top],[r,top-9],[r+6,bottom],[l-6,bottom]],'#3c4f55','#8c9a97');
+   path(c,[[l-6,bottom],[r+6,bottom],[r+3,bottom+7],[l-5,bottom+11]],'#263840','#627f88');
+  }
   label(c,'第 '+n+' 桌',x,top-13,'#e3dabe',11,100);
  }
  const deckY=p.second+64,base=Math.min(h-162,deckY+39),focused=t=>view.focus?.kind===t.kind&&view.focus.value===t.value;

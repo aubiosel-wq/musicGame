@@ -19,11 +19,15 @@
   <p id="vdi-selection" role="status"></p>
  </section>
  <div class="vdi-grid">
- <section class="vdi-card vdi-stage-card" id="vdi-stage" aria-labelledby="vdi-stage-title">
+ <section class="vdi-card vdi-stage-card" id="vdi-stage" data-stage-renderer="canvas2d" aria-labelledby="vdi-stage-title">
   <p class="vdi-kicker">01 / VIOLIN SEATS AND THE TWO LINES</p><h2 id="vdi-stage-title">两桌、四个实际发声位</h2>
   <p id="vdi-stage-key">点座位预选演奏员，点下方谱槽或分工牌；按写入才改变草稿。座位位置只是合成试听的分布，不是真实舞台声学。门牌只打开交接预览，不会直接离开。</p>
-  <canvas id="vdi-canvas" tabindex="0" aria-label="立体两桌小提琴、谱槽和声部分配" aria-describedby="vdi-stage-key vdi-stage-keys"></canvas>
+  <canvas id="vdi-canvas" data-stage-renderer="canvas2d" tabindex="0" aria-label="立体两桌小提琴、谱槽和声部分配" aria-describedby="vdi-stage-key vdi-stage-keys"></canvas>
   <p id="vdi-fallback" hidden>不使用画布仍可在上方选演奏员与谱槽、写分工，并在下方试听与核对。</p>
+  <div class="vdi-stage-presentation">
+   <button type="button" id="vdi-stage-quality" data-action="retry" aria-describedby="vdi-stage-presentation" hidden>重试立体布景</button>
+   <p id="vdi-stage-presentation" role="status">舞台布景不会改变座位、谱面或试听。</p>
+  </div>
   <p id="vdi-stage-keys" class="vdi-small">舞台键盘：上下换座位，左右换分工，Page Up / Down 换谱槽；Home 选门牌，Enter 确认所选。未选门牌时可回到写入。</p>
   <p id="vdi-preview" role="status"></p><p class="vdi-return"><a id="vdi-return-controls" href="#vdi-controls">↑ 回到写入与试听</a></p>
   <div class="vdi-actions"><button type="button" id="vdi-play-player">只听所选演奏员</button><button type="button" id="vdi-play-desk">只听所在谱桌</button>

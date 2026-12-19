@@ -58,3 +58,9 @@ h1,h2,p{margin:0 0 .48rem}h1{font-family:Georgia,"Songti SC",serif;font-size:cla
 #vdi-passage-status{margin:.45rem 0 .15rem;min-height:1.45em;scroll-margin-block:.6rem}
 #vdi-passage-status:focus-visible{outline-offset:1px}
 @media(forced-colors:active){.vdi-passage,.vdi-passage li{border-color:CanvasText}}
+
+.vdi-stage-presentation{display:flex;flex-wrap:wrap;align-items:center;gap:.24rem .56rem;margin:.36rem 0}
+.vdi-stage-presentation button{min-width:44px;min-height:44px;flex:none}
+#vdi-stage-presentation{margin:0;flex:1 1 12rem;color:#e2ded1;font-size:.8rem;line-height:1.42}
+@media(max-width:432px){.vdi-stage-presentation button{font-size:.82rem}}
+@media(forced-colors:active){#vdi-stage-presentation{color:CanvasText}}

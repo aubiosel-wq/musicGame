@@ -1,10 +1,11 @@
 import {getStudy,emptyDraft,update,grade,auditionPlan,localStringOptions} from './violin-divisi-studio-model.js';
 import {createViolinDivisiAudio} from './violin-divisi-studio-audio.js';
 import {projectViolinDivisi,hitViolinDivisi,drawViolinDivisi} from './violin-divisi-studio-scene.js';
+import {createViolinDivisiStageDepth} from './violin-divisi-stage-depth.js';
 import {CHAIR_HANDOFF_KEY,createSourceCheck,sourceHandoffRoles,createHandoffTicket,handoffHash} from './violin-chair-handoff-model.js';
 
 const $=id=>document.getElementById('vdi-'+id),canvas=$('canvas'),audio=createViolinDivisiAudio();
-const forced=matchMedia('(forced-colors: active)');
+const forced=matchMedia('(forced-colors: active)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const draftByStudy={guide:emptyDraft('guide'),transfer:emptyDraft('transfer')};
 const takeLabel={a:'A 双音尝试',b:'B 分奏方案',fixed:'固定谱面'};
 const cause={
@@ -18,23 +19,78 @@ let id='guide',study=getStudy(id),draft=draftByStudy[id],take='a',slot=0,player=
 let focus=null,fit=null,pointer=null,playing=null,version=0,unlocked=false,playProofText='';
 const table={a:[],b:[]};
 let sourceCheck=null,passageOpen=false,passageIssue='',passageSending=false,shownRoles='',portalTap=null;
+let depth=null,depthSnapshot=null,depthKey='',depthIssue='',depthEpoch=0,simpleStage=false,stageInPage=true;
 const put=(n,k,v)=>{const s=String(v??'');if(n.dataset[k]!==s)n.dataset[k]=s;};
 const say=(n,v)=>{if(n.textContent!==v)n.textContent=v;};
 const current=()=>draft.takes[take==='a'?0:1].slots[slot];
 const person=()=>study.players.find(p=>p.id===player);
 const labelItem=(list,id)=>list.find(x=>x.id===id)?.label??'未写入';
+function disposeDepth(){
+ depthEpoch++;
+ const old=depth;depth=null;depthSnapshot=null;depthKey='';
+ try{old?.dispose();}catch{/* keep the original painting path usable */}
+}
+function stagePresentation(mode){
+ const quality=$('stage-quality'),native=mode==='native',retry=mode!=='webgl2';
+ put(canvas,'stageRenderer',mode);put($('stage'),'stageRenderer',mode);
+ quality.hidden=native;quality.disabled=native||reduced.matches;
+ put(quality,'action',retry?'retry':'simplify');
+ say(quality,retry?(simpleStage?'启用立体布景':'重试立体布景'):'简化舞台画面');
+ const copy=native?'使用原生控制；分工、试听与核对均保留。':
+  reduced.matches?'已按减少动态效果偏好使用简化画面。':
+  !retry?'立体布景已开启；只改变画面，不改变分工或声音。':
+  simpleStage?'舞台画面已简化；本页可重新启用立体布景。':
+  depthIssue==='lost'?'立体布景已中断，已切换到简化画面。可重试。':
+  depthIssue==='size'?'当前窗口使用简化画面；更改尺寸后可恢复立体布景。':
+  '当前使用简化画面。可重试；分工、试听和谱面不受影响。';
+ say($('stage-presentation'),copy);
+}
+function stageBackdrop(w,h,dpr){
+ if(!stageInPage||simpleStage||forced.matches||reduced.matches||depthIssue==='lost'||depthIssue==='unavailable')return null;
+ if(document.hidden)return depthSnapshot;
+ if(depth?.status==='lost'){depthIssue='lost';disposeDepth();return null;}
+ const density=Math.min(1.5,dpr),key=[w,h,density].join('/');
+ if(key===depthKey)return depthSnapshot;
+ if(!depth){
+  const epoch=++depthEpoch;
+  try{
+   depth=createViolinDivisiStageDepth({onInvalidate:()=>{
+    if(epoch!==depthEpoch||!stageInPage)return;
+    depthIssue='lost';disposeDepth();draw();
+   }});
+  }catch{depthIssue='unavailable';return null;}
+ }
+ const owner=depth;depthKey=key;
+ try{
+  const frame=owner.frame(w,h,density);
+  if(depth!==owner)return null; // a loss notification may have disposed the old instance
+  depthSnapshot=frame;
+ }catch{depthIssue='unavailable';disposeDepth();return null;}
+ if(depthSnapshot)depthIssue='';
+ else if(owner.status==='unavailable'||owner.status==='lost'){
+  depthIssue=owner.status;disposeDepth();
+ }else depthIssue='size'; // cache the failed size, but a later valid resize can restore
+ return depthSnapshot;
+}
+
 function draw(){
  if(!ctx||canvas.hidden||forced.matches)return;
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  const dpr=Math.min(2,Math.max(1,devicePixelRatio||1)),bw=Math.round(w*dpr),bh=Math.round(h*dpr);
  if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
  ctx.setTransform(bw/w,0,0,bh/h,0,0);
- const view={take,slot,player,pendingAssignment,focus,passageStatus:$('passage').dataset.state};
+ const backplate=stageBackdrop(w,h,dpr);
+ stagePresentation(backplate?'webgl2':'canvas2d');
+ const view={take,slot,player,pendingAssignment,focus,passageStatus:$('passage').dataset.state,backplate};
  fit=projectViolinDivisi(w,h,view);drawViolinDivisi(ctx,fit,study,draft,view);
 }
 function useCanvas(){
- const visible=Boolean(ctx&&!forced.matches);canvas.hidden=!visible;$('fallback').hidden=visible;$('stage-keys').hidden=!visible;
- if(visible)draw();
+ const visible=Boolean(ctx&&!forced.matches),focusLost=(!visible&&document.activeElement===canvas)||
+  ((!visible||reduced.matches)&&document.activeElement===$('stage-quality'));
+ canvas.hidden=!visible;$('fallback').hidden=visible;$('stage-keys').hidden=!visible;
+ if(!visible||reduced.matches)disposeDepth();
+ if(visible)draw();else stagePresentation('native');
+ if(focusLost)$('player').focus({preventScroll:true});
 }
 function clearGrade(){
  sourceCheck=null;passageOpen=false;passageIssue='';
@@ -329,8 +385,18 @@ canvas.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('resize',draw,{passive:true});if(globalThis.ResizeObserver)new ResizeObserver(draw).observe(canvas);
-forced.addEventListener?.('change',useCanvas);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing!==null)stop('切到后台，试听停止。');});
-window.addEventListener('pagehide',()=>stop());for(const a of document.querySelectorAll('.vdi-nav a'))a.addEventListener('click',()=>stop());
+forced.addEventListener?.('change',useCanvas);reduced.addEventListener?.('change',useCanvas);
+$('stage-quality').addEventListener('click',event=>{
+ if(!event.isTrusted||!stageInPage||!ctx||forced.matches||reduced.matches)return;
+ simpleStage=canvas.dataset.stageRenderer==='webgl2';
+ depthIssue='';disposeDepth();draw();
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(playing!==null)stop('切到后台，试听停止。');}
+ else if(stageInPage)useCanvas();
+});
+window.addEventListener('pagehide',()=>{stageInPage=false;disposeDepth();stop();});
+window.addEventListener('pageshow',()=>{if(!stageInPage){stageInPage=true;useCanvas();}});
+for(const a of document.querySelectorAll('.vdi-nav a'))a.addEventListener('click',()=>stop());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing)stop('已停止试听。');});
 readInputs();useCanvas();refresh();
