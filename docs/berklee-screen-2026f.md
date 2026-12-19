@@ -10,4 +10,6 @@
 | 更长的叙事配乐 | 同一主题为两段剧情重写不同时长及编制，保留两个版本并用影片时间锚解释选择 | 固定窗口通过即证明叙事、美学或完整短片制作质量 |
 | 真制作与作品集 | 以原创或已授许可片段做实际录音、分轨送审、交付和教师复评；文件／许可与合成练习各自列证据 | 合成 WebAudio、假设预算能替代真实录音与专业项目 |
 
+双镜头配乐现有一个局部试点：[银幕动机配乐台](screen-motif-atelier.md)。它把 [SCRN-240](https://college.berklee.edu/courses/scrn-240) 的主题发展与 [FILM-207](https://college.berklee.edu/courses/film-207) 的原创短配乐联系到一个有界委托。真实整片、导演评审、可排练分谱和课程覆盖仍是独立缺口；本条不更改课程学分或专业验收卡分母。
+
 独立实践参考 [现场键盘合奏指挥](https://college.berklee.edu/conducting-2-live-keyboard-ensemble)、[媒体配器](https://college.berklee.edu/introduction-composition-and-orchestration-media-composers)、[音序工作流](https://college.berklee.edu/introduction-scoring-technology-media-composers)、[资深作品集课程](https://college.berklee.edu/senior-portfolio-and-seminar-film-scoring)。课程材料与人类考核不复制，不使用商用乐曲或等待外部联系便可继续开发原创练习。游戏证据目前分为局部样本、有界缺口、真实实践三类，显示数量但不换算学分。

@@ -57,6 +57,7 @@ export const SPECIALIST_PATHS=f([
   ['intersample-peak-lab','在采样点与过采样重建中分别找最高点，核对为什么同样的采样峰值不一定留出同样的余量。','真峰值 峰间重建 样本 采样 过采样 dBTP 音频交付'],
   ['loudness-delivery-booth','对同峰值的独立节目测整段响度，确认采样余量并说明何时必须返工。','节目响度 采样峰值 LUFS dBFS 增益 广播母带 交付 返工'],
   ['spotting-room','配分镜、定命中点，并让对白窗口真的安静。','影视 配乐 画面 台词 对白 命中 spotting'],
+  ['screen-motif-atelier','为不同的镜头改写同一主题，保留音程身份，让末音起音对准动作。','主题 动机 原创 两镜 对画 配乐 影视 转调 移调 leitmotif'],
   ['early-field','移动听位与墙面，核对一阶反射和有效试听。','声学 反射 滤波 前后对比 干声 湿声'],
   ['sync-conform-lab','用两个时钟的板点区分固定偏移、漂移和跳变。','双源同步 漂移 时码 校正 conform'],
   ['stem-null-studio','精确到采样地重建分轨与总轨，检查互相抵消掩盖的错误。','合轨 分轨 静默 极性 采样 null test'],

@@ -74,6 +74,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'showcase-journey', file: 'showcase-journey.html', title: '音乐会登台路线', icon: 'route' }),
   Object.freeze({ id: 'listening-experiment', file: 'listening-experiment.html', title: '听辨实验设计舱', icon: 'ear' }),
   Object.freeze({ id: 'spotting-room', file: 'spotting-room.html', title: '分镜配乐台', icon: 'studio' }),
+  Object.freeze({ id: 'screen-motif-atelier', file: 'screen-motif-atelier.html', title: '银幕动机配乐台', icon: 'studio' }),
   Object.freeze({ id: 'evidence-rehearsal-desk', file: 'evidence-rehearsal-desk.html', title: '排练证据调度台', icon: 'book' }),
   Object.freeze({ id: 'release-handoff', file: 'release-handoff.html', title: '录音交付调度台', icon: 'route' }),
   Object.freeze({ id: 'quartet-expression-room', file: 'quartet-expression-room.html', title: '弦乐四重奏记谱台', icon: 'harmony' }),

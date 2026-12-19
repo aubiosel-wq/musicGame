@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151820">
+<title>银幕动机配乐台 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/screen-motif.css">
+<script type="module" src="./src/screen-motif-game.js"></script>
+</head>
+<body>
+<a class="sma-skip" href="#sma-controls">跳到配乐操作</a>
+<header class="sma-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#screen-motif-atelier">学院图谱</a></header>
+<main>
+<header class="sma-intro">
+  <p class="sma-kicker">原创建景 / 画面配乐</p>
+  <h1>银幕动机配乐台</h1>
+  <p>同一个动机，放进两个速度、音域和场面都不同的镜头。先找画面中委托要求的动作，再决定从哪里开始配乐、如何保留旋律身份。</p>
+  <div class="sma-actions sma-cases" role="group" aria-label="切换配乐案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 站台与档案长廊</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 讯号塔与电梯间</button>
+  </div>
+  <p id="sma-mode-note">每个镜头有自己的计时。切换案例不会保留上次的答案或启动试听。</p>
+</header>
+<div class="sma-workspace">
+  <section class="sma-panel sma-stage" aria-labelledby="sma-stage-title">
+    <div class="sma-panel-heading"><div><p class="sma-kicker">01 / 取景与动作</p><h2 id="sma-stage-title">分镜摄影棚</h2></div><span class="sma-badge">原创双镜</span></div>
+    <p id="sma-stage-key">选择镜头与动作标记。场景和时间尺给出同一组画面事件；选中标记不等于写入音符或起点。</p>
+    <canvas id="sma-canvas" tabindex="0" aria-label="双镜分镜、银幕动作与时间尺" aria-describedby="sma-stage-key sma-stage-keys"></canvas>
+    <p id="sma-fallback" hidden>未使用画布。仍可在右侧或下方用原生控件选择同样的镜头和动作，也能读到动作名称与所在时间。</p>
+    <p id="sma-stage-keys" class="sma-note">画面上的选择只预选，不写草稿。聚焦画面后，左右键换镜头、上下键换标记；也可以直接使用配乐控件。</p>
+    <p class="sma-return"><a id="sma-return-controls" href="#sma-controls">回到配乐控件 ↓</a></p>
+  </section>
+  <section class="sma-panel sma-sheet" id="sma-controls" tabindex="-1" aria-labelledby="sma-sheet-title">
+    <p class="sma-kicker">02 / 视听设计</p>
+    <h2 id="sma-sheet-title">选择并写入</h2>
+    <div id="sma-summary" aria-label="当前案例委托和固定参考"></div>
+    <div class="sma-fields">
+      <label>镜头<select id="sma-shot" aria-label="镜头"></select></label>
+      <label>画面动作<select id="sma-marker" aria-label="画面动作"></select></label>
+      <label>编辑项目<select id="sma-field" aria-label="编辑项目"></select></label>
+      <label>本项预选<select id="sma-value" aria-label="本项预选"></select></label>
+    </div>
+    <div class="sma-actions"><button type="button" id="sma-commit" class="sma-primary" disabled>写入当前镜头</button><button type="button" id="sma-clear" disabled>清除此项</button></div>
+    <p id="sma-status" role="status">选定镜头和编辑项目后，再写入你的配乐。</p>
+    <ul id="sma-draft" aria-label="两个镜头的已写配乐"></ul>
+  </section>
+</div>
+<div class="sma-workspace sma-review">
+  <section class="sma-panel" aria-labelledby="sma-listen-title">
+    <p class="sma-kicker">03 / 听见实际写入</p>
+    <h2 id="sma-listen-title">试听与回看</h2>
+    <p>原动机给出学习参考；分镜试听按你写入的内容播放。画面不随音乐重新剪辑，试听不会自动开始。</p>
+    <div class="sma-actions sma-transport">
+      <button type="button" id="sma-play-fixed">听原动机</button>
+      <button type="button" id="sma-play-a">试听镜头 A</button>
+      <button type="button" id="sma-play-b">试听镜头 B</button>
+      <button type="button" id="sma-play-both">连播两个镜头</button>
+      <button type="button" id="sma-stop" disabled>停止试听</button>
+    </div>
+    <label class="sma-visual-only"><input type="checkbox" id="sma-visual-only"> 仅核对画面和音符，不记作听过</label>
+    <p id="sma-playhead">分镜尚未开始。可在配乐控件阅读各画面动作的时间。</p>
+    <p id="sma-play-proof">还没有播完的配乐草稿。</p>
+  </section>
+  <section class="sma-panel" aria-labelledby="sma-check-title">
+    <p class="sma-kicker">04 / 核对案例委托</p>
+    <h2 id="sma-check-title">检查两个镜头</h2>
+    <p>核对动机身份、写定声音和实际对画面的位置。一次实验的判断不等于通用配乐风格或真实影片验收。</p>
+    <div class="sma-actions"><button type="button" id="sma-check" class="sma-primary">核对当前案例</button><button type="button" id="sma-reset">清空本案草稿</button></div>
+    <div id="sma-result" tabindex="-1">尚未检查。</div>
+  </section>
+</div>
+<footer>分镜和声音均为本项目原创教学示意，不含电影片段、现成配乐或演奏录音。<a href="./learning-atlas.html#screen-motif-atelier">回学院图谱</a></footer>
+</main>
+</body>
+</html>
