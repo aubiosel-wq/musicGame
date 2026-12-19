@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30262b"><title>箏押手工坊 · Overtone 音乐学院</title>
+<link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/koto-press-studio.css"><script type="module" src="./src/koto-press-studio-game.js"></script>
+</head><body>
+<a class="kps-skip" href="#kps-controls">跳到押手工作台</a>
+<header class="kps-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#koto-press-studio">学院图谱</a></header>
+<main>
+<header class="kps-hero"><p class="kps-kicker">KOTO WING / BRIDGE, PLUCK, PRESS</p><h1>箏押手工坊</h1>
+<p>筝柱不动。在图示左侧选弦安排押手，听右侧发声弦段的音高变化：先押再拨，和先拨再押，可以到同一个高音，但起音不同。</p>
+<div class="kps-actions" role="group" aria-label="练习谱面"><button id="kps-guide" type="button" aria-pressed="true">导练</button><button id="kps-transfer" type="button" aria-pressed="false" disabled>独立换弦</button></div>
+</header>
+<section class="kps-controls" id="kps-controls" tabindex="-1" aria-label="押手动作和时点">
+<div class="kps-inputs"><label>写入版本<select id="kps-take"></select></label><label>押手弦<select id="kps-string"></select></label><label>开始时点<select id="kps-start"></select></label><label>到达高音时点<select id="kps-ramp"></select></label><label>名义上升<select id="kps-amount"></select></label><label>另一次拨弦（可选试验）<select id="kps-repluck"></select></label></div>
+<div class="kps-actions"><button type="button" id="kps-commit" class="kps-primary" disabled>写入这次押手</button><button type="button" id="kps-clear" disabled>清除此版</button><button type="button" id="kps-reference">听未押手的固定谱面</button><button type="button" id="kps-play-a">听 A</button><button type="button" id="kps-play-b">听 B</button><button type="button" id="kps-stop" disabled>停止</button><label class="kps-mute"><input type="checkbox" id="kps-mute">静音</label></div>
+<p id="kps-selection" role="status"></p>
+</section>
+<div class="kps-grid">
+<section class="kps-card kps-stage" id="kps-stage" aria-labelledby="kps-stage-title">
+<p class="kps-kicker">01 / THE TWO SIDES OF A BRIDGE</p><h2 id="kps-stage-title">木台 · 固定筝柱与两侧弦段</h2>
+<p id="kps-stage-key">点木台左侧标牌换弦，点下面时轨预选所选标记的时点。写入后才改变草稿；拨弦时点不随押手移动。</p>
+<div class="kps-stage-options" aria-label="缩放木台与时轨（不写入草稿）"><label>放大弦组<select id="kps-string-bank"></select></label><label>时轨标记<select id="kps-rail"><option value="start">押手开始</option><option value="reach">押手到达</option><option value="repluck">另拨一次</option></select></label><label>时段<select id="kps-time-bank"></select></label></div>
+<canvas id="kps-canvas" tabindex="0" aria-label="立体筝木台、押手侧和发声侧" aria-describedby="kps-stage-key kps-stage-keys"></canvas>
+<p id="kps-fallback" hidden>未使用画布，仍可用上方控件逐项写入，下方查看固定谱面与音高轨迹。</p>
+<p id="kps-stage-keys" class="kps-small">舞台键盘：↑↓ 换弦，←→ 换时点，Home / End 到时轨两端，Enter 回到写入。</p>
+<p class="kps-return"><a id="kps-return-controls" href="#kps-controls">↑ 返回动作、写入和试听</a></p>
+<p id="kps-audio" role="status" data-active="false" data-mode="">尚未播放。这是原创合成音，不是示范演奏录音。</p>
+<p id="kps-play-proof"></p>
+</section>
+<section class="kps-card" aria-labelledby="kps-score-title">
+<p class="kps-kicker">02 / SAME PLUCK, DIFFERENT PITCH PATH</p><h2 id="kps-score-title">固定拨弦与两版音高轨迹</h2>
+<p id="kps-brief"></p>
+<ul id="kps-source" aria-label="固定拨弦时间与基准音"></ul>
+<div id="kps-trajectories" aria-label="按实际草稿生成的两版音高轨迹"></div>
+</section>
+<section class="kps-card" aria-labelledby="kps-check-title">
+<p class="kps-kicker">03 / LISTEN TO THE ATTACK</p><h2 id="kps-check-title">核对起音和连续音高</h2>
+<p>按在另一根弦上，不会改变这根发声弦。押手形成的是同一次拨弦之后的音高变化，不是第二次拨弦。</p>
+<div class="kps-actions"><button type="button" id="kps-check" class="kps-primary">核对 A 和 B</button><button type="button" id="kps-reset">清空本题</button></div>
+<p id="kps-result" role="status"></p><ul id="kps-feedback"></ul>
+</section>
+</div>
+<footer>这里只比较名义音分与动作时点，不推断真实指力或具体流派的演奏。<a href="./koto-room.html">上一站：移动筝柱，比较有效弦长</a></footer>
+</main></body></html>
