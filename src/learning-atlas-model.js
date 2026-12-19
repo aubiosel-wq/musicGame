@@ -60,6 +60,7 @@ const DESCRIPTIONS = Object.freeze({
   'historical-phrase-lab': { area:'culture', focus:'以库普兰 1717 原始出处核对不等时奏法的例证与适用边界。', before:['evidence-vault'] },
   'dominant-lab': { area:'score', focus:'解决副属和弦的临时导音及七音，比较主音化与转调。', before:['harmony-forge','modulation-station'] },
   'interpretation-studio': { area:'culture', focus:'盲听同一乐句的速度轮廓，比较时长并导出 MIDI。', before:['historical-phrase-lab'] },
+  'tempo-witness-archive': { area:'culture', focus:'把手稿、印刷与演奏录音分开放置；更换节拍单位后，试听同一节奏实际走多快。', before:['historical-argument','interpretation-studio'] },
   'functional-keyboard': { area:'score', focus:'为固定旋律配功能低音，处理转位、连接及音域。', before:['score-pavilion','harmony-forge'] },
   'spelling-studio': { area:'score', focus:'给单簧管和圆号写移调分谱，区分等音、调号与书写。', before:['transposition-theatre'] },
   'inner-hearing-lab': { area:'sound', focus:'在真正的静默后填写续句音高与八度。', before:['ear-observatory'] },

@@ -21,6 +21,7 @@ const types = {
   '.woff2': 'font/woff2',
   '.wav': 'audio/wav',
   '.flac': 'audio/flac',
+  '.mp3': 'audio/mpeg',
   '.json': 'application/json; charset=utf-8',
 };
 
@@ -38,7 +39,8 @@ createServer(async (request, response) => {
     const path = decodeURIComponent(url.pathname);
     const file = path === '/' ? 'index.html' : path.slice(1);
     const isAppFile = ['index.html', 'portable-save.html', 'styles.css', ...FIELD_STUDY_FILES,
-      'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav'].includes(file) || goldbergMedia.has(file) ||
+      'assets/restoration-bench-aria.wav', 'assets/restoration-bench-variation1.wav',
+      'assets/tempo-witness-papalin-presto.mp3'].includes(file) || goldbergMedia.has(file) ||
       /^(src|assets)\/[\w-]+\.(js|css|svg|png|jpg|webp|woff2)$/.test(file);
     if (!isAppFile || !['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(404).end();

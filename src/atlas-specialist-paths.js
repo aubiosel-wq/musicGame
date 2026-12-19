@@ -46,6 +46,7 @@ export const SPECIALIST_PATHS=f([
  path('S05','音乐学与研究','把材料、比较条件、研究结论和未知项分开。',[
   ['listening-experiment','把目标线索同干扰项分开，建立试听顺序并核对实际样本。','音乐学 实验设计 试听 配平 随机 对照'],
   ['historical-argument','在谱位和录音时间中留下反证；没有记录的部分保留未知。','历史论证 音乐学 谱位 对证 反证 截尾'],
+  ['tempo-witness-archive','对读贝多芬第九交响曲速度文献，辨别数字、记谱单位缺失与后来演奏录音。','贝多芬 第九 交响曲 速度 节拍器 史料 版本 手稿 录音 Beethoven tempo sources'],
   ['interpretation-pleading-room','用不同声部的谱位支持两种读法，再隔离收音或力度验证。','演绎 美学 辩读 证据 收音 力度 声部'],
   ['goldberg-return','对齐两次归来的相同谱段，不把全曲时长直接当局部速度。','哥德堡 巴赫 配对 速度 同曲 版本'],
  ]),

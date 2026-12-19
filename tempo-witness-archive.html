@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2c3035">
+<title>贝多芬速度史料室 · Overtone 音乐学院</title><link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+<link rel="stylesheet" href="./src/tempo-witness-archive.css"><script type="module" src="./src/tempo-witness-archive-game.js"></script>
+</head><body>
+<a class="twa-skip" href="#twa-controls">跳到史料归档操作</a>
+<header class="twa-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#tempo-witness-archive">学院图谱</a></header>
+<main>
+<header class="twa-hero"><p class="twa-kicker">CONSERVATION WING / SYMPHONY IX</p><h1>贝多芬速度史料室</h1>
+<p>把史料卡放回有日期的证言桌，保留数字与音符单位的区别。听两个速度标记怎样改变同一串脉冲，再决定每种证据能支持哪一句话。</p>
+<div class="twa-actions" role="group" aria-label="切换独立史料案"><button id="twa-guide" type="button" aria-pressed="true">终乐章开场</button><button id="twa-transfer" type="button" aria-pressed="false" disabled>独立换案：进行曲</button></div>
+</header>
+<section id="twa-controls" class="twa-controls" tabindex="-1" aria-label="归档和历史判断">
+<div class="twa-inputs"><label>史料卡<select id="twa-study-source"></select></label><label>证言桌<select id="twa-role"></select></label><label>单位尺写向<select id="twa-reading-slot"><option value="a">换算 A</option><option value="b">换算 B</option></select></label></div>
+<div class="twa-actions"><button id="twa-commit" class="twa-primary" type="button" disabled>盖章归档</button><button id="twa-clear" type="button" disabled>撤回这张卡</button></div><p id="twa-selection" role="status"></p>
+</section>
+<div class="twa-grid">
+<section class="twa-card twa-stage" aria-labelledby="twa-stage-title">
+<p class="twa-kicker">01 / WALK THE DOCUMENT TABLES</p><h2 id="twa-stage-title">证言桌、单位尺与脉冲轨</h2>
+<p id="twa-stage-key">选择抽屉里的史料卡，再点它应去的证言桌。盖章才移动档案；下方的音符单位尺只预选当前 A/B 换算。</p>
+<canvas id="twa-canvas" tabindex="0" aria-label="年代与证言桌、史料抽屉、音符单位尺和脉冲轨" aria-describedby="twa-stage-key twa-stage-keys"></canvas>
+<p id="twa-fallback" hidden>此处没有使用画布。上方可选择同一史料、证言桌、单位和数字，核对与试听仍可用。</p>
+<p id="twa-stage-keys" class="twa-small">舞台键盘：↑↓ 选卡，←→ 选桌，1 / 2 选单位，A / B 选择换算槽；Enter 回到盖章。</p>
+<p class="twa-return"><a id="twa-return-controls" href="#twa-controls">↑ 返回归档操作</a></p>
+</section>
+<section class="twa-card" aria-labelledby="twa-evidence-title"><p class="twa-kicker">02 / READING, NOT A FACSIMILE</p><h2 id="twa-evidence-title">查阅原档与已归档卡片</h2>
+<p id="twa-brief"></p><div id="twa-sources"></div><div id="twa-draft"></div>
+</section>
+<section class="twa-card" aria-labelledby="twa-transport-title"><p class="twa-kicker">03 / HEAR THE DIFFERENCE, NOT A VERDICT</p><h2 id="twa-transport-title">计量脉冲与后世录音</h2>
+<p id="twa-comparison-description">两个合成示例用同一个自编六格节奏（重复两遍），仅比较秒数，不是贝多芬的谱面、录音、真实演奏速度或作曲家意图。</p>
+<div class="twa-inputs twa-comparisons"><label>A 组出处<select id="twa-a-source"></select></label><label>A 组数字<select id="twa-a-number"></select></label><label>A 组单位<select id="twa-a-unit"></select></label><label>B 组出处<select id="twa-b-source"></select></label><label>B 组数字<select id="twa-b-number"></select></label><label>B 组单位<select id="twa-b-unit"></select></label></div>
+<div class="twa-actions"><button id="twa-write-comparison" class="twa-primary" type="button">写入两组换算</button><button id="twa-play-a" type="button">听合成脉冲 A</button><button id="twa-play-b" type="button">听合成脉冲 B</button><button id="twa-play-recording" type="button">听后世演奏片段</button><button id="twa-stop" type="button" disabled>停止</button><label class="twa-mute"><input id="twa-mute" type="checkbox">静音</label></div>
+<p id="twa-audio" role="status" data-active="false" data-mode=""></p><p id="twa-play-proof"></p><div id="twa-comparison"></div>
+<div id="twa-recording-credit"></div>
+</section>
+<section class="twa-card" aria-labelledby="twa-check-title"><p class="twa-kicker">04 / WRITE A LIMITED CONCLUSION</p><h2 id="twa-check-title">写一句史料够得着的结论</h2>
+<p>手稿、印本、后来的解释与演奏的证据作用不同。录音只见证该次演奏；出版日期也不等于作曲家授权或独立来源。</p>
+<div class="twa-inputs twa-findings"><label>两种读法哪里不同<select id="twa-observation"></select></label><label>文献能支持的范围<select id="twa-scope"></select></label><label>录音在本案的作用<select id="twa-recording"></select></label><label>必须保留的未知项<select id="twa-limit"></select></label></div>
+<div class="twa-actions"><button id="twa-write-claim" class="twa-primary" type="button">写入结论</button><button id="twa-check" class="twa-primary" type="button">核对本案</button><button id="twa-reset" type="button">清空本案</button></div>
+<p id="twa-written-claim"></p><p id="twa-result" role="status"></p><ul id="twa-feedback"></ul>
+</section>
+</div>
+<footer>史料卡是项目自写摘要，不是原件扫描；合成脉冲只作计量练习。<a href="./learning-atlas.html#tempo-witness-archive">回学院图谱</a></footer>
+</main></body></html>

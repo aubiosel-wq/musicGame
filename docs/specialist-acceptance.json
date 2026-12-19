@@ -304,8 +304,8 @@
         {
           "id": "S05.critical-sources",
           "outcome": "史料对读与可追溯反证",
-          "state": "next",
-          "evidenceRoute": null,
+          "state": "pilot",
+          "evidenceRoute": "tempo-witness-archive",
           "acceptance": "对照不同版本、录音与原文，在新材料指出出处、缺漏与反证。",
           "notEvidence": "软件核对引用锚点，而非结论价值。"
         },
