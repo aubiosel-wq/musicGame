@@ -69,6 +69,21 @@
     <p>这里只看可用的本地样本是否支持本题音高与休止，不判演唱能力、音色、健康或舞台表现。没有可靠输入不等于唱错。</p>
     <ol id="sfp-results" aria-label="整句本地样本结果"></ol>
     <div id="sfp-result">没有本次视唱检查结果。</div>
+    <section id="sfp-review-desk" class="sfp-review-desk" aria-labelledby="sfp-review-heading" hidden>
+      <div class="sfp-review-heading"><h3 id="sfp-review-heading">对照谱面与本次检查</h3><span class="sfp-badge">检查后查看</span></div>
+      <button id="sfp-review-open" type="button" aria-controls="sfp-review-panel" aria-expanded="false">展开谱面与实测对照</button>
+      <div id="sfp-review-panel" hidden>
+        <p id="sfp-review-help">谱面、起音和收音共用一条时间尺。观测记号只标可定位的边界范围，不是连续声轨。</p>
+        <canvas id="sfp-review-canvas" tabindex="0" aria-label="对照当前谱段的写定时长和实测边界" aria-describedby="sfp-review-help sfp-review-keys sfp-review-text"></canvas>
+        <p id="sfp-review-keys" class="sfp-note">聚焦对照图后，用左右键切换谱段。</p>
+        <p id="sfp-review-fallback" class="sfp-note" hidden>不用画布也可以用下方选择和文字说明核对同一段。</p>
+        <label class="sfp-review-slot">对照哪一段<select id="sfp-review-slot" aria-label="对照哪一段"></select></label>
+        <p id="sfp-review-selection"></p>
+        <div id="sfp-review-text" aria-label="对照图的文字等价说明"></div>
+        <p id="sfp-review-next" class="sfp-note"></p>
+      </div>
+      <p class="sfp-review-limit sfp-note">不播放、不保存声音。休止只报告样本统计；没有足够证据时，不把空白当成唱错。</p>
+    </section>
   </section>
 </div>
 <footer>短谱与参考音均为原创教学示意。<a href="./sightsinging-pitch-studio.html">返回逐音练习</a> <a href="./learning-atlas.html#sightsinging-phrase-studio">回学院图谱</a></footer>

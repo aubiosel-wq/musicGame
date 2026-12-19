@@ -40,3 +40,21 @@ footer{padding-block:.86rem 1.35rem;color:var(--sfp-low);font-size:.81rem}footer
 @media(max-width:490px){.sfp-intro{padding-top:.85rem}.sfp-panel{padding:.53rem}#sfp-canvas{height:clamp(365px,64vh,436px)}.sfp-cases>button{flex:1 1 100px;padding-inline:.38rem}}
 @media(forced-colors:active){#sfp-canvas,#sfp-stage-keys{display:none}.sfp-panel,#sfp-score,.sfp-badge{background:Canvas;border-color:CanvasText}button[aria-pressed=true],.sfp-primary{color:HighlightText;background:Highlight}:focus-visible{outline-color:Highlight}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* The evidence desk is unavailable until an actual finished attempt; it has
+   no influence on the earlier score, focus, or capture controls. */
+.sfp-review-desk{min-width:0;margin-top:.77rem;padding:.58rem .62rem;border:1px solid #a58880;border-inline-start:3px solid #c9a789;border-radius:9px;background:linear-gradient(152deg,#343743,#262d3a 70%)}
+.sfp-review-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.13rem .44rem}
+.sfp-review-heading .sfp-badge{margin-top:0}
+#sfp-review-panel{margin-top:.55rem}
+#sfp-review-canvas{display:block;width:100%;height:clamp(238px,35vh,289px);border:1px solid #a08782;border-radius:7px;background:#262e3b;touch-action:pan-y}
+#sfp-review-canvas:focus-visible{outline-offset:-4px}
+#sfp-review-help,#sfp-review-selection,#sfp-review-text{font-size:.81rem;color:var(--sfp-low);overflow-wrap:anywhere}
+#sfp-review-keys,#sfp-review-fallback{margin:.32rem 0 .38rem}
+.sfp-review-slot{display:grid;gap:.15rem;min-width:0;max-width:20rem;overflow:clip;margin:.46rem 0;font-size:.83rem;color:#f1dcc8}
+.sfp-review-slot select{min-width:0;width:100%;padding-inline:.37rem}
+#sfp-review-text:not(:empty){padding:.3rem .44rem;border-inline-start:2px solid #ac9385;background:#27303e}
+#sfp-review-text :is(ul,ol){padding-inline-start:1.08rem;margin-block:.25rem}#sfp-review-text p{margin-block:.26rem}
+.sfp-review-limit{margin:.45rem 0 0}
+@media(max-width:490px){.sfp-review-desk{padding:.50rem .51rem}}
+@media(forced-colors:active){#sfp-review-canvas,#sfp-review-keys{display:none}.sfp-review-desk,#sfp-review-text{background:Canvas;border-color:CanvasText}}

@@ -96,6 +96,7 @@ const transfer={notes:[[540,1080,57],[1080,1440,64],[1980,2700,62]],rest:[1440,1
   const p=await setup(false);
   A.deepEqual(await p.evaluate(()=>[__sing.requests,__sing.refs.length]),[0,0]);
   A.ok(await f(p,'canvas').isVisible());
+  A.ok(await f(p,'review-desk').isHidden());
   const projected=await p.evaluate(async()=>{
    const {getStudy}=await import('/src/sightsinging-phrase-model.js');
    const {projectSightSingingPhrase}=await import('/src/sightsinging-phrase-scene.js');
@@ -124,7 +125,8 @@ const transfer={notes:[[540,1080,57],[1080,1440,64],[1980,2700,62]],rest:[1440,1
   async function capture(p,shape,expected,restMode='none'){
    await set(p,shape,restMode);
    const ref=await p.evaluate(()=>__sing.refs.length);
-   await pressCapture(p);await status(p,'complete');
+   await pressCapture(p);A.ok(await f(p,'review-desk').isHidden());
+   await status(p,'complete');
    const result=await f(p,'result').getAttribute('data-status');
    if(expected==='not-pass')A.notEqual(result,'pass');
    else A.equal(result,expected);
@@ -134,9 +136,32 @@ const transfer={notes:[[540,1080,57],[1080,1440,64],[1980,2700,62]],rest:[1440,1
    return result;
   }
   const good=await capture(p,guide,'pass');
+  A.ok(await f(p,'review-desk').isVisible());A.ok(await f(p,'review-panel').isHidden());
+  const beforeInspection=await p.evaluate(()=>[__sing.refs.length,__sing.requests,__sing.sourceCount]);
+  await f(p,'review-open').press('Enter');
+  A.equal(await f(p,'review-open').getAttribute('aria-expanded'),'true');
+  A.match(await f(p,'review-selection').textContent(),/谱面 750–1250 毫秒/);
+  A.match(await f(p,'review-text').textContent(),/发声起点：约 [0-9]+–[0-9]+ 毫秒/);
+  const measured=await f(p,'review-slot').locator('option').evaluateAll(es=>es.map(e=>({id:e.value,text:e.textContent})));
+  const rest=measured.find(x=>x.text.includes('休止'));A.ok(rest);
+  const reviewBox=await f(p,'review-canvas').boundingBox();
+  const w=Math.round(reviewBox.width),h=Math.round(reviewBox.height),tw=(w-16-2*4)/3;
+  await f(p,'review-canvas').tap({position:{x:8+tw/2+(tw+4),y:h-28}});
+  A.equal(await f(p,'review-slot').inputValue(),rest.id);
+  A.match(await f(p,'review-text').textContent(),/安静样本数.*不是连续的实测边界/);
+  await f(p,'review-canvas').focus();await p.keyboard.press('Escape');
+  A.ok(await f(p,'review-panel').isHidden());
+  A.equal(await p.evaluate(()=>document.activeElement.id),'sfp-review-open');
+  A.deepEqual(await p.evaluate(()=>[__sing.refs.length,__sing.requests,__sing.sourceCount]),beforeInspection);
+
   const shifted={...guide,notes:guide.notes.map(([a,b,m])=>[a+190,b+190,m])};
   const badTiming=await capture(p,shifted,'not-pass');
+  await f(p,'review-open').press('Enter');
+  A.match(await f(p,'review-text').textContent(),/未取得可靠边界/);
   const dcRest=await capture(p,guide,'not-pass','dc');
+  const silent=await capture(p,{...guide,notes:[]},'not-pass');
+  await f(p,'review-open').press('Enter');
+  A.doesNotMatch(await f(p,'review-text').textContent(),/约 [0-9]+–[0-9]+ 毫秒/);
   await p.locator('[data-study="transfer"]').press('Enter');
   A.ok(await f(p,'demo-reference').isHidden());
   A.equal(await f(p,'result').getAttribute('data-status'),null);
@@ -159,6 +184,7 @@ const transfer={notes:[[540,1080,57],[1080,1440,64],[1980,2700,62]],rest:[1440,1
   await p.waitForFunction(()=>__sing.leases.every(s=>s.getTracks().every(t=>t.readyState==='ended')));
   A.equal(await p.evaluate(()=>__sing.sourceCount),sources);
   A.equal(await f(p,'result').getAttribute('data-status'),null);
+  A.ok(await f(p,'review-desk').isHidden());
   await p.evaluate(()=>__sing.permissionDenied=true);
   await pressCapture(p);await status(p,'denied');
   A.equal(await f(p,'result').getAttribute('data-status'),null);
@@ -166,9 +192,12 @@ const transfer={notes:[[540,1080,57],[1080,1440,64],[1980,2700,62]],rest:[1440,1
   A.ok(await f(q,'fallback').isVisible());A.ok(await f(q,'canvas').isHidden());
   A.ok(await f(q,'notation-commit').evaluate(e=>e.getBoundingClientRect().height>=44));
   A.equal(await q.evaluate(()=>__sing.requests),0);
+  await capture(q,guide,'pass');await f(q,'review-open').press('Enter');
+  A.ok(await f(q,'review-canvas').isHidden());A.ok(await f(q,'review-fallback').isVisible());
+  A.ok(await f(q,'review-keys').isHidden());A.match(await f(q,'review-text').textContent(),/发声起点：约/);
   A.deepEqual(errors,[]);A.deepEqual(outside,[]);
   console.log(JSON.stringify({engine,version:b.version(),presentedReferenceOnly:true,actualWorkletSynthetic:true,deviceUsed:false,
-   trustedProjection:true,notationIndependent:true,guide:good,badTiming,dcRest,held,badOct,delayedTrackReleased:true,
+   trustedProjection:true,notationIndependent:true,guide:good,badTiming,dcRest,held,badOct,delayedTrackReleased:true,postAttemptCompare:true,actualReviewCanvasTouch:true,inspectionNoAudio:true,inconclusiveNoBand:true,silent,
    deniedNoResult:true,disabledTrackNotCounted:true,forcedNoCanvas:true,rate:await p.evaluate(()=>__sing.sampleRate)}));
  }finally{
   await b?.close();if(server.listening)await new Promise(r=>{server.close(r);server.closeAllConnections?.();});

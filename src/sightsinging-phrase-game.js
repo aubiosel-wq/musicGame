@@ -3,14 +3,19 @@ import { createSightSingingPhraseInput } from './sightsinging-phrase-input.js';
 import { createSightsingingReference } from './sightsinging-pitch-studio-input.js';
 import { projectSightSingingPhrase, hitSightSingingPhrase, drawSightSingingPhrase } from './sightsinging-phrase-scene.js';
 
+import { makeSightsingingPhraseReview } from './sightsinging-phrase-review.js';
+import { projectSightSingingReview, hitSightSingingReview, drawSightSingingReview } from './sightsinging-phrase-review-scene.js';
+
 const get=k=>document.getElementById('sfp-'+k);
 const tell=(k, message)=>{const node=get(k);if(node&&node.textContent!==message)node.textContent=message;};
-const canvas=get('canvas'), stages=[...document.querySelectorAll('[data-study]')];
+const canvas=get('canvas'), reviewCanvas=get('review-canvas'), stages=[...document.querySelectorAll('[data-study]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
 const reference=createSightsingingReference(),input=createSightSingingPhraseInput();
 let id='guide',study=getStudy(id),selected='',state='idle',origin='',run=0,referencePlaying=false,ctx,projection;
 const stamps=new Map();
+let reviewData=null,reviewSlot='',reviewOpen=false,reviewCtx,reviewProjection;
 try{ctx=canvas.getContext('2d');}catch{/* native alternative */}
+try{reviewCtx=reviewCanvas?.getContext('2d');}catch{/* native review remains usable */}
 const busy=()=>['requesting','preparing','capturing'].includes(state);
 const slots=()=>[...study.notes.map(n=>({...n,kind:'note'})),...study.rests.map(n=>({...n,kind:'rest'}))]
  .sort((a,b)=>a.atMs-b.atMs);
@@ -38,6 +43,82 @@ function redraw(){
  projection=projectSightSingingPhrase(w,h,study,view);
  drawSightSingingPhrase(ctx,projection,study,view);
 }
+const reviewSlots=()=>reviewData?
+ [...reviewData.notes.map(n=>({...n,kind:'note'})),...reviewData.rests.map(r=>({...r,kind:'rest'}))]
+  .sort((a,b)=>a.startMs-b.startMs):[];
+const approx=r=>r?'约 '+Math.round(r.fromMs)+'–'+Math.round(r.toMs)+' 毫秒':'未取得可靠边界';
+function redrawReview(){
+ if(!reviewOpen||!reviewData||!reviewCtx||reviewCanvas.hidden)return;
+ const r=reviewCanvas.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);
+ if(w<2||h<2)return;
+ const dpr=Math.min(1.65,Math.max(1,devicePixelRatio||1),1440/w);
+ if(reviewCanvas.width!==Math.round(w*dpr)||reviewCanvas.height!==Math.round(h*dpr)){
+  reviewCanvas.width=Math.round(w*dpr);reviewCanvas.height=Math.round(h*dpr);
+ }
+ reviewCtx.setTransform(dpr,0,0,dpr,0,0);
+ const view={selectedSlot:reviewSlot,reducedMotion:motion.matches};
+ reviewProjection=projectSightSingingReview(w,h,reviewData,view);
+ drawSightSingingReview(reviewCtx,reviewProjection,reviewData,view);
+}
+function chooseReview(slot){
+ if(!reviewOpen||busy())return;
+ const r=reviewSlots().find(n=>n.id===slot);
+ if(!r)return;
+ reviewSlot=slot;get('review-slot').value=slot;
+ const name=r.kind==='note'?r.pitch:'休止';
+ tell('review-selection',name+' · 谱面 '+r.startMs+'–'+r.endMs+' 毫秒（从计时起点）。');
+ const el=get('review-text'), list=document.createElement('ul');
+ function line(label){const li=document.createElement('li');li.textContent=label;list.append(li);}
+ if(r.kind==='note'){
+  line('发声起点：'+approx(r.observedOnset)+'。');
+  line('收声边界：'+approx(r.observedRelease)+'。');
+  if(r.checks?.pitch!==null&&r.checks?.pitch!==undefined){
+   line('音高：'+(r.checks.pitch?'符合本题范围':'本轮没有达到该音高的采样条件')+'；应发声处的连续证据：'+
+     (r.checks.occupancy?'得到持续的周期音':'没有得到足够的连续周期音')+'。');
+  }
+ }else if(Number.isFinite(r.quietFrames)&&Number.isFinite(r.observedFrames)){
+   line('休止窗的有效安静样本数：'+r.quietFrames+' / '+r.observedFrames+'。不是连续的实测边界。');
+ }else line('没有取得可核对的休止证据。');
+ el.replaceChildren(list);
+ tell('review-next',reviewData.next?.text??'本轮软件证据符合本题约束。没有把测量范围当作实际声音边界。');
+ redrawReview();
+}
+function toggleReview(open,restoreFocus=false){
+ reviewOpen=Boolean(open&&reviewData&&!busy());
+ const button=get('review-open'),panel=get('review-panel');
+ if(!button||!panel)return;
+ button.setAttribute('aria-expanded',String(reviewOpen));
+ panel.hidden=!reviewOpen;
+ tell('review-open',reviewOpen?'收起本轮对照':'展开本轮对照');
+ if(reviewOpen){
+  const items=reviewSlots();
+  get('review-slot').replaceChildren(...items.map(r=>option(r.id,(r.kind==='note'?r.pitch:'休止')+' · '+r.startMs+' 毫秒')));
+  chooseReview(items.some(r=>r.id===reviewSlot)?reviewSlot:items[0]?.id);
+ }
+ else if(restoreFocus)button.focus({preventScroll:true});
+}
+function resetReview(){
+ reviewData=null;reviewSlot='';reviewProjection=null;toggleReview(false);
+ if(get('review-desk'))get('review-desk').hidden=true;
+ get('review-text')?.replaceChildren();
+ get('review-slot')?.replaceChildren();
+ if(reviewCanvas?.width)reviewCanvas.width=reviewCanvas.width;
+ tell('review-selection','');tell('review-next','');
+}
+function setReview(report){
+ resetReview();
+ if(!report||!get('review-desk'))return;
+ reviewData=makeSightsingingPhraseReview(id,report);
+ if(reviewData)get('review-desk').hidden=false;
+}
+function reviewPreference(){
+ if(!reviewCanvas)return;
+ const nativeOnly=!reviewCtx||forced.matches;
+ reviewCanvas.hidden=nativeOnly;
+ if(get('review-fallback'))get('review-fallback').hidden=!nativeOnly;
+ if(get('review-keys'))get('review-keys').hidden=nativeOnly;
+ redrawReview();
+}
 function updateButtons(){
  get('capture').disabled=busy()||!input.available();
  get('reference').disabled=busy();
@@ -61,6 +142,7 @@ function cut(){
  const bar=get('capture-progress');bar.value=0;bar.hidden=true;
 }
 function clearResult(){
+ resetReview();
  const result=get('result');result.replaceChildren();
  delete result.dataset.status;delete result.dataset.modality;
  get('results').replaceChildren();
@@ -136,15 +218,19 @@ function presentVerdict(report){
   ['可靠连续采样',report.coverage],['音位与八度',report.pitch],['音符中有持续发声证据',report.occupancy],['开始发声',report.onset],
   ['结尾收声',report.release],['写定休止里的安静区间',report.rest],
  ];
- for(const [key,ok] of entries){
+ for(const [index,[key,ok]] of entries.entries()){
   const item=document.createElement('li');
-  item.textContent=key+'：'+(ok?'有符合范围的采样':report.status==='retry'?'本轮尚未达到或仍不足':'未获得可靠结论');
+  const judged=report.coverage&&(report.status==='retry'||report.status==='pass');
+  const phrase=judged?(ok?'有符合范围的采样':'本轮尚未达到或仍不足'):
+    index===0&&report.coverage?'时钟采样连续，但不能代替音高或发声证据':'未获得可靠结论';
+  item.textContent=key+'：'+phrase;
   detail.append(item);
  }
  const warn=document.createElement('p');
  warn.textContent='软件只核对输入中的单音与时间窗，不辨认声源或歌手，不评音色或身体状态；连续同音是否再起音也不在本题内。';
  pane.append(warn);
  status('complete','microphone','这轮本地处理已结束，麦克风已停止。');
+ setReview(report);
 }
 function capture(event){
  if(!event.isTrusted||busy()||document.hidden||!input.available())return;
@@ -186,17 +272,36 @@ canvas.addEventListener('keydown',event=>{
  const all=slots(),i=all.findIndex(s=>s.id===selected);
  selectSlot(all[(i+all.length+(event.key==='ArrowLeft'?-1:1))%all.length].id);
 });
+get('review-open')?.addEventListener('click',()=>toggleReview(!reviewOpen));
+get('review-slot')?.addEventListener('change',()=>chooseReview(get('review-slot').value));
+get('review-desk')?.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&reviewOpen){e.preventDefault();toggleReview(false,true);}
+});
+reviewCanvas?.addEventListener('click',e=>{
+ if(!reviewProjection||!reviewOpen||busy())return;
+ const r=reviewCanvas.getBoundingClientRect();
+ const t=hitSightSingingReview(reviewProjection,e.clientX-r.left,e.clientY-r.top);
+ if(t?.kind==='slot')chooseReview(t.value);
+});
+reviewCanvas?.addEventListener('keydown',e=>{
+ if(!reviewOpen||busy()||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ const list=reviewSlots(),i=list.findIndex(s=>s.id===reviewSlot);
+ if(list.length)chooseReview(list[(i+list.length+(e.key==='ArrowLeft'?-1:1))%list.length].id);
+});
+if(reviewCtx&&typeof ResizeObserver==='function')new ResizeObserver(redrawReview).observe(reviewCanvas);
+else window.addEventListener('resize',redrawReview);
 function prefs(){
  const onlyNative=!ctx||forced.matches;
  canvas.hidden=onlyNative;get('fallback').hidden=!onlyNative;
  const keys=get('stage-keys');if(keys)keys.hidden=onlyNative;
- redraw();
+ redraw();reviewPreference();
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&(busy()||referencePlaying)){cut();status('stopped','',labels.stopped);}
 });
-window.addEventListener('pagehide',()=>{if(busy()||referencePlaying){cut();status('stopped','',labels.stopped);}});
-motion.addEventListener('change',redraw);forced.addEventListener('change',prefs);
+window.addEventListener('pagehide',()=>{if(busy()||referencePlaying){cut();status('stopped','',labels.stopped);}toggleReview(false);});
+motion.addEventListener('change',()=>{redraw();redrawReview();});forced.addEventListener('change',prefs);
 if(ctx&&typeof ResizeObserver==='function')new ResizeObserver(redraw).observe(canvas);
 else window.addEventListener('resize',redraw);
 if(!input.available())tell('selection','没有使用麦克风。');
