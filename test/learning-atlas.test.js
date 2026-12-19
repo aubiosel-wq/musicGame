@@ -135,3 +135,13 @@ test('programme loudness delivery booth is a registered S06 follow-on to basic m
   assert.deepEqual(room.before,['soundcheck-observatory','compressor-studio']);
   assert.equal(searchAtlas(atlas,'响度 LUFS 返工')[0]?.id,room.id);
 });
+
+test('intersample peak lab is distinct from the sample-only delivery booth',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=catalog.find(row=>row.id==='intersample-peak-lab');
+  assert.equal(room.file,'intersample-peak-lab.html');
+  assert.equal(room.area,'sound');
+  assert.equal(room.specialist?.id,'S06');
+  assert.deepEqual(room.before,['loudness-delivery-booth','soundcheck-observatory']);
+  assert.equal(searchAtlas(catalog,'峰间 dBTP 过采样')[0]?.id,room.id);
+});

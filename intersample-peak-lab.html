@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#142338">
+ <title>峰间重建实验台 · Overtone 音乐学院</title>
+ <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
+ <link rel="stylesheet" href="./src/intersample-peak-lab.css">
+ <script type="module" src="./src/intersample-peak-lab-game.js"></script>
+</head>
+<body>
+<a class="ipl-skip" href="#ipl-stage">跳到采样时轨</a>
+<header class="ipl-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#intersample-peak-lab">返回学院图谱</a></header>
+<main>
+ <header class="ipl-hero">
+  <p class="ipl-kicker">OSCILLOSCOPE GALLERY / BETWEEN THE DOTS</p><h1>峰间重建实验台</h1>
+  <p>离散样本是点，重建轨在相邻点之间给出更多估计点。沿时轨标出一个超过基准的峰间位置，再写入符合估计峰值上限与最低保留线的增益。</p>
+  <div class="ipl-actions" aria-label="选择独立谱例"><button id="ipl-guide" type="button" aria-pressed="true">示例工作单</button><button id="ipl-transfer" type="button" aria-pressed="false" disabled>独立复验单</button></div>
+ </header>
+ <section class="ipl-dock" aria-label="原生写入和显示控制" id="ipl-controls" tabindex="-1">
+  <div class="ipl-fields">
+   <label>信号<select id="ipl-take"><option value="a">信号 A</option><option value="b">信号 B</option></select></label>
+   <label>声道<select id="ipl-channel"><option value="left">左声道</option><option value="right">右声道</option></select></label>
+   <label>操作<select id="ipl-tool"><option value="interval">标峰段</option><option value="gain">写增益</option><option value="decision">写交付决定</option></select></label>
+   <label id="ipl-value-label"><span>选择峰段</span><select id="ipl-value"><option value="">未选</option></select></label>
+   <label>观察段<select id="ipl-region"><option value="">整个窗口</option></select></label>
+  </div>
+  <div class="ipl-actions ipl-buttons">
+   <button id="ipl-commit" class="ipl-primary" type="button">写入</button>
+   <button id="ipl-overlay" type="button" aria-pressed="false">显示重建</button>
+  </div>
+  <p id="ipl-selection" class="ipl-selection" role="status"></p>
+ </section>
+ <div class="ipl-grid">
+  <section class="ipl-card ipl-stage" aria-labelledby="ipl-stage-title" id="ipl-stage">
+   <p class="ipl-kicker">01 / ONE TIME AXIS</p><h2 id="ipl-stage-title">相邻采样点时轨</h2>
+   <p id="ipl-stage-key">空心圆是实际数字样本，金线连接受限模型的四倍估计点。选相邻样点段放大，找一个原始样点之间仍然过线的位置；点和曲线用同一时钟和纵轴。</p>
+   <canvas id="ipl-canvas" tabindex="0" aria-label="在同一时轴上选择相邻样本段，比较采样点和重建曲线" aria-describedby="ipl-stage-key ipl-stage-keys"></canvas>
+   <p id="ipl-fallback" hidden>没有画布时，仍可读下方的采样表、显示估计，并用原生控件逐段写入和核对。</p>
+   <p id="ipl-preview" class="ipl-preview" role="status"></p>
+   <p class="ipl-return"><a id="ipl-return-controls" href="#ipl-controls">↑ 回到写入与显示</a></p>
+   <p id="ipl-stage-keys" class="ipl-small">舞台键盘：左右方向键移动，Page Up / Down 翻页，Enter 仅预选。上方「写入」才记入草稿。此关不播放信号。</p>
+   <button id="ipl-reset" type="button">清空本题草稿</button>
+  </section>
+  <section class="ipl-card" aria-labelledby="ipl-title">
+   <p class="ipl-kicker">02 / SAMPLE VS ESTIMATE</p><h2 id="ipl-title">两种峰值</h2>
+   <p id="ipl-brief"></p>
+   <div class="ipl-meter" id="ipl-source-meter"></div>
+   <div class="ipl-meter" id="ipl-draft-meter"></div>
+   <details><summary>查采样点及所见重建</summary><ul id="ipl-samples"></ul><ul id="ipl-reconstruction"></ul></details>
+   <p class="ipl-small">样本峰值用 dBFS；重建是这一校准信号、这一实现的估计，不是平台、全带宽或设备真峰值认证。</p>
+  </section>
+  <section class="ipl-card" aria-labelledby="ipl-check-title">
+   <p class="ipl-kicker">03 / WRITE A DELIVERY DECISION</p><h2 id="ipl-check-title">工单核对</h2>
+   <ul id="ipl-rows" aria-label="已经写入的峰段与交付决定"></ul>
+   <button id="ipl-check" type="button" class="ipl-primary">核对峰段与交付</button>
+   <p id="ipl-result" class="ipl-status" role="status"></p><ul id="ipl-feedback"></ul>
+  </section>
+ </div>
+ <footer>原创静默校准材料；不发出 12 kHz 参考信号，不采集麦克风，不对真机或正式交付作认证。</footer>
+</main>
+</body>
+</html>
