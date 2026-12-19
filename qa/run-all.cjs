@@ -21,7 +21,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'concert-hall') return ['concert-hall-poly.cjs', 'concert-hall-seven.cjs', 'concert-hall-entry-blind-demo.cjs', 'concert-hall-seven-early-blind.cjs', 'concert-hall-neutral-frame-cache.cjs', 'concert-hall-audio-interruption.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
-    if (id === 'screen-motif-atelier') return ['screen-motif-atelier.cjs', 'screen-motif-atelier-pcm.cjs', 'screen-motif-handoff.cjs'];
+    if (id === 'screen-motif-atelier') return ['screen-motif-atelier.cjs', 'screen-motif-atelier-pcm.cjs', 'screen-motif-handoff.cjs', 'screen-motif-score-desk.cjs'];
     if (id === 'violin-divisi-studio') return ['violin-divisi-studio.cjs','violin-rehearsal-route.cjs'];
     return [id + '.cjs'];
   };

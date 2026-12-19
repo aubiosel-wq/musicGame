@@ -76,3 +76,23 @@ footer a{margin-inline-start:.3rem}
 @media(max-width:850px){.sma-handoff{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:490px){.sma-handoff-actions>button{flex:1 1 170px;white-space:normal;text-align:start}}
 @media(forced-colors:active){.sma-handoff-sheet{border-color:CanvasText;background:Canvas;color:CanvasText}}
+
+/* An edit desk, separate from the locked cinematic picture and transport. */
+.sma-score-desk{margin-top:.72rem;padding:.52rem .56rem .62rem;border:1px solid #8f746b;border-radius:9px;background:linear-gradient(152deg,#242b3a,#202733 70%);min-width:0}
+.sma-score-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.16rem .45rem}
+.sma-score-heading .sma-badge{margin-top:0}
+#sma-score-help,#sma-score-key,#sma-score-fallback,#sma-score-text{font-size:.81rem;color:var(--sma-soft)}
+#sma-score-key,#sma-score-fallback{margin:.26rem 0 .38rem}
+#sma-score-canvas{display:block;width:100%;height:clamp(238px,32vh,275px);border:1px solid #967a70;border-radius:6px;touch-action:pan-y;background:#252934}
+#sma-score-canvas:focus-visible{outline-offset:-4px}
+.sma-note-stations{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:.29rem;margin:.42rem 0 .43rem}
+.sma-note-stations>button{padding-inline:.08rem;white-space:nowrap}
+#sma-score-text{border-inline-start:2px solid #a88371;padding-inline-start:.49rem;overflow-wrap:anywhere}
+#sma-score-text p{margin-block:.22rem}
+#sma-score-text :is(ol,ul){margin-block:.20rem;padding-inline-start:1.08rem}
+#sma-score-text li+li{margin-top:.12rem}
+@media(max-width:260px){.sma-note-stations{grid-template-columns:repeat(2,minmax(44px,1fr))}}
+@media(forced-colors:active){
+ #sma-score-canvas,#sma-score-key{display:none}.sma-score-desk{border-color:CanvasText;background:Canvas}
+ #sma-score-text{border-inline-start-color:CanvasText}
+}

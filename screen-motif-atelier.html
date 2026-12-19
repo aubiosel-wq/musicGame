@@ -44,6 +44,20 @@
     </div>
     <div class="sma-actions"><button type="button" id="sma-commit" class="sma-primary" disabled>写入当前镜头</button><button type="button" id="sma-clear" disabled>清除此项</button></div>
     <p id="sma-status" role="status">选定镜头和编辑项目后，再写入你的配乐。</p>
+    <section class="sma-score-desk" aria-labelledby="sma-score-title">
+      <div class="sma-score-heading"><h3 id="sma-score-title">镜头谱位台</h3><span class="sma-badge">只显示我的谱</span></div>
+      <p id="sma-score-help">左到右是当前镜头的时间，高低对应写入的音高。谱位只用来选择要编辑的音，不会写入新音符。</p>
+      <canvas id="sma-score-canvas" aria-label="当前镜头的动作时轨、已写音符和四个可选谱位" tabindex="0" aria-describedby="sma-score-help sma-score-key sma-score-text"></canvas>
+      <p id="sma-score-key" class="sma-note">聚焦谱位台后，左右键切换四个谱位。</p>
+      <p id="sma-score-fallback" class="sma-note" hidden>可用下方谱位按钮选音；已写音符与时间列在下面。</p>
+      <div id="sma-note-stations" class="sma-note-stations" role="group" aria-label="选择要编辑的谱位">
+        <button type="button" data-note-slot="0" aria-pressed="false">第1音</button>
+        <button type="button" data-note-slot="1" aria-pressed="false">第2音</button>
+        <button type="button" data-note-slot="2" aria-pressed="false">第3音</button>
+        <button type="button" data-note-slot="3" aria-pressed="false">第4音</button>
+      </div>
+      <div id="sma-score-text">还没有放入镜头的音符。写入音高和乐句起点，才能看到它在时间尺的位置。</div>
+    </section>
     <ul id="sma-draft" aria-label="两个镜头的已写配乐"></ul>
   </section>
 </div>

@@ -335,3 +335,85 @@ export function drawScreenMotifScene(c,p,study,view={}){
   }
  }
 }
+
+// The score desk is a read-only projection of committed model evidence. It
+// never reads motif answers, grading, palettes or the commissioned cue ID.
+const scoreNoteNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const scorePitch=midi=>Number.isInteger(midi)?scoreNoteNames[midi%12]+(Math.floor(midi/12)-1):'未写入';
+export function projectScreenMotifScore(w,h,scene,view={}){
+ const source=view.track?.scene===scene.id?view.track:null;
+ const duration=source?.durationTicks??scene.tickCount;
+ const top=44,bottom=h-117,actionY=h-88,axisY=h-106;
+ const x0=42,x1=w-16;
+ const time=t=>x0+(x1-x0)*clamp(t,0,duration)/Math.max(1,duration);
+ const pitch=midi=>bottom-(bottom-top)*(midi-(source?.midiRange.min??45))/Math.max(1,(source?.midiRange.max??84)-(source?.midiRange.min??45));
+ const gap=4,gutter=7,tw=(w-2*gutter-3*gap)/4;
+ const targets=tw>=44&&h>=199?Array.from({length:4},(_,index)=>{
+  const x=gutter+tw/2+index*(tw+gap),row=source?.notes[index];
+  return {...boxTarget(x,h-31,tw,44),kind:'note',index,value:'n'+index,slot:row?.id??null,midi:row?.midi??null};
+ }):[];
+ const notes=(source?.notes??[]).filter(n=>Number.isInteger(n.midi)&&Number.isFinite(n.startTick)&&Number.isFinite(n.endTick)&&n.endTick>n.startTick&&n.startTick>=0&&n.endTick<=duration&&n.midi>=source.midiRange.min&&n.midi<=source.midiRange.max).map(n=>({...n,x:time(n.startTick),to:time(n.endTick),y:pitch(n.midi)}));
+ const actions=scene.anchors.map((anchor,i)=>({id:anchor.id,label:anchor.label,index:i,startTick:anchor.startTick,endTick:anchor.endTick,x:time(anchor.startTick),to:time(anchor.endTick)}));
+ return {w,h,scene,source,duration,top,bottom,actionY,axisY,x0,x1,time,pitch,targets,notes,actions};
+}
+export function hitScreenMotifScore(p,x,y){
+ return p.targets.find(t=>x>=t.left&&x<=t.right&&y>=t.top&&y<=t.bottom)??null;
+}
+export function drawScreenMotifScore(c,p,view={}){
+ const {w,h,scene,source,duration,top,bottom,actionY,axisY,x0,x1,time,pitch}=p;
+ const amber='#f4ca9c',ink='#efe5d7',dim='#c6c5d0',edge='#907867',muted='#718b98';
+ const xy=v=>v, label=scene.label, selection=Number.isInteger(view.selectedNote)?view.selectedNote:null;
+ const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#293345');bg.addColorStop(.64,'#242833');bg.addColorStop(1,'#38303a');
+ c.fillStyle=bg;c.fillRect(0,0,w,h);
+ const desk=c.createLinearGradient(0,28,0,h-59);desk.addColorStop(0,'#3c3e4a');desk.addColorStop(.67,'#393544');desk.addColorStop(1,'#555060');
+ face(c,xy,[[18,32],[w-19,32],[w-8,h-70],[8,h-70]],desk,edge,1.1);
+ face(c,xy,[[8,h-70],[w-8,h-70],[w-11,h-64],[11,h-64]],'#252434','#9d7c73',.8);
+ for(let i=0;i<4;i++)face(c,xy,[[18+i,36+i*8],[9+i*.75,h-73]],null,'#cbac9037',.6);
+ text(c,label,11,17,11.3,ink,'left');
+ const written=source?.notes.reduce((n,row)=>n+(Number.isInteger(row.midi)?1:0),0)??0;
+ const right=source?.startTick==null?'乐句未定位':'起点 '+source.startTick+' 格';
+ text(c,right,w-11,17,10.7,amber,'right');
+ if(!(bottom>top&&x1>x0)||!(duration>0))return;
+ const lattice=c.createLinearGradient(x0,top,x1,bottom);lattice.addColorStop(0,'#232b3b');lattice.addColorStop(1,'#2d3443');
+ rect(c,x0,top-1,x1-x0,bottom-top+2,3,lattice,'#95897d');
+ for(let t=0;t<=duration;t++){
+  const x=time(t),major=t===0||t===duration||t%4===0;
+  face(c,xy,[[x,top],[x,axisY]],null,major?'#bda99391':'#8c8c9aa6',major?.85:.55);
+  if(major)text(c,String(t),x,axisY+4,8.5,dim,t===0?'left':t===duration?'right':'center');
+ }
+ for(const m of [48,60,72,84]){
+  const y=pitch(m);
+  if(y<top-1||y>bottom+1)continue;
+  face(c,xy,[[x0,y],[x1,y]],null,'#a7a3b17d',.71);
+  text(c,scorePitch(m),x0-7,y,8.55,dim,'right');
+ }
+ text(c,'动作',x0-7,actionY-2,9.4,amber,'right');
+ face(c,xy,[[x0,actionY],[x1,actionY]],null,'#b5a499',.68);
+ for(const a of p.actions){
+  rect(c,a.x,actionY-4,Math.max(2,a.to-a.x),5,1,muted,null);
+  text(c,String(a.index+1),(a.x+a.to)/2,actionY+6,8,ink);
+ }
+ for(const n of p.notes){
+  const selected=n.index===selection, fill=selected?'#ffd4a1':'#afe4df';
+  face(c,xy,[[n.x,n.y],[n.to,n.y]],null,fill,selected?3:2.4);
+  face(c,xy,[[n.to,n.y-2.4],[n.to,n.y+2.4]],null,fill,.8);
+  disk(c,n.x,n.y,selected?4.15:3.5,fill,selected?'#593c36':'#1b3b46');
+  const rightLabel=n.x<x1-11;
+  text(c,String(n.index+1),n.x+(rightLabel?5:-5),Math.max(top+5,n.y-7),8.8,ink,rightLabel?'left':'right');
+ }
+ if(!p.notes.length){
+  const message=written?(source?.startTick==null?'音高已写，尚未落到时轨':'尚无定位音符'):'还没有已写音符';
+  const size=w<265?9.2:10.8;
+  const width=Math.min(x1-x0-8,c.measureText(message).width+19);
+  const middle=(x0+x1)/2;
+  rect(c,middle-width/2,(top+bottom)/2-10,width,20,4,'#192331ee','#766b68');
+  text(c,message,middle,(top+bottom)/2,size,ink);
+ }
+ for(const t of p.targets){
+  const selected=t.index===selection;
+  rect(c,t.left,t.top,t.w,t.h,5,selected?'#eacc9f':'#323d4d',selected?'#ffdeb1':'#a88d7d');
+  const fg=selected?'#2c2730':ink;
+  text(c,'第'+(t.index+1)+'音',t.x,t.y-7,10.2,fg);
+  text(c,scorePitch(t.midi),t.x,t.y+9,10,t.midi===null&&!selected?'#c3bed0':fg);
+ }
+}

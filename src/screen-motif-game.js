@@ -1,17 +1,22 @@
 import { getStudy, emptyDraft, update, grade, auditionPlan } from './screen-motif-model.js';
+import { screenMotifScoreDesk } from './screen-motif-score-desk.js';
 import { createScreenMotifHandoff } from './screen-motif-handoff.js';
 import { createScreenMotifTransport } from './screen-motif-audio.js';
-import { projectScreenMotifScene, hitScreenMotifScene, drawScreenMotifScene } from './screen-motif-scene.js';
+import { projectScreenMotifScore, hitScreenMotifScore, drawScreenMotifScore,
+  projectScreenMotifScene, hitScreenMotifScene, drawScreenMotifScene } from './screen-motif-scene.js';
 
 const get = key => document.getElementById('sma-' + key);
 const select = ['shot','marker','field','value','visual-only'].map(get);
 const [shotSelect, markerSelect, fieldSelect, valueSelect, visualOnly] = select;
 const modeButtons = [...document.querySelectorAll('[data-study]')];
 const canvas = get('canvas');
+const scoreCanvas = get('score-canvas');
+const stations = [...document.querySelectorAll('[data-note-slot]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const forced = matchMedia('(forced-colors: active)');
-let ctx;
+let ctx,scoreCtx,scoreProjection;
 try { ctx = canvas.getContext('2d'); } catch { /* native controls remain usable */ }
+try { scoreCtx = scoreCanvas?.getContext('2d'); } catch { /* native stations remain usable */ }
 const text = (key, str) => { const el = get(key); if (el && el.textContent !== str) el.textContent = str; };
 const option = (val, label) => { const o = document.createElement('option'); o.value = val; o.textContent = label; return o; };
 const opts = (el, data, chosen) => {
@@ -125,6 +130,47 @@ function redraw() {
   projection = projectScreenMotifScene(w,h,study,view);
   drawScreenMotifScene(ctx,projection,study,view);
 }
+function scoreTrack() { return screenMotifScoreDesk(id,draft,activeShot); }
+function presentDesk() {
+  const track=scoreTrack(), container=get('score-text');
+  if(!track||!container)return;
+  const selectedNote=/^n[0-3]$/.test(field)?Number(field.slice(1)):null;
+  const next=document.createElement('ol');
+  track.notes.forEach((n,index)=>{
+    const item=document.createElement('li');
+    let description=n.midi===null?'未写入音高':tone(n.midi);
+    if(n.startTick!==null&&n.endTick!==null){
+      description+=' · '+(n.midi===null?'预留第 ':'本镜第 ')+n.startTick+' 格起，时长 '+(n.endTick-n.startTick)+' 格';
+    } else if(n.midi!==null)description+=' · 未放置到本镜时间尺';
+    item.textContent='第 '+(index+1)+' 音：'+description;
+    next.append(item);
+    if(stations[index]) {
+      stations[index].setAttribute('aria-pressed',String(index===selectedNote));
+      stations[index].setAttribute('aria-label','编辑第 '+(index+1)+' 音，'+description);
+    }
+  });
+  container.replaceChildren(next);
+  redrawScore();
+}
+function redrawScore() {
+  if(!scoreCtx||scoreCanvas.hidden)return;
+  const track=scoreTrack(), rect=scoreCanvas.getBoundingClientRect();
+  if(!track||rect.width<2||rect.height<2)return;
+  const w=Math.round(rect.width),h=Math.round(rect.height);
+  const dpr=Math.max(1,Math.min(1.65,devicePixelRatio||1,1440/w));
+  if(scoreCanvas.width!==Math.round(w*dpr)||scoreCanvas.height!==Math.round(h*dpr)){
+    scoreCanvas.width=Math.round(w*dpr);scoreCanvas.height=Math.round(h*dpr);
+  }
+  scoreCtx.setTransform(dpr,0,0,dpr,0,0);
+  const view={track,selectedNote:/^n[0-3]$/.test(field)?Number(field.slice(1)):null};
+  scoreProjection=projectScreenMotifScore(w,h,scene(),view);
+  drawScreenMotifScore(scoreCtx,scoreProjection,view);
+}
+function selectDeskNote(index) {
+  if(!Number.isInteger(index)||index<0||index>3)return;
+  field='n'+index;
+  syncSelect();
+}
 function stop() {
   transportVersion++;
   cancelAnimationFrame(frame);
@@ -154,6 +200,7 @@ function syncSelect() {
     const m=i+study.midi.min;return [m,tone(m)];
   })],data.pitches[Number(field.slice(1))] ?? '');
   enableEdits();
+  presentDesk();
   const point = s.anchors.find(a=>a.id===activeMarker);
   const publicAnchor = s.anchors.find(a=>a.id===s.cueAnchorId);
   text('status', (point ? '已标记画面动作「'+point.label+'」。' : '请选择画面动作。') +
@@ -335,6 +382,20 @@ canvas.addEventListener('keydown',event=>{
   const i=(at+anchors.length+(event.key==='ArrowDown'?1:-1))%anchors.length;
   pickShot(activeShot,anchors[i].id);
 });
+for(const button of stations)button.addEventListener('click',()=>selectDeskNote(Number(button.dataset.noteSlot)));
+scoreCanvas?.addEventListener('click',event=>{
+  if(!scoreProjection||scoreCanvas.hidden)return;
+  const rect=scoreCanvas.getBoundingClientRect();
+  const t=hitScreenMotifScore(scoreProjection,event.clientX-rect.left,event.clientY-rect.top);
+  if(t?.kind==='note')selectDeskNote(t.index);
+});
+scoreCanvas?.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const index=/^n[0-3]$/.test(field)?Number(field.slice(1)):null;
+  selectDeskNote(event.key==='Home'?0:event.key==='End'?3:index===null?0:
+    (index+(event.key==='ArrowLeft'?3:1))%4);
+});
 const lifecycle = () => { if(active){stop();text('status','已离开本页，播放已停止；可手动重来。');} };
 window.addEventListener('pagehide',lifecycle);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lifecycle();});
@@ -345,9 +406,18 @@ function updateRenderingPreference() {
   const hints=get('stage-keys');
   if(hints)hints.hidden=nativeOnly;
   if(!nativeOnly)redraw();
+  if(scoreCanvas){
+    const nativeScore=!scoreCtx||forced.matches;
+    scoreCanvas.hidden=nativeScore;
+    get('score-fallback').hidden=!nativeScore;
+    get('score-key').hidden=nativeScore;
+    if(!nativeScore)redrawScore();
+  }
 }
 reduced.addEventListener('change',redraw);forced.addEventListener('change',updateRenderingPreference);
 if(ctx && typeof ResizeObserver==='function')new ResizeObserver(redraw).observe(canvas);
 else window.addEventListener('resize',redraw);
+if(scoreCtx&&typeof ResizeObserver==='function')new ResizeObserver(redrawScore).observe(scoreCanvas);
+else window.addEventListener('resize',redrawScore);
 updateRenderingPreference();
 chooseStudy('guide');
