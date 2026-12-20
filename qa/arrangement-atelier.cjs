@@ -1,4 +1,5 @@
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
+const engine=process.env.QA_BROWSER||'chromium';
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const {once}=require('node:events');
@@ -15,7 +16,8 @@ const {pathToFileURL}=require('node:url');
   let browser;
   try{
     await once(service.stdout,'data');
-    browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+    assert.ok(['chromium','webkit'].includes(engine),'unsupported browser engine');
+    browser=await (engine==='webkit'?webkit:chromium).launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--disable-dev-shm-usage']}: {})});
     const p=await browser.newPage({viewport:{width:1440,height:950},hasTouch:true,reducedMotion:'reduce'});
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.addInitScript(()=>{
@@ -143,17 +145,29 @@ const {pathToFileURL}=require('node:url');
     await owner(0,'viola').click();await owner(0,'bassoon').click();await submit();
     assert.equal(await result.getAttribute('data-passed'),'false');
     assert.match(await p.locator('#aa-feedback').textContent(),/大管的 A4 超出本关乐器音域/);
+    await targetMatrix('transfer');
     await p.locator('#aa-guided').click();
     assert.equal(await owner(0,'flute').getAttribute('aria-pressed'),'true');
     assert.match(await slot(0).getAttribute('aria-label'),/大提琴，C2/);
 
-    for(const width of [1440,390,320]){
-      await p.setViewportSize({width,height:900});
-      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-      const minimum=await p.locator('#aa-slots button,#aa-owners button,#aa-player,#aa-pitch').evaluateAll(
-        els=>Math.min(...els.flatMap(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height])));
-      assert.ok(minimum>=44);
+    async function targetMatrix(mode){
+      for(const width of [1440,720,390,264,320]){
+        await p.setViewportSize({width,height:900});
+        await p.waitForFunction(w=>innerWidth===w,width);
+        await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,engine+' '+mode+' '+width+'px overflow');
+        const targets=await p.locator('#aa-slots button,#aa-owners button,#aa-player,#aa-pitch').evaluateAll(
+          els=>els.map(el=>{
+            const rect=el.getBoundingClientRect();
+            return {control:el.id||el.getAttribute('aria-label')||el.textContent.trim(),
+              width:rect.width,height:rect.height};
+          }));
+        assert.equal(targets.length,16,'expected eight slot buttons, six owner buttons and two selectors');
+        assert.deepEqual(targets.filter(el=>el.width<44||el.height<44),[],
+          engine+' '+mode+' '+width+'px: Arrangement Atelier requires 44×44 CSS px targets');
+      }
     }
+    await targetMatrix('guided');
     await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     const before=await p.evaluate(()=>window.aaCanvasLabels);
     await slot(3).click();
@@ -171,7 +185,7 @@ const {pathToFileURL}=require('node:url');
     await fallback.locator('[data-play="melody"]').click();
     await fallback.waitForFunction(()=>document.querySelector('[data-play=melody]').getAttribute('aria-pressed')==='true');
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({actualWebAudio:'real pitches, starts and durations, not hardware',referenceOscillators:ref.oscillators,
+    console.log(JSON.stringify({engine,version:browser.version(),layoutWidths:[1440,720,390,264,320],minimumTargetCssPx:44,actualWebAudio:'real pitches, starts and durations, not hardware',referenceOscillators:ref.oscillators,
       guidedCombined:g.oscillators,transferSupportOnly:backing.oscillators,transferCombined:[one.oscillators,two.oscillators],exactMelodyEvents:ref.measured.length,
       preservedTwoArrangements:true,missingDuplicatedTransposedRejected:true,singlePlayerConflictRejected:true,outOfRangeRejected:true,
       realProjectedTouch:true,nativeKeyboardAndNoCanvas:true,oneActionCanvasLabels:after-before,idlePaints:0,widths:[1440,390,320],errors}));

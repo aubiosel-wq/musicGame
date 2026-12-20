@@ -27,11 +27,13 @@
 .aa-ledger label{display:flex;min-height:44px;align-items:center;gap:6px;font-size:.82rem}.aa-page input{accent-color:#f1c98e}
 .aa-owners{grid-template-columns:repeat(2,minmax(0,1fr))}.aa-span,.aa-slot-row{min-width:0;padding:3px 6px 6px;border:1px solid #8399a1;border-radius:5px}
 .aa-span legend,.aa-slot-row legend{color:var(--gold);font-size:.79rem;padding:0 4px}
+.aa-edit button,.aa-edit select{min-height:46px}
 .aa-span .aa-actions button{flex:1;min-width:63px}
 .aa-span>label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.8rem;color:var(--soft);margin-top:4px}
-.aa-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
-.aa-slot-row>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-.aa-slot-row button{width:100%;min-width:0;min-height:48px;display:grid;align-content:center;justify-items:center;padding:3px 1px}
+/* Each card needs two 46px targets, a 3px gap, and 14px of borders/padding. */
+.aa-slots{grid-template-columns:repeat(4,minmax(109px,1fr))}
+.aa-slot-row>div{display:grid;grid-template-columns:repeat(2,minmax(46px,1fr));gap:3px}
+.aa-slot-row button{width:100%;min-width:46px;min-height:48px;display:grid;align-content:center;justify-items:center;padding:3px 1px}
 .aa-slot-row button span:last-child{font:670 .71rem/1.25 system-ui,sans-serif}
 .aa-support{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:end}
 .aa-support>p{width:100%;min-height:1.35em;color:var(--teal)}
@@ -40,7 +42,8 @@
 .aa-notes{font-size:.83rem;padding:0 11px 7px}.aa-notes summary{cursor:pointer;min-height:44px;align-content:center;color:var(--gold)}
 .aa-notes p{padding:3px 0}.aa-notes a{color:var(--teal);text-decoration:underline;text-underline-offset:.14em}
 @media(min-width:920px){.aa-layout{grid-template-columns:minmax(0,1.67fr) minmax(330px,1fr)}}
-@media(max-width:750px){#aa-score,.aa-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){#aa-score{grid-template-columns:repeat(2,minmax(0,1fr))}.aa-slots{grid-template-columns:repeat(2,minmax(109px,1fr))}}
 @media(max-width:510px){#aa-canvas{aspect-ratio:1.66}.aa-owners{grid-template-columns:1fr}}
+@media(max-width:270px){.aa-slots{grid-template-columns:minmax(109px,1fr)}}
 @media(prefers-reduced-motion:reduce){.aa-page *,.aa-page *::before,.aa-page *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
 @media(forced-colors:active){.aa-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
