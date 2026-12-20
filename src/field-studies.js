@@ -105,6 +105,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'figured-bass-workshop', file: 'figured-bass-workshop.html', title: '数字低音织谱台', icon: 'harmony' }),
   Object.freeze({ id: 'historical-argument', file: 'historical-argument.html', title: '对证翻案台', icon: 'book' }),
   Object.freeze({ id: 'tempo-witness-archive', file: 'tempo-witness-archive.html', title: '贝多芬速度史料室', icon: 'library', area: 'culture' }),
+  Object.freeze({ id: 'live-settlement-exchange', file: 'live-settlement-exchange.html', title: '现场演出结算台', icon: 'route', area: 'stage' }),
   Object.freeze({ id: 'royalty-reconciliation-room', file: 'royalty-reconciliation-room.html', title: '版税核账室', icon: 'book' }),
   Object.freeze({ id: 'rehearsal-equity', file: 'rehearsal-equity.html', title: '双谱排练庭', icon: 'book' }),
   Object.freeze({ id: 'duet-blocking-studio', file: 'duet-blocking-studio.html', title: '二重唱走位台', icon: 'pitch' }),

@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'live-settlement-exchange': { area:'stage', focus:'到票务、入场和费用柜台取原凭据，把持有的记录分别入栏，再核对同额但不同的结算分支。', before:['festival-workshop','royalty-reconciliation-room'] },
   'trumpet-lip-slur-atelier': { area:'stage', focus:'在同一阀组的模型管路上换分音；用两组谱例区分离散换层、重新起音和连续滑音。', before:['trombone-slide-studio','brass-breath-studio','transposition-theatre'] },
   'agbadza-response-court': { area:'culture', focus:'固定钟线与步点模型，听变化的领鼓提示，再写两种实际应鼓关系。Ewe Agbadza 为文化背景，声音与谱例为原创合成。', before:['rhythm-crossroads','adi-tala-entry-court'] },
   'adi-tala-entry-court': { area:'culture', focus:'在卡纳提克 Ādi tāḷa 八拍环标手势，再分辨乐句入拍与跨环后的新起音。', before:['rhythm-crossroads','balinese-three-tone-interlock'] },

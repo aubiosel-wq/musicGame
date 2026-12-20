@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#283646">
+ <title>现场结算交接室 · Overtone Music Academy</title>
+ <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/src/live-settlement-exchange.css">
+ <script type="module" src="/src/live-settlement-exchange-game.js"></script>
+</head>
+<body class="lse">
+<a class="lse-skip" href="#lse-station">跳到地点选择</a>
+<header class="lse-top"><a href="/index.html">← Overtone Music Academy</a><a href="/learning-atlas.html#live-settlement-exchange">返回学院图谱</a></header>
+<main class="lse-main">
+ <header class="lse-intro">
+  <p class="lse-tag">LIVE EVENT / SETTLEMENT EXCHANGE</p><h1>现场结算交接室</h1>
+  <p>拿到票务、入场与费用的原始凭据，再把它们送进正确去向。两条演练用的结算分支只能选一条；只看最后金额并不能判断来路。</p>
+ </header>
+ <div class="lse-controls" aria-label="案件选择" role="group">
+  <button type="button" id="lse-study-guide" data-lse-study="guide" aria-pressed="true">引导案</button>
+  <button type="button" id="lse-study-transfer" data-lse-study="transfer" aria-pressed="false">迁移案</button>
+ </div>
+ <p id="lse-brief"></p>
+ <div class="lse-layout">
+  <section class="lse-panel lse-arrive" aria-labelledby="lse-way-title">
+   <h2 id="lse-way-title">01 · 到访并取原凭据</h2>
+   <div class="lse-fields">
+    <label>下一站<select id="lse-station"></select></label>
+    <button type="button" id="lse-enter">到访所选台</button>
+   </div>
+   <p id="lse-arrival" tabindex="-1"></p>
+   <div class="lse-fields">
+    <label>本站原始凭据<select id="lse-source"></select></label>
+    <button type="button" id="lse-collect">接收所选凭据</button>
+   </div>
+   <p class="lse-note">预选站点不算到访，到访也不会自动取件。离开工作台时，先回入口，再去下一站。</p>
+   <p id="lse-status" role="status"></p>
+  </section>
+
+  <section class="lse-panel" aria-labelledby="lse-route-title">
+   <h2 id="lse-route-title">02 · 观察货道与证据流</h2>
+   <div class="lse-controls lse-views" aria-label="观察视角" role="group">
+    <button type="button" data-lse-view="intake" aria-pressed="true">看收集方向</button>
+    <button type="button" data-lse-view="audit" aria-pressed="false">看核账方向</button>
+   </div>
+   <canvas id="lse-canvas" tabindex="0" aria-label="现场结算交接桌，点标签预选可到访的台" aria-describedby="lse-keys"></canvas>
+   <p id="lse-keys" class="lse-note">点标签只预选；用「到访所选台」才出发。画布与原生地点菜单可完成同样的预选。</p>
+   <p id="lse-fallback" class="lse-note" hidden>即使没有画布，原生地点菜单、各台原始凭据、归入去向和结算仍可完整操作。</p>
+  </section>
+ </div>
+
+ <section class="lse-panel" aria-labelledby="lse-place-title">
+  <h2 id="lse-place-title">03 · 审阅并归入所到台的去向</h2>
+  <div class="lse-fields lse-place">
+   <label>手上已有的凭据<select id="lse-record"></select></label>
+   <label>当前台可用去向<select id="lse-lane"></select></label>
+   <button type="button" id="lse-post">明确归入</button>
+   <button type="button" id="lse-clear">撤回所选凭据的归入</button>
+  </div>
+  <div class="lse-card" id="lse-selected-record"></div>
+  <p class="lse-note">待证不等于批准，剔除也不是减少同场收入。回所归入的工作台才能撤回去向；已接收的凭据不会被销毁。</p>
+  <ul id="lse-draft" aria-label="已收凭据与暂存去向"></ul>
+ </section>
+
+ <section class="lse-panel" aria-labelledby="lse-reconcile-title">
+  <h2 id="lse-reconcile-title">04 · 独立核算两条分支</h2>
+  <div id="lse-preview" class="lse-ledger" aria-label="当前归入产生的演练数字"></div>
+  <div class="lse-fields">
+   <label>到结算台后填写所选分支<select id="lse-branch"></select></label>
+   <button type="button" id="lse-choose-branch">选定此分支</button>
+  </div>
+  <p class="lse-note">这里只运行书面的虚构演练规则，不是贷款、收款、付款、票务或报税工具。配套凭据全部虚构。</p>
+  <div class="lse-controls">
+   <button type="button" id="lse-check" class="lse-primary">在结算台核对</button>
+   <button type="button" id="lse-reset">清空本案草稿</button>
+  </div>
+  <div id="lse-result" tabindex="-1" hidden></div>
+ </section>
+</main>
+<noscript><p>此练习需要 JavaScript；可返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,37 @@
+:root{color-scheme:dark;background:#222e3d;color:#f1ede6;font:16px/1.52 system-ui,sans-serif}
+.lse,.lse *{box-sizing:border-box}.lse{margin:0;background:radial-gradient(ellipse at 26% 0,#485d63,transparent 45rem),#222e3d}
+.lse [hidden]{display:none!important}.lse a{color:#ffdea9;text-underline-offset:.2em}
+.lse :focus-visible{outline:3px solid #ffe3ae;outline-offset:3px}
+.lse-top,.lse-main{width:min(1170px,calc(100% - 24px));margin:auto;min-width:0}
+.lse-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.18rem .70rem;padding:.28rem 0;border-bottom:1px solid #829da5;font-size:.88rem}
+.lse-top a{display:inline-flex;align-items:center;min-height:44px}
+.lse-main{display:grid;gap:.7rem;padding:.60rem 0 1.23rem}
+.lse-skip{position:fixed;z-index:6;top:.55rem;left:.52rem;transform:translateY(-155%);padding:.60rem .75rem;min-height:44px;background:#314c5b}.lse-skip:focus{transform:none}
+.lse-intro{min-width:0;padding:.20rem .05rem .12rem}.lse-intro h1{color:#ffe7be;font:710 clamp(1.96rem,4.8vw,3.45rem)/1.12 Georgia,"STSong",serif;margin:.24rem 0 .41rem}
+.lse-tag{font:730 .72rem/1.42 ui-monospace,monospace;letter-spacing:.084em;color:#f9d5a2;margin:0}.lse-intro p:not(.lse-tag){max-width:53em;margin:.35rem 0 .46rem}
+.lse-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.30fr);gap:.72rem;align-items:start}
+.lse-panel{min-width:0;padding:clamp(.67rem,1.30vw,1.07rem);border:1px solid #819fa4;border-radius:.67rem;background:linear-gradient(146deg,#374f5d,#2b394e);box-shadow:0 .27rem .78rem #14233188}
+.lse-panel h2{font-size:clamp(1.13rem,2.15vw,1.48rem);line-height:1.19;margin:.08rem 0 .54rem;color:#ffe0af}
+.lse :is(button,select){min-height:44px;min-width:44px;max-width:100%;font:inherit;font-size:.88rem;background:#405c6b;border:1px solid #a1b5bc;border-radius:.45rem;color:#f7eee0;padding:.31rem .48rem}
+.lse button{cursor:pointer;font-weight:690;line-height:1.26}.lse button:disabled{opacity:.58;cursor:default}
+.lse button:is([aria-pressed=true],.lse-primary){color:#283744;background:#efd2a4;border-color:#fff0c9}
+.lse select{display:block;width:100%;min-width:0}.lse-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.44rem .46rem;align-items:end;margin:.34rem 0}
+.lse-fields>*{min-width:0}.lse-fields label{display:grid;min-width:0;gap:.15rem;font-size:.87rem;color:#e8eeee}
+.lse-controls{display:flex;align-items:end;flex-wrap:wrap;gap:.40rem;min-width:0}.lse-views{margin-bottom:.44rem}.lse-views button{flex:1 1 8.15em}
+.lse-note,.lse :is(#lse-brief,#lse-status,#lse-arrival){margin:.39rem 0;overflow-wrap:anywhere}
+.lse-note{color:#dce7e9;font-size:.875rem}#lse-brief,#lse-arrival{color:#f4d8ae}#lse-arrival:focus,#lse-result:focus{outline:3px solid #ffe3ae;outline-offset:3px}
+#lse-canvas{display:block;width:100%;height:clamp(360px,45vw,540px);border:1px solid #87a3ad;border-radius:.45rem;background:#293e50;touch-action:manipulation}
+.lse-card,.lse-ledger,#lse-result{border:1px solid #9cb2b7;border-radius:.41rem;background:#293c4f;padding:.48rem .57rem;margin:.53rem 0;overflow-wrap:anywhere}
+.lse-card:empty{display:none}.lse-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.65rem}
+.lse-ledger>*{min-width:0}.lse-ledger p,#lse-result p{margin:.21rem 0}
+.lse ul{margin:.27rem 0 .45rem;padding-inline-start:1.42rem}.lse li{margin:.15rem 0;overflow-wrap:anywhere}
+.lse :is(button,select,[tabindex]){scroll-margin-block:12px}
+@media(max-width:760px){.lse-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.lse-ledger{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lse,.lse *{scroll-behavior:auto}}
+@media(forced-colors:active){
+ :root,.lse,.lse-intro h1,.lse-tag,.lse-panel,.lse-panel h2,.lse-note,.lse-fields label,.lse :is(#lse-brief,#lse-arrival),.lse-card,.lse-ledger,#lse-result{color:CanvasText}
+ .lse-panel,.lse-card,.lse-ledger,#lse-result{background:Canvas;border-color:CanvasText}
+ #lse-canvas,#lse-keys{display:none}.lse button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ .lse :focus-visible,#lse-arrival:focus,#lse-result:focus{outline-color:Highlight}
+}
