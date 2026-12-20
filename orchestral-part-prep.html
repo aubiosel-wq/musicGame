@@ -5,11 +5,12 @@
 <title>木管分谱准备室 · Overtone Music Academy</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/orchestral-part-prep.css">
+<link rel="stylesheet" href="./src/clarinet-section-articulation.css">
 <script type="module" src="./src/orchestral-part-prep-game.js"></script>
 </head><body>
 <a class="opp-skip" href="#opp-edit">跳到分谱编辑</a>
 <header class="opp-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
-<main>
+<main id="opp-main">
 <header class="opp-hero">
 <div><p class="opp-kicker">OVERTONE · ORCHESTRAL LIBRARY</p><h1>木管分谱准备室</h1>
 <p>打开总谱，再把属于这个谱架的材料夹进分谱。从弱起算格，合并真正空白的小节；排练提示只是路标，不是自己回场的第一声。</p></div>
@@ -17,6 +18,7 @@
 <button type="button" id="opp-mode-guide" aria-pressed="true">01 · 导练总谱</button>
 <button type="button" id="opp-mode-transfer" aria-pressed="false">02 · 独立换谱</button>
 </div>
+<div><button id="csr-open" type="button" aria-expanded="false" aria-controls="csr-bench">去二席接句台</button></div>
 </header>
 <section class="opp-card opp-stage" id="opp-stage" tabindex="-1" aria-labelledby="opp-stage-title">
 <div class="opp-stage-top"><div><p class="opp-kicker">LOCKED SCORE / PLAYER PART</p><h2 id="opp-stage-title">总谱架与个人谱夹</h2></div>
@@ -128,4 +130,72 @@
 <p id="opp-result" class="opp-status" role="status"></p><ul id="opp-feedback"></ul>
 </section>
 <footer><p>本科课程背景：<a href="https://catalog.juilliard.edu/preview_course_nopop.php?catoid=75&amp;coid=47897">Juilliard PFENS 531R–532R · Orchestral Repertory</a>。这里的两份总谱、压缩规则和换管时长是原创虚拟练习，不是学校曲目、乐团试奏、实物指法或专业认证。</p></footer>
-</main></body></html>
+</main>
+<section id="csr-bench" class="csr-shell" hidden aria-labelledby="csr-title">
+  <header class="opp-card csr-head">
+    <div><p class="opp-kicker">OVERTONE · WOODWIND SECTION</p><h2 id="csr-title">单簧管二席接句台</h2>
+      <p>看二席分谱，先分辨哪一席奏出相同的旋律形状，再配合它的发声长短。音收得早，下一拍也不能抢先。</p>
+    </div>
+    <button id="csr-back" type="button">返回分谱准备</button>
+  </header>
+  <div class="opp-card csr-transport" id="csr-transport" role="group" aria-label="二席试听台" tabindex="-1">
+    <div class="csr-row" role="group" aria-label="选择排练素材">
+      <button type="button" data-csr-study="guide" aria-pressed="true">01 · 开场二席</button>
+      <button type="button" data-csr-study="transfer" aria-pressed="false">02 · 换席再练</button>
+    </div>
+    <label for="csr-monitor">参考听位</label>
+    <select id="csr-monitor">
+      <option value="guides">合听两参考</option>
+      <option value="flute">听长笛</option>
+      <option value="principal">听单簧管首席</option>
+    </select>
+    <p class="opp-subtle">换听位只准备试听，不写入参考席。先完整试听两参考，再呈现已写的全台稿。</p>
+    <div class="csr-row">
+      <button id="csr-play-ref" type="button">呈现所选参考</button>
+      <button id="csr-play-self" type="button">呈现二席</button>
+      <button id="csr-play-all" type="button">呈现全台</button>
+      <button id="csr-stop" type="button" disabled>停止</button>
+    </div>
+    <label class="csr-toggle"><input id="csr-quiet" type="checkbox"> 只看公共时轴，不播放声音</label>
+    <p id="csr-status" role="status">等待选择。</p>
+  </div>
+  <div class="opp-card csr-layout">
+    <section class="csr-editor" aria-labelledby="csr-edit-title">
+      <h3 id="csr-edit-title">写入二席的小节</h3>
+      <p id="csr-brief"></p>
+      <div class="csr-row" role="group" aria-label="编辑哪小节">
+        <button type="button" data-csr-bar="0" aria-pressed="true">第一小节</button>
+        <button type="button" data-csr-bar="1" aria-pressed="false">第二小节</button>
+      </div>
+      <p id="csr-score"></p>
+      <div class="csr-grid">
+        <label for="csr-follow">本小节参考席
+          <select id="csr-follow"><option value="">未写</option><option value="flute">长笛席</option><option value="principal">单簧管首席</option></select>
+        </label>
+        <label for="csr-head-gate">首音响多久
+          <select id="csr-head-gate"><option value="">未写</option><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option><option value="4">4 格</option><option value="5">5 格</option><option value="6">6 格</option><option value="7">7 格</option></select>
+        </label>
+        <label for="csr-shift">短群从哪一格起
+          <select id="csr-shift"><option value="">未写</option><option value="-1">提前 1 格</option><option value="0">原谱格</option><option value="1">推后 1 格</option></select>
+        </label>
+        <label for="csr-run-gate">每个短音响多久
+          <select id="csr-run-gate"><option value="">未写</option><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option></select>
+        </label>
+      </div>
+      <div class="csr-row">
+        <button id="csr-write" type="button">写入本小节</button>
+        <button id="csr-undo" type="button" disabled>撤回未写选择</button>
+        <button id="csr-check" type="button" disabled>核对两小节</button>
+      </div>
+      <p id="csr-written" class="opp-subtle"></p>
+      <p id="csr-receipts" class="opp-subtle"></p>
+      <div id="csr-result" hidden tabindex="-1"></div>
+    </section>
+    <section class="csr-board" aria-labelledby="csr-board-title">
+      <h3 id="csr-board-title">二席谱架和两侧听位</h3>
+      <canvas id="csr-canvas" tabindex="0" aria-label="透视排练台：用左键选择长笛听位，右键选择单簧管首席；上键返回合听。也可用上方原生选择。" aria-describedby="csr-stage-keys"></canvas>
+      <p id="csr-stage-keys" class="opp-subtle">按两侧的座位牌只换听位；三条时轴各画当前稿的一个编辑维度，不显示参考答案。</p>
+      <p id="csr-fallback" class="opp-subtle" hidden>这里用上方原生听位、谱面和写入控件；不需要画布。</p>
+    </section>
+  </div>
+</section></body></html>

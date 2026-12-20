@@ -262,4 +262,27 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){suspendSta
 window.addEventListener('pagehide',()=>{pageExited=true;suspendStage();stop('试听已停止。');});
 window.addEventListener('pageshow',()=>{pageExited=false;refreshDisplay();});
 forced.addEventListener('change',refreshDisplay);reduce.addEventListener('change',refreshDisplay);
+const sectionEntry=document.querySelector('#csr-open'), sectionRoot=document.querySelector('#csr-bench');
+const originalMain=document.querySelector('#opp-main'), originalSkip=document.querySelector('.opp-skip');
+let sectionBench=null, sectionOpening=false;
+sectionEntry.addEventListener('click',async()=>{
+ if(sectionOpening||!sectionRoot.hidden)return;
+ sectionOpening=true;stop('试听已停止。');
+ try{
+  if(!sectionBench){
+   const {mountClarinetSection}=await import('./clarinet-section-articulation-game.js');
+   sectionBench=mountClarinetSection(sectionRoot,{leave:()=>{
+    sectionBench.hide();originalMain.hidden=false;originalSkip.hidden=false;
+    sectionEntry.setAttribute('aria-expanded','false');refreshDisplay();sectionEntry.focus();
+   }});
+  }
+  if(document.hidden)return;
+  stop();suspendStage();originalMain.hidden=true;originalSkip.hidden=true;
+  sectionEntry.setAttribute('aria-expanded','true');sectionBench.show();
+ }catch{
+  sectionBench?.hide();originalMain.hidden=false;originalSkip.hidden=false;refreshDisplay();
+  sectionEntry.setAttribute('aria-expanded','false');status('暂时无法打开二席接句台。');
+ }finally{sectionOpening=false;}
+});
+
 bindCase();
