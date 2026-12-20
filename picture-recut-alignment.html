@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222932">
+ <title>改剪对位台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/picture-recut-alignment.css">
+ <script type="module" src="/src/picture-recut-alignment-game.js"></script>
+</head>
+<body class="pra-page">
+ <a class="pra-skip" href="#pra-arrival">跳到改剪对位台</a>
+ <main class="pra">
+  <header class="pra-hero"><div><p class="pra-kicker">POST / 改剪 · 素材帧与序列帧</p><h1>改剪对位台</h1><p>同一个素材画面在新剪辑里可能换了序列帧，也可能已经不在片里。逐条重对动作提示，再单独写持续底声。</p></div><a href="/learning-atlas.html#picture-recut-alignment">返回学习图谱</a></header>
+  <div class="pra-jumps"><a id="pra-stage-entry" class="pra-jump" href="#pra-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="pra-row" role="group" aria-label="剪辑对位案例"><button type="button" data-pra-case="guide" aria-pressed="true">01 引导</button><button type="button" data-pra-case="transfer" aria-pressed="false">02 新剪辑</button></div></div>
+  <section class="pra-brief" aria-labelledby="pra-brief-title"><h2 id="pra-brief-title">本轮剪辑任务</h2><p id="pra-brief">先看两卷的真实剪辑区间，再为新版写提示和持续底声。</p></section>
+  <div class="pra-layout">
+   <section class="pra-console" aria-labelledby="pra-arrival">
+    <p class="pra-kicker">REEL / 当前工作台</p><h2 id="pra-arrival" tabindex="-1">看片台</h2>
+    <div class="pra-row"><label>预选工作台<select id="pra-station"><option value="">未选</option></select></label><button type="button" id="pra-go">走到所选位置</button><button type="button" id="pra-stop" disabled>停止呈现</button></div>
+    <p id="pra-audio-status" class="pra-note" role="status" aria-atomic="true">尚未播放。</p>
+    <section id="pra-picture-panel" class="pra-panel" aria-labelledby="pra-picture-title">
+     <h3 id="pra-picture-title">01 · 逐帧看两卷</h3><p>序列帧是镜头在整条片中的位置，素材帧是该镜头原素材中的位置。区间左闭右开，尾帧不属于这一镜。</p>
+     <button type="button" id="pra-read" class="pra-primary">打开两卷的剪辑记录</button>
+    </section>
+    <div class="pra-row pra-inputs">
+     <label>查帧用哪一卷<select id="pra-cut"><option value="original">原剪辑</option><option value="revised">新剪辑</option></select></label>
+     <label>查序列帧<input id="pra-frame" type="range" value="0" min="0" max="0" step="1"></label>
+    </div>
+    <p id="pra-frame-state" class="pra-note" aria-label="已查的卷、序列帧和素材帧"></p>
+    <section id="pra-storyboard" class="pra-output" tabindex="-1" aria-label="明确打开的旧版与新版镜头记录"></section>
+    <section id="pra-align-panel" class="pra-panel" aria-labelledby="pra-align-title" hidden>
+     <h3 id="pra-align-title">02 · 两轨分别写</h3><p>查帧和预选都不改草稿。若素材帧已被剪掉，明确选择「撤下」，不要把它留成未写或硬挪到附近一帧。</p>
+     <div class="pra-row pra-inputs"><label>要编辑的动作提示<select id="pra-cue"><option value="">未选</option></select></label><label>提示的新序列帧或撤下<select id="pra-cue-frame"><option value="">未选</option></select></label><button type="button" id="pra-write-cue" class="pra-primary">写入此提示</button><button type="button" id="pra-clear-cue">清除此提示的写入</button></div>
+     <div class="pra-row pra-inputs"><label>底声起帧（含）<select id="pra-bed-start"><option value="">未选</option></select></label><label>底声终帧（不含）<select id="pra-bed-end"><option value="">未选</option></select></label><label>经过接缝的底声<select id="pra-bed-join"><option value="">未选</option></select></label><button type="button" id="pra-write-bed">写入底声轨</button></div>
+    </section>
+    <section id="pra-review-panel" class="pra-panel" aria-labelledby="pra-review-title" hidden>
+     <h3 id="pra-review-title">03 · 回放和核对</h3><p>原剪辑是参照。新版的提示和持续底声只按你实际写入的草稿呈现。</p>
+     <div class="pra-row pra-inputs"><label>呈现范围<select id="pra-mode"><option value="mix">动作提示与底声</option><option value="cues">只呈现动作提示</option><option value="bed">只呈现底声</option></select></label><button type="button" id="pra-play-original">呈现原剪辑</button><button type="button" id="pra-play-draft">呈现新剪辑草稿</button></div>
+     <label class="pra-toggle"><input id="pra-visual-only" type="checkbox"> 只看帧与排程，不记作听过</label>
+     <p id="pra-playhead" class="pra-note" aria-label="当前呈现的序列帧"></p><p id="pra-proof" class="pra-note"></p>
+     <section id="pra-event-timeline" class="pra-output" aria-label="明确呈现的提示和底声事件帧"></section>
+     <p class="pra-note">核对前须用同一种方式完整呈现两卷的合轨；单轨仅用于定位。</p>
+     <button type="button" id="pra-check" class="pra-primary">核对新剪辑对位</button>
+    </section>
+    <p id="pra-status" role="status" aria-atomic="true"></p>
+    <section class="pra-panel" aria-labelledby="pra-draft-title"><h3 id="pra-draft-title">已经写入的新剪辑草稿</h3><div id="pra-draft"></div><button type="button" id="pra-reset">重置本案</button><section id="pra-result" class="pra-output" aria-label="对位核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="pra-stage-shell" class="pra-stage" aria-labelledby="pra-stage-title" data-renderer="pending" data-ready="false">
+    <div class="pra-stage-head"><div><p class="pra-kicker">STORYBOARD / 两卷画面与两轨声音</p><h2 id="pra-stage-title" tabindex="-1">原剪辑、新剪辑和对位轨</h2></div><div class="pra-stage-actions"><label>观察角度<select id="pra-camera"><option value="side">侧看</option><option value="overhead">俯看</option></select></label><a id="pra-stage-return" class="pra-jump" href="#pra-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="pra-visual-status" class="pra-note" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生对位台操作。</p>
+    <canvas id="pra-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="两卷比例正确的剪辑条、素材帧、提示和底声，及可预选的工作台" aria-describedby="pra-stage-keys"></canvas>
+    <figcaption id="pra-stage-keys" hidden>点站牌、卷标、镜头或前后一帧只预选。画面上的提示和底声只反映已经写入的草稿。原生菜单及查帧键也可完成同样操作。</figcaption>
+    <p id="pra-fallback" class="pra-note" hidden>没有透视画面。可用原生控件查同一卷的真实序列帧、素材范围，并写入、回看和核对两轨。</p>
+   </figure>
+  </div>
+  <footer class="pra-reference">这是两份原创短分镜和合成声音的局部练习。不作变速、丢帧时码或真实制片交付，也不评价设备延迟和历史素材。</footer>
+ </main>
+ <noscript><p>查帧、写入及呈现需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>

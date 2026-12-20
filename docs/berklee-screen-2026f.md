@@ -13,3 +13,5 @@
 双镜头配乐现有一个局部试点：[银幕动机配乐台](screen-motif-atelier.md)。它把 [SCRN-240](https://college.berklee.edu/courses/scrn-240) 的主题发展与 [FILM-207](https://college.berklee.edu/courses/film-207) 的原创短配乐联系到一个有界委托。真实整片、导演评审、可排练分谱和课程覆盖仍是独立缺口；本条不更改课程学分或专业验收卡分母。
 
 独立实践参考 [现场键盘合奏指挥](https://college.berklee.edu/conducting-2-live-keyboard-ensemble)、[媒体配器](https://college.berklee.edu/introduction-composition-and-orchestration-media-composers)、[音序工作流](https://college.berklee.edu/introduction-scoring-technology-media-composers)、[资深作品集课程](https://college.berklee.edu/senior-portfolio-and-seminar-film-scoring)。课程材料与人类考核不复制，不使用商用乐曲或等待外部联系便可继续开发原创练习。游戏证据目前分为局部样本、有界缺口、真实实践三类，显示数量但不换算学分。
+
+M339：[改剪对位台](picture-recut-alignment.md)新增插镜、截帧后的提示音对位及接缝连续性局部练习。不改变正式课表要求。
