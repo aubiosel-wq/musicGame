@@ -2,11 +2,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1b2533">
 <title>数字低音织谱台 · Overtone Music Academy</title>
 <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/src/figured-bass-workshop.css"><script type="module" src="/src/figured-bass-workshop-game.js"></script>
+<link rel="stylesheet" href="/src/figured-bass-workshop.css"><link rel="stylesheet" href="/src/open-figured-bass.css"><script type="module" src="/src/figured-bass-workshop-game.js"></script>
 </head><body class="fb">
 <a class="fb-skip" href="#fb-edit">跳到内声部编辑</a>
 <nav class="fb-nav" aria-label="学院导航"><a href="/">← Overtone Music Academy</a><a href="/learning-atlas.html">学院图谱</a></nav>
 <main class="fb-main">
+<div id="fb-base">
 <header class="fb-intro"><p class="fb-kicker">KEYBOARD / FIGURED BASS REALIZATION</p><h1>数字低音织谱台</h1>
 <p>低音、高音和低音数字都已经写定。由你补出两条可连续演奏的内声部；每个和弦都拼对，仍可能在相邻声部之间发生错误。</p></header>
 <div class="fb-layout">
@@ -57,5 +58,78 @@
  <p>资料：<a href="https://catalog.juilliard.edu/preview_program.php?catoid=75&amp;poid=6855&amp;returnto=8696">The Juilliard School · 2026–27 Piano B.M.（KSMUS 111–112 上方旋律给定的数字低音课程背景）</a>；
  <a href="https://musictheory.pugetsound.edu/mt21c/FiguredBassInversionSymbols.html">University of Puget Sound · 数字低音缩写</a>及
  <a href="https://musictheory.pugetsound.edu/mt21c/VoiceLeading.html">声部进行教材</a>。</p>
+</section>
+<p><button type="button" id="obf-open" aria-controls="obf-root" aria-expanded="false">进自由上声数字低音台</button></p>
+</div>
+<section id="obf-root" class="obf-annex" aria-labelledby="obf-title" hidden>
+ <header class="obf-head">
+  <p class="fb-kicker">KEYBOARD ANNEX / FIGURED BASS WITHOUT A GIVEN MELODY</p>
+  <h1 id="obf-title">自由上声数字低音台</h1>
+  <p>这次只给低音、数字与时间。男高、女低、高音都由你落笔；换一种高音走向，不必把固定低音或节拍挪走。</p>
+  <button type="button" id="obf-back">返回数字低音织谱台</button>
+ </header>
+ <div class="obf-controls" role="group" aria-label="选择独立谱例">
+  <button type="button" data-obf-study="guide" aria-pressed="true">引导谱例</button>
+  <button type="button" data-obf-study="transfer" aria-pressed="false">换一个谱例</button>
+ </div>
+ <p id="obf-brief"></p>
+ <section class="obf-card" aria-labelledby="obf-listen-title">
+  <h2 id="obf-listen-title">01 · 固定谱与试听</h2>
+  <div id="obf-transport" class="obf-controls" role="group" aria-label="试听当前内容" tabindex="-1">
+   <label>听哪一层<select id="obf-scope">
+    <option value="all">固定低音＋我已写的声部</option>
+    <option value="bass">只听固定低音</option>
+    <option value="upper">只听已写的上方声部</option>
+   </select></label>
+   <button type="button" id="obf-play">开始</button><button type="button" id="obf-stop" disabled>停止</button>
+   <label class="obf-checkline"><input type="checkbox" id="obf-visual-only">只看时钟，不发声</label>
+  </div>
+  <p id="obf-clock">时间轴尚未开始。</p>
+  <p id="obf-proof"></p>
+  <details class="obf-source" open><summary>固定低音、数字与时值</summary><ol id="obf-source"></ol></details>
+ </section>
+ <div class="obf-board">
+  <section class="obf-card" aria-labelledby="obf-edit-title">
+   <h2 id="obf-edit-title">02 · 写三条声部</h2>
+   <p class="obf-micro">先选音位和声部，再选要写入的实际音高。点选舞台只定位，不落笔。</p>
+   <div class="obf-editor">
+    <label>原谱音位<select id="obf-slot"></select></label>
+    <label>声部<select id="obf-voice"><option value="tenor">男高 T</option><option value="alto">女低 A</option><option value="soprano">高音 S</option></select></label>
+    <label>音高<select id="obf-pitch" aria-describedby="obf-edit-note"><option value="">未写</option></select></label>
+    <button type="button" id="obf-write" class="fb-primary" disabled>写入所选位置</button>
+   </div>
+   <p class="obf-micro" id="obf-edit-note">选择「未写」并写入可移除该音。三条新线可换音高，但起止随原谱的音位走；空格不会自动补音。</p>
+   <p id="obf-status" role="status"></p>
+  </section>
+  <section class="obf-card" aria-labelledby="obf-view-title">
+   <h2 id="obf-view-title">03 · 透视谱架</h2>
+   <div class="obf-controls obf-views" role="group" aria-label="选择观看方法">
+    <button type="button" data-obf-view="stage" aria-pressed="true">全段透视</button>
+    <button type="button" data-obf-view="compare" aria-pressed="false">前后两格核读</button>
+   </div>
+   <ul id="obf-pair" class="obf-micro" aria-label="当前及相邻原谱音位"></ul>
+   <canvas id="obf-canvas" tabindex="0" aria-label="固定低音和三个可编辑声部的透视谱架；可点画布下方席位来预选音位与声部。原生表单也可完成全部书写。" aria-describedby="obf-stage-keys"></canvas>
+   <p id="obf-stage-keys" class="obf-micro">透视里的远近不是音高变化。画布上左右选格、上下选声，不会写入。前后两格放到同一把音高尺上核对；连线只用来阅读，不是延音线。</p>
+   <p id="obf-fallback" class="obf-micro" hidden>透视不可用；上方的相邻音位文字和下方四声部草稿保留，原生编辑、试听与检查仍可用。</p>
+  </section>
+ </div>
+ <section class="obf-card" aria-labelledby="obf-check-title">
+  <h2 id="obf-check-title">04 · 核对本地实现</h2>
+  <details class="obf-source">
+   <summary>看本地核对规则</summary>
+   <ol>
+    <li>从响的低音向上数调内音级。5/3 为三和弦，6 含三度和六度，6/5 含三度、五度、六度，7 含三度、五度、七度。♯3 把调内第三度升半音。按音名和八度写出全部成分，不添入别的音级。</li>
+    <li>每格按低音、男高、女低、高声从低到高写，不重合；上方相邻两声部间不超过八度。还要核对相邻两格，不能越过上一格的相邻声部位置。上方单声部每次移动不超过七个半音。</li>
+    <li>同一对声部都向同一方向移动时，不可连续出现纯五度类或纯八度类。用指定的倾向音解决本题的属七到主和弦：导音上行半音，七音回到下方指定和弦音。引导的 6/5 到 7 也要让该处七音下行半音。</li>
+   </ol>
+  </details>
+  <ol id="obf-draft" aria-label="各音位的真实起止及目前声部"></ol>
+  <div class="obf-controls">
+   <button type="button" id="obf-check" class="fb-primary">核对我写的四条线</button>
+   <button type="button" id="obf-reset">清空本案草稿</button>
+  </div>
+  <div id="obf-result" tabindex="-1" hidden></div>
+  <p class="obf-micro">这段原创材料只核对已公开的数字和声、声部次序与局部连接规则；不判断实际键盘技术、个人听辨或课程达成。</p>
+ </section>
 </section>
 </main></body></html>

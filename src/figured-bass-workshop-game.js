@@ -173,3 +173,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.body.dataset.playing)stop('已切离页面；试听停止。');});
 window.addEventListener('pagehide',()=>stop());
 render(true);
+
+// Optional second brief: keep the original exercise and retained A take in
+// their own state. Switching annexes is not a write or an audio gesture.
+const freeEntry=document.querySelector('#obf-open'),freeRoot=document.querySelector('#obf-root');
+const oldBass=document.querySelector('#fb-base'),oldSkip=document.querySelector('.fb-skip');
+let freeRoom=null,freeOpening=false,freeTicket=0;
+if(freeEntry&&freeRoot&&oldBass&&oldSkip){
+ function closeFree(restoreFocus=false){
+  ++freeTicket;
+  if(!freeRoom||freeRoot.hidden)return;
+  freeRoom.hide();oldBass.hidden=false;
+  freeEntry.setAttribute('aria-expanded','false');
+  oldSkip.href='#fb-edit';oldSkip.textContent='跳到内声部编辑';
+  terrain();
+  if(restoreFocus)freeEntry.focus();
+ }
+ freeEntry.addEventListener('click',async()=>{
+  if(freeOpening||!freeRoot.hidden)return;
+  freeOpening=true;
+  const ticket=++freeTicket;
+  stop('旧练习已停止试听。');
+  try{
+   if(!freeRoom){
+    const {mountOpenFiguredBass}=await import('./open-figured-bass-game.js');
+    freeRoom=mountOpenFiguredBass(freeRoot,{back:()=>closeFree(true)});
+   }
+   if(ticket!==freeTicket||document.hidden)return;
+   oldBass.hidden=true;freeEntry.setAttribute('aria-expanded','true');
+   oldSkip.href='#obf-transport';oldSkip.textContent='跳到开放数字低音练习';
+   freeRoom.show();
+  }catch{
+   if(ticket!==freeTicket||document.hidden)return;
+   closeFree();oldBass.hidden=false;freeEntry.focus();
+   $('audio').textContent='无法打开附室；原数字低音练习仍可继续。';
+  }finally{freeOpening=false;}
+ });
+ function coldFree(){closeFree();freeRoom?.resetVisit();}
+ addEventListener('pagehide',coldFree);
+ addEventListener('pageshow',event=>{if(event.persisted)coldFree();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&freeOpening)++freeTicket;});
+}
