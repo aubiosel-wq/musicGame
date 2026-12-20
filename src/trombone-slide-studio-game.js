@@ -200,3 +200,41 @@ forced.addEventListener('change',prefs);reduce.addEventListener('change',draw);
 if(ctx&&typeof ResizeObserver==='function')new ResizeObserver(draw).observe(canvas);
 else window.addEventListener('resize',draw);
 prefs();choose('guide');
+
+const seamEntry = document.querySelector('#tcw-open'), seamRoom = document.querySelector('#tcw-root');
+const slideBase = document.querySelector('#tst-base'), slideSkip = document.querySelector('.tst-skip');
+let seamBench = null, seamOpening = false, seamVisit = 0;
+function closeSeamBench(returnFocus = false) {
+ seamVisit++;
+ if (!seamBench || seamRoom.hidden) return;
+ seamBench.hide();
+ slideBase.hidden = false;
+ seamEntry.setAttribute('aria-expanded','false');
+ slideSkip.href = '#tst-controls'; slideSkip.textContent = '跳到滑管写入';
+ if (returnFocus) seamEntry.focus();
+ draw();
+}
+seamEntry.addEventListener('click', async () => {
+ if (seamOpening || !seamRoom.hidden) return;
+ seamOpening = true; stop();
+ const ticket = ++seamVisit;
+ try {
+  if (!seamBench) {
+   const { mountTromboneClefSeam } = await import('./trombone-clef-seam-game.js');
+   seamBench = mountTromboneClefSeam(seamRoom, { leave: () => closeSeamBench(true) });
+  }
+  if (document.hidden || ticket !== seamVisit) return;
+  slideBase.hidden = true;
+  seamEntry.setAttribute('aria-expanded','true');
+  slideSkip.href = '#tcw-transport'; slideSkip.textContent = '跳到换谱号试听';
+  seamBench.show({ visualOnly: visual.checked });
+ } catch {
+  closeSeamBench(false);
+  slideBase.hidden = false;
+  seamEntry.focus();
+  tell('status','暂不能打开换谱号排练；旧滑管练习仍可继续。');
+ } finally { seamOpening = false; }
+});
+function coldSeamBench() { closeSeamBench(); seamBench?.resetVisit(); }
+addEventListener('pagehide', coldSeamBench);
+addEventListener('pageshow', event => { if (event.persisted) coldSeamBench(); });

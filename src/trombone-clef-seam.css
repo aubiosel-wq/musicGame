@@ -1,0 +1,28 @@
+#tcw-root{display:grid;gap:.8rem;padding-block:.8rem 1.35rem;color:#fff1df;min-width:0}
+#tcw-root[hidden],#tcw-root [hidden],#tst-base[hidden]{display:none!important}
+#tcw-open{margin-inline-start:.55rem;vertical-align:middle}
+.tcw-hero,.tcw-card{min-width:0;padding:clamp(.6rem,1.5vw,1.05rem);border:1px solid #b49782;border-radius:12px;background:linear-gradient(133deg,#3c3b48,#293743 64%,#27303b)}
+.tcw-hero{background:linear-gradient(136deg,#483d43,#304451 68%)}
+.tcw-hero h2{font:700 clamp(1.63rem,4.5vw,2.62rem)/1.1 Georgia,'Songti SC',serif}
+.tcw-hero p,.tcw-card p{max-width:76ch}
+.tcw-work{display:grid;gap:.8rem;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:start}
+.tcw-card:target,#tcw-editor,#tcw-transport{scroll-margin-block-start:.6rem}
+.tcw-row{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center;margin-block:.44rem}
+.tcw-card label,.tcw-card legend{font-size:.86rem;color:#ffe7ca}
+.tcw-card label:not(.tcw-visual){display:grid;min-width:0;gap:.18rem;margin-block:.37rem}
+.tcw-card select{width:100%;min-width:0;min-height:44px;padding-inline:.46rem}
+.tcw-card fieldset{min-width:0;margin:.62rem 0 .46rem;border:1px solid #a78e82;border-radius:8px;padding:.34rem .48rem .46rem}
+.tcw-card fieldset legend{padding-inline:.16rem;font-weight:700}
+.tcw-card summary{min-height:44px;align-content:center;cursor:pointer}
+.tcw-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.39rem}
+.tcw-visual,.tcw-jump{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
+.tcw-visual input{width:1rem;height:1rem;accent-color:#efcb98}
+.tcw-record{overflow-wrap:anywhere;font-size:.86rem;margin:.4rem 0}
+.tcw-record:not(:empty){padding:.37rem .5rem;border-left:2px solid #e0b488;background:#283440}
+.tcw-record ul,.tcw-record ol{margin-block:.33rem;padding-inline-start:1.16rem}
+#tcw-status,#tcw-playhead,#tcw-proof{margin-block:.44rem;font-size:.86rem;color:#fce0b7}
+#tcw-canvas{display:block;width:100%;height:clamp(520px,66vh,640px);border:1px solid #ac917f;border-radius:9px;touch-action:pan-y;background:#263744}
+#tcw-canvas:focus-visible{outline-offset:-5px}
+@media(max-width:850px){.tcw-work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){.tcw-row>button{flex:1 1 108px}#tcw-open{margin:.44rem 0 0}}
+@media(forced-colors:active){#tcw-canvas,#tcw-stage-keys{display:none}.tcw-hero,.tcw-card,.tcw-record,.tcw-card fieldset{color:CanvasText;background:Canvas;border-color:CanvasText}.tcw-card label,.tcw-card legend,#tcw-status,#tcw-playhead,#tcw-proof{color:CanvasText}}

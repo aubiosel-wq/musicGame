@@ -7,12 +7,14 @@
 <title>长号滑管剧场 · Overtone 音乐学院</title>
 <link rel="icon" type="image/svg+xml" href="./assets/overtone.svg">
 <link rel="stylesheet" href="./src/trombone-slide-studio.css">
+<link rel="stylesheet" href="./src/trombone-clef-seam.css">
 <script type="module" src="./src/trombone-slide-studio-game.js"></script>
 </head>
 <body>
 <a class="tst-skip" href="#tst-controls">跳到滑管写入</a>
 <header class="tst-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#trombone-slide-studio">学院图谱</a></header>
 <main>
+<div id="tst-base">
 <header class="tst-intro">
   <p class="tst-kicker">铜管排练 / 滑管与分音层</p>
   <h1>长号滑管剧场</h1>
@@ -66,7 +68,74 @@
     <div id="tst-result" tabindex="-1">尚未核对。</div>
   </section>
 </div>
-<footer>原谱、场景和声音均为本台原创模拟，不接入真实乐器、麦克风或 MIDI。 <a href="./learning-atlas.html#trombone-slide-studio">回学院图谱</a></footer>
+<footer>原谱、场景和声音均为本台原创模拟，不接入真实乐器、麦克风或 MIDI。 <a href="./learning-atlas.html#trombone-slide-studio">回学院图谱</a><button type="button" id="tcw-open" aria-expanded="false" aria-controls="tcw-root">去换谱号接缝台</button></footer>
+</div>
+<section id="tcw-root" hidden aria-labelledby="tcw-title">
+  <header class="tcw-hero">
+    <p class="tst-kicker">长号剧场 / 谱面接缝</p>
+    <h2 id="tcw-title">换谱号接缝台</h2>
+    <p>同一个实音，在两种谱号里的线间位置可以不同。先分开写两边的谱位，再单独写出把位与分音，最后核对接缝要延续还是重起。</p>
+    <div class="tcw-row" role="group" aria-label="选择原创接缝练习">
+      <button type="button" data-tcw-study="guide" aria-pressed="true">引导接缝</button>
+      <button type="button" data-tcw-study="transfer" aria-pressed="false">新谱面</button>
+      <button type="button" id="tcw-back">回滑管剧场</button>
+    </div>
+  </header>
+  <section class="tcw-card" id="tcw-transport" tabindex="-1" aria-labelledby="tcw-transport-title">
+    <h3 id="tcw-transport-title">先听原稿，再分轨比较</h3>
+    <div class="tcw-row">
+      <button type="button" id="tcw-play-reference">呈现原稿</button>
+      <button type="button" id="tcw-play-written">呈现已写谱位</button>
+      <button type="button" id="tcw-play-instrument">呈现已写把位</button>
+      <button type="button" id="tcw-stop" disabled>停止</button>
+    </div>
+    <label class="tcw-visual"><input id="tcw-visual-only" type="checkbox"> 仅看谱面与时点，不记作听过</label>
+    <p id="tcw-playhead">尚未开始呈现。</p>
+  </section>
+  <div class="tcw-work">
+    <section class="tcw-card" id="tcw-editor" tabindex="-1" aria-labelledby="tcw-editor-title">
+      <h3 id="tcw-editor-title">分别写下谱位与管路</h3>
+      <div id="tcw-brief" class="tcw-record" aria-label="本次公开谱面和对照目标"></div>
+      <a class="tcw-jump" href="#tcw-stage">先看两面谱架</a>
+      <details><summary>文字读谱：两面谱架的参照音</summary>
+        <p>第一线记为谱位 0，相邻的线与间各走一步。低音谱号第四线（谱位 6）读作 F3；次中音谱号第四线读作 C4。</p>
+        <ol id="tcw-notation-text"></ol>
+      </details>
+      <label>操作谱缝哪一侧<select id="tcw-slot"></select></label>
+      <fieldset><legend>谱面：线间位置和变音记号</legend>
+        <label>线间位置<select id="tcw-staff"></select></label>
+        <div class="tcw-row"><button type="button" id="tcw-staff-lower">降一谱位</button><button type="button" id="tcw-staff-higher">升一谱位</button></div>
+        <label>变音记号<select id="tcw-alter"></select></label>
+        <button type="button" id="tcw-write-staff">写入这一侧谱位</button>
+      </fieldset>
+      <fieldset><legend>乐器：把位与分音</legend>
+        <div class="tcw-pair"><label>滑管把位<select id="tcw-position"></select></label><label>分音层<select id="tcw-partial"></select></label></div>
+        <button type="button" id="tcw-write-slide">写入这一侧把位与分音</button>
+      </fieldset>
+      <label>我对谱缝的判断<select id="tcw-join"></select></label>
+      <button type="button" id="tcw-write-join">写入接缝判断</button>
+      <p id="tcw-status" role="status">先预选，明确写入才改变当前稿。</p>
+      <div id="tcw-draft" class="tcw-record" aria-label="实际写入的谱位、把位与判读"></div>
+    </section>
+    <section class="tcw-card" id="tcw-stage" tabindex="-1" aria-labelledby="tcw-stage-title">
+      <h3 id="tcw-stage-title">两面谱架与同一只滑管</h3>
+      <p id="tcw-stage-guide">从下往上数，低音谱号的第四线是 F3，次中音谱号的第四线是 C4。相邻谱线与谱间相差一个谱位，不等于半音。</p>
+      <canvas id="tcw-canvas" tabindex="0" aria-label="谱缝前后两面谱架，以及独立的把位和分音层" aria-describedby="tcw-stage-guide tcw-stage-keys"></canvas>
+      <p id="tcw-stage-keys" class="tst-note">谱架、升降谱位和下方把位、分音层都只作预选。Home／End 换两侧谱架；上下键预选谱位。其他选择都可使用原生控件。</p>
+      <p id="tcw-fallback" hidden>不使用画布。公开谱面、两种谱号、实际写入和呈现结果都有等价文字；请使用原生选项。</p>
+      <a class="tcw-jump" href="#tcw-editor">回到谱位与把位写入</a>
+    </section>
+  </div>
+  <section class="tcw-card" aria-labelledby="tcw-review-title">
+    <h3 id="tcw-review-title">核对同音、管路与接缝</h3>
+    <p id="tcw-proof">还没有当前写法的完整呈现。</p>
+    <div class="tcw-row">
+      <button type="button" id="tcw-check" class="tst-primary" disabled>核对当前写法</button><button type="button" id="tcw-reset">重置本案</button>
+    </div>
+    <div id="tcw-result" class="tcw-record" tabindex="-1" hidden></div>
+    <p class="tst-note">这里使用原创谱面和合成实音。切换谱号不会移调；不测真实长号的音准、气息或动作。</p>
+  </section>
+</section>
 </main>
 </body>
 </html>
