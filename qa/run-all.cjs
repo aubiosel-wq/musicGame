@@ -12,7 +12,8 @@ const { pathToFileURL } = require('node:url');
   const { FIELD_STUDIES } = await import(pathToFileURL(resolve(root, 'src/field-studies.js')).href);
   const args = process.argv.slice(2);
   const keepGoing = args.includes('--keep-going');
-  const filters = args.filter(arg => arg !== '--keep-going');
+  const reviewProvenance = args.includes('--review-provenance');
+  const filters = args.filter(arg => arg !== '--keep-going' && arg !== '--review-provenance');
   if (filters.some((id) => !FIELD_STUDIES.some((study) => study.id === id))) {
     throw Error('Unknown field study: ' + filters.join(', '));
   }
@@ -70,6 +71,12 @@ const { pathToFileURL } = require('node:url');
   };
   const scripts = selected.flatMap(filesFor);
   const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
+  const provenance = reviewProvenance ? await require('./browser-review-provenance.cjs').probe(root) : null;
+  if (provenance) console.log('Browser fixture provenance: ' + JSON.stringify({
+    ...provenance.provenance, scope: filters.length ? 'selected' : 'all',
+    selectedRooms: filters.length ? selected.map(room => room.id).sort() : [],
+    plannedFixtures: planned
+  }));
   const summary = await runFixtures(planned, async (name) => {
     const entry = resolve(__dirname, name);
     console.log('\n=== ' + name + ' ===');
@@ -80,6 +87,7 @@ const { pathToFileURL } = require('node:url');
   }, (row) => {
     if (row.outcome !== 'passed') console.error('Browser fixture ' + row.outcome + ': ' + row.name + ' (' + row.detail + ')');
   }, keepGoing);
+  provenance?.ensureUnchanged();
   const passed = new Set(summary.checks.filter(row => row.outcome === 'passed').map(row => row.name));
   const passedRooms = selected.filter(room => filesFor(room).every(name => passed.has(name))).length;
   console.log('Passed scene-specific fixtures: ' + passedRooms + '/' + selected.length);

@@ -127,7 +127,11 @@ function abort(reason='已停止，本次不算完整呈现。') {
   transportStop();timelineClear();mediaStatus(reason);showStation();
 }
 function finish(run) {
-  const eligible=run.bins.size===run.totalBins&&run.heard.size===run.plan.events.length&&mode()===run.mode;
+  // An uninterrupted Web Audio source can finish even if rendering misses frames.
+  // Visual-only review still needs its own recorded frame coverage.
+  const sourceCompleted=run.mode==='audio'?run.sound?.completed():
+    run.bins.size===run.totalBins&&run.heard.size===run.plan.events.length;
+  const eligible=sourceCompleted&&mode()===run.mode;
   if(eligible)st.receipts[proofKey(run.plan.scope,run.plan.version)]=run.mode;
   transportStop();st.last=run;
   mediaStatus(eligible?'本片段已完整呈现。':'本片段结束，但观察间隔有跳过。本次不算完整呈现。');
@@ -153,7 +157,7 @@ function watch(now,token) {
       '原谱第 '+beat+' 拍'+(live.length?' · '+live.join('、'):'')+'。':'等待本片段的第一个拍钟。');
     paint();
   }
-  if(t>=run.plan.durationMs){finish(run);return;}
+  if(t>=run.plan.durationMs&&(run.mode==='visual'||run.sound?.completed())){finish(run);return;}
   st.raf=requestAnimationFrame(ts=>watch(ts,token));
 }
 async function play(id,scope) {

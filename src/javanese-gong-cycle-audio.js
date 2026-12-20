@@ -31,12 +31,12 @@ export function scheduleJavaneseGongCycleSamples(context,plan,{destination=conte
   const source=context.createBufferSource();
   source.buffer=buffer;
   source.connect(destination);
-  let ended=false;
-  source.addEventListener('ended',()=>{ended=true;source.disconnect();},{once:true});
+  let ended=false, stopped=false;
+  source.addEventListener('ended',()=>{if(!stopped)ended=true;source.disconnect();},{once:true});
   try{source.start(origin);}catch(error){source.disconnect();throw error;}
   return {origin,durationSamples:pcm.length,
-    elapsedMs:()=>ended?1000*pcm.length/RATE:(context.currentTime-origin)*1000,
-    stop(){try{source.stop();}catch{}try{source.disconnect();}catch{}}};
+    elapsedMs:()=>ended?1000*pcm.length/RATE:(context.currentTime-origin)*1000, completed:()=>ended&&!stopped,
+    stop(){stopped=true;try{source.stop();}catch{}try{source.disconnect();}catch{}}};
 }
 export function createJavaneseGongCycleTransport(onInterrupted=()=>{}){
   let context,active=null,epoch=0;
@@ -54,7 +54,8 @@ export function createJavaneseGongCycleTransport(onInterrupted=()=>{}){
     if(c.state!=='running')await c.resume();
     if(c!==context||token!==epoch||c.state!=='running')return null;
     const scheduled=active=scheduleJavaneseGongCycleSamples(c,plan);
-    return scheduled?{elapsedMs:()=>active===scheduled&&c.state==='running'?scheduled.elapsedMs():null}:null;
+    return scheduled?{elapsedMs:()=>active===scheduled&&c.state==='running'?scheduled.elapsedMs():null,
+      completed:()=>active===scheduled&&c.state==='running'&&scheduled.completed()}:null;
   }
   return {start,stop};
 }
