@@ -13,7 +13,10 @@
    <div><p class="pia-kicker">S05 / 虚构档案 · 来源批判</p><h1>互证谱系档案室</h1><p>两份材料同意，就有两份互证吗？从见证书架追到来源，再决定哪些证据真正独立。</p></div>
    <a href="/learning-atlas.html#provenance-independence-archive">返回学习图谱</a>
   </header>
-  <div class="pia-mode" role="group" aria-label="虚构案例"><button type="button" data-pia-study="guide" aria-pressed="true">01 引导案</button><button type="button" data-pia-study="transfer" aria-pressed="false">02 迁移案</button></div>
+  <div class="pia-jump-row">
+   <a class="pia-stage-entry" id="pia-stage-entry" href="#pia-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a>
+   <div class="pia-mode" role="group" aria-label="虚构案例"><button type="button" data-pia-study="guide" aria-pressed="true">01 引导案</button><button type="button" data-pia-study="transfer" aria-pressed="false">02 迁移案</button></div>
+  </div>
   <section class="pia-case" aria-labelledby="pia-case-title"><h2 id="pia-case-title">本次虚构案情</h2><p id="pia-brief">先阅读材料的制作记录，不凭站点或发布者名称作判断。</p></section>
   <div class="pia-layout">
    <section class="pia-console" aria-labelledby="pia-arrival">
@@ -41,9 +44,9 @@
     <section id="pia-result" class="pia-panel pia-output" aria-label="档案核对结果" tabindex="-1" hidden></section>
    </section>
    <figure class="pia-stage" aria-labelledby="pia-stage-title">
-    <div class="pia-stage-head"><div><p class="pia-kicker">ARCHIVE / 透视导览</p><h2 id="pia-stage-title">环形书脊与证词台</h2></div><div class="pia-mode" role="group" aria-label="场景视角"><button type="button" data-pia-view="aisle" aria-pressed="true">走廊</button><button type="button" data-pia-view="tower" aria-pressed="false">高台</button></div></div>
+    <div class="pia-stage-head"><div><p class="pia-kicker">ARCHIVE / 透视导览</p><h2 id="pia-stage-title" tabindex="-1">环形书脊与证词台</h2></div><div class="pia-stage-actions"><div class="pia-mode" role="group" aria-label="场景视角"><button type="button" data-pia-view="aisle" aria-pressed="true">走廊</button><button type="button" data-pia-view="tower" aria-pressed="false">高台</button></div><a class="pia-stage-return" id="pia-stage-return" href="#pia-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
     <canvas id="pia-canvas" tabindex="0" aria-label="互证档案透视场景" aria-describedby="pia-stage-keys"></canvas>
-    <figcaption id="pia-stage-keys">在画面点选，或聚焦后用方向键预选。只有档案台的写入或移动按钮会改动档案。</figcaption>
+    <figcaption id="pia-stage-keys">在画面点选，或聚焦后用左右键预选。只有档案台的写入或移动按钮会改动档案。</figcaption>
     <p id="pia-fallback" class="pia-muted" hidden>当前无法绘制场景；档案台仍可选站、阅读、接线、放置材料并核对。</p>
     <p class="pia-muted">图中的连线与归位只反映已写草稿，不显示正确分类，也不按线索预先着色。</p>
    </figure>
