@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#253a43">
+ <title>缺席排练 · 曲目覆盖台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/score-coverage-stage.css">
+ <script type="module" src="/src/score-coverage-stage-game.js"></script>
+</head>
+<body class="scs-page">
+ <a class="scs-skip" href="#scs-arrival">跳到排练操作</a>
+ <main class="scs">
+  <header class="scs-hero"><div><p class="scs-kicker">S07 / 乐团排练 · 虚构课堂</p><h1>缺席排练 · 曲目覆盖台</h1><p>同一段原谱，排给不同演奏席，缺一席时的结果就会变。先读谁真正负责发声，再比较全员和缺席两种排练。</p></div><a href="/learning-atlas.html#score-coverage-stage">返回学习图谱</a></header>
+  <div class="scs-jump-row"><a id="scs-stage-entry" class="scs-stage-entry" href="#scs-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="scs-buttons" role="group" aria-label="虚构排练案例"><button type="button" data-scs-study="guide" aria-pressed="true">01 引导</button><button type="button" data-scs-study="transfer" aria-pressed="false">02 换排练</button></div></div>
+  <section class="scs-case" aria-labelledby="scs-case-title"><h2 id="scs-case-title">本次排练简报</h2><p id="scs-brief">阅读本案的缺席演奏席和要检查的小节，再拿谱核对。</p></section>
+  <div class="scs-layout">
+   <section class="scs-console" aria-labelledby="scs-arrival">
+    <p class="scs-kicker">REHEARSAL / 当前工作台</p><h2 id="scs-arrival" tabindex="-1">原谱架</h2>
+    <div class="scs-dock"><label>所选工作台<select id="scs-station"><option value="">未选</option></select></label><button id="scs-go" type="button">走到所选位置</button></div>
+    <div class="scs-dock"><label>目前观察的谱卡<select id="scs-score"><option value="">未选</option></select></label></div>
+    <section id="scs-shelves-panel" class="scs-panel" aria-labelledby="scs-read-title"><h3 id="scs-read-title">01 · 读演奏席和纸面提示</h3><p>一段音符只归一个实际发声的演奏席。另一席看到写在谱边的提示，并不会因此奏响。</p><button id="scs-read" class="scs-primary" type="button">翻阅所选谱卡</button></section>
+    <section id="scs-dossier" class="scs-output" aria-label="已翻阅谱卡的实际归属和纸面提示" tabindex="-1"></section>
+    <section id="scs-stage-panel" class="scs-panel" aria-labelledby="scs-listen-title" hidden><h3 id="scs-listen-title">02 · 分别试听全员和缺席</h3><p>同一谱卡共用一条时间尺。选择版本只改变座席条件，不会自动播放。</p><div class="scs-dock"><label>排练版本<select id="scs-mode"><option value="full">全员在席</option><option value="absent">按简报缺一席</option></select></label><label>试听范围<select id="scs-scope"><option value="mix">两路合听</option><option value="melody">只听旋律</option><option value="bass">只听低音</option></select></label><button id="scs-play" type="button" class="scs-primary">试听已阅谱卡</button><button id="scs-stop" type="button" disabled>停止</button></div><p id="scs-seat-status" class="scs-muted">全员与缺席的条件以所选版本和本案简报为准。</p><p id="scs-clock" class="scs-muted" role="status" aria-atomic="true">尚未播放。</p><p id="scs-proof" class="scs-muted"></p></section>
+    <section id="scs-decision-panel" class="scs-panel" aria-labelledby="scs-decision-title" hidden><h3 id="scs-decision-title">03 · 选曲并引用一小节</h3><p>按缺席条件检查简报要求的演奏材料是否仍有人负责。写下谱卡和证据小节，再核对。</p><div class="scs-dock"><label>选用谱卡<select id="scs-choice"><option value="">未选</option></select></label><label>引用小节<select id="scs-window"><option value="">未选</option></select></label></div><div class="scs-dock"><button id="scs-write" type="button" class="scs-primary">写入谱卡和小节</button><button id="scs-check" type="button">核对已写安排</button></div></section>
+    <p id="scs-status" role="status" aria-atomic="true"></p>
+    <section class="scs-panel" aria-labelledby="scs-draft-title"><h3 id="scs-draft-title">已写排练安排</h3><div id="scs-draft"></div><button id="scs-reset" type="button">重置本次排练</button><section id="scs-result" class="scs-output" aria-label="排练核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure class="scs-stage" aria-labelledby="scs-stage-title"><div class="scs-stage-head"><div><p class="scs-kicker">SEATING / 演奏席与纸面提示</p><h2 id="scs-stage-title" tabindex="-1">原谱架、演奏席与小节尺</h2></div><div class="scs-stage-actions"><div class="scs-buttons" role="group" aria-label="观察视角"><button type="button" data-scs-view="aisle" aria-pressed="true">走廊</button><button type="button" data-scs-view="gallery" aria-pressed="false">看台</button></div><a id="scs-stage-return" class="scs-stage-return" href="#scs-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <canvas id="scs-canvas" tabindex="0" aria-label="虚构排练的座席和已阅谱卡" aria-describedby="scs-stage-keys"></canvas>
+    <figcaption id="scs-stage-keys">点选工作台或谱卡，或聚焦后用左右键预选。实线音符条写实际归属，空席条仍是原谱音符而不是休止，单独标记只供纸面提示。到站、读谱、试听和写入须另按按钮。</figcaption>
+    <p id="scs-fallback" class="scs-muted" hidden>当前无法画出空间；原生菜单、已翻阅谱卡的演奏席与纸面提示、两种试听和核对仍可使用。</p>
+   </figure>
+  </div>
+  <footer class="scs-foot">这是原创短谱、合成试听和虚构课堂条件，只比较这一次的演奏覆盖；不评价真实团员，也不替代排练指导。</footer>
+ </main>
+</body></html>

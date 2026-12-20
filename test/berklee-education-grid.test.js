@@ -71,3 +71,12 @@ test('choral repertoire is one bounded ME-383 probe distinct from ME-321',()=>{
  assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
  assert.equal(d.degreeCoverage,null);
 });
+
+test('school instrumental repertoire is one partial score coverage probe only',()=>{
+ const rows=d.educationCoreRows;
+ assert.deepEqual(rows.find(r=>r.row==='ME-381').routes,['score-coverage-stage']);
+ assert.equal(rows.find(r=>r.row==='ME-381').match,'partial');
+ assert.deepEqual(rows.find(r=>r.row==='ME-383').routes,['choral-repertoire-hall']);
+ assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
+ assert.equal(d.degreeCoverage,null);
+});
