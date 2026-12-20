@@ -71,8 +71,8 @@
           2
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["teaching-loop-studio"]
     },
     {
       "row": "ME-326",
