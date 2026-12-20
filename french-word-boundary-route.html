@@ -4,11 +4,13 @@
 <title>法语词界连诵桥 · Overtone 音乐学院</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/french-word-boundary-route.css">
+<link rel="stylesheet" href="./src/french-weak-e.css">
 <script type="module" src="./src/french-word-boundary-route-game.js"></script>
 </head><body>
 <a class="fwr-skip" href="#fwr-stage">跳到词界轨道</a>
 <header class="fwr-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#french-word-boundary-route">返回学院图谱</a></header>
 <main>
+<div id="fwr-main">
 <header class="fwr-hero">
 <p class="fwr-kicker">LYRIC DICTION LAB / KEEP THE VOWEL ATTACK</p><h1>法语词界连诵桥</h1>
 <p>同一段原创音符，两组法语词。选择哪里连诵，再把一个固定长度的合成标记放在真实词界；原来的音核和钢琴都不能被推迟。</p>
@@ -60,5 +62,45 @@
 <p id="fwr-result" class="fwr-status" role="status"></p><ul id="fwr-errors"></ul>
 </section>
 </div>
-<footer>原谱、音核和连音提示全部为原创合成。没有真人发音或歌声；标记也不是现代 /h/。本室只练指定词界和谱面时点，不评定真实发音、唱法或健康。</footer>
+<footer>原谱、音核和连音提示全部为原创合成。没有真人发音或歌声；标记也不是现代 /h/。本室只练指定词界和谱面时点，不评定真实发音、唱法或健康。<button type="button" id="fwe-open" aria-expanded="false" aria-controls="fwe-root">去弱 e 排练台</button></footer>
+</div>
+<section id="fwe-root" class="fwe-root" hidden aria-labelledby="fwe-title">
+ <header class="fwr-card fwe-heading">
+  <div><p class="fwr-kicker">诗行和谱面 · 两种判断</p><h2 id="fwe-title">法语弱 e 排练台</h2><p>分开写：这个位置在诗律中是否计入，以及本例谱上有没有独立的音节起点。</p></div>
+  <button type="button" id="fwe-back">回词界连诵桥</button>
+ </header>
+ <section id="fwe-transport" class="fwr-card fwe-transport" tabindex="-1" aria-label="弱 e 呈现台">
+  <div class="fwe-row" role="group" aria-label="原创排练材料"><button type="button" data-fwe-study="guide" aria-pressed="true">引导排练</button><button type="button" data-fwe-study="transfer" aria-pressed="false">新谱面</button></div>
+  <p id="fwe-brief"></p><p id="fwe-text" lang="fr"></p>
+  <details><summary>怎样分开读诗行和谱面？</summary><p>先看词尾在句内、元音前，还是在诗行末尾。再看谱上新音节的起点：换音高可以延续原音节；诗行末不计入的弱 e，作曲时仍可能写成独立音节。请分别写入两项判断。</p><p>本台的谱例是原创。<a href="https://mtosmt.org/issues/mto.15.21.3/mto.15.21.3.pau.php" rel="noreferrer">阅读比才歌曲的诗律与谱面对照（第 4–5 段）</a></p></details>
+  <label>呈现范围<select id="fwe-scope"><option value="mix">全部</option><option value="voice">固定音核</option><option value="piano">钢琴</option><option value="marks">合成提示标记</option></select></label>
+  <div class="fwe-row" role="group" aria-label="呈现版本"><button type="button" id="fwe-play-bare">呈现固定原谱</button><button type="button" id="fwe-play-draft">呈现当前稿</button><button type="button" id="fwe-stop" disabled>停止</button></div>
+  <label class="fwe-quiet"><input type="checkbox" id="fwe-quiet"> 仅看时序，不播放声音</label>
+  <p id="fwe-clock">时间轴未启动。</p><p id="fwe-status" role="status">请先读诗行，再核对谱面。</p>
+ </section>
+ <div class="fwe-layout">
+  <section class="fwr-card fwe-editor" aria-labelledby="fwe-editor-title">
+   <h3 id="fwe-editor-title">分别写两项判断</h3>
+   <label>要编辑的词尾位置<select id="fwe-target"></select></label>
+   <fieldset><legend>诗律计数</legend>
+    <label>在本例诗律中是否计入<select id="fwe-verse"><option value="">未写</option><option value="yes">计入</option><option value="no">不计</option></select></label>
+    <button type="button" id="fwe-write-verse">写入诗律判断</button>
+   </fieldset>
+   <fieldset><legend>谱上独立起音</legend>
+    <label>独立音节起点<select id="fwe-anchor"><option value="">未写</option><option value="none">明确没有</option></select></label>
+    <button type="button" id="fwe-write-anchor">写入谱面判断</button>
+   </fieldset>
+   <details open id="fwe-score-reading"><summary>文字读谱：音节起点和钢琴</summary><ol id="fwe-score-text"></ol></details>
+   <div id="fwe-written" aria-label="当前已写判断"></div><p id="fwe-receipts"></p>
+   <div class="fwe-row"><button type="button" id="fwe-revert" disabled>撤回未写选择</button><button type="button" id="fwe-check" class="fwr-primary" disabled>核对两项判断</button></div>
+   <section id="fwe-result" hidden tabindex="-1" aria-label="本例核对结果"></section>
+  </section>
+  <section class="fwr-card fwe-stage" aria-labelledby="fwe-stage-title">
+   <h3 id="fwe-stage-title">诗行架与固定谱面</h3><canvas id="fwe-canvas" tabindex="0" aria-label="诗律计数架和固定谱面，提示牌只预选所编辑的位置" aria-describedby="fwe-stage-keys"></canvas>
+   <p id="fwe-stage-keys">上架只列诗律判断，不按毫秒绘制。下架的音节钉与钢琴共用固定时钟；点牌只预选；键盘方向键浏览候选，回车预选。</p>
+   <p id="fwe-fallback" hidden>不使用画布。用文字读谱、固定时点及原生选择可完成相同操作。</p>
+  </section>
+ </div>
+ <p class="fwe-limit">固定音核、钢琴和短提示均为原创合成。短提示不是唱出的弱 e；这个练习不评定真实发音、演唱、口腔动作或健康。</p>
+</section>
 </main></body></html>

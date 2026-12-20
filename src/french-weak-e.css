@@ -1,0 +1,27 @@
+.fwe-root{display:grid;gap:.68rem;min-width:0;padding:.72rem 0 1rem}
+.fwe-root[hidden],.fwe-root [hidden],#fwr-main[hidden]{display:none!important}
+.fwe-heading,.fwe-row{display:flex;align-items:center;flex-wrap:wrap;gap:.36rem .55rem}
+.fwe-heading{align-items:flex-start;justify-content:space-between}
+.fwe-heading>div{min-width:0}
+.fwe-layout,.fwe-transport,.fwe-editor,.fwe-stage{display:grid;min-width:0;align-content:start;gap:.54rem}
+.fwe-layout{grid-template-columns:minmax(0,1fr)}
+.fwe-root :is(h2,h3,p){margin:0;overflow-wrap:anywhere}
+.fwe-root .fwr-card,.fwe-root .fwr-card :is(button,select,canvas,summary,a),#fwe-result{scroll-margin-block:10px}
+.fwe-root :is(button,select),#fwe-open{min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
+#fwe-open{display:block;margin-top:.5rem}
+.fwe-root label:not(.fwe-quiet){display:grid;min-width:0;gap:.23rem}
+.fwe-root select{width:100%}
+.fwe-quiet{display:flex;align-items:center;gap:.4rem;min-height:44px}
+.fwe-quiet input{width:18px;height:18px}
+.fwe-editor fieldset{display:grid;gap:.42rem;min-width:0;margin:0;padding:.46rem .59rem;border:1px solid #a7afa4;border-radius:7px}
+.fwe-editor legend{padding:0 .21rem;color:#efd0aa}
+.fwe-editor summary{min-height:44px;align-content:center;cursor:pointer}
+#fwe-canvas{display:block;width:100%;height:462px;border:0;border-radius:8px;background:#344851;touch-action:pan-y}
+#fwe-canvas:focus-visible{outline-offset:-3px}
+#fwe-score-text{margin:.15rem 0 .35rem;padding-inline-start:1.3rem}
+#fwe-clock{font-variant-numeric:tabular-nums}
+#fwe-result{border-inline-start:3px solid #efcfa1;background:#2d4953;padding:.55rem}
+.fwe-limit,#fwe-fallback,#fwe-stage-keys{font-size:.87rem;color:#e0e6dc}
+@media(min-width:830px){.fwe-layout{grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr)}#fwe-canvas{height:480px}}
+@media(forced-colors:active){#fwe-canvas,#fwe-stage-keys{display:none!important}.fwe-root :is(fieldset,select){border-color:CanvasText}.fwe-root :is(legend,.fwe-limit,#fwe-fallback){color:CanvasText}#fwe-result{background:Canvas;color:CanvasText;border-color:Highlight}}
+@media(prefers-reduced-motion:reduce){.fwe-root *{scroll-behavior:auto!important;transition:none!important}}

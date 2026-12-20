@@ -156,3 +156,44 @@ forced.addEventListener?.('change',visible);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();stop('已停止。',true);}});
 try{if(JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true)$('muted').checked=true;}catch{/* no saved preference */}
 visible();setup();
+
+const weakEntry = document.querySelector('#fwe-open'), weakArea = document.querySelector('#fwe-root');
+const originalBoundary = document.querySelector('#fwr-main'), boundarySkip = document.querySelector('.fwr-skip');
+let weakBench = null, pendingBench = false, benchRevision = 0;
+function closeWeakBench(focus = false) {
+ benchRevision++;
+ if (!weakBench || weakArea.hidden) return;
+ weakBench.hide();
+ originalBoundary.hidden = false;
+ weakEntry.setAttribute('aria-expanded', 'false');
+ boundarySkip.href = '#fwr-stage'; boundarySkip.textContent = '跳到词界轨道';
+ if (focus) weakEntry.focus();
+}
+weakEntry.addEventListener('click', async () => {
+ if (pendingBench || !weakArea.hidden) return;
+ pendingBench = true;
+ const ticket = ++benchRevision;
+ stop('已停止原练习。');
+ try {
+  if (!weakBench) {
+   const { mountFrenchWeakE } = await import('./french-weak-e-game.js');
+   weakBench = mountFrenchWeakE(weakArea, { back: () => closeWeakBench(true) });
+  }
+  if (ticket !== benchRevision || document.hidden) return;
+  originalBoundary.hidden = true;
+  weakEntry.setAttribute('aria-expanded', 'true');
+  boundarySkip.href = '#fwe-transport'; boundarySkip.textContent = '跳到弱 e 试听与编辑';
+  weakBench.show({ inheritQuiet: $('muted').checked });
+ } catch {
+  closeWeakBench(false);
+  originalBoundary.hidden = false;
+  weakEntry.focus();
+  text('state', '暂时不能打开弱 e 谱台；原练习仍可继续。');
+ } finally { pendingBench = false; }
+});
+function coldWeakBench() {
+ closeWeakBench(false);
+ weakBench?.resetVisit();
+}
+addEventListener('pagehide', coldWeakBench);
+addEventListener('pageshow', event => { if (event.persisted) coldWeakBench(); });
