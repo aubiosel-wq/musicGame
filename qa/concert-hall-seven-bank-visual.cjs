@@ -187,6 +187,23 @@ export function mountConcertHall(canvas) {
     }
 
     async function samples(points) {
+      // Pixel observations are a visible test. Start/results can scroll elsewhere.
+      if (!noCanvas) {
+        const scene = await canvas.evaluate(async c => {
+          c.scrollIntoView({block:'center', behavior:'instant'});
+          return new Promise((resolve,reject) => {
+            const timer=setTimeout(()=>{observer.disconnect();reject(Error('No visible canvas intersection witness'));},3000);
+            const observer=new IntersectionObserver(entries=>{
+              const e=entries.at(-1),r=c.getBoundingClientRect();
+              if(!e?.isIntersecting||r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)return;
+              clearTimeout(timer);observer.disconnect();
+              resolve({top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,intersection:e.intersectionRatio});
+            });
+            observer.observe(c);
+          });
+        });
+        A.ok(scene.height>0&&scene.top<scene.viewport&&scene.bottom>0&&scene.intersection>0,JSON.stringify(scene));
+      }
       return p.evaluate(async ({ points, noCanvas }) => {
         const q = __sevenBankVisual, canvas = document.querySelector('.hall-canvas'), main = document.querySelector('.hall-main');
         const intern = (m, value) => { if (!m.has(value)) m.set(value, m.size + 1); return m.get(value); };

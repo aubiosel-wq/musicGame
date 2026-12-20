@@ -4,9 +4,9 @@ import { mountConcertHall } from '../src/concert-hall-scene.js';
 
 // Observe the real renderer's drawing API. The fake 2D context records canvas
 // copy/full-redraw and visible gradient commands, not a browser raster or FPS.
-function harness({ withBuffer = true, withObserver = true, dpr = 1 } = {}) {
+function harness({ withBuffer = true, withObserver = true, withIntersection = false, dpr = 1 } = {}) {
   const viewport = { width: 320, height: 300 };
-  let resize;
+  let resize, intersects, margin, reobserves = 0, intersectionClosed = false;
   let disconnected = false;
   class WatchedTarget extends EventTarget {
     listeners = new Map();
@@ -79,10 +79,22 @@ function harness({ withBuffer = true, withObserver = true, dpr = 1 } = {}) {
     observe() {}
     disconnect() { disconnected = true; }
   };
+  if (withIntersection) doc.defaultView.IntersectionObserver = class {
+    constructor(callback, options) { intersects = callback; margin = options.rootMargin; }
+    takeRecords() { return []; }
+    observe() { reobserves++; }
+    unobserve() {}
+    disconnect() { intersectionClosed = true; }
+  };
   if (withBuffer) doc.createElement = () => buffer;
   main.ownerDocument = doc;
   const room = mountConcertHall(main);
-  return { main, buffer, room, doc, disconnected: () => disconnected,
+  return { main, buffer, room, doc, disconnected: () => disconnected, margin: () => margin,
+    intersectionClosed: () => intersectionClosed,reobserves: () => reobserves,
+    intersection(left,top,root,inside=false,box=viewport) {
+      const {width,height}=box;
+      intersects?.([{target:main,isIntersecting:inside,boundingClientRect:{left,top,right:left+width,bottom:top+height},rootBounds:root}]);
+    },
     resize(width, height, ratio = doc.defaultView.devicePixelRatio) {
       Object.assign(viewport, { width, height });
       doc.defaultView.devicePixelRatio = ratio;
@@ -297,4 +309,64 @@ test('a deliberate podium cut rebuilds one backplate, never repaints static guid
  assert.equal(main.copies,initial+2);assert.equal(buffer.direct,back+2);
  assert.deepEqual(main.frame,crowd);
  room.render({...quiet,viewpoint:'some-other-coordinates'});assert.equal(main.copies,initial+2);
+});
+
+
+const expanded = { left:-24, top:-24, right:344, bottom:592 };
+const moving = phase => ({ ...quiet, running:true, pulse:phase, groupA:phase, viewpoint:'podium' });
+
+test('confirmed distant running stage defers only Canvas copies; reveal paints exactly the latest state',()=>{
+ const current=harness({withIntersection:true}),baseline=harness();
+ assert.equal(current.margin(),'24px');
+ current.room.render(moving(.15));baseline.room.render(moving(.15));
+ const blits=current.main.copies;
+ current.intersection(0,650,expanded);
+ const latest=moving(.83);
+ for(let i=0;i<240;i++)current.room.render(moving(i/240));
+ current.room.render(latest);
+ assert.equal(current.main.copies,blits);
+ baseline.room.render(latest);
+ current.intersection(0,120,expanded,true);
+ assert.equal(current.main.copies,blits+1);
+ assert.deepEqual(current.main.frame,baseline.main.frame);
+ current.intersection(0,120,expanded,true);
+ assert.equal(current.main.copies,blits+1,'viewport reentry does not repeatedly repaint the unchanged latest state');
+ current.room.render(moving(.88));
+ assert.equal(current.main.copies,blits+2,'visible running stage still renders every submitted distinct dynamic state');
+ current.room.dispose();assert.equal(current.intersectionClosed(),true);
+});
+
+test('no optimization without settled sizing, valid separated viewport data, and normal motion',()=>{
+ const h=harness({withIntersection:true});
+ h.room.render(moving(.2));
+ for(const [l,t,r,inside,b] of [[0,592,expanded,false],[0,650,null,false],[0,650,expanded,true],
+                                [0,650,expanded,false,{width:0,height:0}],[0,650,expanded,false,{width:319,height:300}]]){
+  const count=h.main.copies;
+  h.intersection(l,t,r,inside,b);h.room.render(moving(.3));
+  assert.equal(h.main.copies,count+1,'borderline, unsupported or stale dimensions fail open');
+ }
+ h.intersection(0,650,expanded);const count=h.main.copies;
+ h.room.render({...moving(.8),reducedMotion:true});
+ assert.equal(h.main.copies,count+1);
+ h.room.render(moving(.3));assert.equal(h.main.copies,count+1);
+ const seen=h.reobserves();
+ h.resize(320,310);assert.ok(h.reobserves()>seen);
+ h.room.render(moving(.4));assert.equal(h.main.copies,count+3,'size/reveal dirtiness permits repaint before fresh proof');
+ const noResize=harness({withObserver:false,withIntersection:true});const old=noResize.main.copies;
+ noResize.intersection(0,650,expanded);noResize.room.render(moving(.2));assert.equal(noResize.main.copies,old+1);
+});
+
+test('a stop or context restoration offscreen updates the still camera; no stale dynamic paint on reveal',()=>{
+ const h=harness({withIntersection:true});
+ h.room.render(moving(.6));h.intersection(0,650,expanded);
+ h.room.render(moving(.8));
+ const n=h.main.copies;
+ h.room.render({...quiet,finish:true,viewpoint:'podium'});assert.equal(h.main.copies,n+1);
+ assert.equal(h.main.gradient(batonTip),undefined);
+ h.intersection(0,80,expanded,true);assert.equal(h.main.copies,n+1);
+ h.room.render(moving(.7));h.intersection(0,650,expanded);h.main.lose();h.room.render(moving(.2));
+ const lost=h.main.copies;
+ h.main.restore();assert.equal(h.main.copies,lost+1);
+ h.room.render(moving(.45));assert.equal(h.main.copies,lost+1);
+ h.intersection(0,80,expanded,true);assert.equal(h.main.copies,lost+2);
 });

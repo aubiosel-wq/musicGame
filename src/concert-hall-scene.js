@@ -321,6 +321,7 @@ export function mountConcertHall(canvas) {
   const quietIdle = Symbol('quiet-idle'), quietFinish = Symbol('quiet-finish');
   let w = 0, h = 0, ratio = 1, measuredDpr = 1, project, disposed = false, needsSize = true;
   let current = {}, lastPaint = null, observer, projectedViewpoint;
+  let intersectionObserver, outsideViewport = false, deferredViewportPaint = false;
   let visibleLost = false, bufferLost = false, resetTransform = false, resetBackplate = false;
   const size = (dpr, viewpoint) => {
     const rect = canvas.getBoundingClientRect();
@@ -359,7 +360,15 @@ export function mountConcertHall(canvas) {
     if (disposed || visibleLost) return;
     const dpr = win?.devicePixelRatio || 1;
     const viewpoint = current.viewpoint === 'podium' ? 'podium' : 'audience';
-    if (needsSize || !observer || measuredDpr !== dpr || viewpoint !== projectedViewpoint) size(dpr, viewpoint);
+    const mustSize = needsSize || !observer || measuredDpr !== dpr || viewpoint !== projectedViewpoint;
+    // The clock and input keep updating. Defer only live visual repetitions
+    // after a settled observer proves the stage is wholly away from view.
+    if (!mustSize && outsideViewport && current.running && !current.reducedMotion) {
+      deferredViewportPaint = true;
+      return;
+    }
+    deferredViewportPaint = false;
+    if (mustSize) size(dpr, viewpoint);
     if (w < 2 || h < 2) return;
     const still = Boolean(current.reducedMotion);
     // Keep the caller's clock and feedback ticks. In ordinary motion only
@@ -403,6 +412,7 @@ export function mountConcertHall(canvas) {
   const onBufferLost = () => {
     bufferLost = true;
     lastPaint = null;
+    needsSize = true;
     draw(); // The visible surface can still paint the unchanged geometry.
   };
   const onBufferRestored = () => {
@@ -411,9 +421,31 @@ export function mountConcertHall(canvas) {
     lastPaint = null;
     draw();
   };
+  const positiveRect = (r) => r && [r.left, r.right, r.top, r.bottom].every(Number.isFinite) &&
+    r.right > r.left && r.bottom > r.top;
+  const forgetViewport = () => {
+    if (!outsideViewport || !intersectionObserver) return;
+    outsideViewport = false;
+    intersectionObserver.takeRecords();
+    intersectionObserver.unobserve(canvas);
+    intersectionObserver.observe(canvas);
+  };
+  const onIntersection = (entries) => {
+    const entry = entries.findLast((item) => item.target === canvas);
+    if (disposed || !entry) return;
+    const b = entry.boundingClientRect, r = entry.rootBounds;
+    // rootBounds contains the observer's safety margin. An empty rect,
+    // containment without overlap, and exact edge contact all fail open.
+    outsideViewport = Boolean(entry.isIntersecting === false && w >= 2 && h >= 2 &&
+      positiveRect(b) && positiveRect(r) && Math.round(b.right - b.left) === w &&
+      Math.round(b.bottom - b.top) === h &&
+      (b.right < r.left || b.left > r.right || b.bottom < r.top || b.top > r.bottom));
+    if (!outsideViewport && deferredViewportPaint) draw();
+  };
   const onVisibility = () => {
     lastPaint = null;
     if (!doc.hidden) {
+      forgetViewport();
       resetTransform = needsSize = true;
       draw();
     }
@@ -426,8 +458,18 @@ export function mountConcertHall(canvas) {
   }
   doc?.addEventListener?.('visibilitychange', onVisibility);
   if (typeof win?.ResizeObserver === 'function') {
-    observer = new win.ResizeObserver(() => { needsSize = true; draw(); });
+    observer = new win.ResizeObserver(() => { forgetViewport(); needsSize = true; draw(); });
     observer.observe(canvas);
+  }
+  if (observer && typeof win?.IntersectionObserver === 'function') {
+    try {
+      intersectionObserver = new win.IntersectionObserver(onIntersection, { rootMargin: '24px' });
+      intersectionObserver.observe(canvas);
+    } catch {
+      intersectionObserver?.disconnect();
+      intersectionObserver = undefined;
+      outsideViewport = false;
+    }
   }
   canvas.dataset.hallRenderer = 'perspective';
   draw();
@@ -437,6 +479,7 @@ export function mountConcertHall(canvas) {
     dispose() {
       disposed = true;
       observer?.disconnect();
+      intersectionObserver?.disconnect();
       canvas.removeEventListener?.('contextlost', onVisibleLost);
       canvas.removeEventListener?.('contextrestored', onVisibleRestored);
       if (bufferCtx) {
