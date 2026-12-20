@@ -2,7 +2,7 @@ import {getStudy,emptyDraft,update,trace,grade} from './provenance-independence-
 import {drawProvenanceArchive,hitProvenanceArchive} from './provenance-independence-archive-scene.js';
 
 const q=id=>document.getElementById('pia-'+id);
-const c=q('canvas'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), forced=matchMedia('(forced-colors: active)');
+const c=q('canvas'),stageShell=q('stage-shell'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), forced=matchMedia('(forced-colors: active)');
 const studies=[...document.querySelectorAll('[data-pia-study]')], views=[...document.querySelectorAll('[data-pia-view]')];
 const stations={sources:'原件库',trace:'谱系台',judgment:'论证席'};
 const paths={sources:['trace','judgment'],trace:['sources'],judgment:['sources']};
@@ -23,16 +23,23 @@ const fill=(id,options,placeholder,value)=>{
  n.value=options.some(([key])=>key===value)?value:'';
  return n.value;
 };
+let painting=false;
 function paint(){
- const had=document.activeElement===c;
- projection=null;
- if(!forced.matches){
-  c.hidden=false;
-  try{projection=drawProvenanceArchive(c,study,{station,destination,record:selected,draft,trace:selected&&opened.has(selected)?trace(study.id,draft,selected):null,viewpoint,recordOrder:ordered().map(r=>r.id),opened:[...opened],focus:had?sceneCursor:null,reducedMotion:reduced.matches});}catch{projection=null;}
-  if(projection?.available&&Array.isArray(projection.targets)){q('fallback').hidden=true;q('stage-keys').hidden=false;return;}
- }
- c.hidden=true;q('fallback').hidden=false;q('stage-keys').hidden=true;
- if(had)q('station').focus({preventScroll:true});
+ if(painting||!study)return;
+ painting=true;
+ try{
+  const had=document.activeElement===c;
+  projection=null;
+  if(!forced.matches){
+   c.hidden=false;
+   try{projection=drawProvenanceArchive(c,study,{station,destination,record:selected,draft,trace:selected&&opened.has(selected)?trace(study.id,draft,selected):null,viewpoint,recordOrder:ordered().map(r=>r.id),opened:[...opened],focus:had?sceneCursor:null,reducedMotion:reduced.matches});}catch{projection=null;}
+   if(projection?.available&&Array.isArray(projection.targets)){q('fallback').hidden=true;q('stage-keys').hidden=false;
+    if(stageShell.dataset.ready==='true')stageShell.dataset.renderer='canvas';return;}
+  }
+  if(had)q('station').focus({preventScroll:true});
+  c.hidden=true;q('fallback').hidden=false;q('stage-keys').hidden=true;
+  if(stageShell.dataset.ready==='true')stageShell.dataset.renderer='native';
+ }finally{painting=false;}
 }
 function describe(){
  const record=item(selected), available=record&&visible===selected&&opened.has(selected);
@@ -148,3 +155,8 @@ if(typeof ResizeObserver==='function')new ResizeObserver(paint).observe(c.parent
 else window.addEventListener('resize',paint);
 window.addEventListener('pageshow',e=>{if(e.persisted)load('guide');});
 load('guide');
+q('loading').hidden=true;
+for(const b of views)b.disabled=false;
+stageShell.dataset.renderer=c.hidden?'native':'canvas';
+stageShell.dataset.ready='true';
+q('visual-status').setAttribute('aria-busy','false');

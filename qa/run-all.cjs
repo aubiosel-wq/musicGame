@@ -57,6 +57,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'screen-motif-atelier') return ['screen-motif-atelier.cjs', 'screen-motif-atelier-pcm.cjs', 'screen-motif-handoff.cjs', 'screen-motif-score-desk.cjs'];
     if (id === 'violin-divisi-studio') return ['violin-divisi-studio.cjs','violin-rehearsal-route.cjs'];
     if (id === 'intersample-peak-lab') return ['intersample-peak-lab.cjs', 'intersample-peak-startup.cjs'];
+    if (id === 'provenance-independence-archive') return ['provenance-independence-archive.cjs', 'provenance-independence-startup.cjs'];
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);

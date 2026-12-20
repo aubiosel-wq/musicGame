@@ -18,3 +18,6 @@
 .pia :is(.pia-stage-entry,.pia-stage-return):hover{text-decoration:underline;text-underline-offset:.2em}
 .pia :is(#pia-stage-title,#pia-stage-entry){scroll-margin-block-start:.8rem}.pia :is(#pia-stage-title,#pia-stage-entry):focus{outline:2px solid #ffe1ac;outline-offset:3px}
 @media(forced-colors:active){.pia .pia-stage-entry,.pia .pia-stage-return{background:Canvas;color:LinkText;border-color:LinkText}.pia :is(#pia-stage-title,#pia-stage-entry):focus{outline-color:Highlight}}
+
+#pia-visual-status{display:grid;gap:.53rem;min-width:0}
+.pia-stage canvas{min-height:340px}

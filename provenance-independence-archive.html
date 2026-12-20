@@ -43,11 +43,14 @@
     <section class="pia-panel" aria-labelledby="pia-draft-title"><h3 id="pia-draft-title">已写档案</h3><div id="pia-draft"></div><button id="pia-reset" type="button">清空本案档案</button></section>
     <section id="pia-result" class="pia-panel pia-output" aria-label="档案核对结果" tabindex="-1" hidden></section>
    </section>
-   <figure class="pia-stage" aria-labelledby="pia-stage-title">
-    <div class="pia-stage-head"><div><p class="pia-kicker">ARCHIVE / 透视导览</p><h2 id="pia-stage-title" tabindex="-1">环形书脊与证词台</h2></div><div class="pia-stage-actions"><div class="pia-mode" role="group" aria-label="场景视角"><button type="button" data-pia-view="aisle" aria-pressed="true">走廊</button><button type="button" data-pia-view="tower" aria-pressed="false">高台</button></div><a class="pia-stage-return" id="pia-stage-return" href="#pia-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
-    <canvas id="pia-canvas" tabindex="0" aria-label="互证档案透视场景" aria-describedby="pia-stage-keys"></canvas>
-    <figcaption id="pia-stage-keys">在画面点选，或聚焦后用左右键预选。只有档案台的写入或移动按钮会改动档案。</figcaption>
+   <figure class="pia-stage" id="pia-stage-shell" aria-labelledby="pia-stage-title" data-renderer="pending">
+    <div class="pia-stage-head"><div><p class="pia-kicker">ARCHIVE / 透视导览</p><h2 id="pia-stage-title" tabindex="-1">环形书脊与证词台</h2></div><div class="pia-stage-actions"><div class="pia-mode" role="group" aria-label="场景视角"><button type="button" disabled data-pia-view="aisle" aria-pressed="true">走廊</button><button type="button" disabled data-pia-view="tower" aria-pressed="false">高台</button></div><a class="pia-stage-return" id="pia-stage-return" href="#pia-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <div id="pia-visual-status" aria-busy="true">
+    <p id="pia-loading" class="pia-muted">正在准备空间场景。准备完成后，可在画面或文字档案台操作。</p>
+    <canvas id="pia-canvas" hidden tabindex="0" aria-label="互证档案透视场景" aria-describedby="pia-stage-keys"></canvas>
     <p id="pia-fallback" class="pia-muted" hidden>当前无法绘制场景；档案台仍可选站、阅读、接线、放置材料并核对。</p>
+    </div>
+    <figcaption id="pia-stage-keys" hidden>在画面点选，或聚焦后用左右键预选。只有档案台的写入或移动按钮会改动档案。</figcaption>
     <p class="pia-muted">图中的连线与归位只反映已写草稿，不显示正确分类，也不按线索预先着色。</p>
    </figure>
   </div>
