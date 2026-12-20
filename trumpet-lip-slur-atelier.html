@@ -7,6 +7,7 @@
  <link rel="stylesheet" href="/src/trumpet-lip-slur.css">
  <script type="module" src="/src/trumpet-lip-slur-game.js"></script>
  <link rel="stylesheet" href="/src/brass-trajectory-bridge.css">
+ <link rel="stylesheet" href="/src/trumpet-mute-bench.css">
 </head>
 <body class="tls-page">
 <a class="tls-skip" href="#tls-transport">跳到试听与唇连编辑</a>
@@ -71,6 +72,10 @@
  <button id="btb-open" type="button" aria-controls="btb-root" aria-expanded="false">对照滑音、换分音与重起（可选）</button>
  <p>先辨管路和分音，再核对究竟有没有重新起音。</p>
 </div>
+<div class="tmb-launch">
+ <button id="tmb-open" type="button" aria-controls="tmb-root" aria-expanded="false">观察休止内的弱音器准备（可选）</button>
+ <p>写出换装时机，同时守住合奏入口。</p>
+</div>
 </main>
 <main class="btb" id="btb-root" hidden aria-labelledby="btb-title">
  <header class="btb-head">
@@ -112,6 +117,64 @@
   <a href="./trombone-slide-studio.html">另行进入长号滑管剧场</a>
  </details>
 </main>
+<main id="tmb-root" class="tmb" hidden aria-labelledby="tmb-title">
+ <header class="tmb-head">
+  <div><p>小号工坊 / 换装附室</p><h1 id="tmb-title" tabindex="-1">小号弱音器准备台</h1></div>
+  <button type="button" id="tmb-back">返回小号唇连工坊</button>
+ </header>
+ <p class="tmb-note">总谱已指定要换用哪种弱音器和要听哪一席。要在休止里安排取下、再装上，不能用延后吹奏来补救。</p>
+ <div class="tmb-rail" role="group" aria-label="选择谱例">
+  <button type="button" data-tmb-study="guide" aria-pressed="true">引导</button><button type="button" data-tmb-study="transfer" aria-pressed="false">迁移</button>
+ </div>
+ <section id="tmb-brief" aria-label="本案指定的换装与听席"></section>
+ <div id="tmb-rule" class="tmb-note"></div>
+ <div id="tmb-transport" class="tmb-dock" tabindex="-1" aria-label="试听与无声读谱">
+  <label class="tmb-scope">播放范围<select id="tmb-scope">
+   <optgroup label="本案时序"><option value="mix">小号与提示席</option><option value="trumpet">只听本稿小号</option><option value="ensemble">只听固定提示席</option><option value="target">只听本稿入奏音</option></optgroup>
+   <optgroup label="独立音色例（同一基频，不属于本案总谱）"><option value="sample-open">无弱音器</option><option value="sample-straight">直式弱音器示意</option><option value="sample-cup">杯式弱音器示意</option><option value="sample-quiet-open">调低音量的无弱音器</option></optgroup>
+  </select></label>
+  <div class="tmb-rail">
+   <button type="button" id="tmb-play" class="tmb-primary">播放所选范围</button><button type="button" id="tmb-stop" disabled>停止</button>
+   <button type="button" id="tmb-visual-only" aria-pressed="false">按谱无声编辑</button>
+  </div>
+  <p id="tmb-clock">尚未播放。</p><p id="tmb-proof"></p>
+ </div>
+ <div class="tmb-split">
+  <section class="tmb-dock" aria-labelledby="tmb-edit-title">
+   <h2 id="tmb-edit-title">写入换装计划</h2>
+   <div class="tmb-fields">
+    <label>要装上的弱音器<select id="tmb-mute"><option value="">未选</option></select></label>
+    <button type="button" id="tmb-write-mute">写入弱音器</button>
+    <label>从哪一格开始取下<select id="tmb-remove-tick"><option value="">未选</option></select></label>
+    <button type="button" id="tmb-write-remove">写入取下时刻</button>
+    <label>从哪一格开始装上<select id="tmb-insert-tick"><option value="">未选</option></select></label>
+    <button type="button" id="tmb-write-insert">写入装上时刻</button>
+    <label>要听哪一席<select id="tmb-cue"><option value="">未选</option></select></label>
+    <button type="button" id="tmb-write-cue">写入听席</button>
+   </div>
+   <p id="tmb-status" role="status"></p>
+  </section>
+  <section class="tmb-dock" aria-labelledby="tmb-stage-title">
+   <h2 id="tmb-stage-title">观察台与时间尺</h2>
+   <div class="tmb-rail" role="group" aria-label="选择观察视角">
+    <button type="button" data-tmb-view="bench" aria-pressed="true">看工具台</button>
+    <button type="button" data-tmb-view="side" aria-pressed="false">沿喇叭口侧看</button>
+   </div>
+   <canvas id="tmb-canvas" tabindex="0" aria-label="弱音器换装台。点选两个工具，或点谱架读固定总谱。" aria-describedby="tmb-stage-keys"></canvas>
+   <p id="tmb-stage-keys" class="tmb-note">点工具只预选；按「写入」才改安排。也可聚焦画面，用左右键切换视角；上方原生表单可完成全部写入。</p>
+   <p id="tmb-fallback" class="tmb-note" hidden>看不到画布也能使用：固定提示、入奏、起止时刻和各次已写换装均有下方文字记录。</p>
+  </section>
+ </div>
+ <section class="tmb-dock tmb-reading" aria-labelledby="tmb-score-title">
+  <h2 id="tmb-score-title">总谱与已写时序</h2>
+  <div id="tmb-score" tabindex="-1"></div>
+  <div id="tmb-draft"></div>
+  <div class="tmb-rail"><button type="button" id="tmb-check" class="tmb-primary">核对我的安排</button><button type="button" id="tmb-reset">清除本案草稿</button></div>
+  <div id="tmb-result" tabindex="-1" hidden></div>
+  <p class="tmb-note">图示位置与操作时长只属于本练习。音色是合成提示，不是实际小号弱音器测量，也不评价演奏能力。</p>
+ </section>
+</main>
+
 
 <noscript><p>此练习需要 JavaScript；也可返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
 </body>

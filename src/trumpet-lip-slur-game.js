@@ -237,44 +237,53 @@ load('guide');
 if(typeof ResizeObserver==='function')new ResizeObserver(paint).observe(canvas.parentElement);
 else window.addEventListener('resize',paint);
 
-const bridgeLaunch=document.getElementById('btb-open');
-let bridge, bridgeGeneration=0;
+// Both optional studios use independent, explicitly entered audio transports.
+const annexes=[
+  {id:'btb',caption:'跳到对照试听',module:()=>import('./brass-trajectory-bridge-game.js'),
+    factory:'createBrassTrajectoryBridge'},
+  {id:'tmb',caption:'跳到弱音准备试听',module:()=>import('./trumpet-mute-prep-game.js'),
+    factory:'createTrumpetMuteBench'},
+].flatMap(def=>{
+  const launch=document.getElementById(def.id+'-open');
+  return launch?[{...def,launch,instance:null}]:[];
+});
 const skip=document.querySelector('.tls-skip');
 const oldSkip=skip&&{href:skip.getAttribute('href'),text:skip.textContent};
-function adaptSkip(open){
-  bridgeLaunch?.setAttribute('aria-expanded',String(open));
+let annexGeneration=0,activeAnnex=null,annexOpening=false;
+function adaptAnnexSkip(def){
+  for(const {id,launch} of annexes)launch.setAttribute('aria-expanded',String(id===def?.id));
   if(!skip)return;
-  skip.setAttribute('href',open?'#btb-transport':oldSkip.href);
-  skip.textContent=open?'跳到对照试听':oldSkip.text;
+  skip.setAttribute('href',def?'#'+def.id+'-transport':oldSkip.href);
+  skip.textContent=def?def.caption:oldSkip.text;
 }
-window.addEventListener('pagehide',()=>{++bridgeGeneration;});
-if(bridgeLaunch)bridgeLaunch.addEventListener('click',async()=>{
-  if(bridgeLaunch.disabled||document.hidden)return;
-  const main=bridgeLaunch.closest('main');
+window.addEventListener('pagehide',()=>{++annexGeneration;});
+for(const def of annexes)def.launch.addEventListener('click',async()=>{
+  if(annexOpening||activeAnnex||def.launch.disabled||document.hidden)return;
+  const main=def.launch.closest('main');
   if(!main)return;
-  bridgeLaunch.disabled=true;
-  const requested=++bridgeGeneration;
+  annexOpening=true;
+  for(const {launch} of annexes)launch.disabled=true;
+  const request=++annexGeneration;
   stop();
   try{
-    const {createBrassTrajectoryBridge}=await import('./brass-trajectory-bridge-game.js');
-    if(document.hidden||requested!==bridgeGeneration)return;
-    if(!bridge)bridge=createBrassTrajectoryBridge((restoreFocus)=>{
-      bridge.leave();main.hidden=false;adaptSkip(false);
-      // The original craft remains unchanged and does not resume audio.
+    const mod=await def.module();
+    if(document.hidden||request!==annexGeneration)return;
+    if(!def.instance)def.instance=mod[def.factory]((restoreFocus)=>{
+      if(activeAnnex!==def)return;
+      def.instance.leave();activeAnnex=null;main.hidden=false;adaptAnnexSkip(null);
       paint();
       if(restoreFocus){
-        bridgeLaunch.focus({preventScroll:true});
-        bridgeLaunch.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+        def.launch.focus({preventScroll:true});
+        def.launch.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
       }
     });
     stop();
-    main.hidden=true;adaptSkip(true);
-    bridge.enter();
+    activeAnnex=def;main.hidden=true;adaptAnnexSkip(def);def.instance.enter();
   }catch{
-    bridge?.leave();
-    main.hidden=false;adaptSkip(false);
-    text('status','对照附室暂不能打开；原工坊仍可使用。');
+    def.instance?.leave();activeAnnex=null;main.hidden=false;adaptAnnexSkip(null);
+    text('status','附室暂不能打开；原工坊仍可使用。');
   }finally{
-    bridgeLaunch.disabled=false;
+    annexOpening=false;
+    for(const {launch} of annexes)launch.disabled=false;
   }
 });
