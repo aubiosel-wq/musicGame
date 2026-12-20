@@ -61,6 +61,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'meter-lock', file: 'meter-lock.html', title: '五拍闸桥', icon: 'rhythm' }),
   Object.freeze({ id: 'entrance-gallery', file: 'entrance-gallery.html', title: '指挥入场观谱厅', icon: 'book' }),
   Object.freeze({ id: 'arrangement-atelier', file: 'arrangement-atelier.html', title: '改编接力工坊', icon: 'layers' }),
+  Object.freeze({ id: 'provenance-independence-archive', file: 'provenance-independence-archive.html', title: '互证谱系档案室', icon: 'library', area: 'culture' }),
   Object.freeze({ id: 'version-scanner', file: 'version-scanner.html', title: '版本证据扫描室', icon: 'library' }),
   Object.freeze({ id: 'soundcheck-observatory', file: 'soundcheck-observatory.html', title: '试音观测室', icon: 'ear' }),
   Object.freeze({ id: 'development-workbench', file: 'development-workbench.html', title: '动机展开工坊', icon: 'studio' }),

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d2932">
+ <title>互证谱系档案室 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/provenance-independence-archive.css">
+ <script type="module" src="/src/provenance-independence-archive-game.js"></script>
+</head>
+<body class="pia-page">
+ <a class="pia-skip" href="#pia-arrival">跳到档案台</a>
+ <main class="pia">
+  <header class="pia-hero">
+   <div><p class="pia-kicker">S05 / 虚构档案 · 来源批判</p><h1>互证谱系档案室</h1><p>两份材料同意，就有两份互证吗？从见证书架追到来源，再决定哪些证据真正独立。</p></div>
+   <a href="/learning-atlas.html#provenance-independence-archive">返回学习图谱</a>
+  </header>
+  <div class="pia-mode" role="group" aria-label="虚构案例"><button type="button" data-pia-study="guide" aria-pressed="true">01 引导案</button><button type="button" data-pia-study="transfer" aria-pressed="false">02 迁移案</button></div>
+  <section class="pia-case" aria-labelledby="pia-case-title"><h2 id="pia-case-title">本次虚构案情</h2><p id="pia-brief">先阅读材料的制作记录，不凭站点或发布者名称作判断。</p></section>
+  <div class="pia-layout">
+   <section class="pia-console" aria-labelledby="pia-arrival">
+    <p class="pia-kicker">档案台 / 当前停靠点</p><h2 id="pia-arrival" tabindex="-1">原件库</h2>
+    <div class="pia-dock"><label>所选停靠点<select id="pia-station"><option value="">未选</option></select></label><button id="pia-go" type="button">走到所选台</button></div>
+    <p id="pia-scene-status" class="pia-muted" role="status" aria-atomic="true"></p>
+    <div class="pia-dock pia-record"><label>所选材料<select id="pia-record"><option value="">未选</option></select></label></div>
+    <section id="pia-sources-panel" class="pia-panel" aria-labelledby="pia-sources-title">
+     <h3 id="pia-sources-title">01 · 读取制作记录</h3><p>读原文和制作线索，记录是亲历、转述，还是链条断在某处。</p>
+     <button id="pia-read" type="button" class="pia-primary">打开所选材料</button><div id="pia-evidence" class="pia-output" tabindex="-1"></div>
+    </section>
+    <section id="pia-trace-panel" class="pia-panel" aria-labelledby="pia-trace-title" hidden>
+     <h3 id="pia-trace-title">02 · 放置谱系连线</h3><p>为所选材料接上它所依赖的材料，或标记亲历／未厘清。连线是你的判断，不是档案答案。</p>
+     <div class="pia-dock"><label>接到哪一来源<select id="pia-link"><option value="">未选</option></select></label><button id="pia-write-link" type="button" class="pia-primary">写入来源关系</button><button id="pia-clear-link" type="button">清除连线</button></div>
+     <div id="pia-trace" class="pia-output" aria-label="沿自己的连线追溯"></div>
+    </section>
+    <section id="pia-judgment-panel" class="pia-panel" aria-labelledby="pia-judgment-title" hidden>
+     <h3 id="pia-judgment-title">03 · 写下有边界的裁断</h3><p>两份支持证词、不同意见和未厘清材料分别归位。未厘清不等于证明独立，也不等于一定转抄。</p>
+     <div class="pia-dock"><label>写入位置<select id="pia-cluster"><option value="">未选</option><option value="supportA">支持证词一</option><option value="supportB">支持证词二</option><option value="objection">不同意见</option><option value="gap">未厘清</option></select></label><button id="pia-post" type="button" class="pia-primary">放入所选位置</button><button id="pia-clear" type="button">清除此位置</button></div>
+     <div class="pia-dock"><label>限定结论<select id="pia-ruling"><option value="">未选</option></select></label><button id="pia-write-ruling" type="button">写入结论</button></div>
+     <button id="pia-check" type="button" class="pia-primary">核对裁断和来源链</button>
+    </section>
+    <p id="pia-status" role="status" aria-atomic="true"></p>
+    <section class="pia-panel" aria-labelledby="pia-draft-title"><h3 id="pia-draft-title">已写档案</h3><div id="pia-draft"></div><button id="pia-reset" type="button">清空本案档案</button></section>
+    <section id="pia-result" class="pia-panel pia-output" aria-label="档案核对结果" tabindex="-1" hidden></section>
+   </section>
+   <figure class="pia-stage" aria-labelledby="pia-stage-title">
+    <div class="pia-stage-head"><div><p class="pia-kicker">ARCHIVE / 透视导览</p><h2 id="pia-stage-title">环形书脊与证词台</h2></div><div class="pia-mode" role="group" aria-label="场景视角"><button type="button" data-pia-view="aisle" aria-pressed="true">走廊</button><button type="button" data-pia-view="tower" aria-pressed="false">高台</button></div></div>
+    <canvas id="pia-canvas" tabindex="0" aria-label="互证档案透视场景" aria-describedby="pia-stage-keys"></canvas>
+    <figcaption id="pia-stage-keys">在画面点选，或聚焦后用方向键预选。只有档案台的写入或移动按钮会改动档案。</figcaption>
+    <p id="pia-fallback" class="pia-muted" hidden>当前无法绘制场景；档案台仍可选站、阅读、接线、放置材料并核对。</p>
+    <p class="pia-muted">图中的连线与归位只反映已写草稿，不显示正确分类，也不按线索预先着色。</p>
+   </figure>
+  </div>
+  <footer class="pia-foot">所有材料、出版者与案情均为虚构练习；结论只适用本案的小问题。找出独立来源不等于证明每条陈述准确。</footer>
+ </main>
+</body></html>
