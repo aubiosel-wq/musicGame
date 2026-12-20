@@ -7,16 +7,18 @@
 <meta name="referrer" content="no-referrer">
 <title>作曲工坊长廊 · Overtone 音乐学院</title>
 <link rel="stylesheet" href="./src/composition-practice-arcade.css">
+<link rel="stylesheet" href="./src/arcade-graphic-score.css">
 <script type="module" src="./src/composition-practice-arcade-game.js"></script>
 </head>
 <body>
 <a class="cpa-skip" href="#cpa-controls">跳到长廊导航</a>
 <header class="cpa-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
 <main>
+<div id="cpa-foyer">
 <header class="cpa-intro">
   <p class="cpa-kicker">学院内街 / 作曲与结构</p>
   <h1>作曲工坊长廊</h1>
-  <p>向前到中庭，去银色音列、双轮移相或玻璃频谱工坊；也可以回身走到课程证据台。走到门前再决定是否进入。</p>
+  <p>向前到中庭，去银色音列、双轮移相或玻璃频谱工坊；也可以回身走到课程证据台。走到门前再决定是否进入。你也可以在中庭停下，看看图形谱交接台。</p>
 </header>
 <div class="cpa-workspace">
   <section class="cpa-panel cpa-stage" aria-labelledby="cpa-stage-title">
@@ -37,6 +39,7 @@
     <div class="cpa-actions">
       <button type="button" id="cpa-enter" class="cpa-primary" disabled>到门前后进入</button>
       <button type="button" id="cpa-stop" disabled>取消这段行走</button>
+      <button type="button" id="cpa-plinth-open" aria-expanded="false" aria-controls="gsp-root" hidden>打开图形谱交接台</button>
     </div>
     <p id="cpa-status" role="status">先选一条可走的路线。</p>
   </section>
@@ -47,7 +50,69 @@
   <p>这些链接不要求先走到门前，不传递长廊位置或各房间的练习数据。</p>
   <nav id="cpa-direct-links" aria-label="直接前往作曲工坊或证据台"></nav>
 </section>
-<footer>长廊只用于导航，不播放声音、不记录成绩，也没有课程资格门槛。 <a href="./learning-atlas.html">回学院图谱</a></footer>
+<footer>步行本身只用于导航，不播放声音、不记录成绩，也没有课程资格门槛。 <a href="./learning-atlas.html">回学院图谱</a></footer>
+</div>
+<section id="gsp-root" class="gsp-root" hidden aria-labelledby="gsp-title">
+ <header class="cpa-panel gsp-heading">
+  <div><p class="cpa-kicker">中庭作品台 / 同谱异响</p><h2 id="gsp-title">图形谱交接台</h2>
+  <p>沿作者箭头把展台上的图形写成音符，再做一份不同、但同样遵守图例的版本。你换观看位置，作者的箭头不变。</p></div>
+  <button type="button" id="gsp-back">回中庭原位</button>
+ </header>
+ <div id="gsp-transport" class="cpa-panel gsp-transport" tabindex="-1" role="group" aria-label="图形谱试听与视角">
+  <div class="cpa-actions" role="group" aria-label="原始图形谱">
+   <button type="button" data-gsp-study="guide" aria-pressed="true">引导图谱</button>
+   <button type="button" data-gsp-study="transfer" aria-pressed="false">未见图谱</button>
+  </div>
+  <div class="cpa-actions" role="group" aria-label="观看位置">
+   <button type="button" data-gsp-side="west" aria-pressed="true">站在西侧</button>
+   <button type="button" data-gsp-side="east" aria-pressed="false">站在东侧</button>
+  </div>
+  <p id="gsp-map-note"></p>
+  <div class="cpa-actions" role="group" aria-label="实现版本">
+   <button type="button" data-gsp-version="a" aria-pressed="true">实现 A</button>
+   <button type="button" data-gsp-version="b" aria-pressed="false">实现 B</button>
+  </div>
+  <div class="cpa-actions">
+   <button type="button" id="gsp-play-full">呈现本版全部</button>
+   <button type="button" id="gsp-play-solo">只呈现所选牌</button>
+   <button type="button" id="gsp-stop" disabled>停止</button>
+  </div>
+  <label class="gsp-quiet"><input type="checkbox" id="gsp-quiet"> 静默读时轴，不播放声音</label>
+  <p id="gsp-clock" aria-live="off">时间轴未启动。</p>
+  <p id="gsp-status" role="status">先辨认作者的读谱方向。</p>
+ </div>
+ <div class="gsp-layout">
+  <section class="cpa-panel gsp-work" aria-labelledby="gsp-edit-title">
+   <h3 id="gsp-edit-title">实现稿</h3>
+   <details id="gsp-legend" open><summary>作者图例与地面刻线</summary>
+    <p>地面刻线永远从西数。每格 0.2 秒；从作者指定的一端读，牌的两个边缘决定起止，宽度决定持续。相接不是重叠。每张牌可选图例中的一个音高。</p>
+    <ul id="gsp-source"></ul>
+   </details>
+   <div class="gsp-fields">
+    <label for="gsp-direction">本版读谱方向<select id="gsp-direction"><option value="">未写</option><option value="west-east">由西往东</option><option value="east-west">由东往西</option></select></label>
+    <button type="button" id="gsp-write-direction">写入读谱方向</button>
+    <label for="gsp-plate">要编辑的牌<select id="gsp-plate"></select></label>
+    <label for="gsp-start">起音格<select id="gsp-start"></select></label>
+    <label for="gsp-end">收声格<select id="gsp-end"></select></label>
+    <label for="gsp-pitch">实际音高<select id="gsp-pitch"></select></label>
+   </div>
+   <div class="cpa-actions">
+    <button type="button" id="gsp-write-note">写入本牌</button>
+    <button type="button" id="gsp-revert">撤回未写选择</button>
+    <button type="button" id="gsp-check" class="cpa-primary" disabled>核对两个实现</button>
+   </div>
+   <p id="gsp-receipts"></p>
+   <section id="gsp-result" hidden tabindex="-1" aria-label="两版图形谱核对"></section>
+   <div id="gsp-written" aria-label="本版写入摘要"></div>
+  </section>
+  <section class="cpa-panel gsp-stage" aria-labelledby="gsp-stage-title">
+   <h3 id="gsp-stage-title">看展台的两个方向</h3>
+   <canvas id="gsp-canvas" tabindex="0" aria-label="三维展台。左键切换西侧，右键切换东侧。点图形牌只预选，不写入。" aria-describedby="gsp-stage-key"></canvas>
+   <p id="gsp-stage-key" class="cpa-note">上面是原版图形，下面只画你实际写入的时间。箭头随视角转，作者方向并不改变。</p>
+   <p id="gsp-fallback" class="cpa-note" hidden>当前不使用画布。使用方向按钮、原图例和原生实现稿控件，仍可完成相同核对。</p>
+  </section>
+ </div>
+</section>
 </main>
 </body>
 </html>

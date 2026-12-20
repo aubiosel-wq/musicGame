@@ -9,6 +9,35 @@ const map=getArcade(),links=getDirectLinks(),doors=new Map(links.map(link=>[link
 let ctx;try{ctx=canvas.getContext('2d');}catch{/* native movement remains available */}
 let state=enterArcade(),frame=0,startAt=null,projection,view=getView(state),movesStamp='';
 const buttons=new Map();
+const plinthButton=$('plinth-open'), foyer=$('foyer'), plinthRoot=document.getElementById('gsp-root');
+const skip=document.querySelector('.cpa-skip');
+let plinth=null, openingPlinth=false;
+function plinthEligible(){return view.id==='concourse'&&!view.moving;}
+function closePlinth(restoreFocus=false){
+ if(!plinth||plinthRoot.hidden)return;
+ plinth.hide();foyer.hidden=false;plinthButton.setAttribute('aria-expanded','false');
+ skip.href='#cpa-controls';skip.textContent='跳到长廊导航';
+ if(restoreFocus&&plinthEligible())plinthButton.focus();
+ paint();
+}
+plinthButton.addEventListener('click',async()=>{
+ if(!plinthEligible()||openingPlinth||!plinthRoot.hidden)return;
+ openingPlinth=true;const openingAt=state;
+ try{
+  if(!plinth){
+   const lib=await import('./arcade-graphic-score-game.js');
+   plinth=lib.mountGraphicScorePlinth(plinthRoot,{leave:()=>closePlinth(true)});
+  }
+  if(!plinthEligible()||openingAt!==state||document.hidden)return;
+  foyer.hidden=true;plinthButton.setAttribute('aria-expanded','true');
+  skip.href='#gsp-transport';skip.textContent='跳到图形谱试听';
+  plinth.show();
+ }catch{
+  if(plinth)plinth.hide();foyer.hidden=false;
+  plinthButton.setAttribute('aria-expanded','false');skip.href='#cpa-controls';skip.textContent='跳到长廊导航';
+  tell('status','图形谱交接台暂时无法打开。');
+ }finally{openingPlinth=false;}
+});
 function paint(){
  if(!ctx||canvas.hidden)return;
  const r=canvas.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);
@@ -35,7 +64,7 @@ function writeState(){
   tell('position','正在沿走道前往 '+dst.label+'。');
   $('enter').disabled=true;$('enter').textContent='步行中，尚不能进入';
  }
- $('stop').disabled=!view.moving;
+ $('stop').disabled=!view.moving;plinthButton.hidden=!plinthEligible();
  const available=new Map(view.moves.map(v=>[v.direction,v]));
  const stamp=view.id+':'+(view.moving?'moving':Array.from(available.keys()).join(','));
  if(stamp!==movesStamp){
@@ -105,6 +134,7 @@ canvas.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel('页面已切到后台。步行取消，留在出发的位置。');});
 function resetVisit(){
+ closePlinth(false);plinth?.resetVisit();
  cancelAnimationFrame(frame);frame=0;startAt=null;
  state=enterArcade();writeState();tell('status','已回到长廊入口；没有保存游览或成绩。');
 }
