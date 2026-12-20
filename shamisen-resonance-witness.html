@@ -15,6 +15,7 @@
  <header class="srw-intro">
   <p class="srw-tag">SHAMISEN / STRIKE AND RESONANCE</p>
   <h1>三味线余响观察室</h1>
+  <a id="srw-stage-entry" class="srw-stage-entry" href="#srw-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a>
   <p>同一基频下，较早听见的粗亮成分与仍留在后段的成分不是一回事。先比较三张匿名合成样本，再写出自己的声音和时间证据。</p>
  </header>
  <div class="srw-controls" aria-label="选择原创样本组" role="group">
@@ -53,11 +54,12 @@
    <p class="srw-note">选窗只指定从哪段取证，不会更改匿名样本的音高、起止或音色。</p>
   </section>
   <section class="srw-panel" aria-labelledby="srw-stage-title">
-   <h2 id="srw-stage-title">03 · 在观察台定位证据</h2>
+   <h2 id="srw-stage-title" tabindex="-1">03 · 在观察台定位证据</h2>
    <div class="srw-controls srw-views" role="group" aria-label="选择工作台视角">
     <button type="button" data-srw-view="bench" aria-pressed="true">看整个观察台</button>
     <button type="button" data-srw-view="body" aria-pressed="false">从琴胴一侧看</button>
    </div>
+   <a id="srw-stage-return" class="srw-stage-return" href="#srw-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a>
    <canvas id="srw-canvas" tabindex="0" aria-label="原创三味线示意及时间观察窗。点牌仅预选时间窗，不自动播放。" aria-describedby="srw-stage-keys"></canvas>
    <p id="srw-stage-keys" class="srw-note">点观察牌只预选相应时间窗；原生菜单可做同样选择。盲听中，画面不显示成分或答案。</p>
    <p id="srw-fallback" class="srw-note" hidden>没有画布时可用原生时间窗菜单、明确写入和主动查看的文字证据，操作规则不变。</p>

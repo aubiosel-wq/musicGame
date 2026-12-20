@@ -34,3 +34,7 @@
  #srw-canvas,#srw-stage-keys{display:none}.srw button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
  .srw :focus-visible,.srw :is(#srw-transport,#srw-inspection,#srw-result):focus{outline-color:Highlight}
 }
+.srw :is(.srw-stage-entry,.srw-stage-return){display:inline-flex;align-items:center;gap:.34rem;min-height:44px;min-width:44px;max-width:100%;padding:.34rem .61rem;border:1px solid #a2b8a9;border-radius:.43rem;background:#405853;color:#ffe6b7;font-size:.88rem;font-weight:640;line-height:1.25;text-decoration:none}
+.srw .srw-stage-entry{background:#344c49;border-color:#f3d9a8}.srw .srw-stage-return{margin-block-end:.42rem}.srw :is(.srw-stage-entry,.srw-stage-return):hover{text-decoration:underline;text-underline-offset:.2em}
+.srw :is(#srw-stage-title,#srw-stage-entry){scroll-margin-block-start:12px}.srw :is(#srw-stage-title,#srw-stage-entry):focus{outline:3px solid #ffe5b4;outline-offset:3px}
+@media(forced-colors:active){.srw :is(.srw-stage-entry,.srw-stage-return){background:Canvas;color:LinkText;border-color:LinkText}.srw :is(#srw-stage-title,#srw-stage-entry):focus{outline-color:Highlight}}

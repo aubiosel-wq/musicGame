@@ -35,3 +35,7 @@
  #lse-canvas,#lse-keys{display:none}.lse button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
  .lse :focus-visible,#lse-arrival:focus,#lse-result:focus{outline-color:Highlight}
 }
+.lse :is(.lse-stage-entry,.lse-stage-return){display:inline-flex;align-items:center;gap:.34rem;min-height:44px;min-width:44px;max-width:100%;padding:.34rem .61rem;border:1px solid #9bb5bb;border-radius:.43rem;background:#405966;color:#ffe4b7;font-size:.88rem;font-weight:640;line-height:1.25;text-decoration:none}
+.lse .lse-stage-entry{background:#374a55;border-color:#f3d8a9}.lse .lse-stage-return{margin-block-end:.42rem}.lse :is(.lse-stage-entry,.lse-stage-return):hover{text-decoration:underline;text-underline-offset:.2em}
+.lse :is(#lse-route-title,#lse-stage-entry){scroll-margin-block-start:12px}.lse :is(#lse-route-title,#lse-stage-entry):focus{outline:3px solid #ffe3ae;outline-offset:3px}
+@media(forced-colors:active){.lse :is(.lse-stage-entry,.lse-stage-return){background:Canvas;color:LinkText;border-color:LinkText}.lse :is(#lse-route-title,#lse-stage-entry):focus{outline-color:Highlight}}

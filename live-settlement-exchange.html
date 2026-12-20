@@ -14,6 +14,7 @@
 <main class="lse-main">
  <header class="lse-intro">
   <p class="lse-tag">LIVE EVENT / SETTLEMENT EXCHANGE</p><h1>现场结算交接室</h1>
+  <a id="lse-stage-entry" class="lse-stage-entry" href="#lse-route-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a>
   <p>拿到票务、入场与费用的原始凭据，再把它们送进正确去向。两条演练用的结算分支只能选一条；只看最后金额并不能判断来路。</p>
  </header>
  <div class="lse-controls" aria-label="案件选择" role="group">
@@ -38,11 +39,12 @@
   </section>
 
   <section class="lse-panel" aria-labelledby="lse-route-title">
-   <h2 id="lse-route-title">02 · 观察货道与证据流</h2>
+   <h2 id="lse-route-title" tabindex="-1">02 · 观察货道与证据流</h2>
    <div class="lse-controls lse-views" aria-label="观察视角" role="group">
     <button type="button" data-lse-view="intake" aria-pressed="true">看收集方向</button>
     <button type="button" data-lse-view="audit" aria-pressed="false">看核账方向</button>
    </div>
+   <a id="lse-stage-return" class="lse-stage-return" href="#lse-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a>
    <canvas id="lse-canvas" tabindex="0" aria-label="现场结算交接桌，点标签预选可到访的台" aria-describedby="lse-keys"></canvas>
    <p id="lse-keys" class="lse-note">点标签只预选；用「到访所选台」才出发。画布与原生地点菜单可完成同样的预选。</p>
    <p id="lse-fallback" class="lse-note" hidden>即使没有画布，原生地点菜单、各台原始凭据、归入去向和结算仍可完整操作。</p>
