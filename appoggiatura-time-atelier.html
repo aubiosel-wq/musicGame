@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2d2531">
+ <title>倚音分时台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/appoggiatura-time-atelier.css">
+ <script type="module" src="/src/appoggiatura-time-atelier-game.js"></script>
+</head>
+<body class="ata-page">
+ <a class="ata-skip" href="#ata-arrival">跳到倚音工作台</a>
+ <main class="ata">
+  <header class="ata-hero"><div><p class="ata-kicker">KEYBOARD / 倚音 · 拍内分时</p><h1>倚音分时台</h1><p>把原谱给主音的时间留给倚音与解决音共享。固定低音照原来的拍位走，前一个音也不能被偷偷缩短。</p></div><a href="/learning-atlas.html#appoggiatura-time-atelier">返回学习图谱</a></header>
+  <div class="ata-jumps"><a id="ata-stage-entry" class="ata-jump" href="#ata-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="ata-row" role="group" aria-label="倚音分时案例"><button type="button" data-ata-study="guide" aria-pressed="true">01 引导</button><button type="button" data-ata-study="transfer" aria-pressed="false">02 新乐句</button></div></div>
+  <section class="ata-brief" aria-labelledby="ata-brief-title"><h2 id="ata-brief-title">本次分时任务</h2><p id="ata-brief">看清前音、原谱主音、后续音与固定低音。先写自己的时值分配，再比较它实际怎样发声。</p></section>
+  <div class="ata-layout">
+   <section class="ata-console" aria-labelledby="ata-arrival">
+    <p class="ata-kicker">ATELIER / 当前工作台</p><h2 id="ata-arrival" tabindex="-1">原谱台</h2>
+    <div class="ata-row"><label>预选工作台<select id="ata-station"><option value="">未选</option></select></label><button type="button" id="ata-go">走到所选位置</button><button type="button" id="ata-stop" disabled>停止回听</button></div>
+    <p id="ata-audio-status" class="ata-note" role="status" aria-atomic="true">尚未回听。</p>
+    <section id="ata-score-panel" class="ata-panel" aria-labelledby="ata-score-title"><h3 id="ata-score-title">01 · 看原谱给了哪些时间</h3><p>同一条刻度从 0 开始；低音的拍点不随草稿移动。</p><button type="button" id="ata-read" class="ata-primary">打开原谱时间</button></section>
+    <section id="ata-score" class="ata-output" aria-label="已打开原谱的音符与固定低音" tabindex="-1"></section>
+    <section id="ata-divide-panel" class="ata-panel" aria-labelledby="ata-divide-title" hidden>
+     <h3 id="ata-divide-title">02 · 把三道界线写到谱上</h3><p>分别写下倚音起点、解决音起点和这组音的终点。空间里的微调只改变预选；未写的部分不会由程序代填。</p>
+     <div class="ata-row ata-inputs"><label>预选界线<select id="ata-boundary"><option value="">未选</option><option value="start">倚音起点</option><option value="resolve">解决音起点</option><option value="end">整组终点</option></select></label><label>预选落在第几格<select id="ata-tick"><option value="">未选</option></select></label><button type="button" id="ata-write" class="ata-primary">写入这道界线</button><button type="button" id="ata-clear">清除这道界线</button></div>
+     <div class="ata-row ata-inputs"><label>倚音与前音的接缝<select id="ata-join"><option value="">未选</option></select></label><button type="button" id="ata-write-join">写入接缝做法</button></div>
+    </section>
+    <section id="ata-review-panel" class="ata-panel" aria-labelledby="ata-review-title" hidden>
+     <h3 id="ata-review-title">03 · 回听并核对</h3><p>未展开倚音的参照与已写稿各自播放。只听上声部也可以；要听交界与低音拍点的关系，请选两轨合听。</p>
+     <div class="ata-row ata-inputs"><label>回听范围<select id="ata-mode"><option value="mix">上声部与固定低音</option><option value="melody">只听上声部</option></select></label><button type="button" id="ata-play-before">听未展开的参照</button><button type="button" id="ata-play-draft">听已写的时值</button></div>
+     <p id="ata-proof" class="ata-note"></p><button type="button" id="ata-check" class="ata-primary">核对已写分时</button>
+    </section>
+    <p id="ata-status" role="status" aria-atomic="true"></p>
+    <section class="ata-panel" aria-labelledby="ata-draft-title"><h3 id="ata-draft-title">已经写入的分时</h3><div id="ata-draft"></div><button type="button" id="ata-reset">重置本案</button><section id="ata-result" class="ata-output" aria-label="倚音分时核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="ata-stage-shell" class="ata-stage" aria-labelledby="ata-stage-title" data-renderer="pending" data-ready="false">
+    <div class="ata-stage-head"><div><p class="ata-kicker">TIME BENCH / 三层共用刻度</p><h2 id="ata-stage-title" tabindex="-1">原谱、已写时值和固定低音</h2></div><div class="ata-stage-actions"><div class="ata-row" role="group" aria-label="分时台的观察角度"><button type="button" data-ata-view="side" aria-pressed="true">侧看</button><button type="button" data-ata-view="overhead" aria-pressed="false">俯看</button></div><a id="ata-stage-return" class="ata-jump" href="#ata-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="ata-visual-status" class="ata-note" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生分时台操作。</p>
+    <canvas id="ata-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="在固定低音上方按同一时间尺比较谱面、已写音块与预选界线" aria-describedby="ata-stage-keys"></canvas>
+    <figcaption id="ata-stage-keys" hidden>点工作台、界线或前后一格只预选；聚焦后用左右键移动选框、回车或空格预选。到站、回听和写入仍由原生按钮执行。</figcaption>
+    <p id="ata-fallback" class="ata-note" hidden>没有透视画面。原谱时间、固定低音和已写分时可用文字核对；所有界线与试听仍可使用原生控件。</p>
+   </figure>
+  </div>
+  <section class="ata-reference" aria-labelledby="ata-reference-title"><h2 id="ata-reference-title">这一例的演奏范围</h2><div id="ata-reference"><p>此处采用明示的长倚音规则，只适用于这两段原创短谱。它不是所有时代、奏法或版本的唯一处理，不评价真实键盘演奏。</p></div></section>
+ </main>
+ <noscript><p>分时、试听和核对需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>
