@@ -18,6 +18,7 @@ export const SPECIALIST_PATHS=f([
   ['interpretation-rehearsal-pair','两间模拟声学空间里排练同一短谱。实际写入局部速度、重音和收音，听过两个草稿再核对证据。','器乐 音乐诠释 排练 收音 反射 重音 节奏 performance interpretation rehearsal articulation acoustic'],
  ]),
  path('S02','声乐与舞台','把歌词、谱上动作和合作者的发声时机分开。',[
+  ['opera-pit-handoff','把自由宣叙的收束与乐池谱点分开，验证同一写法经过复排仍能进入定拍唱段。','歌剧 乐池 宣叙 唱段 开拍 弱起 Opera recitative pit cue'],
   ['sightsinging-pitch-studio','根据给出的首音逐音唱谱，只在主动开启的本地采样中核对音高与八度。','视唱 唱名 练耳 单声部 首音 音高 八度 麦克风'],
   ['sightsinging-phrase-studio','读静态短谱，分开核对音位、起收与实际采样到的休止。','连续 视唱 练耳 短谱 音高 起音 收声 休止 麦克风 无麦'],
   ['phrase-gallery','顺着原创谱处理三句进出，给其他声部留下空间。','声乐 乐句 唱词 句末 力度'],
