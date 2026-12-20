@@ -15,3 +15,7 @@
 @media(max-width:760px){.spg-layout{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.spg-annex,.spg-annex *{scroll-behavior:auto}}
 @media(forced-colors:active){.spg-annex,.spg-head h1,.spg-kicker,.spg-card,.spg-card h2,.spg-annex #spg-brief,.spg-note,.spg-actions label:not(.spg-checkline),.spg-fields label,.spg-annex select,.spg-source summary,#spg-result{color:CanvasText}.spg-card,.spg-annex select,#spg-result{background:Canvas;border-color:CanvasText}.spg-source{border-color:CanvasText}.spg-annex #spg-canvas,#spg-stage-keys{display:none}.spg-annex :is(#spg-transport,#spg-result):focus,.spg-annex :is(select,summary):focus-visible{outline-color:Highlight}}
+
+#spg-open{scroll-margin-block:1.25rem}
+#spg-open:target{outline:2px solid #f5d39f;outline-offset:4px}
+@media(forced-colors:active){#spg-open:target{outline-color:Highlight}}

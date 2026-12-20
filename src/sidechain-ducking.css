@@ -16,3 +16,7 @@
 @media(max-width:780px){.sdc-layout{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.sdc-annex,.sdc-annex *{scroll-behavior:auto}}
 @media(forced-colors:active){.sdc-annex,.sdc-head h1,.sdc-card,.sdc-card h2,.sdc-annex #sdc-brief,.sdc-note,.sdc-trace,.sdc-source summary,.sdc-controls label:not(.sdc-checkline),.sdc-fields label,.sdc-annex select,#sdc-result{color:CanvasText}.sdc-card,.sdc-annex select,#sdc-result{background:Canvas;border-color:CanvasText}.sdc-source{border-color:CanvasText}#sdc-canvas,#sdc-stage-keys{display:none}.sdc-annex :is(#sdc-transport,#sdc-result):focus{outline-color:Highlight}}
+
+#sdc-open{scroll-margin-block:1.25rem}
+#sdc-open:target{outline:2px solid #f5d39f;outline-offset:4px}
+@media(forced-colors:active){#sdc-open:target{outline-color:Highlight}}

@@ -1,8 +1,9 @@
 import { FIELD_STUDIES } from './field-studies.js';
-import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, searchAtlas, updateAtlas } from './learning-atlas-model.js';
+import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, updateAtlas } from './learning-atlas-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 import { mountAtlasReceipts } from './practice-receipt-ui.js';
+import { attachedPractice, searchAtlasWithAttachments } from './atlas-attached-practices.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const practiceReceipts=mountAtlasReceipts({panel:$('practice-receipts'),list:$('practice-list'),status:$('practice-status'),clear:$('practice-clear')});
@@ -15,6 +16,7 @@ const el={
   list:$('districts'),marks:$('bookmarks'),noBookmarks:$('no-bookmarks'),clear:$('clear'),
 };
 const rooms=atlasRooms(FIELD_STUDIES),courts=makeAtlasDistricts(rooms);
+const attached={panel:$('attached'),title:$('attached-title'),brief:$('attached-brief'),link:$('attached-link')};
 const districtById=new Map(courts.map((court)=>[court.id,court]));
 const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
 const districtSelection=new Map();
@@ -88,7 +90,7 @@ function createPicker(){
   }
 }
 function updateSearch(added=false) {
-  const query=el.search.value.trim(),results=searchAtlas([...byId.values()],query);
+  const query=el.search.value.trim(),results=searchAtlasWithAttachments([...byId.values()],query);
   const visible=results.slice(0,searchLimit);
   el.searchHelp.hidden=el.searchClear.hidden=!query;
   el.searchResults.hidden=!visible.length;
@@ -174,10 +176,21 @@ function records(room){
     }));
   }
 }
+function renderAttached(room){
+  const match=attachedPractice(room);
+  attached.panel.hidden=!match;
+  attached.title.textContent=match?.title??'';
+  attached.brief.textContent=match?.summary??'';
+  if(!match){attached.link.removeAttribute('href');attached.link.removeAttribute('aria-label');return;}
+  // No data-open: this internal signpost does not credit a room as opened.
+  attached.link.href=match.href;
+  attached.link.setAttribute('aria-label','定位到'+match.title+'的入口');
+}
 function render(){
   const room=byId.get(selected);
   practiceReceipts.show(room?.id);
   if(!room){
+    renderAttached(null);
     el.room.textContent='暂未登记场景';
     el.objective.textContent='只有已登记并可发布的工作室会出现在图谱中。';
     el.enter.hidden=el.bookmark.hidden=el.rehearsal.hidden=el.pages.hidden=el.trail.parentElement.hidden=true;
@@ -206,6 +219,7 @@ function render(){
     el.enter.href='/'+room.file;el.enter.dataset.open=room.id;
     el.enter.setAttribute('aria-label','进入 '+room.title);
     renderPrerequisites(room);
+    renderAttached(room);
     for(const button of el.list.querySelectorAll('[data-preview]'))
       button.setAttribute('aria-pressed',String(button.dataset.preview===selected));
   }

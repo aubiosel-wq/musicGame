@@ -103,3 +103,13 @@
 .atlas-practice{margin:.8rem 0 .45rem;padding:.65rem .78rem;border:1px solid currentColor;border-radius:.55rem}.atlas-practice h3,.atlas-practice p{margin:.18rem 0 .42rem}.atlas-practice ul{padding-inline-start:1.12rem}.atlas-practice button{min-block-size:44px}.atlas-practice[hidden]{display:none}
 
 .atlas-specialist-panel .atlas-source-route a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.19em}
+
+/* A door plaque for an already registered room, not a separate map tile. */
+.atlas-attached{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px 9px;min-width:0;padding:.58rem .63rem;border-inline-start:2px solid #d2ae83;border-radius:4px;background:#243447;color:var(--atlas-ink)}
+.atlas-attached[hidden]{display:none!important}
+.atlas-attached-icon{color:#f1d7aa;margin-top:.15rem}
+.atlas-attached h3{margin:.16rem 0 .3rem;font-size:1rem;line-height:1.3}
+.atlas-attached p:not(.atlas-kicker){margin:.23rem 0 .36rem;font-size:.82rem;line-height:1.44;color:var(--atlas-dim)}
+.atlas-attached a{min-height:44px;min-width:44px;max-width:100%;white-space:normal}
+.atlas-attached a:focus-visible{outline:2px solid #f8d4a0;outline-offset:2px}
+@media(forced-colors:active){.atlas-attached{background:Canvas;color:CanvasText;border-color:CanvasText}.atlas-attached p:not(.atlas-kicker),.atlas-attached-icon{color:CanvasText}.atlas-attached a:focus-visible{outline-color:Highlight}}

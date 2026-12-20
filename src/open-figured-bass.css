@@ -15,3 +15,7 @@
 @media(max-width:760px){.obf-board{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.obf-annex,.obf-annex *{scroll-behavior:auto}}
 @media(forced-colors:active){.obf-annex,.obf-head h1,.obf-card,.obf-card h2,.obf-annex #obf-brief,.obf-micro,.obf-controls label:not(.obf-checkline),.obf-editor label,.obf-annex select,#obf-result{color:CanvasText}.obf-card,.obf-annex select,#obf-result{background:Canvas;border-color:CanvasText}.obf-source{border-color:CanvasText}#obf-transport:focus,#obf-result:focus{outline-color:Highlight}.obf-annex #obf-canvas,#obf-stage-keys{display:none}}
+
+#obf-open{scroll-margin-block:1.25rem}
+#obf-open:target{outline:2px solid #f5d39f;outline-offset:4px}
+@media(forced-colors:active){#obf-open:target{outline-color:Highlight}}

@@ -14,3 +14,7 @@
 @media(max-width:760px){.nvl-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.nvl-bench,.nvl-bench *{scroll-behavior:auto}}
 @media(forced-colors:active){.nvl-bench,.nvl-panel,#nvl-result,.nvl-note,.nvl-head h1,.nvl-bench #nvl-brief,.nvl-fields label,.nvl-controls label:not(.nvl-checkline),.nvl-source summary{color:CanvasText}.nvl-panel,#nvl-result,.nvl-bench select{background:Canvas;border-color:CanvasText}.nvl-source{border-color:CanvasText}#nvl-canvas,#nvl-stage-keys{display:none}#nvl-transport:focus,#nvl-result:focus{outline-color:Highlight}}
+
+#nvl-open{scroll-margin-block:1.25rem}
+#nvl-open:target{outline:2px solid #f5d39f;outline-offset:4px}
+@media(forced-colors:active){#nvl-open:target{outline-color:Highlight}}
