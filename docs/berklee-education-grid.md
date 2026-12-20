@@ -45,3 +45,5 @@ M327 / ME-311：[课堂证据与复测室](classroom-evidence-lab.md)在此前�
 M329 / ME-341：[课堂节奏改编工坊](classroom-adaptation-studio.md)以两项明确资料中的局部节奏结构制作原创课堂资源，并核对来源与作品性质，不等同学分或文化能力。
 
 M331 / ISWD-222：[单簧管换区排练台](clarinet-break-rehearsal.md)只练习识别降 B 单簧管原谱换区连奏并制定一个两音窗。不计入萨克斯、真人指法、实奏或课程资格。
+
+M332 / ISWD-222：[高音萨克斯八度联动台](sax-octave-linkage.md)只练一个参考双孔联动，不替代真人实奏、全套指法和课程认证。同一行仍为部分映射。

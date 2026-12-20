@@ -141,7 +141,7 @@
         ]
       ],
       "match": "partial",
-      "routes": ["clarinet-break-rehearsal"]
+      "routes": ["clarinet-break-rehearsal", "sax-octave-linkage"]
     },
     {
       "row": "ISBR-choice",

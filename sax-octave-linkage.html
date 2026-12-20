@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132b2a">
+ <title>高音萨克斯八度联动台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/sax-octave-linkage.css">
+ <script type="module" src="/src/sax-octave-linkage-game.js"></script>
+</head>
+<body class="sol-page">
+ <a class="sol-skip" href="#sol-arrival">跳到八度联动台</a>
+ <main class="sol">
+  <header class="sol-hero"><div><p class="sol-kicker">WOODWIND / 高音萨克斯 · 机械联动</p><h1>高音萨克斯八度联动台</h1><p>拇指拨动一个八度键，左手 G 键选择联动路径。先观察两个键怎样控制两个小孔，再为没有运行过的按键顺序写预测。</p></div><a href="/learning-atlas.html#sax-octave-linkage">返回学习图谱</a></header>
+  <div class="sol-jumps"><a id="sol-stage-entry" class="sol-jump" href="#sol-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="sol-row" role="group" aria-label="八度机构案例"><button type="button" data-sol-study="guide" aria-pressed="true">01 引导</button><button type="button" data-sol-study="transfer" aria-pressed="false">02 新顺序</button></div></div>
+  <section class="sol-brief" aria-labelledby="sol-brief-title"><h2 id="sol-brief-title">这次要核对的机械动作</h2><p id="sol-brief">把两个输入分开控制，再判断哪一处联动保持、改道或关闭。两个孔是观察结果，不是第二组按键。</p></section>
+  <div class="sol-layout">
+   <section class="sol-console" aria-labelledby="sol-arrival">
+    <p class="sol-kicker">LINKAGE / 当前工作台</p><h2 id="sol-arrival" tabindex="-1">观察台</h2>
+    <div class="sol-row"><label>预选工作台<select id="sol-station"><option value="">未选</option></select></label><button type="button" id="sol-go">走到所选位置</button></div>
+    <section id="sol-rig-panel" class="sol-panel" aria-labelledby="sol-rig-title">
+     <h3 id="sol-rig-title">01 · 自己试动机械示意</h3><p>先改变两个输入之一，再明确按「观察连杆」。只预选时看不到哪个孔会开；改变输入后，旧记录不是现在的状态。</p>
+     <div class="sol-row sol-inputs"><label>拇指八度键<select id="sol-thumb"><option value="0">松开</option><option value="1">按下</option></select></label><label>左手第三指联动的 G 键<select id="sol-g-key"><option value="0">松开</option><option value="1">按下</option></select></label><button type="button" id="sol-observe" class="sol-primary">观察连杆</button></div>
+     <p id="sol-witness" class="sol-note" role="status" aria-atomic="true">尚未试动这组输入。</p><div id="sol-evidence" class="sol-output" aria-label="已经实际试动的按键组合"></div>
+    </section>
+    <section id="sol-predict-panel" class="sol-panel" aria-labelledby="sol-predict-title" hidden>
+     <h3 id="sol-predict-title">02 · 写下尚未运行的按键顺序</h3><p>这里不是实时机构。按顺序读出两个键的状态，给每一步写两个孔的结果，再指定哪一步显示保持、改道和回闭。</p>
+     <section id="sol-steps" class="sol-output" aria-label="题给按键顺序和自己的预测"></section>
+     <div class="sol-row sol-inputs"><label>要填写哪一步<select id="sol-row"><option value="">未选</option></select></label><label>预计哪个孔打开<select id="sol-output"><option value="">未选</option><option value="off">两个都关</option><option value="body">只开管身孔</option><option value="bocal">只开吹口端孔</option><option value="both">两个都开</option></select></label><button type="button" id="sol-write" class="sol-primary">写入这一步</button></div>
+     <div class="sol-row sol-inputs"><label>哪一步保持开启位置<select id="sol-keep"><option value="">未选</option></select></label><label>哪一步更换开启位置<select id="sol-switch"><option value="">未选</option></select></label><label>哪一步停止联动、两孔关闭<select id="sol-close"><option value="">未选</option></select></label></div>
+     <div class="sol-row"><button type="button" id="sol-write-witnesses">写入三个依据</button><button type="button" id="sol-check">核对所写预测</button></div>
+    </section>
+    <p id="sol-status" role="status" aria-atomic="true"></p>
+    <section class="sol-panel" aria-labelledby="sol-draft-title"><h3 id="sol-draft-title">预测记录</h3><div id="sol-draft"></div><button type="button" id="sol-reset">重置本案</button><section id="sol-result" class="sol-output" aria-label="预测核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="sol-stage-shell" class="sol-stage" aria-labelledby="sol-stage-title" data-renderer="pending" data-ready="false">
+    <div class="sol-stage-head"><div><p class="sol-kicker">CUTAWAY / 两输入，两出端</p><h2 id="sol-stage-title" tabindex="-1">透视联动台</h2></div><div class="sol-stage-actions"><div class="sol-row" role="group" aria-label="空间视角"><button type="button" data-sol-view="front" aria-pressed="true">侧面</button><button type="button" data-sol-view="cutaway" aria-pressed="false">看连杆层</button></div><a id="sol-stage-return" class="sol-jump" href="#sol-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="sol-visual-status" class="sol-note" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生观察台操作。</p>
+    <canvas id="sol-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="萨克斯原理示意、两个输入键与两个观察孔" aria-describedby="sol-stage-keys"></canvas>
+    <figcaption id="sol-stage-keys" hidden>点机构输入只改预选，孔盖只在明确试动后反映结果。点预测格只选步骤；聚焦画面后可用左右键移动选框，按回车或空格预选。到站、观察、写入和核对由原生按钮完成。</figcaption>
+    <p id="sol-fallback" class="sol-note" hidden>没有透视画面。原生两个输入菜单、试动后的孔盖文字以及预测记录提供了同一组操作，不会自动露出预测结果。</p>
+   </figure>
+  </div>
+  <section class="sol-reference" aria-labelledby="sol-reference-title"><h2 id="sol-reference-title">这套模型的范围</h2><div id="sol-reference"><p>只示意一个常见的双八度孔联动。写音供辨认谱例所指的指法族，未按八度键的行不声明会发出这个音。本台无声，不模拟簧片、实际发音或真实指法检查。</p><p><a href="https://www.phys.unsw.edu.au/music/saxlogic.html" target="_blank" rel="noopener noreferrer">查看 UNSW 音乐声学的联动资料 <span aria-hidden="true">↗</span></a></p></div></section>
+ </main>
+ <noscript><p>八度联动演示需要 JavaScript。可以返回学习图谱或查看底部所列资料。</p></noscript>
+</body>
+</html>
