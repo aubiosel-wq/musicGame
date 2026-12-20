@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#29313d"><title>小号唇连工坊 · Overtone Music Academy</title>
+ <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/src/trumpet-lip-slur.css">
+ <script type="module" src="/src/trumpet-lip-slur-game.js"></script>
+</head>
+<body class="tls-page">
+<a class="tls-skip" href="#tls-transport">跳到试听与唇连编辑</a>
+<header class="tls-top"><a href="/index.html">← Overtone Music Academy</a><a href="/learning-atlas.html#trumpet-lip-slur-atelier">返回学院图谱</a></header>
+<main class="tls-main">
+ <header class="tls-head">
+  <p class="tls-kicker">BRASS ATELIER / ONE VALVE ROUTE, DIFFERENT PARTIALS</p>
+  <h1>小号唇连工坊</h1>
+  <p>在同一条阀路上换分音：目标音可以写对，但换了阀路、重新起音或连续滑过频率，仍是不同的动作。</p>
+ </header>
+ <div class="tls-controls" role="group" aria-label="选择原创谱例">
+  <button type="button" data-tls-study="guide" aria-pressed="true">引导谱例</button><button type="button" data-tls-study="transfer" aria-pressed="false">换例核对</button>
+ </div>
+ <p id="tls-brief"></p>
+ <section class="tls-pane" aria-labelledby="tls-listen-title">
+  <h2 id="tls-listen-title">01 · 读目标音，再听两种版本</h2>
+  <div id="tls-transport" class="tls-controls" tabindex="-1" role="group" aria-label="试听对照">
+   <button type="button" id="tls-play-reference">听目标音列</button><button type="button" id="tls-play-draft" class="tls-primary">听我的写法</button>
+   <button type="button" id="tls-stop" disabled>停止</button><button type="button" id="tls-visual-only" aria-pressed="false">按谱静默编辑</button>
+  </div>
+  <p id="tls-clock">尚未开始。</p><p id="tls-proof"></p>
+  <details class="tls-score">
+   <summary>读目标谱 · 书写音、实音与起止</summary>
+   <ol id="tls-score"></ol>
+   <p>目标音列用于核对音高和时间；它不示范阀路、分音或正确的相接方式。音色均为原创数字示意。</p>
+  </details>
+ </section>
+ <div class="tls-layout">
+  <section class="tls-pane" aria-labelledby="tls-edit-title">
+   <h2 id="tls-edit-title">02 · 写每个音与前一音的接法</h2>
+   <div class="tls-fields">
+    <label>选一个音槽<select id="tls-slot"></select></label>
+    <label>预选阀组<select id="tls-valve"></select></label>
+    <label>预选第几分音<select id="tls-partial"></select></label>
+    <button type="button" id="tls-write" class="tls-primary" disabled>写入阀组与分音</button>
+    <label>从前一个音怎样接入<select id="tls-join"></select></label>
+    <button type="button" id="tls-write-join" disabled>写入相接方式</button>
+    <button type="button" id="tls-clear" disabled>清除所选音槽</button>
+   </div>
+   <p class="tls-note">分音以基频为第 1 分音。先定位、再明确写入；第一个音没有待写的前接方式。</p>
+   <p id="tls-status" role="status"></p>
+  </section>
+  <section class="tls-pane" aria-labelledby="tls-stage-title">
+   <h2 id="tls-stage-title">03 · 看同一管路上的高低层</h2>
+   <div class="tls-controls tls-views" role="group" aria-label="切换观察角度">
+    <button type="button" data-tls-view="bench" aria-pressed="true">斜看铜管台</button><button type="button" data-tls-view="path" aria-pressed="false">沿管路观察</button>
+   </div>
+   <canvas id="tls-canvas" tabindex="0" aria-label="阀组管路和分音层的示意。可点选阀组、分音和音槽；所有同等选项也可使用原生表单。" aria-describedby="tls-stage-keys"></canvas>
+   <p id="tls-stage-keys" class="tls-note">左侧阀组选管路，右侧层架选分音，下方选音槽。点选只预选；聚焦画面后，左右键切换音槽；阀组和分音也可用原生选择框。换视角不改变草稿或试听。</p>
+   <p id="tls-fallback" class="tls-note" hidden>画布不可用；目标书写音／实音、实际草稿、原生选择和试听仍可独立使用。</p>
+  </section>
+ </div>
+ <section class="tls-pane" aria-labelledby="tls-review-title">
+  <h2 id="tls-review-title">04 · 核对写入的管路、音高与接法</h2>
+  <ol id="tls-draft" aria-label="各实际已写音槽、阀组、分音和接法"></ol>
+  <div class="tls-controls"><button type="button" id="tls-check" class="tls-primary">核对我的写法</button><button type="button" id="tls-reset">清空本案草稿</button></div>
+  <div id="tls-result" tabindex="-1" hidden></div>
+  <p class="tls-note">铜管几何仅帮助分清路径和分音，不按实际导管尺寸作图，不测真实口型、吹气、音准、音色或演奏能力。合成例不能代替老师示范。</p>
+ </section>
+</main>
+<noscript><p>此练习需要 JavaScript；也可返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
+</body>
+</html>

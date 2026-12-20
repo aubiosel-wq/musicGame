@@ -1,0 +1,24 @@
+:root{color-scheme:dark;background:#26313d;color:#f6ecdf;font:16px/1.51 system-ui,sans-serif}
+.tls-page,.tls-page *{box-sizing:border-box}.tls-page{margin:0;background:radial-gradient(ellipse at 22% 0,#59605f,transparent 41rem),#26313d}
+.tls-page [hidden]{display:none!important}.tls-page a{color:#ffe4b4;text-underline-offset:.20em}.tls-page :focus-visible{outline:3px solid #ffedbd;outline-offset:3px}
+.tls-top,.tls-main{width:min(1170px,calc(100% - 24px));margin:auto;min-width:0}.tls-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.14rem .66rem;padding:.28rem 0;border-bottom:1px solid #9faeaa;font-size:.88rem}.tls-top a{display:inline-flex;min-height:44px;align-items:center}
+.tls-main{display:grid;gap:.68rem;padding:.54rem 0 1.16rem}.tls-skip{position:fixed;z-index:6;top:.55rem;left:.52rem;transform:translateY(-155%);padding:.60rem .70rem;min-height:44px;background:#304957}.tls-skip:focus{transform:none}
+.tls-head{min-width:0;padding:.36rem .10rem .16rem}.tls-kicker{font:730 .71rem/1.39 ui-monospace,monospace;letter-spacing:.078em;color:#ffdaa5;margin:0}.tls-head h1{font:710 clamp(1.95rem,4.8vw,3.55rem)/1.10 Georgia,"STSong",serif;color:#ffe5b9;margin:.19rem 0 .38rem}.tls-head>p:not(.tls-kicker){max-width:51em;margin:.36rem 0 .54rem}
+.tls-page :is(button,select){min-height:44px;min-width:44px;max-width:100%;font:inherit;font-size:.88rem;background:#405663;border:1px solid #a7bab9;border-radius:.48rem;color:#f7ecdb;padding:.36rem .51rem}
+.tls-page button{cursor:pointer;font-weight:690;line-height:1.27}.tls-page button:disabled{cursor:default;opacity:.59}.tls-page button:is([aria-pressed=true],.tls-primary){color:#27333c;background:#efcda0;border-color:#fff0c9}.tls-page select{display:block;min-width:0;width:100%}
+.tls-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.21fr);gap:.70rem;align-items:start}
+.tls-pane{min-width:0;padding:clamp(.67rem,1.25vw,1.09rem);border:1px solid #8dacae;border-radius:.67rem;background:linear-gradient(143deg,#435663,#303f53);box-shadow:0 .28rem .74rem #17233086}
+.tls-pane h2{font-size:clamp(1.14rem,2.22vw,1.48rem);line-height:1.23;margin:.08rem 0 .48rem;color:#ffe0b5}
+.tls-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.42rem;min-width:0}
+.tls-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.44rem;align-items:end}.tls-fields>*{min-width:0}.tls-fields label{display:grid;min-width:0;gap:.18rem;color:#eaf0eb;font-size:.86rem}
+.tls-page :is(#tls-clock,#tls-proof,#tls-brief,#tls-status,.tls-note){margin:.41rem 0;overflow-wrap:anywhere}.tls-note{color:#e4e9e8;font-size:.87rem}#tls-brief{font-size:.94rem;color:#f9d8ad}
+.tls-score{border-top:1px solid #8dacae;margin-top:.52rem}.tls-score summary{min-height:44px;align-content:center;color:#f9dfb7;cursor:pointer}.tls-score p{margin:.2rem 0 .38rem;font-size:.88rem}
+.tls-page ol{margin:.24rem 0 .41rem;padding-inline-start:1.57rem}.tls-page li{margin:.19rem 0;overflow-wrap:anywhere}
+.tls-views{margin-bottom:.43rem}.tls-views button{flex:1 1 8.5em}
+#tls-canvas{display:block;width:100%;height:clamp(444px,45vw,554px);border:1px solid #92acb3;border-radius:.45rem;background:#2d3e4d;touch-action:manipulation}
+.tls-page :is(button,select,summary,[tabindex]){scroll-margin-block:12px}
+#tls-result{border:1px solid #a2b3ae;border-radius:.42rem;padding:.56rem .65rem;margin:.55rem 0 0;background:#2a3d49}#tls-result h3{margin:.06rem 0 .36rem}#tls-result p{margin:.26rem 0}
+#tls-transport:focus,#tls-result:focus{outline:3px solid #ffedbd;outline-offset:3px}
+@media(max-width:760px){.tls-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tls-page,.tls-page *{scroll-behavior:auto}}
+@media(forced-colors:active){:root,.tls-page,.tls-pane,.tls-pane h2,.tls-head h1,.tls-kicker,.tls-page #tls-brief,.tls-note,.tls-score summary,.tls-fields label,.tls-page select,#tls-result{color:CanvasText}.tls-pane,.tls-page select,#tls-result{background:Canvas;border-color:CanvasText}.tls-top,.tls-score{border-color:CanvasText}.tls-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}#tls-canvas,#tls-stage-keys{display:none}.tls-page :focus-visible,#tls-transport:focus,#tls-result:focus{outline-color:Highlight}}

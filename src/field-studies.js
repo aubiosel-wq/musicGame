@@ -11,6 +11,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'form-archive', file: 'form-archive.html', title: '曲式档案馆', icon: 'library' }),
   Object.freeze({ id: 'orchestra-stage', file: 'orchestra-stage.html', title: '乐团音像厅', icon: 'layers' }),
   Object.freeze({ id: 'motif-studio', file: 'motif-studio.html', title: '动机工坊', icon: 'studio' }),
+  Object.freeze({ id: 'trumpet-lip-slur-atelier', file: 'trumpet-lip-slur-atelier.html', title: '小号唇连工坊', icon: 'studio', area: 'stage' }),
   Object.freeze({ id: 'trombone-slide-studio', file: 'trombone-slide-studio.html', title: '长号滑管剧场', icon: 'studio' }),
   Object.freeze({ id: 'opera-pit-handoff', file: 'opera-pit-handoff.html', title: '歌剧乐池交接', icon: 'studio' }),
   Object.freeze({ id: 'clarinet-register-bridge', file: 'clarinet-register-bridge.html', title: '单簧管换区排练桥', icon: 'studio' }),
