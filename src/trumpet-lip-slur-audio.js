@@ -9,6 +9,7 @@ export function validTrumpetLipSlurPlan(plan) {
         event.atMs < previousEnd || event.endMs - event.atMs < 65 || event.endMs > plan.durationMs ||
         (event.wave != null && event.wave !== 'triangle') ||
         (event.gain != null && (!Number.isFinite(event.gain) || event.gain <= .01 || event.gain > .30)) ||
+        (event.sustainRatio != null && (!Number.isFinite(event.sustainRatio) || event.sustainRatio < .7 || event.sustainRatio > 1)) ||
         (event.attackMs != null && (!Number.isFinite(event.attackMs) || event.attackMs < 5 || event.attackMs > 30)) ||
         (event.releaseMs != null && (!Number.isFinite(event.releaseMs) || event.releaseMs < 10 || event.releaseMs > 50)) ||
         ((event.attackMs ?? ATTACK_MS) + (event.releaseMs ?? RELEASE_MS) >= event.endMs - event.atMs) ||
@@ -50,6 +51,7 @@ export function createTrumpetLipSlurTransport(onInterruption = () => {}) {
     const durationMs = plan.durationMs;
     const events = plan.events.map(e => ({ atMs:e.atMs, endMs:e.endMs, gain:e.gain ?? LEVEL,
       attackMs:e.attackMs ?? ATTACK_MS, releaseMs:e.releaseMs ?? RELEASE_MS,
+      sustainRatio:e.sustainRatio ?? 19/24,
       points:e.points.map(p => ({atMs:p.atMs,hz:p.hz,curve:p.curve})) }));
     const Audio = globalThis.AudioContext ?? globalThis.webkitAudioContext;
     if (!Audio) throw Error('Audio unavailable');
@@ -88,7 +90,7 @@ export function createTrumpetLipSlurTransport(onInterruption = () => {}) {
         const gain = env.gain;
         gain.setValueAtTime(FLOOR,startAt);
         gain.exponentialRampToValueAtTime(event.gain,startAt + event.attackMs / 1000);
-        gain.exponentialRampToValueAtTime(event.gain * (19/24),endAt - event.releaseMs / 1000);
+        gain.exponentialRampToValueAtTime(event.gain * event.sustainRatio,endAt - event.releaseMs / 1000);
         gain.exponentialRampToValueAtTime(FLOOR,endAt);
         osc.connect(env).connect(master);
         osc.start(startAt);

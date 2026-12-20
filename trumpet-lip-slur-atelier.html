@@ -6,6 +6,7 @@
  <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
  <link rel="stylesheet" href="/src/trumpet-lip-slur.css">
  <script type="module" src="/src/trumpet-lip-slur-game.js"></script>
+ <link rel="stylesheet" href="/src/brass-trajectory-bridge.css">
 </head>
 <body class="tls-page">
 <a class="tls-skip" href="#tls-transport">跳到试听与唇连编辑</a>
@@ -65,7 +66,53 @@
   <div id="tls-result" tabindex="-1" hidden></div>
   <p class="tls-note">铜管几何仅帮助分清路径和分音，不按实际导管尺寸作图，不测真实口型、吹气、音准、音色或演奏能力。合成例不能代替老师示范。</p>
  </section>
+<!-- M315 optional annex within the existing main; keep the host lesson unchanged. -->
+<div class="btb-launch">
+ <button id="btb-open" type="button" aria-controls="btb-root" aria-expanded="false">对照滑音、换分音与重起（可选）</button>
+ <p>先辨管路和分音，再核对究竟有没有重新起音。</p>
+</div>
 </main>
+<main class="btb" id="btb-root" hidden aria-labelledby="btb-title">
+ <header class="btb-head">
+  <div><p>铜管工坊 / 对照附室</p><h1 id="btb-title" tabindex="-1">铜管连接对照桥</h1></div>
+  <button id="btb-back" type="button">返回小号唇连工坊</button>
+ </header>
+ <p class="btb-note">两站共用一条时间尺。先听 A、B、C，再分别判断管路或分音怎么变、声音是否重新起音。</p>
+ <div class="btb-controls" role="group" aria-label="选择观察站">
+  <button id="btb-stop-tube" type="button" aria-pressed="true">1 · 管路与分音</button>
+  <button id="btb-stop-envelope" type="button" aria-pressed="false">2 · 起音与包络</button>
+ </div>
+ <div id="btb-transport" class="btb-dock" tabindex="-1" aria-label="听辨控制">
+  <div class="btb-controls" role="group" aria-label="对照轮次">
+   <button type="button" data-btb-study="guide" aria-pressed="true">引导</button><button type="button" data-btb-study="transfer" aria-pressed="false">迁移</button>
+  </div>
+  <label for="btb-specimen">选一个匿名样本</label>
+  <div class="btb-controls">
+   <select id="btb-specimen"><option value="A">样本 A</option><option value="B">样本 B</option><option value="C">样本 C</option></select>
+   <button id="btb-play" class="btb-primary" type="button">听所选样本</button><button id="btb-stop" type="button" disabled>停止</button>
+  </div>
+  <p id="btb-clock">尚未播放。</p>
+  <p id="btb-status" role="status"></p>
+ </div>
+ <div id="btb-editor"></div>
+ <div id="btb-result" hidden tabindex="-1"></div>
+ <figure class="btb-stage">
+  <canvas id="btb-canvas" tabindex="0" aria-label="铜管连接对照桥，可点选两座工作站" aria-describedby="btb-stage-keys"></canvas>
+  <figcaption id="btb-stage-keys">点工作站只切换观察位置。聚焦画面后，左右键也可换站；上方两个按钮有同样作用。</figcaption>
+ </figure>
+ <p id="btb-fallback" class="btb-note" hidden>不用画布也能选站、听辨和读证据。上方按钮与下方文字保留同样规则。</p>
+ <div class="btb-dock">
+  <button id="btb-inspect" type="button">查看本站证据</button>
+  <p class="btb-note">可先听后核对，也可主动查看本站证据。读图是辅助，不算听辨凭据。</p>
+  <div id="btb-witness" hidden></div>
+ </div>
+ <details class="btb-context"><summary>回看两间工坊的原理</summary>
+  <p>长号工坊练习保持分音、移动滑管；小号工坊练习保持名义阀路、换分音。改变分音和重新起音不是一回事。</p>
+  <p>本附室只用同音色的数字对照，不对应两种乐器的真实配管、气息或演奏水平。</p>
+  <a href="./trombone-slide-studio.html">另行进入长号滑管剧场</a>
+ </details>
+</main>
+
 <noscript><p>此练习需要 JavaScript；也可返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
 </body>
 </html>

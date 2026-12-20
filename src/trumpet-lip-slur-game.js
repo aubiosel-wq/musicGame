@@ -236,3 +236,45 @@ forced.addEventListener?.('change',paint);reduced.addEventListener?.('change',pa
 load('guide');
 if(typeof ResizeObserver==='function')new ResizeObserver(paint).observe(canvas.parentElement);
 else window.addEventListener('resize',paint);
+
+const bridgeLaunch=document.getElementById('btb-open');
+let bridge, bridgeGeneration=0;
+const skip=document.querySelector('.tls-skip');
+const oldSkip=skip&&{href:skip.getAttribute('href'),text:skip.textContent};
+function adaptSkip(open){
+  bridgeLaunch?.setAttribute('aria-expanded',String(open));
+  if(!skip)return;
+  skip.setAttribute('href',open?'#btb-transport':oldSkip.href);
+  skip.textContent=open?'跳到对照试听':oldSkip.text;
+}
+window.addEventListener('pagehide',()=>{++bridgeGeneration;});
+if(bridgeLaunch)bridgeLaunch.addEventListener('click',async()=>{
+  if(bridgeLaunch.disabled||document.hidden)return;
+  const main=bridgeLaunch.closest('main');
+  if(!main)return;
+  bridgeLaunch.disabled=true;
+  const requested=++bridgeGeneration;
+  stop();
+  try{
+    const {createBrassTrajectoryBridge}=await import('./brass-trajectory-bridge-game.js');
+    if(document.hidden||requested!==bridgeGeneration)return;
+    if(!bridge)bridge=createBrassTrajectoryBridge((restoreFocus)=>{
+      bridge.leave();main.hidden=false;adaptSkip(false);
+      // The original craft remains unchanged and does not resume audio.
+      paint();
+      if(restoreFocus){
+        bridgeLaunch.focus({preventScroll:true});
+        bridgeLaunch.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      }
+    });
+    stop();
+    main.hidden=true;adaptSkip(true);
+    bridge.enter();
+  }catch{
+    bridge?.leave();
+    main.hidden=false;adaptSkip(false);
+    text('status','对照附室暂不能打开；原工坊仍可使用。');
+  }finally{
+    bridgeLaunch.disabled=false;
+  }
+});
