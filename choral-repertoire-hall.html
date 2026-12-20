@@ -5,6 +5,8 @@
  <title>合唱曲目试配厅 · Overtone Music Academy</title>
  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/choral-repertoire-hall.css">
  <script type="module" src="/src/choral-repertoire-hall-game.js"></script>
+ <link rel="stylesheet" href="/src/choir-register-contrast.css">
+ <script type="module" src="/src/choir-register-contrast-game.js"></script>
 </head>
 <body class="crh-page">
  <a class="crh-skip" href="#crh-arrival">跳到试配台</a>
@@ -12,6 +14,7 @@
   <header class="crh-hero"><div><p class="crh-kicker">S07 / 音乐教育 · 虚构排练任务</p><h1>合唱曲目试配厅</h1><p>先为这一次排练读谱、分声部听，再挑一张适合当前条件的谱卡，并指出证据落在哪一小节。</p></div><a href="/learning-atlas.html#choral-repertoire-hall">返回学习图谱</a></header>
   <div class="crh-jump-row"><a id="crh-stage-entry" class="crh-stage-entry" href="#crh-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="crh-buttons" role="group" aria-label="虚构排练小组"><button type="button" data-crh-study="guide" aria-pressed="true">01 引导</button><button type="button" data-crh-study="transfer" aria-pressed="false">02 换条件</button></div></div>
   <section class="crh-case" aria-labelledby="crh-case-title"><h2 id="crh-case-title">本次排练条件</h2><p id="crh-brief">给定音域和进入关系只是这个排练小组的任务条件。</p></section>
+  <div class="crt-invitation"><button type="button" id="crt-open" aria-controls="crt-root" aria-expanded="false">另做声区时长对照</button></div>
   <div class="crh-layout">
    <section class="crh-console" aria-labelledby="crh-arrival">
     <p class="crh-kicker">REHEARSAL / 当前工作台</p><h2 id="crh-arrival" tabindex="-1">曲目架</h2>
@@ -31,6 +34,28 @@
     <p id="crh-fallback" class="crh-muted" hidden>当前无法画出空间。试配台的到站、翻谱、两部音符时间、试听和核对仍可使用。</p>
    </figure>
   </div>
+  <section class="crt" id="crt-root" aria-labelledby="crt-title" hidden>
+   <header class="crt-head"><div><p class="crt-kicker">REPERTOIRE / 可选附室</p><h2 id="crt-title" tabindex="-1">声区时长对照</h2><p>不只看最高音、最低音或音符数。用谱上持续的格数判断指定声区占实际发声时间的比例。</p></div><button type="button" id="crt-back">收起附室</button></header>
+   <div class="crt-tools"><a class="crt-stage-entry" id="crt-stage-entry" href="#crt-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="crt-buttons" role="group" aria-label="声区练习案例"><button type="button" data-crt-study="guide" aria-pressed="true">01 引导</button><button type="button" data-crt-study="transfer" aria-pressed="false">02 换条件</button></div></div>
+   <p id="crt-brief" class="crt-brief">按这一次给出的课堂声区条件比较谱卡。静默的格子不算发声。</p>
+   <div class="crt-layout">
+    <section class="crt-console" aria-labelledby="crt-controls-title">
+     <h3 id="crt-controls-title">翻阅、试听与计格</h3>
+     <div class="crt-dock"><label>要观察的谱卡<select id="crt-score"><option value="">未选</option></select></label><button type="button" id="crt-read" class="crt-primary">翻阅所选谱卡</button></div>
+     <section id="crt-dossier" class="crt-output" aria-label="已翻阅谱卡的音符和时长" tabindex="-1"></section>
+     <div class="crt-panel"><div class="crt-dock"><label>试听方式<select id="crt-mode"><option value="mix">两部合听</option><option value="upper">单听上声部</option><option value="lower">单听下声部</option></select></label><button type="button" id="crt-play" class="crt-primary">试听已阅谱卡</button><button type="button" id="crt-stop" disabled>停止</button></div><p id="crt-clock" class="crt-muted" role="status" aria-atomic="true">尚未播放。</p><p id="crt-proof" class="crt-muted"></p></div>
+     <section class="crt-panel" aria-labelledby="crt-write-title"><h4 id="crt-write-title">写入谱卡和时长证据</h4><p>分开记录指定声区内的持续格数和同一声部实际发声的总格数；不要数音符，也不要把休止算进去。</p><div class="crt-dock"><label>选择的谱卡<select id="crt-choice"><option value="">未选</option></select></label><label>核对的声部<select id="crt-voice"><option value="">未选</option><option value="upper">上声部</option><option value="lower">下声部</option></select></label></div><div class="crt-dock"><label>带内持续格<select id="crt-inside"><option value="">未选</option></select></label><label>实际发声格<select id="crt-voiced"><option value="">未选</option></select></label></div><button type="button" id="crt-write" class="crt-primary">写入选择与证据</button></section>
+     <p id="crt-status" role="status" aria-atomic="true"></p>
+     <section class="crt-panel" aria-labelledby="crt-draft-title"><h4 id="crt-draft-title">已写对照记录</h4><div id="crt-draft"></div><div class="crt-dock"><button type="button" id="crt-check" class="crt-primary">核对所写记录</button><button type="button" id="crt-reset">重置本轮</button></div><section id="crt-result" class="crt-output" aria-label="声区核对结果" tabindex="-1" hidden></section></section>
+    </section>
+    <figure class="crt-stage" aria-labelledby="crt-stage-title"><div class="crt-stage-head"><h3 id="crt-stage-title" tabindex="-1">两张谱卡的时长轨</h3><div class="crt-tools"><div class="crt-buttons" role="group" aria-label="观察视角"><button type="button" data-crt-view="bench" aria-pressed="true">近看</button><button type="button" data-crt-view="rack" aria-pressed="false">斜看</button></div><a class="crt-stage-return" id="crt-stage-return" href="#crt-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+     <canvas id="crt-canvas" tabindex="0" aria-label="已阅谱卡的上下声部及持续时间" aria-describedby="crt-stage-keys"></canvas>
+     <figcaption id="crt-stage-keys">点 A／B 谱卡牌，或聚焦后用左右键预选。请另按翻阅或试听。细虚线标出给定声区边界；音符不按是否带内着色。</figcaption>
+     <p id="crt-fallback" class="crt-muted" hidden>当前无法画出时长轨。翻阅后的文字仍列出每个音的音高、起点和持续格数，且可正常试听和核对。</p>
+    </figure>
+   </div>
+   <p class="crt-muted">本附室使用原创短谱和合成声，仅比较虚构课堂条件，不作真实歌唱舒适度或声部健康判断。</p>
+  </section>
   <footer class="crh-foot">短谱和声音均为原创示意；只核对虚构排练小组的任务条件，不评价真实学生、声部健康、合唱艺术或课程学分。</footer>
  </main>
 </body></html>

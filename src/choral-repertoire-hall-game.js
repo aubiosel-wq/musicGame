@@ -119,6 +119,7 @@ q('play').addEventListener('click',async()=>{
  if(station!=='stage'||pending||handle||!opened.has(selected))return;
  const take=selected,scope=mode,token=++sequence,plan=auditionPlan(study.id,take,scope),A=globalThis.AudioContext??globalThis.webkitAudioContext;
  if(!A||!plan){clock('unavailable','不能试听；仍可通过原谱的分声部音符时间完成选曲。');return;}
+ document.dispatchEvent(new CustomEvent('overtone-choral-audition',{detail:'hall'}));
  pending=true;clock('pending','准备试听。');enable();
  try{
   if(!ctx||ctx.state==='closed'){
@@ -140,6 +141,7 @@ q('play').addEventListener('click',async()=>{
   invalidate();clock('unavailable','没有成功播放；可重试或核对书面分声部。');enable();
  }
 });
+document.addEventListener('overtone-choral-audition',e=>{if(e.detail==='register'&&invalidate('附室另行试听；主厅已停止。'))enable();});
 q('stop').addEventListener('click',()=>{invalidate();enable();});
 q('choice').addEventListener('change',()=>{const v=q('choice').value;if(choice!==v){choice=v;windowId='';q('window').value='';enable();}});
 q('window').addEventListener('change',()=>{windowId=q('window').value;enable();});
