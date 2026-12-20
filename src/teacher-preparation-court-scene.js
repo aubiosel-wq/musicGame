@@ -96,6 +96,11 @@ function floorRoutes(c,p,map,view){
   else line(c,path,'#c2af8677',1);
   c.restore();
  }
+ if(view.returning&&view.returnPath?.length===2&&view.returnPath.every(valid)){
+  const walked=view.returnPath.map(q=>P(q.x,.031,q.z));
+  c.save();c.lineCap='round';line(c,walked,'#534734',5.2);line(c,walked,'#f0c68d',2.05);
+  oval(c,walked[1].x,walked[1].y,4,2.5,'#f2cf9b','#544c46');c.restore();
+ }
  for(const {id,position:q} of map.waypoints){
   if(!valid(q))continue;
   const active=allowed.has(id),z=q.z,x=q.x,b=active?.25:.16;
@@ -174,7 +179,7 @@ export function drawTeacherPreparationCourt(c,p,map,view={}){
  shell.sort((a,b)=>b.z-a.z);for(const x of shell)x.paint();
  signs(c,p);
  rect(c,0,0,p.w,32,'#293b42d1');text(c,'备课内院',12,17,'#f6d8a9',11.7);
- text(c,view.moving?'沿允许的路线行走':view.door?'门前 · 尚未进入':'课堂廊 / 排练廊',p.w-12,17,'#efe1cc',10.3,'right');
- rect(c,0,p.h-26,p.w,26,'#263b43dc');text(c,view.moving?'这一步结束后再选择':'选路牌只走一段，不会开门',p.w/2,p.h-13,'#ede1ce',10.2,'center');
+ text(c,view.returning?'沿已走路段返回':view.moving?'沿允许的路线行走':view.door?'门前 · 尚未进入':'课堂廊 / 排练廊',p.w-12,17,'#efe1cc',10.3,'right');
+ rect(c,0,p.h-26,p.w,26,'#263b43dc');text(c,view.returning?'返回完成后再选择':view.moving?'这一步结束后再选择':'选路牌只走一段，不会开门',p.w/2,p.h-13,'#ede1ce',10.2,'center');
  c.restore();return p;
 }

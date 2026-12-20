@@ -46,7 +46,11 @@ const root=resolve(__dirname,'..'),engine=process.env.QA_BROWSER||'chromium',por
   await at('stop').waitFor();
   A.equal(await button(page,'left').isDisabled(),true);
   A.equal(await at('enter').getAttribute('href'),null);
-  await at('stop').press('Enter');A.match(await at('position').textContent(),/备课桌/);
+  await at('stop').press('Enter');
+  await page.waitForFunction(()=>document.querySelector('#tpc-canvas').dataset.motion==='stationary'&&
+   document.querySelector('#tpc-position').textContent==='当前位置：备课桌'&&
+   !document.querySelector('#tpc-moves [data-direction=left]').disabled&&document.querySelector('#tpc-stop').disabled);
+  A.match(await at('status').textContent(),/回到备课桌/);
   A.equal(await at('enter').getAttribute('href'),null);
   async function projected(kind,value,nodeKey,viewMore={}){
    const loc=at('canvas');await loc.scrollIntoViewIfNeeded();const b=await loc.boundingBox();

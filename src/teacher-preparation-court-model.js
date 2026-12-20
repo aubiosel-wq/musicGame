@@ -46,15 +46,34 @@ export function courtAdvance(state,now) {
 export function courtPosition(state,now){
  const from=node(state?.at);
  if(!from)return null;
- if(!state.motion)return from;
- const to=node(state.motion.to);
+ const motion=state.motion;
+ if(!motion)return from;
+ const isReturn=motion.returning===true;
+ const to=node(isReturn?motion.via:motion.to);
  if(!to||!Number.isFinite(now))return from;
- const p=Math.max(0,Math.min(1,(now-state.motion.started)/state.motion.duration));
+ if(isReturn&&now>=motion.started+motion.duration)return from;
+ const duration=isReturn?motion.outwardDuration:motion.duration;
+ const elapsed=isReturn?motion.duration-Math.max(0,now-motion.started):now-motion.started;
+ const p=Math.max(0,Math.min(1,elapsed/duration));
  if(p===0)return from;if(p===1)return to;
  const fraction=p*p*(3-2*p);
  return point(from.x+(to.x-from.x)*fraction,from.z+(to.z-from.z)*fraction);
 }
 export function courtCancel(state){return state?.motion?Object.freeze({at:state.at,motion:null}):state;}
+
+// Explicit navigation action; controller lifecycle stops still use courtCancel.
+// The return clock retraces the visited part of the same easing curve, not a
+// new path or a grant to the outbound destination.
+export function courtReturn(state,now,{instant=false}={}){
+ const m=state?.motion;
+ if(!m||m.returning===true||!Number.isFinite(now)||!node(state.at)||m.from!==state.at
+   ||!Object.values(PATHS[state.at]).includes(m.to)||!Number.isFinite(m.started)
+   ||!Number.isFinite(m.duration)||m.duration<=0)return state;
+ const spent=Math.min(m.duration,Math.max(0,now-m.started));
+ if(instant||spent===0)return courtCancel(state);
+ return Object.freeze({at:state.at,motion:Object.freeze({from:state.at,to:state.at,via:m.to,
+   started:now,duration:spent,returning:true,outwardDuration:m.duration})});
+}
 export function courtDoor(state){
  if(!state||state.motion||!Object.hasOwn(ROOMS,state.at))return null;
  const at=node(state.at),door=ROOMS[state.at];
