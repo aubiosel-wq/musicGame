@@ -1,7 +1,71 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293538"><meta name="referrer" content="no-referrer"><title>备课内院 · Overtone Music Academy</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./src/teacher-preparation-court.css"><script type="module" src="./src/teacher-preparation-court-game.js"></script></head>
-<body class="tpc-page"><a class="tpc-skip" href="#tpc-controls">跳到内院导航</a><header class="tpc-top"><nav aria-label="学院导航"><a href="./" rel="noreferrer">← Overtone 音乐学院</a><a href="./learning-atlas.html" rel="noreferrer">学院图谱</a></nav><span>OVERTONE / TEACHER PREPARATION</span></header><main class="tpc-main">
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293538"><meta name="referrer" content="no-referrer"><title>备课内院 · Overtone Music Academy</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./src/teacher-preparation-court.css"><link rel="stylesheet" href="./src/rehearsal-rubric.css"><script type="module" src="./src/teacher-preparation-court-game.js"></script></head>
+<body class="tpc-page"><a class="tpc-skip" href="#tpc-controls">跳到内院导航</a><header class="tpc-top"><nav aria-label="学院导航"><a href="./" rel="noreferrer">← Overtone 音乐学院</a><a href="./learning-atlas.html" rel="noreferrer">学院图谱</a></nav><span>OVERTONE / TEACHER PREPARATION</span></header><main class="tpc-main"><div id="tpc-base">
 <header class="tpc-intro"><p class="tpc-kicker">S07 · 备课与排练</p><h1>备课内院</h1><p>从备课桌出发。左边是听写与答句的课堂，右边是素材与合唱的排练区。走到门前，先看这间课要做什么，再决定是否进入。</p></header>
 <div class="tpc-layout"><section class="tpc-card tpc-controls" id="tpc-controls" tabindex="-1" aria-labelledby="tpc-controls-title"><div class="tpc-head"><div><p class="tpc-kicker">01 / 备课动线</p><h2 id="tpc-controls-title">走一段，再选下一段</h2></div></div><p id="tpc-position">当前位置：备课桌。</p><div id="tpc-moves" class="tpc-moves" role="group" aria-label="此处可走的路线"><button type="button" data-direction="left" disabled>向左走</button><button type="button" data-direction="right" disabled>向右走</button><button type="button" data-direction="up" disabled>向内走</button><button type="button" data-direction="down" disabled>返回廊口</button></div>
-<div class="tpc-doorlet"><p id="tpc-preview">停在门前可预览任务，进入是另一步。</p><div class="tpc-row"><a id="tpc-enter" class="tpc-primary" rel="noreferrer" aria-describedby="tpc-preview" hidden>进入练习</a><button id="tpc-stop" type="button" disabled>取消这段行走</button></div></div><p id="tpc-status" class="tpc-note" role="status">先选一个方向。这里没有自动播放。</p></section>
+<div class="tpc-doorlet"><p id="tpc-preview">停在门前可预览任务，进入是另一步。</p><div class="tpc-row"><a id="tpc-enter" class="tpc-primary" rel="noreferrer" aria-describedby="tpc-preview" hidden>进入练习</a><button id="tpc-stop" type="button" disabled>取消这段行走</button><button type="button" id="eob-open" aria-controls="eob-root" aria-expanded="false" hidden>去合奏反馈台</button></div></div><p id="tpc-status" class="tpc-note" role="status">先选一个方向。这里没有自动播放。</p></section>
 <section class="tpc-card tpc-stage" aria-labelledby="tpc-stage-title"><header class="tpc-head"><div><p class="tpc-kicker">02 / 现场透视</p><h2 id="tpc-stage-title">沿灯下的路标走</h2></div><a class="tpc-back" href="#tpc-controls">导航控件 ↑</a></header><canvas id="tpc-canvas" tabindex="0" aria-label="备课内院、当前位置和可走的路牌" aria-describedby="tpc-stage-keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape Enter"></canvas><p id="tpc-stage-keys" class="tpc-note">点亮着的路牌走一段，或用方向键选择。门牌只定位到「进入」链接，不会自动开门。</p><p id="tpc-fallback" class="tpc-note" hidden>此处没有透视画面。上方方向按钮沿相同的路段行走，到门前仍须明确选择是否进入。</p></section></div>
-<footer class="tpc-note">内院仅用于挑选练习，不播放声音，不记录路线、草稿或成绩。四间练习也可从学院图谱直接打开。</footer></main><noscript><p>内院需要 JavaScript；也可从 <a href="./learning-atlas.html">学院图谱</a> 打开任一练习。</p></noscript></body></html>
+<footer class="tpc-note">内院导航本身不播放声音，不记录路线、草稿或成绩；到排练核对廊后可主动打开合奏反馈台。四间练习也可从学院图谱直接打开。</footer></div>
+<section id="eob-root" hidden aria-labelledby="eob-title">
+ <header class="eob-hero">
+  <p class="tpc-kicker">排练核对廊 / 同分异因</p><h2 id="eob-title">合奏反馈台</h2>
+  <p>先用原谱锁定同一套准则，再观察四份匿名合成片段。接缝起音与保护休止要分开判断。材料没有覆盖到的地方，不等于没有声音，更不能当成演奏错误。</p>
+  <div class="eob-row" role="group" aria-label="选择原创观察练习">
+   <button type="button" data-eob-study="guide" aria-pressed="true">引导 · 比对接缝</button>
+   <button type="button" data-eob-study="transfer" aria-pressed="false">新谱 · 换一处接缝</button>
+   <button type="button" id="eob-back">回排练核对廊</button>
+  </div>
+ </header>
+ <section class="eob-card" id="eob-transport" tabindex="-1" aria-labelledby="eob-transport-title">
+  <h3 id="eob-transport-title">先看原谱，再观察素材</h3>
+  <div class="eob-row">
+   <button type="button" id="eob-play-score">呈现原谱</button>
+   <button type="button" id="eob-play-take" disabled>呈现所选素材</button>
+   <button type="button" id="eob-stop" disabled>停止</button>
+  </div>
+  <label class="eob-checkline"><input id="eob-visual-only" type="checkbox"> 静默看时间轴，不记作听过</label>
+  <p id="eob-playhead">呈现时钟未启动。</p>
+ </section>
+ <div class="eob-work">
+  <section class="eob-card" id="eob-write" tabindex="-1" aria-labelledby="eob-write-title">
+   <h3 id="eob-write-title">锁定标准，然后写观察</h3>
+   <p id="eob-brief" class="eob-record"></p>
+   <details><summary>公开原谱的事件与休止</summary><ul id="eob-score-text"></ul></details>
+   <fieldset>
+    <legend>接缝：应该延续还是重新起音</legend>
+    <div class="eob-pair"><label>接缝格点<select id="eob-seam-tick"></select></label><label>原谱的要求<select id="eob-seam-relation"><option value="">待选</option><option value="attack">重新起音</option><option value="carry">延续同一音</option></select></label></div>
+   </fieldset>
+   <fieldset>
+    <legend>保护休止：从开始格到结束格前</legend>
+    <div class="eob-pair"><label>开始格<select id="eob-rest-start"></select></label><label>结束格<select id="eob-rest-end"></select></label></div>
+   </fieldset>
+   <button type="button" id="eob-lock" class="eob-primary" disabled>锁定这两项准则</button>
+   <section id="eob-observe-group" hidden aria-labelledby="eob-observe-title">
+    <h4 id="eob-observe-title">为每份素材留下两条观察</h4>
+    <div class="eob-pair"><label>当前素材<select id="eob-take"></select></label><label>观察哪一项<select id="eob-axis"><option value="seam">接缝起音</option><option value="rest">保护休止</option></select></label></div>
+    <button type="button" id="eob-inspect">查看所选素材的记录</button>
+    <div id="eob-piece-text" class="eob-record" aria-label="已经主动取得的素材记录" hidden></div>
+    <div class="eob-pair"><label>我的判断<select id="eob-finding"><option value="">待选</option><option value="met">符合</option><option value="miss">未符合</option><option value="unknown">证据不足</option></select></label><label>引用的格点<select id="eob-moment"></select></label></div>
+    <p class="tpc-note">接缝一律引用接缝格。保护休止若符合，引用它的起格；若未符合，引用确实发声的一格；若证据不足，引用未被覆盖的一格。不要把没有材料说成听到了静音。</p>
+    <button type="button" id="eob-write-witness" disabled>写入这条观察</button>
+   </section>
+   <p id="eob-status" role="status">先读原谱，再锁定两项准则。</p>
+   <div class="eob-record" id="eob-draft" aria-label="已经写入的观察"></div>
+  </section>
+  <section class="eob-card" id="eob-stage" aria-labelledby="eob-stage-title">
+   <h3 id="eob-stage-title">四张观察台，共用一把时间尺</h3>
+   <p id="eob-stage-guide">四个台号不代表好坏。符号只记录你写下的观察，不是系统判定；没有材料的时间范围不会画成演奏事件。</p>
+   <canvas id="eob-canvas" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" aria-label="四个匿名片段台与按格点放置的观察标记" aria-describedby="eob-stage-guide eob-stage-keys"></canvas>
+   <p id="eob-stage-keys" class="tpc-note">锁定准则后，点台号或用左右键预选素材，上下键换观察项。回到表单才可写入。</p>
+   <p id="eob-fallback" hidden>不使用画布。原谱、素材记录、引用格点和已写判断都在表单里，原生控件可完成同样的观察。</p>
+   <a class="eob-jump" href="#eob-write">回观察表单</a>
+  </section>
+ </div>
+ <section class="eob-card" aria-labelledby="eob-check-title">
+  <h3 id="eob-check-title">核对准则、判断和引用</h3>
+  <p id="eob-proof">尚未取得素材记录。</p>
+  <div class="eob-row"><button type="button" id="eob-check" class="eob-primary" disabled>核对本案观察</button><button type="button" id="eob-reset">重新开案</button></div>
+  <div class="eob-record" id="eob-result" tabindex="-1" hidden></div>
+  <p class="tpc-note">全部乐段为原创合成示例；没有真人或学生记录，不评定听辨能力、教学能力或课堂学时。</p>
+ </section>
+</section>
+</main><noscript><p>内院需要 JavaScript；也可从 <a href="./learning-atlas.html">学院图谱</a> 打开任一练习。</p></noscript></body></html>

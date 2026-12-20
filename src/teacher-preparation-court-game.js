@@ -3,6 +3,8 @@ import {projectTeacherPreparationCourt,hitTeacherPreparationCourt,drawTeacherPre
 const $=k=>document.getElementById('tpc-'+k);
 const ui=Object.fromEntries(['position','status','moves','enter','preview','stop','controls','stage-keys','fallback','canvas'].map(k=>[k,$(k)]));
 const buttons=[...ui.moves.querySelectorAll('button[data-direction]')];
+const observeEntry=document.querySelector('#eob-open'), observeRoot=document.querySelector('#eob-root');
+const courtBase=document.querySelector('#tpc-base'), courtSkip=document.querySelector('.tpc-skip');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
 const wording={up:'向内走',down:'返回廊口',left:'向左走',right:'向右走'};
 const passage={bench:'备课桌',class:'课堂备课廊',rehearsal:'排练核对廊',rote:'课堂近门',echo:'课堂内门',loop:'排练近门',choir:'排练内门'};
@@ -45,6 +47,7 @@ function sync(now){
   b.textContent=wording[k]+(target?' · '+passage[target]:'');
  }
  ui.stop.disabled=!moving;
+ observeEntry.hidden=!!moving||state.at!=='rehearsal';
  if(room){
   ui.enter.href=room.file;ui.enter.textContent='进入'+room.title;ui.enter.hidden=false;
   ui.preview.textContent=room.blurb+' 进入后按教室自己的方式开始，不带上旧草稿或成绩。';
@@ -122,3 +125,34 @@ forced.addEventListener?.('change',()=>{if(state.motion)stop();renderAt(performa
 if(globalThis.ResizeObserver)new ResizeObserver(()=>renderAt(performance.now())).observe(ui.canvas);
 else window.addEventListener('resize',()=>renderAt(performance.now()));
 sync(performance.now());
+
+let observationBench=null, observationLoading=false, observationVisit=0;
+function closeObservationBench(returnFocus=false){
+ observationVisit++;
+ if(!observationBench||observeRoot.hidden)return;
+ observationBench.hide();courtBase.hidden=false;
+ observeEntry.setAttribute('aria-expanded','false');
+ courtSkip.href='#tpc-controls';courtSkip.textContent='跳到内院导航';
+ sync(performance.now());
+ if(returnFocus&&!observeEntry.hidden)observeEntry.focus();
+}
+observeEntry.addEventListener('click',async()=>{
+ if(observationLoading||!observeRoot.hidden||state.motion||state.at!=='rehearsal')return;
+ observationLoading=true;const nonce=++observationVisit;
+ try{
+  if(!observationBench){
+   const {mountEnsembleObservationBench}=await import('./rehearsal-rubric-game.js');
+   observationBench=mountEnsembleObservationBench(observeRoot,{back:()=>closeObservationBench(true)});
+  }
+  if(nonce!==observationVisit||document.hidden||state.motion||state.at!=='rehearsal')return;
+  courtBase.hidden=true;observeEntry.setAttribute('aria-expanded','true');
+  courtSkip.href='#eob-transport';courtSkip.textContent='跳到合奏反馈台';
+  observationBench.show();
+ }catch{
+  closeObservationBench();courtBase.hidden=false;observeEntry.focus();
+  say('暂时不能打开合奏反馈台；内院四间练习不受影响。');
+ }finally{observationLoading=false;}
+});
+function coldObservationBench(){closeObservationBench();observationBench?.resetVisit();}
+addEventListener('pagehide',coldObservationBench);
+addEventListener('pageshow',e=>{if(e.persisted)coldObservationBench();});
