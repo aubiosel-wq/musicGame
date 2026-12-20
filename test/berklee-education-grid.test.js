@@ -50,3 +50,9 @@ test('teaching-loop is a bounded ME-152 route without credit or field equivalenc
  assert.deepEqual(r.routes,['teaching-loop-studio']);assert.equal(r.match,'partial');
  assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');assert.equal(d.gameCredits,null);
 });
+
+test('school choir release is partial ME-321 only, not live teaching or credits',()=>{
+ const r=d.educationCoreRows.find(x=>x.row==='ME-321');
+ assert.deepEqual(r.routes,['school-choir-release-room']);assert.equal(r.match,'partial');
+ assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');assert.equal(d.gameCredits,null);
+});

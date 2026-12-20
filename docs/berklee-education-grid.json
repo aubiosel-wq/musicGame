@@ -303,8 +303,8 @@
           1
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["school-choir-release-room"]
     },
     {
       "row": "ME-383",
