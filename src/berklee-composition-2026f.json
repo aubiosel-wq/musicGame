@@ -318,11 +318,25 @@
           "limit": "是带两组原创仿型的可测分析，不是历史古典或浪漫曲目的系统分析。"
         },
         {
+          "id": "historical-phrase-witness",
+          "action": "在两份有出处的数字谱中标出曲句落点，区分新起音、延续与无踏板音符中的静默，提交可复核的局部证据。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "historical-phrase-observatory",
+              "model": "src/historical-phrase-observatory-model.js",
+              "tests": "test/historical-phrase-observatory.test.js",
+              "criterion": "贝多芬局部半终止与肖邦两处主和声落点分别核对；要求准确谱位、句末类别及至少一种具体见证。"
+            }
+          ],
+          "limit": "限定两份公版数字谱的短片段；不做历史演奏、宏观形式、社会史或真人报告评分。"
+        },
+        {
           "id": "historical-analysis",
           "action": "持一份古典与一份浪漫经许可谱例，提交带小节定位的形式论证与社会史解释。",
           "status": "next",
           "evidence": [],
-          "limit": "现有原创仿型不足以推断真实作品语境，分组演示由人评。"
+          "limit": "已有两份原谱句末的局部判定；全曲形式论证、社会史解释及分组演示仍未验收。"
         }
       ]
     },

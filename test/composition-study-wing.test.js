@@ -70,3 +70,10 @@ test('planing evidence remains a separate bounded CM-311 task',()=>{
  assert.deepEqual(owners,[['CM-311','parallel-voicing','software-slice']]);
  assert.equal(checked.slots.find(x=>x.code==='CM-311').targets.find(t=>t.id==='nonfunctional-compose').status,'next');
 });
+test('authentic source phrase evidence is not full historical analysis',()=>{
+ const checked=readCompositionStudyWing(get());
+ const owners=checked.slots.flatMap(s=>s.targets.flatMap(t=>t.evidence.filter(e=>e.roomId==='historical-phrase-observatory').map(e=>[s.code,t.id,t.status])));
+ assert.deepEqual(owners,[['MLAN-311','historical-phrase-witness','software-slice']]);
+ const broad=checked.slots.find(s=>s.code==='MLAN-311').targets.find(t=>t.id==='historical-analysis');
+ assert.equal(broad.status,'next');assert.deepEqual(broad.evidence,[]);
+});

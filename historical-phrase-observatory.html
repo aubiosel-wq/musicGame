@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#353541">
+<title>曲句证据观测厅 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/historical-phrase-observatory.css">
+<script type="module" src="./src/historical-phrase-observatory-game.js"></script>
+</head>
+<body>
+<a class="hpo-skip" href="#hpo-controls">跳到坐标与证据控件</a>
+<header class="hpo-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#historical-phrase-observatory">学院图谱</a></header>
+<main>
+<header class="hpo-intro">
+  <p class="hpo-kicker">档案室 / 历史谱面与局部分析</p>
+  <h1>曲句证据观测厅</h1>
+  <p>在有出处的谱面片段里，找出可以支持一次曲句收束的坐标。比较新起音、仍在延续的音和静默，再写出你找到的证据。</p>
+  <div class="hpo-actions hpo-cases" role="group" aria-label="选择谱例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 贝多芬</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 肖邦</button>
+  </div>
+</header>
+<div class="hpo-workspace">
+  <section class="hpo-panel hpo-stage" aria-labelledby="hpo-stage-title">
+    <div class="hpo-heading">
+      <div><p class="hpo-kicker">01 / 档案观测桌</p><h2 id="hpo-stage-title">同一时间尺上的两份谱表</h2></div>
+      <a class="hpo-return" href="#hpo-controls">去写入坐标 ↓</a>
+    </div>
+    <p id="hpo-stage-key">上下轨跟随两手的书写谱表，不按音高重新分手。「双手静默」只指这份无踏板音符资料没有持续事件。候选坐标在核对前不显示判断。</p>
+    <div class="hpo-actions hpo-view" role="group" aria-label="谱面取景">
+      <button type="button" id="hpo-view-full" aria-pressed="true">看全片段</button>
+      <button type="button" id="hpo-view-window" aria-pressed="false" disabled>放大当前候选</button>
+    </div>
+    <canvas id="hpo-canvas" tabindex="0" aria-label="历史谱例的两手音符轨、双手静默轨、候选坐标牌" aria-describedby="hpo-stage-key hpo-stage-keys"></canvas>
+    <p id="hpo-stage-keys" class="hpo-note">聚焦观测桌后，左右键预选候选坐标。也可分页或直接使用原生坐标选择框。</p>
+    <p id="hpo-fallback" class="hpo-note" hidden>不使用画布也可以查看两手音符与静默，使用同样的候选、观察范围、回放和写入控件。</p>
+    <div class="hpo-actions hpo-pages" role="group" aria-label="候选坐标分页">
+      <button type="button" id="hpo-page-prev" disabled>上一页候选</button>
+      <p id="hpo-page-status">候选坐标待选。</p>
+      <button type="button" id="hpo-page-next" disabled>下一页候选</button>
+    </div>
+  </section>
+  <section class="hpo-panel" id="hpo-controls" tabindex="-1" aria-labelledby="hpo-edit-title">
+    <p class="hpo-kicker">02 / 定位再写下落点</p>
+    <h2 id="hpo-edit-title">这个音是才起，还是继续响？</h2>
+    <div id="hpo-summary" aria-label="当前谱例、版本、坐标和本段任务"></div>
+    <div class="hpo-fields">
+      <label>候选谱面坐标<select id="hpo-candidate"></select></label>
+      <label>要写入的落点<select id="hpo-pin-slot"></select></label>
+    </div>
+    <div class="hpo-actions">
+      <button type="button" id="hpo-commit-pin" class="hpo-primary" disabled>写入坐标标记</button>
+      <button type="button" id="hpo-clear-pin" disabled>清除这一标记</button>
+    </div>
+    <p id="hpo-status" role="status">先定位一处候选，再决定是否标记。</p>
+    <div id="hpo-pins" aria-label="已写入的曲句坐标"></div>
+    <div id="hpo-score-ledger" aria-label="真实坐标上的新起音、延续和静默"></div>
+  </section>
+</div>
+<div class="hpo-workspace hpo-review">
+  <section class="hpo-panel" aria-labelledby="hpo-listen-title">
+    <p class="hpo-kicker">03 / 回放实际选中的谱面</p>
+    <h2 id="hpo-listen-title">先听上下文，再听同一位置</h2>
+    <p>回放按四分音符坐标合成，不是历史录音，也不是演奏者的实际速度。放大画面不会改变回放或标记。</p>
+    <label class="hpo-scope">听取的谱表<select id="hpo-scope"></select></label>
+    <div class="hpo-actions hpo-transport">
+      <button type="button" id="hpo-play-full">回放全片段</button>
+      <button type="button" id="hpo-play-window" disabled>回放当前坐标附近</button>
+      <button type="button" id="hpo-stop" disabled>停止回放</button>
+    </div>
+    <label class="hpo-visual-only"><input type="checkbox" id="hpo-visual-only"> 只读谱与时间坐标，不记作听过</label>
+    <p id="hpo-playhead">谱面时间尺待命。</p>
+    <p id="hpo-play-proof">当前坐标尚未完成观察。</p>
+  </section>
+  <section class="hpo-panel" aria-labelledby="hpo-evidence-title">
+    <p class="hpo-kicker">04 / 证据与分析并列</p>
+    <h2 id="hpo-evidence-title">哪条谱面事实支持你的判断？</h2>
+    <p>选择一种作证方法，写下对应的真实音符或位置。这里只核对这个局部片段，不判断一位演奏者或整首作品的处理。</p>
+    <div id="hpo-evidence" aria-label="证据类型、分析和具体取证"></div>
+    <div class="hpo-actions">
+      <button type="button" id="hpo-check" class="hpo-primary" disabled>核对坐标与证据</button>
+      <button type="button" id="hpo-reset">清空本案标记与证据</button>
+    </div>
+    <div id="hpo-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<section id="hpo-source" class="hpo-panel hpo-source" aria-label="原始谱例出处与署名"></section>
+<footer>这里只用版本明确的谱面事件合成。外部谱例链接是可选参考，不会自动打开，也不计入本页证据。 <a href="./learning-atlas.html#historical-phrase-observatory">回学院图谱</a></footer>
+</main>
+</body>
+</html>
