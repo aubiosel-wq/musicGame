@@ -8,12 +8,14 @@
   <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/src/orchestra-stage.css">
+  <link rel="stylesheet" href="/src/percussion-change-walk.css">
   <script type="module" src="/src/orchestra-stage-game.js"></script>
 </head>
 <body class="orch-page">
 <a class="orch-skip" href="#orch-console">跳到配器控件</a>
 <header class="orch-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / ORCHESTRATION</span></header>
 <main class="orch-main">
+<div id="orch-base">
   <section class="orch-intro" aria-labelledby="orch-title">
     <p class="orch-kicker">排练室 09 · ORCHESTRATION &amp; BALANCE</p>
     <h1 id="orch-title">乐团音像厅</h1>
@@ -70,6 +72,60 @@
       <noscript>本练习需要启用 JavaScript。</noscript>
     </section>
   </div>
+<p class="pcw-entry"><button type="button" class="orch-button" id="pcw-open" aria-controls="pcw-root" aria-expanded="false">去打击席换器台</button></p>
+</div>
+<section id="pcw-root" hidden aria-labelledby="pcw-title">
+ <header class="pcw-hero">
+  <p class="orch-kicker">乐团音像厅 / 打击席换器</p>
+  <h2 id="pcw-title">打击席换器台</h2>
+  <p>手停下来，钹的声音还可能继续。先决定把小军鼓架在哪个台位，再安排什么时点动身；走到并准备好后，核对合奏里哪条实际响起的提示能帮助下一次入拍。</p>
+  <div class="pcw-row" role="group" aria-label="选择原创打击练习">
+   <button type="button" class="orch-button" data-pcw-study="guide" aria-pressed="true">引导 · 滚奏</button>
+   <button type="button" class="orch-button" data-pcw-study="transfer" aria-pressed="false">新谱 · 余振</button>
+   <button type="button" class="orch-button" id="pcw-back">回乐团音像厅</button>
+  </div>
+ </header>
+ <section class="pcw-card" id="pcw-transport" tabindex="-1" aria-labelledby="pcw-transport-title">
+  <h3 id="pcw-transport-title">听乐段，再呈现实际换位</h3>
+  <div class="pcw-row">
+   <button type="button" class="orch-button" id="pcw-play-score">呈现固定乐段</button>
+   <button type="button" class="orch-button" id="pcw-play-sources">只呈现声部提示</button>
+   <button type="button" class="orch-button orch-primary" id="pcw-play-draft">呈现当前换位</button>
+   <button type="button" class="orch-button" id="pcw-stop" disabled>停止</button>
+  </div>
+  <label class="pcw-checkline"><input type="checkbox" id="pcw-visual-only"> 只看走位与谱面，不记作听过</label>
+  <p id="pcw-playhead">时间轴未启动。</p>
+  <p id="pcw-path-note">没有正在进行的换位。</p>
+ </section>
+ <div class="pcw-work">
+  <section class="pcw-card" id="pcw-editor" tabindex="-1" aria-labelledby="pcw-editor-title">
+   <h3 id="pcw-editor-title">先摆台，再写离开与提示</h3>
+   <p id="pcw-brief" class="pcw-record"></p>
+   <a class="pcw-jump" href="#pcw-stage">先看器架和两条路线</a>
+   <div class="pcw-field"><label>小军鼓台位<select id="pcw-pad"></select></label><button type="button" class="orch-button" id="pcw-write-pad">写入台位</button></div>
+   <div class="pcw-field"><label>从钹位动身的格点<select id="pcw-departure"></select></label><button type="button" class="orch-button" id="pcw-write-departure">写入动身时点</button></div>
+   <div class="pcw-field"><label>我要依靠的提示标记<select id="pcw-cue"></select></label><button type="button" class="orch-button" id="pcw-write-cue">写入提示来源</button></div>
+   <details><summary>本段提示标记的文字表</summary><ul id="pcw-source-text"></ul></details>
+   <p id="pcw-status" role="status">请先预选，再明确写入。</p>
+   <p id="pcw-draft" class="pcw-record" aria-label="已经写入的换位安排"></p>
+  </section>
+  <section class="pcw-card" id="pcw-stage" tabindex="-1" aria-labelledby="pcw-stage-title">
+   <h3 id="pcw-stage-title">从钹位绕过器架</h3>
+   <p id="pcw-stage-guide">从中央钹位起步。东侧可以直走，西侧要绕器架。到台位和完成布置不是同一个时点；只有已写台位才会出现小军鼓。</p>
+   <canvas id="pcw-canvas" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" aria-label="钹位、器架与可预选的东侧和西侧军鼓台" aria-describedby="pcw-stage-guide pcw-stage-keys"></canvas>
+   <p id="pcw-stage-keys">点牌或用左右方向键只预选台位。仍须回到上方写入；走位须另行呈现。</p>
+   <p id="pcw-fallback" hidden>不使用画布。上方台位、格点和提示选择仍可操作；换位阶段和声部也会在试听区用文字说明。</p>
+   <a class="pcw-jump" href="#pcw-editor">回到换位写入</a>
+  </section>
+ </div>
+ <section class="pcw-card" aria-labelledby="pcw-review-title">
+  <h3 id="pcw-review-title">核对到位、来源和入拍</h3>
+  <p id="pcw-proof">尚无完整的实际声音呈现。</p>
+  <div class="pcw-row"><button type="button" class="orch-button orch-primary" id="pcw-check" disabled>核对当前安排</button><button type="button" class="orch-button" id="pcw-reset">重置本案</button></div>
+  <section id="pcw-result" class="pcw-record" tabindex="-1" hidden></section>
+  <p class="pcw-disclaimer">原始乐段为本台原创合成。走位速度和准备时长仅属于此模型，不评价真实场地或演奏者。</p>
+ </section>
+</section>
 </main>
 </body>
 </html>

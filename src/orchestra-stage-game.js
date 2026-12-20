@@ -176,3 +176,36 @@ for(const button of tabs)button.addEventListener('click',()=>select(button.datas
 for(const button of transport)button.addEventListener('click',()=>audition(button.dataset.play));
 window.addEventListener('pagehide',stop);
 buttons();select('guided');
+
+const changeEntry=document.querySelector('#pcw-open'), changeRoot=document.querySelector('#pcw-root');
+const oldStage=document.querySelector('#orch-base'), oldSkip=document.querySelector('.orch-skip');
+let changeBench=null,loadingChange=false,changeRevision=0;
+function closeChangeBench(wantsFocus=false){
+ changeRevision++;
+ if(!changeBench||changeRoot.hidden)return;
+ changeBench.hide();oldStage.hidden=false;
+ changeEntry.setAttribute('aria-expanded','false');
+ oldSkip.href='#orch-console';oldSkip.textContent='跳到配器控件';
+ if(wantsFocus)changeEntry.focus();
+ draw();
+}
+changeEntry.addEventListener('click',async()=>{
+ if(loadingChange||!changeRoot.hidden)return;
+ const ticket=++changeRevision;loadingChange=true;stop();
+ try{
+  if(!changeBench){
+   const {mountPercussionChangeWalk}=await import('./percussion-change-walk-game.js');
+   changeBench=mountPercussionChangeWalk(changeRoot,{back:()=>closeChangeBench(true)});
+  }
+  if(document.hidden||ticket!==changeRevision)return;
+  oldStage.hidden=true;changeEntry.setAttribute('aria-expanded','true');
+  oldSkip.href='#pcw-transport';oldSkip.textContent='跳到换位试听';
+  changeBench.show({visualOnly:el.mute.checked});
+ }catch{
+  closeChangeBench();oldStage.hidden=false;changeEntry.focus();
+  announce('暂时无法打开打击席；现有配器练习仍可继续。');
+ }finally{loadingChange=false;}
+});
+function coldChangeBench(){closeChangeBench();changeBench?.resetVisit();}
+addEventListener('pagehide',coldChangeBench);
+addEventListener('pageshow',event=>{if(event.persisted)coldChangeBench();});

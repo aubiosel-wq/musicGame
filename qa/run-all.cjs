@@ -24,6 +24,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];
     if (id === 'opera-pit-handoff') return ['opera-pit-first-play.cjs', 'opera-pit-handoff.cjs', 'opera-pit-handoff-pcm.cjs'];
     if (id === 'french-word-boundary-route') return ['french-word-boundary-route.cjs','french-weak-e.cjs','french-weak-e-pcm.cjs'];
+    if (id === 'orchestra-stage') return ['orchestra-stage.cjs','percussion-change-walk.cjs','percussion-change-walk-pcm.cjs'];
     if (id === 'compound-tide') return ['compound-tide.cjs','compound-tide-metric-contrast.cjs','compound-tide-metric-contrast-pcm.cjs'];
     if (id === 'orchestral-part-prep') return ['orchestral-part-prep.cjs','clarinet-section-articulation.cjs','clarinet-section-articulation-pcm.cjs','clarinet-section-clock.cjs'];
     if (id === 'clarinet-register-bridge') return ['clarinet-register-bridge.cjs', 'clarinet-register-bridge-pcm.cjs'];
