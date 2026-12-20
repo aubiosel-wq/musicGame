@@ -121,7 +121,7 @@ stage=mountForegroundDesk($('canvas'),{onPick:event=>{
 function presentation(){
  const native=forced.matches||stage?.available===false;
  $('canvas').hidden=native;$('fallback').hidden=!native;
- if(native)stage?.suspend?.();else if(!away)stage?.resume?.();
+ if(native||document.querySelector('#frd-base')?.hidden)stage?.suspend?.();else if(!away)stage?.resume?.();
 }
 function park(){
  if(raf)cancelAnimationFrame(raf);raf=0;
@@ -137,3 +137,39 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&working){e.preventDefault();
 forced.addEventListener?.('change',presentation);
 try{if(JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true)$('muted').checked=true;}catch{/* preference unavailable */}
 presentation();rebuild();
+
+const nestedEntry=document.querySelector('#nvl-open'), nestedRoot=document.querySelector('#nvl-root');
+const oldReduction=document.querySelector('#frd-base'), oldReductionSkip=document.querySelector('.frd-skip');
+let nestedBench=null, nestedOpening=false, nestedVisit=0;
+function closeNestedBench(restoreFocus=false){
+ nestedVisit++;
+ if(!nestedBench||nestedRoot.hidden)return;
+ nestedBench.hide();oldReduction.hidden=false;
+ nestedEntry.setAttribute('aria-expanded','false');
+ oldReductionSkip.href='#frd-stage';oldReductionSkip.textContent='跳到原谱轨台';
+ presentation();reflect();
+ if(restoreFocus)nestedEntry.focus();
+}
+nestedEntry.addEventListener('click',async()=>{
+ if(nestedOpening||!nestedRoot.hidden)return;
+ nestedOpening=true;const ticket=++nestedVisit;
+ stop('已经停下旧练习的试听。');
+ try{
+  if(!nestedBench){
+   const {mountNestedVoiceLinks}=await import('./nested-voice-links-game.js');
+   nestedBench=mountNestedVoiceLinks(nestedRoot,{back:()=>closeNestedBench(true)});
+  }
+  if(ticket!==nestedVisit||document.hidden)return;
+  oldReduction.hidden=true;stage?.suspend?.();
+  nestedEntry.setAttribute('aria-expanded','true');
+  oldReductionSkip.href='#nvl-transport';oldReductionSkip.textContent='跳到声部层级试听与编辑';
+  nestedBench.show({visualOnly:$('muted').checked});
+ }catch{
+  if(ticket!==nestedVisit||document.hidden)return;
+  closeNestedBench(false);oldReduction.hidden=false;nestedEntry.focus();
+  set('audio','暂时不能打开声部层级台；原还原练习仍可继续。');
+ }finally{nestedOpening=false;}
+});
+function coldNestedBench(){closeNestedBench();nestedBench?.resetVisit();}
+addEventListener('pagehide',coldNestedBench);
+addEventListener('pageshow',e=>{if(e.persisted)coldNestedBench();});

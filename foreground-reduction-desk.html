@@ -4,11 +4,13 @@
 <title>前景还原台 · Overtone 音乐学院</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/foreground-reduction-desk.css">
+<link rel="stylesheet" href="./src/nested-voice-links.css">
 <script type="module" src="./src/foreground-reduction-desk-game.js"></script>
 </head><body>
 <a class="frd-skip" href="#frd-stage">跳到原谱轨台</a>
 <header class="frd-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#foreground-reduction-desk">返回学院图谱</a></header>
 <main>
+<div id="frd-base">
 <header class="frd-hero">
 <p class="frd-kicker">ANALYSIS WORKSHOP / KEEP THE SOURCE</p><h1>前景还原台</h1>
 <p>在原谱发生的时点保留真正支撑外声的音。你可以留下少量事件，但不能把它移早、延长或换声部。</p>
@@ -57,5 +59,65 @@
 <p id="frd-result" class="frd-status" role="status"></p><ul id="frd-errors"></ul>
 </section>
 </div>
-<footer>原创合成作品。本室检查一段谱里的指定前景选择，不评定实际听辨、演奏能力或正式申克分析水平。</footer>
+<footer>原创合成作品。本室检查一段谱里的指定前景选择，不评定实际听辨、演奏能力或正式申克分析水平。<button type="button" id="nvl-open" aria-controls="nvl-root" aria-expanded="false">去声部层级连线台</button></footer>
+</div>
+<section id="nvl-root" class="nvl-bench" aria-labelledby="nvl-title" hidden>
+  <header class="nvl-head">
+    <p class="frd-kicker">ANALYSIS ANNEX / NESTED VOICE LINKS</p>
+    <h1 id="nvl-title">声部层级连线台</h1>
+    <p>原谱不动。先在三处锚区写下上声的引用，再给上声、低音各写一个短组，并指出它属于外层的哪段跨度。连线是分析，不是延音线。</p>
+    <button type="button" id="nvl-back">返回前景还原台</button>
+  </header>
+  <div class="nvl-controls" role="group" aria-label="选择另一份独立原谱">
+    <button type="button" data-nvl-study="guide" aria-pressed="true">引导 · 四拍</button>
+    <button type="button" data-nvl-study="transfer" aria-pressed="false">换例 · 三拍</button>
+  </div>
+  <p id="nvl-brief"></p>
+  <p class="nvl-note">三处引用都找上声真正开始的音：起音那格要有与开头同音高的低音正在响，不必是开头那一次发声。上声短组用同方向、逐级经过的三个实际起音，两端就是所选外层跨度的引用。低音短组从相邻的调内音返回原音，以紧邻的实际低音起音核对往返；三次起音都要落在你选的外层跨度内。这是本题的分析规则，不是对完整和声的定论。</p>
+  <section class="nvl-panel" aria-labelledby="nvl-listen-title">
+    <h2 id="nvl-listen-title">01 · 读谱与试听</h2>
+    <div id="nvl-transport" tabindex="-1" class="nvl-controls" role="group" aria-label="原谱试听控件">
+      <label>试听声部<select id="nvl-scope"><option value="all">两条原声部</option><option value="upper">完整原上声</option><option value="bass">完整原低音</option></select></label>
+      <button type="button" id="nvl-play">播放原谱</button><button type="button" id="nvl-stop" disabled>停止</button>
+      <label class="nvl-checkline"><input id="nvl-visual-only" type="checkbox">只看时钟，不发声</label>
+    </div>
+    <p id="nvl-clock">时间轴尚未开始。</p><p id="nvl-proof"></p>
+    <details class="nvl-source"><summary>展开原谱事件和三处锚区</summary><ol id="nvl-source"></ol></details>
+  </section>
+  <div class="nvl-grid">
+    <section class="nvl-panel" aria-labelledby="nvl-edit-title">
+      <h2 id="nvl-edit-title">02 · 写引用和归属</h2>
+      <p class="nvl-note">依顺序写下实际音。上声短组听经过关系，低音短组核对邻音往返；两组都从自己的声部取音。选项、座位和近看都不直接写入。</p>
+      <div class="nvl-fields">
+        <label>在分析架上选择<select id="nvl-lane"></select></label>
+        <label>短组或外层的引用位置<select id="nvl-index"></select></label>
+        <label class="nvl-wide">原谱事件<select id="nvl-event" aria-describedby="nvl-edit-note"></select></label>
+        <button type="button" id="nvl-write-pin" class="frd-primary nvl-wide" disabled>写入 / 清除所选引用</button>
+        <label>外层方向<select id="nvl-direction"></select></label><button type="button" id="nvl-write-direction" disabled>写入外层方向</button>
+        <label>短组属于哪段<select id="nvl-branch" disabled></select></label><button type="button" id="nvl-write-branch" disabled>写入短组归属</button>
+      </div>
+      <p class="nvl-note" id="nvl-edit-note">选择「未写」并写入可清除该格。第一分支接首个与中间引用；第二分支接中间与末个引用。选归属不改起音或原谱。</p>
+      <p id="nvl-status" role="status"></p>
+    </section>
+    <section class="nvl-panel" aria-labelledby="nvl-stage-title">
+      <h2 id="nvl-stage-title">03 · 三层分析架</h2>
+      <div class="nvl-controls nvl-views" role="group" aria-label="只改变观看范围">
+        <button type="button" data-nvl-view="overview" aria-pressed="true">全段概览</button>
+        <button type="button" data-nvl-view="first" aria-pressed="false">近看第一段</button>
+        <button type="button" data-nvl-view="second" aria-pressed="false">近看第二段</button>
+      </div>
+      <p id="nvl-view-note" class="nvl-note"></p>
+      <canvas id="nvl-canvas" tabindex="0" aria-label="原谱底轨和三层分析架。画布座可预选编辑位置；所有位置也可用原生表单选择。" aria-describedby="nvl-stage-keys"></canvas>
+      <p id="nvl-stage-keys" class="nvl-note">下方九席只预选引用位置。聚焦画面可按 Home 回全段，左右键近看。近看改变画面范围，完整原声和写入都不变。</p>
+      <p id="nvl-fallback" class="nvl-note" hidden>画布不可用；原谱事件、三处锚区与已写分析都可文字读取，所有引用、试听与检查仍可用。</p>
+    </section>
+  </div>
+  <section class="nvl-panel" aria-labelledby="nvl-review-title">
+    <h2 id="nvl-review-title">04 · 核对本段分析</h2>
+    <div id="nvl-draft" aria-label="实际已写分析"></div>
+    <div class="nvl-controls"><button type="button" id="nvl-check" class="frd-primary" disabled>核对来源与层级</button><button type="button" id="nvl-reset">清空本案分析</button></div>
+    <div id="nvl-result" tabindex="-1" hidden></div>
+    <p class="nvl-note">这是原创短段上的局部分析题，不判断个人听辨、演奏能力或正式申克分析水平，也不排除别处合理的读法。</p>
+  </section>
+</section>
 </main></body></html>
