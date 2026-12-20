@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#192b37">
+ <title>持续低音桥 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css">
+ <link rel="stylesheet" href="/src/bass-pedal-point.css">
+ <script type="module" src="/src/bass-pedal-point-game.js"></script>
+</head>
+<body class="bp-page">
+ <a class="bp-skip" href="#bp-work">跳到持续低音工作台</a>
+ <main class="bp-main">
+  <header class="bp-hero">
+   <div><p class="bp-kicker">ANCHORED VOICE / 三个和声跨度</p><h1>持续低音桥</h1>
+   <p>上方换和弦，低音却可以留在原位。沿桥分清同一音高、同一条持续声部，以及它是否属于此处的和弦。</p></div>
+   <a href="/learning-atlas.html#bass-pedal-point">返回学习图谱</a>
+  </header>
+  <nav class="bp-row" aria-label="选择排练案例或跳到场景">
+   <button type="button" data-bp-case="guide" aria-pressed="true">01 · 原调导练</button>
+   <button type="button" data-bp-case="transfer" aria-pressed="false">02 · 新音域迁移</button>
+   <a href="#bp-stage-title" id="bp-scene-link">查看和声桥 ↓</a>
+  </nav>
+  <section class="bp-intro" aria-labelledby="bp-brief-heading">
+   <h2 id="bp-brief-heading">给低音声部保留一条轨</h2>
+   <p id="bp-brief"></p>
+   <button type="button" class="bp-primary" id="bp-open">展开原始和声与固定低音</button>
+   <p id="bp-score-bass" hidden></p>
+   <ol class="bp-score" id="bp-score" aria-label="三段原始上方和声"></ol>
+  </section>
+  <div class="bp-layout">
+   <figure class="bp-stage" id="bp-stage-shell" data-ready="false" data-renderer="pending" aria-labelledby="bp-stage-title">
+    <div class="bp-stage-head">
+     <div><p class="bp-kicker">SPANS / 上方和声 · 下方低音</p><h2 id="bp-stage-title" tabindex="-1">和声桥与低音轨</h2></div>
+     <label>观察角度<select id="bp-view"><option value="perspective">斜看</option><option value="top">俯看</option></select></label>
+    </div>
+    <canvas id="bp-canvas" hidden aria-hidden="true"></canvas>
+    <figcaption>
+     <p id="bp-stage-note">正在准备桥面，也可直接使用工作台。</p>
+     <p id="bp-fallback" hidden>无需画布。下方候选和逐段关系选项与桥面编辑相同；原始事件列表仍可用。</p>
+     <a href="#bp-work">跳到编辑和核对</a>
+    </figcaption>
+   </figure>
+   <section class="bp-work" id="bp-work" tabindex="-1" aria-labelledby="bp-work-title">
+    <h2 id="bp-work-title">低音工作台</h2>
+    <section class="bp-panel" aria-labelledby="bp-compare-title">
+     <h3 id="bp-compare-title">01 · 逐份呈现，区分音高与起音</h3>
+     <p>先单独呈现上方和声，再对比甲、乙加入固定低音后的效果。对照记录须使用同一种呈现方式。</p>
+     <label class="bp-toggle"><input type="checkbox" id="bp-mode" disabled>只看原始事件，不记作听过</label>
+     <div class="bp-row">
+      <button type="button" data-bp-play="upper" disabled>呈现上方和声</button>
+      <button type="button" data-bp-play="a" disabled>呈现甲</button>
+      <button type="button" data-bp-play="b" disabled>呈现乙</button>
+      <button type="button" id="bp-stop" disabled>停止呈现</button>
+     </div>
+     <p id="bp-media" class="bp-status" role="status" aria-atomic="true"></p>
+     <ul id="bp-proof" aria-label="本轮对照记录" class="bp-proof"></ul>
+     <details id="bp-ledger" hidden><summary>查看最近片段的事件、起收时间</summary>
+      <ol id="bp-timeline" aria-label="最近一次呈现的事件"></ol>
+     </details>
+    </section>
+    <section class="bp-panel" aria-labelledby="bp-editor-title">
+     <h3 id="bp-editor-title">02 · 选低音轨，逐段标出和声关系</h3>
+     <p>桥上候选牌只预选低音轨，点每段和声牌可在「未选 / 属于 / 不属于」间轮换。也可直接用下面的原生选项。预选不改排练稿。</p>
+     <div class="bp-fields">
+      <label>连续低音所在候选<select id="bp-version" disabled><option value="">未选</option></select></label>
+      <label>第一段的低音关系<select id="bp-members-0" disabled><option value="">未选</option></select></label>
+      <label>中间段的低音关系<select id="bp-members-1" disabled><option value="">未选</option></select></label>
+      <label>最后一段的低音关系<select id="bp-members-2" disabled><option value="">未选</option></select></label>
+      <label>跨过中间和声的依据<select id="bp-boundary" disabled><option value="">未选</option></select></label>
+     </div>
+     <p id="bp-pending" class="bp-note"></p>
+     <div class="bp-row">
+      <button type="button" id="bp-write" class="bp-primary" disabled>写入低音稿</button>
+      <button type="button" data-bp-play="draft" disabled>回放已写低音稿</button>
+      <button type="button" id="bp-check" disabled>核对低音稿</button>
+      <button type="button" id="bp-reset">重置本案</button>
+     </div>
+     <p id="bp-draft" class="bp-note"></p>
+     <p id="bp-status" class="bp-status" role="status" aria-atomic="true"></p>
+     <section id="bp-result" aria-label="核对结果" hidden></section>
+    </section>
+   </section>
+  </div>
+  <footer class="bp-sources" aria-labelledby="bp-source-title">
+   <h2 id="bp-source-title">音乐理论语境</h2>
+   <p><a href="https://musictheory.pugetsound.edu/mt21c/PedalPoint.html">Music Theory for the 21st-Century Classroom · Pedal Point</a> 用跨过变化和声的持续音解释和弦内外关系。</p>
+   <p>这里说的是音乐理论中的持续音，不是钢琴延音踏板。和声、声部和中性合成声音都是原创局部示意。本任务明确要求同一次发声跨过边界；不能据此排除其他风格、乐器或曲目中的同音重奏。</p>
+  </footer>
+ </main>
+ <noscript><p>工作台需要 JavaScript；仍可返回学习图谱。</p></noscript>
+</body>
+</html>

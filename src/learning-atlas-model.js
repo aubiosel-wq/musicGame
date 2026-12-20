@@ -11,6 +11,7 @@ export const DISTRICTS = Object.freeze([
 
 const DESCRIPTIONS = Object.freeze({
   'javanese-gong-cycle': { area:'culture', focus:'从分句声分辨周期终锣，沿回环确定下一轮的接入点。', before:['adi-tala-entry-court','balinese-three-tone-interlock'] },
+  'bass-pedal-point': { area:'score', focus:'在不变的上声部和弦下，区分跨越外音和弦的长持低音与同音重起。', before:['functional-keyboard','cadence-workshop'] },
   'organ-stop-coupler': { area:'stage', focus:'用临时隔离音栓区分同音高的本地与跨分部发声路径。', before:['acoustics-lab','pedal-practice-corridor'] },
   'picture-recut-alignment': { area:'stage', focus:'沿源帧迁移提示音，并核对底声在接缝是否重起。', before:['sync-conform-lab','s06-production-handoff'] },
   'archive-revision-dispatch': { area:'stage', focus:'沿三处工作位补齐证件，保留原封套，写清缺录和反证的不同。', before:['english-source-counterclaim','historical-argument'] },

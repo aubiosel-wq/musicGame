@@ -196,3 +196,13 @@ test('hemiola is searchable as a distinct cross-bar grouping practice without a 
   assert.deepEqual(room.before,['compound-tide','rhythm-crossroads']);
   assert.notEqual(room.file,catalog.find(x=>x.id==='compound-tide').file);
 });
+
+test('pedal point links to harmonic listening, not the piano pedal control room',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=searchAtlas(catalog,'持续低音桥')[0];
+  assert.equal(room?.id,'bass-pedal-point');
+  assert.equal(room.file,'bass-pedal-point.html');
+  assert.equal(room.area,'score');
+  assert.deepEqual(room.before,['functional-keyboard','cadence-workshop']);
+  assert.notEqual(room.file,catalog.find(x=>x.id==='damper-pedal-rail').file);
+});
