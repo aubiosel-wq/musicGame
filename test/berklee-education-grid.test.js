@@ -80,3 +80,12 @@ test('school instrumental repertoire is one partial score coverage probe only',(
  assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
  assert.equal(d.degreeCoverage,null);
 });
+
+test('secondary classroom methods retains distinct partial rehearsal and manually written fresh-check probes',()=>{
+ const rows=d.educationCoreRows;
+ assert.deepEqual(rows.find(r=>r.row==='ME-311').routes,['evidence-rehearsal-desk','classroom-evidence-lab']);
+ assert.equal(rows.find(r=>r.row==='ME-311').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-381').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
+ assert.equal(d.degreeCoverage,null);
+});

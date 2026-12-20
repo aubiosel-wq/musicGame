@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#253c53">
+ <title>课堂证据与复测室 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/classroom-evidence-lab.css">
+ <script type="module" src="/src/classroom-evidence-lab-game.js"></script>
+</head>
+<body class="cel-page">
+ <a class="cel-skip" href="#cel-arrival">跳到课堂操作</a>
+ <main class="cel">
+  <header class="cel-hero"><div><p class="cel-kicker">S07 / 音乐教育 · 虚构课堂回应</p><h1>课堂证据与复测室</h1><p>总览结果一样，错的地方未必一样。指出一格具体证据，挑一个短练习，再用新谱独立复核同一个目标。</p></div><a href="/learning-atlas.html#classroom-evidence-lab">返回学习图谱</a></header>
+  <div class="cel-jump-row"><a id="cel-stage-entry" class="cel-stage-entry" href="#cel-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="cel-buttons" role="group" aria-label="虚构课堂案例"><button type="button" data-cel-study="guide" aria-pressed="true">01 引导</button><button type="button" data-cel-study="transfer" aria-pressed="false">02 换任务</button></div></div>
+  <section class="cel-case" aria-labelledby="cel-case-title"><h2 id="cel-case-title">这轮的观察目标</h2><p id="cel-brief">分清起音、延续与留空。一个总览数字不能告诉你该补哪一格。</p></section>
+  <div class="cel-layout">
+   <section class="cel-console" aria-labelledby="cel-arrival">
+    <p class="cel-kicker">CLASSROOM / 当前工作台</p><h2 id="cel-arrival" tabindex="-1">观察台</h2>
+    <div class="cel-dock"><label>所选工作台<select id="cel-station"><option value="">未选</option></select></label><button id="cel-go" type="button">走到所选位置</button><button id="cel-stop" type="button" disabled>停止示例</button></div>
+    <p id="cel-audio-status" class="cel-muted" role="status" aria-atomic="true">尚未播放示例。</p>
+    <section id="cel-observe-panel" class="cel-panel" aria-labelledby="cel-observe-title">
+     <h3 id="cel-observe-title">01 · 比较原谱与虚构作答</h3><section id="cel-diagnostic" class="cel-output" aria-label="原谱和虚构作答的逐格记录"></section>
+     <div class="cel-dock"><button id="cel-play-printed" type="button">试听原谱示例</button><button id="cel-play-observed" type="button">试听作答示例</button></div>
+     <div class="cel-dock"><label>用哪一格作证<select id="cel-evidence"><option value="">未选</option></select></label><button id="cel-write-evidence" type="button" class="cel-primary">写入证据格</button></div>
+    </section>
+    <section id="cel-coach-panel" class="cel-panel" aria-labelledby="cel-coach-title" hidden>
+     <h3 id="cel-coach-title">02 · 选一个针对性的短练习</h3><p>考虑这个具体问题该怎么练。选项只预览教材，亲手写入才会留在草稿。</p>
+     <div class="cel-dock"><label>下一个短练习<select id="cel-exercise"><option value="">未选</option></select></label><button id="cel-write-exercise" type="button" class="cel-primary">写入短练习</button><button id="cel-play-exercise" type="button">试听短练习</button></div>
+     <section id="cel-exercise-preview" class="cel-output" aria-label="所选短练习的原谱"></section>
+    </section>
+    <section id="cel-check-panel" class="cel-panel" aria-labelledby="cel-check-title" hidden>
+     <h3 id="cel-check-title">03 · 用没做过的谱独立复测</h3><p>同样区分起音、延续和留空，但这里换了一张谱。空白是未写，不等于选择了留空。</p>
+     <section id="cel-fresh" class="cel-output" aria-label="新谱的逐音起点和时长"></section>
+     <div class="cel-dock"><label>要填写的格<select id="cel-beat"><option value="">未选</option></select></label><label>这一格的回应<select id="cel-response"><option value="">未选</option><option value="attack">新起音</option><option value="sustain">延续</option><option value="silence">留空</option></select></label><button id="cel-write-response" type="button" class="cel-primary">写入这一格</button></div>
+     <div class="cel-dock"><button id="cel-reveal" type="button" aria-controls="cel-worked" aria-expanded="false">查看新谱示范（辅助）</button><button id="cel-check" type="button">核对这轮记录</button></div>
+     <p class="cel-muted">示范不会代填；查看后仍可练习，但本轮不再算独立复测。</p>
+     <section id="cel-worked" class="cel-output" aria-label="主动打开的新谱示范" tabindex="-1" hidden></section>
+    </section>
+    <p id="cel-status" role="status" aria-atomic="true"></p>
+    <section class="cel-panel" aria-labelledby="cel-draft-title"><h3 id="cel-draft-title">已写观察和复测草稿</h3><div id="cel-draft"></div><button id="cel-reset" type="button">重置本轮</button><section id="cel-result" class="cel-output" aria-label="课堂复测核对" tabindex="-1" hidden></section></section>
+   </section>
+   <figure class="cel-stage" aria-labelledby="cel-stage-title"><div class="cel-stage-head"><div><p class="cel-kicker">CLASSROOM / 三站证据路线</p><h2 id="cel-stage-title" tabindex="-1">观察、练习、独立复测</h2></div><div class="cel-stage-actions"><div class="cel-buttons" role="group" aria-label="观察视角"><button type="button" data-cel-view="walk" aria-pressed="true">走道</button><button type="button" data-cel-view="desk" aria-pressed="false">俯看</button></div><a id="cel-stage-return" class="cel-stage-return" href="#cel-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <canvas id="cel-canvas" tabindex="0" aria-label="观察台、练习台、复测台与逐格谱线" aria-describedby="cel-stage-keys"></canvas>
+    <figcaption id="cel-stage-keys">点工作台或格牌预选，或聚焦后用左右键操作。点亮表示你选择的位置，不表示正确；出发、试听和写入须再按原生按钮。</figcaption>
+    <p id="cel-fallback" class="cel-muted" hidden>当前无法显示空间。原生菜单与逐格谱线文字仍可选择证据、练习并填写独立复测。</p>
+   </figure>
+  </div>
+  <footer class="cel-foot">原谱、声音和课堂回应均为原创示意，不含实际学生或录音。这里核对的是本练习的判断与新谱作答，并非学生能力或正式课程成绩。</footer>
+ </main>
+</body></html>

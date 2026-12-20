@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'classroom-evidence-lab': { area:'stage', focus:'点选虚构作答的具体差异，写下短练习，再独立填写同目标的新谱；示范只算辅助。', before:['evidence-rehearsal-desk','score-coverage-stage'] },
   'score-coverage-stage': { area:'stage', focus:'对照全员与缺席的实际声部，分辨纸面提示与已分配的代奏，并写出指定小节的谱卡证据。', before:['choral-repertoire-hall','evidence-rehearsal-desk'] },
   'choral-repertoire-hall': { area:'stage', focus:'分部读谱和试听，按虚构小组的声部写作区间选曲，引用独立入声仍重叠的小节。', before:['school-choir-release-room','evidence-rehearsal-desk'] },
   'occlusion-routing-corridor': { area:'studio', focus:'到站听测试音，区分等距路径、有限墙段、独立两段保留和同数字能量整体减弱。', before:['early-field','mid-side-capture-bay'] },
