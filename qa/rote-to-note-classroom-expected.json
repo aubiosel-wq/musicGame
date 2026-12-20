@@ -1,0 +1,27 @@
+{
+  "fixtureScope": "project-original independent clocks, no actual voice/music recordings",
+  "guide": {
+    "projectMeter": "2/4", "tickMs": 250, "countMs": 1000, "durationMs": 3120,
+    "count": [[0,44,84],[500,544,84]],
+    "pulse": [[1000,1044,79],[1500,1544,79],[2000,2044,79],[2500,2544,79]],
+    "phrase": [[1000,1500,60],[1750,2500,67],[2750,3000,64]],
+    "mutedPhraseRestWindows": [[1515,1735],[2515,2735]],
+    "genuineSameToneCarryWindow": [1970,2030],
+    "acceptedTiles": [[0,2,"attack",60],[2,1,"rest"],[3,1,"attack",67],[4,2,"carry"],[6,1,"rest"],[7,1,"attack",64]]
+  },
+  "transfer": {
+    "projectMeter": "6/8", "tickMs": 220, "countMs": 1320, "durationMs": 4080,
+    "count": [[0,44,84],[660,704,84]],
+    "pulse": [[1320,1364,79],[1980,2024,79],[2640,2684,79],[3300,3344,79]],
+    "wrongTwoSubdivisionPulse": [[1320,1364,79],[1760,1804,79],[2200,2244,79],[2640,2684,79],[3080,3124,79],[3520,3564,79]],
+    "phrase": [[1540,1760,62],[1760,2420,62],[2640,3300,69],[3520,3960,65]],
+    "mergedPhrase": [[1540,2420,62],[2640,3300,69],[3520,3960,65]],
+    "fakeReattackPhrase": [[1540,1760,62],[1760,1980,62],[1980,2420,62],[2640,3300,69],[3520,3960,65]],
+    "mutedPhraseRestWindows": [[1340,1525],[2435,2625],[3315,3505]],
+    "genuineSameToneReattackWindow": [1740,1780],
+    "genuineSameToneCarryWindow": [1960,2000],
+    "acceptedTiles": [[0,1,"rest"],[1,1,"attack",62],[2,1,"attack",62],[3,2,"carry"],[5,1,"rest"],[6,3,"attack",69],[9,1,"rest"],[10,2,"attack",65]]
+  },
+  "origins": "Add the actual independent browser AudioContext scheduler origin to all ms here; origin is not author input or measurement of acoustic latency.",
+  "pitchHz": {"60":261.6255653005986,"62":293.6647679174076,"64":329.6275569128699,"65":349.2282314330039,"67":391.99543598174927,"69":440,"79":783.9908719634986,"84":1046.5022612023945}
+}

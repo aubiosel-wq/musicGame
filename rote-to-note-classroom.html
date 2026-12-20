@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263540">
+<title>听奏读谱教室 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/rote-to-note-classroom.css">
+<script type="module" src="./src/rote-to-note-classroom-game.js"></script>
+</head>
+<body>
+<a class="rtc-skip" href="#rtc-edit">跳到写谱控件</a>
+<header class="rtc-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#rote-to-note-classroom">学院图谱</a></header>
+<main>
+<header class="rtc-intro">
+ <p class="rtc-kicker">听觉教室 / 同一段声音，三种谱卡</p>
+ <h1>听奏读谱教室</h1>
+ <p>先听一段不带画面提示的声音，再定拍距、写谱卡。把新起音、延续和休止分开，在读谱桌上回放自己的写法。</p>
+ <div class="rtc-actions" role="group" aria-label="选择课堂谱例">
+  <button type="button" data-study="guide" aria-pressed="true">引导 · 2/4</button>
+  <button type="button" data-study="transfer" aria-pressed="false">迁移 · 6/8</button>
+ </div>
+</header>
+<section class="rtc-panel rtc-listen" aria-labelledby="rtc-listen-title">
+ <div class="rtc-heading"><div><p class="rtc-kicker">01 / 听辨席</p><h2 id="rtc-listen-title">只听，不看答案</h2></div><span class="rtc-badge">原创合成</span></div>
+ <p class="rtc-note">听辨示例没有同步的亮格、音名或动作。进入案例不会播放。</p>
+ <div class="rtc-actions rtc-first"><button type="button" id="rtc-play-call" class="rtc-primary">听辨示例</button><button type="button" id="rtc-stop" disabled>停止</button><a href="#rtc-edit">去读谱桌 ↓</a></div>
+ <p id="rtc-status" role="status">请主动试听，或先查看空白读谱桌。</p>
+</section>
+<div class="rtc-workspace">
+ <section class="rtc-panel rtc-stage" aria-labelledby="rtc-stage-title">
+  <p class="rtc-kicker">02 / 从拍距到两小节谱卡</p><h2 id="rtc-stage-title">走到哪一格，由你写</h2>
+  <p id="rtc-stage-key" class="rtc-note">画面只显示公开的小节轮廓与自己写入的谱卡。点拍距或格位只会预选；未写的空位不是休止。</p>
+  <canvas id="rtc-canvas" tabindex="0" aria-label="两小节的谱卡读谱桌和三个可预选拍距" aria-describedby="rtc-stage-key rtc-stage-keys"></canvas>
+  <p id="rtc-stage-keys" class="rtc-note">聚焦画面后，用左右方向键预选谱格，也可用旁边的原生选择框。</p>
+  <p id="rtc-fallback" class="rtc-note" hidden>不用画布也能操作。旁边的拍距与谱格选择和画面等效；已写内容在读谱清单中。</p>
+ </section>
+ <section class="rtc-panel" id="rtc-edit" tabindex="-1" aria-labelledby="rtc-edit-title">
+  <p class="rtc-kicker">03 / 写入，而不是猜格</p><h2 id="rtc-edit-title">写下你要读的这一格</h2>
+  <div id="rtc-brief" class="rtc-ledger" aria-label="公开拍号、小节和写谱任务"></div>
+  <fieldset><legend>定拍距</legend>
+   <div class="rtc-fields"><label>每拍占几格<select id="rtc-pulse"></select></label></div>
+   <div class="rtc-actions"><button type="button" id="rtc-write-pulse" disabled>写入拍距</button><button type="button" id="rtc-clear-pulse" disabled>清除拍距</button></div>
+  </fieldset>
+  <fieldset><legend>写谱卡</legend>
+   <div class="rtc-fields">
+    <label>起始格位<select id="rtc-at"></select></label><label>谱卡类型<select id="rtc-kind"></select></label>
+    <label>占几格<select id="rtc-ticks"></select></label><label>新起音的音高<select id="rtc-midi"></select></label>
+   </div>
+   <p class="rtc-note">延续接前一音，不再起一个音；休止须明确写下。这里用分卡表示跨拍延续。</p>
+   <div class="rtc-actions"><button type="button" class="rtc-primary" id="rtc-write-tile" disabled>写入谱卡</button><button type="button" id="rtc-clear-tile" disabled>移除这张卡</button></div>
+  </fieldset>
+  <div id="rtc-draft" class="rtc-ledger" aria-label="当前写入的拍距、谱卡和空格"></div>
+ </section>
+</div>
+<section class="rtc-panel rtc-review" aria-labelledby="rtc-review-title">
+ <p class="rtc-kicker">04 / 回放自己的草稿</p><h2 id="rtc-review-title">读回自己写的谱</h2>
+ <p>这里只呈现自己的拍距和谱卡，不会把空格自动补成休止，也不会替你补上缺的音。</p>
+ <div class="rtc-actions"><button type="button" id="rtc-play-pulse">试听我的拍距</button><button type="button" class="rtc-primary" id="rtc-play-readback">回放我的谱卡</button><button type="button" id="rtc-stop-review" disabled>停止回放</button></div>
+ <label class="rtc-visual-only"><input type="checkbox" id="rtc-visual-only"> 只看我的拍距和谱卡；需要时另开读谱辅助</label>
+ <div class="rtc-actions"><button type="button" id="rtc-score-assist" hidden aria-controls="rtc-reference">打开读谱辅助</button></div><div id="rtc-reference" class="rtc-ledger" hidden aria-label="明确显示的读谱辅助，不是盲听"></div>
+ <p id="rtc-playhead">读谱时间尺待命。</p>
+ <p id="rtc-play-proof">尚未完成当前草稿的对照。</p>
+ <div class="rtc-actions"><button type="button" class="rtc-primary" id="rtc-check" disabled>核对当前草稿</button><button type="button" id="rtc-reset">清空本案草稿</button></div>
+ <div id="rtc-result" class="rtc-ledger" tabindex="-1">尚未核对。</div>
+</section>
+<footer>这是原创课堂练习，不是演奏测评。不接麦克风，不录音。 <a href="./learning-atlas.html#rote-to-note-classroom">回学院图谱</a></footer>
+</main>
+</body>
+</html>

@@ -230,8 +230,10 @@
           3
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": [
+        "rote-to-note-classroom"
+      ]
     },
     {
       "row": "ME-212",

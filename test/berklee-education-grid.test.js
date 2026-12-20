@@ -37,3 +37,10 @@ test('all game links are registered, goal mapping is partial, and no qualificati
  }
  for(const k of ['gameCredits','degreeCoverage','licensureStatus'])assert.equal(d[k],null);
 });
+
+test('rote-to-note contributes only a partial ME-211 practice, not fieldwork or credit',()=>{
+ const r=d.educationCoreRows.find(x=>x.row==='ME-211');
+ assert.deepEqual(r.routes,['rote-to-note-classroom']);assert.equal(r.match,'partial');
+ assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');
+ assert.equal(d.gameCredits,null);
+});
