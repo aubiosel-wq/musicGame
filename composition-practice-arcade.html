@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26303b">
+<meta name="referrer" content="no-referrer">
+<title>作曲工坊长廊 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/composition-practice-arcade.css">
+<script type="module" src="./src/composition-practice-arcade-game.js"></script>
+</head>
+<body>
+<a class="cpa-skip" href="#cpa-controls">跳到长廊导航</a>
+<header class="cpa-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html">学院图谱</a></header>
+<main>
+<header class="cpa-intro">
+  <p class="cpa-kicker">学院内街 / 作曲与结构</p>
+  <h1>作曲工坊长廊</h1>
+  <p>向前到中庭，去银色音列、双轮移相或玻璃频谱工坊；也可以回身走到课程证据台。走到门前再决定是否进入。</p>
+</header>
+<div class="cpa-workspace">
+  <section class="cpa-panel cpa-stage" aria-labelledby="cpa-stage-title">
+    <div class="cpa-heading">
+      <div><p class="cpa-kicker">01 / 中庭临场</p><h2 id="cpa-stage-title">沿地面的连线走</h2></div>
+      <a class="cpa-return" href="#cpa-controls">去导航控件 ↓</a>
+    </div>
+    <p id="cpa-stage-key">彩色门是地标。选路线牌只走一段，经过展台或停在门前都不会自动进入。</p>
+    <canvas id="cpa-canvas" tabindex="0" aria-label="作曲工坊长廊、当前位置和可用路线牌" aria-describedby="cpa-stage-key cpa-stage-keys"></canvas>
+    <p id="cpa-stage-keys" class="cpa-note">聚焦画面后，可用方向键按路牌行走；到门前，按 Tab 找到相应的进入按钮。</p>
+    <p id="cpa-fallback" class="cpa-note" hidden>此处不使用画布。使用下方的行走按钮可沿同样的路线导航；也有不经长廊的独立链接。</p>
+  </section>
+  <section class="cpa-panel" id="cpa-controls" tabindex="-1" aria-labelledby="cpa-nav-title">
+    <p class="cpa-kicker">02 / 路线与门前动作</p>
+    <h2 id="cpa-nav-title">决定下一段</h2>
+    <p id="cpa-position">当前位置：工坊长廊入口。</p>
+    <div id="cpa-moves" class="cpa-actions cpa-moves" role="group" aria-label="当前位置可走的路线"></div>
+    <div class="cpa-actions">
+      <button type="button" id="cpa-enter" class="cpa-primary" disabled>到门前后进入</button>
+      <button type="button" id="cpa-stop" disabled>取消这段行走</button>
+    </div>
+    <p id="cpa-status" role="status">先选一条可走的路线。</p>
+  </section>
+</div>
+<section class="cpa-panel cpa-direct" aria-labelledby="cpa-direct-title">
+  <p class="cpa-kicker">03 / 不经长廊的链接</p>
+  <h2 id="cpa-direct-title">也可直接前往</h2>
+  <p>这些链接不要求先走到门前，不传递长廊位置或各房间的练习数据。</p>
+  <nav id="cpa-direct-links" aria-label="直接前往作曲工坊或证据台"></nav>
+</section>
+<footer>长廊只用于导航，不播放声音、不记录成绩，也没有课程资格门槛。 <a href="./learning-atlas.html">回学院图谱</a></footer>
+</main>
+</body>
+</html>

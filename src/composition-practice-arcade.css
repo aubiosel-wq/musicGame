@@ -1,0 +1,39 @@
+[hidden]{display:none!important}
+:root{color-scheme:dark;--cpa-ink:#fcf0e4;--cpa-soft:#e2dedb;--cpa-brass:#f1d4a8;--cpa-line:#a99989;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-width:0;color:var(--cpa-ink);font-size:.95rem;line-height:1.5;background:radial-gradient(ellipse at 51% -21%,#4d5a61 1%,transparent 61%),linear-gradient(153deg,#282f3a,#1a2431 68%)}
+a{color:#ffdfaf;text-underline-offset:.17em}a:hover{color:#fff4dd}
+:focus-visible{outline:3px solid #ffe2b0;outline-offset:2px}#cpa-canvas:focus-visible{outline-offset:-4px}
+.cpa-skip{position:absolute;z-index:3;top:0;left:.65rem;padding:.6rem;min-height:44px;background:#2c3743;transform:translateY(-130%)}
+.cpa-skip:focus{transform:none}
+.cpa-nav,main{width:min(100%,1345px);margin-inline:auto;padding-inline:clamp(.65rem,2.52vw,2.1rem)}
+.cpa-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .6rem;background:#273341;border-bottom:1px solid #82776e}
+.cpa-nav a,.cpa-return,footer a{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem}
+.cpa-intro{max-width:64rem;padding-block:clamp(.84rem,2.56vw,2.07rem) .84rem}
+h1,h2,h3,p{margin:0 0 .46rem}h1{font:690 clamp(2rem,5.15vw,4.48rem)/1.09 Georgia,"Songti SC",serif;letter-spacing:.024em}
+h2{font-size:clamp(1.12rem,2.14vw,1.49rem);line-height:1.23}p{overflow-wrap:anywhere}
+.cpa-kicker{font-size:.74rem;letter-spacing:.12em;font-weight:760;color:var(--cpa-brass)}.cpa-note{font-size:.82rem;color:var(--cpa-soft)}
+.cpa-intro>p:not(.cpa-kicker),.cpa-panel>p:not(.cpa-kicker){color:var(--cpa-soft)}
+.cpa-workspace{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:.82rem;align-items:start}
+.cpa-panel{min-width:0;padding:clamp(.54rem,1.39vw,1.02rem);border:1px solid var(--cpa-line);border-radius:13px;background:linear-gradient(153deg,#414752,#2d3a48 81%);box-shadow:0 12px 28px #121b2570}
+.cpa-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 .38rem}
+.cpa-heading .cpa-return{padding-inline:.17rem;margin:-.16rem 0 .2rem}
+#cpa-canvas{display:block;width:100%;height:clamp(438px,65vh,584px);border:1px solid #a89884;border-radius:8px;background:#303b48;touch-action:pan-y}
+#cpa-stage-key,#cpa-stage-keys,#cpa-fallback,#cpa-position,#cpa-status{font-size:.84rem}
+#cpa-stage-keys,#cpa-fallback{margin:.34rem 0 0}
+#cpa-position{border-inline-start:2px solid #c2ded7;background:#293643;padding:.44rem .52rem;font-weight:690}
+#cpa-status{color:#f6dbc3;margin:.48rem 0 .12rem;min-height:1.5em}
+.cpa-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.36rem .42rem}
+.cpa-moves{margin:.52rem 0 .62rem}
+.cpa-moves>button{flex:1 1 9.7rem;text-align:start}
+button,.cpa-direct a{min-width:44px;min-height:44px;max-width:100%;border:1px solid #af9e91;background:#46586a;color:#fff4e8;border-radius:7px;font:inherit}
+button{padding:.43rem .63rem;font-size:.85rem;font-weight:690;cursor:pointer}
+button:disabled{opacity:.57;cursor:default}.cpa-primary{background:#efd1a4;border-color:#ffe4bd;color:#282d37}
+button:not(:disabled):hover,.cpa-direct a:hover{border-color:#fff1d5}.cpa-primary:not(:disabled):hover{background:#f5dfbb}
+.cpa-direct{margin-top:.81rem}.cpa-direct nav,.cpa-direct nav ul{display:flex;flex-wrap:wrap;gap:.37rem .46rem}
+.cpa-direct nav ul{list-style:none;padding:0;margin:0}.cpa-direct a{display:inline-flex;align-items:center;padding:.4rem .59rem;font-size:.85rem;text-decoration:underline}
+footer{padding-block:.84rem 1.34rem;color:var(--cpa-soft);font-size:.82rem}footer a{margin-inline-start:.32rem}
+@media(max-width:830px){.cpa-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){#cpa-canvas{height:clamp(427px,74vh,484px)}.cpa-intro{padding-top:.81rem}.cpa-panel{padding:.52rem}.cpa-moves>button{flex:1 1 100%}}
+@media(forced-colors:active){#cpa-canvas,#cpa-stage-keys{display:none}.cpa-panel,#cpa-position,.cpa-skip{background:Canvas;border-color:CanvasText}.cpa-primary{color:HighlightText;background:Highlight}:focus-visible{outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
