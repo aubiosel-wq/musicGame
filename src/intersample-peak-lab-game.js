@@ -138,7 +138,11 @@ q('check').addEventListener('click',()=>{
 });
 stage=mountPeakLab(q('canvas'),{onPick:c=>change(c.kind,c.value),onPreview:s=>text('preview',s?'预选：'+s+'。尚未写入。':'')});
 function present(){
- const fallback=forced.matches||!stage.available;q('canvas').hidden=fallback;q('fallback').hidden=!fallback;
+ const fallback=forced.matches||!stage.available, canvas=q('canvas');
+ const restoreFocus=fallback&&document.activeElement===canvas;
+ if(restoreFocus)q('controls').focus();
+ canvas.hidden=fallback;q('fallback').hidden=!fallback;q('stage-keys').hidden=fallback;
+ if(q('stage').dataset.ready==='true')q('stage').dataset.renderer=fallback?'native':'canvas';
  if(away||fallback)stage.suspend();else stage.resume();
 }
 function leave(){if(away)return;away=true;stage.suspend();}
@@ -147,3 +151,8 @@ addEventListener('pagehide',leave);addEventListener('pageshow',arrive);
 document.addEventListener('visibilitychange',()=>document.hidden?leave():arrive());
 forced.addEventListener?.('change',()=>{present();redraw();});
 present();setup('guide');
+const stageShell=q('stage');
+q('loading').hidden=true;
+stageShell.dataset.renderer=q('canvas').hidden?'native':'canvas';
+stageShell.dataset.ready='true';
+stageShell.setAttribute('aria-busy','false');

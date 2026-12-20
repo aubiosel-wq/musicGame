@@ -32,14 +32,15 @@
   <p id="ipl-selection" class="ipl-selection" role="status"></p>
  </section>
  <div class="ipl-grid">
-  <section class="ipl-card ipl-stage" aria-labelledby="ipl-stage-title" id="ipl-stage">
+  <section class="ipl-card ipl-stage" aria-labelledby="ipl-stage-title" id="ipl-stage" data-renderer="pending" aria-busy="true">
    <p class="ipl-kicker">01 / ONE TIME AXIS</p><h2 id="ipl-stage-title">相邻采样点时轨</h2>
    <p id="ipl-stage-key">空心圆是实际数字样本，金线连接受限模型的四倍估计点。选相邻样点段放大，找一个原始样点之间仍然过线的位置；点和曲线用同一时钟和纵轴。</p>
-   <canvas id="ipl-canvas" tabindex="0" aria-label="在同一时轴上选择相邻样本段，比较采样点和重建曲线" aria-describedby="ipl-stage-key ipl-stage-keys"></canvas>
+   <p id="ipl-loading">正在准备时轨。准备完成后，可用图形或文字方式核对。</p>
+   <canvas id="ipl-canvas" hidden tabindex="0" aria-label="在同一时轴上选择相邻样本段，比较采样点和重建曲线" aria-describedby="ipl-stage-key ipl-stage-keys"></canvas>
    <p id="ipl-fallback" hidden>没有画布时，仍可读下方的采样表、显示估计，并用原生控件逐段写入和核对。</p>
    <p id="ipl-preview" class="ipl-preview" role="status"></p>
    <p class="ipl-return"><a id="ipl-return-controls" href="#ipl-controls">↑ 回到写入与显示</a></p>
-   <p id="ipl-stage-keys" class="ipl-small">舞台键盘：左右方向键移动，Page Up / Down 翻页，Enter 仅预选。上方「写入」才记入草稿。此关不播放信号。</p>
+   <p id="ipl-stage-keys" class="ipl-small" hidden>舞台键盘：左右方向键移动，Page Up / Down 翻页，Enter 仅预选。上方「写入」才记入草稿。此关不播放信号。</p>
    <button id="ipl-reset" type="button">清空本题草稿</button>
   </section>
   <section class="ipl-card" aria-labelledby="ipl-title">

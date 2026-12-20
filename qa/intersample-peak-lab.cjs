@@ -49,9 +49,16 @@ async function exercise(browser,{deny=false,forced=false}={}){
   await p.getByRole('button',{name:'Open navigation'}).click();
   await p.locator('a[href="./intersample-peak-lab.html"]').click();
   const r=q(p);
-  await r('take').locator('option[value="b"]').waitFor({state:'attached'});
+  // The A/B options already exist in static HTML. Wait for the room to initialize,
+  // so a correctly hidden pending Canvas is not mistaken for native fallback.
+  await p.locator('#ipl-stage[data-ready="true"]').waitFor({state:'attached'});
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320);
+  A.equal(await r('stage').getAttribute('data-renderer'),deny||forced?'native':'canvas');
+  A.equal(await r('loading').isHidden(),true);
   A.equal(await r('canvas').isHidden(),deny||forced);
+  A.equal(await r('fallback').isHidden(),!deny&&!forced);
+  A.ok(await r('source-meter').getAttribute('data-sample-peak'));
+  A.equal(await r('overlay').getAttribute('aria-pressed'),'false');
   A.equal(await r('source-meter').getAttribute('data-true-peak'),null);
   A.equal(await r('reconstruction').locator('li').count(),0);
   const rawA=await r('source-meter').getAttribute('data-sample-peak');
