@@ -206,3 +206,12 @@ test('pedal point links to harmonic listening, not the piano pedal control room'
   assert.deepEqual(room.before,['functional-keyboard','cadence-workshop']);
   assert.notEqual(room.file,catalog.find(x=>x.id==='damper-pedal-rail').file);
 });
+
+test('time-scaling studio advertises the fixed-grid lesson without gating its route',()=>{
+  const route=atlasRooms(FIELD_STUDIES).find(({id})=>id==='rhythmic-scaling');
+  assert.equal(route.file,'rhythmic-scaling.html');
+  assert.equal(route.area,'score');
+  assert.match(route.focus,/拍线/);
+  assert.deepEqual(route.before,['motif-studio','rhythm-crossroads']);
+  assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='rhythmic-scaling'))[0].before.length,0);
+});

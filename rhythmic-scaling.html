@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172326">
+  <title>时值伸缩工坊 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/rhythmic-scaling.css">
+  <script type="module" src="/src/rhythmic-scaling-game.js"></script>
+</head>
+<body class="rs-page">
+  <a class="rs-skip" href="#rs-work">跳到改写工作台</a>
+  <main class="rs-main">
+    <header class="rs-hero">
+      <div class="rs-hero-copy">
+        <p class="rs-kicker">MOTIF WORKSHOP / 固定拍脉冲</p>
+        <h1>时值伸缩工坊</h1>
+        <p>同一串音与休止，在不动的拍线上可以占据不同长度。亲手改写，再听它们如何穿过小节线。</p>
+      </div>
+      <a class="rs-route" href="/learning-atlas.html#rhythmic-scaling">返回学习图谱 <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="rs-casebar rs-row" aria-label="选择工作谱">
+      <button type="button" data-rs-case="guide" aria-pressed="true">01 · 伸长导练</button>
+      <button type="button" data-rs-case="transfer" aria-pressed="false">02 · 缩短迁移</button>
+      <a class="rs-route" href="#rs-stage-title">去双轨模型 <span aria-hidden="true">↓</span></a>
+    </nav>
+    <section class="rs-score-panel" aria-labelledby="rs-score-title">
+      <div>
+        <p class="rs-kicker">REFERENCE SHEET / 工作谱</p>
+        <h2 id="rs-score-title">先把节拍固定</h2>
+        <p id="rs-brief"></p>
+      </div>
+      <div id="rs-meter" aria-label="固定拍格的拍号、变换比与时间"></div>
+      <button type="button" class="rs-primary" id="rs-open">展开原谱与时值格</button>
+      <ol id="rs-score" class="rs-score" aria-label="原谱五段的音高与时值" hidden></ol>
+    </section>
+    <div class="rs-layout">
+      <figure class="rs-stage" id="rs-stage-shell" data-ready="false" data-renderer="pending" aria-labelledby="rs-stage-title">
+        <div class="rs-stage-head">
+          <div><p class="rs-kicker">SHARED GRID / 同一物理时间</p><h2 id="rs-stage-title" tabindex="-1">原谱层与改写层</h2></div>
+          <div class="rs-row">
+            <label>观察角度<select id="rs-view"><option value="perspective">斜看</option><option value="top">俯看</option></select></label>
+            <label>时间视窗<select id="rs-range"><option value="focus">近看</option><option value="overview">全轨</option></select></label>
+          </div>
+        </div>
+        <canvas id="rs-canvas" hidden aria-hidden="true"></canvas>
+        <figcaption>
+          <p id="rs-stage-note">正在准备两层时值轨。也可以直接在工作台填写。</p>
+          <p id="rs-fallback" hidden>不需要画布。上方原谱与下方逐段编辑、时间线按相同顺序显示音符和休止。</p>
+          <p>轨道统一以一格为半拍。亮块是音符、空框是休止，竖线是固定节拍。下排编号牌只会定位编辑项，不直接改写。</p>
+          <a class="rs-route" href="#rs-work">去改写和核对 <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+      <section class="rs-work" id="rs-work" tabindex="-1" aria-labelledby="rs-work-title">
+        <h2 id="rs-work-title">改写工作台</h2>
+        <section class="rs-panel" aria-labelledby="rs-editor-title">
+          <h3 id="rs-editor-title">01 · 为每一段写下新时值</h3>
+          <p>保持音高和段落顺序。逐段选格数，包括休止，然后写入。上层的参照与公共拍线不会移动。</p>
+          <div class="rs-fields" id="rs-fields"></div>
+          <label class="rs-basis">哪种证据能区分时值改写和只改变拍速？<select id="rs-basis" disabled><option value="">未选</option></select></label>
+          <p class="rs-receipt" id="rs-pending"></p>
+          <div class="rs-row">
+            <button type="button" class="rs-primary" id="rs-write" disabled>写入改写稿</button>
+            <button type="button" id="rs-check" disabled>核对改写稿</button>
+            <button type="button" id="rs-reset">重置本案</button>
+          </div>
+          <p class="rs-receipt" id="rs-draft"></p>
+          <p id="rs-status" class="rs-status" role="status" aria-atomic="true"></p>
+          <section id="rs-result" aria-label="核对结果" hidden></section>
+        </section>
+        <section class="rs-panel" aria-labelledby="rs-listen-title">
+          <h3 id="rs-listen-title">02 · 用同一拍速比较</h3>
+          <p>节拍音与小节线给出共同坐标。核对通过后才可对比整组换速：正确改写稿和只改拍速版的实际音长相同，拍线却不同。</p>
+          <label class="rs-mode"><input id="rs-mode" type="checkbox" disabled>只看事件，不播放声音</label>
+          <div class="rs-row">
+            <button type="button" data-rs-play="reference" disabled>呈现原谱</button>
+            <button type="button" data-rs-play="draft" disabled>呈现已写稿</button>
+            <button type="button" data-rs-play="tempo-only" hidden disabled>对比只改拍速</button>
+            <button type="button" id="rs-stop" disabled>停止呈现</button>
+          </div>
+          <p id="rs-media" class="rs-status" role="status" aria-atomic="true"></p>
+          <ul id="rs-receipts" class="rs-receipts" aria-label="本轮呈现方式及记录"></ul>
+          <details id="rs-ledger" hidden>
+            <summary>查看最近片段的起收时间</summary>
+            <p id="rs-timeline-head"></p>
+            <ol id="rs-timeline" aria-label="最近一次实际启动的源事件"></ol>
+          </details>
+        </section>
+      </section>
+    </div>
+    <footer class="rs-source-panel" aria-labelledby="rs-source-title">
+      <h2 id="rs-source-title">依据与边界</h2>
+      <p><a id="rs-source" href="https://musictheory.pugetsound.edu/mt21c/MelodicAlteration.html">Music Theory for the 21st-Century Classroom · Melodic Alteration</a></p>
+      <p id="rs-source-note">本地、原创的时值变换练习，不是演奏中的自由伸缩拍，也不代表对作品风格或真人听辨的验证。</p>
+    </footer>
+  </main>
+  <noscript><p>此工作台需要 JavaScript；仍可返回学习图谱。</p></noscript>
+</body>
+</html>
