@@ -71,6 +71,19 @@
     <p>过程和终点分开核对：只在最后一圈写到目标位置，不代表前面已经逐步移相。尾段还要检查相对位置是否保持。</p>
     <div class="pws-actions"><button type="button" id="pws-check" class="pws-primary" disabled>核对当前写法</button><button type="button" id="pws-reset">重置本案</button></div>
     <div id="pws-result" tabindex="-1">尚未核对。</div>
+    <section id="pws-baseline-controls" class="pws-baseline" aria-labelledby="pws-baseline-title">
+      <h3 id="pws-baseline-title" tabindex="-1">和保留的核对稿对照</h3>
+      <p class="pws-note">可以留一份刚核对过的写法，不论是否通过。只保留在本案里；重置或切换案例会清除，不会更新成绩或自动重听。</p>
+      <div class="pws-actions" role="group" aria-label="保留稿操作">
+        <button type="button" id="pws-baseline-pin" disabled>把已核对稿留作对照</button>
+        <button type="button" id="pws-baseline-release" disabled>清除保留稿</button>
+      </div>
+      <p id="pws-baseline-status" class="pws-note" role="status" aria-atomic="true">尚未保留一份核对稿。</p>
+      <section id="pws-compare" class="pws-compare" aria-label="保留稿与当前稿的边界实际时点" hidden>
+        <p class="pws-note">场景上，虚线与空心点是保留稿，实线与实心点是当前写法。两份稿以同一个固定时钟为参照。</p>
+        <div id="pws-compare-rows"></div>
+      </section>
+    </section>
   </section>
 </div>
 <footer>本页为原创循环与合成声音的局部实验，不重现特定作品、录音或现场演出。 <a href="./learning-atlas.html#phase-walk-studio">回学院图谱</a> <a href="./composition-practice-arcade.html" rel="noreferrer">返回作曲工坊长廊</a></footer>

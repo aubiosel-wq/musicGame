@@ -8,6 +8,7 @@ let ctx;try{ctx=canvas.getContext('2d');}catch{/* native controls remain */}
 try{visual.checked=JSON.parse(localStorage.getItem('overtone-academy-v1'))?.muted===true;}catch{/* optional preference */}
 let id='guide',study,draft,selectedCheckpoint=0,selectedLead=null,selectedFinish=null;
 let projection,version=0,epoch=0,active=null,evidence=null,frame=0;
+let baseline=null,checkedVersion=null;
 const audio=createPhaseWalkTransport(()=>{if(active){stop();tell('status','声音中断，未完成的呈现不计。');}});
 const pitches=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
 const cellLabel=n=>n===null?'休':pitches[n%12]+(Math.floor(n/12)-1);
@@ -23,7 +24,7 @@ function paint(){
  const bw=Math.round(w*ratio),bh=Math.round(h*ratio);
  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
  ctx.setTransform(ratio,0,0,ratio,0,0);
- const view={selectedCheckpoint,draft,play:active?.picture??null,reducedMotion:reduce.matches};
+ const view={selectedCheckpoint,draft,baselineDraft:baseline,play:active?.picture??null,reducedMotion:reduce.matches};
  projection=projectPhaseWalkStudio(w,h,study,view);drawPhaseWalkStudio(ctx,projection,study,view);
 }
 function proof(){
@@ -34,11 +35,52 @@ function proof(){
  tell('play-proof',valid?(visual.checked?'当前两轨已按时呈现，未记试听。':'当前两轨已完整播放。'):'核对前须完整呈现当前两轨；只听单轨不会代替对照。');
 }
 function stop(){
- epoch++;cancelAnimationFrame(frame);active=null;audio.stop();tell('playhead','两轨时间尺待命。');proof();paint();
+ epoch++;cancelAnimationFrame(frame);active=null;audio.stop();tell('playhead','两轨时间尺待命。');proof();if(draft)drawComparison();paint();
 }
 function invalidate(){
  stop();version++;evidence=null;const r=$('result');r.hidden=true;r.replaceChildren();
- delete r.dataset.passed;delete r.dataset.modality;proof();
+ delete r.dataset.passed;delete r.dataset.modality;checkedVersion=null;proof();drawComparison();
+}
+function drawComparison(){
+ const pin=$('baseline-pin'),release=$('baseline-release');
+ const same=baseline&&baseline.finish===draft.finish&&baseline.phases.every((v,i)=>v===draft.phases[i]);
+ pin.disabled=checkedVersion!==version||Boolean(same)||Boolean(active);
+ release.disabled=!baseline;
+ $('compare').hidden=!baseline;
+ tell('baseline-status',baseline?'已留下本案核对稿。当前写法'+(checkedVersion===version?'已核对。':'尚未核对。'):'尚未保留一份核对稿。');
+ const rows=$('compare-rows');
+ if(!baseline){if(rows.firstChild)rows.replaceChildren();return;}
+ const kept=auditionPlan(id,baseline,'moving')?.checkpoints??[];
+ const current=auditionPlan(id,draft,'moving')?.checkpoints??[];
+ const times=n=>Number.isFinite(n)?n+' 毫秒':'无可比较时点';
+ const list=document.createElement('ol');
+ for(let i=0;i<study.modulationCycles;i++){
+  const a=kept[i]?.movingBoundaryMs,b=current[i]?.movingBoundaryMs;
+  const delta=Number.isFinite(a)&&Number.isFinite(b)?b-a:null;
+  const li=document.createElement('li');li.dataset.checkpoint=String(i);
+  li.dataset.baselineLead=String(baseline.phases[i]);
+  if(draft.phases[i]!==null)li.dataset.currentLead=String(draft.phases[i]);
+  if(Number.isFinite(a))li.dataset.baselineMs=String(a);
+  if(Number.isFinite(b))li.dataset.currentMs=String(b);
+  if(delta!==null)li.dataset.deltaMs=String(delta);
+  const suffix=delta===null?'不可比较':delta===0?'不变':(delta<0?'提前 ':'推后 ')+Math.abs(delta)+' 毫秒';
+  li.textContent='第 '+(i+1)+' 个交界'+(i===study.modulationCycles-1?'（着陆）':'')+'：保留 '+times(a)+'，当前 '+(draft.phases[i]===null?'未写':times(b))+'；'+suffix+'。';
+  list.append(li);
+ }
+ rows.replaceChildren(list);
+}
+function snapBaseline(){
+ if($('baseline-pin').disabled||checkedVersion!==version||active)return;
+ const owned=document.activeElement===$('baseline-pin');
+ baseline=Object.freeze({phases:Object.freeze([...draft.phases]),finish:draft.finish});
+ drawComparison();paint();
+ if(owned)$('baseline-title').focus({preventScroll:true});
+}
+function releaseBaseline(){
+ if(!baseline)return;
+ const owned=document.activeElement===$('baseline-release');
+ baseline=null;drawComparison();paint();
+ if(owned)$('baseline-title').focus({preventScroll:true});
 }
 function drawDraft(){
  const list=document.createElement('ol');
@@ -60,7 +102,7 @@ function sync(){
 }
 function choose(next){
  if(!['guide','transfer'].includes(next))return;
- id=next;study=getStudy(next);draft=next==='guide'?startingDraft(next):emptyDraft(next);
+ id=next;study=getStudy(next);draft=next==='guide'?startingDraft(next):emptyDraft(next);baseline=null;
  selectedCheckpoint=0;selectedLead=null;selectedFinish=null;
  for(const m of modes)m.setAttribute('aria-pressed',String(m.dataset.study===id));
  selectOptions(point,Array.from({length:study.modulationCycles},(_,i)=>[i,'第 '+(i+1)+' 个交界']),0);
@@ -119,7 +161,7 @@ async function play(scope){
   .filter(r=>Number.isFinite(r.startMs)&&Number.isFinite(r.endMs)).map(r=>r.voice+':'+r.index);
  const run={plan,scope,visual:v,version,required,seen:new Set(),picture:null,
   eligible:grade(id,draft)?.complete===true&&required.length===2*study.cycleCount};
- active=run;proof();tell('status',v?'按实际时间呈现，不记试听。':'正在开启试听…');
+ active=run;proof();$('baseline-pin').disabled=true;tell('status',v?'按实际时间呈现，不记试听。':'正在开启试听…');
  try{
   if(v){const t0=performance.now();run.clock=()=>performance.now()-t0;}
   else{
@@ -141,6 +183,7 @@ function check(){
  }
  p.textContent='只到相同终点，不等于走了相同过程。此题核对原创短动机的简化排程，不评真实演奏或完整课程。';
  r.replaceChildren(h,l,p);r.hidden=false;r.dataset.passed=String(score.passed);r.dataset.modality=visual.checked?'visual':'audio';
+ checkedVersion=version;drawComparison();
  h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
 }
 for(const b of modes)b.addEventListener('click',()=>{if(b.dataset.study!==id)choose(b.dataset.study);});
@@ -154,6 +197,8 @@ $('commit-finish').addEventListener('click',()=>{if(!$('commit-finish').disabled
 for(const scope of ['reference','moving','both'])$('play-'+scope).addEventListener('click',()=>void play(scope));
 $('stop').addEventListener('click',()=>{stop();tell('status','已停止；未完成的这次不计入。');});
 $('reset').addEventListener('click',()=>choose(id));$('check').addEventListener('click',check);
+$('baseline-pin').addEventListener('click',snapBaseline);
+$('baseline-release').addEventListener('click',releaseBaseline);
 visual.addEventListener('change',invalidate);
 canvas.addEventListener('click',e=>{
  if(active||!projection)return;

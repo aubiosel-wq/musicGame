@@ -157,7 +157,10 @@ function quarterLabel(units,unit) {
 
 function bench(c,p,study,view) {
   const {w,h,boardY:b,targets}=p;
-  text(c,'相位边界 · 当前写法',w/2,b+15,'#f5ddba',12,745);
+  const keep=view.baselineDraft;
+  const baseline=Array.isArray(keep?.phases)&&keep.phases.length===study.modulationCycles&&
+    keep.phases.every(Number.isInteger)&&['lock','continue'].includes(keep.finish)?keep.phases:null;
+  text(c,baseline?'虚线保留稿 · 实线当前稿':'相位边界 · 当前写法',w/2,b+(baseline?10:15),'#f5ddba',12,745);
   if(!targets.length)return;
   const first=targets[0],last=targets.at(-1);
   line(c,[[first.left-3,h-95],[last.right+3,h-95]],'#7ea7a2',1.1);
@@ -166,6 +169,11 @@ function bench(c,p,study,view) {
     const units=view.draft?.phases?.[value];
     const sel=view.selectedCheckpoint===value;
     const swing=Number.isInteger(units)?clamp(units/(study.unitsPerSubdivision||4),-2,2):null;
+    if(baseline) {
+      const xx=x+clamp(baseline[value]/(study.unitsPerSubdivision||4),-2,2)*6;
+      line(c,[[x-12,h-105],[x+12,h-105]],'#d4c5e7',1,[3,2]);
+      ellipse(c,xx,h-105,3.2,3.2,'#26333a','#e6d8fa',1.25);
+    }
     // Each real draft marker is displaced along its own tiny lead rail.
     line(c,[[x-12,h-95],[x+12,h-95]],'#718681',1.6);
     if(swing!==null) {

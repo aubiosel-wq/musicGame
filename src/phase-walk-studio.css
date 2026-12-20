@@ -41,3 +41,11 @@ footer{padding-block:.85rem 1.35rem;color:var(--pws-note);font-size:.81rem}foote
 @media(max-width:510px){#pws-canvas{height:clamp(439px,77vh,496px)}.pws-intro{padding-top:.82rem}.pws-panel{padding:.52rem}.pws-cases>button{flex:1 1 100px;padding-inline:.34rem}}
 @media(forced-colors:active){#pws-canvas,#pws-stage-keys{display:none}.pws-panel,#pws-summary,#pws-draft,.pws-skip{background:Canvas;border-color:CanvasText}button[aria-pressed=true],.pws-primary{color:HighlightText;background:Highlight}:focus-visible{outline-color:Highlight}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+.pws-baseline{min-width:0;margin-block-start:.75rem;padding-block-start:.65rem;border-block-start:1px solid #879996}
+.pws-baseline h3:focus{outline:2px solid #ffe1ab;outline-offset:3px}
+.pws-baseline .pws-actions{margin-block:.35rem}
+#pws-baseline-status{margin:.36rem 0 .28rem}
+.pws-compare{min-width:0;border-inline-start:2px solid #e6d8fa;background:#26353d;padding:.34rem .48rem;font-size:.83rem;overflow-wrap:anywhere}
+#pws-compare-rows :is(ol,ul){margin-block:.28rem;padding-inline-start:1.18rem}
+#pws-compare-rows li+li{margin-block-start:.19rem}
+@media(forced-colors:active){.pws-baseline,.pws-compare{color:CanvasText;background:Canvas;border-color:CanvasText}.pws-baseline h3:focus{outline-color:Highlight}}
