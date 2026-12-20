@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'clarinet-break-rehearsal': { area:'stage', focus:'找出原谱中有连线且无休止的单簧管换区，写下两音窗并比较原速与慢速实音。', before:['score-coverage-stage','classroom-evidence-lab'] },
   'classroom-adaptation-studio': { area:'stage', focus:'在指定节奏框架中写原创短句，把资料出处和原创示意范围分别标明。', before:['classroom-evidence-lab','evidence-rehearsal-desk'] },
   'classroom-evidence-lab': { area:'stage', focus:'点选虚构作答的具体差异，写下短练习，再独立填写同目标的新谱；示范只算辅助。', before:['evidence-rehearsal-desk','score-coverage-stage'] },
   'score-coverage-stage': { area:'stage', focus:'对照全员与缺席的实际声部，分辨纸面提示与已分配的代奏，并写出指定小节的谱卡证据。', before:['choral-repertoire-hall','evidence-rehearsal-desk'] },

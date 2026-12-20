@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122a2d">
+ <title>单簧管换区排练台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/clarinet-break-rehearsal.css">
+ <script type="module" src="/src/clarinet-break-rehearsal-game.js"></script>
+</head>
+<body class="cbr-page">
+ <a class="cbr-skip" href="#cbr-arrival">跳到换区练习台</a>
+ <main class="cbr">
+  <header class="cbr-hero"><div><p class="cbr-kicker">木管主项 / 两音练习</p><h1>单簧管换区排练台</h1><p>在同一条时间尺上对照降 B 单簧管的写音和实音。用两音练习窗重听连奏、重新起音或真正留空的区别。</p></div><a href="/learning-atlas.html#clarinet-break-rehearsal">返回学习图谱</a></header>
+  <div class="cbr-jumps"><a id="cbr-stage-entry" class="cbr-jump" href="#cbr-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="cbr-row" role="group" aria-label="换区练习案例"><button type="button" data-cbr-study="guide" aria-pressed="true">01 引导</button><button type="button" data-cbr-study="transfer" aria-pressed="false">02 新乐句</button></div></div>
+  <section class="cbr-brief" aria-labelledby="cbr-brief-title"><h2 id="cbr-brief-title">这一轮要找的连奏片段</h2><p id="cbr-brief">先打开谱卡，再听原速片段和自己的慢练。两轨写在同一条时间尺上。</p></section>
+  <div class="cbr-layout">
+   <section class="cbr-console" aria-labelledby="cbr-arrival">
+    <p class="cbr-kicker">REHEARSAL / 当前工作台</p><h2 id="cbr-arrival" tabindex="-1">读谱架</h2>
+    <div class="cbr-row"><label>预选工作台<select id="cbr-station"><option value="">未选</option></select></label><button type="button" id="cbr-go">走到所选位置</button><button type="button" id="cbr-stop" disabled>停止试听</button></div>
+    <p id="cbr-audio-status" class="cbr-muted" role="status" aria-atomic="true">尚未试听。</p>
+    <div class="cbr-row cbr-scope"><label>预选谱卡<select id="cbr-card"><option value="">未选</option></select></label><label>预选两音窗<select id="cbr-window"><option value="">未选</option></select></label></div>
+    <section id="cbr-score-panel" class="cbr-panel" aria-labelledby="cbr-score-title">
+     <h3 id="cbr-score-title">01 · 打开原创分谱</h3><p>先读原谱标记。连奏线跨两个不同音，不是只延长同一个音的延音线；原谱上没有音的间隔也不会随慢练消失。</p><button type="button" id="cbr-read" class="cbr-primary">打开所选谱卡</button>
+    </section>
+    <section id="cbr-score" class="cbr-output" aria-label="打开的谱卡、写音与实音" tabindex="-1"></section>
+    <section id="cbr-bench-panel" class="cbr-panel" aria-labelledby="cbr-bench-title" hidden>
+     <h3 id="cbr-bench-title">02 · 对照原速分谱与两音窗</h3><p>试听两音窗只用当前预选的范围。慢听按原谱呈现已写入的两音窗，不会执行你写下的练法建议，也不把试听写进答案。</p>
+     <div class="cbr-row"><button type="button" id="cbr-play-original">听整张谱卡</button><button type="button" id="cbr-play-excerpt">原速听所选两音窗</button><button type="button" id="cbr-play-focus">慢听已写窗的原谱</button></div><p id="cbr-proof" class="cbr-muted"></p>
+    </section>
+    <section id="cbr-log-panel" class="cbr-panel" aria-labelledby="cbr-log-title" hidden>
+     <h3 id="cbr-log-title">03 · 签出演奏练习单</h3><p>只由你决定什么时候写入。改变预选不会更改上一次写好的练习。</p>
+     <div class="cbr-row"><label>要写入的练法<select id="cbr-exercise"><option value="">未选</option><option value="as-written">照原谱连接</option><option value="reattack">练第二音重新起音</option><option value="rest">练两音之间留空</option></select></label><button type="button" id="cbr-write" class="cbr-primary">写入练习窗和练法</button><button type="button" id="cbr-check">核对已写练习</button></div>
+    </section>
+    <p id="cbr-status" role="status" aria-atomic="true"></p>
+    <section class="cbr-panel" aria-labelledby="cbr-draft-title"><h3 id="cbr-draft-title">练习单</h3><div id="cbr-draft"></div><button type="button" id="cbr-reset">重置本案</button><section id="cbr-result" class="cbr-output" aria-label="练习单核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="cbr-stage-shell" class="cbr-stage" aria-labelledby="cbr-stage-title" data-renderer="pending" data-ready="false">
+    <div class="cbr-stage-head"><div><p class="cbr-kicker">DOUBLE STAFF / 共享脉冲尺</p><h2 id="cbr-stage-title" tabindex="-1">写音桥与实音桥</h2></div><div class="cbr-stage-actions"><div class="cbr-row" role="group" aria-label="空间视角"><button type="button" data-cbr-view="level" aria-pressed="true">侧看</button><button type="button" data-cbr-view="overhead" aria-pressed="false">俯看</button></div><a id="cbr-stage-return" class="cbr-jump" href="#cbr-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="cbr-visual-status" class="cbr-muted" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生练习台操作。</p>
+    <canvas id="cbr-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="同一时间尺上的写音桥、实音桥和三个可预选练习窗" aria-describedby="cbr-stage-keys"></canvas>
+    <figcaption id="cbr-stage-keys" hidden>点工作台或两音窗只会预选；聚焦画面也可用方向键预选。请用原生控件到站、试听或写入。轨道颜色只区分写音与实音。</figcaption>
+    <p id="cbr-fallback" class="cbr-muted" hidden>没有透视画面。仍可通过原生控件与谱卡文字找到各两音窗、标记和实际音高，再独立试听或写入。</p>
+   </figure>
+  </div>
+  <footer class="cbr-foot">谱段与合成声为原创示意；不替代真实吹奏、实体指法、音色或教师现场评价。</footer>
+ </main>
+ <noscript><p>需要 JavaScript 才能换谱卡、试听和核对。可以返回学习图谱。</p></noscript>
+</body>
+</html>

@@ -43,3 +43,5 @@ M326 / ME-381：[曲目覆盖台](score-coverage-stage.md)只练习一项学校�
 M327 / ME-311：[课堂证据与复测室](classroom-evidence-lab.md)在此前的证据调度台以及 [M304 排练评价练习](rehearsal-rubric.md)之外增加逐格手写新题。只对应一段虚构课堂流程；不计入学校现场观察、学分、资质或真实教学结果。
 
 M329 / ME-341：[课堂节奏改编工坊](classroom-adaptation-studio.md)以两项明确资料中的局部节奏结构制作原创课堂资源，并核对来源与作品性质，不等同学分或文化能力。
+
+M331 / ISWD-222：[单簧管换区排练台](clarinet-break-rehearsal.md)只练习识别降 B 单簧管原谱换区连奏并制定一个两音窗。不计入萨克斯、真人指法、实奏或课程资格。

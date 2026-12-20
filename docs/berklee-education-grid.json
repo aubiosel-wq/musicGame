@@ -140,8 +140,8 @@
           1
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["clarinet-break-rehearsal"]
     },
     {
       "row": "ISBR-choice",

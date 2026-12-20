@@ -98,3 +98,12 @@ test('multicultural classroom materials are represented by one bounded adaptatio
  assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
  assert.equal(d.degreeCoverage,null);
 });
+
+test('single reeds row now includes just a partial written clarinet break rehearsal',()=>{
+ const rows=d.educationCoreRows;
+ assert.deepEqual(rows.find(r=>r.row==='ISWD-222').routes,['clarinet-break-rehearsal']);
+ assert.equal(rows.find(r=>r.row==='ISWD-222').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-341').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
+ assert.equal(d.degreeCoverage,null);
+});
