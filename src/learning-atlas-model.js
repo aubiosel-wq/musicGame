@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'occlusion-routing-corridor': { area:'studio', focus:'到站听测试音，区分等距路径、有限墙段、独立两段保留和同数字能量整体减弱。', before:['early-field','mid-side-capture-bay'] },
   'provenance-independence-archive': { area:'culture', focus:'从原件库、谱系台到论证席，辨明两份旁证是共用一个来源，还是来自独立见证；保留异议和未厘清。', before:['evidence-vault','version-scanner'] },
   'shamisen-resonance-witness': { area:'culture', focus:'比较三味线背景下原创合成样本的共同基音、较亮起音与持续后段成分，按自己选中的窗写证据。', before:['shakuhachi-notation-room','japanese-genre-cue-archive'] },
   'live-settlement-exchange': { area:'stage', focus:'到票务、入场和费用柜台取原凭据，把持有的记录分别入栏，再核对同额但不同的结算分支。', before:['festival-workshop','royalty-reconciliation-room'] },

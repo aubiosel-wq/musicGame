@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152936">
+ <title>隔墙听音走廊 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/occlusion-routing-corridor.css">
+ <script type="module" src="/src/occlusion-routing-corridor-game.js"></script>
+</head>
+<body class="orc-page">
+ <a class="orc-skip" href="#orc-arrival">跳到听音台</a>
+ <main class="orc">
+  <header class="orc-hero"><div><p class="orc-kicker">S06 / 游戏音频 · 遮挡观察</p><h1>隔墙听音走廊</h1><p>A／B 离同一个声源一样远；另有 C 听位可作对照。换一个站位，比较墙怎样改变你听到的低段与高段。</p></div><a href="/learning-atlas.html#occlusion-routing-corridor">返回学习图谱</a></header>
+  <div class="orc-buttons" role="group" aria-label="合成练习案例"><button type="button" data-orc-study="guide" aria-pressed="true">01 走廊对照</button><button type="button" data-orc-study="transfer" aria-pressed="false">02 换布局复测</button></div>
+  <p id="orc-brief" class="orc-brief">同一声源和时序。先到站、完整听，再分别写下两个频段的观察。</p>
+  <div class="orc-layout">
+   <section class="orc-console" aria-labelledby="orc-arrival">
+    <p class="orc-kicker">LISTENER / 当前听音位</p><h2 id="orc-arrival" tabindex="-1">选择听音位</h2>
+    <div class="orc-dock"><label>所选听音位<select id="orc-station"><option value="">未选</option></select></label><button id="orc-go" type="button">走到所选位置</button></div>
+    <section class="orc-panel" aria-labelledby="orc-transport-title"><h3 id="orc-transport-title">01 · 在当前站试听</h3><p>到站不会开始播放。换站后在新位置再听同一个片段。</p>
+     <div class="orc-dock"><label>对照版本<select id="orc-audio-mode"><option value="scene">当前位置的场景声音</option><option value="draft">按已写电平试听</option><option value="dry">无遮挡参考</option><option value="uniform">只做整体降音量</option></select></label></div>
+     <div class="orc-dock"><button id="orc-audition" class="orc-primary" type="button">听当前位置</button><button id="orc-stop" type="button" disabled>停止</button></div>
+     <p id="orc-clock" class="orc-muted" role="status" aria-atomic="true">尚未播放。</p><p id="orc-proof" class="orc-muted"></p>
+     <button id="orc-compare-text" type="button" aria-controls="orc-text-comparison">查看声音数值（辅助）</button><div id="orc-text-comparison" class="orc-answer" tabindex="-1" hidden></div>
+    </section>
+    <section class="orc-panel" aria-labelledby="orc-write-title"><h3 id="orc-write-title">02 · 分开记录两个频段</h3><p>这些选择是你的观察。分别写入每个听音位，再一起核对。</p>
+     <div class="orc-dock"><label>所选路线<select id="orc-path"><option value="">未选</option><option value="clear">未碰墙</option><option value="blocked">穿过墙面</option><option value="edge">只碰墙边端点</option></select></label></div>
+     <div class="orc-dock"><label>低段的相对电平<select id="orc-low"><option value="">未选</option></select></label><label>高段的相对电平<select id="orc-high"><option value="">未选</option></select></label></div>
+     <div class="orc-dock"><button id="orc-write" class="orc-primary" type="button">写入当前位置</button><button id="orc-clear" type="button">清除当前记录</button></div>
+    </section>
+    <p id="orc-status" role="status" aria-atomic="true"></p>
+    <section class="orc-panel" aria-labelledby="orc-draft-title"><h3 id="orc-draft-title">03 · 核对已写记录</h3><div id="orc-draft"></div><div class="orc-dock"><button id="orc-check" class="orc-primary" type="button">核对各站观察</button><button id="orc-reset" type="button">重置本案</button></div><section id="orc-result" class="orc-answer" aria-label="核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure class="orc-stage" aria-labelledby="orc-stage-title">
+    <div class="orc-stage-head"><div><p class="orc-kicker">OCCLUSION / 场景几何</p><h2 id="orc-stage-title">声源、墙与三个位置</h2></div><div class="orc-buttons" role="group" aria-label="场景视角"><button type="button" data-orc-view="eye" aria-pressed="true">走廊</button><button type="button" data-orc-view="plan" aria-pressed="false">高处</button></div></div>
+    <canvas id="orc-canvas" tabindex="0" aria-label="三个听音位置的透视图" aria-describedby="orc-stage-keys"></canvas>
+    <figcaption id="orc-stage-keys">点 A／B／C 听音牌，或聚焦后用左右键预选。再用原生按钮到站；地面亮点标出模型墙段的两端。图中线条不会代替试听或写入。</figcaption>
+    <p id="orc-fallback" class="orc-muted" hidden>图像不可用；仍可用听音台选择、到站、试听和写入。也可按下方按钮取得文字几何。</p>
+    <div class="orc-panel"><button id="orc-inspect" type="button" aria-controls="orc-inspection">查看文字几何（辅助）</button><p class="orc-muted">这里说明声源、墙和所到站位的关系，不提供电平答案，也不计为完整试听。</p><section id="orc-inspection" class="orc-answer" aria-label="当前站位的文字几何" tabindex="-1" hidden></section></div>
+   </figure>
+  </div>
+  <footer class="orc-foot">这是合成的游戏音频练习。墙体、声音处理与频段分级只属于本案；不把示意当成真实建筑或耳机定位的测量。</footer>
+ </main>
+</body></html>
