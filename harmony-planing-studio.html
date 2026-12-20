@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#303041">
+<title>和弦平移台 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/harmony-planing-studio.css">
+<script type="module" src="./src/harmony-planing-studio-game.js"></script>
+</head>
+<body>
+<a class="hps-skip" href="#hps-controls">跳到和弦写入</a>
+<header class="hps-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#harmony-planing-studio">学院图谱</a></header>
+<main>
+<header class="hps-intro">
+  <p class="hps-kicker">作曲工坊 / 同向移动与不同音程</p>
+  <h1>和弦平移台</h1>
+  <p>让两版共用一条上声部、一枚持续低音和同一时间表。A 以半音数平移，B 以音阶级数平移。找到某一站、某一声部，听它们在哪里分开。</p>
+  <div class="hps-actions hps-cases" role="group" aria-label="选择和弦平移案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 上行音阶</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 下行，换音阶与节拍</button>
+  </div>
+</header>
+<div class="hps-workspace">
+  <section class="hps-panel hps-stage" aria-labelledby="hps-stage-title">
+    <div class="hps-heading">
+      <div><p class="hps-kicker">01 / 双台实体谱</p><h2 id="hps-stage-title">共有首站，后面由你写</h2></div>
+      <a class="hps-return" href="#hps-controls">去写入控件 ↓</a>
+    </div>
+    <p id="hps-stage-key">两台共用音高和时间刻度。首站与底部的持续低音固定；其余只标出已写的音。台前站牌只预选声部和站位，不会写入。</p>
+    <canvas id="hps-canvas" tabindex="0" aria-label="两个和弦平移台的已写音、持续低音和可选择的声部站位" aria-describedby="hps-stage-key hps-stage-keys"></canvas>
+    <p id="hps-stage-keys" class="hps-note">聚焦谱台后，左右键换站位，上下键换声部；也可用原生选择框切换 A、B 两版。</p>
+    <p id="hps-fallback" class="hps-note" hidden>此处不使用画布。可以用下方同样的版别、声部、站位、音高和见证控件，读取真正写入的音。</p>
+  </section>
+  <section id="hps-controls" class="hps-panel" tabindex="-1" aria-labelledby="hps-edit-title">
+    <p class="hps-kicker">02 / 共享上声部，分开写下、中声部</p>
+    <h2 id="hps-edit-title">写下正在看的这一站</h2>
+    <div id="hps-summary" aria-label="本案音阶、固定首站和时间表"></div>
+    <div class="hps-fields">
+      <label>版别<select id="hps-take"></select></label>
+      <label>声部<select id="hps-voice"></select></label>
+      <label>待写站位<select id="hps-index"></select></label>
+      <label>音高（含八度）<select id="hps-pitch"></select></label>
+    </div>
+    <p class="hps-note">上声部一经写入会同时用于 A 和 B。修改下或中声部只动所选版别，不挪动任何其他声音。</p>
+    <div class="hps-actions">
+      <button type="button" id="hps-commit" class="hps-primary" disabled>写入该声部</button>
+      <button type="button" id="hps-clear" disabled>清除此音</button>
+    </div>
+    <p id="hps-status" role="status">请选择版别、声部和站位，再写音高。</p>
+    <div id="hps-draft" aria-label="当前写入的 A 和 B 两版"></div>
+  </section>
+</div>
+<div class="hps-workspace hps-review">
+  <section class="hps-panel" aria-labelledby="hps-listen-title">
+    <p class="hps-kicker">03 / 同一时钟，逐版试听</p>
+    <h2 id="hps-listen-title">全听，再沿同一声部找差别</h2>
+    <p>按同一计时分别呈现 A 和 B。可以隔离一条声部或只听持续低音，但单听不会代替两版完整的对照。</p>
+    <label class="hps-scope">当前试听范围<select id="hps-scope"></select></label>
+    <div class="hps-actions hps-transport">
+      <button type="button" id="hps-play-strict">听 A · 半音平移</button>
+      <button type="button" id="hps-play-scale">听 B · 音阶级数</button>
+      <button type="button" id="hps-stop" disabled>停止试听</button>
+    </div>
+    <label class="hps-visual-only"><input type="checkbox" id="hps-visual-only"> 只看已写音与时钟，不记作听过</label>
+    <p id="hps-playhead">共同时间尺待命。</p>
+    <p id="hps-play-proof">当前 A、B 两版尚未完整对照。</p>
+  </section>
+  <section class="hps-panel" aria-labelledby="hps-check-title">
+    <p class="hps-kicker">04 / 写一个有方向的听证</p>
+    <h2 id="hps-check-title">两版同一站，哪里确实不同？</h2>
+    <p>选一个发生差异的后续站和同名声部。用半音写「A 音高减 B 音高」：A 高则为正，A 低则为负。不是把两版的整组和弦相减。</p>
+    <div class="hps-fields">
+      <label>见证站位<select id="hps-witness-index"></select></label>
+      <label>见证声部<select id="hps-witness-voice"></select></label>
+      <label>A − B（带正负的半音数）<select id="hps-witness-delta"></select></label>
+    </div>
+    <div class="hps-actions">
+      <button type="button" id="hps-witness-commit" disabled>写下这条证据</button>
+      <button type="button" id="hps-check" class="hps-primary" disabled>核对两版</button>
+      <button type="button" id="hps-reset">清空本案草稿</button>
+    </div>
+    <div id="hps-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>本页是原创谱面与合成声音的局部练习，不是作品录音、谱本重现，也不判定实际写作的调性功能。 <a href="./learning-atlas.html#harmony-planing-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>

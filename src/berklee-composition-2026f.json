@@ -386,6 +386,20 @@
           "limit": "两个原创大调练习；不认证听众能感知两重主音，也不覆盖长篇自由无调性。"
         },
         {
+          "id": "parallel-voicing",
+          "action": "写一个共用上声部，把同一开头各写成等半音、等音阶级数的四站和弦，再指出一处真实的声部差异。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "harmony-planing-studio",
+              "model": "src/harmony-planing-studio-model.js",
+              "tests": "test/harmony-planing-studio.test.js",
+              "criterion": "在固定低音和时间轴上分别核对同半音移位、同音阶级数移位与 A 减 B 的见证；换声部、互抄或没有差异均不通过。"
+            }
+          ],
+          "limit": "限定语汇与原创和弦片段，不自动推断和声功能或作品风格。"
+        },
+        {
           "id": "nonfunctional-compose",
           "action": "另写一段原创非功能和声或自由无调性音乐，说明组织原则及和声证据。",
           "status": "next",
