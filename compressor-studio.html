@@ -5,11 +5,13 @@
 <title>压缩曲线工坊 · Overtone Music Academy</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/compressor-studio.css">
+<link rel="stylesheet" href="./src/sidechain-ducking.css">
 <script type="module" src="./src/compressor-studio-game.js"></script>
 </head>
 <body class="cs-page"><a class="cs-skip" href="#cs-main">跳到压缩曲线工作台</a>
 <header class="cs-top"><a href="./">OVERTONE <span>返回音乐学院</span></a><span>信号处理 / HARD-KNEE COMPRESSION <b>56</b></span></header>
 <main class="cs-main" id="cs-main">
+<div id="cs-base">
 <header class="cs-intro"><p class="cs-kicker">DYNAMICS BENCH / TRANSFER CURVE</p><h1>压缩曲线工坊</h1><p>压缩不等于把音量调小。设置硬拐点与新斜率，让阈值下的信号不变，然后用真实的数字采样检验阈值上的变化。</p></header>
 <section class="cs-case" aria-label="选择测试工单">
  <div class="cs-tools" role="group" aria-label="测试工单"><button id="cs-guide" type="button" aria-pressed="true">01 · 正弦 / 引导</button><button id="cs-transfer" type="button" aria-pressed="false">02 · 复合音 / 迁移</button></div>
@@ -49,5 +51,62 @@
  <p>在这个理想硬拐点模型中，输入不超过阈值时，压缩不改变数字峰值；超过阈值时，只有超出部分除以比率。独立输出增益作用在压缩之后，也会改动阈值以下的段。所有测量在试听的固定衰减之前，不是 RMS、LUFS、真实峰值或声压。</p>
  <p>这里不模拟起音、释放、侧链、前瞻、软拐点或自动补偿，不是母带处理建议、设备测量或插件认证。<a href="https://www.w3.org/TR/webaudio-1.0/#DynamicsCompressorNode">W3C Web Audio · DynamicsCompressorNode</a> 可对照常见参数；本台使用自己的离线 PCM 模型，不是浏览器内置压缩节点。</p>
 </details>
+<p><button type="button" id="sdc-open" aria-controls="sdc-root" aria-expanded="false">进外部侧链避让台</button></p>
+</div>
+<section id="sdc-root" class="sdc-annex" aria-labelledby="sdc-title" hidden>
+ <header class="sdc-head">
+  <p class="cs-kicker">ROUTING ANNEX / EXTERNAL SIDECHAIN</p>
+  <h1 id="sdc-title">外部侧链避让台</h1>
+  <p>让另一路信号决定节目声何时让位；探测输入和混音里听见的内容可以不同。接线与避让都不会移动原有素材的时点。</p>
+  <button type="button" id="sdc-back">返回压缩曲线工坊</button>
+ </header>
+ <div class="sdc-controls" role="group" aria-label="选择原创测试工单">
+  <button type="button" data-sdc-study="guide" aria-pressed="true">引导工单</button><button type="button" data-sdc-study="transfer" aria-pressed="false">换一项工单</button>
+ </div>
+ <p id="sdc-brief"></p>
+ <section class="sdc-card" aria-labelledby="sdc-listen-title">
+  <h2 id="sdc-listen-title">01 · 播放与隔离监听</h2>
+  <div id="sdc-transport" class="sdc-controls" tabindex="-1" role="group" aria-label="试听选择">
+   <label>试听内容<select id="sdc-scope">
+    <option value="mix">当前最终混音</option><option value="wet">只听处理后的节目声</option><option value="dry">只听原节目声</option>
+    <option value="foreground">只听固定前景</option><option value="cue">外部 A · 独听</option><option value="decoy">外部 B · 独听</option><option value="detector">探测输入 · 独听</option>
+   </select></label>
+   <button type="button" id="sdc-play">开始试听</button><button type="button" id="sdc-stop" disabled>停止</button>
+   <label class="sdc-checkline"><input type="checkbox" id="sdc-visual-only">只看时钟，不发声</label>
+  </div>
+  <p id="sdc-clock">时间轴尚未开始。</p><p id="sdc-proof"></p>
+  <details class="sdc-source" open><summary>读工单要求与原定时段</summary><ul id="sdc-source-ledger"></ul></details>
+ </section>
+ <div class="sdc-layout">
+  <section class="sdc-card" aria-labelledby="sdc-write-title">
+   <h2 id="sdc-write-title">02 · 接线与调整</h2>
+   <div class="sdc-fields">
+    <label>探测器听哪一路<select id="sdc-source"></select></label><button type="button" id="sdc-write-source" class="cs-primary" disabled>接到探测器</button>
+    <label>控制信号是否进混音<select id="sdc-key-output"></select></label><button type="button" id="sdc-write-output" disabled>写入混音送出</button>
+    <label>避让起效时间<select id="sdc-attack"></select></label><label>恢复时间<select id="sdc-release"></select></label>
+    <label>衰减上限<select id="sdc-limit"></select></label><button type="button" id="sdc-write-dynamics" disabled>应用三项参数</button>
+   </div>
+   <p class="sdc-note">点查端口只预选，按接线钮才安装。单独试听探测输入不是把它接进最终混音。</p>
+   <p id="sdc-status" role="status"></p>
+  </section>
+  <section class="sdc-card" aria-labelledby="sdc-stage-title">
+   <h2 id="sdc-stage-title">03 · 走线与时间窗</h2>
+   <div class="sdc-controls sdc-views" role="group" aria-label="切换观察角度，不改路由">
+    <button type="button" data-sdc-view="stage" aria-pressed="true">混音席</button><button type="button" data-sdc-view="trace" aria-pressed="false">走线侧视</button>
+   </div>
+   <canvas id="sdc-canvas" tabindex="0" aria-label="带真实深度的两路侧链控制室，可预选可见端口。正式编辑也可使用原生选项。" aria-describedby="sdc-stage-keys"></canvas>
+   <p id="sdc-stage-keys" class="sdc-note">实线通往混音，虚线只供探测或控制。可点可见端口预选，或聚焦画布后用方向键选择。换镜头不改路由。</p>
+   <p id="sdc-fallback" class="sdc-note" hidden>3D 无法显示；探测、当前接线、节目衰减与恢复仍有可读文字，原生编辑和试听不变。</p>
+   <ul id="sdc-trace" class="sdc-trace" aria-label="实际探测活动、节目衰减与恢复"></ul>
+  </section>
+ </div>
+ <section class="sdc-card" aria-labelledby="sdc-check-title">
+  <h2 id="sdc-check-title">04 · 核对实际送出</h2>
+  <ul id="sdc-draft" aria-label="当前已接线和应用的参数"></ul>
+  <div class="sdc-controls"><button type="button" id="sdc-check" class="cs-primary">核对工单</button><button type="button" id="sdc-reset">清空本案草稿</button></div>
+  <div id="sdc-result" tabindex="-1" hidden></div>
+  <p class="sdc-note">这里核对原创合成材料的独立探测、衰减与恢复，不评价真实设备音量、混音审美或完整课程成果。</p>
+ </section>
+</section>
 </main><noscript><p>需要 JavaScript 处理 PCM 并记录试音与验收。</p></noscript>
 </body></html>

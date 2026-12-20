@@ -114,3 +114,43 @@ media.addEventListener?.('change',renderScene);
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&source){stop();audioStatus.textContent='页面隐藏，试听停止。';}});
 load();
+
+// The optional patch bay has its own audio and draft. Do not replace old steady
+// compression settings or an already collected transfer receipt.
+const duckEntry=document.querySelector('#sdc-open'),duckRoot=document.querySelector('#sdc-root');
+const curveBase=document.querySelector('#cs-base'),curveSkip=document.querySelector('.cs-skip');
+let duckStudio=null,duckOpening=false,duckTicket=0;
+if(duckEntry&&duckRoot&&curveBase&&curveSkip){
+ function closeDuck(restore=false){
+  ++duckTicket;
+  if(!duckStudio||duckRoot.hidden)return;
+  duckStudio.hide();curveBase.hidden=false;
+  duckEntry.setAttribute('aria-expanded','false');
+  curveSkip.href='#cs-main';curveSkip.textContent='跳到压缩曲线工作台';
+  renderScene();
+  if(restore)duckEntry.focus();
+ }
+ duckEntry.addEventListener('click',async()=>{
+  if(duckOpening||!duckRoot.hidden)return;
+  duckOpening=true;const ticket=++duckTicket;
+  stop();audioStatus.textContent='压缩曲线台的试听已停止。';
+  try{
+   if(!duckStudio){
+    const {mountSidechainDucking}=await import('./sidechain-ducking-game.js');
+    duckStudio=mountSidechainDucking(duckRoot,{back:()=>closeDuck(true)});
+   }
+   if(ticket!==duckTicket||document.hidden)return;
+   curveBase.hidden=true;duckEntry.setAttribute('aria-expanded','true');
+   curveSkip.href='#sdc-transport';curveSkip.textContent='跳到外部侧链避让台';
+   duckStudio.show();
+  }catch{
+   if(ticket!==duckTicket||document.hidden)return;
+   closeDuck();curveBase.hidden=false;duckEntry.focus();
+   audioStatus.textContent='暂时不能打开侧链台。原压缩工坊仍可继续使用。';
+  }finally{duckOpening=false;}
+ });
+ function cold(){closeDuck();duckStudio?.resetVisit();}
+ addEventListener('pagehide',cold);
+ addEventListener('pageshow',e=>{if(e.persisted)cold();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&duckOpening)++duckTicket;});
+}

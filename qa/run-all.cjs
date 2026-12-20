@@ -22,6 +22,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'foreground-reduction-desk') return ['foreground-reduction-desk.cjs','foreground-reduction-desk-pcm.cjs','foreground-source-preview.cjs','nested-voice-links.cjs','nested-voice-links-pcm.cjs'];
     if (id === 'figured-bass-workshop') return ['figured-bass-workshop.cjs','open-figured-bass.cjs','open-figured-bass-pcm.cjs'];
     if (id === 'shakuhachi-notation-room') return ['shakuhachi-notation-room.cjs','shakuhachi-pitch-gesture.cjs','shakuhachi-pitch-gesture-pcm.cjs'];
+    if (id === 'compressor-studio') return ['compressor-studio.cjs','sidechain-ducking.cjs','sidechain-ducking-pcm.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];
