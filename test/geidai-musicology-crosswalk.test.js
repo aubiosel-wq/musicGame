@@ -6,9 +6,9 @@ const data=()=>JSON.parse(readFileSync(new URL('../docs/geidai-musicology-2026.j
 const routes=d=>new Set([...d.required,...d.areas].map(x=>x.room).filter(Boolean));
 test('catalog course rows and six research directions are independent, with no academic credit or denominator',async()=>{
  const report=await checker.run();
- assert.deepEqual(report.requirements,{partial:5,gap:2,external:2});
+ assert.deepEqual(report.requirements,{partial:6,gap:1,external:2});
  assert.deepEqual(report.directions,{partial:3,gap:3,external:0});
- assert.equal(report.uniqueSoftwareRoomReferences,7);
+ assert.equal(report.uniqueSoftwareRoomReferences,8);
  assert.equal(report.degreeCoverage,null);
  assert.equal(report.gameCredit,0);
 });

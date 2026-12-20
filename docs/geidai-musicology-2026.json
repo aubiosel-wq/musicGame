@@ -49,8 +49,8 @@
       "id": "read-english",
       "credits": 2,
       "skill": "英语乐书阅读",
-      "status": "gap",
-      "room": null,
+      "status": "partial",
+      "room": "english-source-counterclaim",
       "unverified": "在合法获得且获审的英文短文中标明原文位置、术语、语义和证据与主张的区别；语言能力和论证另行人工复核。"
     },
     {

@@ -44,6 +44,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-baseline.cjs', 'phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];
+    if (id === 'english-source-counterclaim') return ['english-source-counterclaim.cjs','english-source-counterclaim-pcm.cjs'];
     if (id === 'appoggiatura-time-atelier') return ['appoggiatura-time-atelier.cjs','appoggiatura-time-atelier-pcm.cjs'];
     if (id === 'sax-octave-linkage') return ['sax-octave-linkage.cjs'];
     if (id === 'clarinet-break-rehearsal') return ['clarinet-break-rehearsal.cjs', 'clarinet-break-rehearsal-pcm.cjs'];

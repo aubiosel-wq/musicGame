@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#313236">
+ <title>原句与反例席 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/english-source-counterclaim.css">
+ <script type="module" src="/src/english-source-counterclaim-game.js"></script>
+</head>
+<body class="esc-page">
+ <a class="esc-skip" href="#esc-arrival">跳到原文对证台</a>
+ <main class="esc">
+  <header class="esc-hero"><div><p class="esc-kicker">ARCHIVE / 英文原文与可反驳的听例</p><h1>原句与反例席</h1><p>先在 Geminiani 的英文原文中找出恰当的短引，再用两段原创音例检验它支持什么、不能证明什么。</p></div><a href="/learning-atlas.html#english-source-counterclaim">返回学习图谱</a></header>
+  <div class="esc-jumps"><a id="esc-stage-entry" class="esc-jump" href="#esc-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="esc-row" role="group" aria-label="原文对证案例"><button type="button" data-esc-case="guide" aria-pressed="true">01 引导</button><button type="button" data-esc-case="transfer" aria-pressed="false">02 新原文关系</button></div></div>
+  <div class="esc-layout">
+   <section class="esc-console" aria-labelledby="esc-arrival">
+    <p class="esc-kicker">EVIDENCE / 当前工作台</p><h2 id="esc-arrival" tabindex="-1">已在原文桌。</h2>
+    <div class="esc-row"><label>预选工作台<select id="esc-station"><option value="source">原文桌</option><option value="review">核实桌</option></select></label><button type="button" id="esc-go">走到所选位置</button></div>
+    <p id="esc-status" class="esc-note" role="status" aria-atomic="true">先打开证本，分清原文、后来的解读和原创试例。</p>
+    <section id="esc-source-panel" class="esc-panel" aria-labelledby="esc-source-title">
+     <h3 id="esc-source-title">01 · 向原文借证，不把摘要当原话</h3><p>先选择要读的证本，再明确打开。展示证本只供核对，另按按钮才把证本记入草稿。</p>
+     <div class="esc-row esc-inputs"><label>预选证本<select id="esc-source"><option value="">未选</option></select></label><button type="button" id="esc-read">打开所选证本</button><button type="button" id="esc-write-source">写入证本</button></div>
+     <section id="esc-passage" class="esc-output" tabindex="-1" aria-label="打开的证本和编号原文条">尚未打开一份文本。</section>
+     <a id="esc-source-link" class="esc-source-link" target="_blank" rel="noopener noreferrer" hidden>查看 1751 年英文印本第 6 页 <span aria-hidden="true">↗</span></a>
+     <div class="esc-row esc-inputs"><label>这条引文用来核对什么<select id="esc-anchor"><option value="">未选</option></select></label><label>预选一条完整短引<select id="esc-excerpt"><option value="">未选</option></select></label><button type="button" id="esc-write-citation" class="esc-primary">写入这条引文</button></div>
+     <p class="esc-note">每条短引是原文中一段连续文字，不拼接不同条。编号方便回查，不暗示哪一条符合本题。</p>
+    </section>
+    <section id="esc-review-panel" class="esc-panel" aria-labelledby="esc-review-title" hidden>
+     <h3 id="esc-review-title">02 · 核实两段原创音例</h3><p>听例是为这道题写的，不是历史录音。试听预选、作为证据写入、核对结论是三件不同的动作。</p>
+     <div class="esc-row esc-inputs"><label>预选呈现样本<select id="esc-sample"><option value="">未选</option></select></label><button type="button" id="esc-play">呈现所选样本</button><button type="button" id="esc-stop" disabled>停止</button></div>
+     <label class="esc-toggle"><input type="checkbox" id="esc-visual-only"> 只看时间图，不记作听过</label>
+     <p id="esc-audio-status" class="esc-note" role="status" aria-atomic="true">尚未播放。</p><p id="esc-proof" class="esc-note"></p>
+     <p id="esc-event-clock" class="esc-note" aria-label="当前呈现时钟"></p><section id="esc-event-timeline" class="esc-output" aria-label="当前明确呈现的样本时点"></section>
+     <div class="esc-row esc-inputs"><label>支持样本<select id="esc-support"><option value="">未选</option></select></label><label>用于反验的对照样本<select id="esc-counter"><option value="">未选</option></select></label><label>证据所在时间窗<select id="esc-window"><option value="">未选</option></select></label></div>
+     <div class="esc-row esc-inputs"><label>差别究竟在哪里<select id="esc-reason"><option value="">未选</option></select></label><label>结论能延伸多远<select id="esc-cap"><option value="">未选</option></select></label><button type="button" id="esc-write-claim" class="esc-primary">写入对照论证</button><button type="button" id="esc-check">核对证据链</button></div>
+     <p class="esc-note">核对前须用同一种方式完整呈现支持和对照样本。只看得到的时点不冒充听过，也不代表真实听众反应。</p>
+    </section>
+    <section class="esc-panel" aria-labelledby="esc-draft-title"><h3 id="esc-draft-title">已经写入的证据</h3><div id="esc-draft"></div><button type="button" id="esc-reset">重置本案</button><section id="esc-result" class="esc-output" aria-label="原文对证核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="esc-stage-shell" class="esc-stage" aria-labelledby="esc-stage-title" data-renderer="pending" data-ready="false">
+    <div class="esc-stage-head"><div><p class="esc-kicker">PROOF TABLE / 引文与时间窗</p><h2 id="esc-stage-title" tabindex="-1">原文桌与核实桌</h2></div><div class="esc-stage-actions"><label>观察角度<select id="esc-camera"><option value="side">侧看</option><option value="overhead">俯看</option></select></label><a id="esc-stage-return" class="esc-jump" href="#esc-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="esc-visual-status" class="esc-note" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生对证台操作。</p>
+    <canvas id="esc-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="两张档案桌、已打开的原文短引或明确呈现的样本时间窗" aria-describedby="esc-stage-keys"></canvas>
+    <figcaption id="esc-stage-keys" hidden>点工作台、原文条、样本或时间窗只做预选。请用原生按钮到站、呈现或写入；键盘也可用对应菜单完成同样操作。</figcaption>
+    <p id="esc-fallback" class="esc-note" hidden>没有透视画面。原生选项和已呈现样本的时间文字提供同一证据，不影响原文、写入或核对。</p>
+   </figure>
+  </div>
+  <footer class="esc-reference">只核对有限的公开英文词句和本案自编音例，不把它扩成历史演奏、实际听众、英文水平或大学论文评价。</footer>
+ </main>
+ <noscript><p>打开证本、呈现样本及写入需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>
