@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#293741"><title>回声答句教案台 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/echo-answer-teaching-studio.css">
+<script type="module" src="./src/echo-answer-teaching-studio-game.js"></script>
+</head>
+<body>
+<a class="erl-skip" href="#erl-edit">跳到答句写入</a>
+<header class="erl-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#echo-answer-teaching-studio">学院图谱</a></header>
+<main>
+<header class="erl-intro">
+ <p class="erl-kicker">备课工坊 / 同一提示，两种答句</p><h1>回声答句教案台</h1>
+ <p>给一段固定的提问配一张只定入口、可选音与收束的提示。亲手写两种不同的答句，再回放验证提示是否确实留出了空间。</p>
+ <div class="erl-actions" role="group" aria-label="选择课堂谱例"><button type="button" data-study="guide" aria-pressed="true">引导 · 4/4</button><button type="button" data-study="transfer" aria-pressed="false">迁移 · 6/8</button></div>
+</header>
+<section class="erl-panel erl-listen" id="erl-listen" aria-labelledby="erl-listen-title">
+ <p class="erl-kicker">01 / 听辨席</p><h2 id="erl-listen-title">固定提问不变，听两个实际版本</h2>
+ <div class="erl-actions"><button type="button" id="erl-play-call" class="erl-primary">听固定提问</button><button type="button" id="erl-play-a">提问＋A</button><button type="button" id="erl-play-b">提问＋B</button><button type="button" id="erl-stop" disabled>停止</button></div>
+ <label class="erl-visual-only"><input type="checkbox" id="erl-visual-only"> 只看实际时间与谱面，不记作听过</label>
+ <p id="erl-playhead">试听时间尺待命。</p><p id="erl-proof">尚未完整呈现当前两种答句。</p>
+</section>
+<div class="erl-workspace">
+ <section class="erl-panel" aria-labelledby="erl-stage-title">
+  <p class="erl-kicker">02 / 同一座教室</p><h2 id="erl-stage-title">一张提问桌，两张答句桌</h2>
+  <p id="erl-stage-key" class="erl-note">上轨是固定提问的范围；下两轨只画你已写入的答句。舞台位置只做预选，不改稿、不切换试听范围。</p>
+  <canvas id="erl-canvas" tabindex="0" aria-label="同一时间尺上的提问与 A、B 答句，及原生选择框的舞台等效位置" aria-describedby="erl-stage-key erl-stage-keys"></canvas>
+  <p id="erl-stage-keys" class="erl-note">也可用旁边的原生选择框和写入按钮选择答句与格位。</p>
+  <p id="erl-fallback" class="erl-note" hidden>画面不可用时，用原生选择框和读谱清单完成同样的写入、试听及核对。</p>
+ </section>
+ <section class="erl-panel" id="erl-edit" tabindex="-1" aria-labelledby="erl-edit-title">
+  <p class="erl-kicker">03 / 你的教案与两份草稿</p><h2 id="erl-edit-title">提示给边界，中间由你写</h2>
+  <div id="erl-brief" class="erl-ledger" aria-label="公开拍号与收束约定"></div>
+  <fieldset><legend>共同提示</legend>
+   <label class="erl-one">选一个共同入口<select id="erl-entry"></select></label>
+   <fieldset id="erl-pool" aria-label="提示允许的音高"><legend>允许使用的音高</legend></fieldset>
+   <div class="erl-actions"><button type="button" id="erl-write-cue" class="erl-primary">写入共同提示</button></div>
+   <div id="erl-cue-text" class="erl-ledger" aria-label="当前写入的共同提示"></div>
+  </fieldset>
+  <fieldset><legend>亲手写两种答句</legend>
+   <div class="erl-fields">
+    <label>正在编辑<select id="erl-take"><option value="a">答句 A</option><option value="b">答句 B</option></select></label>
+    <label>新起音的位置<select id="erl-start"></select></label>
+    <label>音的时值<select id="erl-length"></select></label>
+    <label>音高<select id="erl-pitch"></select></label>
+   </div>
+   <p class="erl-note">两版都遵守同一提示。收束前改变实际起音的位置或音高；只拉长同一个音不算另一种答句。</p>
+   <div class="erl-actions"><button type="button" id="erl-write" class="erl-primary">写入这一音</button><button type="button" id="erl-erase">移除这一音</button></div>
+  </fieldset>
+  <p id="erl-status" role="status">先选提示或格位；选中不等于写入。</p>
+  <div id="erl-draft" class="erl-ledger" aria-label="A、B 当前实际写入的音符"></div>
+  <div class="erl-actions"><a href="#erl-listen">回试听席 ↑</a><button type="button" id="erl-check" class="erl-primary" disabled>核对当前两版</button><button type="button" id="erl-reset">清空本案</button></div>
+  <div id="erl-result" class="erl-ledger" tabindex="-1">尚未核对。</div>
+ </section>
+</div>
+<footer>这是本项目原创的成人备课示例。两份答句都由你写，不代表真实学习者回应、课堂观察或教学成效。 <a href="./learning-atlas.html#echo-answer-teaching-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>

@@ -232,7 +232,8 @@
       ],
       "match": "partial",
       "routes": [
-        "rote-to-note-classroom"
+        "rote-to-note-classroom",
+        "echo-answer-teaching-studio"
       ]
     },
     {
