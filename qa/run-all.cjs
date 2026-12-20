@@ -11,9 +11,10 @@ const { pathToFileURL } = require('node:url');
   const root = resolve(__dirname, '..');
   const { FIELD_STUDIES } = await import(pathToFileURL(resolve(root, 'src/field-studies.js')).href);
   const args = process.argv.slice(2);
+  const listFixtures = args.length === 1 && args[0] === '--list-fixtures';
   const keepGoing = args.includes('--keep-going');
   const reviewProvenance = args.includes('--review-provenance');
-  const filters = args.filter(arg => arg !== '--keep-going' && arg !== '--review-provenance');
+  const filters = listFixtures ? [] : args.filter(arg => arg !== '--keep-going' && arg !== '--review-provenance');
   if (filters.some((id) => !FIELD_STUDIES.some((study) => study.id === id))) {
     throw Error('Unknown field study: ' + filters.join(', '));
   }
@@ -73,6 +74,14 @@ const { pathToFileURL } = require('node:url');
   };
   const scripts = selected.flatMap(filesFor);
   const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
+  if (listFixtures) {
+    if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
+    console.log(JSON.stringify({
+      plannedFixtures: planned,
+      rooms: Object.fromEntries(selected.map(room => [room.id, filesFor(room)]))
+    }));
+    return;
+  }
   const provenance = reviewProvenance ? await require('./browser-review-provenance.cjs').probe(root) : null;
   if (provenance) console.log('Browser fixture provenance: ' + JSON.stringify({
     ...provenance.provenance, scope: filters.length ? 'selected' : 'all',
