@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#302539">
+ <title>音栓联接台 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/organ-stop-coupler.css">
+ <script type="module" src="/src/organ-stop-coupler-game.js"></script>
+</head>
+<body class="osc-page">
+ <a class="osc-skip" href="#osc-arrival">跳到音栓联接台</a>
+ <main class="osc">
+  <header class="osc-hero"><div><p class="osc-kicker">PIPE / 三个分部 · 键与管</p><h1>音栓联接台</h1><p>两个设置可以发出同一个音高，却由不同的管列发声。拉出音栓、接通指定键盘，再只停用一列管来定位声音从哪里来。</p></div><a href="/learning-atlas.html#organ-stop-coupler">返回学习图谱</a></header>
+  <div class="osc-jumps"><a id="osc-stage-entry" class="osc-jump" href="#osc-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div id="osc-study" class="osc-row" role="group" aria-label="音栓联接案例"><button type="button" data-osc-case="guide" aria-pressed="true">01 引导</button><button type="button" data-osc-case="transfer" aria-pressed="false">02 换用脚键盘</button></div></div>
+  <section class="osc-brief" aria-labelledby="osc-brief-title"><h2 id="osc-brief-title">本轮任务书</h2><p id="osc-brief">先区分哪一部的键被按下，再查实际哪一列管发声。</p></section>
+  <div class="osc-layout">
+   <section class="osc-console" aria-labelledby="osc-arrival">
+    <p class="osc-kicker">CONSOLE / 当前工作台</p><h2 id="osc-arrival" tabindex="-1">开柜说明</h2>
+    <div class="osc-row"><label>预选工作台<select id="osc-station"><option value="">未选</option></select></label><button type="button" id="osc-go">走到所选位置</button><button type="button" id="osc-stop" disabled>停止呈现</button></div>
+    <p id="osc-audio-status" class="osc-note" role="status" aria-atomic="true">尚未呈现。</p>
+    <section id="osc-reference-panel" class="osc-panel" aria-labelledby="osc-reference-title">
+     <h3 id="osc-reference-title">01 · 查键盘、管列与联键方向</h3><p>每列管属于一个分部。同一分部可有多个音栓；联键让别的键盘直接触发这个分部。本课设定只联接一段，不会经第三部分继续传递。</p>
+     <button type="button" id="osc-read" class="osc-primary">打开本台规格与短谱</button>
+    </section>
+    <section id="osc-spec" class="osc-output" aria-label="明确打开的分部、音栓、联键、短谱和来源"></section>
+    <section id="osc-console-panel" class="osc-panel" aria-labelledby="osc-console-title" hidden>
+     <h3 id="osc-console-title">02 · 分开写入音栓和联键</h3><p>选中一个控件只是预选。拉出音栓改变可发声的管列，接通联键改变哪些键能触发哪一部；两者不是同一个操作。</p>
+     <div class="osc-row osc-inputs"><label>预选管列的音栓<select id="osc-stop-choice"><option value="">未选</option></select></label><button type="button" id="osc-stop-enable" class="osc-primary">拉出此音栓</button><button type="button" id="osc-stop-disable">推回此音栓</button></div>
+     <div class="osc-row osc-inputs"><label>预选联键方向<select id="osc-coupler-choice"><option value="">未选</option></select></label><button type="button" id="osc-coupler-enable" class="osc-primary">接通此联键</button><button type="button" id="osc-coupler-disable">断开此联键</button></div>
+    </section>
+    <section id="osc-review-panel" class="osc-panel" aria-labelledby="osc-review-title" hidden>
+     <h3 id="osc-review-title">03 · 用同一段键找发声管</h3><p>先呈现完整配置，再只呈现任务所指键盘。选定一列管作对照，只在第三种呈现中临时停用它，不改变已拉出的音栓。</p>
+     <div class="osc-row osc-inputs"><label>对照中暂不发声的音栓<select id="osc-probe"><option value="">未选</option></select></label><button type="button" id="osc-probe-write">写入对照管列</button></div>
+     <div class="osc-row"><button type="button" id="osc-play-mix">呈现完整短谱</button><button type="button" id="osc-play-target">呈现指定键盘</button><button type="button" id="osc-play-isolated">暂去指定管列后呈现</button></div>
+     <label class="osc-toggle"><input id="osc-visual-only" type="checkbox"> 只看管列与时序，不记作听过</label>
+     <p id="osc-playhead" class="osc-note" aria-label="当前呈现的短谱时间"></p><p id="osc-proof" class="osc-note"></p>
+     <section id="osc-event-timeline" class="osc-output" aria-label="明确呈现的按键、管列和实际输出音高"></section>
+     <div class="osc-row osc-inputs"><label>证据来自哪次按键<select id="osc-witness-key"><option value="">未选</option></select></label><label>比较中确实失去的音高<select id="osc-witness-midi"><option value="">未选</option></select></label><button type="button" id="osc-witness-write">写入按键和音高</button></div>
+     <button type="button" id="osc-check" class="osc-primary">核对配置与发声证据</button>
+    </section>
+    <p id="osc-status" role="status" aria-atomic="true"></p>
+    <section class="osc-panel" aria-labelledby="osc-draft-title"><h3 id="osc-draft-title">已经写入的设置与证据</h3><div id="osc-draft"></div><button type="button" id="osc-reset">重置本案</button><section id="osc-result" class="osc-output" aria-label="音栓与联键核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="osc-stage-shell" class="osc-stage" aria-labelledby="osc-stage-title" data-renderer="pending" data-ready="false">
+    <div class="osc-stage-head"><div><p class="osc-kicker">CABINET / 键的来源与管的位置</p><h2 id="osc-stage-title" tabindex="-1">三分部管风琴剖面</h2></div><div class="osc-stage-actions"><label>观察角度<select id="osc-camera"><option value="side">柜前</option><option value="overhead">俯看</option></select></label><a id="osc-stage-return" class="osc-jump" href="#osc-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="osc-visual-status" class="osc-note" role="status" aria-atomic="true">空间柜体就绪后会显示。画布不可用时，可用原生控件继续。</p>
+    <canvas id="osc-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="分部管列、键盘与可预选的音栓和联键" aria-describedby="osc-stage-keys"></canvas>
+    <figcaption id="osc-stage-keys" hidden>场景里的站牌、音栓、联键和按键只预选。拉出、接通和呈现仍需明确按按钮。呈现时，实线连同部，虚线连到另一部；线和管列只跟随实际排程。</figcaption>
+    <p id="osc-fallback" class="osc-note" hidden>没有透视画面。可用原生控件写入同一设置，并用事件表对照每次按键触发的管列和实际音高。</p>
+   </figure>
+  </div>
+  <footer class="osc-reference">本台是原创三分部模型和合成短谱。这里听到的是便于比较的合成音，不是真实风管的音色、演奏鉴定或管风琴维修说明。</footer>
+ </main>
+ <noscript><p>打开规格、写入和呈现需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>

@@ -44,6 +44,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-baseline.cjs', 'phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];
+    if (id === 'organ-stop-coupler') return ['organ-stop-coupler-ui.cjs','organ-stop-coupler-pcm.cjs'];
     if (id === 'picture-recut-alignment') return ['picture-recut-alignment-ui.cjs','picture-recut-alignment-pcm.cjs'];
     if (id === 'archive-revision-dispatch') return ['archive-revision-dispatch.cjs','archive-revision-dispatch-pcm.cjs'];
     if (id === 'english-source-counterclaim') return ['english-source-counterclaim.cjs','english-source-counterclaim-pcm.cjs'];
