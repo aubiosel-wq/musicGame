@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#272633">
+ <title>合唱曲目试配厅 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/choral-repertoire-hall.css">
+ <script type="module" src="/src/choral-repertoire-hall-game.js"></script>
+</head>
+<body class="crh-page">
+ <a class="crh-skip" href="#crh-arrival">跳到试配台</a>
+ <main class="crh">
+  <header class="crh-hero"><div><p class="crh-kicker">S07 / 音乐教育 · 虚构排练任务</p><h1>合唱曲目试配厅</h1><p>先为这一次排练读谱、分声部听，再挑一张适合当前条件的谱卡，并指出证据落在哪一小节。</p></div><a href="/learning-atlas.html#choral-repertoire-hall">返回学习图谱</a></header>
+  <div class="crh-jump-row"><a id="crh-stage-entry" class="crh-stage-entry" href="#crh-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="crh-buttons" role="group" aria-label="虚构排练小组"><button type="button" data-crh-study="guide" aria-pressed="true">01 引导</button><button type="button" data-crh-study="transfer" aria-pressed="false">02 换条件</button></div></div>
+  <section class="crh-case" aria-labelledby="crh-case-title"><h2 id="crh-case-title">本次排练条件</h2><p id="crh-brief">给定音域和进入关系只是这个排练小组的任务条件。</p></section>
+  <div class="crh-layout">
+   <section class="crh-console" aria-labelledby="crh-arrival">
+    <p class="crh-kicker">REHEARSAL / 当前工作台</p><h2 id="crh-arrival" tabindex="-1">曲目架</h2>
+    <div class="crh-dock"><label>所选工作台<select id="crh-station"><option value="">未选</option></select></label><button id="crh-go" type="button">走到所选位置</button></div>
+    <div class="crh-dock"><label>正在挑选的谱卡<select id="crh-score"><option value="">未选</option></select></label></div>
+    <section id="crh-shelves-panel" class="crh-panel" aria-labelledby="crh-shelves-title"><h3 id="crh-shelves-title">01 · 在曲目架翻阅原谱</h3><p>谱卡名称匿名。打开再读两部音符，小心只看音域就漏掉两部如何接在一起。</p><button id="crh-read" class="crh-primary" type="button">翻阅所选谱卡</button></section>
+    <section id="crh-dossier" class="crh-output" aria-label="已打开谱卡的分声部音符" tabindex="-1"></section>
+    <section id="crh-stage-panel" class="crh-panel" aria-labelledby="crh-audio-title" hidden><h3 id="crh-audio-title">02 · 在试听台分部听</h3><p>每个版本共用同一小节时间尺。先任选分部，再用合听对照；切换或到站不自动播放。</p><div class="crh-dock"><label>听哪一部<select id="crh-mode"><option value="mix">两部合听</option><option value="upper">单听上声部</option><option value="lower">单听下声部</option></select></label><button id="crh-play" type="button" class="crh-primary">试听已开的谱卡</button><button id="crh-stop" type="button" disabled>停止</button></div><p id="crh-clock" class="crh-muted" role="status" aria-atomic="true">尚未播放。</p><p id="crh-proof" class="crh-muted"></p></section>
+    <section id="crh-decision-panel" class="crh-panel" aria-labelledby="crh-decision-title" hidden><h3 id="crh-decision-title">03 · 在选曲席引用一小节</h3><p>选择本次排练适合的谱卡，并指出哪一小节里两部有足够重叠，其中一部是新进入，另一部还在持续。</p><div class="crh-dock"><label>要选的谱卡<select id="crh-choice"><option value="">未选</option></select></label><label>引用的小节<select id="crh-window"><option value="">未选</option></select></label></div><div class="crh-dock"><button id="crh-write" type="button" class="crh-primary">写入选曲与小节</button><button id="crh-check" type="button">核对这次选曲</button></div></section>
+    <p id="crh-status" role="status" aria-atomic="true"></p>
+    <section class="crh-panel" aria-labelledby="crh-draft-title"><h3 id="crh-draft-title">已写选曲单</h3><div id="crh-draft"></div><button id="crh-reset" type="button">重置本次试配</button><section id="crh-result" class="crh-output" aria-label="试配核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure class="crh-stage" aria-labelledby="crh-stage-title">
+    <div class="crh-stage-head"><div><p class="crh-kicker">REHEARSAL HALL / 透视谱台</p><h2 id="crh-stage-title" tabindex="-1">曲目架、两部排练台与选曲席</h2></div><div class="crh-stage-actions"><div class="crh-buttons" role="group" aria-label="场景视角"><button type="button" data-crh-view="aisle" aria-pressed="true">走廊</button><button type="button" data-crh-view="gallery" aria-pressed="false">看台</button></div><a id="crh-stage-return" class="crh-stage-return" href="#crh-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <canvas id="crh-canvas" tabindex="0" aria-label="合唱试配厅和三小节的分声部时间条" aria-describedby="crh-stage-keys"></canvas>
+    <figcaption id="crh-stage-keys">点选场景中的工作台或谱卡，或聚焦后用左右键选择。到站、翻阅、试听和写入要用各自的按钮；时间条只表现已打开的谱卡，不指出该选哪一张。</figcaption>
+    <p id="crh-fallback" class="crh-muted" hidden>当前无法画出空间。试配台的到站、翻谱、两部音符时间、试听和核对仍可使用。</p>
+   </figure>
+  </div>
+  <footer class="crh-foot">短谱和声音均为原创示意；只核对虚构排练小组的任务条件，不评价真实学生、声部健康、合唱艺术或课程学分。</footer>
+ </main>
+</body></html>

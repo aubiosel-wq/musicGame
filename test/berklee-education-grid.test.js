@@ -62,3 +62,12 @@ test('clarinet register bridge is one partial ME-431 probe with no credit equiva
  assert.deepEqual(r.routes,['clarinet-register-bridge']);assert.equal(r.match,'partial');
  assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');assert.equal(d.gameCredits,null);
 });
+
+test('choral repertoire is one bounded ME-383 probe distinct from ME-321',()=>{
+ const rows=d.educationCoreRows;
+ assert.deepEqual(rows.find(r=>r.row==='ME-383').routes,['choral-repertoire-hall']);
+ assert.equal(rows.find(r=>r.row==='ME-383').match,'partial');
+ assert.deepEqual(rows.find(r=>r.row==='ME-321').routes,['school-choir-release-room']);
+ assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
+ assert.equal(d.degreeCoverage,null);
+});

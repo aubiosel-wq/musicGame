@@ -315,8 +315,10 @@
           1
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": [
+        "choral-repertoire-hall"
+      ]
     },
     {
       "row": "ME-381",

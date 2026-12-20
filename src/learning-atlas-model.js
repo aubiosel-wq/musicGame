@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'choral-repertoire-hall': { area:'stage', focus:'分部读谱和试听，按虚构小组的声部写作区间选曲，引用独立入声仍重叠的小节。', before:['school-choir-release-room','evidence-rehearsal-desk'] },
   'occlusion-routing-corridor': { area:'studio', focus:'到站听测试音，区分等距路径、有限墙段、独立两段保留和同数字能量整体减弱。', before:['early-field','mid-side-capture-bay'] },
   'provenance-independence-archive': { area:'culture', focus:'从原件库、谱系台到论证席，辨明两份旁证是共用一个来源，还是来自独立见证；保留异议和未厘清。', before:['evidence-vault','version-scanner'] },
   'shamisen-resonance-witness': { area:'culture', focus:'比较三味线背景下原创合成样本的共同基音、较亮起音与持续后段成分，按自己选中的窗写证据。', before:['shakuhachi-notation-room','japanese-genre-cue-archive'] },
