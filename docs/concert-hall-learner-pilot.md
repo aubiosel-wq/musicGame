@@ -32,3 +32,5 @@
 默认不启用「跟拍检查」；若作为另一个得到同意的条件使用，单独标记条件、输出类别和是否应用，不能并入默认试次。显示的误差或偏移混有跟拍习惯、输入/输出路径和浏览器时钟，不是从设备测出的延迟。凭耳朵只报告是否听见、是否感到中断；不要报毫秒，也不把首帧 Canvas 绘制或排程当成实际画面/声音。浏览器的 getOutputTimestamp() 是时钟对照估算；规范明确其上下文时刻与 currentTime 的差不能当可靠输出延迟。即使记录 outputLatency 也只获得浏览器对输出段的估计，不是指尖到扬声器的测量。需要实际延迟时另用同一计时基准采集物理触发与声学/光学输出，或做定义清楚的环回；普通物理试玩不具备这些证据。[W3C Web Audio 时钟对照](https://www.w3.org/TR/webaudio-1.1/#dom-audiocontext-getoutputtimestamp)、[输出估计](https://www.w3.org/TR/webaudio-1.1/#dom-audiocontext-outputlatency)。
 
 分别查阅[安装版 Safari 操作者验收（O）](concert-hall-physical-check.md)与[受控软件探针（S）](../qa/concert-hall-quality-probe.cjs)。三类证据不合并成一个总分，不据此认定本科课程覆盖、普遍设备表现或 3A。
+
+另备[教师独立盲审空表](concert-hall-teacher-blind-rubric.md)。其中合奏厅 7/8 指挥为独立支线，不是首玩 3:2 → 六八拍潮汐室的成绩；合成例只给评审。
