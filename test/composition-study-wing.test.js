@@ -77,3 +77,9 @@ test('authentic source phrase evidence is not full historical analysis',()=>{
  const broad=checked.slots.find(s=>s.code==='MLAN-311').targets.find(t=>t.id==='historical-analysis');
  assert.equal(broad.status,'next');assert.deepEqual(broad.evidence,[]);
 });
+test('numbered orchestra exercise stays a local CM-441 software slice',()=>{
+ const checked=readCompositionStudyWing(get());
+ const owners=checked.slots.flatMap(s=>s.targets.flatMap(t=>t.evidence.filter(e=>e.roomId==='orchestra-score-foundry').map(e=>[s.code,t.id,t.status])));
+ assert.deepEqual(owners,[['CM-441','numbered-orchestra-sketch','software-slice']]);
+ assert.equal(checked.slots.find(s=>s.code==='CM-441').targets.find(t=>t.id==='orchestra-score').status,'next');
+});

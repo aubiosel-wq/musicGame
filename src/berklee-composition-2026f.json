@@ -536,11 +536,25 @@
           "limit": "原型只覆盖少量虚拟分部及位置/电平，不是全交响配置或实录。"
         },
         {
+          "id": "numbered-orchestra-sketch",
+          "action": "给原创 16 小节写四段配器及有限移调与入场提示，完整试听后导出总谱与 23 份编号分谱。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "orchestra-score-foundry",
+              "model": "src/orchestra-score-foundry-model.js",
+              "tests": "test/orchestra-score-foundry.test.js",
+              "criterion": "固定原作音符、实际移调、独立静默提示和编号分谱分别核对。"
+            }
+          ],
+          "limit": "是固定长度的原创软件草稿；真人通读、演奏习惯、长篇配器与印刷分页仍未认证。"
+        },
+        {
           "id": "orchestra-score",
           "action": "将具名原创钢琴／室内乐段落扩成完整交响编制，交付总谱、全套分谱和试读记录。",
           "status": "next",
           "evidence": [],
-          "limit": "尚无完整家族、多段全管弦骨架、谱面导出与合奏人员验收。"
+          "limit": "已有 16 小节软件草稿；完整作品的分谱可用性、真人试读、角色安排与印刷分页仍须分别验收。"
         }
       ]
     },

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25343a">
+<title>交响总谱工房 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/orchestra-score-foundry.css">
+<script type="module" src="./src/orchestra-score-foundry-game.js"></script>
+</head>
+<body>
+<a class="osf-skip" href="#osf-score-controls">跳到谱面控件</a>
+<header class="osf-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./composition-study-wing.html">作曲研习翼</a></header>
+<main>
+<header class="osf-intro">
+  <p class="osf-kicker">配器工房 / 指挥台与谱务桌</p>
+  <h1>交响总谱工房</h1>
+  <p>把原创十六小节《潮塔》交给一支编号乐队。在 A–D 段之间交接主奏，再核对移调谱音和小号的无声提示谱记。总谱、独立分谱和合成回放共用同一份写谱草稿。</p>
+  <nav class="osf-jumps" aria-label="工房内导航"><a href="#osf-score-controls">读谱</a><a href="#osf-edit">写谱</a><a href="#osf-listen">试排</a><a href="#osf-library">分谱包</a></nav>
+</header>
+<section class="osf-panel osf-stage" aria-labelledby="osf-stage-title">
+  <div class="osf-heading"><div><p class="osf-kicker">01 / 指挥台</p><h2 id="osf-stage-title">从席位看总谱</h2></div><span class="osf-tag" aria-label="总谱排练字母 A 至 D">A–D / 潮塔</span></div>
+  <div class="osf-fields osf-view" id="osf-score-controls" role="group" aria-label="独立的谱面查看选择">
+    <label>排练段<select id="osf-view-segment"></select></label>
+    <label>乐器家族<select id="osf-view-family"></select></label>
+    <label>编号分谱<select id="osf-view-part"></select></label>
+    <label>音高读法<select id="osf-view-pitch"><option value="concert">实音</option><option value="written">书写音</option></select></label>
+  </div>
+  <div class="osf-actions osf-pages"><button type="button" id="osf-view-prev" disabled>上一排练段</button><button type="button" id="osf-view-next">下一排练段</button><a href="#osf-edit">去写谱桌 ↓</a></div>
+  <p id="osf-stage-key" class="osf-note">查看范围不改变草稿或正在播放的范围。实音／书写音只换读法，不改听到的音高。谱面只显示已写入的事件与固定骨架。</p>
+  <canvas id="osf-canvas" tabindex="0" aria-label="交响乐队的四座家族阶台、编号席位及四小节谱面" aria-describedby="osf-stage-key osf-stage-keys"></canvas>
+  <p id="osf-stage-keys" class="osf-note">点击阶台、席位或排练字母，只改变查看范围。左右方向键翻排练段，也可直接用上方的原生选择框。</p>
+  <p id="osf-fallback" class="osf-note" hidden>画面不可用时，仍可用上面的选择框查看同一份谱面，并继续写谱、试排和导出。</p>
+  <div id="osf-score-text" class="osf-ledger" aria-label="当前可见谱段、家族和分谱的文字读谱"></div>
+</section>
+<div class="osf-workspace">
+<section class="osf-panel" id="osf-edit" aria-labelledby="osf-edit-title">
+  <p class="osf-kicker">02 / 配器与移调</p><h2 id="osf-edit-title">写下实际交接</h2>
+  <div id="osf-brief" class="osf-ledger" aria-label="原作、写谱与核对简报"></div>
+  <fieldset><legend>配器路线</legend>
+    <div class="osf-fields"><label>要写的排练段<select id="osf-edit-segment"></select></label><label>主奏席位<select id="osf-edit-lead"></select></label><label>支撑家族<select id="osf-edit-support"></select></label><label>伴奏节律<select id="osf-edit-motion"></select></label></div>
+    <div class="osf-actions"><button type="button" id="osf-write-segment" class="osf-primary">写入配器</button><button type="button" id="osf-clear-segment">清空此排练段</button></div>
+  </fieldset>
+  <fieldset><legend>书写音</legend>
+    <p id="osf-written-task" class="osf-note"></p>
+    <div class="osf-fields"><label>谱音位置<select id="osf-written-id"></select></label><label>要写下的音高<select id="osf-written-pitch" aria-describedby="osf-written-task"></select></label></div>
+    <div class="osf-actions"><button type="button" id="osf-write-note" class="osf-primary">写入谱音</button></div>
+  </fieldset>
+  <fieldset><legend>小号 2 / 无声提示谱记</legend>
+    <p class="osf-note">写下提供提示的分谱、落点与接收分谱的书写音。提示不是小号 2 的起音。</p>
+    <div class="osf-fields"><label>提示来源席位<select id="osf-cue-source"></select></label><label>提示坐标<select id="osf-cue-tick"></select></label><label>小号上的书写音<select id="osf-cue-pitch"></select></label></div>
+    <div class="osf-actions"><button type="button" id="osf-write-cue" class="osf-primary">写入提示谱记</button><button type="button" id="osf-clear-cue">清除提示谱记</button></div>
+  </fieldset>
+  <p id="osf-status" role="status">查看谱面或选择要写的排练段。</p>
+</section>
+<div class="osf-stack">
+<section class="osf-panel" id="osf-listen" aria-labelledby="osf-listen-title">
+  <p class="osf-kicker">03 / 合成试排</p><h2 id="osf-listen-title">听这份草稿实际如何发声</h2>
+  <p>可按乐器家族、分谱或选段单独试排。草稿里的错音仍按实际写法换算，不会自动改正。这里没有真实乐团录音。</p>
+  <div class="osf-fields"><label>试排声部范围<select id="osf-play-scope"></select></label><label>试排时间范围<select id="osf-play-window"></select></label></div>
+  <div class="osf-actions"><button type="button" id="osf-play" class="osf-primary">开始试排</button><button type="button" id="osf-stop" disabled>停止试排</button></div>
+  <label class="osf-visual-only"><input type="checkbox" id="osf-visual-only"> 只读谱与时间坐标，不记作听过</label>
+  <p id="osf-playhead">试排时间尺待命。</p><p id="osf-play-proof">当前草稿尚未完成试排。</p>
+  <div class="osf-actions"><button type="button" id="osf-check" class="osf-primary" disabled>核对当前草稿</button><button type="button" id="osf-reset">清空草稿</button></div>
+  <div id="osf-result" class="osf-ledger" tabindex="-1">尚未核对。</div>
+</section>
+<section class="osf-panel" id="osf-library" aria-labelledby="osf-library-title">
+  <p class="osf-kicker">04 / 谱务桌</p><h2 id="osf-library-title">把总谱和 23 份分谱交在一起</h2>
+  <p>分谱用稳定编号与排练字母对齐。下载在本机生成的 MusicXML 草稿包，不会上传或发布。个别外部软件可能把提示谱记播成声音；核对无声提示时请以本页回放为准。软件核对不代表真实试排、可印刷性或课程学分。</p>
+  <div id="osf-draft" class="osf-ledger" aria-label="当前写入的配器、谱音和提示谱记"></div>
+  <div class="osf-actions"><button type="button" id="osf-export-current" class="osf-primary" disabled>下载当前分谱包</button></div>
+  <p id="osf-packet-status" role="status">尚未生成分谱包。</p>
+</section>
+</div>
+</div>
+<footer>《潮塔》为本项目原创；只核对本工房的乐谱、发声与分谱一致性，不替代真实乐团试排。 <a href="./learning-atlas.html#orchestra-score-foundry">回学院图谱</a></footer>
+</main>
+</body>
+</html>
