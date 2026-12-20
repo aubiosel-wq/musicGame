@@ -145,16 +145,19 @@ function geometry() {
   return faces;
 }
 
-function camera(width, height) {
+function camera(width, height, viewpoint) {
   const vertical = width / height < 1.75;
   const x0 = width / 2;
   const y0 = height * (vertical ? .47 : .50);
   const zoom = Math.min(width / (vertical ? 23.5 : 25), height / 11.9) * 27;
   const pitch = vertical ? .153 : .155;
+  const podium = viewpoint === 'podium';
+  const eyeHeight = (vertical ? 5.65 : 5.4) - (podium ? .42 : 0);
+  const eyeDistance = (vertical ? 17.8 : 16.9) - (podium ? 2.05 : 0);
   const c = Math.cos(pitch), s = Math.sin(pitch);
   return ([x, y, z]) => {
-    const yRel = y - (vertical ? 5.65 : 5.4);
-    const zRel = z + (vertical ? 17.8 : 16.9);
+    const yRel = y - eyeHeight;
+    const zRel = z + eyeDistance;
     const depth = c * zRel - s * yRel;
     return [x0 + zoom * x / depth, y0 - zoom * (c * yRel + s * zRel) / depth, depth];
   };
@@ -187,7 +190,7 @@ function radial(ctx, x, y, r, center, edge) {
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
-function background(ctx, w, h, project, faces) {
+function background(ctx, w, h, project, faces, viewpoint) {
   const fill = ctx.createLinearGradient(0, 0, 0, h);
   fill.addColorStop(0, '#060815');
   fill.addColorStop(.39, '#24202e');
@@ -230,6 +233,10 @@ function background(ctx, w, h, project, faces) {
   shade.addColorStop(1, '#030510a8');
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, w, h);
+  // A steady practical on the podium desk: it is not a beat or voice light.
+  if (viewpoint === 'podium') {
+    line(ctx, project(v(-.60, 2.04, 2.19)), project(v(.60, 2.04, 2.19)), '#f8d7a1', Math.max(1.25, w * .00135));
+  }
   // Fixed section plaques map the world objects to the accessible control labels.
   for (const { label, x, z, glow } of ENSEMBLES) {
     const p = project(v(x, .91, z - 1.44));
@@ -313,21 +320,26 @@ export function mountConcertHall(canvas) {
   const win = doc?.defaultView;
   const quietIdle = Symbol('quiet-idle'), quietFinish = Symbol('quiet-finish');
   let w = 0, h = 0, ratio = 1, measuredDpr = 1, project, disposed = false, needsSize = true;
-  let current = {}, lastPaint = null, observer;
+  let current = {}, lastPaint = null, observer, projectedViewpoint;
   let visibleLost = false, bufferLost = false, resetTransform = false, resetBackplate = false;
-  const size = (dpr) => {
+  const size = (dpr, viewpoint) => {
     const rect = canvas.getBoundingClientRect();
     const nextW = Math.max(1, Math.round(rect.width));
     const nextH = Math.max(1, Math.round(rect.height));
     const nextRatio = clamp(dpr, 1, Math.min(1.75, 1760 / nextW));
     measuredDpr = dpr;
-    if (nextW !== w || nextH !== h || nextRatio !== ratio) {
+    const resized = nextW !== w || nextH !== h || nextRatio !== ratio;
+    if (resized) {
       w = nextW; h = nextH; ratio = nextRatio;
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
+      resetTransform = true;
+    }
+    if (resized || viewpoint !== projectedViewpoint) {
+      projectedViewpoint = viewpoint;
+      project = camera(w, h, viewpoint);
+      resetBackplate = true;
       lastPaint = null;
-      project = camera(w, h);
-      resetTransform = resetBackplate = true;
     }
     if (resetTransform) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -337,7 +349,7 @@ export function mountConcertHall(canvas) {
       buffer.width = canvas.width;
       buffer.height = canvas.height;
       bufferCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      background(bufferCtx, w, h, project, faces);
+      background(bufferCtx, w, h, project, faces, viewpoint);
       resetBackplate = false;
     }
     needsSize = false;
@@ -346,7 +358,8 @@ export function mountConcertHall(canvas) {
   const draw = () => {
     if (disposed || visibleLost) return;
     const dpr = win?.devicePixelRatio || 1;
-    if (needsSize || !observer || measuredDpr !== dpr) size(dpr);
+    const viewpoint = current.viewpoint === 'podium' ? 'podium' : 'audience';
+    if (needsSize || !observer || measuredDpr !== dpr || viewpoint !== projectedViewpoint) size(dpr, viewpoint);
     if (w < 2 || h < 2) return;
     const still = Boolean(current.reducedMotion);
     // Keep the caller's clock and feedback ticks. In ordinary motion only
@@ -359,7 +372,7 @@ export function mountConcertHall(canvas) {
     if (signature !== null && signature === lastPaint) return;
     lastPaint = null;
     if (bufferCtx && !bufferLost) ctx.drawImage(buffer, 0, 0, w, h);
-    else background(ctx, w, h, project, faces);
+    else background(ctx, w, h, project, faces, viewpoint);
     const pulse = current.running ? energy(current.pulse) : 0;
     lightEnsemble(ctx, project, w, ENSEMBLES[0], current.groupA, still);
     lightEnsemble(ctx, project, w, ENSEMBLES[1], current.groupB, still);

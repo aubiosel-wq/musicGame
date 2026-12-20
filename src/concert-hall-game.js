@@ -97,8 +97,9 @@ function phase(message) {
   }
 }
 
-function renderStage(state = idle) {
-  scene?.render({ ...state, reducedMotion: reducedMotion.matches });
+function renderStage(state = idle, stageMode = mode) {
+  const viewpoint = stageMode === 'poly-guided' ? 'podium' : 'audience';
+  scene?.render({ ...state, reducedMotion: reducedMotion.matches, viewpoint });
 }
 
 function reflectAudition(round) {
@@ -173,7 +174,7 @@ function resetButtons() {
   }
 }
 
-function stop({ finished = false, hard = false } = {}) {
+function stop({ finished = false, hard = false, stageMode = mode } = {}) {
   conductingSpaceOwner = null;
   const round = active;
   const disconnectNow = round && (hard || context?.state !== 'running');
@@ -211,7 +212,7 @@ function stop({ finished = false, hard = false } = {}) {
   showRecovery();
   showConductingRecovery();
   if (returnAuditionFocus && !document.hidden) el.listen.focus({ preventScroll: true });
-  renderStage({ ...idle, finish: finished });
+  renderStage({ ...idle, finish: finished }, stageMode);
   return true;
 }
 
@@ -239,7 +240,7 @@ function select(next) {
   calibration.cancel('测量停止。');
   if (!Object.hasOwn(copy, next) || (next === 'transfer' && !transferOpen) ||
     (next === 'poly-transfer' && !polyTransferOpen)) return;
-  stop();
+  stop({ stageMode: next });
   mode = next;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === next));
   [el.title.textContent, el.instructions.textContent] = copy[next];

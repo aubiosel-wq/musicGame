@@ -277,3 +277,24 @@ test('a failed draw may not seal a quiet signature before the next successful fr
   room.render({ ...quiet, finish: true });
   assert.equal(main.copies, 3);
 });
+
+test('a deliberate podium cut rebuilds one backplate, never repaints static guide by clock, and returns exact canonical pose',()=>{
+ const {main,buffer,room}=harness();
+ const crowd=structuredClone(main.frame), back=buffer.direct;
+ const initial=main.copies, scale=main.transforms.length;
+ room.render({...quiet,viewpoint:'audience'});
+ assert.equal(main.copies,initial);
+ room.render({...quiet,viewpoint:'podium'});
+ assert.equal(main.copies,initial+1);
+ assert.equal(buffer.direct,back+1);
+ assert.equal(main.transforms.length,scale,'same-size camera cut must not reset visible resolution');
+ assert.notDeepEqual(main.frame,crowd);
+ const podium=structuredClone(main.frame);
+ for(let i=0;i<32;i++)room.render({...quiet,pulse:i/32,viewpoint:'podium'});
+ assert.equal(main.copies,initial+1);assert.equal(buffer.direct,back+1);
+ assert.deepEqual(main.frame,podium);
+ room.render({...quiet,viewpoint:'audience'});
+ assert.equal(main.copies,initial+2);assert.equal(buffer.direct,back+2);
+ assert.deepEqual(main.frame,crowd);
+ room.render({...quiet,viewpoint:'some-other-coordinates'});assert.equal(main.copies,initial+2);
+});
