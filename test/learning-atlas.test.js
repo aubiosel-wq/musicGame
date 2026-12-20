@@ -186,3 +186,13 @@ test('Javanese gong-cycle room stays distinct from Balinese interlock and does n
   assert.deepEqual(result.before,['adi-tala-entry-court','balinese-three-tone-interlock']);
   assert.equal(catalog.find(row=>row.id==='balinese-three-tone-interlock').file,'balinese-three-tone-interlock.html');
 });
+
+test('hemiola is searchable as a distinct cross-bar grouping practice without a prerequisite lock',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=searchAtlas(catalog,'重音跨线桥')[0];
+  assert.equal(room?.id,'hemiola-bridge');
+  assert.equal(room.file,'hemiola-bridge.html');
+  assert.equal(room.area,'pulse');
+  assert.deepEqual(room.before,['compound-tide','rhythm-crossroads']);
+  assert.notEqual(room.file,catalog.find(x=>x.id==='compound-tide').file);
+});

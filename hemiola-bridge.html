@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#1c263a">
+ <title>重音跨线桥 · Overtone Music Academy</title>
+ <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/styles.css">
+ <link rel="stylesheet" href="/src/hemiola-bridge.css">
+ <script type="module" src="/src/hemiola-bridge-game.js"></script>
+</head>
+<body class="hb-page">
+ <a class="hb-skip" href="#hb-work">跳到桥上工作台</a>
+ <main class="hb-main">
+  <header class="hb-hero">
+   <div><p class="hb-kicker">METER / 桥拱与不动的小节线</p><h1>重音跨线桥</h1>
+   <p>同一串拍石、同一份三拍子。换一组重音，听听乐句怎么跨过小节线，又在哪里回到写定的第一拍。</p></div>
+   <a href="/learning-atlas.html#hemiola-bridge">返回学习图谱</a>
+  </header>
+  <nav class="hb-controls" aria-label="选择案例或跳到相应区域">
+   <button type="button" data-hb-case="guide" aria-pressed="true">01 · 排练导练</button>
+   <button type="button" data-hb-case="transfer" aria-pressed="false">02 · 新旋律迁移</button>
+   <a id="hb-stage-entry" href="#hb-stage-title">查看重音跨线桥 ↓</a>
+  </nav>
+  <section class="hb-intro" aria-labelledby="hb-brief-title">
+   <h2 id="hb-brief-title">桥上任务</h2><p id="hb-brief"></p>
+   <button type="button" class="hb-primary" id="hb-open">打开本轮工作谱</button>
+   <p id="hb-score-head" hidden>两小节 <strong>3/4</strong> 的印刷线不随重音移动。</p>
+   <ol id="hb-score" class="hb-score" aria-label="原谱拍位和音高"></ol>
+  </section>
+  <div class="hb-layout">
+   <figure id="hb-stage-shell" class="hb-stage" aria-labelledby="hb-stage-title" data-renderer="pending" data-ready="false">
+    <div class="hb-stage-header">
+     <div><p class="hb-kicker">SPAN / 固定拍石与可换的桥拱</p><h2 id="hb-stage-title" tabindex="-1">两小节的桥面</h2></div>
+     <label>观察角度<select id="hb-view"><option value="perspective">斜看</option><option value="top">俯看</option></select></label>
+    </div>
+    <canvas id="hb-canvas" hidden aria-hidden="true"></canvas>
+    <figcaption>
+     <p id="hb-stage-note">正在准备场景。</p>
+     <p id="hb-fallback" hidden>无需画布。下方的拍位按钮与桥上拍石编辑同一草稿；音频和原始事件均不依赖画布。</p>
+     <a href="#hb-work">跳到编辑和核对</a>
+    </figcaption>
+   </figure>
+   <section id="hb-work" class="hb-work" tabindex="-1" aria-labelledby="hb-work-title">
+    <h2 id="hb-work-title">桥上工作台</h2>
+    <section class="hb-panel" aria-labelledby="hb-compare-title">
+     <h3 id="hb-compare-title">01 · 对照原谱、甲、乙</h3>
+     <p>三份使用相同的拍位与音高。可切换到只看实际事件；对照记录按同一种方式核对。</p>
+     <label class="hb-toggle"><input type="checkbox" id="hb-visual">只看事件，不记作听过</label>
+     <div class="hb-controls">
+      <button type="button" data-hb-play="score" disabled>呈现原谱</button>
+      <button type="button" data-hb-play="a" disabled>呈现甲</button>
+      <button type="button" data-hb-play="b" disabled>呈现乙</button>
+      <button type="button" id="hb-stop" disabled>停止播放</button>
+     </div>
+     <p id="hb-media" role="status" aria-atomic="true"></p>
+     <ul id="hb-proof" class="hb-proof" aria-label="本轮对照记录"></ul>
+     <details id="hb-ledger-details" hidden><summary>查看最近一次呈现的原始拍位与重音</summary>
+      <ol id="hb-timeline" aria-label="最近一次呈现的事件"></ol>
+     </details>
+    </section>
+    <section class="hb-panel" aria-labelledby="hb-draft-title">
+     <h3 id="hb-draft-title">02 · 放置组首标记</h3>
+     <p>点选桥上的拍石或下方按钮，仅编辑候选。每对相邻组首之间画一段桥拱；印刷的小节线保持原位。</p>
+     <div id="hb-beats" class="hb-beats" role="group" aria-label="六个拍位的待写入组首标记"></div>
+     <p id="hb-pending" class="hb-note"></p>
+     <div class="hb-picks">
+      <label>重分组的候选<select id="hb-take" disabled><option value="">未选</option></select></label>
+      <label>恢复书面强拍的位置<select id="hb-return" disabled><option value="">未选</option></select></label>
+      <label>判定的依据<select id="hb-basis" disabled><option value="">未选</option></select></label>
+     </div>
+     <div class="hb-controls">
+      <button id="hb-write" type="button" class="hb-primary" disabled>写入排练稿</button>
+      <button type="button" data-hb-play="draft" disabled>回放已写的排练稿</button>
+      <button id="hb-check" type="button" disabled>核对排练稿</button>
+      <button id="hb-reset" type="button">重置本案</button>
+     </div>
+     <p id="hb-draft" class="hb-note"></p>
+     <p id="hb-status" role="status" aria-atomic="true"></p>
+     <section id="hb-feedback" aria-label="核对结果" hidden></section>
+    </section>
+   </section>
+  </div>
+  <footer class="hb-sources" aria-labelledby="hb-sources-heading">
+   <h2 id="hb-sources-heading">音乐理论语境</h2>
+   <p><a href="https://viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/">Open Music Theory · Metrical Dissonance</a> 讨论三拍子小节中的重音重组。<a href="https://olemiss.edu/music/assets/written-and-sight-singing-diagnostic-practice.pdf">University of Mississippi · Written and Sight-Singing Diagnostic Practice</a> 也用六拍中的重新分组介绍 hemiola。</p>
+   <p>工作谱及练习声响均为原创示意；只检验这个任务里的重音位置、书面小节线和恢复点。不涵盖所有 hemiola、历史演奏风格或舞蹈惯例。</p>
+  </footer>
+ </main>
+ <noscript><p>工作台需要 JavaScript；仍可返回学习图谱。</p></noscript>
+</body>
+</html>

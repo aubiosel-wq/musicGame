@@ -76,6 +76,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'resonance-forge', file: 'resonance-forge.html', title: '共鸣锻造坊', icon: 'ear' }),
   Object.freeze({ id: 'swing-studio', file: 'swing-studio.html', title: '摇摆时间工坊', icon: 'rhythm' }),
   Object.freeze({ id: 'syncopation-workshop', file: 'syncopation-workshop.html', title: '切分重构台', icon: 'rhythm' }),
+  Object.freeze({ id: 'hemiola-bridge', file: 'hemiola-bridge.html', title: '重音跨线桥', icon: 'rhythm', area: 'pulse' }),
   Object.freeze({ id: 'compound-tide', file: 'compound-tide.html', title: '六八拍潮汐室', icon: 'rhythm' }),
   Object.freeze({ id: 'pulse-chamber', file: 'pulse-chamber.html', title: '四拍组装室', icon: 'rhythm' }),
   Object.freeze({ id: 'brass-breath-studio', file: 'brass-breath-studio.html', title: '铜管分句排练室', icon: 'layers' }),

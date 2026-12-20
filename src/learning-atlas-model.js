@@ -104,6 +104,7 @@ const DESCRIPTIONS = Object.freeze({
   'resonance-forge': { area:'sound', focus:'分声试听并盲辨大、小、减、增三和弦。', before:['ear-observatory','harmony-forge'] },
   'swing-studio': { area:'pulse', focus:'在等长拍内移动反拍小车，听均分与摇摆。', before:['concert-hall','meter-engine'] },
   'syncopation-workshop': { area:'pulse', focus:'在固定四四拍上重构离拍起音与跨拍持续。', before:['tempo-trajectory','tie-engraving'] },
+  'hemiola-bridge': { area:'pulse', focus:'保留固定三拍谱与起音，把两组三拍重组为三组两拍，再回到下一小节第一拍。', before:['compound-tide','rhythm-crossroads'] },
   'compound-tide': { area:'pulse', focus:'在六八拍听两个附点四分音符大拍，比较三四拍与六等击。', before:['rhythm-crossroads','meter-engine'] },
   'pulse-chamber': { area:'pulse', focus:'在四个等长拍内分别组装均分击点，保持无缝循环。', before:['concert-hall','meter-engine'] },
   'brass-breath-studio': { area:'stage', focus:'为铜管短句保留气口，不移动受保护的合奏入口。', before:['breathing-score','entrance-gallery'] },
