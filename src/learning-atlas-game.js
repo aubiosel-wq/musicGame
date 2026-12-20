@@ -3,7 +3,7 @@ import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, updateAtlas }
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 import { mountAtlasReceipts } from './practice-receipt-ui.js';
-import { attachedPractice, searchAtlasWithAttachments } from './atlas-attached-practices.js';
+import { attachedPractices, searchAtlasWithAttachments } from './atlas-attached-practices.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const practiceReceipts=mountAtlasReceipts({panel:$('practice-receipts'),list:$('practice-list'),status:$('practice-status'),clear:$('practice-clear')});
@@ -16,7 +16,8 @@ const el={
   list:$('districts'),marks:$('bookmarks'),noBookmarks:$('no-bookmarks'),clear:$('clear'),
 };
 const rooms=atlasRooms(FIELD_STUDIES),courts=makeAtlasDistricts(rooms);
-const attached={panel:$('attached'),title:$('attached-title'),brief:$('attached-brief'),link:$('attached-link')};
+const attached={panel:$('attached'),list:$('attached-list')};
+let displayedAttachments;
 const districtById=new Map(courts.map((court)=>[court.id,court]));
 const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
 const districtSelection=new Map();
@@ -177,14 +178,21 @@ function records(room){
   }
 }
 function renderAttached(room){
-  const match=attachedPractice(room);
-  attached.panel.hidden=!match;
-  attached.title.textContent=match?.title??'';
-  attached.brief.textContent=match?.summary??'';
-  if(!match){attached.link.removeAttribute('href');attached.link.removeAttribute('aria-label');return;}
-  // No data-open: this internal signpost does not credit a room as opened.
-  attached.link.href=match.href;
-  attached.link.setAttribute('aria-label','定位到'+match.title+'的入口');
+  const practices=attachedPractices(room);
+  if(practices===displayedAttachments)return;
+  displayedAttachments=practices;
+  attached.panel.hidden=practices.length===0;
+  attached.list.replaceChildren(...practices.map(practice=>{
+    const row=document.createElement('li'),name=document.createElement('h4'),brief=document.createElement('p'),link=document.createElement('a');
+    name.textContent=practice.title;brief.textContent=practice.summary;
+    link.className='atlas-button';link.href=practice.href;link.rel='noreferrer';
+    link.dataset.atlasAttachment=practice.launcher;
+    link.textContent='定位到附室入口 →';
+    link.setAttribute('aria-label','定位到'+practice.title+'的入口');
+    link.setAttribute('aria-describedby','atlas-attached-note');
+    // Deliberately no data-open: the signpost never credits a visit.
+    row.append(name,brief,link);return row;
+  }));
 }
 function render(){
   const room=byId.get(selected);

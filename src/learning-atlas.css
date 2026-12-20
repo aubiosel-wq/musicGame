@@ -113,3 +113,8 @@
 .atlas-attached a{min-height:44px;min-width:44px;max-width:100%;white-space:normal}
 .atlas-attached a:focus-visible{outline:2px solid #f8d4a0;outline-offset:2px}
 @media(forced-colors:active){.atlas-attached{background:Canvas;color:CanvasText;border-color:CanvasText}.atlas-attached p:not(.atlas-kicker),.atlas-attached-icon{color:CanvasText}.atlas-attached a:focus-visible{outline-color:Highlight}}
+
+.atlas-attached-list{list-style:none;padding:0;margin:.25rem 0;display:grid;gap:.55rem}
+.atlas-attached-list li{min-width:0;overflow-wrap:anywhere}
+.atlas-attached-list li+li{border-top:1px solid currentColor;padding-top:.5rem}
+.atlas-attached-list h4{margin:0;font-size:.93rem;line-height:1.35}

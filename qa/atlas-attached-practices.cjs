@@ -5,7 +5,10 @@ const atlas=base+'/learning-atlas.html',cases=[
  ['foreground-reduction-desk','nvl','声部层级连线台','邻音组'],
  ['figured-bass-workshop','obf','自由上声数字低音台','无给定高声部'],
  ['shakuhachi-notation-room','spg','尺八音高姿态台','ＭＥＲＩ'],
- ['compressor-studio','sdc','外部侧链避让台','侧链']
+ ['compressor-studio','sdc','外部侧链避让台','侧链'],
+ ['compound-tide','ct-blind','听组法对照','六格分组盲听','ctb','section','ctb-controls'],
+ ['trumpet-lip-slur-atelier','btb','铜管连接对照桥','接缝重起','btb','main','btb-title'],
+ ['trumpet-lip-slur-atelier','tmb','小号弱音器准备台','休止内换弱音器','tmb','main','tmb-title']
 ];
 const q=(p,k)=>p.locator('#atlas-'+k);
 const snapshots=p=>p.evaluate(()=>[localStorage,sessionStorage].map(storage=>
@@ -28,21 +31,23 @@ async function observe(p,{noCanvas=false}={}){
   }
  },{noCanvas});
 }
-async function land(p,room,tag,markerSnapshot,keyboard=false){
- const link=q(p,'attached-link');
+async function land(p,room,tag,markerSnapshot,keyboard=false,panelTag=tag,element='section'){
+ const link=q(p,'attached-list').locator('[data-atlas-attachment="'+tag+'-open"]');
  a.equal(await link.getAttribute('href'),'/'+room+'.html#'+tag+'-open');
  a.equal(await link.getAttribute('data-open'),null);
  a.equal(await link.getAttribute('data-preview'),null);
  const box=await link.boundingBox();a.ok(box.width>=44&&box.height>=44);
  if(keyboard){await link.focus();await link.press('Enter');}else await link.tap();
  await p.waitForURL(base+'/'+room+'.html#'+tag+'-open');
- const opener=p.locator('#'+tag+'-open'),panel=p.locator('#'+tag+'-root');
+ const opener=p.locator('#'+tag+'-open'),panel=p.locator('#'+panelTag+'-root');
  await p.waitForFunction(id=>{
   const e=document.querySelector(':target');if(e?.id!==id)return false;
   const box=e.getBoundingClientRect(),css=getComputedStyle(e);
   return box.width>=30&&box.height>0&&box.top>=-1&&box.bottom<=innerHeight+1&&css.visibility==='visible';
  },tag+'-open');
  a.equal(await opener.getAttribute('aria-expanded'),'false');a.ok(await panel.isHidden());
+ a.equal(await panel.evaluate(x=>x.localName),element);
+ if(room==='trumpet-lip-slur-atelier')for(const sibling of ['btb','tmb'])a.ok(await p.locator('#'+sibling+'-root').isHidden());
  a.deepEqual(await p.evaluate(()=>atlasAttachedTrace),{contexts:0,plays:0});
  a.deepEqual(await snapshots(p),markerSnapshot);
 }
@@ -66,37 +71,41 @@ async function land(p,room,tag,markerSnapshot,keyboard=false){
   await p.goBack();await p.waitForURL(atlas+'#concert-hall');
   const seeded=await snapshots(p);
   a.ok(seeded[0].some(([,json])=>json.includes('concert-hall')));
-  const optional=/\/(nested-voice-links|open-figured-bass|shakuhachi-pitch-gesture|sidechain-ducking)-game\.js$/;
-  for(const [i,[room,tag,title,query]] of cases.entries()){
+  const optional=/\/(nested-voice-links|open-figured-bass|shakuhachi-pitch-gesture|sidechain-ducking|compound-tide-metric-contrast|brass-trajectory-bridge|trumpet-mute-prep)-game\.js$/;
+  for(const [i,[room,tag,title,query,panelTag=tag,element='section',focused]] of cases.entries()){
    await q(p,'search').fill(query);
    const hit=q(p,'search-results').locator('[data-search-preview]');
    await hit.first().waitFor();a.equal(await hit.count(),1);await hit.first().click();
    a.equal(await q(p,'jump').inputValue(),room);
-   a.equal(await q(p,'attached-title').innerText(),title);
+   const entries=q(p,'attached-list').locator('li');
+   a.equal(await entries.count(),room==='trumpet-lip-slur-atelier'?2:1);
+   a.equal(await entries.filter({has:p.locator('[data-atlas-attachment="'+tag+'-open"]')}).locator('h4').innerText(),title);
    a.equal(await q(p,'enter').getAttribute('href'),'/'+room+'.html');
    a.deepEqual(await snapshots(p),seeded);
    requests.length=0;
-   await land(p,room,tag,seeded,i===2);
+   await land(p,room,tag,seeded,i===2||i===5,panelTag,element);
    a.ok(!requests.some(path=>optional.test(path)));
-   if(i===0){
+   if(i===0||focused){
     await p.locator('#'+tag+'-open').tap();
-    await p.locator('#'+tag+'-root').waitFor({state:'visible'});
+    await p.locator('#'+panelTag+'-root').waitFor({state:'visible'});
+    if(focused)await p.waitForFunction(id=>document.activeElement.id===id,focused);
+    if(room==='trumpet-lip-slur-atelier')a.ok(await p.locator('#'+(tag==='btb'?'tmb':'btb')+'-root').isHidden());
     a.ok(requests.some(path=>optional.test(path)));a.deepEqual(await p.evaluate(()=>atlasAttachedTrace),{contexts:0,plays:0});
-    await p.locator('#'+tag+'-back').click();await p.waitForFunction(id=>document.activeElement.id===id,tag+'-open');
+    await p.locator('#'+panelTag+'-back').click();await p.waitForFunction(id=>document.activeElement.id===id,tag+'-open');
    }
    await p.goBack();await p.waitForURL(atlas+'#'+room);
    await q(p,'attached').waitFor({state:'visible'});
    a.deepEqual(await snapshots(p),seeded);
   }
   await q(p,'jump').selectOption('concert-hall');a.ok(await q(p,'attached').isHidden());
-  a.equal(await q(p,'attached-link').getAttribute('href'),null);
+  a.equal(await q(p,'attached-list').locator('a').count(),0);
   a.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320);a.deepEqual(errs,[]);
   const fallback=await b.newPage({viewport:{width:320,height:568},forcedColors:'active',reducedMotion:'reduce'});
   await observe(fallback,{noCanvas:true});await fallback.goto(atlas+'#compressor-studio');
   await q(fallback,'attached').waitFor({state:'visible'});
   a.equal(await fallback.evaluate(()=>document.documentElement.scrollWidth),320);
   await land(fallback,'compressor-studio','sdc',await snapshots(fallback),true);
-  console.log(JSON.stringify({engine,roomManifest:registered,atlasCards:atlasRooms,actualFragmentLandings:5,newVisitRecords:0,
+  console.log(JSON.stringify({engine,roomManifest:registered,atlasCards:atlasRooms,actualFragmentLandings:8,newVisitRecords:0,
    trackingPositiveControl:true,secondExplicitActivation:true,keyboardTouchNoCanvas:true,hardware:false}));
  }finally{if(b)await b.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
