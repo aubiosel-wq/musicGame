@@ -115,3 +115,43 @@ $('mute').addEventListener('change',()=>stop($('mute').checked?'已静音。':'�
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('离开页面，已停止。');});
 window.addEventListener('pagehide',()=>stop());
 reset(0);
+
+// The gesture annex has its own study, draft and audio; existing notation
+// fingering, feedback, unlock and mute state stay where they were.
+const gestureEntry=document.querySelector('#spg-open'),gestureRoot=document.querySelector('#spg-root');
+const notationBase=document.querySelector('#sr-base'),srSkip=document.querySelector('.sr-skip');
+let gestureRoom=null,gestureOpening=false,gestureTicket=0;
+if(gestureEntry&&gestureRoot&&notationBase&&srSkip){
+ function closeGesture(restore=false){
+  ++gestureTicket;
+  if(!gestureRoom||gestureRoot.hidden)return;
+  gestureRoom.hide();notationBase.hidden=false;
+  gestureEntry.setAttribute('aria-expanded','false');
+  srSkip.href='#sr-desk';srSkip.textContent='跳到原生谱面与孔位编辑器';
+  paint();
+  if(restore)gestureEntry.focus();
+ }
+ gestureEntry.addEventListener('click',async()=>{
+  if(gestureOpening||!gestureRoot.hidden)return;
+  gestureOpening=true;const ticket=++gestureTicket;
+  stop('读谱课的试听已停止。');
+  try{
+   if(!gestureRoom){
+    const {mountShakuhachiPitchGesture}=await import('./shakuhachi-pitch-gesture-game.js');
+    gestureRoom=mountShakuhachiPitchGesture(gestureRoot,{back:()=>closeGesture(true)});
+   }
+   if(ticket!==gestureTicket||document.hidden)return;
+   notationBase.hidden=true;gestureEntry.setAttribute('aria-expanded','true');
+   srSkip.href='#spg-transport';srSkip.textContent='跳到尺八音高姿态台';
+   gestureRoom.show({visualOnly:$('mute').checked});
+  }catch{
+   if(ticket!==gestureTicket||document.hidden)return;
+   closeGesture();notationBase.hidden=false;gestureEntry.focus();
+   $('audio').textContent='姿态台暂时不可用；原读谱课仍可继续。';
+  }finally{gestureOpening=false;}
+ });
+ function coldGesture(){closeGesture();gestureRoom?.resetVisit();}
+ addEventListener('pagehide',coldGesture);
+ addEventListener('pageshow',e=>{if(e.persisted)coldGesture();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&gestureOpening)++gestureTicket;});
+}

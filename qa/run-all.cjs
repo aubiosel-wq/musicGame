@@ -21,6 +21,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'concert-hall') return ['concert-hall-podium-view.cjs','concert-hall-prepare-route.cjs','concert-hall-poly.cjs', 'concert-hall-seven.cjs', 'concert-hall-entry-blind-demo.cjs', 'concert-hall-seven-early-blind.cjs', 'concert-hall-seven-bank-visual.cjs', 'concert-hall-conduct-space.cjs', 'concert-hall-neutral-frame-cache.cjs', 'concert-hall-audio-interruption.cjs'];
     if (id === 'foreground-reduction-desk') return ['foreground-reduction-desk.cjs','foreground-reduction-desk-pcm.cjs','foreground-source-preview.cjs','nested-voice-links.cjs','nested-voice-links-pcm.cjs'];
     if (id === 'figured-bass-workshop') return ['figured-bass-workshop.cjs','open-figured-bass.cjs','open-figured-bass-pcm.cjs'];
+    if (id === 'shakuhachi-notation-room') return ['shakuhachi-notation-room.cjs','shakuhachi-pitch-gesture.cjs','shakuhachi-pitch-gesture-pcm.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];

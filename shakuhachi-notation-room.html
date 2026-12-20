@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24382e"><title>尺八谱读谱室 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/shakuhachi-notation-room.css"><script type="module" src="/src/shakuhachi-notation-room-game.js"></script></head>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24382e"><title>尺八谱读谱室 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/shakuhachi-notation-room.css"><link rel="stylesheet" href="/src/shakuhachi-pitch-gesture.css"><script type="module" src="/src/shakuhachi-notation-room-game.js"></script></head>
 <body class="sr-page"><a class="sr-skip" href="#sr-desk">跳到原生谱面与孔位编辑器</a><header class="sr-top"><a href="/">← Overtone Music Academy</a><span>SPECIALIST PILOT / 73</span></header>
-<main class="sr-main"><header class="sr-intro"><span>S04 日本传统音乐专项试点</span><h1>尺八谱读谱室</h1><p>从右栏顶部读起，把谱字变成实体孔位。分清「ハ」与继续累加开孔，也分清连续两个 チ 的指孔分界与休止后的新入口。</p></header>
+<main class="sr-main">
+<div id="sr-base"><header class="sr-intro"><span>S04 日本传统音乐专项试点</span><h1>尺八谱读谱室</h1><p>从右栏顶部读起，把谱字变成实体孔位。分清「ハ」与继续累加开孔，也分清连续两个 チ 的指孔分界与休止后的新入口。</p></header>
 <div class="sr-layout"><section class="sr-stage" aria-labelledby="sr-stage-title"><h2 id="sr-stage-title">立谱与五孔竹管</h2><canvas id="sr-canvas" aria-hidden="true"></canvas><p id="sr-fallback" class="sr-note" hidden>3D 绘图不可用；可在原生谱面选格，然后编辑五个孔位与分界。</p>
 <p class="sr-note">先点谱格，再点正面四孔或分开展示的背面五孔。黄铜键记录同音分界；它不是第六孔。所有曲句和音频均为本练习原创合成。</p>
 <div class="sr-actions"><button id="sr-play" class="sr-primary">试听我的演奏方案</button><button id="sr-sheet">对照谱面合成</button><button id="sr-stop" disabled>停止</button><label><input type="checkbox" id="sr-mute"> 静音</label></div><p id="sr-audio" class="sr-live" role="status"></p></section>
@@ -12,4 +13,59 @@
 <fieldset id="sr-editor"><legend id="sr-current"></legend><div id="sr-holes" class="sr-actions"></div><div class="sr-actions"><button id="sr-closed">五孔全闭并吹奏</button><button id="sr-rest">设为休止</button><button id="sr-cut" aria-pressed="false">四孔点分界</button><button id="sr-wipe">清除本格</button></div></fieldset>
 <p id="sr-state" class="sr-live" role="status"></p><div class="sr-actions"><button id="sr-check" class="sr-primary">核对整段读谱与分界</button></div>
 <section id="sr-feedback" hidden><h3 id="sr-result" tabindex="-1"></h3><ul id="sr-proof"></ul></section>
-<footer>指法和教材示例：<a href="https://www.kyoiku-shuppan.co.jp/textbook/chuu/ongaku/files/R07_chu_kakudai_kigaku_22pt.pdf#page=3" target="_blank" rel="noopener noreferrer">教育出版 令和7年度『中学器楽』第68页「運指」</a>与<a href="https://www.kyoiku-shuppan.co.jp/textbook/chuu/ongaku/files/R07_chu_kakudai_kigaku_22pt.pdf#page=5" target="_blank" rel="noopener noreferrer">第70页重复音示例</a>。这里用都山流资料所见的「ロツレチハ」字组，参见 <a href="https://tcm-minken.jp/publication/IE_B14202402.pdf#page=12" target="_blank" rel="noopener noreferrer">东京音乐大学付属民族音乐研究所《伝統と創造》Vol.14，注2</a>。这是中学器乐教材的入门读谱参考，不是大学程度的证明。<a href="https://www.geidai.ac.jp/wp-content/uploads/2016/05/curriculum_guide_traditional_japanese_music.pdf#page=14" target="_blank" rel="noopener noreferrer">东京艺术大学音乐学部邦乐科的尺八课程指南</a>提供实际专攻背景；本练习不代表该校课程要求。其他流派、曲目和替代指法不作泛化。只用等律合成来示意音高与分界，不包含教材的谱面、曲调或录音，不替代吹奏或真实音色学习；不计入基础 72 项。</footer></section></div></main></body></html>
+<footer>指法和教材示例：<a href="https://www.kyoiku-shuppan.co.jp/textbook/chuu/ongaku/files/R07_chu_kakudai_kigaku_22pt.pdf#page=3" target="_blank" rel="noopener noreferrer">教育出版 令和7年度『中学器楽』第68页「運指」</a>与<a href="https://www.kyoiku-shuppan.co.jp/textbook/chuu/ongaku/files/R07_chu_kakudai_kigaku_22pt.pdf#page=5" target="_blank" rel="noopener noreferrer">第70页重复音示例</a>。这里用都山流资料所见的「ロツレチハ」字组，参见 <a href="https://tcm-minken.jp/publication/IE_B14202402.pdf#page=12" target="_blank" rel="noopener noreferrer">东京音乐大学付属民族音乐研究所《伝統と創造》Vol.14，注2</a>。这是中学器乐教材的入门读谱参考，不是大学程度的证明。<a href="https://www.geidai.ac.jp/wp-content/uploads/2016/05/curriculum_guide_traditional_japanese_music.pdf#page=14" target="_blank" rel="noopener noreferrer">东京艺术大学音乐学部邦乐科的尺八课程指南</a>提供实际专攻背景；本练习不代表该校课程要求。其他流派、曲目和替代指法不作泛化。只用等律合成来示意音高与分界，不包含教材的谱面、曲调或录音，不替代吹奏或真实音色学习；不计入基础 72 项。</footer></section></div>
+<p><button type="button" id="spg-open" aria-controls="spg-root" aria-expanded="false">进尺八音高姿态台</button></p>
+</div>
+<section id="spg-root" class="spg-annex" aria-labelledby="spg-title" hidden>
+ <header class="spg-head">
+  <p class="spg-kicker">SHAKUHACHI ANCHOR LAB / RELATIVE PITCH</p>
+  <h1 id="spg-title">尺八音高姿态台</h1>
+  <p>保持同一次起音，试着在持续段内写入靠近或离开的相对姿态。这里使用原创合成示意；姿态图不是测角器，也不规定音分或真实吹奏方法。</p>
+  <button type="button" id="spg-back">返回尺八谱读谱室</button>
+ </header>
+ <div class="spg-actions" role="group" aria-label="选择原创练习">
+  <button type="button" data-spg-study="guide" aria-pressed="true">引导谱例</button><button type="button" data-spg-study="transfer" aria-pressed="false">换例核读</button>
+ </div>
+ <p id="spg-brief"></p>
+ <section class="spg-card" aria-labelledby="spg-listen-title">
+  <h2 id="spg-listen-title">01 · 听固定参照与当前写入</h2>
+  <div id="spg-transport" class="spg-actions" tabindex="-1" role="group" aria-label="选择试听">
+   <label>草稿试听<select id="spg-scope"><option value="mix">我的竹管与固定参照</option><option value="tube">只听我的竹管</option><option value="reference">只听固定参照</option></select></label>
+   <button type="button" id="spg-play-reference">听中位对照</button><button type="button" id="spg-play-draft">听我的姿态方案</button><button type="button" id="spg-stop" disabled>停止</button>
+   <label class="spg-checkline"><input type="checkbox" id="spg-visual-only">只看时钟，不发声</label>
+  </div>
+  <p id="spg-clock">时间轴尚未开始。</p><p id="spg-proof"></p>
+  <details class="spg-source" open><summary>读固定音、时段与文字任务</summary><ul id="spg-source"></ul></details>
+ </section>
+ <div class="spg-layout">
+  <section class="spg-card" aria-labelledby="spg-write-title">
+   <h2 id="spg-write-title">02 · 在持续段上落笔</h2>
+   <div class="spg-fields">
+    <label>路径锚点<select id="spg-position"></select></label><label>原谱格线<select id="spg-tick"></select></label>
+    <button type="button" id="spg-write" class="sr-primary" disabled>写入所选格线</button><button type="button" id="spg-clear" disabled>清除所选锚点</button>
+    <label>姿态方向<select id="spg-gesture"></select></label><button type="button" id="spg-write-gesture" disabled>写入方向</button>
+    <label>持续或再起音<select id="spg-breath"></select></label><button type="button" id="spg-write-breath" disabled>写入衔接</button>
+   </div>
+   <p class="spg-note">先选方向，再写四个锚点：离开中位、抵达姿态、开始返回、回到中位。成形后可观察草稿，也可独立写持续或再起音。换视角与预选都不写入。</p>
+   <p id="spg-status" role="status"></p>
+  </section>
+  <section class="spg-card" aria-labelledby="spg-stage-title">
+   <h2 id="spg-stage-title">03 · 吹口与相对距离</h2>
+   <div class="spg-actions spg-views" role="group" aria-label="只切换吹口观察视角">
+    <button type="button" data-spg-view="stage" aria-pressed="true">斜看姿态</button><button type="button" data-spg-view="profile" aria-pressed="false">侧看吹口</button>
+   </div>
+   <p id="spg-position-note" class="spg-note"></p>
+   <canvas id="spg-canvas" tabindex="0" aria-label="吹口与下颌的相对姿态示意。画面下方可预选锚点；完整书写亦可使用原生表单。" aria-describedby="spg-stage-keys"></canvas>
+   <p class="spg-note" id="spg-stage-keys">可点画面下方的锚点，或聚焦画布后用左右键预选。观察角度改变图形，不改谱、姿态和声音。</p>
+   <p class="spg-note" id="spg-fallback" hidden>画布不可用；固定时间、预选锚点与当前写入仍有文字，原生书写、试听与核对可用。</p>
+  </section>
+ </div>
+ <section class="spg-card" aria-labelledby="spg-check-title">
+  <h2 id="spg-check-title">04 · 复看实际写入</h2>
+  <ul id="spg-draft" aria-label="已写姿态及原定起止"></ul>
+  <div class="spg-actions"><button type="button" id="spg-check" class="sr-primary">核对本段关系</button><button type="button" id="spg-reset">清空本段草稿</button></div>
+  <div id="spg-result" tabindex="-1" hidden></div>
+  <p class="spg-note">真实音准、音色和吹口处理由身体与乐器共同决定，流派也有不同读法。这一处相对关系模拟不能代替流派教师指导，不评演奏水平，也不包含历史录音。</p>
+ </section>
+</section>
+</main></body></html>
