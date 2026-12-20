@@ -30,7 +30,10 @@
         <span id="hall-phase">待命</span>
       </div>
       <div class="hall-controls hall-stage-listen" id="hall-listen-controls" role="group" aria-label="试听与声部选择">
-        <button type="button" class="hall-button hall-primary" id="hall-listen" aria-describedby="hall-instructions">播放排练</button>
+        <div class="hall-stage-actions">
+          <button type="button" class="hall-button hall-primary" id="hall-listen" aria-describedby="hall-instructions">播放排练</button>
+          <button type="button" class="hall-button" id="hall-prepare-poly" aria-controls="hall-poly-controls" title="准备演奏，不自动播放">去演奏台</button>
+        </div>
         <fieldset id="hall-audition-scope" disabled aria-describedby="hall-audition-note">
           <legend>同轮试听范围</legend>
           <div class="hall-audition-options">

@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 const el = {
   phases: $('hall-phase'), title: $('hall-exercise-title'), instructions: $('hall-instructions'),
   status: $('hall-status'), listenControls: $('hall-listen-controls'), conductControls: $('hall-conduct-controls'),
-  listen: $('hall-listen'), auditionScope: $('hall-audition-scope'), start: $('hall-start'), tap: $('hall-tap'),
+  listen: $('hall-listen'), preparePoly: $('hall-prepare-poly'), auditionScope: $('hall-audition-scope'), start: $('hall-start'), tap: $('hall-tap'),
   feedback: $('hall-feedback'), resultsTitle: $('hall-results-title'),
   summary: $('hall-summary'), results: $('hall-results'), mute: $('hall-mute'),
   polyControls: $('hall-poly-controls'), polyStart: $('hall-poly-start'),
@@ -121,14 +121,24 @@ function showRecovery(action) {
   else delete el.recoveryAction.dataset.action;
 }
 
+function focusPolyStart(fromAudience = false) {
+  el.polyStart.focus({ preventScroll: true });
+  el.polyStart.scrollIntoView(fromAudience ? { block: 'center', behavior: 'instant' } : { block: 'nearest' });
+}
+
+function preparePolyFromAudience() {
+  if (mode !== 'listen' || document.hidden) return;
+  select('poly-guided');
+  focusPolyStart(true);
+}
+
 function prepareRecovery() {
   if (!recovery || el.feedback.hidden || el.recovery.hidden || active || pendingStart || document.hidden) return;
   const action = recovery;
   if (action.mode === 'poly-transfer' && !polyTransferOpen) return;
   select(action.mode);
   if (action.focus) el.polyFocus.value = action.focus;
-  el.polyStart.focus({ preventScroll: true });
-  el.polyStart.scrollIntoView({ block: 'nearest' });
+  focusPolyStart();
 }
 
 function showConductingRecovery(action) {
@@ -659,6 +669,7 @@ for (const pad of polyPads) {
 
 for (const button of modeButtons) button.addEventListener('click', () => select(button.dataset.mode));
 el.listen.addEventListener('click', start);
+el.preparePoly?.addEventListener('click', preparePolyFromAudience);
 el.start.addEventListener('click', start);
 el.polyStart.addEventListener('click', start);
 el.recoveryAction.addEventListener('click', prepareRecovery);

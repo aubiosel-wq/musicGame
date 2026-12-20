@@ -61,6 +61,13 @@
   border-top: 1px solid #4e4049;
   background: #25242f;
 }
+.hall-stage-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.hall-stage-actions > .hall-button { min-width: 44px; }
 #hall-audition-scope {
   min-width: 0;
   padding: 0;
