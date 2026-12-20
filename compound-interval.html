@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211d35">
+  <title>复音程折叠台 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/compound-interval.css">
+  <script type="module" src="/src/compound-interval-game.js"></script>
+</head>
+<body class="ci-page">
+  <a class="ci-skip" href="#ci-work">跳到折叠工作台</a>
+  <main class="ci-main">
+    <header class="ci-hero">
+      <div>
+        <p class="ci-kicker">THE TWO SPELLINGS / 音程结构</p>
+        <h1>复音程折叠台</h1>
+        <p>底音钉在同一水平面。降下两个书写不同的上音，看看折回一个八度内时，什么改变、什么不改变。</p>
+      </div>
+      <a class="ci-route" href="/learning-atlas.html#compound-interval">返回学习图谱 <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="ci-row ci-cases" aria-label="选择复音程案例">
+      <button type="button" data-ci-case="guide" aria-pressed="true">01 · 导练</button>
+      <button type="button" data-ci-case="transfer" aria-pressed="false">02 · 迁移</button>
+    </nav>
+    <div class="ci-layout">
+      <figure class="ci-stage" id="ci-stage" data-ready="false" data-renderer="pending" data-station="a" data-view="full" data-playing="false" aria-labelledby="ci-stage-title">
+        <div class="ci-stage-head">
+          <div><p class="ci-kicker">FIXED ANCHOR · MOVING UPPER NOTE</p><h2 id="ci-stage-title">双轨折叠升降架</h2></div>
+          <span id="ci-level" class="ci-level">已展开</span>
+        </div>
+        <canvas id="ci-canvas" hidden aria-hidden="true"></canvas>
+        <figcaption class="ci-stage-notes">
+          <p id="ci-fallback" hidden>当前使用原生工作台。原生升降键和站点对应画面里的升降台，取证与核对规则一致。</p>
+          <p>两轨上的刻线按音名字母排列，并不代表等距半音。底音固定；上音整体下移一个八度，字母与升降记号仍保留。点按升降架不会自动呈现或填写。</p>
+          <a class="ci-route" href="#ci-work">去工作台 <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+      <section class="ci-work" id="ci-work" tabindex="-1" aria-labelledby="ci-work-title">
+        <header>
+          <p class="ci-kicker">FOLD · COMPARE · WRITE</p>
+          <h2 id="ci-work-title">在固定底音上核对两种写法</h2>
+          <p id="ci-brief"></p>
+        </header>
+        <div class="ci-panel" aria-labelledby="ci-observe-title">
+          <h3 id="ci-observe-title">01 · 选择站点，再主动呈现</h3>
+          <div class="ci-controls" role="group" aria-label="候选轨与升降台">
+            <button type="button" data-ci-station="a" aria-pressed="true">轨 A</button>
+            <button type="button" data-ci-station="b" aria-pressed="false">轨 B</button>
+            <button type="button" id="ci-lift" aria-pressed="false">折回上音 −8ve</button>
+          </div>
+          <dl class="ci-pitches" aria-label="当前高度的书写音">
+            <div><dt>固定底音</dt><dd id="ci-low">待载入</dd></div>
+            <div><dt>A 上音</dt><dd id="ci-upper-a">待载入</dd></div>
+            <div><dt>B 上音</dt><dd id="ci-upper-b">待载入</dd></div>
+          </dl>
+          <label class="ci-mode"><input type="checkbox" id="ci-visual">只看音符位置，不播放声音</label>
+          <div class="ci-row">
+            <button type="button" id="ci-play" class="ci-primary">呈现当前轨</button>
+            <button type="button" id="ci-stop" disabled>停止呈现</button>
+          </div>
+          <p id="ci-media" class="ci-status" role="status" aria-atomic="true">尚未呈现。</p>
+          <ul id="ci-receipts" class="ci-receipts" aria-label="两条轨道和两个高度的呈现记录"></ul>
+          <div id="ci-transcript" hidden aria-label="当前样本的两音事件">
+            <p>先呈现底音，再呈现当下高度的上音。数字是 MIDI 位置，保留同音高的不同书写。</p>
+            <ol id="ci-notes"></ol>
+            <p id="ci-distance"></p>
+          </div>
+        </div>
+        <div class="ci-panel" aria-labelledby="ci-write-title">
+          <h3 id="ci-write-title">02 · 分开写复音程与折回后的音程</h3>
+          <p>包含两端数书写字母，先写度数，再比较该度数的半音距离写性质。请用同一种模式完成四次呈现才可写入；视觉记录不算听辨。</p>
+          <div id="ci-fields" class="ci-fields"></div>
+          <label class="ci-reason">两种书写与发声的关系<select id="ci-reason" disabled><option value="">未填</option></select></label>
+          <p id="ci-pending" class="ci-status"></p>
+          <p id="ci-draft" class="ci-status">尚未写入。</p>
+          <div class="ci-row">
+            <button type="button" class="ci-primary" id="ci-write" disabled>写入答案</button>
+            <button type="button" id="ci-check" disabled>核对答案</button>
+            <button type="button" id="ci-reset">重置本案</button>
+          </div>
+          <p id="ci-status" class="ci-status" role="status" aria-atomic="true"></p>
+          <section id="ci-result" aria-label="核对结果" hidden></section>
+        </div>
+      </section>
+    </div>
+    <footer class="ci-source" aria-labelledby="ci-source-title">
+      <p class="ci-kicker">NOTATION, NOT A HEARING SCORE</p>
+      <h2 id="ci-source-title">依据与边界</h2>
+      <p><a id="ci-source" href="https://viva.pressbooks.pub/openmusictheory/chapter/intervals/">Open Music Theory · Intervals</a></p>
+      <p id="ci-source-note"></p>
+      <p>采用两个原创的上行例题与十二平均律合成声。声音无法代替书写，也不据此判断真实耳朵、演奏或其它调律的结果。</p>
+    </footer>
+  </main>
+  <noscript><p>这个工作台需要 JavaScript。仍可返回学习图谱。</p></noscript>
+</body>
+</html>

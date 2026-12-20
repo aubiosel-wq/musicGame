@@ -224,3 +224,12 @@ test('same-fingering flute study routes to the stage and cross-links register co
   assert.deepEqual(route.before,['acoustics-lab','clarinet-register-bridge']);
   assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='flute-octave'))[0].before.length,0);
 });
+
+test('compound interval folds link score examples without making another room a gate',()=>{
+  const route=atlasRooms(FIELD_STUDIES).find(({id})=>id==='compound-interval');
+  assert.equal(route.area,'score');
+  assert.equal(route.file,'compound-interval.html');
+  assert.match(route.focus,/书写音程/);
+  assert.deepEqual(route.before,['score-pavilion','transposition-theatre']);
+  assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='compound-interval'))[0].before.length,0);
+});
