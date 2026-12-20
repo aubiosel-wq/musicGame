@@ -83,3 +83,28 @@ test('numbered orchestra exercise stays a local CM-441 software slice',()=>{
  assert.deepEqual(owners,[['CM-441','numbered-orchestra-sketch','software-slice']]);
  assert.equal(checked.slots.find(s=>s.code==='CM-441').targets.find(t=>t.id==='orchestra-score').status,'next');
 });
+
+test('CM-312 preparation activity is a fixed campus route and cannot become evidence of independent work',()=>{
+ const raw=get(),safe=readCompositionStudyWing(raw), arc='composition-practice-arcade.html';
+ const name='arcade-graphic-score-plinth';
+ const owners=safe.slots.flatMap(s=>s.targets.filter(t=>t.preparationActivity).map(t=>[s.id,t.id]));
+ assert.deepEqual(owners,[['CM-312','composing-workshop']]);
+ const t=safe.slots.find(s=>s.id==='CM-312').targets.find(t=>t.id==='composing-workshop');
+ assert.equal(t.status,'next');assert.deepEqual(t.evidence,[]);
+ assert.equal(t.preparationActivity.activityId,name);assert.equal(t.preparationActivity.href,'/'+arc);
+ assert.match(t.preparationActivity.instruction,/自己打开/);
+ assert.ok(CAMPUS_REFERENCE_FILES.includes(arc));assert.ok(!FIELD_STUDY_FILES.includes(arc));
+ for(const change of [
+  (p)=>p.preparationActivity={activityId:'unknown-room'},
+  (p)=>p.preparationActivity={activityId:name,href:'/index.html'},
+  (p)=>p.preparationActivity={activityId:name,roomId:'phase-walk-studio'},
+  (p)=>p.preparationActivity={activityId:name,params:{open:true}},
+  (p)=>p.status='software-slice',
+  (p)=>p.evidence=[{roomId:'phase-walk-studio',criterion:'not the campus activity'}],
+  (p,rows)=>rows.find(x=>x.id==='CM-311').targets[0].preparationActivity={activityId:name},
+  (p,rows)=>rows.find(x=>x.id==='CM-312').targets[0].evidence[0].activityId=name,
+ ]){
+  const hostile=get(), workshop=hostile.slots.find(x=>x.id==='CM-312').targets.find(x=>x.id==='composing-workshop');
+  change(workshop,hostile.slots);assert.equal(readCompositionStudyWing(hostile),null);
+ }
+});

@@ -500,7 +500,10 @@
           "action": "完成足够篇幅的独立过程作品、频谱或图形谱作品，保留分析再试排。",
           "status": "next",
           "evidence": [],
-          "limit": "现有移相和理想分音配写都是有限片段；暂无这些流派和图形谱的逐类作品，不把调音听辨算作已作曲。"
+          "preparationActivity": {
+            "activityId": "arcade-graphic-score-plinth"
+          },
+          "limit": "已有短片段和图形谱交接练习，但独立作品与真实试排仍待完成；不把调音听辨算作已作曲。"
         }
       ]
     },

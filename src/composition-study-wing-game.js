@@ -36,7 +36,17 @@ function rows(){
   const acts=document.createElement('ul');
   for(const t of s.targets){
    const a=document.createElement('li');a.dataset.evidence=t.status;
-   a.append(text('strong',COMPOSITION_STATES[t.status],'csw-evidence-badge'),text('p',t.action),text('p',t.limit,'csw-limit'));
+   a.append(text('strong',COMPOSITION_STATES[t.status],'csw-evidence-badge'),text('p',t.action));
+   if(t.preparationActivity){
+    const activity=t.preparationActivity, note=text('p',activity.instruction);
+    note.id='csw-graphic-score-route-note';
+    const route=link(activity.label,activity.href);
+    route.rel='noreferrer';
+    route.dataset.activity=activity.activityId;
+    route.setAttribute('aria-describedby',note.id);
+    a.append(route,note);
+   }
+   a.append(text('p',t.limit,'csw-limit'));
    for(const e of t.evidence){
     const grouping=document.createElement('div');
     const roomLink=link('打开练习：'+e.title,e.href);roomLink.dataset.room=e.roomId;

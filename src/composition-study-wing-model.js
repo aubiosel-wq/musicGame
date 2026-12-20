@@ -1,4 +1,5 @@
 import {FIELD_STUDIES} from './field-studies.js';
+import {CAMPUS_REFERENCE_FILES} from './campus-reference-files.js';
 
 export const COMPOSITION_GALLERIES=Object.freeze([
  Object.freeze({id:'structure',title:'结构与对位'}),
@@ -10,6 +11,11 @@ export const COMPOSITION_STATES=Object.freeze({
 });
 const SLOTS=new Set(COMPOSITION_GALLERIES.map(g=>g.id));
 const ROOMS=new Map(FIELD_STUDIES.map(r=>[r.id,r]));
+const GRAPHIC_ACTIVITY=Object.freeze({
+ activityId:'arcade-graphic-score-plinth',file:'composition-practice-arcade.html',
+ label:'去作曲工坊长廊练图形谱',
+ instruction:'在长廊选北向，到中庭后自己打开「图形谱交接台」。让作者指定的方向决定时间，写两份实际发声不同的短实现。这个局部练习不替代独立创作及试排。',
+});
 const GRID='https://college.berklee.edu/sites/default/files/2026-05/2026f-composition-degree-grid.pdf#page=1';
 const SAFE_BLOCKS=['major','major-specific-core'];
 const MAJOR_COURSES=Object.freeze({
@@ -49,11 +55,21 @@ export function readCompositionStudyWing(payload){
    const seen=new Set(),evidence=[];
    for(const e of t.evidence){
     const room=ROOMS.get(e?.roomId);
-    if(!room||!isText(e?.criterion,900)||seen.has(room.id))return null;
+    if(!room||!isText(e?.criterion,900)||seen.has(room.id)||Object.hasOwn(e,'activityId')||Object.hasOwn(e,'preparationActivity'))return null;
     seen.add(room.id);evidence.push({roomId:room.id,title:room.title,href:'/'+room.file,criterion:e.criterion});
    }
    if(t.status==='software-slice'&&!evidence.length)return null;
-   targets.push({id:t.id,action:t.action,limit:t.limit,status:t.status,evidence});
+   let preparationActivity;
+   if(Object.hasOwn(t,'preparationActivity')){
+    const a=t.preparationActivity;
+    if(slot.id!=='CM-312'||slot.code!=='CM-312'||t.id!=='composing-workshop'||t.status!=='next'||evidence.length||
+       !isRecord(a)||![Object.prototype,null].includes(Object.getPrototypeOf(a))||
+       Reflect.ownKeys(a).length!==1||!Object.hasOwn(a,'activityId')||a.activityId!==GRAPHIC_ACTIVITY.activityId||
+       !CAMPUS_REFERENCE_FILES.includes(GRAPHIC_ACTIVITY.file)||ROOMS.has(GRAPHIC_ACTIVITY.file.slice(0,-5)))return null;
+    const {activityId,label,instruction,file}=GRAPHIC_ACTIVITY;
+    preparationActivity={activityId,label,instruction,href:'/'+file};
+   }
+   targets.push({id:t.id,action:t.action,limit:t.limit,status:t.status,evidence,...preparationActivity&&{preparationActivity}});
   }
   slots.push({id:slot.id,code:isText(slot.code,96)?slot.code:null,title:slot.title,gallery:slot.gallery,block:slot.block,
    term:isText(slot.term,100)?slot.term:null,credits:slot.credits,scopeNote:slot.scopeNote,courseHref:sourceLink(slot.courseHref),targets});
