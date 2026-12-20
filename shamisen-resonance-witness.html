@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#2b4242">
+ <title>三味线余响观察室 · Overtone Music Academy</title>
+ <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/src/shamisen-resonance-witness.css">
+ <script type="module" src="/src/shamisen-resonance-witness-game.js"></script>
+</head>
+<body class="srw">
+<a class="srw-skip" href="#srw-transport">跳到匿名对照试听</a>
+<header class="srw-top"><a href="/index.html">← Overtone Music Academy</a><a href="/learning-atlas.html#shamisen-resonance-witness">返回学院图谱</a></header>
+<main class="srw-main">
+ <header class="srw-intro">
+  <p class="srw-tag">SHAMISEN / STRIKE AND RESONANCE</p>
+  <h1>三味线余响观察室</h1>
+  <p>同一基频下，较早听见的粗亮成分与仍留在后段的成分不是一回事。先比较三张匿名合成样本，再写出自己的声音和时间证据。</p>
+ </header>
+ <div class="srw-controls" aria-label="选择原创样本组" role="group">
+  <button type="button" id="srw-study-guide" data-srw-study="guide" aria-pressed="true">引导样本</button>
+  <button type="button" id="srw-study-transfer" data-srw-study="transfer" aria-pressed="false">迁移样本</button>
+ </div>
+ <p id="srw-brief"></p>
+ <section class="srw-panel" aria-labelledby="srw-source-title">
+  <h2 id="srw-source-title">01 · 对照声音，按下才播放</h2>
+  <div class="srw-fields" id="srw-transport" tabindex="-1" role="group" aria-label="匿名样本试听">
+   <label>匿名样本<select id="srw-card"></select></label>
+   <label>听哪些成分<select id="srw-scope"></select></label>
+   <button type="button" id="srw-play" class="srw-primary">播放所选样本</button>
+   <button type="button" id="srw-stop" disabled>停止</button>
+  </div>
+  <div class="srw-fields">
+   <label>独立参考音<select id="srw-reference-pitch"></select></label>
+   <button type="button" id="srw-play-reference">播放参考音</button>
+  </div>
+  <p class="srw-note">参考音是独立的中性合成音，不透露当前匿名样本是哪一类。</p>
+  <p id="srw-clock">尚未播放。</p><p id="srw-proof"></p>
+ </section>
+ <div class="srw-layout">
+  <section class="srw-panel" aria-labelledby="srw-editor-title">
+   <h2 id="srw-editor-title">02 · 写下自己的证据</h2>
+   <div class="srw-fields">
+    <label>三张样本的基础音<select id="srw-pitch"></select></label>
+    <label>主要在较早段的样本<select id="srw-early-card"></select></label>
+    <label>后段仍有相应成分的样本<select id="srw-late-card"></select></label>
+    <label>支持后段判断的观察窗<select id="srw-window"></select></label>
+   </div>
+   <div class="srw-controls">
+    <button type="button" id="srw-write">明确写入观察</button>
+   </div>
+   <p id="srw-status" role="status"></p>
+   <p class="srw-note">选窗只指定从哪段取证，不会更改匿名样本的音高、起止或音色。</p>
+  </section>
+  <section class="srw-panel" aria-labelledby="srw-stage-title">
+   <h2 id="srw-stage-title">03 · 在观察台定位证据</h2>
+   <div class="srw-controls srw-views" role="group" aria-label="选择工作台视角">
+    <button type="button" data-srw-view="bench" aria-pressed="true">看整个观察台</button>
+    <button type="button" data-srw-view="body" aria-pressed="false">从琴胴一侧看</button>
+   </div>
+   <canvas id="srw-canvas" tabindex="0" aria-label="原创三味线示意及时间观察窗。点牌仅预选时间窗，不自动播放。" aria-describedby="srw-stage-keys"></canvas>
+   <p id="srw-stage-keys" class="srw-note">点观察牌只预选相应时间窗；原生菜单可做同样选择。盲听中，画面不显示成分或答案。</p>
+   <p id="srw-fallback" class="srw-note" hidden>没有画布时可用原生时间窗菜单、明确写入和主动查看的文字证据，操作规则不变。</p>
+  </section>
+ </div>
+ <section class="srw-panel" aria-labelledby="srw-review-title">
+  <h2 id="srw-review-title">04 · 分开核对听辨与数字证据</h2>
+  <ul id="srw-draft" aria-label="实际写入的观察"></ul>
+  <div class="srw-controls">
+   <button type="button" id="srw-inspect" aria-controls="srw-inspection" aria-expanded="false">查看文字证据（辅助）</button>
+   <button type="button" id="srw-check" class="srw-primary">核对已写观察</button>
+   <button type="button" id="srw-reset">清空本题草稿</button>
+  </div>
+  <p class="srw-note">选择文字路径无需声音，但会明确标作辅助，不能据此证明听过或听清了什么。</p>
+  <div id="srw-inspection" tabindex="-1" hidden aria-label="已打开的合成数据证据"></div>
+  <div id="srw-result" tabindex="-1" hidden></div>
+ </section>
+ <details class="srw-panel srw-context">
+  <summary>文化背景、资料和示意边界</summary>
+  <p>さわり并不是说乐器「坏了」；这些例子只帮你分清起音后的不同时间现象。形体、音色和窗口是本关原创示意，不含演出录音，不作实物结构、调弦维修或听力鉴定。</p>
+  <p>东京艺术大学的<a href="https://koizumi.geidai.ac.jp/asia/jp/japan/shami_kamiraku/002208.html">上方落语三味线示例</a>、日本艺术文化振兴会的<a href="https://www2.ntj.jac.go.jp/unesco/bunraku/jp/performer/performer2.html">文乐三味线说明</a>给出各自的演奏语境，不能把数字练习当作多个传统的统一标准。</p>
+ </details>
+</main>
+<noscript><p>此练习需要 JavaScript；可返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
+</body>
+</html>

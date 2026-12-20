@@ -44,6 +44,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];
+    if (id === 'shamisen-resonance-witness') return ['shamisen-resonance-witness.cjs','shamisen-resonance-witness-pcm.cjs'];
     if (id === 'trumpet-lip-slur-atelier') return ['trumpet-lip-slur-atelier.cjs','trumpet-lip-slur-atelier-pcm.cjs','brass-trajectory-bridge.cjs','brass-trajectory-bridge-pcm.cjs','trumpet-mute-prep.cjs','trumpet-mute-prep-pcm.cjs'];
     if (id === 'trombone-slide-studio') return ['trombone-slide-studio.cjs', 'trombone-slide-studio-pcm.cjs','trombone-clef-seam.cjs','trombone-clef-seam-pcm.cjs'];
     if (id === 'row-mirror-gallery') return ['row-mirror-gallery.cjs', 'row-mirror-gallery-pcm.cjs'];

@@ -1,0 +1,36 @@
+:root{color-scheme:dark;background:#23383b;color:#f4eadb;font:16px/1.53 system-ui,sans-serif}
+.srw,.srw *{box-sizing:border-box}.srw{margin:0;background:radial-gradient(ellipse at 27% 0,#52675a,transparent 45rem),#23383b}
+.srw [hidden]{display:none!important}.srw a{color:#ffdfa8;text-underline-offset:.2em}
+.srw :focus-visible{outline:3px solid #ffe5b4;outline-offset:3px}
+.srw-top,.srw-main{width:min(1170px,calc(100% - 24px));margin:auto;min-width:0}
+.srw-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.18rem .70rem;padding:.28rem 0;border-bottom:1px solid #92a596;font-size:.88rem}
+.srw-top a{display:inline-flex;align-items:center;min-height:44px}
+.srw-main{display:grid;gap:.70rem;padding:.58rem 0 1.25rem}
+.srw-skip{position:fixed;z-index:6;top:.55rem;left:.52rem;transform:translateY(-155%);padding:.60rem .75rem;min-height:44px;background:#315052}.srw-skip:focus{transform:none}
+.srw-intro{min-width:0;padding:.22rem .08rem .13rem}.srw-intro h1{color:#ffe7be;font:710 clamp(1.95rem,4.8vw,3.5rem)/1.11 Georgia,"STSong",serif;margin:.22rem 0 .42rem}
+.srw-tag{font:735 .72rem/1.41 ui-monospace,monospace;letter-spacing:.087em;color:#f5d5a2;margin:0}.srw-intro p:not(.srw-tag){max-width:54em;margin:.34rem 0 .45rem}
+.srw-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);gap:.71rem;align-items:start}
+.srw-panel{min-width:0;padding:clamp(.67rem,1.26vw,1.06rem);border:1px solid #8ea89a;border-radius:.66rem;background:linear-gradient(145deg,#3d554f,#2c4149);box-shadow:0 .27rem .77rem #192b3287}
+.srw-panel h2{font-size:clamp(1.15rem,2.14vw,1.47rem);line-height:1.19;margin:.08rem 0 .52rem;color:#ffe2b0}
+.srw :is(button,select){min-height:44px;min-width:44px;max-width:100%;font:inherit;font-size:.885rem;background:#405b58;border:1px solid #a8b9ab;border-radius:.45rem;color:#f5ebdc;padding:.33rem .48rem}
+.srw button{cursor:pointer;font-weight:690;line-height:1.27}.srw button:disabled{opacity:.57;cursor:default}
+.srw button:is([aria-pressed=true],.srw-primary){color:#2e3a37;background:#eed3a9;border-color:#fff0c8}
+.srw select{display:block;width:100%;min-width:0}.srw-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.44rem .46rem;align-items:end;margin:.31rem 0}
+.srw-fields>*{min-width:0}.srw-fields label{display:grid;min-width:0;gap:.15rem;font-size:.87rem;color:#e8ede1}
+.srw-controls{display:flex;align-items:end;flex-wrap:wrap;gap:.40rem;min-width:0}.srw-views{margin-bottom:.44rem}.srw-views button{flex:1 1 8.3em}
+.srw :is(#srw-brief,#srw-clock,#srw-proof,#srw-status,.srw-note){margin:.40rem 0;overflow-wrap:anywhere}
+.srw-note{color:#dce7e0;font-size:.875rem}#srw-brief{color:#f7ddb1}
+#srw-canvas{display:block;width:100%;height:clamp(360px,43vw,520px);border:1px solid #91aa9c;border-radius:.46rem;background:#2c4244;touch-action:manipulation}
+.srw :is(button,select,summary,[tabindex]){scroll-margin-block:12px}
+.srw :is(#srw-transport,#srw-inspection,#srw-result):focus{outline:3px solid #ffe5b4;outline-offset:3px}
+.srw :is(#srw-inspection,#srw-result){border:1px solid #9eb3a2;border-radius:.43rem;background:#2c454b;padding:.5rem .62rem;margin:.54rem 0 0}
+.srw :is(#srw-inspection,#srw-result) p{margin:.23rem 0}.srw ul{margin:.23rem 0 .42rem;padding-inline-start:1.46rem}.srw li{margin:.15rem 0;overflow-wrap:anywhere}
+.srw-context summary{min-height:44px;align-content:center;cursor:pointer;color:#f8e1b7}.srw-context p{margin:.24rem 0 .39rem}
+@media(max-width:760px){.srw-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.srw,.srw *{scroll-behavior:auto}}
+@media(forced-colors:active){
+ :root,.srw,.srw-intro h1,.srw-tag,.srw-panel,.srw-panel h2,.srw-note,.srw-fields label,.srw #srw-brief,.srw-context summary,.srw #srw-inspection,.srw #srw-result{color:CanvasText}
+ .srw-panel,#srw-inspection,#srw-result{background:Canvas;border-color:CanvasText}
+ #srw-canvas,#srw-stage-keys{display:none}.srw button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ .srw :focus-visible,.srw :is(#srw-transport,#srw-inspection,#srw-result):focus{outline-color:Highlight}
+}

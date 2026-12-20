@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'shamisen-resonance-witness': { area:'culture', focus:'比较三味线背景下原创合成样本的共同基音、较亮起音与持续后段成分，按自己选中的窗写证据。', before:['shakuhachi-notation-room','japanese-genre-cue-archive'] },
   'live-settlement-exchange': { area:'stage', focus:'到票务、入场和费用柜台取原凭据，把持有的记录分别入栏，再核对同额但不同的结算分支。', before:['festival-workshop','royalty-reconciliation-room'] },
   'trumpet-lip-slur-atelier': { area:'stage', focus:'在同一阀组的模型管路上换分音；用两组谱例区分离散换层、重新起音和连续滑音。', before:['trombone-slide-studio','brass-breath-studio','transposition-theatre'] },
   'agbadza-response-court': { area:'culture', focus:'固定钟线与步点模型，听变化的领鼓提示，再写两种实际应鼓关系。Ewe Agbadza 为文化背景，声音与谱例为原创合成。', before:['rhythm-crossroads','adi-tala-entry-court'] },
