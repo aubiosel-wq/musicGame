@@ -15,7 +15,8 @@ const text=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dataset=atlasRooms(FIELD_STUDIES);
 
 test('attach only to four existing parent room tuples and arrive at their unique real collapsed launcher',()=>{
- a.equal(FIELD_STUDIES.length,167);a.equal(dataset.length,166);
+ a.equal(FIELD_STUDIES.filter(x=>x.id==='learning-atlas').length,1);
+ a.equal(dataset.length,FIELD_STUDIES.length-1);
  a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),Object.keys(expected).sort());
  for(const [id,[file,launcher,panel,title]] of Object.entries(expected)){
   const rooms=FIELD_STUDIES.filter(x=>x.id===id);

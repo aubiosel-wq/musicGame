@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#293a38"><title>应鼓时间庭 · Agbadza 背景 · Overtone Music Academy</title>
+ <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/src/agbadza-response-court.css">
+ <script type="module" src="/src/agbadza-response-court-game.js"></script>
+</head>
+<body class="agc-page">
+<a class="agc-skip" href="#agc-transport">跳到试听与应鼓编辑</a>
+<header class="agc-top"><a href="/index.html">← Overtone Music Academy</a><a href="/learning-atlas.html#agbadza-response-court">返回学院图谱</a></header>
+<main class="agc-shell" id="agc-main">
+ <header class="agc-head">
+  <p class="agc-kicker">REHEARSAL COURT / LEAD AND RESPONSE</p>
+  <h1>应鼓时间庭 · Agbadza 背景</h1>
+  <p>用同一条钟线做两轮练习：听领鼓，决定你在那一轮怎么回应。钟、步点与无词旋律保持原来的时序。这里是受 Ewe Agbadza 背景启发的原创练习，不是传统曲谱、实际舞步或演出录音。</p>
+ </header>
+ <div class="agc-controls" aria-label="选择原创谱例" role="group">
+  <button type="button" data-agc-study="guide" aria-pressed="true">引导谱例</button><button type="button" data-agc-study="transfer" aria-pressed="false">换例核对</button>
+ </div>
+ <p id="agc-brief"></p>
+ <section class="agc-pane" aria-labelledby="agc-listen-title">
+  <h2 id="agc-listen-title">01 · 先听领鼓和固定声部</h2>
+  <div class="agc-controls" id="agc-transport" tabindex="-1" role="group" aria-label="试听选择">
+   <label>隔离试听或合听<select id="agc-scope">
+    <option value="source">领鼓与固定声部</option><option value="lead">只听领鼓</option><option value="bell">只听钟线</option>
+    <option value="melody">只听无词旋律</option><option value="response">只听我的应鼓</option><option value="all">全组合听</option>
+   </select></label>
+   <button type="button" id="agc-play">开始试听</button><button type="button" id="agc-stop" disabled>停止</button>
+   <label class="agc-checkline"><input type="checkbox" id="agc-visual-only">用无声辅助</label>
+  </div>
+  <p id="agc-clock">尚未开始试听；领鼓阶段不在画面上标出应答。</p>
+  <p id="agc-proof"></p>
+  <div class="agc-controls"><button type="button" id="agc-show-transcript" aria-controls="agc-transcript" aria-expanded="false">显示领鼓文字 · 辅助练习</button></div>
+  <div id="agc-transcript" aria-label="已主动打开的领鼓文字辅助" hidden></div>
+  <details class="agc-brief"><summary>读本题规则与公开时间基准</summary>
+   <div id="agc-rule-text"></div><ul id="agc-anchors"></ul>
+  </details>
+ </section>
+ <div class="agc-layout">
+  <section class="agc-pane" aria-labelledby="agc-write-title">
+   <h2 id="agc-write-title">02 · 按轮写应鼓</h2>
+   <div class="agc-fields">
+    <label>写哪一轮<select id="agc-cycle"></select></label>
+    <label>该轮的第几格<select id="agc-phase"></select></label>
+    <label>哪段作应答窗<select id="agc-window"></select></label><button type="button" id="agc-write-window" disabled>写入应答窗</button>
+    <label>这格写哪种击音<select id="agc-stroke"></select></label><button type="button" id="agc-write" class="agc-primary" disabled>写入此格</button>
+    <button type="button" id="agc-clear" disabled>移除该格击音</button>
+   </div>
+   <p class="agc-note">选格、换轮或换观察角度都不会写入。每轮从 0 格起；只将明确写入的击音送到应鼓声部。</p>
+   <p id="agc-status" role="status"></p>
+  </section>
+  <section class="agc-pane" aria-labelledby="agc-stage-title">
+   <h2 id="agc-stage-title">03 · 在合奏庭观察同一轮</h2>
+   <div class="agc-controls agc-views" role="group" aria-label="观察角度">
+    <button type="button" data-agc-view="court" aria-pressed="true">看整个合奏庭</button><button type="button" data-agc-view="response" aria-pressed="false">从应鼓席看</button>
+   </div>
+   <canvas id="agc-canvas" tabindex="0" aria-label="固定钟线、步点和应鼓席。画布时间牌可预选当前轮的格线。所有操作也可在原生表单完成。" aria-describedby="agc-stage-keys"></canvas>
+   <p id="agc-stage-keys" class="agc-note">点牌，或聚焦画面后按左右键选格、上下键换轮；再回上方写入。固定步点是练习参照，不示范传统舞步。换视角不换声音或时间。</p>
+   <p id="agc-fallback" class="agc-note" hidden>画布不可用；公开时间基准、当前写入和全部原生控件仍可用。领鼓文字辅助必须主动打开。</p>
+  </section>
+ </div>
+ <section class="agc-pane" aria-labelledby="agc-review-title">
+  <h2 id="agc-review-title">04 · 核对两轮实际应答</h2>
+  <ol id="agc-draft" aria-label="两轮已写应答"></ol>
+  <div class="agc-controls"><button type="button" id="agc-check" class="agc-primary">核对应答</button><button type="button" id="agc-reset">清空本案草稿</button></div>
+  <div id="agc-result" tabindex="-1" hidden></div>
+  <p class="agc-note">核对仅适用于这段原创的合成信号和回复规则，不评真实鼓法、舞步、听辨程度或在地传统掌握。</p>
+ </section>
+</main>
+<noscript><p>此练习需要 JavaScript；可以返回 <a href="/learning-atlas.html">学院图谱</a>。</p></noscript>
+</body>
+</html>

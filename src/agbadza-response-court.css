@@ -1,0 +1,30 @@
+:root{color-scheme:dark;background:#202f32;color:#f6eddc;font:16px/1.5 system-ui,sans-serif}
+.agc-page,.agc-page *{box-sizing:border-box}.agc-page{margin:0;background:radial-gradient(ellipse at 26% 0,#49554a,transparent 48rem),#202f32}
+.agc-page [hidden]{display:none!important}.agc-page a{color:#fde1ad;text-underline-offset:.18em}
+.agc-page :focus-visible{outline:3px solid #fff0b6;outline-offset:3px}
+.agc-top,.agc-shell{width:min(1170px,calc(100% - 24px));margin:auto;min-width:0}
+.agc-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.15rem .69rem;padding:.27rem 0;border-bottom:1px solid #8d9d87;font-size:.88rem}
+.agc-top a{display:inline-flex;align-items:center;min-height:44px}
+.agc-shell{display:grid;gap:.69rem;padding:.63rem 0 1.32rem}
+.agc-skip{position:fixed;top:9px;left:9px;z-index:4;transform:translateY(-155%);background:#344d44;padding:.67rem .74rem;min-height:44px}.agc-skip:focus{transform:none}
+.agc-head{min-width:0;padding:.30rem .09rem .13rem}.agc-kicker{font:730 .72rem/1.35 ui-monospace,monospace;letter-spacing:.084em;color:#f2d7a2;margin:0}
+.agc-head h1{color:#ffe6b7;font:700 clamp(1.92rem,4.7vw,3.5rem)/1.1 Georgia,"STSong",serif;margin:.21rem 0 .47rem}.agc-head>p:not(.agc-kicker){max-width:53em;margin:.33rem 0 .59rem}
+.agc-page :is(button,select){min-height:44px;min-width:44px;max-width:100%;font:inherit;font-size:.88rem;background:#354e4e;color:#f7ead4;border:1px solid #a6b8a4;border-radius:.44rem;padding:.37rem .49rem}
+.agc-page button{cursor:pointer;font-weight:680;line-height:1.25}.agc-page button:disabled{opacity:.58;cursor:default}.agc-page button:is([aria-pressed=true],.agc-primary){color:#253432;background:#edd3a7;border-color:#fff0c7}
+.agc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;gap:.70rem}
+.agc-pane{min-width:0;padding:clamp(.68rem,1.24vw,1.09rem);border:1px solid #8ba089;border-radius:.68rem;background:linear-gradient(146deg,#3b524a,#2d4144);box-shadow:0 .25rem .76rem #1728268c}
+.agc-pane h2{font-size:clamp(1.16rem,2.15vw,1.47rem);line-height:1.19;margin:.08rem 0 .53rem;color:#f9ddb0}
+.agc-controls{display:flex;flex-wrap:wrap;gap:.40rem;align-items:end;min-width:0}.agc-controls:empty{display:none}
+.agc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.47rem .43rem;align-items:end}.agc-fields>*{min-width:0}
+.agc-controls label:not(.agc-checkline),.agc-fields label{display:grid;gap:.15rem;min-width:0;color:#ebebdb;font-size:.86rem}
+.agc-page select{min-width:0;width:100%}.agc-checkline{display:flex;align-items:center;min-height:44px;gap:.34rem}.agc-checkline input{width:18px;height:18px;accent-color:#e9d4a0}
+.agc-page :is(#agc-brief,#agc-clock,#agc-proof,#agc-status,.agc-note){margin:.39rem 0;overflow-wrap:anywhere}.agc-note{color:#e0e7dc;font-size:.88rem}#agc-brief{font-size:.94rem;color:#f0d3a3}
+.agc-brief{border-top:1px solid #8ba089;margin-top:.58rem}.agc-brief summary{min-height:44px;align-content:center;color:#f5dfbb;cursor:pointer}.agc-brief p{margin:.21rem 0 .33rem}
+.agc-pane :is(ol,ul){margin:.25rem 0 .42rem;padding-inline-start:1.55rem}.agc-pane li{margin:.19rem 0;overflow-wrap:anywhere}
+.agc-views{margin-bottom:.42rem}.agc-views button{flex:1 1 8.8em}
+#agc-canvas{display:block;width:100%;height:clamp(444px,43vw,552px);border:1px solid #91a68b;border-radius:.46rem;background:#2c423f;touch-action:manipulation}
+.agc-page :is(button,select,summary,[tabindex]){scroll-margin-block:12px}#agc-transport:focus,#agc-result:focus{outline:3px solid #fff0b6;outline-offset:3px}
+#agc-result,#agc-transcript{border:1px solid #a4b29d;border-radius:.41rem;background:#263d3d;padding:.54rem .62rem;margin:.51rem 0 0}
+@media(max-width:760px){.agc-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.agc-page,.agc-page *{scroll-behavior:auto}}
+@media(forced-colors:active){:root,.agc-page,.agc-head h1,.agc-pane,.agc-pane h2,.agc-kicker,.agc-page #agc-brief,.agc-note,.agc-brief summary,.agc-controls label:not(.agc-checkline),.agc-fields label,.agc-page select,#agc-result,#agc-transcript{color:CanvasText}.agc-top,.agc-pane,.agc-brief,.agc-page select,#agc-result,#agc-transcript{background:Canvas;border-color:CanvasText}.agc-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}#agc-canvas,#agc-stage-keys{display:none}.agc-page :focus-visible,#agc-transport:focus,#agc-result:focus{outline-color:Highlight}}

@@ -55,7 +55,9 @@ async function land(p,room,tag,markerSnapshot,keyboard=false){
   const errs=[],requests=[];p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>requests.push(new URL(r.url()).pathname));
   await observe(p);
   a.equal((await p.goto(atlas+'#concert-hall')).status(),200);
-  a.match(await q(p,'count').innerText(),/^166 个已登记场景$/);
+  const manifest=await import(require('node:url').pathToFileURL(resolve(root,'src/field-studies.js')).href);
+  const registered=manifest.FIELD_STUDIES.length, atlasRooms=registered-1;
+  a.equal(await q(p,'count').innerText(),atlasRooms+' 个已登记场景');
   await q(p,'jump').selectOption('concert-hall');
   a.ok(await q(p,'attached').isHidden());
   const blank=await snapshots(p);
@@ -94,7 +96,7 @@ async function land(p,room,tag,markerSnapshot,keyboard=false){
   await q(fallback,'attached').waitFor({state:'visible'});
   a.equal(await fallback.evaluate(()=>document.documentElement.scrollWidth),320);
   await land(fallback,'compressor-studio','sdc',await snapshots(fallback),true);
-  console.log(JSON.stringify({engine,roomManifest:167,atlasCards:166,actualFragmentLandings:5,newVisitRecords:0,
+  console.log(JSON.stringify({engine,roomManifest:registered,atlasCards:atlasRooms,actualFragmentLandings:5,newVisitRecords:0,
    trackingPositiveControl:true,secondExplicitActivation:true,keyboardTouchNoCanvas:true,hardware:false}));
  }finally{if(b)await b.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
