@@ -156,6 +156,13 @@
       <button id="csr-play-all" type="button">呈现全台</button>
       <button id="csr-stop" type="button" disabled>停止</button>
     </div>
+    <div id="csr-meter" class="csr-meter" data-state="idle" role="group" aria-labelledby="csr-meter-label">
+      <p class="csr-meter-caption"><strong id="csr-meter-label">公共 3/8 谱钟</strong><span id="csr-meter-readout">未开始</span></p>
+      <div class="csr-meter-bins" aria-hidden="true">
+        <div><span data-csr-clock-bin="0">1</span><span data-csr-clock-bin="1">2</span><span data-csr-clock-bin="2">3</span></div>
+        <div><span data-csr-clock-bin="3">1</span><span data-csr-clock-bin="4">2</span><span data-csr-clock-bin="5">3</span></div>
+      </div>
+    </div>
     <label class="csr-toggle"><input id="csr-quiet" type="checkbox"> 只看公共时轴，不播放声音</label>
     <p id="csr-status" role="status">等待选择。</p>
   </div>

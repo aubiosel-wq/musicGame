@@ -3,9 +3,17 @@ import { createClarinetSectionTransport } from './clarinet-section-articulation-
 import { projectClarinetSectionArticulation, hitClarinetSectionArticulation,
  drawClarinetSectionArticulation } from './clarinet-section-articulation-scene.js';
 
+export function clarinetSectionClockBin(study,elapsedMs){
+ const ticks=study?.barTicks,tickMs=study?.tickMs;
+ if(study?.meter!=='3/8'||!Number.isInteger(ticks)||ticks<=0||ticks%3!==0||
+    !Number.isFinite(tickMs)||tickMs<=0||study.durationMs!==2*ticks*tickMs||
+    !Number.isFinite(elapsedMs)||elapsedMs<0||elapsedMs>=study.durationMs)return null;
+ return Math.floor(elapsedMs/(ticks/3*tickMs));
+}
+
 export function mountClarinetSection(root,{leave=()=>{}}={}){
  const $=key=>root.querySelector('#csr-'+key);
- const required=['transport','back','brief','monitor','play-ref','play-self','play-all','quiet','stop','status','score',
+ const required=['transport','meter','meter-readout','back','brief','monitor','play-ref','play-self','play-all','quiet','stop','status','score',
   'follow','head-gate','shift','run-gate','write','undo','check','written','receipts','result','canvas','stage-keys','fallback'];
  const ui=Object.fromEntries(required.map(key=>[key,$(key)]));
  if(Object.values(ui).some(node=>!node))throw new Error('Incomplete section rehearsal controls');
@@ -24,6 +32,23 @@ export function mountClarinetSection(root,{leave=()=>{}}={}){
  try{drawing=ui.canvas.getContext('2d');}catch{/* Native controls remain complete. */}
  const transport=createClarinetSectionTransport({interrupted:()=>halt('声音中断，本轮未留下完整试听回执。')});
  const say=x=>{if(ui.status.textContent!==x)ui.status.textContent=x;};
+ const clockCells=[...ui.meter.querySelectorAll('[data-csr-clock-bin]')];
+ if(clockCells.length!==6||clockCells.some((n,i)=>Number(n.dataset.csrClockBin)!==i))throw Error('Incomplete public time ruler');
+ let clockKey='', pressedCell=null;
+ function setMeter(state,audible=null,bin=null){
+  const mode=audible===null?null:audible?'audio':'visual';
+  const key=state+'/'+mode+'/'+bin;if(key===clockKey)return;clockKey=key;
+  ui.meter.dataset.state=state;
+  if(mode===null)delete ui.meter.dataset.mode;else ui.meter.dataset.mode=mode;
+  if(bin===null)delete ui.meter.dataset.bin;else ui.meter.dataset.bin=String(bin);
+  const next=bin===null?null:clockCells[bin];
+  if(next!==pressedCell){pressedCell?.removeAttribute('data-now');next?.setAttribute('data-now','');pressedCell=next;}
+  ui['meter-readout'].textContent=state==='running'?
+   (mode==='visual'?'静默 · ':'')+'第 '+(1+Math.floor(bin/3))+' 小节 · 八分位 '+(1+bin%3):
+   state==='waiting'?(mode==='visual'?'静默 · 准备':'等待声音时钟'):
+   state==='done'?(mode==='visual'?'静默时轴已走完':'公共时轴已走完'):'未开始';
+ }
+
  function shape(){
   const r=ui.canvas.getBoundingClientRect(), state=s.view();
   return projectClarinetSectionArticulation(r.width,r.height,state.study,
@@ -71,7 +96,7 @@ export function mountClarinetSection(root,{leave=()=>{}}={}){
   paint();
  }
  function halt(message=''){
-  transport.stop();s.cancel();cancelAnimationFrame(frame);pending=null;run=null;
+  transport.stop();s.cancel();cancelAnimationFrame(frame);pending=null;run=null;setMeter('idle');
   if(message)say(message);refresh();
  }
  function tick(){
@@ -81,23 +106,24 @@ export function mountClarinetSection(root,{leave=()=>{}}={}){
   if(!Number.isFinite(t)){halt('声音时钟已停止，本轮不记回执。');return;}
   if(t>=r.ticket.plan.durationMs){
    s.finish(r.ticket,{sameNativeClock:r.ticket.audible,playedNaturally:true,elapsedMs:t,eventsScheduled:r.eventsScheduled});
-   run=null;transport.stop();
+   run=null;transport.stop();setMeter('done',r.ticket.audible);
    say(r.ticket.audible?'呈现结束。可重听同一版本。':'静默时间轴已结束，本轮没有试听回执。');
    refresh();return;
   }
+  const bin=clarinetSectionClockBin(r.study,t);if(bin!==null)setMeter('running',r.ticket.audible,bin);
   r.elapsed=t;paint();frame=requestAnimationFrame(tick);
  }
  async function play(scope){
   if((scope==='self'||scope==='all')&&unapplied()){say('先写入或撤回当前选择。');return;}
   halt();const audible=!ui.quiet.checked,ticket=s.request(scope,{audible});
   if(!ticket){say('本席还没有可呈现的音；先写入时值或选择参考。');refresh();return;}
-  pending=ticket;say(audible?'正在启动'+role[scope]+'。':'准备静默呈现；不记试听回执。');refresh();
+  pending=ticket;setMeter('waiting',audible);say(audible?'正在启动'+role[scope]+'。':'准备静默呈现；不记试听回执。');refresh();
   try{
    const begin=performance.now();
    const handle=audible?await transport.start(ticket.plan,()=>open&&pending===ticket&&!document.hidden):null;
    if(pending!==ticket||!open)return;
    if((audible&&!handle)||document.hidden){halt('声音未启动，本轮不记试听回执。');return;}
-   pending=null;run={ticket,elapsed:-1,
+   pending=null;run={ticket,study:s.view().study,elapsed:-1,
     read:audible?handle.elapsedMs:()=>performance.now()-begin,
     eventsScheduled:audible?handle.eventsScheduled:0};
    say(audible?role[scope]+'正在呈现。':'静默呈现，不播放声音。');
@@ -106,7 +132,7 @@ export function mountClarinetSection(root,{leave=()=>{}}={}){
  }
  function monitor(value){
   if(!['guides','flute','principal'].includes(value))return;
-  if(run||pending)halt();
+  if(run||pending)halt();else setMeter('idle');
   ui.monitor.value=value;say('已选'+role[value]+'；没有播放，也没有写入参考席。');refresh();
  }
  for(const b of root.querySelectorAll('[data-csr-study]'))b.addEventListener('click',()=>{
