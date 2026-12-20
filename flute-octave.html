@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10232f">
+  <title>长笛同指八度台 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/flute-octave.css">
+  <script type="module" src="/src/flute-octave-game.js"></script>
+</head>
+<body class="fo-page">
+  <a class="fo-skip" href="#fo-work">跳到取证工作台</a>
+  <main class="fo-main">
+    <header class="fo-hero">
+      <div>
+        <p class="fo-kicker">WIND ACOUSTICS LAB / 长笛声学</p>
+        <h1>长笛同指八度台</h1>
+        <p>看住同一组指键，沿管路把参照和两个候选逐一送进观测窗。哪一个只是高频更强，哪一个才把最低模型频率抬高了八度？</p>
+      </div>
+      <a class="fo-route" href="/learning-atlas.html#flute-octave">返回学习图谱 <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="fo-row fo-cases" aria-label="选择同指八度案例">
+      <button type="button" data-fo-case="guide" aria-pressed="true">01 · G 音导练</button>
+      <button type="button" data-fo-case="transfer" aria-pressed="false">02 · A 音迁移</button>
+    </nav>
+    <div class="fo-layout">
+      <figure class="fo-stage" id="fo-stage" data-ready="false" data-renderer="pending" data-station="reference" aria-labelledby="fo-stage-title">
+        <div class="fo-stage-head">
+          <div><p class="fo-kicker">ONE FIXED KEY SET</p><h2 id="fo-stage-title">锁键与观测分流</h2></div>
+          <span class="fo-lock" id="fo-fingering">同案指键锁定</span>
+        </div>
+        <canvas id="fo-canvas" hidden aria-hidden="true"></canvas>
+        <figcaption class="fo-stage-notes">
+          <p id="fo-fallback" hidden>当前使用原生工作台。下列站点和画面闸门对应，记录及核对规则完全相同。</p>
+          <p>管路表示本案共用的指键条件，不是实际按键图。点击观测闸门只选择取证站，不会自动播放，也不会填写答案。</p>
+          <a class="fo-route" href="#fo-work">去取证工作台 <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+      <section class="fo-work" id="fo-work" tabindex="-1" aria-labelledby="fo-work-title">
+        <header>
+          <p class="fo-kicker">OBSERVE · RECORD · TEST</p>
+          <h2 id="fo-work-title">逐站取证</h2>
+          <p id="fo-brief"></p>
+        </header>
+        <div class="fo-panel" aria-labelledby="fo-observe-title">
+          <h3 id="fo-observe-title">01 · 选择观测站，再主动呈现</h3>
+          <div class="fo-stations" role="group" aria-label="同指取证站">
+            <button type="button" data-fo-station="reference" aria-pressed="true">低音参照</button>
+            <button type="button" data-fo-station="a" aria-pressed="false">候选 A</button>
+            <button type="button" data-fo-station="b" aria-pressed="false">候选 B</button>
+          </div>
+          <label class="fo-mode"><input type="checkbox" id="fo-visual">只看成分，不播放声音</label>
+          <div class="fo-row">
+            <button type="button" id="fo-play" class="fo-primary">呈现当前站</button>
+            <button type="button" id="fo-stop" disabled>停止呈现</button>
+          </div>
+          <p id="fo-media" class="fo-status" role="status" aria-atomic="true">尚未呈现。</p>
+          <ul id="fo-receipts" class="fo-receipts" aria-label="三个样本的呈现记录"></ul>
+        </div>
+        <div class="fo-panel fo-spectrum-panel" aria-labelledby="fo-spectrum-title">
+          <h3 id="fo-spectrum-title">02 · 读共用频率尺</h3>
+          <p>各站共用 f、2f、4f 三个频率位置和同一个数字电平尺。窗口展示合成模型的成分，不是吹奏测量，也不是听辨成绩。</p>
+          <p id="fo-spectrum-empty">当前站尚无完成的呈现记录。</p>
+          <table id="fo-spectrum" hidden>
+            <caption id="fo-spectrum-caption">当前站的合成声成分</caption>
+            <thead><tr><th scope="col">频率位置</th><th scope="col">Hz</th><th scope="col">相对电平</th></tr></thead>
+            <tbody id="fo-spectrum-rows"></tbody>
+          </table>
+        </div>
+        <div class="fo-panel" aria-labelledby="fo-write-title">
+          <h3 id="fo-write-title">03 · 写下候选和依据</h3>
+          <p>先在同一种呈现方式下完成三个观测。写入前还可以换站核对，点「核对记录」才显示反馈。</p>
+          <div class="fo-fields">
+            <label>符合八度目标的候选<select id="fo-candidate" disabled><option value="">尚未选择</option></select></label>
+            <label>决定性的证据<select id="fo-basis" disabled><option value="">尚未选择</option></select></label>
+          </div>
+          <p id="fo-draft" class="fo-draft">尚未写入。</p>
+          <div class="fo-row">
+            <button type="button" class="fo-primary" id="fo-write" disabled>写入记录</button>
+            <button type="button" id="fo-check" disabled>核对记录</button>
+            <button type="button" id="fo-reset">重置本案</button>
+          </div>
+          <p id="fo-status" class="fo-status" role="status" aria-atomic="true"></p>
+          <section id="fo-result" aria-label="核对结果" hidden></section>
+        </div>
+      </section>
+    </div>
+    <footer class="fo-source" aria-labelledby="fo-source-title">
+      <p class="fo-kicker">MODEL BOUNDARY</p>
+      <h2 id="fo-source-title">依据与边界</h2>
+      <p><a id="fo-source" href="https://www.phys.unsw.edu.au/music/flute/modernC/G5.html">UNSW · 现代长笛声学</a></p>
+      <p id="fo-source-note"></p>
+      <p>真实长笛的音色、啸振、喷流和演奏感觉不由这组纯音模拟判定。这里不提供吹奏动作、没有录音，也不把数字模型结果当作真实长笛或听觉判断。</p>
+    </footer>
+  </main>
+  <noscript><p>这个工作台需要 JavaScript。仍可返回学习图谱。</p></noscript>
+</body>
+</html>

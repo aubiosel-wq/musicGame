@@ -215,3 +215,12 @@ test('time-scaling studio advertises the fixed-grid lesson without gating its ro
   assert.deepEqual(route.before,['motif-studio','rhythm-crossroads']);
   assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='rhythmic-scaling'))[0].before.length,0);
 });
+
+test('same-fingering flute study routes to the stage and cross-links register contrast without gating',()=>{
+  const route=atlasRooms(FIELD_STUDIES).find(({id})=>id==='flute-octave');
+  assert.equal(route.area,'stage');
+  assert.equal(route.file,'flute-octave.html');
+  assert.match(route.focus,/固定|锁定/);
+  assert.deepEqual(route.before,['acoustics-lab','clarinet-register-bridge']);
+  assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='flute-octave'))[0].before.length,0);
+});

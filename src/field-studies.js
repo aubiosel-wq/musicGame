@@ -98,6 +98,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'release-handoff', file: 'release-handoff.html', title: '录音交付调度台', icon: 'route' }),
   Object.freeze({ id: 'quartet-expression-room', file: 'quartet-expression-room.html', title: '弦乐四重奏记谱台', icon: 'harmony' }),
   Object.freeze({ id: 'javanese-gong-cycle', file: 'javanese-gong-cycle.html', title: '锣周期回接庭', icon: 'rhythm', area: 'culture' }),
+  Object.freeze({ id: 'flute-octave', file: 'flute-octave.html', title: '长笛同指八度台', icon: 'physics', area: 'stage' }),
   Object.freeze({ id: 'rhythmic-scaling', file: 'rhythmic-scaling.html', title: '时值伸缩工坊', icon: 'rhythm', area: 'score' }),
   Object.freeze({ id: 'bass-pedal-point', file: 'bass-pedal-point.html', title: '持续低音桥', icon: 'book', area: 'score' }),
   Object.freeze({ id: 'organ-stop-coupler', file: 'organ-stop-coupler.html', title: '音栓联接台', icon: 'book', area: 'stage' }),
