@@ -23,6 +23,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];
     if (id === 'opera-pit-handoff') return ['opera-pit-first-play.cjs', 'opera-pit-handoff.cjs', 'opera-pit-handoff-pcm.cjs'];
+    if (id === 'compound-tide') return ['compound-tide.cjs','compound-tide-metric-contrast.cjs','compound-tide-metric-contrast-pcm.cjs'];
     if (id === 'orchestral-part-prep') return ['orchestral-part-prep.cjs','clarinet-section-articulation.cjs','clarinet-section-articulation-pcm.cjs','clarinet-section-clock.cjs'];
     if (id === 'clarinet-register-bridge') return ['clarinet-register-bridge.cjs', 'clarinet-register-bridge-pcm.cjs'];
     if (id === 'school-choir-release-room') return ['school-choir-release-room.cjs', 'school-choir-release-room-pcm.cjs'];

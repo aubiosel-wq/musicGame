@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22344c"><title>六八拍潮汐室 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/compound-tide.css"><script type="module" src="/src/compound-tide-game.js"></script></head>
-<body class="ct-page"><a class="ct-skip" href="#ct-transport">跳到试听与标记</a><header class="ct-top"><a href="/">← Overtone Music Academy</a><span>TIDE 63 / TWO BEATS, SIX SUBDIVISIONS</span></header>
-<main class="ct-main"><header><span class="ct-kicker">C01.04 / COMPOUND DUPLE</span><h1>六八拍潮汐室</h1><p>同样是六个等长八分音，六八拍不是数六个大拍。听底层脉搏，在每小节落下两枚附点四分大拍的标记。</p></header>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22344c"><title>六八拍潮汐室 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/compound-tide.css"><link rel="stylesheet" href="/src/compound-tide-metric-contrast.css"><script type="module" src="/src/compound-tide-game.js"></script></head>
+<body class="ct-page"><a class="ct-skip" href="#ct-transport">跳到试听与标记</a><header class="ct-top"><a href="/">← Overtone Music Academy</a><span id="ct-original-tag">TIDE 63 / TWO BEATS, SIX SUBDIVISIONS</span></header>
+<main class="ct-main" id="ct-base"><header><span class="ct-kicker">C01.04 / COMPOUND DUPLE</span><h1>六八拍潮汐室</h1><p>同样是六个等长八分音，六八拍不是数六个大拍。听底层脉搏，在每小节落下两枚附点四分大拍的标记。</p></header>
 <div class="ct-layout">
 <section class="ct-stage" aria-labelledby="ct-deck-title"><h2 id="ct-deck-title">双层潮闸 · 八分格</h2><canvas id="ct-canvas" aria-hidden="true"></canvas><p id="ct-fallback" class="ct-note" hidden>无法绘制潮闸；下方原生按钮有相同的标记和核对功能。</p>
 <p class="ct-note">前、后两排各六格。点击圆台放置或移除大拍；手持设备也可使用工作台按钮。播放不闪示答案。</p>
@@ -11,5 +11,44 @@
 <h2 id="ct-case" tabindex="-1"></h2><p class="ct-note" id="ct-task"></p><div id="ct-grids"></div>
 <div class="ct-actions"><button id="ct-submit" class="ct-primary" disabled>核对两小节</button><button id="ct-clear">清空标记</button></div><p id="ct-progress" class="ct-live" role="status"></p>
 <section id="ct-feedback" hidden><h3 id="ct-result" tabindex="-1"></h3><ul id="ct-proof"></ul></section>
-<footer>六八拍的拍单位是附点四分音符，而不是每一个八分音符。参见 <a href="https://musictheory.pugetsound.edu/hw/MusicTheory-August-2023.pdf#page=34" target="_blank" rel="noopener noreferrer">University of Puget Sound · Music Theory for the 21st-Century Classroom</a>。六八拍和四分之三拍可以共用六个八分格，却按不同层次分组。所有音频为原创合成；练习不主张任意旋律只凭一次重音就能确定拍号。</footer>
-</section></div></main></body></html>
+<footer>六八拍的拍单位是附点四分音符，而不是每一个八分音符。参见 <a href="https://musictheory.pugetsound.edu/hw/MusicTheory-August-2023.pdf#page=34" target="_blank" rel="noopener noreferrer">University of Puget Sound · Music Theory for the 21st-Century Classroom</a>。六八拍和四分之三拍可以共用六个八分格，却按不同层次分组。所有音频为原创合成；练习不主张任意旋律只凭一次重音就能确定拍号。<br><button type="button" id="ct-blind-open" aria-controls="ctb-root" aria-expanded="false">另做盲听组法对照</button></footer>
+</section></div></main>
+<section id="ctb-root" class="ct-main ctb-root" hidden aria-labelledby="ctb-title">
+ <header class="ctb-card ctb-header">
+  <div><span class="ct-kicker">同一格子里的两种听法</span><h2 id="ctb-title">听组法对照</h2>
+   <p>两个片段使用同样的旋律和等长细分。听较低层哪个位置更重，把每小节听到的大拍头标在两排格子。它们不一定有相同数目。</p>
+  </div>
+  <button type="button" id="ctb-back">回原来的六八拍练习</button>
+ </header>
+ <div class="ctb-layout">
+  <section id="ctb-controls" tabindex="-1" class="ctb-card" aria-labelledby="ctb-controls-label">
+   <h3 id="ctb-controls-label">试听与标记</h3>
+   <div class="ctb-actions" role="group" aria-label="匿名片段">
+    <button type="button" data-ctb-take="a" aria-pressed="true">片段 A</button>
+    <button type="button" data-ctb-take="b" aria-pressed="false">片段 B</button>
+   </div>
+   <div class="ctb-actions">
+    <button type="button" id="ctb-play">听这个片段</button>
+    <button type="button" id="ctb-stop" disabled>停止</button>
+    <button type="button" id="ctb-new">换一对盲题</button>
+   </div>
+   <label class="ctb-quiet"><input type="checkbox" id="ctb-quiet"> 静音（可标记，不计为试听）</label>
+   <p id="ctb-status" role="status">先完整听一次片段，再写入拍头。</p>
+   <div id="ctb-grids" aria-label="实际放置的大拍头"></div>
+   <div class="ctb-actions">
+    <button type="button" id="ctb-commit" disabled>提交本片段标记</button>
+    <button type="button" id="ctb-clear">清空本片段</button>
+    <button type="button" id="ctb-compare" disabled>对照两个片段</button>
+   </div>
+   <p id="ctb-own" class="ctb-subtle"></p>
+   <section id="ctb-feedback" tabindex="-1" aria-label="两个低层拍型的实际对照" hidden></section>
+  </section>
+  <section class="ctb-card ctb-stage" aria-labelledby="ctb-stage-label">
+   <h3 id="ctb-stage-label">潮闸里的十二个等距位置</h3>
+   <canvas id="ctb-canvas" aria-label="两条透视潮闸，各六个等距点。有声音时不显示拍头。用方向键选择位置，回车切换标记，也可用上方格子。" aria-describedby="ctb-stage-caption"></canvas>
+   <p id="ctb-stage-caption" class="ctb-subtle">提交前固体印记只代表你的标记。两个片段的答案同时核对。</p>
+   <p id="ctb-fallback" class="ctb-subtle" hidden>当前不画潮闸，可用相同的原生格子标记。无画布不影响音频规则。</p>
+  </section>
+ </div>
+</section>
+</body></html>

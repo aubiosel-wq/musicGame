@@ -79,3 +79,34 @@ $('submit').addEventListener('click',()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',()=>stop());reset(0);
+
+const blindEntry=$('blind-open'), blindArea=document.querySelector('#ctb-root'), baseView=$('base'), oldTag=$('original-tag');
+const skipLink=document.querySelector('.ct-skip');
+let blindBench=null, openingBlind=false;
+function closeBlind(restoreFocus=false){
+ if(!blindBench||blindArea.hidden)return;
+ blindBench.hide();baseView.hidden=false;oldTag.hidden=false;
+ blindEntry.setAttribute('aria-expanded','false');skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
+ if(restoreFocus)blindEntry.focus();draw();
+}
+blindEntry.addEventListener('click',async()=>{
+ if(openingBlind||!blindArea.hidden)return;
+ openingBlind=true;stop('已停止播放。');
+ try{
+  if(!blindBench){
+   const {mountTideMetricContrast}=await import('./compound-tide-metric-contrast-game.js');
+   blindBench=mountTideMetricContrast(blindArea,{leave:()=>closeBlind(true)});
+  }
+  if(document.hidden)return;
+  stop();baseView.hidden=true;oldTag.hidden=true;
+  blindEntry.setAttribute('aria-expanded','true');skipLink.href='#ctb-controls';skipLink.textContent='跳到盲听试听与标记';
+  blindBench.show();
+ }catch {
+  blindBench?.hide();baseView.hidden=false;oldTag.hidden=false;
+  blindEntry.setAttribute('aria-expanded','false');skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
+  say('暂时不能打开盲听台；原练习仍可继续。');
+ }finally{openingBlind=false;}
+});
+function coldBlind(){closeBlind(false);blindBench?.resetVisit();}
+window.addEventListener('pagehide',coldBlind);
+window.addEventListener('pageshow',event=>{if(event.persisted)coldBlind();});
