@@ -277,7 +277,43 @@
   :is(#hall-poly-recovery, #hall-conduct-recovery) { grid-template-columns: minmax(0, 1fr); }
   :is(#hall-poly-recovery-action, #hall-conduct-recovery-action) { grid-column: 1; grid-row: auto; margin-top: 2px; }
 }
+#hall-poly-continuation {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .8rem;
+  padding-block-start: .5rem;
+  border-block-start: 1px solid #9c806e;
+}
+#hall-poly-continuation-note {
+  flex: 1 1 15rem;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: .84rem;
+  line-height: 1.45;
+}
+#hall-poly-continue {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
+}
+@media (max-width: 580px) {
+  #hall-feedback:has(#hall-poly-continuation:not([hidden])) #hall-results-title { scroll-margin-block-start: 12px; }
+  #hall-poly-continue { width: 100%; }
+}
 @media (forced-colors: active) {
+  #hall-poly-continuation { color: CanvasText; border-color: CanvasText; }
+  #hall-poly-continue, #hall-poly-continue:hover { color: LinkText; background: Canvas; border-color: LinkText; }
+  #hall-poly-continue:focus-visible { outline-color: Highlight; }
   :is(#hall-poly-recovery, #hall-conduct-recovery) { background: Canvas; border-color: CanvasText; }
   :is(#hall-poly-recovery-title, #hall-conduct-recovery-title), :is(#hall-poly-recovery-note, #hall-conduct-recovery-note) { color: CanvasText; }
   :is(#hall-poly-recovery-action, #hall-conduct-recovery-action) { color: ButtonText; background: ButtonFace; border-color: ButtonText; }

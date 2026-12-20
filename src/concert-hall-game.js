@@ -17,7 +17,7 @@ const el = {
   polyControls: $('hall-poly-controls'), polyStart: $('hall-poly-start'),
   polyFocus: $('hall-poly-focus'), polyFocusLabel: $('hall-poly-focus-label'),
   recovery: $('hall-poly-recovery'), recoveryNote: $('hall-poly-recovery-note'),
-  recoveryAction: $('hall-poly-recovery-action'),
+  recoveryAction: $('hall-poly-recovery-action'), polyContinuation: $('hall-poly-continuation'),
   conductRecovery: $('hall-conduct-recovery'), conductRecoveryNote: $('hall-conduct-recovery-note'),
   conductRecoveryAction: $('hall-conduct-recovery-action'),
 };
@@ -116,6 +116,7 @@ function reflectAudition(round) {
 function showRecovery(action) {
   recovery = action;
   el.recovery.hidden = !action;
+  el.polyContinuation.hidden = action?.id !== 'retry-transfer';
   el.recoveryNote.textContent = action?.note ?? '';
   el.recoveryAction.textContent = action?.label ?? '';
   if (action) el.recoveryAction.dataset.action = action.id;
@@ -445,12 +446,15 @@ function showPolyFeedback(round, focusResult) {
       (delta === null ? '有声部漏拍' : '相差 ' + delta + ' 毫秒'), delta !== null && delta <= 80));
   }
   el.results.replaceChildren(...notes);
-  showRecovery(polyRecovery({ mode: round.mode, voices: poly.voices, score, transferOpen: polyTransferOpen }));
+  const recommendation = polyRecovery({ mode: round.mode, voices: poly.voices, score, transferOpen: polyTransferOpen });
+  showRecovery(recommendation);
   el.feedback.hidden = false;
   status('演奏结束：' + outcome + '。');
   if (focusResult && !document.hidden) {
     el.resultsTitle.focus({ preventScroll: true });
-    el.resultsTitle.scrollIntoView({ block: 'center' });
+    // Keep both next actions in view on short phones without stealing external focus.
+    const firstFold = recommendation?.id === 'retry-transfer' && matchMedia('(max-width: 580px)').matches;
+    el.resultsTitle.scrollIntoView(firstFold ? { block: 'start', behavior: 'instant' } : { block: 'center' });
   }
 }
 

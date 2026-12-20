@@ -1,0 +1,225 @@
+'use strict';
+// Native end-to-end correctness, not latency/hardware/learner evaluation.
+// Run directly and serially in a quiet test environment.
+const A=require('node:assert/strict'),pw=require('playwright'),{spawn}=require('node:child_process');
+const PT=require('node:path'),net=require('node:net'),{readSchedule,signedActions}=require('./first-player-clock-ledger.cjs');
+const root=PT.resolve(process.env.QA_APP_ROOT||PT.join(__dirname,'..')),engine=process.env.QA_BROWSER||'chromium';
+const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+const free=()=>new Promise((ok,no)=>{const p=net.createServer();p.once('error',no);p.listen(0,'127.0.0.1',()=>{const port=p.address().port;p.close(()=>ok(port));});});
+class TimingUnavailable extends Error{}
+const wireKey={KeyF:'f',KeyJ:'j',Space:'Space'};
+function instrument(){
+ const q=window.__firstRouteProbe={starts:[],created:0,keys:[],probes:[],renders:[],endAt:null,arm:false,ctx:null};
+ const AC=window.AudioContext??window.webkitAudioContext;
+ if(AC)window.AudioContext=class extends AC{constructor(...a){super(...a);q.created++;}};
+ const u=OscillatorNode.prototype.start;
+ OscillatorNode.prototype.start=function(when=0,...args){
+  const r=u.call(this,when,...args);q.ctx=this.context;q.starts.push({when,hz:this.frequency.value});return r;
+ };
+ // Read the same clock domains; never set a timestamp or clock, never
+ // synthesize a DOM event or pass a cue into the application.
+ q.coordinate=(stamp=performance.now())=>{
+  const c=q.ctx,now=performance.now(),current=c?.currentTime;if(c?.state!=='running'||!Number.isFinite(current))return null;
+  if(!Number.isFinite(stamp)||stamp<=0||Math.abs(stamp-now)>=1000)stamp=now;
+  let pair;try{pair=c.getOutputTimestamp?.();}catch{/* CLI mirrors application fallback */}
+  if(pair?.contextTime>0&&pair.performanceTime>0&&Math.abs(now-pair.performanceTime)<1000&&pair.contextTime<=current+.125)
+   return pair.contextTime+(stamp-pair.performanceTime)/1000;
+  return current+(stamp-now)/1000;
+ };
+ document.addEventListener('keydown',e=>{
+  if(q.arm&&e.code==='KeyZ'&&e.isTrusted&&!e.repeat)q.probes.push(q.coordinate(e.timeStamp));
+  if(q.arm&&['KeyF','KeyJ','Space'].includes(e.code)){
+   q.keys.push({code:e.code,time:q.coordinate(e.timeStamp),trusted:e.isTrusted,repeat:e.repeat,
+    owner:e.target===document.body||!!e.target?.closest?.('[data-pad]')});
+  }
+ },true);
+ new MutationObserver(()=>{
+  const result=document.getElementById('hall-feedback');if(q.arm&&q.endAt===null&&result&&!result.hidden)q.endAt=q.coordinate();
+ }).observe(document,{subtree:true,attributes:true,attributeFilter:['hidden']});
+}
+(async()=>{
+ let browser,server;
+ try{
+  const port=Number(process.env.QA_PORT||await free()),origin='http://127.0.0.1:'+port;
+  server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
+  for(let i=0;i<=100;i++){if(await fetch(origin+'/').then(r=>r.ok).catch(()=>false))break;if(i===100)throw Error('local first-session app did not start');await sleep(45);}
+  browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
+  const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'}),network=[],errors=[],tideReferrers=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.route('**/*',async route=>{
+   const req=route.request(),url=new URL(req.url());
+   if(url.origin!==origin||req.method()!=='GET'){network.push('outside-or-non-GET');return route.abort();}
+   if(req.isNavigationRequest()&&url.pathname==='/compound-tide.html')tideReferrers.push(req.headers()['referer']??null);
+   if(url.pathname!=='/src/concert-hall-scene.js')return route.continue();
+   // Same technique as existing blind-demo QA: observe actual scene render
+   // arguments and call through to the exact source implementation.
+   const res=await route.fetch(),raw=await res.text();
+   A.equal(raw.split('export function mountConcertHall').length,2);
+   const code=raw.replace('export function mountConcertHall','function original')+`
+    export function mountConcertHall(c){const a=original(c);return {...a,render(s){
+     const r=window.__firstRouteProbe;if(r?.arm&&r.renders.length<900)r.renders.push({at:r.coordinate(),groupA:s.groupA,groupB:s.groupB,running:s.running,viewpoint:s.viewpoint});
+     return a.render(s);}};}
+   `;
+   return route.fulfill({contentType:'text/javascript; charset=utf-8',body:code});
+  });
+  await p.addInitScript(instrument);
+  const hall=k=>p.locator('#hall-'+k),mode=k=>p.locator('[data-mode="'+k+'"]'),ct=k=>p.locator('#ct-'+k);
+  const count=()=>p.evaluate(()=>[__firstRouteProbe.created,__firstRouteProbe.starts.length]);
+  const next=hall('poly-continue'),feedback=hall('feedback'),retry=hall('poly-recovery-action'),play=hall('poly-start');
+  async function fullTarget(loc,{cold=false}={}){
+   const box=await loc.evaluate(k=>{
+    const e=k.getBoundingClientRect(),x=e.left+e.width/2,y=e.top+e.height/2,hit=document.elementFromPoint(x,y);
+    return {x,y,w:e.width,h:e.height,ok:e.left>=0&&e.right<=innerWidth&&e.top>=0&&e.bottom<=innerHeight&&k.contains(hit),
+     noOverflow:document.documentElement.scrollWidth===innerWidth,scroll:scrollY};
+   });
+   A.ok(box.ok&&box.noOverflow&&box.w>=44&&box.h>=44&&(!cold||box.scroll===0),JSON.stringify(box));
+   return box;
+  }
+  const settle=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  async function prepared(expectedMode){
+   A.equal(await mode(expectedMode).getAttribute('aria-pressed'),'true');
+   A.equal(await play.textContent(),'开始演奏');A.equal(await feedback.isHidden(),true);A.equal(await next.isHidden(),true);
+   A.ok(await p.locator('[data-pad=a]').isDisabled());
+   A.ok(await play.evaluate(e=>document.activeElement===e));
+   await fullTarget(play);
+  }
+  async function enableNoAutoplay(action,expectedMode){
+   const before=await count();await action();await settle();await sleep(240);await prepared(expectedMode);A.deepEqual(await count(),before,'preparation created AudioContext/voices');
+  }
+  async function centerTap(loc){const q=await fullTarget(loc,{cold:true});await p.touchscreen.tap(q.x,q.y);}
+  await p.goto(origin+'/');
+  const ticket=p.locator('#campaign-rehearsal-ticket');
+  await ticket.waitFor();A.deepEqual(await count(),[0,0]);await centerTap(ticket);
+  await p.waitForURL(origin+'/concert-hall.html');
+  const prepare=hall('prepare-poly'),listen=hall('listen');
+  await prepare.waitFor({state:'visible'});await fullTarget(prepare,{cold:true});await fullTarget(listen,{cold:true});
+  A.deepEqual(await count(),[0,0]);A.equal(await next.isHidden(),true);
+  await listen.press('Enter');
+  await p.waitForFunction(()=>{const q=__firstRouteProbe;return q.starts.length===60&&q.coordinate()>=q.starts[0].when+.04;},null,{timeout:6500});
+  const oldListen=await count();A.deepEqual(oldListen,[1,60]);
+  for(const lane of ['a','b','mix']){await hall('voice-'+lane).check();A.deepEqual(await count(),oldListen);}
+  await enableNoAutoplay(()=>prepare.press('Enter'),'poly-guided');
+  let rounds=0;
+  async function arm(kind){
+   const offset=await p.evaluate(()=>{
+    const r=__firstRouteProbe;r.arm=true;r.keys=[];r.probes=[];r.renders=[];r.endAt=null;return r.starts.length;
+   });
+   await play.press('Enter');
+   const expected=kind==='guide'?64:44;
+   await p.waitForFunction(({off,n})=>__firstRouteProbe.starts.length>=off+n,
+     {off:offset,n:expected},{timeout:6500});
+   const fresh=await p.evaluate(off=>__firstRouteProbe.starts.slice(off),offset);
+   const round=readSchedule(fresh,kind);rounds++;
+   A.equal(await next.isHidden(),true);A.equal(await feedback.isHidden(),true);
+   A.equal(await p.evaluate(()=>!!document.activeElement?.closest?.('[data-pad]')),true);
+   return round;
+  }
+  async function scored(r,type,kind){
+   const actions=signedActions(r,type);
+   const observeAt=at=>p.waitForFunction(t=>{const now=__firstRouteProbe.coordinate();return now!==null&&now>=t;},at,{polling:4,timeout:5500});
+   // KeyZ has no production binding. During the intro, measure latency of the
+   // actual remote key-driving path relative to the same real AudioContext clock.
+   const delay=[];
+   for(let i=0;i<5;i++){
+    const expect=r.origin+.46+.28*i;
+    try{await observeAt(expect);}catch{throw new TimingUnavailable('native driver probe clock unavailable');}
+    await p.keyboard.press('z');
+    const since=await p.evaluate(()=>__firstRouteProbe.probes.at(-1));
+    if(!Number.isFinite(since))throw new TimingUnavailable('missing trusted neutral key probe');
+    delay.push(since-expect);
+   }
+   const lead=Math.max(0,Math.min(.05,delay.toSorted((a,b)=>a-b)[2]));
+   for(const [i,want] of actions.entries()){
+    try{await observeAt(want.at-lead);}
+    catch{throw new TimingUnavailable('native audio target did not become observable');}
+    await p.keyboard.press(wireKey[want.key]);
+    const got=await p.evaluate(()=>__firstRouteProbe.keys.at(-1));
+    A.ok(got?.trusted&&got.owner&&!got.repeat&&got.code===want.key,'untrusted/lost/misdirected user input');
+    if(got.time===null||Math.abs(got.time-want.at)>.022)throw new TimingUnavailable('native key scheduling missed the 22ms audit budget: '+JSON.stringify({engine,kind,type,slot:i,driverLeadMs:Math.round(lead*1000),errorMs:got.time===null?null:Math.round((got.time-want.at)*1000)}));
+   }
+   await feedback.waitFor({state:'visible',timeout:6000});
+   const result=await p.evaluate(()=>{
+    const q=__firstRouteProbe;q.arm=false;return {keys:q.keys,endAt:q.endAt,renders:q.renders};
+   });
+   A.equal(result.keys.length,actions.length);
+   A.ok(Number.isFinite(result.endAt)&&result.endAt>=r.origin+r.duration-.035,'round produced feedback before native duration');
+   await hall('results-title').waitFor({state:'visible'});
+   A.ok(await hall('results-title').evaluate(e=>document.activeElement===e),'owned completion must land on actual result');
+   if(kind==='blind'){
+    const prior=result.renders.filter(v=>Number.isFinite(v.at)&&v.at<result.keys[0].time);
+    for(const tick of [1,3,4,5,7,9,10,11,12]){
+     const r0=r.origin+tick*r.step;
+     A.ok(prior.some(v=>v.at>=r0+.018&&v.at<=r0+r.step-.018),'blind safety trace did not actually sample slot '+tick);
+    }
+    A.ok(prior.every(v=>v.groupA===0&&v.groupB===0&&v.viewpoint==='audience'),'scripted voice guidance or coached viewpoint leaked into the first blind answer');
+    A.ok(prior.filter(v=>v.at>=r.origin+12*r.step+.018).every(v=>v.running===false));
+   }
+   return result;
+  }
+  // Natural wrong round, no mocked score or hidden reducer/state setter.
+  let r=await arm('guide');await scored(r,'late-together','guide');
+  A.match(await hall('summary').textContent(),/A 命中 6\/6.*B 命中 4\/4.*合拍 0\/2/);
+  A.equal(await retry.getAttribute('data-action'),'practice-joint');A.equal(await mode('poly-transfer').isDisabled(),true);A.equal(await next.isHidden(),true);
+  await enableNoAutoplay(()=>retry.press('Enter'),'poly-guided');
+  r=await arm('guide');await scored(r,'correct','guide');
+  A.match(await hall('summary').textContent(),/A 命中 6\/6.*B 命中 4\/4.*合拍 2\/2/);
+  A.equal(await retry.getAttribute('data-action'),'open-transfer');A.equal(await next.isHidden(),true);
+  await enableNoAutoplay(()=>retry.press('Enter'),'poly-transfer');
+  r=await arm('blind');const transfer=await scored(r,'correct','blind');
+  A.match(await hall('summary').textContent(),/A 命中 6\/6.*B 命中 4\/4.*合拍 2\/2/);
+  A.equal(await retry.getAttribute('data-action'),'retry-transfer');
+  A.equal(await next.count(),1);A.equal(await next.getAttribute('href'),'./compound-tide.html');
+  A.equal(await next.getAttribute('target'),null);
+  A.ok(await hall('results-title').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),'natural owned result needs to be visible before focus-driven scrolling');
+  const resultBox=await next.evaluate(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,viewport:innerHeight};});
+  const continuationFullyVisibleOnResult=resultBox.top>=0&&resultBox.bottom<=resultBox.viewport;
+  A.ok(continuationFullyVisibleOnResult,'320px continuation must be visible before focus-driven scroll: '+JSON.stringify(resultBox));
+  // The old retry remains reachable first; native Tab reveals the new anchor
+  // without test-driver forced scrolling or programmatic focus.
+  await p.keyboard.press('Tab');A.ok(await retry.evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('Tab');A.ok(await next.evaluate(e=>document.activeElement===e));
+  await fullTarget(next);
+  // Navigation is a new deliberate action, not auto continuation after scoring.
+  const afterTransfer=await count();await settle();await sleep(240);A.deepEqual(await count(),afterTransfer);
+  A.equal(new URL(p.url()).pathname,'/concert-hall.html');
+  await p.keyboard.press('Enter');await p.waitForURL(origin+'/compound-tide.html');
+  await ct('case').waitFor();await settle();await sleep(240);
+  A.deepEqual(await count(),[0,0]);A.equal(await ct('coach').getAttribute('aria-pressed'),'true');
+  A.match(await ct('case').textContent(),/引导听拍.*76/);
+  for(const key of ['transfer','submit','stop'])A.equal(await ct(key).isDisabled(),true,key+' is unexpectedly enabled after Hall result');
+  A.equal(await p.locator('#ct-grids [data-tick]').count(),12);
+  A.equal(await p.locator('#ct-grids [aria-pressed=true]').count(),0);
+  A.equal(await ct('feedback').isHidden(),true);
+  A.equal(await p.evaluate(()=>localStorage.getItem('overtone-atlas-v1')),null);
+  A.deepEqual(tideReferrers,[null]);
+  A.ok(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'Tide 320 must not scroll horizontally');
+  const marksFit=await p.locator('#ct-grids [data-tick]').evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth;}));
+  A.ok(marksFit,'both six-cell rows must offer independent 44px targets without col grouping');
+  const skip=p.locator('.ct-skip');
+  await p.keyboard.press('Tab');A.ok(await skip.evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('Enter');A.ok(await ct('transport').evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('Tab');A.ok(await ct('phrase').evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(()=>{const q=__firstRouteProbe;return q.starts.length===28&&q.ctx?.state==='running'&&q.ctx.currentTime>=q.starts[0].when+.04;},null,{timeout:9000});
+  A.equal(await ct('submit').isDisabled(),true);
+  await p.waitForFunction(()=>document.getElementById('ct-progress')?.textContent.includes('已完整听过'),null,{timeout:7500});
+  const tideStarts=await p.evaluate(()=>__firstRouteProbe.starts);
+  const positive=tideStarts.filter(s=>Math.abs(s.hz-1480)<.001);
+  A.equal(positive.length,12);
+  const step=20/76;
+  A.ok(positive.every((s,i)=>Math.abs(s.when-positive[0].when-i*step)<1e-6));
+  const marks=async(ids)=>{for(const n of ids)await p.locator('#ct-grids [data-tick="'+n+'"]').press('Enter');};
+  await marks([0,2,4,6,8,10]);await ct('submit').press('Enter');A.match(await ct('proof').textContent(),/2\+2\+2/);
+  A.equal(await ct('transfer').isDisabled(),true);
+  await ct('clear').press('Enter');await marks([0,3,6,9]);await ct('submit').press('Enter');
+  A.match(await ct('result').textContent(),/两小节都找到 3\+3/);A.equal(await ct('transfer').isDisabled(),false);
+  A.deepEqual(errors,[]);A.deepEqual(network,[]);
+  console.log(JSON.stringify({engine,version:browser.version(),initialSameMixDifferentRoutings:true,rounds,firstBlindStep:r.step,
+   beatInput:'trusted real browser keys, real AudioContext only; driver derives held-out pattern from native source schedule',
+   firstBlindActionCount:transfer.keys.length,continuationFullyVisibleOnResult,resultBox,continuationExplicitNoAutoplay:true,tideStartedCold:true,tideWrongThenPassed:true,
+   physicalOrHumanLearningVerified:false}));
+ } finally {try{await browser?.close();}finally{server?.kill();}}
+})().catch(e=>{
+ if(e instanceof TimingUnavailable){console.error(e.message);process.exitCode=2;}
+ else{console.error(e);process.exitCode=1;}
+});

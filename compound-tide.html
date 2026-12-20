@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22344c"><title>六八拍潮汐室 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/compound-tide.css"><script type="module" src="/src/compound-tide-game.js"></script></head>
-<body class="ct-page"><a class="ct-skip" href="#ct-desk">跳到大拍标记台</a><header class="ct-top"><a href="/">← Overtone Music Academy</a><span>TIDE 63 / TWO BEATS, SIX SUBDIVISIONS</span></header>
+<body class="ct-page"><a class="ct-skip" href="#ct-transport">跳到试听与标记</a><header class="ct-top"><a href="/">← Overtone Music Academy</a><span>TIDE 63 / TWO BEATS, SIX SUBDIVISIONS</span></header>
 <main class="ct-main"><header><span class="ct-kicker">C01.04 / COMPOUND DUPLE</span><h1>六八拍潮汐室</h1><p>同样是六个等长八分音，六八拍不是数六个大拍。听底层脉搏，在每小节落下两枚附点四分大拍的标记。</p></header>
 <div class="ct-layout">
 <section class="ct-stage" aria-labelledby="ct-deck-title"><h2 id="ct-deck-title">双层潮闸 · 八分格</h2><canvas id="ct-canvas" aria-hidden="true"></canvas><p id="ct-fallback" class="ct-note" hidden>无法绘制潮闸；下方原生按钮有相同的标记和核对功能。</p>
 <p class="ct-note">前、后两排各六格。点击圆台放置或移除大拍；手持设备也可使用工作台按钮。播放不闪示答案。</p>
-<div class="ct-actions ct-transport"><button id="ct-phrase" class="ct-primary">听本组素材</button><button id="ct-marked">听我放的标记</button><button id="ct-grid">六个等距细分</button><button id="ct-triple">比较 3/4（2+2+2）</button><button id="ct-duple">比较 6/8（3+3）</button><button id="ct-stop" disabled>停止</button><label><input type="checkbox" id="ct-mute"> 静音</label></div>
+<div class="ct-actions ct-transport" id="ct-transport" tabindex="-1"><button id="ct-phrase" class="ct-primary">听本组素材</button><button id="ct-marked">听我放的标记</button><button id="ct-grid">六个等距细分</button><button id="ct-triple">比较 3/4（2+2+2）</button><button id="ct-duple">比较 6/8（3+3）</button><button id="ct-stop" disabled>停止</button><label><input type="checkbox" id="ct-mute"> 静音</label></div>
 <p id="ct-audio" class="ct-live" role="status"></p></section>
 <section class="ct-desk" id="ct-desk" aria-labelledby="ct-case"><nav class="ct-actions"><button id="ct-coach" aria-pressed="true">01 引导听拍</button><button id="ct-transfer" aria-pressed="false" disabled>02 独立标记</button><button id="ct-next" hidden>另一段素材</button></nav>
 <h2 id="ct-case" tabindex="-1"></h2><p class="ct-note" id="ct-task"></p><div id="ct-grids"></div>
