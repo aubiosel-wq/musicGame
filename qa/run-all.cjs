@@ -44,6 +44,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];
+    if (id === 'classroom-adaptation-studio') return ['classroom-adaptation-studio.cjs', 'classroom-adaptation-studio-pcm.cjs'];
     if (id === 'classroom-evidence-lab') return ['classroom-evidence-lab.cjs', 'classroom-evidence-lab-pcm.cjs'];
     if (id === 'score-coverage-stage') return ['score-coverage-stage.cjs', 'score-coverage-stage-pcm.cjs'];
     if (id === 'choral-repertoire-hall') return ['choral-repertoire-hall.cjs', 'choral-repertoire-hall-pcm.cjs', 'choir-register-contrast.cjs', 'choir-register-contrast-pcm.cjs'];

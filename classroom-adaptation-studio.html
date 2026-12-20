@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#35374e">
+ <title>课堂节奏改编工坊 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/classroom-adaptation-studio.css">
+ <script type="module" src="/src/classroom-adaptation-studio-game.js"></script>
+</head>
+<body class="cas-page">
+ <a class="cas-skip" href="#cas-arrival">跳到课堂改编台</a>
+ <main class="cas">
+  <header class="cas-hero"><div><p class="cas-kicker">S07 / 教学资源 · 原创节奏</p><h1>课堂节奏改编工坊</h1><p>从一份有具体语境的资料取一个节奏关系，做成新的课堂片段，再写明它参考了什么、没有声称还原什么。</p></div><a href="/learning-atlas.html#classroom-adaptation-studio">返回学习图谱</a></header>
+  <div class="cas-jump-row"><a id="cas-stage-entry" class="cas-stage-entry" href="#cas-stage-title" aria-label="查看空间场景与文字导览">查看空间场景 <span aria-hidden="true">↓</span></a><div class="cas-buttons" role="group" aria-label="课堂改编案例"><button type="button" data-cas-study="guide" aria-pressed="true">01 引导</button><button type="button" data-cas-study="transfer" aria-pressed="false">02 换资料</button></div></div>
+  <section class="cas-case" aria-labelledby="cas-case-title"><h2 id="cas-case-title">本次课堂任务</h2><p id="cas-brief">先看资料边界，再把原创标记放进给定的课堂时间框。</p></section>
+  <div class="cas-layout">
+   <section class="cas-console" aria-labelledby="cas-arrival">
+    <p class="cas-kicker">WORKSHOP / 当前工作台</p><h2 id="cas-arrival" tabindex="-1">资料架</h2>
+    <div class="cas-dock"><label>所选工作台<select id="cas-station"><option value="">未选</option></select></label><button id="cas-go" type="button">走到所选位置</button><button id="cas-stop" type="button" disabled>停止对照</button></div>
+    <p id="cas-audio-status" class="cas-muted" role="status" aria-atomic="true">尚未播放对照。</p>
+    <section id="cas-source-panel" class="cas-panel" aria-labelledby="cas-source-title">
+     <h3 id="cas-source-title">01 · 看资料的出处和范围</h3><p>先分清哪一部分来自记载、哪一部分是为课堂新写。读资料不会自动播放或写入改编。</p>
+     <button id="cas-read" type="button" class="cas-primary">打开本案资料说明</button><section id="cas-reading" class="cas-output" aria-label="主动打开的来源和课堂说明" tabindex="-1"></section>
+    </section>
+    <section id="cas-timeline" class="cas-output" aria-label="参考时间框与所写课堂标记"></section>
+    <section id="cas-compare-panel" class="cas-panel" aria-labelledby="cas-compare-title" hidden>
+     <h3 id="cas-compare-title">02 · 在对照桥放课堂片段</h3><p>参考和课堂轨共用同一时间尺。先选择位置，再写入当前一处。写入不会自动播放，试听也不会代写位置。</p>
+     <div class="cas-dock"><label>正在编辑哪一处<select id="cas-slot"><option value="">未选</option></select></label><label>预选位置<select id="cas-position"><option value="">未选</option></select></label><button id="cas-place" type="button" class="cas-primary">写入这一处的位置</button></div>
+     <div class="cas-dock"><button id="cas-play-reference" type="button">听参考结构</button><button id="cas-play-classroom" type="button">听已写课堂轨</button><button id="cas-play-mix" type="button">两轨合听</button></div>
+     <p id="cas-proof" class="cas-muted"></p>
+    </section>
+    <section id="cas-label-panel" class="cas-panel" aria-labelledby="cas-label-title" hidden>
+     <h3 id="cas-label-title">03 · 给课堂材料写边界</h3><p>来源和用途范围分开写：引用资料不等于复现曲目，自己的短练习也不代表一个传统的全部。</p>
+     <div class="cas-dock"><label>资料出处的说明<select id="cas-source-label"><option value="">未选</option></select></label><label>这份课堂材料的范围<select id="cas-scope-label"><option value="">未选</option></select></label></div>
+     <div class="cas-dock"><button id="cas-write-label" type="button" class="cas-primary">写入出处和范围</button><button id="cas-check" type="button">核对课堂材料</button></div>
+    </section>
+    <p id="cas-status" role="status" aria-atomic="true"></p>
+    <section class="cas-panel" aria-labelledby="cas-draft-title"><h3 id="cas-draft-title">已经写入的课堂材料</h3><div id="cas-draft"></div><button id="cas-reset" type="button">重置本案</button><section id="cas-result" class="cas-output" aria-label="课堂改编核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure class="cas-stage" aria-labelledby="cas-stage-title"><div class="cas-stage-head"><div><p class="cas-kicker">ADAPTATION / 共享时间桥</p><h2 id="cas-stage-title" tabindex="-1">资料、时间关系与课堂标签</h2></div><div class="cas-stage-actions"><div class="cas-buttons" role="group" aria-label="观察视角"><button type="button" data-cas-view="bridge" aria-pressed="true">平视</button><button type="button" data-cas-view="overview" aria-pressed="false">俯看</button></div><a id="cas-stage-return" class="cas-stage-return" href="#cas-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <canvas id="cas-canvas" tabindex="0" aria-label="两个共享时间轨和三个课堂改编工作台" aria-describedby="cas-stage-keys"></canvas>
+    <figcaption id="cas-stage-keys">点工作台或当前一处的候选格只预选，聚焦后左右键也可做同样选择。参考轨显示所据关系，下轨只记录自己写入的课堂位置；颜色不表示对错。</figcaption>
+    <p id="cas-fallback" class="cas-muted" hidden>无法显示空间时，仍可通过原生菜单、资料说明和时间文字预选、写入、试听及核对。</p>
+   </figure>
+  </div>
+  <footer class="cas-foot">声音和片段均为课堂原创示意。范围只限本案所列资料与节奏关系，不把两份资料说成同一传统，不做历史表演复原。</footer>
+ </main>
+</body>
+</html>

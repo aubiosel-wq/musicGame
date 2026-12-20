@@ -291,8 +291,8 @@
           2
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["classroom-adaptation-studio"]
     },
     {
       "row": "ME-321",

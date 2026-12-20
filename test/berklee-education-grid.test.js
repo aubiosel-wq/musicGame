@@ -89,3 +89,12 @@ test('secondary classroom methods retains distinct partial rehearsal and manuall
  assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
  assert.equal(d.degreeCoverage,null);
 });
+
+test('multicultural classroom materials are represented by one bounded adaptation exercise',()=>{
+ const rows=d.educationCoreRows;
+ assert.deepEqual(rows.find(r=>r.row==='ME-341').routes,['classroom-adaptation-studio']);
+ assert.equal(rows.find(r=>r.row==='ME-341').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-311').match,'partial');
+ assert.equal(rows.find(r=>r.row==='ME-495').match,'field');
+ assert.equal(d.degreeCoverage,null);
+});
