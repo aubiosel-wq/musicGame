@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#202d29">
+ <title>锣周期回接庭 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css">
+ <link rel="stylesheet" href="/src/javanese-gong-cycle.css">
+ <script type="module" src="/src/javanese-gong-cycle-game.js"></script>
+</head>
+<body class="jgc-page">
+ <a class="jgc-skip" href="#jgc-arrival">跳到回接庭的当前工作台</a>
+ <main class="jgc">
+  <header class="jgc-hero">
+   <div><p class="jgc-kicker">CYCLE / 结构标记 · 回接入口</p><h1>锣周期回接庭</h1><p>锣声的数量相同，周期的交班却不一定相同。辨认收束信号，再把接手声部放回下一轮。</p></div>
+   <a href="/learning-atlas.html#javanese-gong-cycle">返回学习图谱</a>
+  </header>
+  <div class="jgc-jumps">
+   <a class="jgc-jump" id="jgc-stage-entry" href="#jgc-stage-title">查看双环场景 <span aria-hidden="true">↓</span></a>
+   <div class="jgc-row" role="group" aria-label="锣周期案例">
+    <button type="button" data-jgc-case="guide" aria-pressed="true">01 · 十六拍导练</button>
+    <button type="button" data-jgc-case="transfer" aria-pressed="false">02 · 三十二拍迁移</button>
+   </div>
+  </div>
+  <section class="jgc-brief" aria-labelledby="jgc-brief-heading">
+   <h2 id="jgc-brief-heading">本轮交班任务</h2>
+   <p id="jgc-brief">比较细分提示、末锣和接手声部之间的关系。</p>
+  </section>
+  <div class="jgc-layout">
+   <section class="jgc-console" aria-labelledby="jgc-arrival">
+    <p class="jgc-kicker">COURT / 当前工作台</p>
+    <h2 id="jgc-arrival" tabindex="-1">读谱台</h2>
+    <div class="jgc-row">
+     <label>预选工作台<select id="jgc-station"><option value="">未选</option></select></label>
+     <button type="button" id="jgc-go">前往所选位置</button>
+     <button type="button" id="jgc-stop" disabled>停止呈现</button>
+    </div>
+    <p id="jgc-audio-status" class="jgc-note" role="status" aria-atomic="true">尚未呈现。</p>
+    <section id="jgc-score-panel" class="jgc-panel" aria-labelledby="jgc-score-title">
+     <h3 id="jgc-score-title">01 · 读谱与任务边界</h3>
+     <p>本练习把较小的结构提示和最大锣的末端功能分层，把接手列成单独声部。不要求按时敲击，也不测反应速度。</p>
+     <button type="button" id="jgc-read" class="jgc-primary">打开本轮工作谱</button>
+     <div id="jgc-spec" class="jgc-output" aria-label="已打开的任务资料"></div>
+    </section>
+    <section id="jgc-observe-panel" class="jgc-panel" aria-labelledby="jgc-observe-title" hidden>
+     <h3 id="jgc-observe-title">02 · 比较两个候选</h3>
+     <p>两种呈现保留同一拍钟和拾拍。可以听声音，也可以只看事件。两份完整呈现必须使用同一种方式。</p>
+     <div class="jgc-row">
+      <button type="button" id="jgc-play-a">呈现甲</button>
+      <button type="button" id="jgc-play-b">呈现乙</button>
+     </div>
+     <div class="jgc-row jgc-inputs">
+      <label>回接片段取自哪份<select id="jgc-return-version"><option value="">未选</option></select></label>
+      <button type="button" id="jgc-play-return">呈现带间歇的回接片段</button>
+      <button type="button" id="jgc-read-stamp">打开原谱位置记录</button>
+     </div>
+     <section id="jgc-stamp" class="jgc-output" aria-label="明确打开的原谱位置记录"></section>
+     <label class="jgc-toggle"><input id="jgc-visual-only" type="checkbox"> 只看拍和事件，不记作听过</label>
+     <p id="jgc-playhead" class="jgc-note jgc-motion" aria-label="当前播放位置"></p>
+     <p id="jgc-proof" class="jgc-note" aria-live="polite"></p>
+     <section id="jgc-event-timeline" class="jgc-output" aria-label="已明确呈现的原始拍位事件"></section>
+    </section>
+    <section id="jgc-check-panel" class="jgc-panel" aria-labelledby="jgc-check-title" hidden>
+     <h3 id="jgc-check-title">03 · 写下交班与回接</h3>
+     <p>先预选，再明确写入。不能把末锣拍、间歇后恢复的原谱位置和下一轮进入位置当成同一拍。下一轮位置是推定，本练习不播放它。</p>
+     <div class="jgc-row jgc-inputs">
+      <label>作为依据的候选<select id="jgc-take"><option value="">未选</option></select></label>
+      <label>内部结构提示拍<select id="jgc-marker"><option value="">未选</option></select></label>
+      <label>周期收束拍<select id="jgc-terminal"><option value="">未选</option></select></label>
+      <label>带间歇的原谱回接拍<select id="jgc-entry"><option value="">未选</option></select></label>
+      <label>按连续拍号推定下一轮进入<select id="jgc-next"><option value="">未选</option></select></label>
+      <label>回接判断的依据<select id="jgc-basis"><option value="">未选</option></select></label>
+     </div>
+     <div class="jgc-row"><button type="button" id="jgc-write" class="jgc-primary">写入交班草稿</button><button type="button" id="jgc-check" disabled>核对草稿</button></div>
+    </section>
+    <p id="jgc-status" role="status" aria-atomic="true"></p>
+    <section class="jgc-panel" aria-labelledby="jgc-draft-title">
+     <h3 id="jgc-draft-title">已经写入的判断</h3><div id="jgc-draft"></div>
+     <button type="button" id="jgc-reset">重置本案</button>
+     <section id="jgc-result" class="jgc-output jgc-result" aria-label="交班核对结果" hidden></section>
+    </section>
+   </section>
+   <figure id="jgc-stage-shell" class="jgc-stage" aria-labelledby="jgc-stage-title" data-renderer="pending" data-ready="false">
+    <div class="jgc-stage-head">
+     <div><p class="jgc-kicker">NESTED RINGS / 周期与接手</p><h2 id="jgc-stage-title" tabindex="-1">锣周期双环</h2></div>
+     <div class="jgc-stage-actions">
+      <label>观察角度<select id="jgc-camera"><option value="side">庭前</option><option value="overhead">俯看</option></select></label>
+      <a id="jgc-stage-return" href="#jgc-stage-entry" class="jgc-jump">返回双环入口 <span aria-hidden="true">↑</span></a>
+     </div>
+    </div>
+    <ul class="jgc-legend" aria-label="环形轨道图例">
+     <li><span class="jgc-chip" data-ring="outer" aria-hidden="true"></span>外环：周期与结构提示</li>
+     <li><span class="jgc-chip" data-ring="inner" aria-hidden="true"></span>内环：接手声部</li>
+    </ul>
+    <p id="jgc-visual-status" class="jgc-note" role="status">正在准备双环；也可使用原生控件。</p>
+    <canvas id="jgc-canvas" hidden tabindex="-1" aria-hidden="true" aria-describedby="jgc-stage-keys"></canvas>
+    <figcaption id="jgc-stage-keys" hidden>站牌只预选。外环用刻度表示同一拍钟，内环用于标记接手；原生事件表提供同样的证据。</figcaption>
+    <p id="jgc-fallback" class="jgc-note" hidden>无需画布。可以使用选单、拍号和事件表完成同样的呈现、写入及核对。</p>
+   </figure>
+  </div>
+  <footer class="jgc-reference jgc-credits" aria-label="课程语境与练习边界">
+   <h2>课程语境</h2>
+   <p><a href="https://manoa.hawaii.edu/music/about-us/ensembles/gamelan/">UH Mānoa · Javanese Gamelan</a> 的课程把循环标记结构和文化语境放在一起。<a href="https://music.washington.edu/events/2026-05-21/ethnomusicology-visiting-artist-concert-heri-purwanto">UW · Heri Purwanto 音乐会节目</a> 区分最大吊锣的周期收束与较小锣的内部划分，也列举了不同拍数的作品。</p>
+   <p>此处的十六拍、三十二拍序列和中性合成声都是教学用原创，并非某首原曲、任何乐队的实录、真实音色或调律，也不代表爪哇各地的一套通用演奏规则。</p>
+  </footer>
+ </main>
+ <noscript><p>呈现与核对需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>

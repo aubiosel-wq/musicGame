@@ -175,3 +175,14 @@ test('Ādi court is a separately sourced cultural route, not renamed Western met
   assert.deepEqual(room.before,['rhythm-crossroads','balinese-three-tone-interlock']);
   assert.equal(searchAtlas(catalog,'卡纳提克 阿迪 入拍')[0]?.id,room.id);
 });
+
+test('Javanese gong-cycle room stays distinct from Balinese interlock and does not gate entry',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const result=searchAtlas(catalog,'爪哇 终锣')[0];
+  assert.equal(result?.id,'javanese-gong-cycle');
+  assert.equal(result.file,'javanese-gong-cycle.html');
+  assert.equal(result.area,'culture');
+  assert.equal(result.specialist?.id,'S04');
+  assert.deepEqual(result.before,['adi-tala-entry-court','balinese-three-tone-interlock']);
+  assert.equal(catalog.find(row=>row.id==='balinese-three-tone-interlock').file,'balinese-three-tone-interlock.html');
+});
