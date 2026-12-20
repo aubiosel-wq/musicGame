@@ -96,6 +96,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'pop-band-rehearsal', file: 'pop-band-rehearsal.html', title: '现代乐队备课厅', icon: 'book' }),
   Object.freeze({ id: 'release-handoff', file: 'release-handoff.html', title: '录音交付调度台', icon: 'route' }),
   Object.freeze({ id: 'quartet-expression-room', file: 'quartet-expression-room.html', title: '弦乐四重奏记谱台', icon: 'harmony' }),
+  Object.freeze({ id: 'archive-revision-dispatch', file: 'archive-revision-dispatch.html', title: '档案交班 · 反证封套', icon: 'book', area: 'stage' }),
   Object.freeze({ id: 'english-source-counterclaim', file: 'english-source-counterclaim.html', title: '原句与反例席', icon: 'book', area: 'stage' }),
   Object.freeze({ id: 'appoggiatura-time-atelier', file: 'appoggiatura-time-atelier.html', title: '倚音分时台', icon: 'harmony', area: 'stage' }),
   Object.freeze({ id: 'sax-octave-linkage', file: 'sax-octave-linkage.html', title: '高音萨克斯八度联动台', icon: 'book', area: 'stage' }),

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#302d37">
+ <title>档案交班 · 反证封套 · Overtone Music Academy</title>
+ <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/archive-revision-dispatch.css">
+ <script type="module" src="/src/archive-revision-dispatch-game.js"></script>
+</head>
+<body class="ard-page">
+ <a class="ard-skip" href="#ard-arrival">跳到档案交班台</a>
+ <main class="ard">
+  <header class="ard-hero"><div><p class="ard-kicker">ARCHIVE / 两次签发，共用一个证据锚</p><h1>档案交班 · 反证封套</h1><p>按已有证据签发一份初判。新材料要单独开放、读档并核验；修订时既要收回证据不足的说法，也要留住仍站得住的部分。</p></div><a href="/learning-atlas.html#archive-revision-dispatch">返回学习图谱</a></header>
+  <div class="ard-jumps"><a id="ard-stage-entry" class="ard-jump" href="#ard-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div class="ard-row" role="group" aria-label="封套交班案例"><button type="button" data-ard-case="guide" aria-pressed="true">01 引导</button><button type="button" data-ard-case="transfer" aria-pressed="false">02 新案</button></div></div>
+  <section class="ard-brief" aria-labelledby="ard-brief-title"><h2 id="ard-brief-title">本轮交班任务</h2><p id="ard-version" class="ard-note" role="status" aria-atomic="true">当前证件批次：V1。</p><p id="ard-brief">区分原文与释义、可核验的音例与缺录区、初判和修订后的范围。</p></section>
+  <div class="ard-layout">
+   <section class="ard-console" aria-labelledby="ard-arrival">
+    <p class="ard-kicker">HANDOFF / 当前工作位</p><h2 id="ard-arrival" tabindex="-1">档案收件柜</h2>
+    <div class="ard-row"><label>预选下一站<select id="ard-station"><option value="">未选</option></select></label><button type="button" id="ard-go">走到所选位置</button><button type="button" id="ard-stop" disabled>停止呈现</button></div>
+    <p id="ard-audio-status" class="ard-note" role="status" aria-atomic="true">尚未呈现材料。</p>
+    <section id="ard-source-panel" class="ard-panel" aria-labelledby="ard-source-title">
+     <h3 id="ard-source-title">01 · 核验来源身份</h3><p>档案签和说明不是同一类材料。先预选，再主动读档；到站或翻阅不会写入封套。</p>
+     <div class="ard-row ard-inputs"><label>预选来源<select id="ard-source"><option value="">未选</option></select></label><button type="button" id="ard-read-source" class="ard-primary">阅读所选来源</button></div>
+     <section id="ard-source-detail" class="ard-output" aria-label="已明确阅读的来源资料" tabindex="-1"></section>
+    </section>
+    <section id="ard-media-panel" class="ard-panel" aria-labelledby="ard-media-title" hidden>
+     <h3 id="ard-media-title">02 · 核验这件副本实际覆盖哪里</h3><p>剪辑的边缘以原始时间为准。斜纹处不属于这件副本，不是静音。完整呈现才留下当前版本的观测记录。</p>
+     <div class="ard-row ard-inputs"><label>本批次的音例副本<select id="ard-record"><option value="">未选</option></select></label><button type="button" id="ard-read-record">阅读所选副本登记</button><button type="button" id="ard-observe" class="ard-primary">呈现并观察所选副本</button></div>
+     <label class="ard-toggle"><input type="checkbox" id="ard-visual-only"> 只看时间图，不记作听过</label>
+     <section id="ard-record-detail" class="ard-output" aria-label="已打开的副本名、来源链和截取范围"></section>
+     <p id="ard-proof" class="ard-note"></p><p id="ard-playhead" class="ard-note" aria-label="当前材料的原始时间尺"></p>
+     <section id="ard-timeline" class="ard-output" aria-label="这件副本的原始时间、未覆盖区和实际事件"></section>
+     <div class="ard-row"><button type="button" id="ard-expand" disabled>打开下一批材料</button></div>
+     <p class="ard-note">初次签发后才可在此主动打开下一批。新材料不会篡改旧封套，也不会自动算作已观察。</p>
+    </section>
+    <section id="ard-review-panel" class="ard-panel" aria-labelledby="ard-review-title" hidden>
+     <h3 id="ard-review-title">03 · 写入并签发本轮封套</h3><p>请区分来源、两件见证、待查主张和证据时间窗。先写入并核对，符合本轮要求后再主动签发；三步不会互相代办。</p>
+     <div class="ard-row ard-inputs"><label>引用的来源<select id="ard-cite-source"><option value="">未选</option></select></label><label>左侧见证<select id="ard-left"><option value="">未选</option></select></label><label>右侧见证<select id="ard-right"><option value="">未选</option></select></label></div>
+     <div class="ard-row ard-inputs"><label>正在核实的主张<select id="ard-claim"><option value="">未选</option></select></label><label>证据时间窗<select id="ard-witness"><option value="">未选</option></select></label><label>本轮限定结论<select id="ard-decision"><option value="">未选</option></select></label><label>作出这项判断的依据<select id="ard-reason"><option value="">未选</option></select></label><label id="ard-keep-field" hidden>修订后保留什么<select id="ard-keep"><option value="">未选</option></select></label></div>
+     <div class="ard-row"><button type="button" id="ard-write" class="ard-primary">写入本轮草稿</button><button type="button" id="ard-check">核对本轮草稿</button><button type="button" id="ard-file">签发本轮封套</button></div>
+    </section>
+    <p id="ard-status" role="status" aria-atomic="true"></p>
+    <section class="ard-panel" aria-labelledby="ard-draft-title"><h3 id="ard-draft-title">交班记录</h3><div id="ard-draft"></div><section id="ard-initial" class="ard-output" aria-label="原样保留的第一次签发"></section><section id="ard-revision" class="ard-output" aria-label="新材料之后签发的修订"></section><button type="button" id="ard-reset">重置本案</button><section id="ard-result" class="ard-output" aria-label="封套核对结果" tabindex="-1" hidden></section></section>
+   </section>
+   <figure id="ard-stage-shell" class="ard-stage" aria-labelledby="ard-stage-title" data-renderer="pending" data-ready="false">
+    <div class="ard-stage-head"><div><p class="ard-kicker">DISPATCH / 沿走廊交班</p><h2 id="ard-stage-title" tabindex="-1">收件柜、核验架与签发席</h2></div><div class="ard-stage-actions"><label>观察角度<select id="ard-camera"><option value="side">侧看</option><option value="overhead">俯看</option></select></label><a id="ard-stage-return" class="ard-jump" href="#ard-stage-entry">回上方入口 <span aria-hidden="true">↑</span></a></div></div>
+    <p id="ard-visual-status" class="ard-note" role="status" aria-atomic="true">空间场景就绪后会显示。画布不可用时，可继续用原生交班台操作。</p>
+    <canvas id="ard-canvas" hidden tabindex="-1" aria-hidden="true" aria-label="三处可走到的档案工作位、所选材料和原始时间窗口" aria-describedby="ard-stage-keys"></canvas>
+    <figcaption id="ard-stage-keys" hidden>点工作位、材料或时间窗只做预选；到站、开启材料、呈现和签发仍由原生按钮执行。键盘也可用对应菜单。</figcaption>
+    <p id="ard-fallback" class="ard-note" hidden>没有透视画面。用原生控件可走同一条路线；副本的原始时间文字仍区分缺录和观察到的静默。</p>
+   </figure>
+  </div>
+  <footer class="ard-reference">音例、案例和档案交班为项目原创模拟。已核验的有限证据不认证真实历史、原作者意图、大学论文或真人听觉。</footer>
+ </main>
+ <noscript><p>读档、呈现、写入和签发需要 JavaScript。可以返回学习图谱。</p></noscript>
+</body>
+</html>

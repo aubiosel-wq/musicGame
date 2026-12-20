@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'archive-revision-dispatch': { area:'stage', focus:'沿三处工作位补齐证件，保留原封套，写清缺录和反证的不同。', before:['english-source-counterclaim','historical-argument'] },
   'english-source-counterclaim': { area:'stage', focus:'在具名英文原文中写出依据，用实际音例窗口检验主张与反例，不扩大结论。', before:['historical-argument','appoggiatura-time-atelier'] },
   'appoggiatura-time-atelier': { area:'stage', focus:'在三层时间轨上保留原拍、分配倚音与主音，并分辨同音重起与连成一音。', before:['figured-bass-workshop','counterpoint-gallery'] },
   'sax-octave-linkage': { area:'stage', focus:'试动两枚输入键、观察原理模型的双孔联动，再写保持、换孔或关闭的证据。', before:['clarinet-break-rehearsal','classroom-evidence-lab'] },
