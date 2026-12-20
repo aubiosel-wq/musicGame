@@ -22,6 +22,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];
+    if (id === 'clarinet-register-bridge') return ['clarinet-register-bridge.cjs', 'clarinet-register-bridge-pcm.cjs'];
     if (id === 'school-choir-release-room') return ['school-choir-release-room.cjs', 'school-choir-release-room-pcm.cjs'];
     if (id === 'teaching-loop-studio') return ['teaching-loop-studio.cjs', 'teaching-loop-studio-pcm.cjs'];
     if (id === 'echo-answer-teaching-studio') return ['echo-answer-teaching-studio.cjs', 'echo-answer-teaching-studio-pcm.cjs'];

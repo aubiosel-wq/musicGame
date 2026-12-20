@@ -339,8 +339,8 @@
           1
         ]
       ],
-      "match": "unmapped",
-      "routes": []
+      "match": "partial",
+      "routes": ["clarinet-register-bridge"]
     },
     {
       "row": "ME-475",

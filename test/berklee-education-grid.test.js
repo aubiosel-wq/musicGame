@@ -56,3 +56,9 @@ test('school choir release is partial ME-321 only, not live teaching or credits'
  assert.deepEqual(r.routes,['school-choir-release-room']);assert.equal(r.match,'partial');
  assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');assert.equal(d.gameCredits,null);
 });
+
+test('clarinet register bridge is one partial ME-431 probe with no credit equivalence',()=>{
+ const r=d.educationCoreRows.find(x=>x.row==='ME-431');
+ assert.deepEqual(r.routes,['clarinet-register-bridge']);assert.equal(r.match,'partial');
+ assert.equal(d.educationCoreRows.find(x=>x.row==='ME-495').match,'field');assert.equal(d.gameCredits,null);
+});
