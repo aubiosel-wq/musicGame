@@ -372,11 +372,25 @@
           "limit": "局部表演及听辨，不代替写出更长复节奏乐章。"
         },
         {
+          "id": "dual-tonic-miniature",
+          "action": "写两小节不同主音的分层旋律；分别试听，再在同一个计时网格上核对两层交错。",
+          "status": "software-slice",
+          "evidence": [
+            {
+              "roomId": "dual-tonic-studio",
+              "model": "src/dual-tonic-studio-model.js",
+              "tests": "test/dual-tonic-studio.test.js",
+              "criterion": "分别判断两层音区与局部主音；同调、仅顺序或同步起音均不通过。"
+            }
+          ],
+          "limit": "两个原创大调练习；不认证听众能感知两重主音，也不覆盖长篇自由无调性。"
+        },
+        {
           "id": "nonfunctional-compose",
-          "action": "为长于单和弦的原创段落写可分层听辨的双调或非功能和声，并标出确切声部证据。",
+          "action": "另写一段原创非功能和声或自由无调性音乐，说明组织原则及和声证据。",
           "status": "next",
           "evidence": [],
-          "limit": "没有经审计的自由无调性／双调段落写作验收，也未枚举所有历史手法。"
+          "limit": "双调短练习不替代其他非功能和声和自由无调性技法。"
         }
       ]
     },

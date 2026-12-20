@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252d39">
+<title>双调性织声台 · Overtone 音乐学院</title>
+<link rel="stylesheet" href="./src/dual-tonic-studio.css">
+<script type="module" src="./src/dual-tonic-studio-game.js"></script>
+</head>
+<body>
+<a class="dts-skip" href="#dts-controls">跳到音符写入</a>
+<header class="dts-nav"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#dual-tonic-studio">学院图谱</a></header>
+<main>
+<header class="dts-intro">
+  <p class="dts-kicker">作曲工坊 / 共同时间中的不同主音</p>
+  <h1>双调性织声台</h1>
+  <p>给两条旋律各写一个回到自身主音的短句，再让它们同时展开。两条线不必一同起音，但也不能轮流走完、从不相交。</p>
+  <div class="dts-actions dts-cases" role="group" aria-label="选择双调性案例">
+    <button type="button" data-study="guide" aria-pressed="true">引导 · 两条原始声部</button>
+    <button type="button" data-study="transfer" aria-pressed="false">迁移 · 交换高低与节拍</button>
+  </div>
+</header>
+<div class="dts-workspace">
+  <section class="dts-panel dts-stage" aria-labelledby="dts-stage-title">
+    <div class="dts-heading">
+      <div><p class="dts-kicker">01 / 双层声带</p><h2 id="dts-stage-title">不同音域，同一把时间尺</h2></div>
+      <a class="dts-return" href="#dts-controls">去写入音符 ↓</a>
+    </div>
+    <p id="dts-stage-key">两层位置以本案要求的音域排序，A 与 B 的身份不变。谱台只描绘已写的音与长度；下方站牌只预选待编辑位置。</p>
+    <canvas id="dts-canvas" tabindex="0" aria-label="两条声部在共同时间轴上的草稿和各五个可预选音位" aria-describedby="dts-stage-key dts-stage-keys"></canvas>
+    <p id="dts-stage-keys" class="dts-note">聚焦谱台后，可用左右键选音位、上下键换声部；也可用原生选择框。</p>
+    <p id="dts-fallback" class="dts-note" hidden>不使用画布。可以依同一把时间尺写音、试听；已写的音高、起点、长度和播放范围都能在下方读取。</p>
+  </section>
+  <section id="dts-controls" class="dts-panel" tabindex="-1" aria-labelledby="dts-edit-title">
+    <p class="dts-kicker">02 / 分别写每条短句</p>
+    <h2 id="dts-edit-title">写入一个音的位置与长度</h2>
+    <div id="dts-summary" aria-label="本案的两条声部、主音、音域和时间尺"></div>
+    <aside class="dts-rubric" aria-labelledby="dts-rubric-title">
+      <h3 id="dts-rubric-title">写法与合奏条件</h3>
+      <ul>
+        <li>每轨依序写满五个音，轨内不重叠；第一小节开句，第二小节收句，趋向音到主音之间最多空一格。</li>
+        <li>每小节两轨至少同响两格。A 与 B 各至少一次在对方已经发声、且该格未重新起音时进入。</li>
+      </ul>
+    </aside>
+    <div class="dts-fields">
+      <label>要编辑的声部<select id="dts-layer"></select></label>
+      <label>要编辑的音位<select id="dts-slot"></select></label>
+      <label>音高（含八度）<select id="dts-pitch"></select></label>
+      <label>起点（细分位置）<select id="dts-start"></select></label>
+      <label>长度（细分格数）<select id="dts-length"></select></label>
+    </div>
+    <div class="dts-actions">
+      <button type="button" id="dts-commit" class="dts-primary" disabled>写入这个音位</button>
+      <button type="button" id="dts-clear" disabled>清除这个音位</button>
+    </div>
+    <p id="dts-status" role="status">先定位声部和音位，再写音高、起点和长度。</p>
+    <div id="dts-draft" aria-label="两条当前写入的音符清单"></div>
+  </section>
+</div>
+<div class="dts-workspace dts-review">
+  <section class="dts-panel" aria-labelledby="dts-listen-title">
+    <p class="dts-kicker">03 / 单听，再合起来</p>
+    <h2 id="dts-listen-title">各自回家，同时能听见谁？</h2>
+    <p>三个试听范围都使用你刚写入的版本。单听确认各自的重心；合听辨认同时持续的地方，不把无声位置补成答案。</p>
+    <div class="dts-actions dts-transport">
+      <button type="button" id="dts-play-a">只听 A</button>
+      <button type="button" id="dts-play-b">只听 B</button>
+      <button type="button" id="dts-play-both" class="dts-primary">一起听两条</button>
+      <button type="button" id="dts-stop" disabled>停止试听</button>
+    </div>
+    <label class="dts-visual-only"><input type="checkbox" id="dts-visual-only"> 只看写入时间与音高，不记作听过</label>
+    <p id="dts-playhead">共同时间尺待命。</p>
+    <p id="dts-play-proof">当前写法尚未完成三种范围的比较。</p>
+  </section>
+  <section class="dts-panel" aria-labelledby="dts-check-title">
+    <p class="dts-kicker">04 / 两层一起核对</p>
+    <h2 id="dts-check-title">各有主音，也确实同在一段时间吗？</h2>
+    <p>各层的开头、支撑和归向分开核对；还要看两层在同一时钟上是否有真正重叠的持续声，以及不是照抄同节奏的独立起音。</p>
+    <div class="dts-actions">
+      <button type="button" id="dts-check" class="dts-primary" disabled>核对当前草稿</button>
+      <button type="button" id="dts-reset">清空本案草稿</button>
+    </div>
+    <div id="dts-result" tabindex="-1">尚未核对。</div>
+  </section>
+</div>
+<footer>本页是原创的双调性短句练习，不把局部规则当成所有创作的方法，也不评真实演奏。 <a href="./learning-atlas.html#dual-tonic-studio">回学院图谱</a></footer>
+</main>
+</body>
+</html>

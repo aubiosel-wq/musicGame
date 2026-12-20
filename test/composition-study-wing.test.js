@@ -56,3 +56,11 @@ test('hostile course links stay absent and chart source is the verified HTTPS pr
   const actual=get();actual.slots[0].courseHref=link;assert.equal(readCompositionStudyWing(actual)?.slots[0].courseHref,null);
  }
 });
+test('dual-tonic evidence applies to the playable CM-311 miniature only',()=>{
+ const checked=readCompositionStudyWing(get());
+ const owners=checked.slots.flatMap(s=>s.targets.flatMap(t=>t.evidence.filter(e=>e.roomId==='dual-tonic-studio').map(e=>[s.code,t.id,t.status])));
+ assert.deepEqual(owners,[['CM-311','dual-tonic-miniature','software-slice']]);
+ const pending=checked.slots.find(s=>s.code==='CM-311').targets.find(t=>t.id==='nonfunctional-compose');
+ assert.equal(pending.status,'next');
+ assert.deepEqual(pending.evidence,[]);
+});
