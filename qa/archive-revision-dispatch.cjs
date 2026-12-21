@@ -43,7 +43,7 @@ async function check(p,bad=[]){
  const srv=spawn(process.execPath,['server.mjs'],{cwd:resolve(__dirname,'..'),env:{...process.env,PORT:String(port)},stdio:'ignore'});let b;
  try{
   for(let i=0;i<125;i++){if(await fetch(host).then(r=>r.ok).catch(()=>false))break;if(i===124)throw Error('server unavailable');await new Promise(r=>setTimeout(r,50));}
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']}:{});
+  b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   const errors=[],outside=[];
   async function open(native){
    const p=await b.newPage({viewport:{width:320,height:568},hasTouch:true,reducedMotion:native?'reduce':'no-preference',...(native?{forcedColors:'active'}:{})});

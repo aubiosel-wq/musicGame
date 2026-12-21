@@ -5,7 +5,7 @@ const port=Number(process.env.QA_PORT||7488),host='http://127.0.0.1:'+port,engin
  const server=spawn(process.execPath,['server.mjs'],{cwd:resolve(__dirname,'..'),env:{...process.env,PORT:String(port)},stdio:'ignore'});let browser;
  try{
   for(let i=0;i<125;i++){if(await fetch(host).then(r=>r.ok).catch(()=>false))break;if(i===124)throw Error('server unavailable');await new Promise(r=>setTimeout(r,50));}
-  browser=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']}:{});
+  browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   const p=await browser.newPage();await p.goto(host+'/archive-revision-dispatch.html');
   const x=await p.evaluate(async()=>{
    const {createArchiveRevisionTransport}=await import('/src/archive-revision-dispatch-audio.js');

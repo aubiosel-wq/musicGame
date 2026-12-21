@@ -10,7 +10,7 @@ async function focused(p,id){A.equal(await p.evaluate(()=>document.activeElement
  const srv=spawn(process.execPath,['server.mjs'],{cwd:resolve(__dirname,'..'),env:{...process.env,PORT:String(port)},stdio:'ignore'});let b;
  try{
   for(let i=0;i<125;i++){if(await fetch(host).then(r=>r.ok).catch(()=>false))break;if(i===124)throw Error('server unavailable');await new Promise(r=>setTimeout(r,50));}
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']}:{});
+  b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   const checks=[];
   for(const [id,file,control,panel] of rooms)for(const mode of (old?['normal']:['normal','forced','denied'])){
    const p=await b.newPage({viewport:{width:320,height:568},reducedMotion:'reduce',...(mode==='forced'?{forcedColors:'active'}:{})});
