@@ -1,0 +1,12 @@
+.m360-desk {display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:1rem; align-items:start}
+#m360-world {display:block; width:100%; height:auto; aspect-ratio:10/6; background:#152831; border:1px solid #527178; border-radius:.65rem; touch-action:manipulation}
+#m360-world[hidden] {display:none}
+#m360 .m360-form {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.55rem; align-items:center; margin-block:.8rem}
+#m360 .m360-form select {width:100%; min-width:0; min-height:44px}
+#m360 button, #m360 summary {min-height:44px}
+#m360 button:focus-visible, #m360 select:focus-visible, #m360 summary:focus-visible, #m360 a:focus-visible {outline:3px solid #f2bc5e; outline-offset:3px}
+#m360 li {padding-block:.3rem; overflow-wrap:anywhere}
+#m360-records summary {cursor:pointer; display:list-item; align-content:center}
+@media(max-width:720px) {.m360-desk {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px) {#m360 .m360-form {grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active) {#m360 button[aria-pressed="true"] {border:3px solid Highlight} #m360 :focus-visible {outline-color:Highlight}}
