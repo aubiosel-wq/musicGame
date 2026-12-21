@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1625">
+<meta name="description" content="沿立体采样轨比较不同波形的取样点，再移位时钟以避免折返。">
+<title>采样折返实验台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/sample-fold.css">
+<script type="module" src="./src/sample-fold.js"></script>
+</head>
+<body>
+<a class="sf-skip" href="#sf-controls">跳到原生操作台</a>
+<header class="sf-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / SIGNAL STUDIO</span></header>
+<main id="sf-main" data-case="guide">
+  <header class="sf-hero">
+    <div><p class="sf-kicker" lang="en">STUDIO 08 · SAMPLING / FOLDOVER</p><h1>采样折返实验台</h1>
+      <p>两条波形可以穿过完全相同的采样点。在立体采样轨试放候选频率，再换一枚时钟，让源音落到奈奎斯特频率以内。</p></div>
+    <nav class="sf-actions sf-cases" aria-label="选择工单"><button id="sf-guide" type="button" aria-pressed="true">01 · 引导</button><button id="sf-transfer" type="button" aria-pressed="false">02 · 独立换例</button></nav>
+  </header>
+  <section class="sf-brief" aria-labelledby="sf-brief-title">
+    <div><p class="sf-kicker" lang="en">INPUT / CLOCK</p><h2 id="sf-brief-title">入舱工单</h2></div>
+    <div><p id="sf-case-summary"></p><details id="sf-help"><summary>展开引导提示</summary><p>先在原时钟与输入频率间找折返关系，再选择严格大于输入频率两倍的时钟。恰好两倍是边界，不足以保证任意相位都能恢复。</p></details></div>
+  </section>
+  <div class="sf-grid">
+    <section class="sf-panel" aria-labelledby="sf-track-title">
+      <p class="sf-kicker" lang="en">01 / SAMPLING RAIL</p><h2 id="sf-track-title">立体采样轨</h2>
+      <p class="sf-note">实线＝已知源音；虚线＝当前候选；亮点＝原时钟取样。点两排模块可移动草稿探头和时钟。</p>
+      <canvas id="sf-stage" aria-hidden="true" data-targets="[]"></canvas>
+      <p id="sf-fallback" class="sf-note" hidden>画布不可用。原生按钮和下方采样表保留同一工单。</p>
+      <section class="sf-listen" aria-labelledby="sf-listen-title">
+        <h3 id="sf-listen-title">模型试听</h3>
+        <p class="sf-note">这是解析余弦监听，不是实际 ADC 或重采样测量。原时钟试听是相容的低频解释，不证明原声较低。</p>
+        <div class="sf-actions sf-listen-actions">
+          <button id="sf-play-source" type="button" aria-pressed="false">原输入</button><button id="sf-play-base" type="button" aria-pressed="false">原时钟</button><button id="sf-play-proposed" type="button" aria-pressed="false" disabled>拟换时钟</button><button id="sf-stop" type="button" disabled>停止试听</button>
+        </div>
+        <p id="sf-audio" class="sf-note" role="status" data-state="idle" data-kind="" data-heard="0">主动按下试听才播放，不计入评分。</p>
+      </section>
+      <details id="sf-evidence">
+        <summary>查看采样点对照（不是盲听）</summary>
+        <p id="sf-evidence-note" class="sf-note"></p>
+        <table id="sf-samples"><caption class="sf-note">原时钟的前 9 个取样值（四舍五入到 4 位小数）</caption>
+          <thead><tr><th scope="col">时间 ms</th><th scope="col">源音</th><th scope="col">候选</th></tr></thead><tbody></tbody>
+        </table>
+      </details>
+    </section>
+    <section class="sf-panel" id="sf-controls" tabindex="-1" aria-labelledby="sf-controls-title">
+      <p class="sf-kicker" lang="en">02 / PATCH BAY</p><h2 id="sf-controls-title">原生操作台</h2>
+      <fieldset><legend>原时钟折返后的频率</legend><div id="sf-frequencies" class="sf-actions sf-options"></div></fieldset>
+      <fieldset><legend>锁定能够保留源音的时钟</legend><div id="sf-clocks" class="sf-actions sf-options"></div></fieldset>
+      <p id="sf-draft" class="sf-draft" data-frequency="" data-clock=""></p>
+      <div class="sf-actions sf-submit-row"><button id="sf-submit" type="button" disabled>核对工单</button><button id="sf-reset" type="button">重置草稿</button></div>
+      <section id="sf-receipt" class="sf-receipt" aria-labelledby="sf-receipt-title" data-state="idle" data-frequency="" data-clock="" data-first="">
+        <h3 id="sf-receipt-title">工单回执</h3>
+        <p id="sf-feedback" role="status">两个选择互不替代，选好后再核对。</p><p id="sf-explanation" hidden></p><p id="sf-first" class="sf-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="sf-note"><p>原创零相位纯余弦只用于说明混叠与严格带限判准。恰好两倍时，本例监听仍可能听到原频率，不代表未知相位都能恢复。未测真实采样器、听感或设备。</p>
+  <p>来源：<a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-21-sampling/" lang="en">MIT OCW · 6.003 Sampling</a>。</p></footer>
+</main>
+</body>
+</html>
