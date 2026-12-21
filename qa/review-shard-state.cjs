@@ -79,18 +79,18 @@ function has(dir, name) {
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
 
-function readRegular(dir, name, limit, read, durable = false) {
+function readRegular(dir, name, limit, read, durable = false, sealedLog = durable) {
   const fd = fs.openSync(path.join(dir, name), fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
   try {
     const before = fs.fstatSync(fd);
     // A killed writer can leave its staging hard link after the authoritative
     // JSON name was synced. Accept that case for JSON only, not raw logs.
-    check(before.isFile() && (!durable || before.nlink === 1) && before.size <= limit,
+    check(before.isFile() && (!sealedLog || before.nlink === 1) && before.size <= limit,
       'Invalid evidence file: ' + name);
     if (durable) fs.fsyncSync(fd);
     const value = read(fd, before.size);
     const after = fs.fstatSync(fd);
-    check(before.size === after.size && before.mtimeMs === after.mtimeMs && (!durable || before.ctimeMs === after.ctimeMs),
+    check(before.size === after.size && before.mtimeMs === after.mtimeMs && (!sealedLog || before.ctimeMs === after.ctimeMs),
       'Evidence changed while reading: ' + name);
     return value;
   } finally { fs.closeSync(fd); }
@@ -98,7 +98,7 @@ function readRegular(dir, name, limit, read, durable = false) {
 function readJSON(dir, name) {
   return readRegular(dir, name, maxJson, fd => JSON.parse(fs.readFileSync(fd, 'utf8')));
 }
-function inspectLog(dir, name) {
+function inspectLog(dir, name, durable = true) {
   return readRegular(dir, name, maxLog, (fd, size) => {
     const hash = createHash('sha256');
     const chunk = Buffer.allocUnsafe(65536);
@@ -110,7 +110,21 @@ function inspectLog(dir, name) {
       left -= read;
     }
     return { name, bytes:size, sha256:hash.digest('hex') };
-  }, true);
+  }, durable, true);
+}
+
+function readCanonicalJSON(dir, name) {
+  return readRegular(dir, name, maxJson, (fd, size) => {
+    const bytes = Buffer.allocUnsafe(size);
+    for (let offset = 0; offset < size;) {
+      const count = fs.readSync(fd, bytes, offset, size - offset, null);
+      check(count > 0, 'Evidence truncated while reading: ' + name);
+      offset += count;
+    }
+    const value = JSON.parse(bytes.toString('utf8'));
+    check(bytes.equals(Buffer.from(serialize(value))), 'Non-canonical evidence JSON: ' + name);
+    return value;
+  });
 }
 
 function pidIdentity(pid) {
@@ -174,7 +188,7 @@ function validateOutcome(status, exitCode, signal, detail) {
     'Fixture status disagrees with process receipt');
 }
 
-function load(dir, plan, manifestHash) {
+function load(dir, plan, manifestHash, {readRow = readJSON, readLog = inspectLog} = {}) {
   const saved = new Set(fs.readdirSync(dir).filter(name => name !== planName &&
     !stagePattern.test(name) && !ownerPattern.test(name) && !releasePattern.test(name)));
   const results = [];
@@ -183,7 +197,7 @@ function load(dir, plan, manifestHash) {
     const name = names(index);
     if (!saved.delete(name.start)) break;
     const fixture = plan.fixtures[index];
-    const start = readJSON(dir,name.start);
+    const start = readRow(dir,name.start);
     const expected = { manifestHash,index,fixture };
     check(agrees(start, expected), 'Fixture start differs from review plan: ' + name.start);
     const raw = saved.delete(name.log);
@@ -191,16 +205,48 @@ function load(dir, plan, manifestHash) {
       pending = start;
       break;
     }
-    const result = readJSON(dir,name.result);
+    const result = readRow(dir,name.result);
     validateOutcome(result.status,result.exitCode,result.signal,result.detail);
     const log = result.status === 'incomplete' && result.log === null ? null :
-      (check(raw, 'Fixture receipt has no raw log: ' + name.result), inspectLog(dir,name.log));
+      (check(raw, 'Fixture receipt has no raw log: ' + name.result), readLog(dir,name.log));
     check(agrees(result, { ...expected, status:result.status,exitCode:result.exitCode,
       signal:result.signal, detail:result.detail, log }), 'Fixture receipt or raw log changed: ' + name.result);
     results.push(result);
   }
   check(saved.size === 0, 'Unexpected evidence entries or missing earlier fixture receipt: ' + [...saved].join(', '));
   return {results,pending};
+}
+
+function stateOf(manifestHash, plan, results, pending) {
+  const counts = Object.fromEntries(outcomes.map(status => [status,0]));
+  for (const row of results) counts[row.status]++;
+  const firstRed = results.find(row => row.status !== 'passed' && row.status !== 'incomplete') ?? null;
+  const notRun = plan.fixtures.slice(results.length + (pending ? 1 : 0));
+  const status = firstRed ? 'failed' : counts.passed === plan.fixtures.length ? 'passed' : 'not-tested';
+  return {manifestHash,plan,results,pending,counts,firstRed,notRun,status};
+}
+
+// Inspect a stationary exported pack, not a concurrent run. No owner/release,
+// fsync, recovery, or writing; an unfinished start remains unfinished.
+function readRun(directory, expectedManifestHash) {
+  check(expectedManifestHash === undefined || matches(expectedManifestHash, fingerprint), 'Expected manifest SHA-256 must be 64 lower-case hex digits');
+  const requested = path.resolve(directory);
+  check(fs.lstatSync(requested).isDirectory(), 'Review evidence path must be a directory, not a symlink');
+  const dir = fs.realpathSync(requested);
+  const before = fs.lstatSync(dir);
+  const manifest = readCanonicalJSON(dir,planName);
+  const plan = normalizePlan(manifest?.plan);
+  check(manifest.schema === schema && agrees(manifest,{schema,plan}), 'Invalid review manifest schema');
+  const manifestHash = createHash('sha256').update(serialize(manifest)).digest('hex');
+  check(expectedManifestHash === undefined || expectedManifestHash === manifestHash, 'Manifest SHA-256 does not match the supplied pin');
+  const {results,pending} = load(dir,plan,manifestHash,{
+    readRow:readCanonicalJSON,
+    readLog:(base,name) => inspectLog(base,name,false),
+  });
+  const after = fs.lstatSync(dir);
+  check(before.dev === after.dev && before.ino === after.ino && before.mtimeMs === after.mtimeMs &&
+    before.ctimeMs === after.ctimeMs, 'Evidence directory changed while reading; inspect a stationary export');
+  return stateOf(manifestHash,plan,results,pending);
 }
 
 function openRun(directory, immutablePlan) {
@@ -244,12 +290,7 @@ function openRun(directory, immutablePlan) {
       detail:'unterminated previous invocation'}, true);
     return {
       get state() {
-        const counts = Object.fromEntries(outcomes.map(status => [status,0]));
-        for (const row of results) counts[row.status]++;
-        const firstRed = results.find(row => row.status !== 'passed' && row.status !== 'incomplete') ?? null;
-        const notRun = plan.fixtures.slice(results.length + (pending ? 1 : 0));
-        const status = firstRed ? 'failed' : counts.passed === plan.fixtures.length ? 'passed' : 'not-tested';
-        return structuredClone({manifestHash,plan,results,pending,counts,firstRed,notRun,status});
+        return structuredClone(stateOf(manifestHash,plan,results,pending));
       },
       begin() {
         check(!closed && !pending, 'Cannot start another fixture while a fixture is pending or the run is closed');
@@ -275,4 +316,4 @@ function openRun(directory, immutablePlan) {
     throw error;
   }
 }
-module.exports = {openRun};
+module.exports = {openRun,readRun};
