@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101824">
+<meta name="description" content="在三维信号实验台切换波形相加和相乘，听见并找出环形调制的高低边带。">
+<title>环形调制实验台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/ring-sideband.css">
+<script type="module" src="./src/ring-sideband-game.js"></script>
+</head>
+<body>
+<a class="rsb-skip" href="#rsb-controls">跳到原生操作台</a>
+<header class="rsb-top">
+  <a href="./index.html">← 返回音乐学院</a>
+  <span lang="en">OVERTONE / SIGNAL STUDIO</span>
+</header>
+<main id="rsb-main" data-case="guide" data-path="" data-lower="" data-upper="">
+  <header class="rsb-hero">
+    <div>
+      <p class="rsb-kicker" lang="en">STUDIO 08 <span> / </span> RING MODULATION</p>
+      <h1>环形调制实验台</h1>
+      <p>混在一起，不一定是相加。两路正弦进入接线舱：装入能产生新频率的接法，再把两支频谱探头移到低、高边带上。</p>
+    </div>
+    <nav class="rsb-buttons rsb-cases" aria-label="选择工单">
+      <button type="button" data-rsb-case="guide" aria-pressed="true"><small>01</small> 引导工单</button>
+      <button type="button" data-rsb-case="transfer" aria-pressed="false"><small>02</small> 独立换例</button>
+    </nav>
+  </header>
+  <section class="rsb-brief" aria-labelledby="rsb-brief-title">
+    <div>
+      <p class="rsb-kicker" lang="en">INCOMING / PURE TONES</p>
+      <h2 id="rsb-brief-title">入舱工单</h2>
+    </div>
+    <div>
+      <p id="rsb-case-summary"></p>
+      <p>找到参考声里的两个新频率。接法与两支探头分别核对；听见声音不等于工单已提交。</p>
+      <details id="rsb-guide-help">
+        <summary>展开引导提示</summary>
+        <p>波形相加会保留输入的两条频率。把两条纯正弦逐点相乘，低边带取两频率之差的绝对值，高边带取两频率之和。在本工单，两条输入频率与两条边带都不同。</p>
+      </details>
+    </div>
+  </section>
+  <div class="rsb-grid">
+    <section class="rsb-panel rsb-stage" aria-labelledby="rsb-stage-title">
+      <p class="rsb-kicker" lang="en">INPUT A/B → JUNCTION → PROBES</p>
+      <h2 id="rsb-stage-title">接线舱 · 双探头频谱轨</h2>
+      <div class="rsb-key" aria-hidden="true"><span><i></i>A 轨</span><span><i></i>B 轨</span><span><i></i>频谱探头</span></div>
+      <canvas id="rsb-canvas" aria-hidden="true"></canvas>
+      <p id="rsb-fallback" class="rsb-readout" hidden>当前不使用画布。下面的原生接法与频率按钮可以完成同一工单；声音是否可用另行提示。</p>
+      <p class="rsb-note rsb-stage-note">点击接线块或频率槽会直接写入草稿。两层轨使用同一频率刻度，朝右频率升高；探头位置是你的假设，不是系统测量值。</p>
+      <p id="rsb-draft" role="status" class="rsb-readout">尚未接线或安放探头。</p>
+      <section class="rsb-listen" aria-labelledby="rsb-listen-title">
+        <div>
+          <p class="rsb-kicker" lang="en">MONITOR / A · B · OUTPUT</p>
+          <h2 id="rsb-listen-title">监听台</h2>
+          <p class="rsb-note">单听输入，再比较参考与草稿。草稿试听由接法决定，不因探头指向不同频率而改变。</p>
+        </div>
+        <div>
+          <div class="rsb-buttons rsb-auditions">
+            <button type="button" id="rsb-dry-a" aria-pressed="false">试听原始 A</button>
+            <button type="button" id="rsb-dry-b" aria-pressed="false">试听原始 B</button>
+            <button type="button" id="rsb-reference" aria-pressed="false">试听参考输出</button>
+            <button type="button" id="rsb-preview" aria-pressed="false" disabled>试听已接草稿</button>
+            <button type="button" id="rsb-stop" disabled>停止试听</button>
+          </div>
+          <p id="rsb-audio" role="status" data-state="idle" data-kind="">只在主动按下试听时播放声音。</p>
+        </div>
+      </section>
+    </section>
+    <section id="rsb-controls" class="rsb-panel rsb-controls" tabindex="-1" aria-labelledby="rsb-controls-title">
+      <p class="rsb-kicker" lang="en">PATCH / LOCATE / VERIFY</p>
+      <h2 id="rsb-controls-title">操作台</h2>
+      <fieldset>
+        <legend>1 · 装入接法</legend>
+        <div class="rsb-buttons">
+          <button type="button" data-rsb-path="add" aria-pressed="false">＋ 波形相加</button>
+          <button type="button" data-rsb-path="multiply" aria-pressed="false">× 波形相乘</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 安放低边带探头</legend>
+        <div id="rsb-lower" class="rsb-buttons rsb-frequencies"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · 安放高边带探头</legend>
+        <div id="rsb-upper" class="rsb-buttons rsb-frequencies"></div>
+      </fieldset>
+      <button type="button" id="rsb-check" class="rsb-check" disabled>核对工单</button>
+      <section id="rsb-receipt" class="rsb-receipt" aria-labelledby="rsb-receipt-title" data-state="unsubmitted" data-path="" data-lower="" data-upper="">
+        <h3 id="rsb-receipt-title">工单回执</h3>
+        <p id="rsb-feedback" role="status">填写接法和两支探头后再核对。</p>
+        <p id="rsb-explanation" hidden></p>
+        <p id="rsb-first" class="rsb-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="rsb-footer">
+    <p>两种接法的输出按整周期平均平方值配平，不以默认音量提示答案；配平不等于主观同样响。这里仅演示两路零偏置纯正弦的线性相加与逐点相乘，不是所有调幅器或听觉差音的模型。</p>
+    <p>技术来源：<a href="https://www.cs.cmu.edu/~15322/book/ch06/01.html" lang="en">Carnegie Mellon University · Introduction to Computer Music, Chapter 6</a>。接续练习：<a href="./crossfade-power-deck.html">交叉淡化台</a>、<a href="./impulse-overlap-bench.html">回声叠合实验台</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
