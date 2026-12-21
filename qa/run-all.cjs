@@ -48,6 +48,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-baseline.cjs', 'phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];
     if (id === 'javanese-gong-cycle') return ['m341-gong-cycle-ui.cjs','m341-gong-cycle-pcm.cjs','javanese-gong-cycle-live.cjs'];
+    if (id === 'evidence-transfer') return ['evidence-transfer.cjs','evidence-transfer-pcm.cjs','evidence-transfer-links.cjs'];
     if (id === 'compound-interval') return ['compound-interval.cjs','compound-interval-pcm.cjs'];
     if (id === 'flute-octave') return ['flute-octave.cjs','flute-octave-pcm.cjs'];
     if (id === 'rhythmic-scaling') return ['rhythmic-scaling.cjs','rhythmic-scaling-pcm.cjs'];

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152829">
+  <title>证据换轨厅 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/evidence-transfer.css">
+  <script type="module" src="/src/evidence-transfer-game.js"></script>
+</head>
+<body class="et-page">
+  <a class="et-skip" href="#et-work">跳到换轨工作台</a>
+  <main class="et-main">
+    <header class="et-hero">
+      <div><p class="et-kicker">THREE BENCHES · THREE WAYS TO VERIFY</p><h1>证据换轨厅</h1>
+        <p>同样长、一样响，甚至完全同音，都不一定支持同一个结论。沿展厅走到三座工作台，为每一对素材换到能回答问题的证据轨。</p>
+      </div>
+      <a class="et-route" href="/learning-atlas.html#evidence-transfer">返回学习图谱 <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="et-cases et-row" aria-label="选择一组材料">
+      <button type="button" data-et-case="guide" aria-pressed="true">01 · 导练素材</button>
+      <button type="button" data-et-case="transfer" aria-pressed="false">02 · 再应用素材</button>
+    </nav>
+    <div class="et-layout">
+      <figure class="et-stage" id="et-stage" data-ready="false" data-renderer="pending" data-station="" data-walking="false" data-playing="false" aria-labelledby="et-stage-title">
+        <div class="et-stage-head"><div><p class="et-kicker">OBSERVATION HALL / 三站</p><h2 id="et-stage-title">换轨动线</h2></div><span class="et-badge" id="et-location">入口</span></div>
+        <canvas id="et-canvas" hidden aria-hidden="true"></canvas>
+        <figcaption>
+          <p id="et-fallback" hidden>当前使用原生工作台：下面的路线键等价于画面门牌，按下只会换站，不会播放或作答。</p>
+          <p>三站各有一件观察装置。抵达、主动比较 A/B，再打开所选证据；眼前颜色只标记你的路线。</p>
+          <a class="et-route" href="#et-work">去换轨工作台 <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+      <section class="et-work" id="et-work" tabindex="-1" aria-labelledby="et-work-title">
+        <header><p class="et-kicker">ARRIVE · COMPARE · JUSTIFY</p><h2 id="et-work-title">三站比较工作台</h2><p id="et-brief"></p></header>
+        <div class="et-panel" aria-labelledby="et-walk-title">
+          <h3 id="et-walk-title">01 · 选择工作台</h3>
+          <div class="et-stations" role="group" aria-label="厅内工作台">
+            <button type="button" data-et-station="rhythm" aria-pressed="false">拍脉轨道</button>
+            <button type="button" data-et-station="flute" aria-pressed="false">频带闸门</button>
+            <button type="button" data-et-station="interval" aria-pressed="false">谱字升降台</button>
+          </div>
+          <p class="et-meta" id="et-route-status" role="status" aria-atomic="true">请选择一站。</p>
+          <p id="et-station-brief"></p>
+        </div>
+        <div class="et-panel" aria-labelledby="et-compare-title">
+          <h3 id="et-compare-title">02 · 比较两个样本</h3>
+          <label class="et-mode"><input id="et-visual" type="checkbox">只看呈现，不播放声音</label>
+          <div class="et-row">
+            <button type="button" id="et-play-a" class="et-primary" disabled>呈现 A</button>
+            <button type="button" id="et-play-b" class="et-primary" disabled>呈现 B</button>
+            <button type="button" id="et-stop" disabled>停止呈现</button>
+          </div>
+          <p id="et-media" class="et-meta" role="status" aria-atomic="true">尚未呈现。</p>
+          <ul id="et-receipts" class="et-receipts" aria-label="两段素材的独立呈现记录">
+            <li data-et-receipt="a" data-completed="false">A · 尚未呈现</li><li data-et-receipt="b" data-completed="false">B · 尚未呈现</li>
+          </ul>
+          <div id="et-visual-sample" hidden><p id="et-visual-title"></p><ol id="et-visual-events"></ol></div>
+        </div>
+        <div class="et-panel" aria-labelledby="et-evidence-title">
+          <h3 id="et-evidence-title">03 · 自选证据轨</h3>
+          <label>要检看的证据<select id="et-evidence" disabled><option value="">未选</option></select></label>
+          <button type="button" id="et-open-evidence" disabled>打开当前证据</button>
+          <div id="et-strip" hidden>
+            <p id="et-strip-context"></p>
+            <table id="et-witness"><caption id="et-strip-title"></caption><thead><tr><th scope="col">观察项</th><th scope="col">样本 A</th><th scope="col">样本 B</th></tr></thead><tbody id="et-strip-rows"></tbody></table>
+          </div>
+        </div>
+        <div class="et-panel" aria-labelledby="et-claim-title">
+          <h3 id="et-claim-title">04 · 写入并核对</h3>
+          <label>这组证据能支持什么<select id="et-claim" disabled><option value="">未选</option></select></label>
+          <p id="et-draft" class="et-meta">尚未写入。</p>
+          <div class="et-row">
+            <button type="button" id="et-write" class="et-primary" disabled>写入本台</button>
+            <button type="button" id="et-check" disabled>核对本台</button>
+            <button type="button" id="et-reset" disabled>清空本台</button>
+          </div>
+          <p id="et-status" class="et-meta" role="status" aria-atomic="true"></p>
+          <section id="et-result" aria-label="本台核对结果" hidden></section>
+        </div>
+      </section>
+    </div>
+    <footer class="et-source" aria-labelledby="et-source-title">
+      <p class="et-kicker">REAPPLIED KNOWLEDGE · KNOWN MATERIAL</p><h2 id="et-source-title">素材与边界</h2>
+      <p>两轮都复用已可练习的原创合成素材，重在跨课选择证据，不是未见素材测试。这里的呈现记录不是听辨成绩、教师验收或真实乐器测量。</p>
+      <nav aria-label="三门素材课" class="et-source-links">
+        <a class="et-route" href="/rhythmic-scaling.html">时值伸缩工坊</a>
+        <a class="et-route" href="/flute-octave.html">长笛同指八度台</a>
+        <a class="et-route" href="/compound-interval.html">复音程折叠台</a>
+      </nav>
+    </footer>
+  </main>
+  <noscript><p>这个工作台需要 JavaScript。可直接返回<a href="/learning-atlas.html">学习图谱</a>。</p></noscript>
+</body>
+</html>

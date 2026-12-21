@@ -233,3 +233,11 @@ test('compound interval folds link score examples without making another room a 
   assert.deepEqual(route.before,['score-pavilion','transposition-theatre']);
   assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='compound-interval'))[0].before.length,0);
 });
+
+test('cross-lesson evidence transfer is discoverable from its registered preparation routes without a mastery gate',()=>{
+  const route=atlasRooms(FIELD_STUDIES).find(({id})=>id==='evidence-transfer');
+  assert.equal(route.area,'score');
+  assert.equal(route.file,'evidence-transfer.html');
+  assert.deepEqual(route.before,['rhythmic-scaling','flute-octave','compound-interval']);
+  assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='evidence-transfer'))[0].before.length,0);
+});
