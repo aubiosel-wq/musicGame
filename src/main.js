@@ -173,19 +173,23 @@ function renderChrome() {
       <img src="./assets/overtone.svg" alt="" width="36" height="36">
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
-    <nav class="navigation" aria-label="Labs">
-      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}</div>
-      <div class="nav-group study-group">
-        <h2>3D FIELD STUDIES</h2>
-        ${FIELD_STUDIES.map(({ file, title, icon: glyph }) => `<a class="nav-item" href="./${escapeHtml(file)}">${icon(glyph, 18)}<span lang="zh-CN">${escapeHtml(title)}</span></a>`).join('')}
+    <nav class="navigation" aria-label="Academy routes">
+      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}
+        <button type="button" class="nav-item nav-study-jump" data-action="nav-jump-studies" aria-controls="field-study-nav">
+          ${icon('down', 18)}<span>Jump to 3D Field Studies</span>
+        </button>
+      </div>
+      <div class="nav-group create-group"><h2>WORKSPACE</h2>${navItem('studio')}
+        <a class="nav-item" href="./portable-save.html">${icon('save', 18)}<span>Local save</span></a>
+        <a class="nav-item" href="./assets/third-party-audio.html">${icon('info', 18)}<span>Audio credits</span></a>
       </div>
       <div class="nav-group">
         <h2>LEARNING LABS</h2>
         ${['rhythm', 'pitch', 'harmony', 'physics', 'ear', 'library'].map(navItem).join('')}
       </div>
-      <div class="nav-group create-group"><h2>WORKSPACE</h2>${navItem('studio')}
-        <a class="nav-item" href="./portable-save.html">${icon('save', 18)}<span>Local save</span></a>
-        <a class="nav-item" href="./assets/third-party-audio.html">${icon('info', 18)}<span>Audio credits</span></a>
+      <div id="field-study-nav" class="nav-group study-group">
+        <h2>3D FIELD STUDIES</h2>
+        ${FIELD_STUDIES.map(({ file, title, icon: glyph }) => `<a class="nav-item" href="./${escapeHtml(file)}">${icon(glyph, 18)}<span lang="zh-CN">${escapeHtml(title)}</span></a>`).join('')}
       </div>
     </nav>
     <div class="sidebar-bottom">
@@ -253,6 +257,8 @@ function setDrawer(open) {
   if (drawerOpen) {
     sidebar.setAttribute('role', 'dialog');
     sidebar.setAttribute('aria-modal', 'true');
+    const navigation = sidebar.querySelector('.navigation');
+    if (navigation) navigation.scrollTop = 0;
     for (const control of sidebar.querySelectorAll('a[href], button')) {
       if (!control.hasAttribute('tabindex')) control.tabIndex = 0;
     }
@@ -397,6 +403,16 @@ function action(name, value, element, event) {
       return;
     case 'nav-toggle': return setDrawer(!drawerOpen);
     case 'nav-hide': setDrawer(false); return topbar.querySelector('[data-action="nav-toggle"]').focus();
+    case 'nav-jump-studies': {
+      const studies = sidebar.querySelector('#field-study-nav');
+      const firstRoom = studies?.querySelector('a[href]');
+      if (!firstRoom) return;
+      // Scroll just the sidebar and move real focus, without changing the route.
+      const navigation = studies.parentElement;
+      navigation.scrollTop += studies.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
+      firstRoom.focus({ preventScroll: true });
+      return;
+    }
     case 'open-progress': return showProgress();
     case 'open-help': return showHelp();
     case 'close-dialog': return closeDialog();

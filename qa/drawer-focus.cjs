@@ -5,9 +5,9 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{resol
   const host=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});let browser;
   try{
     await once(host.stdout,'data');
-    const engine=process.env.DRAWER_ENGINE||'chromium';
+    const engine=process.env.QA_BROWSER||process.env.DRAWER_ENGINE||'chromium';
     assert.ok(['chromium','webkit'].includes(engine));
-    browser=engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+    browser=engine==='webkit'?await webkit.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined}):await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
     const p=await browser.newPage({viewport:{width:320,height:780},reducedMotion:'reduce',hasTouch:true});
     const failures=[];p.on('pageerror',e=>failures.push(e.message));
     const open=p.getByRole('button',{name:'Open navigation'}),close=p.getByRole('button',{name:'Close navigation'});
@@ -36,7 +36,7 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),{resol
       assert.equal(await p.evaluate(()=>document.activeElement.id),'main-view');
     }
     assert.deepEqual(failures,[]);
-    console.log(JSON.stringify({engine,mobileDrawerFocusTrapped:true,escapeReturnsToMobileTrigger:true,internalNavigationFocus:true,
+    console.log(JSON.stringify({engine,version:browser.version(),mobileDrawerFocusTrapped:true,escapeReturnsToMobileTrigger:true,internalNavigationFocus:true,
       nativeHelpDialogNestedCorrectly:true,resizeDoesNotLeaveInertPage:true,widths:[320,390,1024],errors:failures}));
   }finally{await browser?.close();host.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
