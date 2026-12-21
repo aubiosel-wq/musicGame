@@ -73,7 +73,7 @@ async function localServer(dir) {
     stop: () => new Promise((ok, no) => server.close(e => e ? no(e) : ok())) };
 }
 function observe() {
-  const p = window.studyFilterQA = { keys: [], input: [], touch: [], sounds: 0, starts: 0, storage: 0, hash: 0 };
+  const p = window.studyFilterQA = { documentId:crypto.randomUUID(), keys: [], input: [], touch: [], sounds: 0, starts: 0, storage: 0, hash: 0 };
   for (const name of ['AudioContext','webkitAudioContext']) {
     const Base = window[name];
     if (Base) window[name] = class extends Base {
@@ -104,9 +104,14 @@ async function start(browser, addr, width, touch = false) {
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const wrong = [], navigation = [];
+    const documentRequests=[];
     page.on('pageerror', error => wrong.push('page: ' + error.message));
     page.on('response', e => { if (e.status() >= 400) wrong.push(e.status() + ' ' + e.url()); });
     page.on('framenavigated', e => { if (e === page.mainFrame()) navigation.push(e.url()); });
+    page.on('request', request => {
+      if (request.isNavigationRequest() && request.resourceType()==='document' &&
+          request.frame()===page.mainFrame()) documentRequests.push(request.url());
+    });
     await context.route('**/*', route => {
       const req = route.request();
       if (req.url().startsWith(addr) && ['GET','HEAD'].includes(req.method())) return route.continue();
@@ -116,9 +121,35 @@ async function start(browser, addr, width, touch = false) {
     assert.equal((await page.goto(addr)).status(), 200);
     await page.locator(target).waitFor({ state: 'attached' });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'page overflows viewport');
-    return { context, page, wrong, navigation };
+    const documents={requestUrls:documentRequests,initial:await documentEvidence(page)};
+    return { context, page, wrong, navigation, documents };
   } catch (error) { await context.close(); throw error; }
 }
+async function documentEvidence(page) {
+  return page.evaluate(() => ({
+    id:window.studyFilterQA.documentId, href:location.href, length:history.length,
+    type:performance.getEntriesByType('navigation')[0]?.type,
+  }));
+}
+async function enterNativeRoom(page,navigation,documents,addr,dst,activate) {
+  assert.deepEqual(navigation,[addr],'route changed before activating the native link');
+  assert.deepEqual(documents.requestUrls,[addr],'unexpected document request during filtering');
+  assert.deepEqual(await documentEvidence(page),documents.initial,'origin document or history changed during filtering');
+  await Promise.all([page.waitForURL(dst),activate()]);
+  await page.waitForLoadState('load');
+  await page.locator('main:visible').waitFor();
+  const after=await documentEvidence(page);
+  assert.notEqual(after.id,documents.initial.id,'room did not load a different document');
+  assert.equal(after.href,dst);
+  assert.equal(after.type,'navigate','room did not load through a native navigation');
+  assert.equal(after.length,documents.initial.length+1,'native room entry must add exactly one history entry');
+  assert.deepEqual(documents.requestUrls,[addr,dst],'unexpected or missing document request');
+  // replaceState can report exactly one extra same-URL frame event
+  // immediately before departure. No extra document load or history entry is allowed.
+  const expected=navigation.length===3?[addr,addr,dst]:[addr,dst];
+  assert.deepEqual(navigation,expected,'unexpected frame navigation sequence');
+}
+
 const locator = (page, selector) => page.locator(selector);
 const hit = (page, selection) => page.evaluate(s => document.activeElement?.matches(s), selection);
 const here = (page, selection) => page.waitForFunction(s => document.activeElement?.matches(s), selection);
@@ -212,7 +243,7 @@ async function confirmVisible(page, expected) {
   [allLinks,expected]);
 }
 async function keyboard(browser,addr,order,width) {
-  const {page,context,wrong,navigation} = await start(browser,addr,width);
+  const {page,context,wrong,navigation,documents} = await start(browser,addr,width);
   const mobile = width < 700;
   const goal = './' + destination;
   try {
@@ -315,10 +346,9 @@ async function keyboard(browser,addr,order,width) {
     assert.ok(storageActivity.trustedInput>=nativeQuery.length,JSON.stringify(storageActivity));
     await page.keyboard.press('Enter'); await visibleFocus(page,target);
     assert.deepEqual(await getSnapshot(page),initials);
-    await Promise.all([page.waitForURL(addr+destination),page.keyboard.press('Enter')]);
-    await locator(page,'main:visible').waitFor();
+    await enterNativeRoom(page,navigation,documents,addr,addr+destination,()=>page.keyboard.press('Enter'));
     assert.equal(new URL(page.url()).pathname,'/'+destination);
-    assert.deepEqual(navigation,[addr,addr+destination]); assert.deepEqual(wrong,[]);
+    assert.deepEqual(wrong,[]);
     assert.equal(context.pages().length,1);
     return { width, from:mobile?'focused Close':'targeted desktop focus', locatorSteps:{tabs:preInput,typedCharacters:nativeQuery.length,enter:1},
       activation:{enter:1,room:destination}, linksRestored:order.length, trustedInputEvents:storageActivity.trustedInput,
@@ -326,7 +356,7 @@ async function keyboard(browser,addr,order,width) {
   } finally { await context.close(); }
 }
 async function mobileTouch(browser,addr,order) {
-  const {page,context,wrong,navigation} = await start(browser,addr,390,true);
+  const {page,context,wrong,navigation,documents} = await start(browser,addr,390,true);
   try {
     await locator(page,opener).tap(); await drawer(page,true);
     await locator(page,query).tap(); await here(page,query);
@@ -340,9 +370,8 @@ async function mobileTouch(browser,addr,order) {
     const tap = await page.evaluate(() => studyFilterQA.touch);
     assert.ok(tap.some(([trusted,id]) => trusted && id==='academy-study-filter-query'),'missing real touch on search field');
     assert.ok(tap.some(([trusted,id]) => trusted && id==='academy-study-filter-clear'),'missing real touch on clear');
-    await Promise.all([page.waitForURL(addr+destination),locator(page,target).tap()]);
-    await locator(page,'main:visible').waitFor();
-    assert.deepEqual(navigation,[addr,addr+destination]); assert.deepEqual(wrong,[]);
+    await enterNativeRoom(page,navigation,documents,addr,addr+destination,()=>locator(page,target).tap());
+    assert.deepEqual(wrong,[]);
     return { width:390,touch:true,entered:destination,clearedBeforeEntry:true };
   } finally { await context.close(); }
 }

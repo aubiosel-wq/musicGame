@@ -1,5 +1,6 @@
 import { openAcademySave } from './academy-save.js';
 import { ACADEMY_STUDY_DISTRICTS, createAcademyStudyMatcher } from './academy-study-filter-model.js';
+import { createAcademyStudyReturnPolicy } from './academy-study-return-model.js';
 import { SoundEngine } from './audio.js';
 import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaign.js';
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
@@ -99,6 +100,7 @@ const sound = new SoundEngine();
 sound.setMuted(prefs.muted);
 const sidebar = document.querySelector('#sidebar');
 const matchStudies = createAcademyStudyMatcher(FIELD_STUDIES);
+const studyReturnPolicy = createAcademyStudyReturnPolicy(FIELD_STUDIES, matchStudies);
 const sidebarControls = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled)';
 const topbar = document.querySelector('#topbar');
 const saveStatus = document.querySelector('#academy-save-status');
@@ -190,6 +192,27 @@ function focusSidebarControl(control) {
   control.focus({ preventScroll: true });
 }
 
+function followsLinkInSameTab(event, link) {
+  const target = link.getAttribute('target') || document.querySelector('base[target]')?.getAttribute('target') || '_self';
+  return event.isTrusted && !event.defaultPrevented && event.button === 0 &&
+    !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+    target.toLowerCase() === '_self' && !link.hasAttribute('download');
+}
+
+function replaceStudyReturnState(nextState) {
+  if (nextState === undefined) return;
+  try {
+    // Same history entry and address only; failure must not interfere with the link.
+    history.replaceState(nextState, '');
+  } catch {
+    // Some browser contexts restrict History state writes.
+  }
+}
+
+function clearStudyReturn() {
+  replaceStudyReturnState(studyReturnPolicy.clear(history.state));
+}
+
 function installStudyFilter() {
   const form = sidebar.querySelector('#academy-study-filter');
   const query = form.querySelector('#academy-study-filter-query');
@@ -197,16 +220,18 @@ function installStudyFilter() {
   const district = form.querySelector('#academy-study-filter-district');
   const status = form.querySelector('#academy-study-filter-status');
   const districtHelp = form.querySelector('#academy-study-filter-district-help');
-  const entries = [...sidebar.querySelectorAll('#field-study-nav a[data-study-id]')];
+  const directory = sidebar.querySelector('#field-study-nav');
+  const entries = [...directory.querySelectorAll('a[data-study-id]')];
   let previousQuery;
   let previousDistrict;
   let enterPending = false;
   let imeEnter = false;
 
-  function filter() {
+  function filter({ invalidateReturn = true } = {}) {
     // A select change must not accidentally commit in-progress IME text.
     const phrase = studyFilterComposing ? previousQuery ?? '' : query.value;
     if (phrase === previousQuery && district.value === previousDistrict) return;
+    if (invalidateReturn && previousQuery !== undefined) clearStudyReturn();
     previousQuery = phrase;
     previousDistrict = district.value;
     const { active, ids } = matchStudies(previousQuery, previousDistrict);
@@ -230,7 +255,7 @@ function installStudyFilter() {
       if (document.activeElement === target) revealSidebarControl(target);
     });
   });
-  district.addEventListener('change', filter);
+  district.addEventListener('change', () => filter());
   query.addEventListener('input', (event) => {
     if (!studyFilterComposing && !event.isComposing) filter();
   });
@@ -268,6 +293,55 @@ function installStudyFilter() {
     query.value = '';
     focusSidebarControl(query);
     filter();
+  });
+  directory.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-study-id]');
+    if (!link || link.hidden || sidebar.inert || !followsLinkInSameTab(event, link)) return;
+    replaceStudyReturnState(studyReturnPolicy.capture(history.state, {
+      academyHref: location.href,
+      destinationHref: link.href,
+      studyId: link.dataset.studyId,
+      query: previousQuery,
+      district: previousDistrict,
+    }));
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.isTrusted) return;
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    if (!event.persisted && navigationType !== 'back_forward') {
+      clearStudyReturn();
+      return;
+    }
+    const academyHref = location.href;
+    if (!studyReturnPolicy.restore(history.state, academyHref)) return;
+
+    // Let the browser finish restoring persisted form/scroll state first.
+    // Do not take focus from someone who has already started interacting.
+    const guard = new AbortController();
+    let interacted = false;
+    const cancel = input => { if (input.isTrusted) interacted = true; };
+    for (const type of ['pointerdown', 'keydown', 'click', 'input', 'change']) {
+      document.addEventListener(type, cancel, { capture: true, signal: guard.signal });
+    }
+    setTimeout(() => {
+      guard.abort();
+      if (interacted || location.href !== academyHref) return;
+      const restored = studyReturnPolicy.restore(history.state, academyHref);
+      if (!restored) return;
+      const link = entries.find(entry => entry.dataset.studyId === restored.studyId);
+      if (!link) return;
+      studyFilterComposing = false;
+      query.value = restored.query;
+      district.value = restored.district;
+      filter({ invalidateReturn: false });
+      if (link.hidden) return;
+      if (narrowDrawer.matches && !drawerOpen) setDrawer(true, false);
+      focusSidebarControl(link);
+      requestAnimationFrame(() => {
+        if (document.activeElement === link) revealSidebarControl(link);
+      });
+    }, 0);
   });
   filter();
 }
@@ -395,7 +469,7 @@ function refresh(keepFocus = true) {
   activeView().afterRender?.();
 }
 
-function setDrawer(open) {
+function setDrawer(open, focusClose = true) {
   drawerOpen = Boolean(open && narrowDrawer.matches);
   shell.classList.toggle('drawer-open', drawerOpen);
   topbar.querySelector('[data-action="nav-toggle"]')?.setAttribute('aria-expanded', String(drawerOpen));
@@ -409,7 +483,7 @@ function setDrawer(open) {
     for (const control of sidebar.querySelectorAll(sidebarControls)) {
       if (!control.hasAttribute('tabindex')) control.tabIndex = 0;
     }
-    sidebar.querySelector('.drawer-close')?.focus();
+    if (focusClose) sidebar.querySelector('.drawer-close')?.focus();
   } else {
     sidebar.removeAttribute('role');
     sidebar.removeAttribute('aria-modal');
@@ -576,6 +650,7 @@ document.addEventListener('click', (event) => {
   }
   if (event.target.closest('[data-progress-link]')) closeDialog();
   const sidebarLink = event.target.closest('.sidebar a[href]');
+  if (sidebarLink && followsLinkInSameTab(event, sidebarLink) && !sidebarLink.matches('#field-study-nav a[data-study-id]')) clearStudyReturn();
   if (sidebarLink && drawerOpen) {
     setDrawer(false);
     if (sidebarLink.getAttribute('href').startsWith('#')) main.focus({ preventScroll: true });

@@ -77,7 +77,7 @@ async function startServer(dir) {
 }
 
 function observe() {
-  const p = window.districtQA = {keys:[],touch:[],changes:[],writes:0,idbWrites:0,audio:0,starts:0,hash:0};
+  const p = window.districtQA = { documentId:crypto.randomUUID(),keys:[],touch:[],changes:[],writes:0,idbWrites:0,audio:0,starts:0,hash:0};
   for (const n of ['AudioContext','webkitAudioContext']) {
     const original = window[n];
     if (original) window[n] = class extends original { constructor(...args) { super(...args); p.audio++; } };
@@ -124,12 +124,17 @@ async function start(browser,addr,width,{touch=false,forced='none',height=568}={
   const context = await browser.newContext({viewport:{width,height},hasTouch:touch,
     reducedMotion:'reduce',forcedColors:forced,serviceWorkers:'block'});
   const navigation=[],wrong=[];
+  const documentRequests=[];
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(6500);
     page.on('pageerror',e => wrong.push('page: ' + e.message));
     page.on('response',r => {if(r.status()>=400) wrong.push(r.status()+' '+r.url());});
     page.on('framenavigated',f => {if(f===page.mainFrame()) navigation.push(f.url());});
+    page.on('request', request => {
+      if (request.isNavigationRequest() && request.resourceType()==='document' &&
+          request.frame()===page.mainFrame()) documentRequests.push(request.url());
+    });
     await context.route('**/*',route => {
       const r=route.request();
       if(r.url().startsWith(addr)&&['GET','HEAD'].includes(r.method())) return route.continue();
@@ -147,9 +152,35 @@ async function start(browser,addr,width,{touch=false,forced='none',height=568}={
     }));
     assert.equal(media.reduced,true);
     assert.equal(media.overflow,false);
-    return {context,page,wrong,navigation,media};
+    const documents={requestUrls:documentRequests,initial:await documentEvidence(page)};
+    return {context,page,wrong,navigation,media,documents};
   } catch (e) {await context.close(); throw e;}
 }
+async function documentEvidence(page) {
+  return page.evaluate(() => ({
+    id:window.districtQA.documentId, href:location.href, length:history.length,
+    type:performance.getEntriesByType('navigation')[0]?.type,
+  }));
+}
+async function enterNativeRoom(page,navigation,documents,addr,dst,activate) {
+  assert.deepEqual(navigation,[addr],'route changed before activating the native link');
+  assert.deepEqual(documents.requestUrls,[addr],'unexpected document request during filtering');
+  assert.deepEqual(await documentEvidence(page),documents.initial,'origin document or history changed during filtering');
+  await Promise.all([page.waitForURL(dst),activate()]);
+  await page.waitForLoadState('load');
+  await page.locator('main:visible').waitFor();
+  const after=await documentEvidence(page);
+  assert.notEqual(after.id,documents.initial.id,'room did not load a different document');
+  assert.equal(after.href,dst);
+  assert.equal(after.type,'navigate','room did not load through a native navigation');
+  assert.equal(after.length,documents.initial.length+1,'native room entry must add exactly one history entry');
+  assert.deepEqual(documents.requestUrls,[addr,dst],'unexpected or missing document request');
+  // replaceState can report exactly one extra same-URL frame event
+  // immediately before departure. No extra document load or history entry is allowed.
+  const expected=navigation.length===3?[addr,addr,dst]:[addr,dst];
+  assert.deepEqual(navigation,expected,'unexpected frame navigation sequence');
+}
+
 const hasFocus = (page,s) => page.evaluate(x => document.activeElement?.matches(x),s);
 const focusIs = (page,s) => page.waitForFunction(x=>document.activeElement?.matches(x),s);
 const allHrefs = page => page.locator(links).evaluateAll(xs=>xs.map(n=>n.getAttribute('href')));
@@ -237,7 +268,7 @@ async function compEnd(page,text) {
   },text);
 }
 async function scenario(browser,addr,oracle,width) {
-  const {page,context,wrong,navigation,media}=await start(browser,addr,width);
+  const {page,context,wrong,navigation,media,documents}=await start(browser,addr,width);
   const phone=width===320;
   const dir = id => oracle.ordered.get(id);
   try {
@@ -323,9 +354,7 @@ async function scenario(browser,addr,oracle,width) {
     assert.deepEqual(navigation,[addr]);
     if(phone) await screenshot(page,'320-keyboard-result');
     const dst=new URL(goal,addr).href;
-    await Promise.all([page.waitForURL(dst),page.keyboard.press('Enter')]);
-    await page.locator('main:visible').waitFor();
-    assert.deepEqual(navigation,[addr,dst]);
+    await enterNativeRoom(page,navigation,documents,addr,dst,()=>page.keyboard.press('Enter'));
     assert.equal(context.pages().length,1);
     assert.deepEqual(wrong,[]);
     return {width,tabs,nativeChanges,entered:goal,media,composition:'synthetic handler only',
@@ -382,7 +411,7 @@ async function screenshot(page,name){
   await page.screenshot({path:resolve(out,engine+'-'+name+'.png'),animations:'disabled'});
 }
 async function touchScenario(browser,addr,oracle) {
-  const {page,context,wrong,navigation,media}=await start(browser,addr,320,{touch:true,forced:'active'});
+  const {page,context,wrong,navigation,media,documents}=await start(browser,addr,320,{touch:true,forced:'active'});
   try {
     await page.locator(toggle).tap();
     assert.equal(await page.locator('#sidebar').getAttribute('aria-modal'),'true');
@@ -416,9 +445,8 @@ async function touchScenario(browser,addr,oracle) {
     assert.deepEqual(await state(page),initial);
     assert.deepEqual(navigation,[addr]);
     const dst=new URL(crossfade,addr).href;
-    await Promise.all([page.waitForURL(dst),page.locator(A(crossfade)).tap()]);
-    await page.locator('main:visible').waitFor();
-    assert.deepEqual(navigation,[addr,dst]); assert.deepEqual(wrong,[]);
+    await enterNativeRoom(page,navigation,documents,addr,dst,()=>page.locator(A(crossfade)).tap());
+    assert.deepEqual(wrong,[]);
     return {width:320,trustedTouch:true,geometry:[geometry.width,geometry.height],
       media,selectorChoice:'automation after native touch; no mobile OS picker claim',entered:crossfade};
   } finally {await context.close();}
