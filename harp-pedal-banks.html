@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152620">
+  <title>竖琴踏板配弦台 · Overtone</title>
+  <meta name="description" content="在双层竖琴中调整共用踏板、选择实际琴弦，并比较同时奏出的两个实音。">
+  <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/harp-pedal-banks.css">
+  <script type="module" src="./src/harp-pedal-banks-game.js"></script>
+</head>
+<body>
+<a class="hpb-skip" href="#hpb-controls">跳到配弦控制</a>
+<main class="hpb-shell">
+  <header class="hpb-header">
+    <a class="hpb-back" href="./index.html"><span aria-hidden="true">←</span> 返回学院</a>
+    <p class="hpb-wordmark" lang="en">OVERTONE <span>·</span> STRING WORKSHOP</p>
+  </header>
+  <section class="hpb-intro" aria-labelledby="hpb-title">
+    <div><p class="hpb-kicker">S01 / C06 · 乐器法</p>
+      <h1 id="hpb-title">竖琴踏板配弦台</h1>
+      <p>一块踏板联动两层的同字母琴弦。要同时保留低音、奏出上层半音，有时要换一根实音相同的弦。</p>
+    </div>
+    <div class="hpb-case" role="group" aria-label="选择练习工单">
+      <button type="button" data-hpb-case="guide" aria-pressed="true">01 · 导引工单</button>
+      <button type="button" data-hpb-case="transfer" aria-pressed="false">02 · 迁移工单</button>
+    </div>
+  </section>
+  <section class="hpb-order" aria-labelledby="hpb-order-title">
+    <div><p class="hpb-kicker">TARGET / 目标</p><h2 id="hpb-order-title">在同一踏板设置下奏出两个音</h2></div>
+    <p id="hpb-target" class="hpb-target"></p>
+    <p id="hpb-brief" class="hpb-muted"></p>
+    <details id="hpb-guide-help" class="hpb-help"><summary>展开导引提示</summary><p>先试把 C 踏板调到升档。C4 与 C5 两根弦都会升高；低音就不是目标 C4 了。可让 C 弦保持还原，找一根降半音后恰好等于目标上层实音的邻弦。</p></details>
+  </section>
+  <div class="hpb-workbench">
+    <section class="hpb-panel hpb-stage" aria-labelledby="hpb-stage-title">
+      <p class="hpb-kicker">LINKAGE / 双层传动示意</p>
+      <h2 id="hpb-stage-title">同字母琴弦 · 共用踏板</h2>
+      <canvas id="hpb-canvas" aria-hidden="true"></canvas>
+      <p id="hpb-fallback" hidden>画布不可用或已启用强制配色。用下方原生琴弦按钮完成同一草稿；每个按钮同时标明琴弦身份与当前实音。</p>
+      <p class="hpb-muted">点任一层的弦牌只选弦，不会重设踏板。彩色联杆连到两层的同字母弦；转动踏板后，两层的挡块会同时移动。层号是模型里的科学音高八度，不是竖琴乐谱上的弦号。</p>
+      <p id="hpb-selection" role="status" class="hpb-selection">还没有选择琴弦。</p>
+    </section>
+    <section class="hpb-panel hpb-controls" id="hpb-controls" tabindex="-1" aria-labelledby="hpb-controls-title">
+      <p class="hpb-kicker">SET / ROUTE / VERIFY</p>
+      <h2 id="hpb-controls-title">设置踏板，再选两根弦</h2>
+      <p class="hpb-muted">这里只调整工单中的两块踏板，其余弦保持还原。每层选一根弦；琴弦字母与最后发出的音是两回事。</p>
+      <div id="hpb-pedals" class="hpb-pedals"></div>
+      <div id="hpb-strings" class="hpb-strings"></div>
+      <div class="hpb-actions">
+        <button type="button" id="hpb-check" class="hpb-primary">核对两根弦</button>
+        <button type="button" id="hpb-reset">清空本工单</button>
+      </div>
+      <p id="hpb-result" role="status" data-state="unsubmitted">把两个踏板与两根弦写入草稿后再核对。</p>
+    </section>
+  </div>
+  <section class="hpb-panel hpb-listen" aria-labelledby="hpb-listen-title">
+    <div><p class="hpb-kicker">LISTEN / 比较试听</p><h2 id="hpb-listen-title">听目标、反例与实际草稿</h2>
+      <p class="hpb-muted">目标音和反例同时拨响两根弦。单踏板试听先后拨响该字母的低、上两层。试听不提交、不计分。</p></div>
+    <div>
+      <div class="hpb-actions" role="group" aria-label="比较试听">
+        <button type="button" id="hpb-reference" aria-pressed="false">听目标音</button>
+        <button type="button" id="hpb-foil" aria-pressed="false">听同字母升档反例</button>
+        <button type="button" id="hpb-preview" aria-pressed="false" disabled>听当前草稿</button>
+        <button type="button" id="hpb-stop" disabled>停止</button>
+      </div>
+      <p id="hpb-audio" data-state="idle" data-kind="" role="status">主动按下试听才播放声音。</p>
+    </div>
+  </section>
+  <footer class="hpb-footer">
+    <a href="./learning-atlas.html">↶ 返回学习图谱</a>
+    <a href="./guitar-voicing-workshop.html">弦位配器：吉他指板配位台</a>
+    <p>依据：<a href="https://www.berklee.edu/news/writing-harp" lang="en">Berklee · Writing for the Harp</a>，以及 <a href="https://mtosmt.org/issues/mto.16.22.4/mto.16.22.4.gotham.html" lang="en">Mark Gotham · Pitch Properties of the Pedal Harp</a>。这是现代双动踏板竖琴的中央音区简化示意与合成音，不验证极端音区、换踏板速度、滑奏或真实演奏。</p>
+  </footer>
+</main>
+</body>
+</html>
