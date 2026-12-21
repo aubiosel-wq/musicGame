@@ -197,6 +197,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'harp-pedal-banks', file: 'harp-pedal-banks.html', title: '竖琴踏板配弦台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'impulse-overlap-bench', file: 'impulse-overlap-bench.html', title: '回声叠合实验台', icon: 'studio', area: 'sound' }),
   Object.freeze({ id: 'harp-string-sweep', file: 'harp-string-sweep.html', title: '竖琴七弦扫奏台', icon: 'pitch', area: 'stage' }),
+  Object.freeze({ id: 'crossfade-power-deck', file: 'crossfade-power-deck.html', title: '交叉淡化台', icon: 'studio', area: 'sound' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));

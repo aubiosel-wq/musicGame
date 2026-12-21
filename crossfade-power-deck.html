@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a29">
+<meta name="description" content="在双声源的三维混音桥上切换交叉淡化曲线，判断声音交会处的信号功率。">
+<title>交叉淡化台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/crossfade-power-deck.css">
+<script type="module" src="./src/crossfade-power-deck-game.js"></script>
+</head>
+<body>
+<a class="cfp-skip" href="#cfp-controls">跳到原生操作台</a>
+<header class="cfp-top">
+  <a href="./index.html">← 返回音乐学院</a>
+  <span lang="en">OVERTONE / RECORDING LAB</span>
+</header>
+<main id="cfp-main" data-case="guide" data-picked="" data-curve="" data-prediction="">
+  <header class="cfp-intro">
+    <div>
+      <p class="cfp-kicker" lang="en">STUDIO 08 / MIX BRIDGE</p>
+      <h1>交叉淡化台</h1>
+      <p>两条音轨正在交班。用一座混音桥让 A 渐退、B 渐入，别让两路信号在会合段突然变强或变弱。</p>
+    </div>
+    <nav class="cfp-actions" aria-label="选择工单">
+      <button type="button" data-cfp-case="guide" aria-pressed="true">01 · 引导工单</button>
+      <button type="button" data-cfp-case="transfer" aria-pressed="false">02 · 独立换例</button>
+    </nav>
+  </header>
+  <section class="cfp-brief" aria-labelledby="cfp-brief-title">
+    <div>
+      <p class="cfp-kicker" lang="en">INCOMING SIGNALS</p>
+      <h2 id="cfp-brief-title">入站信号</h2>
+    </div>
+    <div>
+      <p id="cfp-case-summary"></p>
+      <p>比较整周期的平均平方值（以下称功率），以单路 A 或 B 的功率为 1。这里不比较主观响度。</p>
+      <details id="cfp-guide-help">
+        <summary>展开引导提示</summary>
+        <p>混合电平由实际波形相加而来。对于同相的相同波形，两路增益相加后才决定输出振幅，功率还要取平方。</p>
+      </details>
+    </div>
+  </section>
+  <div class="cfp-grid">
+    <section class="cfp-panel cfp-stage" aria-labelledby="cfp-stage-title">
+      <p class="cfp-kicker" lang="en">GAIN RAILS / A → B</p>
+      <h2 id="cfp-stage-title">两条增益轨 · 同一会合窗</h2>
+      <div class="cfp-key" aria-hidden="true"><span><i></i>A 轨</span><span><i></i>B 轨</span><span><i></i>会合窗</span></div>
+      <canvas id="cfp-canvas" aria-hidden="true"></canvas>
+      <p id="cfp-fallback" hidden>当前不使用画布。下面的原生曲线选择、增益记录、试听和核对都仍然可用。</p>
+      <p class="cfp-note">轨道高度是输入增益，不是混合音量。点画布上的桥只选中它，还需按「装入所选桥」才会写入工单。</p>
+      <div class="cfp-readout">
+        <p id="cfp-gains"></p>
+        <p class="cfp-note">两座桥的起点都是 A=1、B=0，终点都是 A=0、B=1。会合时各轨的增益：线性各 0.500，等功率各约 0.707。</p>
+      </div>
+    </section>
+    <section class="cfp-panel cfp-controls" id="cfp-controls" tabindex="-1" aria-labelledby="cfp-controls-title">
+      <p class="cfp-kicker" lang="en">PREDICT / PATCH / VERIFY</p>
+      <h2 id="cfp-controls-title">先预测，再装桥</h2>
+      <fieldset>
+        <legend>1 · 预测等功率参考桥的会合窗</legend>
+        <p class="cfp-note">和单路参考相比，输出功率会怎样？这一步针对固定参考桥，不随草稿变化。</p>
+        <div class="cfp-actions cfp-actions-3">
+          <button type="button" data-cfp-prediction="dip" aria-pressed="false">功率下降</button>
+          <button type="button" data-cfp-prediction="level" aria-pressed="false">保持原功率</button>
+          <button type="button" data-cfp-prediction="bump" aria-pressed="false">功率上升</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 装入能保持功率的桥</legend>
+        <div class="cfp-actions">
+          <button type="button" data-cfp-curve="linear" aria-pressed="false">线性淡化</button>
+          <button type="button" data-cfp-curve="equal-power" aria-pressed="false">等功率淡化</button>
+        </div>
+        <div class="cfp-actions cfp-command">
+          <button type="button" id="cfp-apply" disabled>装入所选桥</button>
+          <button type="button" id="cfp-check" disabled>核对工单</button>
+        </div>
+        <p id="cfp-draft" role="status">尚未装桥。</p>
+      </fieldset>
+      <section id="cfp-receipt" class="cfp-receipt" aria-labelledby="cfp-receipt-title" data-state="unsubmitted" data-curve="" data-prediction="">
+        <h3 id="cfp-receipt-title">工单回执</h3>
+        <p id="cfp-feedback" role="status">填写两项后再核对。试听不算提交。</p>
+        <p id="cfp-explanation" hidden></p>
+        <p id="cfp-first" class="cfp-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <section class="cfp-listen cfp-panel" aria-labelledby="cfp-listen-title">
+    <div>
+      <p class="cfp-kicker" lang="en">MONITOR CONTROL</p>
+      <h2 id="cfp-listen-title">监听台</h2>
+      <p class="cfp-note">原始声源和参考桥总保持原设置。草稿试听只播放已装入的曲线，不会核对工单。</p>
+    </div>
+    <div>
+      <div class="cfp-actions cfp-auditions">
+        <button type="button" id="cfp-dry-a" aria-pressed="false">试听原始 A</button>
+        <button type="button" id="cfp-dry-b" aria-pressed="false">试听原始 B</button>
+        <button type="button" id="cfp-reference" aria-pressed="false">试听等功率参考</button>
+        <button type="button" id="cfp-preview" aria-pressed="false" disabled>试听当前草稿</button>
+        <button type="button" id="cfp-stop" disabled>停止试听</button>
+      </div>
+      <p id="cfp-audio" role="status" data-state="idle" data-kind="">只在主动按下试听时播放声音。</p>
+    </div>
+  </section>
+  <footer class="cfp-footer">
+    <p>本关仅比较两路等功率正弦素材。相差四分之一周期只给出本例整周期的零相关，不意味着两个声源统计独立，也不代表每种素材、真实混音或听觉响度。</p>
+    <p>技术来源：<a href="https://www.dafx.de/paper-archive/2016/dafxpapers/16-DAFx-16_paper_07-PN.pdf#page=2" lang="en">Fink, Holters &amp; Zölzer · DAFx-16</a>。</p>
+    <p>接续练习：<a href="./impulse-overlap-bench.html">回声叠合实验台</a>、<a href="./mix-control-room.html">录音控制室</a>。</p>
+  </footer>
+</main>
+</body>
+</html>

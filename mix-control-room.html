@@ -64,6 +64,7 @@
 <details class="mx-notes" open><summary>模型边界与 A/B 定义</summary>
  <p>以约 20 ℃ 时的 343 m/s 为声速；在理想自由场，压力幅度随距离约按 1/r 衰减。低于 0.5 m 的衰减采用近距上限；实际房间的指向性、频率依赖吸收、其他反射和底噪均未模拟。镜像声源只计算 Z=0 墙一次反射，标出的是路程差，不保证听成分离回声。</p>
  <p>A 和 B 都用眼前的位置与同一段本地合成素材；A 旁通混音，B 应用实际 Web Audio 增益、二阶高通及单声道等功率声像。估算峰上界使用同相叠加且不含 EQ，仅作电平预算；高通可能改变瞬态，表头只测当前生成的数字信号。监听出口另有限幅和音量衰减，未使用麦克风权限。</p>
+ <p>下一站：<a href="./crossfade-power-deck.html">交叉淡化台</a>。从左右声像换到两路单声道信号的混合，检验同一种推子曲线何时会让中点变强。</p>
  <p>参考：<a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity">OpenStax §17.3：声强和距离</a>；<a target="_blank" rel="noopener noreferrer" href="https://www.w3.org/TR/webaudio/">W3C Web Audio API</a>。</p>
 </details>
 </main>
