@@ -10,6 +10,11 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'metric-pivot-deck': { area:'score', focus:'在节拍调制中让旧时值等于新的四分拍，比较四分三连音、附点四分音符和换速后的实际间距。', before:['tempo-trajectory','rhythmic-scaling'] },
+  'crossfade-power-deck': { area:'sound', focus:'在双轨间切换线性淡化与等功率淡化，判断同相或零相关信号在中点的功率。', before:['mix-control-room','impulse-overlap-bench'] },
+  'harp-string-sweep': { area:'stage', focus:'设置竖琴七踏板，从指定方向扫过七根实体弦，区分等音、音级集合和实际起音次数。', before:['harp-pedal-banks','orchestration-desk'] },
+  'impulse-overlap-bench': { area:'sound', focus:'用稀疏脉冲响应练习卷积，在同一时间线上区分直达、早反射、抵消与没有到达。', before:['early-field','acoustics-lab'] },
+  'harp-pedal-banks': { area:'stage', focus:'在两层竖琴弦架上换踏板，利用等音换弦完成目标音高并保留另一八度的音。', before:['orchestration-desk','spelling-studio'] },
   'javanese-gong-cycle': { area:'culture', focus:'从分句声分辨周期终锣，沿回环确定下一轮的接入点。', before:['adi-tala-entry-court','balinese-three-tone-interlock'] },
   'evidence-transfer': { area:'score', focus:'在拍脉、频谱和谱字三站比较原课材料，练习挑证据，再把结论限制在证据范围内。', before:['rhythmic-scaling','flute-octave','compound-interval'] },
   'compound-interval': { area:'score', focus:'沿谱级楼梯折下一整个八度，区分相同实音与不同的书写音程。', before:['score-pavilion','transposition-theatre'] },

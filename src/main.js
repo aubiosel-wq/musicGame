@@ -1,4 +1,5 @@
 import { openAcademySave } from './academy-save.js';
+import { createAcademyStudyMatcher } from './academy-study-filter-model.js';
 import { SoundEngine } from './audio.js';
 import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaign.js';
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
@@ -97,6 +98,8 @@ const prefs = load(academySave.initialRaw);
 const sound = new SoundEngine();
 sound.setMuted(prefs.muted);
 const sidebar = document.querySelector('#sidebar');
+const matchStudies = createAcademyStudyMatcher(FIELD_STUDIES);
+const sidebarControls = 'a[href], button:not(:disabled), input:not(:disabled)';
 const topbar = document.querySelector('#topbar');
 const saveStatus = document.querySelector('#academy-save-status');
 const main = document.querySelector('#main-view');
@@ -110,6 +113,7 @@ let toastTimer;
 let handleClose;
 let restoreDialogFocus;
 let drawerOpen = false;
+let studyFilterComposing = false;
 
 function getLocation() {
   const [page, activity, mission] = location.hash.slice(1).split('/');
@@ -161,6 +165,93 @@ function award(key) {
   return true;
 }
 
+function visibleStudy() {
+  return sidebar.querySelector('#field-study-nav a[data-study-id]:not([hidden])');
+}
+
+function revealSidebarControl(control) {
+  // Scroll the sidebar, not the document or the currently open lab.
+  const navigation = control.closest('.navigation');
+  const viewport = navigation.getBoundingClientRect();
+  const bounds = control.getBoundingClientRect();
+  const margin = 5;
+  if (bounds.top < viewport.top + margin) navigation.scrollTop += bounds.top - viewport.top - margin;
+  else if (bounds.bottom > viewport.bottom - margin) navigation.scrollTop += bounds.bottom - viewport.bottom + margin;
+}
+
+function focusSidebarControl(control) {
+  if (!control) return;
+  revealSidebarControl(control.closest('#academy-study-filter') ?? control);
+  control.focus({ preventScroll: true });
+}
+
+function installStudyFilter() {
+  const form = sidebar.querySelector('#academy-study-filter');
+  const query = form.querySelector('#academy-study-filter-query');
+  const clear = form.querySelector('#academy-study-filter-clear');
+  const status = form.querySelector('#academy-study-filter-status');
+  const entries = [...sidebar.querySelectorAll('#field-study-nav a[data-study-id]')];
+  let previousQuery;
+  let enterPending = false;
+  let imeEnter = false;
+
+  function filter() {
+    if (query.value === previousQuery) return;
+    previousQuery = query.value;
+    const { active, ids } = matchStudies(previousQuery);
+    for (const entry of entries) {
+      const hide = active && !ids.has(entry.dataset.studyId);
+      if (entry.hidden !== hide) entry.hidden = hide;
+    }
+    form.toggleAttribute('data-filter-active', active);
+    clear.hidden = !previousQuery;
+    const message = ids.size ? `${ids.size} of ${entries.length} field studies` : 'No field studies found.';
+    if (status.textContent !== message) status.textContent = message;
+    if (form.contains(document.activeElement)) revealSidebarControl(form);
+  }
+
+  form.addEventListener('focusin', () => revealSidebarControl(form));
+  query.addEventListener('input', (event) => {
+    if (!studyFilterComposing && !event.isComposing) filter();
+  });
+  query.addEventListener('compositionstart', () => { studyFilterComposing = true; });
+  query.addEventListener('compositionend', () => {
+    studyFilterComposing = false;
+    filter();
+  });
+  query.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    if (studyFilterComposing || event.isComposing || event.keyCode === 229) {
+      imeEnter = true;
+      return;
+    }
+    event.preventDefault();
+    if (!event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey && !imeEnter) enterPending = true;
+  });
+  query.addEventListener('keyup', (event) => {
+    if (event.key !== 'Enter') return;
+    const shouldFocus = enterPending && !imeEnter && !studyFilterComposing && !event.isComposing;
+    enterPending = imeEnter = false;
+    // Wait until release so key-repeat cannot activate the newly focused link.
+    if (shouldFocus) {
+      event.preventDefault();
+      focusSidebarControl(visibleStudy());
+    }
+  });
+  query.addEventListener('blur', () => { enterPending = imeEnter = false; });
+  form.addEventListener('submit', (event) => {
+    // A platform may fire a submit from an on-screen keyboard without a key event.
+    event.preventDefault();
+    if (!studyFilterComposing && !imeEnter && !enterPending) focusSidebarControl(visibleStudy());
+  });
+  clear.addEventListener('click', () => {
+    query.value = '';
+    focusSidebarControl(query);
+    filter();
+  });
+  filter();
+}
+
 function renderChrome() {
   const xp = xpTotal();
   const level = Math.floor(xp / LEVEL_XP) + 1;
@@ -169,7 +260,12 @@ function renderChrome() {
   const navItem = (key) => `<a class="nav-item ${route === key ? 'selected' : ''}" href="#${key}" ${route === key ? 'aria-current="page"' : ''}>
     ${icon(screenIcon(key), 18)}<span ${key === 'graduate' ? 'lang="zh-CN"' : ''}>${screens[key].name}</span>${route === key ? '<i></i>' : ''}</a>`;
 
-  sidebar.innerHTML = `${iconButton('nav-hide', 'x', 'Close navigation', 'drawer-close')}<a href="#campaign" class="brand" aria-label="Overtone Music Academy">
+  const rank = `<span class="rank-head"><span class="rank-icon">${icon('zap', 16)}</span><span><small>LEVEL ${String(level).padStart(2, '0')}</small><strong>${ranks[Math.min(level - 1, ranks.length - 1)]}</strong></span>${icon('chevron', 15)}</span>
+        <span class="xp-track"><i style="width:${xpInLevel / LEVEL_XP * 100}%"></i></span>
+        <span class="xp-caption"><b>${xpInLevel}</b> / ${LEVEL_XP} XP</span>`;
+
+  if (!sidebar.querySelector('#academy-study-filter')) {
+    sidebar.innerHTML = `${iconButton('nav-hide', 'x', 'Close navigation', 'drawer-close')}<a href="#campaign" class="brand" aria-label="Overtone Music Academy">
       <img src="./assets/overtone.svg" alt="" width="36" height="36">
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
@@ -187,19 +283,45 @@ function renderChrome() {
         <h2>LEARNING LABS</h2>
         ${['rhythm', 'pitch', 'harmony', 'physics', 'ear', 'library'].map(navItem).join('')}
       </div>
+      <form id="academy-study-filter" role="search" aria-labelledby="academy-study-filter-label">
+        <label id="academy-study-filter-label" for="academy-study-filter-query">Find a 3D field study</label>
+        <div class="academy-study-filter-controls">
+          <input id="academy-study-filter-query" type="search" placeholder="Name or topic" maxlength="120" autocomplete="off" aria-controls="field-study-nav" aria-describedby="academy-study-filter-status">
+          <button type="button" id="academy-study-filter-clear" hidden>Clear</button>
+        </div>
+        <p id="academy-study-filter-status" role="status"></p>
+      </form>
       <div id="field-study-nav" class="nav-group study-group">
         <h2>3D FIELD STUDIES</h2>
-        ${FIELD_STUDIES.map(({ file, title, icon: glyph }) => `<a class="nav-item" href="./${escapeHtml(file)}">${icon(glyph, 18)}<span lang="zh-CN">${escapeHtml(title)}</span></a>`).join('')}
+        ${FIELD_STUDIES.map(({ id, file, title, icon: glyph }) => `<a class="nav-item" data-study-id="${escapeHtml(id)}" href="./${escapeHtml(file)}">${icon(glyph, 18)}<span lang="zh-CN">${escapeHtml(title)}</span></a>`).join('')}
       </div>
     </nav>
     <div class="sidebar-bottom">
       <button type="button" class="rank-card" data-action="open-progress" aria-label="View progress, level ${level}">
-        <span class="rank-head"><span class="rank-icon">${icon('zap', 16)}</span><span><small>LEVEL ${String(level).padStart(2, '0')}</small><strong>${ranks[Math.min(level - 1, ranks.length - 1)]}</strong></span>${icon('chevron', 15)}</span>
-        <span class="xp-track"><i style="width:${xpInLevel / LEVEL_XP * 100}%"></i></span>
-        <span class="xp-caption"><b>${xpInLevel}</b> / ${LEVEL_XP} XP</span>
+        ${rank}
       </button>
       <button type="button" class="shortcut-button" data-action="open-help">${icon('keyboard', 17)} <span>Shortcuts</span> <kbd>?</kbd></button>
     </div>`;
+    installStudyFilter();
+  } else {
+    // Leave the filter and its links mounted: route/progress renders must not
+    // reset a draft search, native text selection, focus or an IME composition.
+    for (const link of sidebar.querySelectorAll('.navigation a.nav-item[href^="#"]')) {
+      const selected = link.getAttribute('href') === `#${route}`;
+      if (selected === link.classList.contains('selected')) continue;
+      link.classList.toggle('selected', selected);
+      if (selected) {
+        link.setAttribute('aria-current', 'page');
+        link.append(document.createElement('i'));
+      } else {
+        link.removeAttribute('aria-current');
+        link.querySelector('i')?.remove();
+      }
+    }
+    const rankCard = sidebar.querySelector('.rank-card');
+    rankCard.setAttribute('aria-label', `View progress, level ${level}`);
+    rankCard.innerHTML = rank;
+  }
 
   topbar.innerHTML = `<div class="breadcrumbs">
       ${iconButton('nav-toggle', 'menu', 'Open navigation', 'mobile-nav-button', `aria-expanded="${drawerOpen}" aria-controls="sidebar"`)}
@@ -259,7 +381,7 @@ function setDrawer(open) {
     sidebar.setAttribute('aria-modal', 'true');
     const navigation = sidebar.querySelector('.navigation');
     if (navigation) navigation.scrollTop = 0;
-    for (const control of sidebar.querySelectorAll('a[href], button')) {
+    for (const control of sidebar.querySelectorAll(sidebarControls)) {
       if (!control.hasAttribute('tabindex')) control.tabIndex = 0;
     }
     sidebar.querySelector('.drawer-close')?.focus();
@@ -271,12 +393,13 @@ function setDrawer(open) {
 
 function drawerKeys(event) {
   if (!drawerOpen || dialogElement.open || event.altKey || event.ctrlKey || event.metaKey) return false;
+  if (event.target.id === 'academy-study-filter-query' && (studyFilterComposing || event.isComposing || event.keyCode === 229)) return true;
   if (event.key === 'Escape') {
     event.preventDefault();
     setDrawer(false);
     topbar.querySelector('[data-action="nav-toggle"]')?.focus();
   } else if (event.key === 'Tab') {
-    const targets = [...sidebar.querySelectorAll('button:not(:disabled), a[href]')].filter(el => el.getClientRects().length);
+    const targets = [...sidebar.querySelectorAll(sidebarControls)].filter(el => el.getClientRects().length);
     const first = targets[0], last = targets.at(-1),active = document.activeElement;
     if (!targets.includes(active) || (active === first && event.shiftKey) || (active === last && !event.shiftKey)) {
       event.preventDefault();
@@ -405,12 +528,12 @@ function action(name, value, element, event) {
     case 'nav-hide': setDrawer(false); return topbar.querySelector('[data-action="nav-toggle"]').focus();
     case 'nav-jump-studies': {
       const studies = sidebar.querySelector('#field-study-nav');
-      const firstRoom = studies?.querySelector('a[href]');
-      if (!firstRoom) return;
+      const firstRoom = visibleStudy();
+      if (!firstRoom) return focusSidebarControl(sidebar.querySelector('#academy-study-filter-query'));
       // Scroll just the sidebar and move real focus, without changing the route.
       const navigation = studies.parentElement;
       navigation.scrollTop += studies.getBoundingClientRect().top - navigation.getBoundingClientRect().top;
-      firstRoom.focus({ preventScroll: true });
+      focusSidebarControl(firstRoom);
       return;
     }
     case 'open-progress': return showProgress();
