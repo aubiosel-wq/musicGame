@@ -73,7 +73,7 @@ async function native(p){
   try{await Promise.race([once(host.stdout,'data'),once(host,'exit').then(([n])=>{throw Error('Local server exit: '+n);}),
    new Promise((_,reject)=>{w=setTimeout(()=>reject(Error('Local server did not start')),8000);})]);}
   finally{clearTimeout(w);}
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
   const p=await b.newPage({viewport:{width:320,height:735},hasTouch:true,reducedMotion:'reduce'});
   const actual=await ear(p);await p.close();
   const n=await b.newPage({viewport:{width:1080,height:850},reducedMotion:'reduce'});

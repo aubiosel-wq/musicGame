@@ -6,7 +6,7 @@ const witnesses={
  transfer:{length:153600,rests:[[0,9600],[44160,57600],[91680,105600],[142560,153600]],band:[240,475],f0:[195.99771799087463,293.6647679174076,233.08188075904496],rise:[.7625,.8538,.3317]}
 };
 (async()=>{
- const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+ const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
  const rows=[];
  try{
   for(const [id,f] of Object.entries(witnesses)){

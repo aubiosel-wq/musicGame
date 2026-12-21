@@ -6,7 +6,7 @@ const witness={
  transfer:{ok:'b',quiet:'a',placed:631,late:663,protected:[30096,33600],start:30288,end:33168,touch:[33600,34704],length:67200}
 };
 (async()=>{
- const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+ const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
  const rows=[];
  try{
   for(const [id,w] of Object.entries(witness)){

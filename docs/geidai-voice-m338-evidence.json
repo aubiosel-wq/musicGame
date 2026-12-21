@@ -1,0 +1,107 @@
+{
+  "id": "OVT-GEIDAI-VOICE-M338-EVIDENCE-v1",
+  "scope": "Project-local evidence appendix to the frozen voice-program crosswalk; not a revised institutional curriculum.",
+  "historicalCrosswalk": {
+    "id": "GEIDAI-UG-VOICE-2026R8",
+    "path": "docs/geidai-voice-2026.json",
+    "test": "test/geidai-voice-crosswalk.test.js",
+    "milestone": "M198",
+    "commit": "bb6b6389200d3ab0785260cb849667a821fed78c"
+  },
+  "evidencePin": {
+    "milestone": "M338",
+    "commit": "cbb76da4a656a14b2ba9cd4bee181be6b8a14357",
+    "tree": "54eff1f7ef1974c180094a16b1d03e5c236340c0",
+    "registry": "src/field-studies.js",
+    "fixtureInventory": "qa/run-all.cjs"
+  },
+  "policy": {
+    "appendixChangesHistoricalCrosswalk": false,
+    "institutionalAssignmentVerified": false,
+    "institutionalSyllabusDetailsVerified": false,
+    "degreeCredit": false,
+    "actualPronunciationOrVoiceVerified": false,
+    "learnerMasteryVerified": false,
+    "browserExecutionEvidenceIncluded": false,
+    "coverageNumeratorChange": 0,
+    "coverageDenominatorChange": 0,
+    "degreeCoveragePercentage": null
+  },
+  "rows": [
+    {
+      "id": "V14-consonant-or-filter",
+      "historical": {
+        "state": "pending-slice",
+        "routeIds": ["italian-diction-gate", "vowel-resonance-bridge"]
+      },
+      "pinState": "registered-software-slices",
+      "notARegisteredAlias": {
+        "proposed": "italian-diction-gate",
+        "released": "italian-stop-diction-studio"
+      },
+      "routes": [
+        {
+          "id": "italian-stop-diction-studio",
+          "page": "italian-stop-diction-studio.html",
+          "spec": "docs/italian-stop-diction-studio.md",
+          "uiFixture": "qa/italian-stop-diction-studio.cjs",
+          "pcmFixture": "qa/italian-stop-diction-studio-pcm.cjs",
+          "softwareObservable": "Place a simulated Italian stop closure and release without delaying the written vowel or accompaniment."
+        },
+        {
+          "id": "vowel-resonance-bridge",
+          "page": "vowel-resonance-bridge.html",
+          "spec": "docs/vowel-resonance-bridge.md",
+          "uiFixture": "qa/vowel-resonance-bridge.cjs",
+          "pcmFixture": "qa/vowel-resonance-bridge-pcm.cjs",
+          "softwareObservable": "Independently adjust two synthetic spectral bands while holding fundamental, note onset and duration fixed."
+        }
+      ],
+      "humanBoundary": "Instructor verification is needed for a singer's articulation, vowel production and performance. These controls do not measure a human voice."
+    },
+    {
+      "id": "V15-french-lexical-boundary",
+      "historical": {
+        "state": "missing-software",
+        "routeIds": [],
+        "proposalMilestone": "M202",
+        "proposalStatus": "proposal-only",
+        "proposalEvidenceRoute": null
+      },
+      "pinState": "registered-software-slices",
+      "routes": [
+        {
+          "id": "french-word-boundary-route",
+          "page": "french-word-boundary-route.html",
+          "spec": "docs/french-word-boundary-route.md",
+          "uiFixture": "qa/french-word-boundary-route.cjs",
+          "pcmFixture": "qa/french-word-boundary-route-pcm.cjs",
+          "softwareObservable": "Place or withhold synthetic /z/ at the appropriate lexical boundary while keeping written pitch and onset fixed; reject a same-count wrong-word foil.",
+          "guidePair": ["les hommes", "les harpes"],
+          "transferPair": ["les hiboux", "les hivers"]
+        }
+      ],
+      "humanBoundary": "A language or voice instructor must verify sung diction in repertoire. The authored timing window is not a general French singing rule or a verified institutional assignment."
+    }
+  ],
+  "pinnedGitBlobs": {
+    "docs/geidai-voice-2026.json": "6313309c3056aefc4e9db0fa872025eacdf939fa",
+    "docs/geidai-voice-2026.md": "1274fb80dc788e52e95e0c04896ea2671d3a805a",
+    "docs/geidai-voice-2026.schema.json": "cac47597e94de1e973341184163f046377396ded",
+    "test/geidai-voice-crosswalk.test.js": "6dc12096115e7c28113c2018765a4beb88da47ed",
+    "src/field-studies.js": "9ce9ed3bb4c77585be8a8eb6633ecfac321f7e0b",
+    "qa/run-all.cjs": "83539ffdc9756d4931efcf117c33677da79cae7d",
+    "italian-stop-diction-studio.html": "00db10bf6d4221cace5bb57634486f87230f28e1",
+    "docs/italian-stop-diction-studio.md": "ff96bf8edb9a757d2aeb0f0cab06f4412b609a5b",
+    "qa/italian-stop-diction-studio.cjs": "84450b0a058324dec39d4ccd66aa674ef14f5029",
+    "qa/italian-stop-diction-studio-pcm.cjs": "397069b8624a26fd13201c9351efeb364270b492",
+    "vowel-resonance-bridge.html": "8d28f87aaee27ba1e59ab54225bd690430d81fff",
+    "docs/vowel-resonance-bridge.md": "651cd0cdc61a41c28cf632e5eb34edd9b55be17c",
+    "qa/vowel-resonance-bridge.cjs": "410ba3ce6c43dafb98460067c06cfa7ad53613de",
+    "qa/vowel-resonance-bridge-pcm.cjs": "dc33c5df8094e2f7d914f4e7301eed46319da184",
+    "french-word-boundary-route.html": "14196e3c181f85cde0b94c8eb61c53d5f8202bb6",
+    "docs/french-word-boundary-route.md": "4a87404c6ba29ad55e51ff29ecbc6ed876f3a136",
+    "qa/french-word-boundary-route.cjs": "d4af61166ee6c05bb6e9e41a63404187903cfded",
+    "qa/french-word-boundary-route-pcm.cjs": "839017e72b50ea83218cd147d7e062ad6474fbfe"
+  }
+}

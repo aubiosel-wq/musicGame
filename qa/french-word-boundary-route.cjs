@@ -82,7 +82,7 @@ async function native(p){
  try{
   try{await Promise.race([once(host.stdout,'data'),once(host,'exit').then(([c])=>{throw Error('Fixture server exited: '+c);}),
    new Promise((_,reject)=>{w=setTimeout(()=>reject(Error('Fixture server did not start')),8000);})]);}finally{clearTimeout(w);}
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
   const a=await b.newPage({viewport:{width:320,height:735},hasTouch:true,reducedMotion:'reduce'});
   const projected=await regular(a);await a.close();
   const q=await b.newPage({viewport:{width:1050,height:850},reducedMotion:'reduce'});

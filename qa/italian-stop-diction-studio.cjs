@@ -155,7 +155,7 @@ async function spatialTouch(b){
  let b;
  try{
   const ready=await Promise.race([once(server.stdout,'data').then(([x])=>String(x).includes(origin)),once(server,'exit').then(()=>false)]);A.ok(ready);
-  const opts=engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox','--disable-dev-shm-usage']}:undefined;
+  const opts=engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox','--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined};
   b=await P[engine].launch(opts);
   await spatialTouch(b);
   const proof=[await checked(b,{width:1440}),await checked(b,{width:320,deny:true})];

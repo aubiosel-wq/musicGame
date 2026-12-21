@@ -7,7 +7,7 @@ const root=process.env.QA_TREE||resolve(__dirname,'..');
  const server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port)},stdio:'ignore'});let b;
  try{
   for(let i=0;i<150;i++){if(await fetch(origin+'/').then(x=>x.ok).catch(()=>false))break;if(i===149)throw Error('local fixture server not ready');await new Promise(r=>setTimeout(r,55));}
-  const opts=engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox','--disable-dev-shm-usage']}:undefined;
+  const opts=engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox','--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined};
   b=await ({chromium,webkit})[engine].launch(opts);
   const p=await b.newPage();await p.goto(origin+'/');
   const proof=await p.evaluate(async()=>{
