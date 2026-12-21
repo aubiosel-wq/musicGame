@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createAcademyStudyMatcher } from '../src/academy-study-filter-model.js';
+import { ACADEMY_STUDY_DISTRICTS, createAcademyStudyMatcher } from '../src/academy-study-filter-model.js';
 import { FIELD_STUDIES } from '../src/field-studies.js';
-import { atlasRooms, searchAtlas } from '../src/learning-atlas-model.js';
+import { DISTRICTS, atlasRooms, makeAtlasDistricts, searchAtlas } from '../src/learning-atlas-model.js';
 
 const ids = result => [...result.ids];
 const catalogue = FIELD_STUDIES.map(({ id }) => id);
@@ -80,4 +80,72 @@ test('catalogue retains only valid unique manifest routes and their original ord
   assert.deepEqual(ids(fixture('图谱')), ['learning-atlas']);
   assert.deepEqual(ids(fixture('伪入口')), []);
   assert.deepEqual(ids(createAcademyStudyMatcher(null)('')), []);
+});
+
+test('frozen selector choices use the Atlas district order and an explicit All option', () => {
+  assert.ok(Object.isFrozen(ACADEMY_STUDY_DISTRICTS));
+  assert.ok(ACADEMY_STUDY_DISTRICTS.every(Object.isFrozen));
+  assert.deepEqual(ACADEMY_STUDY_DISTRICTS.map(({ id }) => id), ['all', ...DISTRICTS.map(({ id }) => id)]);
+  assert.deepEqual(ACADEMY_STUDY_DISTRICTS.map(({ label }) => label), [
+    'All districts', 'Rhythm Court', 'Score Gallery', 'Acoustics Hall',
+    'Ensemble Stage', 'Tradition Hall', 'New Studios',
+  ]);
+});
+
+test('named filters partition actual rooms by displayed Atlas district without including its index', () => {
+  const seen = new Set();
+  const layout = makeAtlasDistricts(atlasRooms(FIELD_STUDIES));
+  assert.deepEqual(layout.map(({ id }) => id), DISTRICTS.map(({ id }) => id));
+  for (const { id, pages } of layout) {
+    const expected = pages.flat().map(room => room.id);
+    const result = match('', id);
+    assert.equal(result.active, true, id);
+    assert.deepEqual(ids(result), expected, id);
+    for (const roomId of result.ids) {
+      assert.ok(!seen.has(roomId), 'unexpected duplicate district membership: ' + roomId);
+      seen.add(roomId);
+    }
+    result.ids.clear();
+    assert.deepEqual(ids(match('', id)), expected, 'caller cannot corrupt membership');
+  }
+  assert.deepEqual(catalogue.filter(id => !seen.has(id)), ['learning-atlas']);
+  assert.ok(match('', 'field').ids.has('occlusion-routing-corridor'), 'legacy studio falls back to New Studios');
+  assert.ok(match('', 'field').ids.has('sightsinging-pitch-studio'), 'legacy ear falls back to New Studios');
+  assert.deepEqual(ids(match('')), catalogue, 'filtering did not mutate catalogue');
+});
+
+test('district and phrase are independent constraints; mismatch never restores other rooms', () => {
+  assert.deepEqual(ids(match('rhythm', 'pulse')), ['rhythm-crossroads']);
+  assert.deepEqual(ids(match('rhythm', 'score')), ['rhythmic-scaling']);
+  assert.deepEqual(ids(match('旧时值 节拍调制', 'score')), ['metric-pivot-deck']);
+  assert.deepEqual(ids(match('旧时值 节拍调制', 'sound')), []);
+  assert.deepEqual(ids(match('学院图谱', 'all')), ['learning-atlas']);
+  for (const { id: district } of ACADEMY_STUDY_DISTRICTS.slice(1)) {
+    for (const query of ['harp', '旧时值 节拍调制', '视唱', '学院图谱', '——·/_', 'no-such-topic']) {
+      const expected = ids(match(query)).filter(id => match('', district).ids.has(id));
+      assert.deepEqual(match(query, district), { active: true, ids: new Set(expected) }, query + ': ' + district);
+      assert.deepEqual(ids(match(query, district)), expected, 'registration order changed');
+    }
+  }
+  assert.deepEqual(match('', undefined), match('', 'all'));
+});
+
+test('authoritative Atlas metadata overrides manifest district; invalid explicit selectors fail closed', () => {
+  const fixture = createAcademyStudyMatcher([
+    { ...entry('metric-pivot-deck', '节拍测试'), area: 'sound' },
+    { ...entry('sightsinging-pitch-studio', '视唱测试'), area: 'stage' },
+    { ...entry('learning-atlas', '学院图谱'), area: 'field' },
+    { ...entry('unlisted-room', '新工作室'), area: '__proto__' },
+    { ...entry('another-room'), area: 'stage' },
+  ]);
+  assert.deepEqual(ids(fixture('', 'score')), ['metric-pivot-deck']);
+  assert.deepEqual(ids(fixture('', 'sound')), []);
+  assert.deepEqual(ids(fixture('', 'field')), ['sightsinging-pitch-studio', 'unlisted-room']);
+  assert.deepEqual(ids(fixture('', 'stage')), ['another-room']);
+  assert.deepEqual(ids(fixture('学院图谱', 'field')), []);
+  const hostile = { toString() { throw Error('district must not be coerced'); } };
+  for (const invalid of ['', 'ear', 'studio', '__proto__', 'all ', '../score', null, 1, {}, hostile, Symbol('score')]) {
+    assert.deepEqual(fixture('', invalid), { active: true, ids: new Set() });
+    assert.deepEqual(fixture('节拍测试', invalid), { active: true, ids: new Set() });
+  }
 });

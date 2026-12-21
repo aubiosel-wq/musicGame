@@ -23,7 +23,8 @@
 }
 
 #academy-study-filter-query,
-#academy-study-filter-clear {
+#academy-study-filter-clear,
+#academy-study-filter-district {
   min-block-size: 44px;
   border: 1px solid #5b6170;
   border-radius: 6px;
@@ -52,7 +53,18 @@
 
 #academy-study-filter-clear:hover { background: var(--border); }
 
-#academy-study-filter-status {
+#academy-study-filter-district {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 5px 8px;
+  background: var(--inset);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#academy-study-filter-status,
+.academy-study-filter-hint {
   min-block-size: 1.35em;
   color: var(--muted);
   font-size: 12px;
@@ -74,8 +86,17 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 740px) and (max-height: 420px) {
+  /* Keep room for a complete touch target in the drawer's scrollport. */
+  .drawer-open #sidebar .brand { min-block-size: 48px; }
+  .drawer-open #sidebar .drawer-close { margin-block: 2px 3px; }
+  .drawer-open #sidebar .sidebar-bottom { padding-block: 6px; }
+}
+
 @media (forced-colors: active) {
   #academy-study-filter,
   #academy-study-filter-query,
-  #academy-study-filter-clear { border-color: ButtonText; }
+  #academy-study-filter-clear,
+  #academy-study-filter-district { border-color: ButtonText; }
+  #academy-study-filter-district:focus-visible { outline-color: Highlight; }
 }

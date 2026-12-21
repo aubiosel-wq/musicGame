@@ -1,5 +1,5 @@
 import { openAcademySave } from './academy-save.js';
-import { createAcademyStudyMatcher } from './academy-study-filter-model.js';
+import { ACADEMY_STUDY_DISTRICTS, createAcademyStudyMatcher } from './academy-study-filter-model.js';
 import { SoundEngine } from './audio.js';
 import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaign.js';
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
@@ -99,7 +99,7 @@ const sound = new SoundEngine();
 sound.setMuted(prefs.muted);
 const sidebar = document.querySelector('#sidebar');
 const matchStudies = createAcademyStudyMatcher(FIELD_STUDIES);
-const sidebarControls = 'a[href], button:not(:disabled), input:not(:disabled)';
+const sidebarControls = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled)';
 const topbar = document.querySelector('#topbar');
 const saveStatus = document.querySelector('#academy-save-status');
 const main = document.querySelector('#main-view');
@@ -173,15 +173,20 @@ function revealSidebarControl(control) {
   // Scroll the sidebar, not the document or the currently open lab.
   const navigation = control.closest('.navigation');
   const viewport = navigation.getBoundingClientRect();
-  const bounds = control.getBoundingClientRect();
   const margin = 5;
+  const form = control.closest('#academy-study-filter');
+  const group = form?.getBoundingClientRect();
+  // On short viewports the whole filter may not fit. Keep the actual
+  // control in view instead of scrolling it out to show the status line.
+  const bounds = group && group.height <= viewport.height - 2 * margin
+    ? group : control.getBoundingClientRect();
   if (bounds.top < viewport.top + margin) navigation.scrollTop += bounds.top - viewport.top - margin;
   else if (bounds.bottom > viewport.bottom - margin) navigation.scrollTop += bounds.bottom - viewport.bottom + margin;
 }
 
 function focusSidebarControl(control) {
   if (!control) return;
-  revealSidebarControl(control.closest('#academy-study-filter') ?? control);
+  revealSidebarControl(control);
   control.focus({ preventScroll: true });
 }
 
@@ -189,16 +194,22 @@ function installStudyFilter() {
   const form = sidebar.querySelector('#academy-study-filter');
   const query = form.querySelector('#academy-study-filter-query');
   const clear = form.querySelector('#academy-study-filter-clear');
+  const district = form.querySelector('#academy-study-filter-district');
   const status = form.querySelector('#academy-study-filter-status');
+  const districtHelp = form.querySelector('#academy-study-filter-district-help');
   const entries = [...sidebar.querySelectorAll('#field-study-nav a[data-study-id]')];
   let previousQuery;
+  let previousDistrict;
   let enterPending = false;
   let imeEnter = false;
 
   function filter() {
-    if (query.value === previousQuery) return;
-    previousQuery = query.value;
-    const { active, ids } = matchStudies(previousQuery);
+    // A select change must not accidentally commit in-progress IME text.
+    const phrase = studyFilterComposing ? previousQuery ?? '' : query.value;
+    if (phrase === previousQuery && district.value === previousDistrict) return;
+    previousQuery = phrase;
+    previousDistrict = district.value;
+    const { active, ids } = matchStudies(previousQuery, previousDistrict);
     for (const entry of entries) {
       const hide = active && !ids.has(entry.dataset.studyId);
       if (entry.hidden !== hide) entry.hidden = hide;
@@ -207,10 +218,19 @@ function installStudyFilter() {
     clear.hidden = !previousQuery;
     const message = ids.size ? `${ids.size} of ${entries.length} field studies` : 'No field studies found.';
     if (status.textContent !== message) status.textContent = message;
-    if (form.contains(document.activeElement)) revealSidebarControl(form);
+    districtHelp.hidden = previousDistrict === 'all' || ids.size !== 0;
+    if (form.contains(document.activeElement)) revealSidebarControl(document.activeElement);
   }
 
-  form.addEventListener('focusin', () => revealSidebarControl(form));
+  form.addEventListener('focusin', ({ target }) => {
+    revealSidebarControl(target);
+    // A native Tab scroll may happen after focusin. Recheck visibility after
+    // that browser work, without moving focus or touching the page scroller.
+    requestAnimationFrame(() => {
+      if (document.activeElement === target) revealSidebarControl(target);
+    });
+  });
+  district.addEventListener('change', filter);
   query.addEventListener('input', (event) => {
     if (!studyFilterComposing && !event.isComposing) filter();
   });
@@ -242,7 +262,7 @@ function installStudyFilter() {
   form.addEventListener('submit', (event) => {
     // A platform may fire a submit from an on-screen keyboard without a key event.
     event.preventDefault();
-    if (!studyFilterComposing && !imeEnter && !enterPending) focusSidebarControl(visibleStudy());
+    if (document.activeElement !== district && !studyFilterComposing && !imeEnter && !enterPending) focusSidebarControl(visibleStudy());
   });
   clear.addEventListener('click', () => {
     query.value = '';
@@ -289,7 +309,12 @@ function renderChrome() {
           <input id="academy-study-filter-query" type="search" placeholder="Name or topic" maxlength="120" autocomplete="off" aria-controls="field-study-nav" aria-describedby="academy-study-filter-status">
           <button type="button" id="academy-study-filter-clear" hidden>Clear</button>
         </div>
+        <label for="academy-study-filter-district">Field study district</label>
+        <select id="academy-study-filter-district" aria-controls="field-study-nav" aria-describedby="academy-study-filter-status">
+          ${ACADEMY_STUDY_DISTRICTS.map(({ id, label }) => `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`).join('')}
+        </select>
         <p id="academy-study-filter-status" role="status"></p>
+        <p id="academy-study-filter-district-help" class="academy-study-filter-hint" hidden>Try clearing the search or choosing All districts.</p>
       </form>
       <div id="field-study-nav" class="nav-group study-group">
         <h2>3D FIELD STUDIES</h2>
