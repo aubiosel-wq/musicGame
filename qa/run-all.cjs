@@ -57,7 +57,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'flute-octave') return ['flute-octave.cjs','flute-octave-pcm.cjs'];
     if (id === 'rhythmic-scaling') return ['rhythmic-scaling.cjs','rhythmic-scaling-pcm.cjs'];
     if (id === 'bass-pedal-point') return ['m345-pedal-point-ui.cjs','m345-pedal-point-pcm.cjs','m345-pedal-point-live.cjs'];
-    if (id === 'organ-stop-coupler') return ['organ-stop-coupler-ui.cjs','organ-stop-coupler-pcm.cjs'];
+    if (id === 'organ-stop-coupler') return ['organ-stop-coupler-ui.cjs','organ-stop-coupler-pcm.cjs','organ-octave-coupler.cjs'];
     if (id === 'picture-recut-alignment') return ['picture-recut-alignment-ui.cjs','picture-recut-alignment-pcm.cjs'];
     if (id === 'archive-revision-dispatch') return ['archive-revision-dispatch.cjs','archive-revision-dispatch-pcm.cjs'];
     if (id === 'english-source-counterclaim') return ['english-source-counterclaim.cjs','english-source-counterclaim-pcm.cjs'];

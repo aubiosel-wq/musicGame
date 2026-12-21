@@ -5,12 +5,14 @@
  <title>音栓联接台 · Overtone Music Academy</title>
  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/organ-stop-coupler.css">
  <script type="module" src="/src/organ-stop-coupler-game.js"></script>
+ <link rel="stylesheet" href="/src/organ-octave-coupler.css">
+ <script type="module" src="/src/organ-octave-coupler-game.js"></script>
 </head>
 <body class="osc-page">
  <a class="osc-skip" href="#osc-arrival">跳到音栓联接台</a>
  <main class="osc">
   <header class="osc-hero"><div><p class="osc-kicker">PIPE / 三个分部 · 键与管</p><h1>音栓联接台</h1><p>两个设置可以发出同一个音高，却由不同的管列发声。拉出音栓、接通指定键盘，再只停用一列管来定位声音从哪里来。</p></div><a href="/learning-atlas.html#organ-stop-coupler">返回学习图谱</a></header>
-  <div class="osc-jumps"><a id="osc-stage-entry" class="osc-jump" href="#osc-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><div id="osc-study" class="osc-row" role="group" aria-label="音栓联接案例"><button type="button" data-osc-case="guide" aria-pressed="true">01 引导</button><button type="button" data-osc-case="transfer" aria-pressed="false">02 换用脚键盘</button></div></div>
+  <div class="osc-jumps"><a id="osc-stage-entry" class="osc-jump" href="#osc-stage-title">查看空间场景 <span aria-hidden="true">↓</span></a><a id="ooc-entry" class="osc-jump" href="#ooc-summary">进阶 · 八度联键管路台 <span aria-hidden="true">↓</span></a><div id="osc-study" class="osc-row" role="group" aria-label="音栓联接案例"><button type="button" data-osc-case="guide" aria-pressed="true">01 引导</button><button type="button" data-osc-case="transfer" aria-pressed="false">02 换用脚键盘</button></div></div>
   <section class="osc-brief" aria-labelledby="osc-brief-title"><h2 id="osc-brief-title">本轮任务书</h2><p id="osc-brief">先区分哪一部的键被按下，再查实际哪一列管发声。</p></section>
   <div class="osc-layout">
    <section class="osc-console" aria-labelledby="osc-arrival">
@@ -48,6 +50,47 @@
     <p id="osc-fallback" class="osc-note" hidden>没有透视画面。可用原生控件写入同一设置，并用事件表对照每次按键触发的管列和实际音高。</p>
    </figure>
   </div>
+  <details id="ooc" class="ooc">
+   <summary id="ooc-summary"><span>进阶管路 · 两个案例</span><strong>八度联键管路台</strong><small>同一音高，不一定来自同一根管。</small></summary>
+   <div class="ooc-interior">
+    <div class="ooc-head">
+     <div><p class="ooc-kicker">OCTAVE COUPLERS / 表情键盘实验柜</p><h2>追踪并不相同的两条管路</h2><p>8′ 保持原音。额外的八度音可能来自同一列管的另一个地址，也可能来自本分部另一列管。从中段音出发，再用断开联键和边缘键验证。</p></div>
+     <div class="ooc-cases" role="group" aria-label="八度联键案例"><button type="button" data-ooc-case="guide" aria-pressed="true">01　向上对照</button><button type="button" data-ooc-case="transfer" aria-pressed="false">02　向下迁移</button></div>
+    </div>
+    <div class="ooc-stage" id="ooc-stage" data-renderer="pending" aria-labelledby="ooc-stage-title" aria-busy="true">
+     <div class="ooc-stage-heading"><div><p class="ooc-kicker">SWELL / 机柜剖面</p><h3 id="ooc-stage-title" tabindex="-1">输入键、联键开关与管列</h3></div><label>观察角度<select id="ooc-camera"><option value="cabinet">机柜前</option><option value="ceiling">高处俯视</option></select></label></div>
+     <canvas id="ooc-canvas" hidden aria-hidden="true"></canvas>
+     <p id="ooc-scene-help" class="ooc-note" hidden>点机柜底部的两块牌只会预选音源，不会写入或播放。已写入草稿的声音开始呈现后，管路才按时窗亮起。</p>
+     <p id="ooc-fallback" class="ooc-note" hidden>不使用透视画布。下方选择器、对照表和所有评分操作仍可使用。</p>
+    </div>
+    <div class="ooc-step">
+     <div><p class="ooc-kicker">01 / 参照</p><h3 id="ooc-brief-title">八度参考</h3><p id="ooc-brief"></p></div>
+     <div class="ooc-actions"><button type="button" id="ooc-play-reference">呈现未知配置</button><label class="ooc-toggle"><input id="ooc-visual" type="checkbox">仅看时序，不输出声音</label></div>
+    </div>
+    <div class="ooc-step">
+     <div><p class="ooc-kicker">02 / 登记</p><h3>写下待测方案</h3><p>先选音源和对照开关，明确写入后再呈现。用你认为能区分两条管路的对照，判断边缘键的附加音是否真的出现。</p></div>
+     <div class="ooc-fields">
+      <label>附加音源<select id="ooc-source"><option value="">未选</option><option value="coupler">同一 8′ 管列 · 八度联键</option><option value="rank">另一列管 · 本部音栓</option></select></label>
+      <label>对照开关<select id="ooc-probe"><option value="">未选</option><option value="disconnect">暂断八度联键</option><option value="keep">联键位置保持</option></select></label>
+      <label>边缘键的附加八度音<select id="ooc-edge"><option value="">未选</option><option value="silent">附加音不出现；原音仍在</option><option value="sounds">附加音与原音都出现</option></select></label>
+     </div>
+     <button type="button" id="ooc-write">写入本轮草稿</button><p id="ooc-draft" class="ooc-note"></p>
+    </div>
+    <div class="ooc-step">
+     <div><p class="ooc-kicker">03 / 对照</p><h3>运行管路，独立核对</h3><p>完整配置和对照使用同一段按键。对照只改变联键位置，不推回本部音栓。原音和附加的八度音分别观察。</p></div>
+     <div class="ooc-actions">
+      <button type="button" id="ooc-play-mix" disabled>呈现草稿配置</button>
+      <button type="button" id="ooc-play-probe" disabled>呈现开关对照</button>
+      <button type="button" id="ooc-stop" disabled>停止呈现</button>
+     </div>
+     <p id="ooc-status" class="ooc-note" role="status" aria-atomic="true">尚未呈现。</p><p id="ooc-proof" class="ooc-note"></p>
+     <div id="ooc-timeline" class="ooc-timeline" aria-label="实际呈现的音高与时点" hidden></div>
+     <div class="ooc-actions"><button type="button" id="ooc-check" disabled>核对三条证据</button><button type="button" id="ooc-reset">重置本案</button></div>
+     <div id="ooc-result" class="ooc-result" aria-label="八度联键核对结果" hidden></div>
+    </div>
+    <p class="ooc-note">本台是有限音域内的合成例。联键只改变所借的管位；本部音栓仍按自己的管列发音。真实乐器可能有额外的高音或低音延伸管，不能把这里的边界当作通则。</p>
+   </div>
+  </details>
   <footer class="osc-reference">本台是原创三分部模型和合成短谱。这里听到的是便于比较的合成音，不是真实风管的音色、演奏鉴定或管风琴维修说明。</footer>
  </main>
  <noscript><p>打开规格、写入和呈现需要 JavaScript。可以返回学习图谱。</p></noscript>

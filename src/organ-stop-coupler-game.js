@@ -241,6 +241,7 @@ async function playScope(scope) {
   if(!current('review')||state.active||document.hidden||(scope==='isolated'&&state.draft.probe===null))return;
   const plan=auditionPlan(state.study.id,state.draft,scope), length=plan&&duration(plan);
   if(!(Number.isFinite(length)&&length>0))return;
+  document.dispatchEvent(new CustomEvent('overtone-organ-audition',{detail:'original'}));
   const token=++state.epoch;
   const run=state.active={plan,scope,modality:modality(),registration:state.registration,probe:state.probeRevision,
     start:performance.now(),duration:length,nBins:Math.ceil(length/160),bins:new Set,eventsSeen:new Set,clockMs:null,sound:null,presented:false};
@@ -353,5 +354,6 @@ listenMedia(forced,renderer);listenMedia(reduced,paint);window.addEventListener(
 if(typeof ResizeObserver==='function')new ResizeObserver(paint).observe(canvas);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt('画面离开前台；本次未计入完整呈现。');});
 window.addEventListener('pagehide',()=>interrupt());
+document.addEventListener('overtone-organ-audition',e=>{if(e.detail==='octave')interrupt('已切换到八度联键管路台；本次未计入呈现。');});
 reset(buttons[0]?.dataset.oscCase??'guide');
 renderer();
