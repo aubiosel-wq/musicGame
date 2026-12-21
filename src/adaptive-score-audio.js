@@ -1,4 +1,4 @@
-import { LAYERS, ZONES, beat, barPlan, barTime, hz, profile, quantizedBar, snapshotPolicy } from './adaptive-score-model.js';
+import { COMMITMENT_CASES, COMMITMENT_LOOKAHEAD, LAYERS, ZONES, beat, barPlan, barTime, hz, planCommitmentRequest, profile, quantizedBar, snapshotPolicy } from './adaptive-score-model.js';
 
 const voice={
   pulse:{clock:'sine',level:.117,attack:.006},
@@ -10,11 +10,14 @@ const LOOKAHEAD=.14, MAX_BARS=22;
 
 export function launchJourney(audio,brief,policy,mode,{onFrame=()=>{},onEnd=()=>{}}={}){
   const controls=snapshotPolicy(policy);
+  const advanced=brief===COMMITMENT_CASES.cancel||brief===COMMITMENT_CASES.lock;
+  const horizon=advanced?COMMITMENT_LOOKAHEAD:LOOKAHEAD;
   const sec=beat(brief),barLength=4*sec,anchor=audio.currentTime+.17;
   const initialZone=ZONES.find(({state})=>state===brief.initial).id;
   const master=audio.createGain();master.gain.value=.70;master.connect(audio.destination);
   let next=0,rendered=null,pending=null,closed=false,timer,zone=initialZone;
-  const timeline=[],changes=[],sources=new Set();
+  const timeline=[],changes=[],requests=[],sources=new Set();
+  let stopped=null;
   function sound(layer,note,time,output){
     const style=voice[layer],osc=audio.createOscillator(),env=audio.createGain();
     const duration=note.dur*sec;
@@ -55,14 +58,25 @@ export function launchJourney(audio,brief,policy,mode,{onFrame=()=>{},onEnd=()=>
     }
     const frame={bar:index,at,state,zone,config,sectionBar};
     timeline.push(frame);rendered=frame;
-    if(requested)changes.push({state,bar:index,at,zone,section:config.section,fadeSec:fade});
+    if(requested)changes.push({state,bar:index,at,zone,section:config.section,fadeSec:fade,
+      ...(advanced?{scheduledAt:audio.currentTime}:{})});
+  }
+  const committedAt=(now)=>changes.at(-1)?.at>now?{...changes.at(-1)}:null;
+  function advancedRecord(through){
+    const reached=timeline.filter(({at})=>at<=through);
+    return {anchor,brief,policy:snapshotPolicy(controls),mode,through,
+      log:changes.filter(({at})=>at<=through).map(row=>({...row})),
+      bars:reached.map(({bar,at,state,zone,config})=>({bar,at,state,zone,section:config.section})),
+      committed:committedAt(through),pending:pending?{...pending}:null,requests:[...requests]};
   }
   function record(){
+    if(advanced)return stopped??advancedRecord(audio.currentTime);
     return {anchor,brief,policy:controls,mode,log:changes.filter(({at})=>at<=audio.currentTime+1e-5)};
   }
   function stop(){
     if(closed)return record();
     const result=record();closed=true;
+    if(advanced)stopped=result;
     clearInterval(timer);
     const now=audio.currentTime;
     master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.016);
@@ -70,7 +84,7 @@ export function launchJourney(audio,brief,policy,mode,{onFrame=()=>{},onEnd=()=>
     setTimeout(()=>master.disconnect(),128);
     return result;
   }
-  function tick(){
+  function tick(publish=true){
     if(closed)return;
     if(audio.currentTime>anchor+MAX_BARS*barLength){onEnd(stop(),'limit');return;}
     // If the host stalls past a bar's render deadline, stop rather than
@@ -78,7 +92,17 @@ export function launchJourney(audio,brief,policy,mode,{onFrame=()=>{},onEnd=()=>
     if(next<MAX_BARS&&barTime(anchor,next,barLength)<audio.currentTime-.025){
       onEnd(stop(),'late');return;
     }
-    while(next<MAX_BARS&&barTime(anchor,next,barLength)<=audio.currentTime+LOOKAHEAD)prepare(next++);
+    while(next<MAX_BARS&&barTime(anchor,next,barLength)<=audio.currentTime+horizon)prepare(next++);
+    if(!publish)return;
+    if(advanced){
+      const evidence=record();
+      const last=timeline[evidence.bars.length-1]??null;
+      const progress=last?Math.max(0,(evidence.through-last.at)/sec):0;
+      const queued=evidence.pending?.zone??evidence.committed?.zone??null;
+      onFrame({...evidence,last: last?{...last,config:{...last.config,layers:{...last.config.layers}}}:null,
+        queued,progress,zone:last?.zone??initialZone});
+      return;
+    }
     const last=timeline.filter(({at})=>at<=audio.currentTime).at(-1);
     const progress=last?Math.max(0,(audio.currentTime-last.at)/sec):0;
     const queued=pending?.zone??(rendered?.at>audio.currentTime&&last?.zone!==rendered.zone?rendered.zone:null);
@@ -88,6 +112,19 @@ export function launchJourney(audio,brief,policy,mode,{onFrame=()=>{},onEnd=()=>
     if(closed)return null;
     const place=ZONES.find(({id:choice})=>choice===id);
     if(!place)return null;
+    if(advanced){
+      // First settle anything already within the committed Web Audio horizon.
+      // A fresh input may only edit the remaining unscheduled choice.
+      tick(false);
+      if(closed)return null;
+      const now=audio.currentTime;
+      const outcome=planCommitmentRequest({place,now,anchor,barLength,next,
+        currentState:rendered?.state??brief.initial,pending,committed:committedAt(now),limit:MAX_BARS});
+      pending=outcome.pending;
+      requests.push(outcome.action);
+      tick();
+      return outcome.action;
+    }
     if(place.state===(rendered?.state??brief.initial)){
       pending=null;zone=place.id;
       if(rendered)rendered.zone=place.id;

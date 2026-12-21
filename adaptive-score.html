@@ -11,7 +11,7 @@
   <script type="module" src="/src/adaptive-score-game.js"></script>
 </head>
 <body class="as-page">
-<a class="as-skip" href="#as-console">跳到声音编排</a>
+<a class="as-skip" href="#as-console">跳到任务说明</a>
 <header class="as-bar"><a href="/">← Overtone Music Academy</a><span>OVERTONE / ADAPTIVE SCORING</span></header>
 <main class="as-main">
   <section class="as-intro" aria-labelledby="as-title">
@@ -19,17 +19,38 @@
     <h1 id="as-title">旅途配乐台</h1>
     <p>走进平静或紧张地带，听同一节拍下的叠层与换段怎样改变旅程。</p>
   </section>
+  <nav class="as-tools as-sessions" aria-label="旅程任务">
+    <button class="as-button" type="button" data-case="guided" aria-pressed="true">01 山道折返</button>
+    <button class="as-button" type="button" data-case="transfer" aria-pressed="false" disabled>02 夜行逆序</button>
+    <button class="as-button" type="button" data-case="dispatch" aria-pressed="false">03 改道排练</button>
+  </nav>
   <div class="as-layout">
     <section class="as-view" aria-labelledby="as-map">
       <div class="as-view-head"><span id="as-map">山谷 · 声音路线</span><span id="as-clock">待出发</span></div>
+      <section id="as-dispatch" class="as-dispatch" aria-labelledby="as-dispatch-title" hidden>
+        <div class="as-dispatch-heading">
+          <p id="as-dispatch-title">山谷调度席</p>
+          <span>排练时钟</span>
+        </div>
+        <div class="as-tools as-dispatch-switch" aria-label="改道排练方案" role="group">
+          <button class="as-button" type="button" data-dispatch-case="cancel" aria-pressed="true">A 撤回未排程</button>
+          <button class="as-button" type="button" data-dispatch-case="lock" aria-pressed="false">B 改道不撤回</button>
+        </div>
+        <p id="as-dispatch-cue" class="as-note"></p>
+      </section>
       <canvas aria-hidden="true" class="as-canvas"></canvas>
       <p class="as-fallback">无法绘制 3D 山谷。下方地点按钮与所有配乐控件仍可用。</p>
       <p id="as-sounding" class="as-note">当前发声层：尚未播放。</p>
+      <dl id="as-dispatch-board" class="as-dispatch-board" aria-label="调度三个时点" hidden>
+        <div class="as-route-status"><dt><span aria-hidden="true"></span>现在播放</dt><dd id="as-live-contract">尚未播放</dd></div>
+        <div class="as-route-status"><dt><span aria-hidden="true"></span>已排程</dt><dd id="as-committed">无待响交接</dd></div>
+        <div class="as-route-status"><dt><span aria-hidden="true"></span>待排程</dt><dd id="as-intent">没有请求</dd></div>
+      </dl>
       <div id="as-zones" class="as-zones" aria-label="选择旅程地点"></div>
-      <p class="as-note">实线到达当前地点；虚线表示排队，下个尚未安排的小节才交接。也可用上方地点按钮。</p>
+      <p class="as-note" id="as-route-legend">实线到达当前地点；虚线表示排队，下个尚未安排的小节才交接。也可用上方地点按钮。</p>
       <div class="as-transport">
         <button type="button" class="as-button as-primary" id="as-start">启动音乐旅程</button>
-        <label for="as-mode">试听方式
+        <label for="as-mode" id="as-mode-field">试听方式
           <select id="as-mode">
             <option value="full">完整任务</option>
             <option value="vertical">只比较叠层</option>
@@ -37,14 +58,12 @@
           </select>
         </label>
         <label class="as-mute"><input type="checkbox" id="as-mute"> 本地点静音</label>
+        <button type="button" class="as-button" id="as-dispatch-submit" disabled hidden>检验本轮</button>
       </div>
-      <p class="as-note">声音为原创合成配乐。对照试听不计分；锁定一种手法，可以听清另一种手法真正改变了什么。</p>
+      <p id="as-dispatch-action" class="as-status" role="status" hidden></p>
+      <p class="as-note" id="as-transport-note">声音为原创合成配乐。对照试听不计分；锁定一种手法，可以听清另一种手法真正改变了什么。</p>
     </section>
     <section class="as-console" id="as-console" aria-labelledby="as-brief">
-      <nav class="as-tools" aria-label="旅程任务">
-        <button class="as-button" type="button" data-case="guided" aria-pressed="true">01 山道折返</button>
-        <button class="as-button" type="button" data-case="transfer" aria-pressed="false" disabled>02 夜行逆序</button>
-      </nav>
       <div class="as-brief">
         <h2 id="as-brief"></h2><p id="as-task"></p>
         <p id="as-guidance">纵向叠层：底拍和段落相位不变，只改声部。横向换段：在小节边界切换乐句，公共脉冲继续。</p>
@@ -62,11 +81,16 @@
         <button class="as-button" type="button" id="as-reset">重置任务</button>
       </div>
       <p id="as-status" class="as-status" role="status">准备就绪。</p>
-      <div class="as-trace"><h3>已听到的转场</h3><p id="as-log">未开始。</p></div>
+      <div class="as-trace"><h3 id="as-log-heading">已到达的转场</h3><p id="as-log">未开始。</p></div>
+      <section class="as-trace" id="as-dispatch-trace" aria-labelledby="as-dispatch-trace-title" hidden>
+        <h3 id="as-dispatch-trace-title">调度记录</h3>
+        <p>记录你的请求和处置；只有跨过排定的时点，才进入上方的转场记录。</p>
+        <ol id="as-dispatch-log" class="as-dispatch-log"></ol>
+      </section>
       <section class="as-results" id="as-feedback" aria-labelledby="as-result" hidden>
         <h3 id="as-result" tabindex="-1">旅程评价</h3><ul id="as-checks"></ul>
       </section>
-      <p class="as-note">这里只评估任务指定的段落、层、状态顺序和时间约束。不评音乐风格、偏好或创意。</p>
+      <p class="as-note" id="as-assessment-note">这里只评估任务指定的段落、层、状态顺序和时间约束。不评音乐风格、偏好或创意。</p>
       <noscript>本场景需要启用 JavaScript。</noscript>
     </section>
   </div>
