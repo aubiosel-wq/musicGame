@@ -2,6 +2,10 @@
 
 Overtone is a browser game for learning how music works by making it. Open the Campaign map to follow the guided lessons or choose any of the seven labs for free practice.
 
+## Bundled audio credits
+
+Open **Audio credits** in the Academy menu, or use the [standalone credits page](assets/third-party-audio.html) and its [audio inventory](assets/third-party-audio.json). Both travel with the built site in `dist/assets/`; the page is readable offline without playing audio. The inventory covers bundled third-party recordings, not linked scores, synthetic lesson sounds, project code, or any general clearance decision. If audio changes, update both the human-readable credits and the inventory before building.
+
 ## Play locally
 
 Run `npm run dev` with Node.js 20 or newer and open [Overtone](http://127.0.0.1:4173/). The game uses browser-native audio and has no package dependencies. Use the sound control in the top bar to mute playback.

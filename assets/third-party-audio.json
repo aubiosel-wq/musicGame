@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "path": "assets/aria-prosody-oneill-reference.mp3",
+      "bytes": 103724,
+      "sha256": "120a3780c2d8d3e8891de732946745d79a3f1e9fce2648a7a79efc4413081ed7",
+      "title": "《Caro mio ben》录音短节选",
+      "credit": "Dennis O’Neill（男高音）、Ingrid Surgenor（钢琴）；Sain (Recordiau) Cyf.，SCD 8050（1986）。",
+      "sources": [
+        {
+          "label": "Wikimedia Commons 原件与署名，VRT 2017050910011681",
+          "url": "https://commons.wikimedia.org/wiki/File:Caro_Mio_Ben_-_Dennis_O%27neill.ogg"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "context": "原件档案列出的许可；这里对应这一录音节选，不是项目代码的许可。"
+        }
+      ],
+      "changes": "截取原档 21.450–30.000 秒并重新编码为 MP3；未调整速度、音高或施加音量滤镜。",
+      "room": "aria-prosody-studio.html"
+    },
+    {
+      "path": "assets/goldberg-return/open-cadence.flac",
+      "bytes": 82347,
+      "sha256": "81a1f534365c740d98cfe523a3b0c158a264c1045c74adf6d6e17df57525f958",
+      "title": "《哥德堡变奏曲》BWV 988 · Aria · 开场终止片段",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1090765086",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&oldid=1090765086"
+        },
+        {
+          "label": "艺术家曲目页：Aria",
+          "url": "https://kimikoishizaka.bandcamp.com/track/aria"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        },
+        {
+          "label": "Open Goldberg：项目 CC0 声明",
+          "url": "https://imslp.org/wiki/User:OpenGoldberg"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家曲目页上的许可链接；比较室按该署名标准保留演奏者、制作、来源和剪辑声明。"
+        },
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "项目另行声明其 Open Goldberg 录音按 CC0 释出；与艺术家曲目页上的许可标示分别保留。"
+        }
+      ],
+      "changes": "从原 Ogg 截取原轨 290.920–296.220 秒的左闭右开区间，转为 32 kHz、16-bit 单声道 FLAC；无变速、响度归一或拼接。",
+      "room": "goldberg-return.html"
+    },
+    {
+      "path": "assets/goldberg-return/open-guide.flac",
+      "bytes": 90635,
+      "sha256": "ef6ca1fa33300495f7ad6541158111cf941403df81e317261a59ce1ae9c2de6b",
+      "title": "《哥德堡变奏曲》BWV 988 · Aria · 开场引导片段",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1090765086",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&oldid=1090765086"
+        },
+        {
+          "label": "艺术家曲目页：Aria",
+          "url": "https://kimikoishizaka.bandcamp.com/track/aria"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        },
+        {
+          "label": "Open Goldberg：项目 CC0 声明",
+          "url": "https://imslp.org/wiki/User:OpenGoldberg"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家曲目页上的许可链接；比较室按该署名标准保留演奏者、制作、来源和剪辑声明。"
+        },
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "项目另行声明其 Open Goldberg 录音按 CC0 释出；与艺术家曲目页上的许可标示分别保留。"
+        }
+      ],
+      "changes": "从原 Ogg 截取原轨 1.380–6.820 秒的左闭右开区间，转为 32 kHz、16-bit 单声道 FLAC；无变速、响度归一或拼接。",
+      "room": "goldberg-return.html"
+    },
+    {
+      "path": "assets/goldberg-return/return-cadence.flac",
+      "bytes": 80912,
+      "sha256": "31e0dd4151b19d816df1904f72edbb60d5a3f142d4420be71b5d420cc276aa48",
+      "title": "《哥德堡变奏曲》BWV 988 · Aria da Capo e Fine · 回归终止片段",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1275132924",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg&oldid=1275132924"
+        },
+        {
+          "label": "艺术家曲目页：Aria da Capo e Fine",
+          "url": "https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        },
+        {
+          "label": "Open Goldberg：项目 CC0 声明",
+          "url": "https://imslp.org/wiki/User:OpenGoldberg"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家曲目页上的许可链接；比较室按该署名标准保留演奏者、制作、来源和剪辑声明。"
+        },
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "项目另行声明其 Open Goldberg 录音按 CC0 释出；与艺术家曲目页上的许可标示分别保留。"
+        }
+      ],
+      "changes": "从原 Ogg 截取原轨 156.150–161.500 秒的左闭右开区间，转为 32 kHz、16-bit 单声道 FLAC；无变速、响度归一或拼接。",
+      "room": "goldberg-return.html"
+    },
+    {
+      "path": "assets/goldberg-return/return-guide.flac",
+      "bytes": 90488,
+      "sha256": "1039f227e6c61d040cb587c42745ac05b9c8b4a3f6e59a7befbaaa9e4e0ca486",
+      "title": "《哥德堡变奏曲》BWV 988 · Aria da Capo e Fine · 回归引导片段",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1275132924",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg&oldid=1275132924"
+        },
+        {
+          "label": "艺术家曲目页：Aria da Capo e Fine",
+          "url": "https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        },
+        {
+          "label": "Open Goldberg：项目 CC0 声明",
+          "url": "https://imslp.org/wiki/User:OpenGoldberg"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家曲目页上的许可链接；比较室按该署名标准保留演奏者、制作、来源和剪辑声明。"
+        },
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "项目另行声明其 Open Goldberg 录音按 CC0 释出；与艺术家曲目页上的许可标示分别保留。"
+        }
+      ],
+      "changes": "从原 Ogg 截取原轨 0.030–5.840 秒的左闭右开区间，转为 32 kHz、16-bit 单声道 FLAC；无变速、响度归一或拼接。",
+      "room": "goldberg-return.html"
+    },
+    {
+      "path": "assets/restoration-bench-aria.wav",
+      "bytes": 720044,
+      "sha256": "0fb0f1bde671d9d49d4ab8357c221386d04b776488397f706b005464a7986979",
+      "title": "《哥德堡变奏曲》BWV 988 · Aria 修复台节选",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1090765086",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&oldid=1090765086"
+        },
+        {
+          "label": "艺术家专辑发布声明",
+          "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano#about"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "按艺术家专辑说明与原项目对录音的 CC0 发布声明记录；保留署名以供核对。"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家专辑页面另有此通用页脚链接，只记录元数据差异，不是修复台录音节选的发布依据。"
+        }
+      ],
+      "changes": "从原 Ogg 截取 2.000–9.500 秒，转为 24 kHz、16-bit 双声道 PCM WAV；两端各加 25 毫秒淡入／淡出，乘以 0.8 增益。教学杂音由运行时另行注入，不在此文件内。",
+      "room": "restoration-bench.html"
+    },
+    {
+      "path": "assets/restoration-bench-variation1.wav",
+      "bytes": 720044,
+      "sha256": "ba74957586463412b6d3af8a5489c6b58ac3bc1e7da95bdd6480e7c80bf58c49",
+      "title": "《哥德堡变奏曲》BWV 988 · Variatio 1 a 1 Clav. 修复台节选",
+      "credit": "J. S. Bach（作曲）；Kimiko Ishizaka（钢琴）；Anne-Marie Sylvestre（录音制作）；Open Goldberg Variations，2012 年发行。",
+      "sources": [
+        {
+          "label": "原 Ogg 的 Commons 档案，修订 1087540073",
+          "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg&oldid=1087540073"
+        },
+        {
+          "label": "艺术家专辑发布声明",
+          "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano#about"
+        },
+        {
+          "label": "Open Goldberg Variations：原项目",
+          "url": "https://opengoldbergvariations.org/"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "context": "按艺术家专辑说明与原项目对录音的 CC0 发布声明记录；保留署名以供核对。"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "context": "艺术家专辑页面另有此通用页脚链接，只记录元数据差异，不是修复台录音节选的发布依据。"
+        }
+      ],
+      "changes": "从原 Ogg 截取 1.250–8.750 秒，转为 24 kHz、16-bit 双声道 PCM WAV；两端各加 25 毫秒淡入／淡出，乘以 0.8 增益。教学杂音由运行时另行注入，不在此文件内。",
+      "room": "restoration-bench.html"
+    },
+    {
+      "path": "assets/tempo-witness-papalin-presto.mp3",
+      "bytes": 103488,
+      "sha256": "fa006c41fce05d53866128d6f0d64be2bb39a35f2c6fbb77deec50b5bf5845ee",
+      "title": "贝多芬第九交响曲 Op.125，第四乐章 Presto 开头",
+      "credit": "Ludwig van Beethoven（作曲）；Papalin（表演／录音：竖笛与人声）。2011 年为上传年份，不是录音日期。",
+      "sources": [
+        {
+          "label": "实际母文件：Wikimedia Commons 原 Ogg 档案",
+          "url": "https://commons.wikimedia.org/wiki/File:PMLP01607-Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van),_IV_Presto.ogg"
+        },
+        {
+          "label": "IMSLP 曲目页，录音号 104615",
+          "url": "https://imslp.org/wiki/Symphony_No.9_(Beethoven,_Ludwig_van)#Recordings"
+        }
+      ],
+      "licenses": [
+        {
+          "label": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "context": "原件档案列出的许可；这里对应这一录音节选，不是项目代码的许可。"
+        }
+      ],
+      "changes": "从母文件按名义时间截取 0.700–9.260 秒并重新编码为 MP3；未调整速度或音高。",
+      "room": "tempo-witness-archive.html"
+    }
+  ]
+}

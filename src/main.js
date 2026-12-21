@@ -185,6 +185,7 @@ function renderChrome() {
       </div>
       <div class="nav-group create-group"><h2>WORKSPACE</h2>${navItem('studio')}
         <a class="nav-item" href="./portable-save.html">${icon('save', 18)}<span>Local save</span></a>
+        <a class="nav-item" href="./assets/third-party-audio.html">${icon('info', 18)}<span>Audio credits</span></a>
       </div>
     </nav>
     <div class="sidebar-bottom">

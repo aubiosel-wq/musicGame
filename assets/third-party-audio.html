@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>录音来源与署名 · Overtone Music Academy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #fff9ee; --paper: #fffdf6; --text: #272128;
+      --quiet: #554653; --line: #b7a197; --link: #234b79; --mark: #773a28;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #1d1924; --paper: #2b2533; --text: #fff4e5;
+        --quiet: #ead8cd; --line: #8b7788; --link: #aaceee; --mark: #ffcb91;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--ground); color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere;
+    }
+    header, main, footer { margin-inline: auto; padding-inline: clamp(14px, 5vw, 44px); max-width: 62rem; }
+    header { padding-block: clamp(1rem, 4vw, 2.5rem) 1.15rem; }
+    h1 { line-height: 1.18; margin-block: .2rem .7rem; font-size: clamp(1.8rem, 5vw, 3rem); }
+    h2 { line-height: 1.3; font-size: clamp(1.25rem, 3vw, 1.7rem); margin-block: 0 .65rem; }
+    p { margin-block: .45rem .8rem; }
+    .eyebrow { font-size: .78rem; font-weight: 700; color: var(--mark); letter-spacing: .095em; }
+    .scope, .credit { color: var(--quiet); }
+    a { color: var(--link); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .9rem; }
+    .actions a, .room, .source { display: inline-flex; align-items: center; min-height: 44px; }
+    .actions a { border: 1px solid var(--line); border-radius: .45rem; font-weight: 650; padding: .25rem .65rem; }
+    .recording-group {
+      background: var(--paper); border: 1px solid var(--line); border-radius: .75rem;
+      margin-block: 0 .9rem; padding: clamp(.8rem, 3vw, 1.4rem);
+    }
+    .scope, .credit, .item { max-width: 75ch; }
+    .items { margin-block: .75rem .2rem; padding-inline-start: 1.1rem; }
+    .item { margin-block: .6rem; }
+    .item code { font-size: .87rem; }
+    .license { font-weight: 650; }
+    footer { color: var(--quiet); padding-block: 0 1.8rem; }
+    @media (forced-colors: active) {
+      .recording-group, .actions a { border-color: CanvasText; }
+      a:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow" lang="en">OVERTONE MUSIC ACADEMY / AUDIO PROVENANCE</p>
+    <h1>录音来源与署名</h1>
+    <p class="scope">随本构建打包的八个第三方录音节选。每项列出原出处、署名和这里做过的处理；既不把原作年代当成录音许可，也不把录音的许可套用到整套游戏。合成练习和仅外链的乐谱不在这份清单内。</p>
+    <nav class="actions" aria-label="录音清单导航">
+      <a href="../index.html">返回学院首页</a>
+      <a id="audio-json" href="third-party-audio.json">查看文件清单与 SHA-256（JSON）</a>
+    </nav>
+  </header>
+  <main aria-label="第三方录音清单">
+    <section class="recording-group" data-audio-room="goldberg-return.html" aria-labelledby="goldberg">
+      <h2 id="goldberg">《哥德堡变奏曲》开场与回归对照</h2>
+      <p class="credit">J. S. Bach 作曲，Kimiko Ishizaka 钢琴演奏，Anne-Marie Sylvestre 录音制作；<cite>Open Goldberg Variations</cite>，2012 年发行。</p>
+      <p>这些节选保留艺术家曲目页所链的 <a class="license" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a> 署名条件。另参照 <a class="license" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer">CC0 1.0</a> 的<a href="https://imslp.org/wiki/User:OpenGoldberg" rel="noopener noreferrer">项目声明</a>和<a href="https://opengoldbergvariations.org/" rel="noopener noreferrer">发布说明</a>。两种资料标注分开保留。</p>
+      <p>以下为各归档原轨的取样范围；转成 32 kHz、16-bit 单声道 FLAC，不变速或做音量归一；没有拼接。</p>
+      <ul class="items">
+        <li class="item" data-audio-path="assets/goldberg-return/open-cadence.flac">
+          <strong>Aria · 开场 / 末尾对照</strong>，290.920–296.220 秒。<br>
+          <code>goldberg-return/open-cadence.flac</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&amp;oldid=1090765086" rel="noopener noreferrer">开场归档条目</a> ·
+          <a class="source" href="https://kimikoishizaka.bandcamp.com/track/aria" rel="noopener noreferrer">开场艺术家曲目页</a>
+        </li>
+        <li class="item" data-audio-path="assets/goldberg-return/open-guide.flac">
+          <strong>Aria · 开场 / 引导</strong>，1.380–6.820 秒。<br>
+          <code>goldberg-return/open-guide.flac</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&amp;oldid=1090765086" rel="noopener noreferrer">开场归档条目</a> ·
+          <a class="source" href="https://kimikoishizaka.bandcamp.com/track/aria" rel="noopener noreferrer">开场艺术家曲目页</a>
+        </li>
+        <li class="item" data-audio-path="assets/goldberg-return/return-cadence.flac">
+          <strong>Aria da Capo è Fine · 回归 / 末尾对照</strong>，156.150–161.500 秒。<br>
+          <code>goldberg-return/return-cadence.flac</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg&amp;oldid=1275132924" rel="noopener noreferrer">回归归档条目</a> ·
+          <a class="source" href="https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine" rel="noopener noreferrer">回归艺术家曲目页</a>
+        </li>
+        <li class="item" data-audio-path="assets/goldberg-return/return-guide.flac">
+          <strong>Aria da Capo è Fine · 回归 / 引导</strong>，0.030–5.840 秒。<br>
+          <code>goldberg-return/return-guide.flac</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_32_Aria_da_Capo_%C3%A8_Fine.ogg&amp;oldid=1275132924" rel="noopener noreferrer">回归归档条目</a> ·
+          <a class="source" href="https://kimikoishizaka.bandcamp.com/track/aria-da-capo-e-fine" rel="noopener noreferrer">回归艺术家曲目页</a>
+        </li>
+      </ul>
+      <a class="room" href="../goldberg-return.html">进入哥德堡对照厅</a>
+    </section>
+
+    <section class="recording-group" data-audio-room="restoration-bench.html" aria-labelledby="restoration">
+      <h2 id="restoration">音频修复台使用的两份《哥德堡变奏曲》节选</h2>
+      <p class="credit">J. S. Bach 作曲，Kimiko Ishizaka 钢琴演奏，Anne-Marie Sylvestre 录音制作；<cite>Open Goldberg Variations</cite>，2012 年发行。</p>
+      <p>这两份 WAV 依据<a href="https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano#about" rel="noopener noreferrer">艺术家专辑的录音发布说明</a>及<a href="https://opengoldbergvariations.org/" rel="noopener noreferrer">项目发布说明</a>所列 <a class="license" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer">CC0 1.0</a>。专辑页通用页脚另链 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>，不与录音发布说明混写。</p>
+      <p>从归档录音截取后重采样为 24 kHz、16-bit 立体声 PCM WAV，首尾各加 25 毫秒淡变，增益乘 0.8。课内练习加入的嗡声与爆点不是原录音缺陷。</p>
+      <ul class="items">
+        <li class="item" data-audio-path="assets/restoration-bench-aria.wav">
+          <strong>Aria</strong>，2.000–9.500 秒。<br>
+          <code>restoration-bench-aria.wav</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_01_Aria.ogg&amp;oldid=1090765086" rel="noopener noreferrer">Aria 归档条目</a>
+        </li>
+        <li class="item" data-audio-path="assets/restoration-bench-variation1.wav">
+          <strong>Variatio 1 a 1 Clav.</strong>，1.250–8.750 秒。<br>
+          <code>restoration-bench-variation1.wav</code><br>
+          <a class="source" href="https://commons.wikimedia.org/w/index.php?title=File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg&amp;oldid=1087540073" rel="noopener noreferrer">第一变奏归档条目</a>
+        </li>
+      </ul>
+      <a class="room" href="../restoration-bench.html">进入录音修复台</a>
+    </section>
+
+    <section class="recording-group" data-audio-room="aria-prosody-studio.html" aria-labelledby="aria">
+      <h2 id="aria">Caro mio ben</h2>
+      <p class="credit">Dennis O’Neill（男高音）、Ingrid Surgenor（钢琴）；Sain (Recordiau) Cyf.，SCD 8050，1986。</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Caro_Mio_Ben_-_Dennis_O%27neill.ogg" rel="noopener noreferrer">Commons 原录音条目</a>列出署名主体 Sain (Recordiau) Cyf.，以及 <a class="license" href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>，此处只针对该录音节选。</p>
+      <ul class="items">
+        <li class="item" data-audio-path="assets/aria-prosody-oneill-reference.mp3">
+          取该条目的 21.450–30.000 秒并转码为 MP3；不变速、不移调。<br>
+          <code>aria-prosody-oneill-reference.mp3</code>
+        </li>
+      </ul>
+      <a class="room" href="../aria-prosody-studio.html">进入咏叹调语韵工坊</a>
+    </section>
+
+    <section class="recording-group" data-audio-room="tempo-witness-archive.html" aria-labelledby="tempo">
+      <h2 id="tempo">贝多芬《第九交响曲》第四乐章：Presto 开头</h2>
+      <p class="credit">Ludwig van Beethoven 作曲，Papalin 演奏与录制（竖笛、人声）；2011 为上传年份，不作为录音日期。</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:PMLP01607-Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van),_IV_Presto.ogg" rel="noopener noreferrer">Commons 原录音条目</a>列出 Papalin 及 <a class="license" href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>，此处只针对该录音节选。另见 <a href="https://imslp.org/wiki/Symphony_No.9_(Beethoven,_Ludwig_van)#Recordings" rel="noopener noreferrer">IMSLP 曲目页（录音号 104615）</a>。</p>
+      <ul class="items">
+        <li class="item" data-audio-path="assets/tempo-witness-papalin-presto.mp3">
+          取原录音 0.700–9.260 秒并转码为 MP3；不变速、不移调。<br>
+          <code>tempo-witness-papalin-presto.mp3</code>
+        </li>
+      </ul>
+      <a class="room" href="../tempo-witness-archive.html">进入速度证据档案室</a>
+    </section>
+  </main>
+  <footer><p>此页可离线查阅；只有主动打开出处链接才会访问外部网站。清单记录来源及文件变更，不是额外的权利许可或法律清查结论。</p></footer>
+</body>
+</html>
