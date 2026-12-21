@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111921">
+<meta name="description" content="沿两条和声空间轨追踪同一个四六和弦的去向，分开记录低音、上方声部与功能。">
+<title>终止与经过四六桥 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/six-four-fork.css">
+<script type="module" src="./src/six-four-fork.js"></script>
+</head>
+<body>
+<a class="sf-skip" href="#sf-evidence">跳到证据操作台</a>
+<header class="sf-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / HARMONY WING</span></header>
+<main id="sf-app" data-case="guide" data-route="a" data-station="bass">
+  <header class="sf-hero">
+    <div><p class="sf-kicker" lang="en">FIELD STUDY / HARMONIC FUNCTION</p><h1>终止与经过四六桥</h1>
+      <p>两条路经过同一个四六和弦。沿低音与上方声部追到下一站，再判它的作用。</p></div>
+    <nav class="sf-buttons sf-cases" aria-label="曲例"><button id="sf-guide" type="button" aria-pressed="true"><small>01</small> 引导</button><button id="sf-transfer" type="button" aria-pressed="false"><small>02</small> 独立换例</button></nav>
+  </header>
+  <div class="sf-objective">
+    <p id="sf-case-label" class="sf-kicker" lang="en"></p>
+    <p id="sf-center-detail"></p>
+    <details id="sf-hint"><summary>打开引导：找两种不同的证据</summary><p>终止用例从属低音上的四度、六度分别下行到三度、五度，再进入主和弦。经过用例要看低音是否沿三个连续音级走过中央和弦，不能只看中央和弦的成员。两项证据要分别记。</p></details>
+  </div>
+  <div class="sf-workspace">
+    <section class="sf-section sf-bridge" aria-labelledby="sf-bridge-title">
+      <div class="sf-heading"><p class="sf-kicker" lang="en">01 / THE FORK</p><h2 id="sf-bridge-title">从同一平台出发</h2></div>
+      <p class="sf-muted">点桥面选路线与证据站。选位置不会填答案。</p>
+      <canvas id="sf-stage" data-stage data-targets="[]" aria-hidden="true" hidden></canvas>
+      <p id="sf-fallback" class="sf-fallback" hidden>画布不可用。下方的路线和证据站读取相同的乐谱。</p>
+      <div class="sf-buttons sf-routes" aria-label="选走哪条支路"><button id="sf-a" type="button" aria-pressed="true">路线 A</button><button id="sf-b" type="button" aria-pressed="false">路线 B</button></div>
+      <div class="sf-buttons sf-stations" aria-label="选证据站"><button id="sf-bass" type="button" aria-pressed="true">低音轨</button><button id="sf-upper" type="button" aria-pressed="false">上方轨</button><button id="sf-kind" type="button" aria-pressed="false">句尾台</button></div>
+    </section>
+    <section class="sf-section sf-investigate" aria-labelledby="sf-evidence-title">
+      <p class="sf-kicker" lang="en">02 / EVIDENCE DESK</p>
+      <div id="sf-evidence" tabindex="-1" data-route="a" data-station="bass">
+        <h2 id="sf-evidence-title">低音轨</h2>
+        <p id="sf-evidence-note" class="sf-muted"></p>
+        <div id="sf-trace"></div>
+      </div>
+      <fieldset id="sf-editor">
+        <legend id="sf-legend">记录路线 A</legend>
+        <label data-station="bass" for="sf-choice-bass">所见低音走向<select id="sf-choice-bass"></select></label>
+        <label data-station="upper" for="sf-choice-upper" hidden>下一和弦的上方声部<select id="sf-choice-upper"></select></label>
+        <label data-station="kind" for="sf-choice-kind" hidden>这段里中央四六的作用<select id="sf-choice-kind"></select></label>
+      </fieldset>
+      <section class="sf-readout" aria-labelledby="sf-draft-title">
+        <h3 id="sf-draft-title">两条路的记录</h3>
+        <p id="sf-draft-a" data-kind="" data-bass="" data-upper="">A 尚未填写。</p>
+        <p id="sf-draft-b" data-kind="" data-bass="" data-upper="">B 尚未填写。</p>
+      </section>
+      <div class="sf-buttons sf-review"><button id="sf-assess" type="button">核对两条路线</button><button id="sf-reset" type="button">清空本例</button></div>
+      <section id="sf-receipt" class="sf-receipt" data-state="idle" data-first="">
+        <h3>证据回执</h3>
+        <p id="sf-feedback" role="status">从三处证据各填一项，再核对两条路线。</p>
+        <ul id="sf-grades" hidden><li id="sf-grade-a" data-kind="" data-bass="" data-upper="" data-pass=""></li><li id="sf-grade-b" data-kind="" data-bass="" data-upper="" data-pass=""></li></ul>
+        <p id="sf-first" class="sf-muted" hidden></p>
+      </section>
+    </section>
+  </div>
+  <section class="sf-section sf-listen" aria-labelledby="sf-audio-title">
+    <div><p class="sf-kicker" lang="en">03 / LISTEN</p><h2 id="sf-audio-title">听中心，再听完整两路</h2></div>
+    <p class="sf-muted">共用平台只播中央一组音。完整 A／B 从相同的前两组和声出发；后两组才分岔。试听不计分。</p>
+    <div class="sf-buttons sf-audio-buttons" aria-label="原创试听"><button id="sf-play-center" type="button" aria-pressed="false">只听中央</button><button id="sf-play-a" type="button" aria-pressed="false">听完整 A</button><button id="sf-play-b" type="button" aria-pressed="false">听完整 B</button><button id="sf-stop" type="button" disabled>停止</button></div>
+    <p id="sf-audio" class="sf-muted" role="status" data-state="idle" data-heard="0" data-scope="">点试听才发声。</p>
+  </section>
+  <footer class="sf-footer">本课是两类四六的有界对照，未覆盖持续、辅助等其他用法。参见 <a href="https://sfcm.edu/study/majors/academics/music-theory-and-musicianship/sfcm-theory/online-materials/harmony-supplements/aldwell-schachter-chapter-20">SFCM 和声补充材料</a>；谱例与声音均为本关原创。</footer>
+</main>
+</body>
+</html>
