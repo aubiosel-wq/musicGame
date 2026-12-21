@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171626">
+<meta name="description" content="在模拟教室中铺设作答路线，保留音乐目标而不把操作速度误作成绩。">
+<title>回应方式设计台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/response-design.css">
+<script type="module" src="./src/response-design.js"></script>
+</head>
+<body>
+<a class="rd-skip" href="#rd-native">跳到原生操作台</a>
+<header class="rd-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / TEACHING LAB</span></header>
+<main id="rd-main" data-case="guide">
+  <header class="rd-hero">
+    <div><p class="rd-kicker" lang="en">RESPONSE DESIGN / CLASSROOM LAB</p><h1>回应方式设计台</h1>
+    <p>把作答方法接到两张模拟课桌，再亲手写一份节奏回应。操作方式可以不同，音乐目标和独立作答不能改变。</p></div>
+    <nav class="rd-actions rd-rounds" aria-label="课堂任务">
+      <button type="button" id="rd-guide" aria-pressed="true"><small>01</small> 引导教室</button>
+      <button type="button" id="rd-transfer" aria-pressed="false"><small>02</small> 独立换例</button>
+    </nav>
+  </header>
+  <section class="rd-brief" aria-labelledby="rd-title">
+    <div><p class="rd-kicker" lang="en">LESSON BRIEF</p><h2 id="rd-title">教学工单</h2></div>
+    <div><p id="rd-goal"></p>
+      <p class="rd-muted">本关评的是节奏关系和独立作答，不评点击快慢。停留、返回、重写都没有计时惩罚。</p>
+    </div>
+  </section>
+  <div class="rd-columns">
+    <section class="rd-panel" aria-labelledby="rd-routes-title">
+      <p class="rd-kicker" lang="en">01 / ROUTING FLOOR</p><h2 id="rd-routes-title">课桌路由</h2>
+      <p class="rd-muted">点选课桌，再接入一种作答方式。线路显示当前方案，不表示通过。</p>
+      <canvas id="rd-route-stage" aria-hidden="true"></canvas>
+      <p class="rd-note" id="rd-route-fallback" hidden>立体视图不可用。下列原生按钮可进行相同的接线和查看。</p>
+      <div id="rd-native" tabindex="-1">
+        <div class="rd-actions rd-desks" role="group" aria-label="选择课桌">
+          <button type="button" id="rd-desk-0" aria-pressed="true">课桌 1</button>
+          <button type="button" id="rd-desk-1" aria-pressed="false">课桌 2</button>
+        </div>
+        <p id="rd-desk-selected" class="rd-active" data-index="0">当前课桌 1</p>
+        <dl class="rd-routes">
+          <div><dt id="rd-desk-title-0">课桌 1</dt><dd id="rd-desk-need-0"></dd><dd id="rd-route-0" data-mode="">尚未接线</dd></div>
+          <div><dt id="rd-desk-title-1">课桌 2</dt><dd id="rd-desk-need-1"></dd><dd id="rd-route-1" data-mode="">尚未接线</dd></div>
+        </dl>
+        <div class="rd-actions rd-modes" role="group" aria-label="为当前课桌选择作答方式">
+          <button type="button" id="rd-mode-pads" aria-pressed="false"><strong></strong><span></span></button>
+          <button type="button" id="rd-mode-keys" aria-pressed="false"><strong></strong><span></span></button>
+          <button type="button" id="rd-mode-dual" aria-pressed="false"><strong></strong><span></span></button>
+          <button type="button" id="rd-mode-timed" aria-pressed="false"><strong></strong><span></span></button>
+          <button type="button" id="rd-mode-auto" aria-pressed="false"><strong></strong><span></span></button>
+          <button type="button" id="rd-mode-clear">移除此课桌的接线</button>
+        </div>
+      </div>
+    </section>
+    <section class="rd-panel" aria-labelledby="rd-author-title">
+      <p class="rd-kicker" lang="en">02 / RHYTHM BENCH</p><h2 id="rd-author-title">节奏写作台</h2>
+      <p class="rd-muted">选择一个格子，再指定起音、延续或休止。延续表示前一声音不断开，不是同音重奏。</p>
+      <details id="rd-reference">
+        <summary>查看原谱的音乐目标</summary>
+        <p id="rd-reference-scores"></p>
+        <p id="rd-reference-clock" class="rd-muted"></p>
+      </details>
+      <canvas id="rd-rhythm-stage" aria-hidden="true"></canvas>
+      <p class="rd-note" id="rd-rhythm-fallback" hidden>立体视图不可用。下列原生格子保留相同的起音、延续和休止。</p>
+      <div class="rd-actions rd-steps" role="group" aria-label="选择节奏格">
+        <button type="button" id="rd-step-0" data-value="" aria-pressed="true">1 · 空白</button>
+        <button type="button" id="rd-step-1" data-value="" aria-pressed="false">2 · 空白</button>
+        <button type="button" id="rd-step-2" data-value="" aria-pressed="false">3 · 空白</button>
+        <button type="button" id="rd-step-3" data-value="" aria-pressed="false">4 · 空白</button>
+        <button type="button" id="rd-step-4" data-value="" aria-pressed="false" hidden>5 · 空白</button>
+        <button type="button" id="rd-step-5" data-value="" aria-pressed="false" hidden>6 · 空白</button>
+        <button type="button" id="rd-step-6" data-value="" aria-pressed="false" hidden>7 · 空白</button>
+        <button type="button" id="rd-step-7" data-value="" aria-pressed="false" hidden>8 · 空白</button>
+      </div>
+      <p id="rd-step-selected" class="rd-active" data-index="0">当前节奏格 1</p>
+      <div class="rd-actions rd-values" role="group" aria-label="写入当前节奏格">
+        <button type="button" id="rd-value-attack" aria-pressed="false">写起音</button>
+        <button type="button" id="rd-value-hold" aria-pressed="false">写延续</button>
+        <button type="button" id="rd-value-rest" aria-pressed="false">写休止</button>
+        <button type="button" id="rd-value-clear">清空此格</button>
+      </div>
+      <section class="rd-preview" aria-labelledby="rd-preview-title">
+        <h3 id="rd-preview-title">草稿监听</h3>
+        <p id="rd-draft-line" class="rd-muted"></p>
+        <div class="rd-actions rd-transport">
+          <button type="button" id="rd-play-draft" aria-pressed="false">试听当前草稿</button>
+          <button type="button" id="rd-stop" disabled>停止试听</button>
+        </div>
+        <p id="rd-playback" class="rd-muted" role="status" data-state="idle" data-kind="">主动按下试听才播放，不计入工单分数。</p>
+        <p id="rd-preview-count" class="rd-muted" data-count="0">自然播完 0 次</p>
+      </section>
+    </section>
+  </div>
+  <section class="rd-panel rd-check" aria-labelledby="rd-check-title">
+    <div>
+      <p class="rd-kicker" lang="en">03 / ASSESSMENT RECEIPT</p><h2 id="rd-check-title">核对教学工单</h2>
+      <div class="rd-actions rd-submit"><button type="button" id="rd-submit" disabled>核对草稿</button><button type="button" id="rd-reset">重置当前草稿</button></div>
+    </div>
+    <div id="rd-result" data-state="unsubmitted" data-passed="" data-rhythm="" data-access-0="" data-access-1="" data-authorship-0="" data-authorship-1="" data-route-0="" data-route-1="">
+      <p id="rd-feedback" role="status">先接好两张课桌，再写完每个节奏格。</p>
+      <ul id="rd-evidence" hidden><li id="rd-evidence-0"></li><li id="rd-evidence-1"></li><li id="rd-evidence-rhythm"></li></ul>
+      <p id="rd-first" class="rd-muted" hidden></p>
+    </div>
+  </section>
+  <footer class="rd-footer">
+    <p>课桌和场景均为虚构。此处核对的是规定条件下的可操作方式、独立作答及节奏关系，不评估真实学生、辅助技术或教学成效。</p>
+    <p>设计参考：<a href="https://udlguidelines.cast.org/action-expression/interaction/response-navigation-movement/" lang="en">CAST UDL Guidelines 3.0 · Consideration 4.1</a>。</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -11,6 +11,7 @@ export const DISTRICTS = Object.freeze([
 
 const DESCRIPTIONS = Object.freeze({
   'field-comparison': { area:'culture', focus:'在立体录音架配出两组可比较的录音，固定另一个条件，把结论限定在这组模拟材料。', before:['provenance-independence-archive','archive-revision-dispatch'] },
+  'response-design': { area:'stage', focus:'给两个模拟课堂席位接入不同的作答方式，保持节奏目标和独立作答证据。', before:['classroom-evidence-lab','rote-to-note-classroom'] },
   'metric-pivot-deck': { area:'score', focus:'在节拍调制中让旧时值等于新的四分拍，比较四分三连音、附点四分音符和换速后的实际间距。', before:['tempo-trajectory','rhythmic-scaling'] },
   'sequence-staircase': { area:'score', focus:'同一动机在调内模进和精确模进下可能不同；锁定新起点，分别核对半音关系和记谱。', before:['motif-studio','spelling-studio'] },
   'ring-sideband': { area:'sound', focus:'把两路正弦波送进相加或相乘的信号节点，从频谱验证原频率、和频与差频。', before:['mix-control-room','crossfade-power-deck'] },

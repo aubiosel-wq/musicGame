@@ -201,6 +201,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'ring-sideband', file: 'ring-sideband.html', title: '环形调制实验台', icon: 'studio', area: 'sound' }),
   Object.freeze({ id: 'sequence-staircase', file: 'sequence-staircase.html', title: '模进阶梯工坊', icon: 'layers', area: 'score' }),
   Object.freeze({ id: 'field-comparison', file: 'field-comparison.html', title: '田野录音配对室', icon: 'library', area: 'culture' }),
+  Object.freeze({ id: 'response-design', file: 'response-design.html', title: '回应方式设计台', icon: 'layers', area: 'stage' }),
   Object.freeze({ id: 'metric-pivot-deck', file: 'metric-pivot-deck.html', title: '节拍换轨桥', icon: 'rhythm', area: 'score' }),
 ]);
 
