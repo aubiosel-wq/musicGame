@@ -134,6 +134,15 @@ const DESCRIPTIONS = Object.freeze({
   'festival-workshop': { area:'field', focus:'在有限场地、人员与预算下排出节目，并区分演出、排练和直播的素材用途。', before:[] },
 });
 
+// Reviewed course vocabulary for registered rooms only. Store these in the
+// search normalizer's canonical form so no alias needs per-room normalization.
+const SEARCH_ALIASES = Object.freeze({
+  'six-four-fork': Object.freeze(['终止四六','经过四六','cadential six four','passing six four']),
+  'metric-pivot-deck': Object.freeze(['metric modulation']),
+  'ring-sideband': Object.freeze(['ring modulation']),
+  'sample-fold': Object.freeze(['aliasing','奈奎斯特']),
+});
+
 const AREA_IDS=new Set(DISTRICTS.map(({id})=>id));
 export const ATLAS_ROOMS_PER_PAGE=6;
 
@@ -151,6 +160,7 @@ export function atlasRooms(manifest) {
     return { id,file,title,area:meta?.area ?? (AREA_IDS.has(area) ? area : 'field'),
       focus:meta?.focus ?? specialized?.focus ?? '打开这间已登记的工作室，查看练习及其评估说明。',
       before:(meta?.before ?? []).filter((candidate)=>ids.has(candidate)),
+      ...(Object.hasOwn(SEARCH_ALIASES,id) ? {searchAliases:SEARCH_ALIASES[id]} : {}),
       ...(specialized ? {specialist:{id:specialized.track,title:specialized.trackTitle,terms:specialized.terms}} : {}) };
   });
 }
@@ -158,22 +168,26 @@ export function atlasRooms(manifest) {
 const searchText=(value)=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'')
   .toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/[-‐‑–—_/·]+/g,' ').replace(/\s+/g,' ').trim();
 const names=new Map(DISTRICTS.map(({id,name})=>[id,name]));
-const searchTerms=query=>searchText(String(query??'').slice(0,120)).split(' ').filter(Boolean);
-const matchesTerms=(text,terms)=>terms.every(term=>text.includes(term));
+const queryPhrase=query=>searchText(String(query??'').slice(0,120));
+// A complete alias can locate a room; individual alias words cannot be
+// mixed with another alias or the existing title/ID/focus search fields.
+const matchesQuery=({text,aliases},phrase,terms)=>aliases?.includes(phrase)||terms.every(term=>text.includes(term));
 const matchScore=({title,id},terms)=>terms.reduce((n,t)=>n+(title.startsWith(t)?5:title.includes(t)?4:id.includes(t)?3:1),0);
 
 function searchableRoom(room) {
   const title=searchText(room.title),id=searchText(room.id);
   const text=searchText([title,id,room.focus,names.get(room.area),room.specialist?.id,room.specialist?.title,room.specialist?.terms,String(room.rank??'').padStart(2,'0')].join(' '));
-  return {room,title,id,text};
+  const aliases=Array.isArray(room.searchAliases)?room.searchAliases.slice():null;
+  return {room,title,id,text,aliases};
 }
 
 export function searchAtlas(rooms,query) {
-  const terms=searchTerms(query);
-  if(!terms.length)return [];
+  const phrase=queryPhrase(query);
+  if(!phrase)return [];
+  const terms=phrase.split(' ');
   return rooms.flatMap(room=>{
     const item=searchableRoom(room);
-    return matchesTerms(item.text,terms)?[{room,score:matchScore(item,terms)}]:[];
+    return matchesQuery(item,phrase,terms)?[{room,score:matchScore(item,terms)}]:[];
   }).sort((a,b)=>b.score-a.score||(a.room.rank??0)-(b.room.rank??0)).map(({room})=>room);
 }
 
@@ -191,13 +205,14 @@ export function createAtlasSearchIndex(rooms,{ranked=true,lazy=false}={}) {
   const candidates=[];
   rooms.forEach(room=>candidates.push({room,item:lazy?null:compile(room)}));
   return (query,acceptsRoom)=>{
-    const terms=searchTerms(query);
-    if(!terms.length)return [];
+    const phrase=queryPhrase(query);
+    if(!phrase)return [];
+    const terms=phrase.split(' ');
     const matches=[];
     for(const candidate of candidates){
       if(acceptsRoom&&!acceptsRoom(candidate.room))continue;
       const item=candidate.item??=compile(candidate.room);
-      if(!matchesTerms(item.text,terms))continue;
+      if(!matchesQuery(item,phrase,terms))continue;
       matches.push(ranked?{room:item.room,rank:item.rank,score:matchScore(item,terms)}:item.room);
     }
     return ranked?matches.sort((a,b)=>b.score-a.score||a.rank-b.rank).map(({room})=>room):matches;
