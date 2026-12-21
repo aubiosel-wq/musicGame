@@ -1,3 +1,4 @@
+import { openAcademySave } from './academy-save.js';
 import { SoundEngine } from './audio.js';
 import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaign.js';
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
@@ -16,7 +17,6 @@ import { createStudio, initStudio } from './studio.js';
 import { escapeHtml, icon, iconButton, LABS } from './ui.js';
 import { createCounterpoint, createFormWorkshop, createOrchestration } from './workshops.js';
 
-const STORAGE = 'overtone-academy-v1';
 const LEVEL_XP = 150;
 const screens = { ...LABS, campaign: CAMPAIGN, graduate: GRADUATE };
 const screenIcon = (id) => ({ campaign: 'route', graduate: 'graduation' })[id] ?? id;
@@ -58,7 +58,7 @@ const awards = Object.values(curriculum).flat();
 const awardMap = new Map(awards.map((award) => [award.key, award]));
 const own = (object, key) => Object.hasOwn(object, key);
 
-function load() {
+function load(raw) {
   const defaults = {
     muted: false,
     earned: [],
@@ -73,7 +73,7 @@ function load() {
     graduate: restoreGraduate(),
   };
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE));
+    const saved = JSON.parse(raw);
     if (!saved) return defaults;
     for (const key of Object.keys(LABS)) {
       if (saved[key] && typeof saved[key] === 'object') Object.assign(defaults[key], saved[key]);
@@ -87,16 +87,18 @@ function load() {
     defaults.graduate = restoreGraduate(saved.graduate);
     defaults.earned = Array.isArray(saved.earned) ? [...new Set(saved.earned.filter((key) => awardMap.has(key)))] : [];
   } catch {
-    // A blocked or unavailable store still permits a full play session.
+    // Invalid saved data still permits a full play session.
   }
   return defaults;
 }
 
-const prefs = load();
+const academySave = openAcademySave(() => localStorage);
+const prefs = load(academySave.initialRaw);
 const sound = new SoundEngine();
 sound.setMuted(prefs.muted);
 const sidebar = document.querySelector('#sidebar');
 const topbar = document.querySelector('#topbar');
+const saveStatus = document.querySelector('#academy-save-status');
 const main = document.querySelector('#main-view');
 const dialogElement = document.querySelector('#dialog');
 const shell = document.querySelector('.app-shell');
@@ -118,7 +120,17 @@ function getLocation() {
 }
 
 function store() {
-  try { localStorage.setItem(STORAGE, JSON.stringify(prefs)); } catch { /* Browser storage is optional. */ }
+  const result = academySave.save(prefs);
+  const conflict = result === 'conflict';
+  const unavailable = result === 'unavailable';
+  const message = conflict
+    ? 'This tab stopped saving because the Academy save changed elsewhere. Keep a copy of unsaved edits before reloading. The Local save download does not include those edits.'
+    : unavailable
+      ? 'This tab could not save locally. Keep a copy of unsaved edits before leaving.'
+      : '';
+  saveStatus.toggleAttribute('data-save-conflict', conflict);
+  saveStatus.toggleAttribute('data-save-unavailable', unavailable);
+  if (saveStatus.textContent !== message) saveStatus.textContent = message;
 }
 
 function notify(message) {
@@ -235,7 +247,7 @@ function setDrawer(open) {
   drawerOpen = Boolean(open && narrowDrawer.matches);
   shell.classList.toggle('drawer-open', drawerOpen);
   topbar.querySelector('[data-action="nav-toggle"]')?.setAttribute('aria-expanded', String(drawerOpen));
-  for (const item of [skipLink, topbar, main]) if (item) item.inert = drawerOpen;
+  for (const item of [skipLink, topbar, saveStatus, main]) if (item) item.inert = drawerOpen;
   sidebar.inert = narrowDrawer.matches && !drawerOpen;
   if (drawerOpen) {
     sidebar.setAttribute('role', 'dialog');

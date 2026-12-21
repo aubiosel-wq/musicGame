@@ -141,10 +141,12 @@ kbd {
 .shortcut-button kbd { margin-left: auto; }
 .sidebar-backdrop { display: none; }
 .workspace { min-width: 0; }
-.topbar {
+.workspace-header {
   position: sticky;
   z-index: 5;
   top: 0;
+}
+.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -153,6 +155,14 @@ kbd {
   background: #111216f5;
   backdrop-filter: blur(14px);
   border-bottom: 1px solid #25262d;
+}
+#academy-save-status:not(:empty) {
+  padding: 8px clamp(14px, 3vw, 30px);
+  border-bottom: 1px solid #987846;
+  background: #3c2d19;
+  color: #fff2d4;
+  font-size: 13px;
+  line-height: 1.35;
 }
 .breadcrumbs, .top-controls { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .breadcrumbs { font-size: 13px; color: #9295a0; }

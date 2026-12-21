@@ -21,6 +21,10 @@ test('canonical review plan lists every room and fixture without starting a brow
   assert.equal(plannedFixtures.filter(name => name === firstPlayer).length,1);
   assert.ok(plannedFixtures.indexOf(firstPlayer) > roomScripts.length);
   assert.ok(!roomScripts.includes(firstPlayer),'first session crosses rooms but is not an extra room');
+  const staleSave = 'academy-stale-tab.cjs';
+  assert.equal(plannedFixtures.filter(name => name === staleSave).length, 1);
+  assert.ok(!roomScripts.includes(staleSave), 'Academy persistence is not an extra room');
+  assert.ok(!plannedFixtures.includes('save-release-continuity.cjs'), 'cross-release fixture needs an explicit second checkout');
   assert.equal(new Set(plannedFixtures).size, plannedFixtures.length);
   for (const fixture of plannedFixtures) {
     assert.match(fixture, /^[a-z0-9][a-z0-9-]*\.cjs$/);
