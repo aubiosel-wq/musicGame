@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151a">
+<meta name="description" content="在两只手的立体排练轨上编排小鼓倚击，让轻音靠近而主击留在正拍。">
+<title>小鼓倚击排练台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/snare-grace.css">
+<script type="module" src="./src/snare-grace.js"></script>
+</head>
+<body>
+<a class="sg-skip" href="#sg-controls">跳到键盘操作台</a>
+<header class="sg-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / PERCUSSION WING</span></header>
+<main class="sg-main" data-snare-grace data-case="guide" data-line="flam">
+  <header class="sg-hero">
+    <div><p class="sg-kicker" lang="en">PRACTICE BAY / SNARE DRUM</p>
+      <h1>小鼓倚击排练台</h1><p>倚击轻落在门前，主击稳落在正拍。用两只手，在同一面鼓上排出两种写法。</p>
+    </div>
+    <nav class="sg-actions sg-cases" aria-label="排练版本">
+      <button id="sg-guide" type="button" aria-pressed="true"><small>01</small> 引导演练</button>
+      <button id="sg-transfer" type="button" aria-pressed="false"><small>02</small> 独立换例</button>
+    </nav>
+  </header>
+  <section class="sg-score" aria-labelledby="sg-score-title">
+    <div><p class="sg-kicker" lang="en">REHEARSAL CARD</p><h2 id="sg-score-title">看谱牌，选练习行</h2><p id="sg-summary" class="sg-muted"></p></div>
+    <div class="sg-score-choices sg-actions" aria-label="切换正在编排的练习行">
+      <button id="sg-flam" type="button" aria-pressed="true"><span lang="en">Flam</span><span id="sg-cue-flam">单倚击</span></button>
+      <button id="sg-drag" type="button" aria-pressed="false"><span lang="en">Drag</span><span id="sg-cue-drag">双倚击</span></button>
+    </div>
+    <details id="sg-hints"><summary>展开引导演练提示</summary><p>Flam 只有一记轻倚击，放在本练习离正拍最近的一格。Drag 用同一只手在两个前格各划一记轻倚击。两种写法的倚击手都与主击手相反。真正发出正拍声的重主击仍固定在门槛上。</p></details>
+  </section>
+  <div class="sg-grid">
+    <section class="sg-panel sg-play" aria-labelledby="sg-stage-title">
+      <p class="sg-kicker" lang="en">01 / PLAYER VIEW</p><h2 id="sg-stage-title">两手击点轨</h2>
+      <p class="sg-muted">先点手位踏板，再写入轻击或重击。亮门是固定正拍。</p>
+      <canvas id="sg-stage" data-stage data-targets="[]" aria-hidden="true"></canvas>
+      <div id="sg-fallback" hidden><p class="sg-muted">画布不可用。文字坐标和键盘操作台仍可填写同一份草稿。</p><div id="sg-cells" class="sg-fallback-cells" aria-label="文字手位坐标"></div></div>
+      <p id="sg-selected" class="sg-selection" role="status" data-slot="late" data-hand="L"></p>
+      <div class="sg-actions sg-write" aria-label="写入当前选中的击点">
+        <button id="sg-soft" type="button">写入轻击</button><button id="sg-accent" type="button">写入重击</button><button id="sg-clear" type="button">清空时点</button>
+      </div>
+      <section class="sg-listen" aria-labelledby="sg-listen-title">
+        <div><p class="sg-kicker" lang="en">MONITOR / DRAFT</p><h3 id="sg-listen-title">试听两行草稿</h3></div>
+        <p class="sg-muted">按真实草稿时点播放原创合成小鼓，不加示范答案。左右手的同力度合成音相同，须从手位轨或文字确认用手。</p>
+        <div class="sg-actions"><button id="sg-preview" type="button" aria-pressed="false">试听草稿</button><button id="sg-stop" type="button" disabled>停止试听</button></div>
+        <p id="sg-audio" class="sg-muted" role="status" data-state="idle" data-heard="0">主动试听才播放，试听不计分。</p>
+      </section>
+    </section>
+    <section class="sg-panel" id="sg-controls" tabindex="-1" aria-labelledby="sg-controls-title">
+      <p class="sg-kicker" lang="en">02 / EDITOR &amp; CHECK</p><h2 id="sg-controls-title">键盘操作台</h2>
+      <fieldset id="sg-editor">
+        <legend id="sg-editor-label">当前练习行</legend>
+        <label for="sg-early"><span id="sg-time-early">早倚击格</span><select id="sg-early" data-slot="early"></select></label>
+        <label for="sg-late"><span id="sg-time-late">近拍前格</span><select id="sg-late" data-slot="late"></select></label>
+        <label for="sg-main"><span id="sg-time-main">固定正拍</span><select id="sg-main" data-slot="main"></select></label>
+      </fieldset>
+      <section class="sg-summary" aria-labelledby="sg-draft-title">
+        <h3 id="sg-draft-title">两行草稿</h3>
+        <p id="sg-draft" data-early="" data-late="" data-main="">时间沿门前到正拍递进。</p>
+        <p id="sg-draft-flam"></p><p id="sg-draft-drag"></p>
+      </section>
+      <div class="sg-actions sg-assess"><button id="sg-assess" type="button">核对两行</button><button id="sg-reset" type="button">重置本工单</button></div>
+      <section id="sg-receipt" class="sg-receipt" data-state="idle" data-first="" aria-labelledby="sg-receipt-title">
+        <h3 id="sg-receipt-title">排练回执</h3><p id="sg-feedback" role="status">填写两行后主动核对。时点与数量、用手、轻重各算一项。</p>
+        <ul id="sg-grade-list" hidden><li id="sg-grade-flam"></li><li id="sg-grade-drag"></li></ul>
+        <p id="sg-first" class="sg-muted" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="sg-footer">
+    <p>本关门前格只采用这张谱牌的练习时点，不代表标准毫秒数。模型不评定握槌、回弹、滚奏、力度控制或真人演奏；试听不是标准鼓声或 PAS 录音。</p>
+    <p>术语与谱例参照 <a href="https://pas.org/rudiments/" lang="en">Percussive Arts Society · International Drum Rudiments</a> 的 Flam 与 Drag；场景时点、草稿和声音均为本关原创。</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -14,6 +14,7 @@ const DESCRIPTIONS = Object.freeze({
   'response-design': { area:'stage', focus:'给两个模拟课堂席位接入不同的作答方式，保持节奏目标和独立作答证据。', before:['classroom-evidence-lab','rote-to-note-classroom'] },
   'sample-fold': { area:'sound', focus:'在投影波轨比较不同纯音为何落在同一批采样点，用更快时钟区分原音和采样混叠。', before:['acoustics-lab','ring-sideband'] },
   'release-timeline': { area:'field', focus:'从虚构发片日倒排母带、封面、验收和入库；实际推迟关键工序后须显式改期。', before:['release-handoff','live-settlement-exchange'] },
+  'snare-grace': { area:'stage', focus:'在两条鼓槌轨上写入单倚击和双倚击，分开核对拍前起音、手序与轻重。', before:['pulse-chamber','timpani-change-deck'] },
   'metric-pivot-deck': { area:'score', focus:'在节拍调制中让旧时值等于新的四分拍，比较四分三连音、附点四分音符和换速后的实际间距。', before:['tempo-trajectory','rhythmic-scaling'] },
   'sequence-staircase': { area:'score', focus:'同一动机在调内模进和精确模进下可能不同；锁定新起点，分别核对半音关系和记谱。', before:['motif-studio','spelling-studio'] },
   'ring-sideband': { area:'sound', focus:'把两路正弦波送进相加或相乘的信号节点，从频谱验证原频率、和频与差频。', before:['mix-control-room','crossfade-power-deck'] },

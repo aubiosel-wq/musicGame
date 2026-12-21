@@ -69,6 +69,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'response-design') return ['response-design.cjs','response-design-audio.cjs'];
     if (id === 'sample-fold') return ['sample-fold.cjs','sample-fold-audio.cjs'];
     if (id === 'release-timeline') return ['release-timeline.cjs'];
+    if (id === 'snare-grace') return ['snare-grace.cjs','snare-grace-audio.cjs'];
     if (id === 'metric-pivot-deck') return ['metric-pivot-deck.cjs','metric-pivot-deck-pcm.cjs'];
     if (id === 'harp-pedal-banks') return ['harp-pedal-banks.cjs','harp-pedal-banks-pcm.cjs'];
     if (id === 'diminished-voice-route') return ['diminished-voice-route.cjs','diminished-voice-route-pcm.cjs'];
