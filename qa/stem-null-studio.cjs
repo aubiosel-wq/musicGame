@@ -4,19 +4,39 @@ const {createHash}=require('node:crypto');
 const {spawn}=require('node:child_process');
 const {resolve}=require('node:path');
 const {chromium,webkit}=require('playwright');
+const {withStemNullDownloads}=require('./stem-null-downloads.cjs');
 const root=resolve(__dirname,'..'),host='127.0.0.1',port=Number(process.env.QA_PORT||4894);
 const base='http://'+host+':'+port,url=base+'/stem-null-studio.html';
-const server=spawn('python3',['-m','http.server',String(port),'--bind',host],{cwd:resolve(process.env.QA_STATIC_DIR||root),stdio:'ignore'});
+const servedRoot=resolve(process.env.QA_STATIC_DIR||root);
 const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
-(async()=>{
+withStemNullDownloads(root,async downloadsPath=>{
+ const server=spawn('python3',['-u','-m','http.server',String(port),'--bind',host],
+  {cwd:servedRoot,stdio:['ignore','pipe','ignore']});
+ let serverError,startup='';
+ server.once('error',error=>{serverError=error;});
+ server.stdout.on('data',chunk=>{startup=(startup+chunk).slice(-4096);});
+ function serverAlive(){
+  if(serverError)throw serverError;
+  assert.ok(server.exitCode===null&&server.signalCode===null,'Stem studio server exited before readiness');
+ }
  let browser;
  try{
   let ready=false;
-  for(let i=0;i<60;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}
+  for(let i=0;i<60;i++){
+   serverAlive();
+   if(startup.includes('('+base+'/)')){
+    try{ready=(await fetch(url,{method:'HEAD'})).ok;}catch{}
+    serverAlive();
+    if(ready)break;
+   }
+   await wait(50);
+  }
   assert.ok(ready,'Stem studio page failed to serve');
   const engine=process.env.QA_BROWSER==='webkit'?'webkit':'chromium';
-  const dl=resolve(root,'browser-downloads');
-  browser=await(engine==='webkit'?webkit.launch({downloadsPath:dl}):chromium.launch({downloadsPath:dl,executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}));
+  browser=await (engine==='webkit'?webkit:chromium).launch({
+   downloadsPath,executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{}),
+  });
   const p=await browser.newPage({viewport:{width:1280,height:860}});
   const requests=[],bad=[];
   p.on('request',r=>requests.push(r.url()));
@@ -159,5 +179,5 @@ const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
   console.log(JSON.stringify({engine,version:browser.version(),viewportChecks:[1280,760,390,320],guide:g,transfer:t,
    oneSampleSpillDetected:80000,signedCancellation:true,damagedStemReallyAudible:ss.energy>0,contextTimebase:sm.rate,downloadedSignedSum:true,
    realAudioSyntheticPagehide:true,canvasPointerAndNativeFallback:true,noMediaRequests:true,errors:bad}));
- }finally{await browser?.close();server.kill();}
-})().catch(e=>{console.error(e);process.exitCode=1;});
+ }finally{try{await browser?.close();}finally{server.kill();}}
+},{servedRoot}).catch(e=>{console.error(e);process.exitCode=1;});
