@@ -1,0 +1,71 @@
+:root {
+  color-scheme:dark;
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.58;
+  background:#111821;
+  color:#f1f5ee;
+  --ink:#f1f5ee;
+  --muted:#c4d2d6;
+  --jade:#baf1d8;
+  --amber:#ffda97;
+  --rim:#688994;
+  --plate:#233544;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 12% -6%,#354552 0%,#1b2933 38%,#111821 79%); }
+button, select { min-height:44px; max-width:100%; padding:.48rem .72rem; font:inherit; border:1px solid var(--rim); border-radius:.56rem; color:var(--ink); background:#263a49 }
+button { cursor:pointer; touch-action:manipulation; font-weight:650 }
+button:disabled { cursor:default; opacity:.64 }
+button:hover:not(:disabled),select:hover { background:#355262 }
+button[aria-pressed="true"],button.dvr-primary { border-color:var(--amber); color:#22190d; background:var(--amber) }
+button[aria-pressed="true"]:hover:not(:disabled), button.dvr-primary:hover:not(:disabled) { background:#ffe9be }
+a { color:var(--jade); text-underline-offset:.19em; overflow-wrap:anywhere }
+:where(a,button,select):focus-visible,#dvr-controls:focus { outline:3px solid #b6fff1; outline-offset:3px }
+.dvr-top,main { width:min(1200px,calc(100% - 24px)); margin-inline:auto }
+.dvr-top { min-height:48px; display:flex; gap:.62rem; align-items:center; justify-content:space-between; border-bottom:1px solid #53737f; color:#c4d2d6; font-size:.8rem }
+main { padding-bottom:4rem }
+.dvr-skip { position:absolute; z-index:4; left:.9rem; top:.9rem; transform:translateY(-160%); background:#142129; padding:.6rem }
+.dvr-skip:focus { transform:none }
+.dvr-intro { margin-top:1rem; padding:clamp(.91rem,3vw,2.2rem); border:1px solid #7399a1; border-radius:1.08rem; background:linear-gradient(114deg,#243849,#254854 53%,#395044); box-shadow:0 15px 44px #0e151c80 }
+.dvr-intro h1 { margin:.15em 0; font-size:clamp(1.9rem,6vw,3.58rem); line-height:1.15; letter-spacing:.035em; text-wrap:balance }
+.dvr-intro > p:last-child { margin-bottom:0; max-width:48em }
+.dvr-kicker { margin:0; font:650 .76rem/1.42 ui-monospace,monospace; letter-spacing:.09em; color:var(--amber) }
+.dvr-intro .dvr-kicker { display:flex; flex-wrap:wrap; align-items:center; gap:.62rem 1.25rem }
+.dvr-intro .dvr-kicker span+span { padding:.17em .47em; border:1px solid #bbcfbe; border-radius:.3rem; color:var(--ink) }
+.dvr-tools,.dvr-modes { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem }
+.dvr-modes { margin-top:.9rem }
+.dvr-panel { min-width:0; padding:clamp(.68rem,2vw,1.15rem); border:1px solid #5e8591; border-radius:.84rem; background:linear-gradient(145deg,#223543,#1c2b38); box-shadow:0 8px 22px #0a121945 }
+.dvr-panel h2 { margin:.2rem 0 .55rem; font-size:1.24rem; line-height:1.4 }
+.dvr-brief,.dvr-listening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:1rem; margin-top:.88rem }
+.dvr-brief p:not(.dvr-kicker),.dvr-listening p:not(.dvr-kicker) { color:var(--muted); margin:.5rem 0 }
+.dvr-brief #dvr-case-note { margin-top:0; color:var(--amber); font-weight:660 }
+.dvr-body { display:grid; grid-template-columns:minmax(0,1.57fr) minmax(0,1fr); align-items:start; gap:1rem; margin-top:.88rem }
+#dvr-canvas { display:block; width:100%; height:clamp(278px,44vw,438px); background:#152735; border:1px solid #789eab; border-radius:.56rem; touch-action:manipulation }
+.dvr-small,.dvr-footer p { color:var(--muted); font-size:.88rem }
+.dvr-rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.48rem; list-style:none; padding:0; margin:.65rem 0 0 }
+.dvr-rows li { min-width:0; overflow-wrap:anywhere; padding:.48rem .54rem; background:#263d4b; border:1px solid #617d87; border-radius:.38rem }
+.dvr-rows li[aria-current="true"] { border-color:var(--amber); box-shadow:inset 0 2px var(--amber) }
+.dvr-rows li strong,.dvr-rows li span { display:block }
+.dvr-rows li span { font-size:.82rem; color:var(--muted) }
+.dvr-editor label { display:block; margin-top:.62rem; font-weight:680 }
+.dvr-editor select { width:100%; margin:.27rem 0 .45rem; min-width:0 }
+.dvr-seam { border-top:1px solid #4c707c; margin-top:.75rem; padding-top:.18rem }
+.dvr-note { padding:.47rem .63rem; border-left:3px solid #e7c58a; background:#2b3c49; border-radius:0 .35rem .35rem 0; overflow-wrap:anywhere }
+#dvr-action,#dvr-audio { min-height:2.5em }
+#dvr-result:empty { display:none }
+#dvr-result[data-state="pass"] { color:var(--jade); border-left:3px solid var(--jade); padding-left:.64rem }
+#dvr-result[data-state="revise"],#dvr-result[data-state="incomplete"] { color:var(--amber); border-left:3px solid var(--amber); padding-left:.64rem }
+#dvr-feedback { padding-left:1.2rem; overflow-wrap:anywhere }
+.dvr-footer { margin:1.3rem .4rem 0 }
+@media (max-width:780px) {
+  .dvr-brief,.dvr-listening,.dvr-body { grid-template-columns:minmax(0,1fr); gap:.68rem }
+}
+@media (max-width:420px) {
+  .dvr-top { font-size:.73rem }
+  .dvr-rows { gap:.33rem }
+}
+@media (forced-colors:active) {
+  .dvr-rows li[aria-current="true"],button[aria-pressed="true"] { border:3px solid Highlight; box-shadow:none }
+  :where(a,button,select):focus-visible,#dvr-controls:focus { outline-color:Highlight }
+}

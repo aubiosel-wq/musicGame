@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151d29">
+<meta name="description" content="让同一组减七和弦音在四条三维声部轨上分别导向不同终点，听出保留音、再起音和换音的区别。">
+<title>减七和弦去向台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/diminished-voice-route.css">
+<script type="module" src="./src/diminished-voice-route-game.js"></script>
+</head>
+<body>
+<a class="dvr-skip" href="#dvr-controls">跳到原生操作台</a>
+<header class="dvr-top"><a href="./index.html">← 返回音乐学院</a><span>OVERTONE / HARMONY WORKSHOP</span></header>
+<main id="dvr-main" data-case="guide" data-context="common" data-voice="low" data-continuity="">
+<header class="dvr-intro">
+<p class="dvr-kicker"><span>VOICE-LEADING WORKSHOP</span><span>04 / CHROMATIC HARMONY</span></p>
+<h1>减七和弦去向台</h1>
+<p>同一组减七和弦音，结束时可以回到原来的和弦，也可以导向另一个终点。不要从中间的音堆猜功能：在四条轨道上安排去向，再决定最高声部是在接缝处持续，还是出现一个新的起音。</p>
+</header>
+<div class="dvr-modes" role="group" aria-label="选择练习卷">
+<button id="dvr-guide" type="button" aria-pressed="true">01 · 导练</button>
+<button id="dvr-transfer" type="button" aria-pressed="false">02 · 独立新卷</button>
+</div>
+<section class="dvr-brief dvr-panel" aria-labelledby="dvr-title">
+<div>
+<p class="dvr-kicker">TWO DESTINATIONS / 两张工单</p>
+<h2 id="dvr-title">选一个去向，核对一组声部</h2>
+</div>
+<div>
+<p id="dvr-case-note"></p>
+<div id="dvr-contexts" class="dvr-tools" role="group" aria-label="选择当前去向工单"></div>
+<p id="dvr-brief"></p>
+<p id="dvr-guide-note" class="dvr-note">先在中间音和目标音之间逐声部核对：实音相同仍可能重新起音，接缝处是否保留是另一项证据。</p>
+</div>
+</section>
+<div class="dvr-body">
+<section class="dvr-panel dvr-stage" aria-labelledby="dvr-stage-title">
+<p class="dvr-kicker">STATION / SEAM / DESTINATION</p>
+<h2 id="dvr-stage-title">四条声部轨 · 同一个接缝</h2>
+<canvas id="dvr-canvas" aria-hidden="true"></canvas>
+<p id="dvr-fallback" class="dvr-note" hidden>三维画面不可用。声部按钮、读谱表和试听使用同一份草稿。</p>
+<p class="dvr-small">点一条轨道只预选声部。轨道的偏移表示在该声部内向上、向下或保持实音；横过接缝的一条连续轨与重新起音不是同一种写法；轨道不模拟滑音。</p>
+<ol id="dvr-rows" class="dvr-rows" aria-label="四声部的中间实音及已写去向"></ol>
+</section>
+<section class="dvr-panel dvr-editor" id="dvr-controls" tabindex="-1" aria-labelledby="dvr-controls-title">
+<p class="dvr-kicker">ROUTE THE VOICES</p>
+<h2 id="dvr-controls-title">逐声部写入目标音</h2>
+<div id="dvr-voices" class="dvr-tools" role="group" aria-label="预选声部"></div>
+<label for="dvr-destination">这个声部的目标实音</label>
+<select id="dvr-destination"></select>
+<button id="dvr-assign" type="button" class="dvr-primary" disabled>写入此声部</button>
+<div class="dvr-seam">
+<label for="dvr-join">最高声部的接缝</label>
+<select id="dvr-join"></select>
+<button id="dvr-join-assign" type="button" class="dvr-primary" disabled>写入接缝方式</button>
+</div>
+<p id="dvr-action" class="dvr-note" role="status">选择声部，再写入目标音。</p>
+<div class="dvr-tools dvr-grade">
+<button id="dvr-check" type="button">核对去向</button>
+<button id="dvr-reset" type="button">清空当前工单</button>
+</div>
+<p id="dvr-result" role="status"></p>
+<ul id="dvr-feedback" hidden></ul>
+</section>
+</div>
+<section class="dvr-panel dvr-listening" aria-labelledby="dvr-listening-title">
+<div>
+<p class="dvr-kicker">LISTEN AT THE SEAM</p>
+<h2 id="dvr-listening-title">先听相同的中间音，再听你的接续</h2>
+<p>只听中间音不会播放任何终点。写满四个去向与接缝后，可听实际草稿。听完不提交答案；停止或换工单不记为自然播完。</p>
+</div>
+<div>
+<div class="dvr-tools" role="group" aria-label="试听控制">
+<button id="dvr-reference" type="button" aria-pressed="false">只听中间和弦</button>
+<button id="dvr-draft" type="button" aria-pressed="false" aria-describedby="dvr-draft-reason" disabled>听当前草稿</button>
+<button id="dvr-stop" type="button" disabled>停止</button>
+</div>
+<p id="dvr-draft-reason" class="dvr-note" hidden></p>
+<p id="dvr-audio" data-state="idle" data-kind="" role="status">主动按下试听才播放声音。</p>
+</div>
+</section>
+<footer class="dvr-footer"><a href="./dominant-lab.html">↶ 回到属功能实验室</a><p>这两套原创和声只示范一种共同音用法与一种导向用法。不能由孤立和弦或本题的上声部位置概括所有实际作品；声音是合成的，不是演奏或教学效果验收。</p></footer>
+</main>
+</body>
+</html>
