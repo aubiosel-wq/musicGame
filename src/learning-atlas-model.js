@@ -157,17 +157,50 @@ export function atlasRooms(manifest) {
 const searchText=(value)=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'')
   .toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/[-‐‑–—_/·]+/g,' ').replace(/\s+/g,' ').trim();
 const names=new Map(DISTRICTS.map(({id,name})=>[id,name]));
+const searchTerms=query=>searchText(String(query??'').slice(0,120)).split(' ').filter(Boolean);
+const matchesTerms=(text,terms)=>terms.every(term=>text.includes(term));
+const matchScore=({title,id},terms)=>terms.reduce((n,t)=>n+(title.startsWith(t)?5:title.includes(t)?4:id.includes(t)?3:1),0);
+
+function searchableRoom(room) {
+  const title=searchText(room.title),id=searchText(room.id);
+  const text=searchText([title,id,room.focus,names.get(room.area),room.specialist?.id,room.specialist?.title,room.specialist?.terms,String(room.rank??'').padStart(2,'0')].join(' '));
+  return {room,title,id,text};
+}
 
 export function searchAtlas(rooms,query) {
-  const terms=searchText(String(query??'').slice(0,120)).split(' ').filter(Boolean);
+  const terms=searchTerms(query);
   if(!terms.length)return [];
   return rooms.flatMap(room=>{
-    const title=searchText(room.title),id=searchText(room.id);
-    const text=searchText([title,id,room.focus,names.get(room.area),room.specialist?.id,room.specialist?.title,room.specialist?.terms,String(room.rank??'').padStart(2,'0')].join(' '));
-    if(!terms.every(term=>text.includes(term)))return [];
-    const score=terms.reduce((n,t)=>n+(title.startsWith(t)?5:title.includes(t)?4:id.includes(t)?3:1),0);
-    return [{room,score}];
+    const item=searchableRoom(room);
+    return matchesTerms(item.text,terms)?[{room,score:matchScore(item,terms)}]:[];
   }).sort((a,b)=>b.score-a.score||(a.room.rank??0)-(b.room.rank??0)).map(({room})=>room);
+}
+
+// The roster and its order are snapshotted at construction. Searchable fields
+// and rank are read then, or on the room's first eligible nonempty query with
+// lazy:true. For example, a district predicate can exclude rooms without ever
+// normalizing them. Results are the original room references. Rebuild for a
+// changed catalog, or use searchAtlas for mutable or one-off inputs.
+export function createAtlasSearchIndex(rooms,{ranked=true,lazy=false}={}) {
+  function compile(room) {
+    const item=searchableRoom(room);
+    if(ranked)item.rank=room.rank??0;
+    return item;
+  }
+  const candidates=[];
+  rooms.forEach(room=>candidates.push({room,item:lazy?null:compile(room)}));
+  return (query,acceptsRoom)=>{
+    const terms=searchTerms(query);
+    if(!terms.length)return [];
+    const matches=[];
+    for(const candidate of candidates){
+      if(acceptsRoom&&!acceptsRoom(candidate.room))continue;
+      const item=candidate.item??=compile(candidate.room);
+      if(!matchesTerms(item.text,terms))continue;
+      matches.push(ranked?{room:item.room,rank:item.rank,score:matchScore(item,terms)}:item.room);
+    }
+    return ranked?matches.sort((a,b)=>b.score-a.score||a.rank-b.rank).map(({room})=>room):matches;
+  };
 }
 
 export const blankAtlas = () => ({ last:null, visits:[], bookmarks:[], rehearsals:[] });

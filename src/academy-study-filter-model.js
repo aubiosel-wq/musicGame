@@ -1,4 +1,4 @@
-import { DISTRICTS, atlasRooms, searchAtlas } from './learning-atlas-model.js';
+import { DISTRICTS, atlasRooms, createAtlasSearchIndex } from './learning-atlas-model.js';
 
 const MAX_QUERY_LENGTH = 120;
 const DISTRICT_IDS = new Set(DISTRICTS.map(({ id }) => id));
@@ -30,25 +30,31 @@ export function createAcademyStudyMatcher(manifest = []) {
   if (atlas) byId.set(atlas.id, { id: atlas.id, file: atlas.file, title: atlas.title });
   const orderedRooms = [...new Set(entries.filter(({ id, file }) => byId.get(id)?.file === file)
     .map(({ id }) => byId.get(id)))];
-  // Atlas substitutes "00" for an unset number. Sidebar links have no
-  // numbers, so give its matcher a two-character, normalized-away placeholder.
-  const searchableRooms = orderedRooms.map(room => ({ ...room, rank: '  ' }));
   // Match the Atlas floor layout: legacy/unknown room metadata goes into New
-  // Studios. The standalone Atlas index is not itself a room in any district.
-  const districtByRoom = room => room.id === 'learning-atlas'
-    ? null : DISTRICT_IDS.has(room.area) ? room.area : 'field';
-  const districtRooms = new Map(ACADEMY_STUDY_DISTRICTS.map(({ id }) =>
-    [id, id === 'all' ? searchableRooms : searchableRooms.filter(room => districtByRoom(room) === id)]));
+  // Studios. The standalone Atlas index is only visible in the full catalogue.
+  const districtIds = new Map(ACADEMY_STUDY_DISTRICTS.map(({ id }) => [id, new Set()]));
+  for (const { id, area } of orderedRooms) {
+    districtIds.get('all').add(id);
+    if (id !== 'learning-atlas') districtIds.get(DISTRICT_IDS.has(area) ? area : 'field').add(id);
+  }
+
+  // Blank/district-only browsing needs no text index. Each room is indexed
+  // when its district first needs it; the same normalized fields are reused
+  // in All and across district changes. Atlas otherwise substitutes "00" for
+  // an unset rank, a number the sidebar does not display or search.
+  let search;
 
   return (query, district = 'all') => {
-    const candidates = districtRooms.get(district);
+    const candidates = districtIds.get(district);
     // An explicit unknown district is not the same as selecting All.
     if (!candidates) return { active: true, ids: new Set() };
     const phrase = typeof query === 'string' ? query.slice(0, MAX_QUERY_LENGTH).trim() : '';
-    if (!phrase) return { active: district !== 'all', ids: new Set(candidates.map(({ id }) => id)) };
+    if (!phrase) return { active: district !== 'all', ids: new Set(candidates) };
     // Decorative punctuation alone is not the same as clearing the field.
     if (!/[\p{L}\p{N}]/u.test(phrase.normalize('NFKD'))) return { active: true, ids: new Set() };
-    const matching = new Set(searchAtlas(candidates, phrase).map(({ id }) => id));
-    return { active: true, ids: new Set(candidates.map(({ id }) => id).filter(id => matching.has(id))) };
+    search ??= createAtlasSearchIndex(orderedRooms.map(room => ({ ...room, rank: '  ' })), { ranked: false, lazy: true });
+    const ids = new Set();
+    for (const { id } of search(phrase, district === 'all' ? undefined : room => candidates.has(room.id))) ids.add(id);
+    return { active: true, ids };
   };
 }

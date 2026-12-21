@@ -149,3 +149,74 @@ test('authoritative Atlas metadata overrides manifest district; invalid explicit
     assert.deepEqual(fixture('节拍测试', invalid), { active: true, ids: new Set() });
   }
 });
+
+test('indexed catalogue matches ranked Atlas matching in exact native order for compound multilingual routes', () => {
+  const cases = [
+    '小鼓 ＳＮＡＲＥ', '双倚击 ＳＮＡＲＥ', '学院　图谱', '采样 时钟',
+    'ＭÈＴＲＩＣ—ｐｉｖｏｔ　旧时值', 'ｊａｐａｎｅｓｅ　楽譜', 'こと__箏',
+    'ÉÁR_ＯＢＳＥＲＶＡＴＯＲＹ', '图谱'.padEnd(120) + ' 附加不匹配项',
+    ' '.repeat(119) + '😀学院图谱', '♯ ♭', '00', '。！',
+  ];
+  const atlas = FIELD_STUDIES.find(room => room.id === 'learning-atlas');
+  const byId = new Map([...atlasRooms(FIELD_STUDIES), { id: atlas.id, title: atlas.title }].map(room => [room.id, room]));
+  const expectedRooms = catalogue.map(id => ({ ...byId.get(id), rank: '  ' }));
+
+  for (const query of cases) {
+    const phrase = query.slice(0, 120).trim();
+    const eligibleText = /[\p{L}\p{N}]/u.test(phrase.normalize('NFKD'));
+    for (const { id: district } of ACADEMY_STUDY_DISTRICTS) {
+      const candidates = expectedRooms.filter(room =>
+        district === 'all' ||
+        (room.id !== 'learning-atlas' && (DISTRICTS.some(({ id }) => id === room.area) ? room.area : 'field') === district));
+      const expectedHits = new Set(eligibleText ? searchAtlas(candidates, phrase).map(({ id }) => id) : []);
+      const expected = candidates.filter(room => expectedHits.has(room.id)).map(({ id }) => id);
+      const actual = match(query, district);
+      assert.equal(actual.active, true, query + ': ' + district);
+      assert.deepEqual(ids(actual), expected, query + ': ' + district);
+      actual.ids.clear();
+      assert.deepEqual(ids(match(query, district)), expected, 'caller cannot mutate indexed hits');
+    }
+  }
+
+  // Pin real positive mixed-script results independently of the shared Atlas helper.
+  assert.deepEqual(ids(match('双倚击 ＳＮＡＲＥ', 'stage')), ['snare-grace']);
+  assert.deepEqual(ids(match('ＭÈＴＲＩＣ—ｐｉｖｏｔ　旧时值', 'score')), ['metric-pivot-deck']);
+});
+
+test('text normalization is lazy by eligible district and then reused for All', ({ mock }) => {
+  const counts = { first: 0, second: 0 };
+  const normalize = String.prototype.normalize;
+  const counter = mock.method(String.prototype, 'normalize', function (...args) {
+    const value = String(this);
+    if (/AAfirstrosterqy/i.test(value)) counts.first++;
+    if (/AAsecondrosterqy/i.test(value)) counts.second++;
+    return normalize.apply(this, args);
+  });
+  try {
+    const fresh = createAcademyStudyMatcher([
+      { ...entry('xb-one', 'AAfirstrosterqy 学习室'), area: 'sound' },
+      { ...entry('xb-two', 'AAsecondrosterqy 学习室'), area: 'score' },
+    ]);
+    assert.deepEqual(ids(fresh('', 'sound')), ['xb-one']);
+    assert.deepEqual(ids(fresh('。！', 'sound')), []);
+    assert.deepEqual(ids(fresh('学习室', 'bogus')), []);
+    assert.deepEqual(counts, { first: 0, second: 0 }, 'browsing and rejected queries must not compile text');
+
+    assert.deepEqual(ids(fresh('学习室', 'sound')), ['xb-one']);
+    assert.ok(counts.first > 0, 'the eligible room must compile once');
+    assert.equal(counts.second, 0, 'the other district must remain cold');
+    const firstPass = counts.first;
+
+    assert.deepEqual(ids(fresh('xb-one', 'sound')), ['xb-one']);
+    assert.equal(counts.first, firstPass, 'different queries must reuse normalized room text');
+    assert.deepEqual(ids(fresh('学习室')), ['xb-one', 'xb-two']);
+    assert.equal(counts.first, firstPass, 'All must reuse the already-normalized district room');
+    assert.ok(counts.second > 0, 'All must compile the previously excluded room');
+
+    const afterAll = { ...counts };
+    assert.deepEqual(ids(fresh('xb-two', 'score')), ['xb-two']);
+    assert.deepEqual(counts, afterAll, 'switching to another district after All must reuse its normalized room text');
+  } finally {
+    counter.mock.restore();
+  }
+});

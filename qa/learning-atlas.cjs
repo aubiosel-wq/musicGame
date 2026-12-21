@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const playwright = require('playwright');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
@@ -7,6 +7,8 @@ const { pathToFileURL } = require('node:url');
 
 (async () => {
   const root = resolve(__dirname, '..');
+  const requestedEngine = process.env.QA_BROWSER || 'chromium';
+  assert.ok(['chromium','webkit'].includes(requestedEngine),'Set QA_BROWSER to chromium or webkit');
   const { FIELD_STUDIES } = await import(pathToFileURL(resolve(root, 'src/field-studies.js')));
   const { atlasRooms, makeAtlasDistricts } = await import(pathToFileURL(resolve(root, 'src/learning-atlas-model.js')));
   const { atlasPortalTargets } = await import(pathToFileURL(resolve(root, 'src/learning-atlas-scene.js')));
@@ -20,10 +22,12 @@ const { pathToFileURL } = require('node:url');
   let browser;
   try {
     await once(server.stdout, 'data');
-    browser = await chromium.launch({
+    browser = await playwright[requestedEngine].launch({
       executablePath: process.env.BROWSER_EXECUTABLE || undefined,
-      args: ['--disable-dev-shm-usage'],
+      ...(requestedEngine==='chromium'?{args:['--disable-dev-shm-usage']}:{}),
     });
+    const engine = browser.browserType().name();
+    assert.equal(engine, requestedEngine, 'Launched a different browser engine than requested');
     const p = await browser.newPage({ viewport: { width: 1440, height: 950 }, hasTouch: true, reducedMotion: 'reduce' });
     const errors = [];
     p.on('pageerror', (error) => errors.push(error.message));
@@ -152,7 +156,7 @@ const { pathToFileURL } = require('node:url');
     await Promise.all([search.waitForURL('**/tempo-trajectory.html'),
       search.locator('#atlas-search-results [data-open=tempo-trajectory]').tap()]);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ rooms: rooms.length, manifestOnly: true, canvasPick: true, keyboard: true,
+    console.log(JSON.stringify({ engine, version: browser.version(), rooms: rooms.length, manifestOnly: true, canvasPick: true, keyboard: true,
       localResume: true, bookmark: true, selfReportSeparate: true, cleared: true, canvasFallback: true, districtControls: true, nativeCrossDistrict: true, topicSearchNoCanvas: true, searchPreviewDoesNotRecordVisit: true, searchResultPagination: true, cachedMaterialPassAndNoIdlePaint:true, touch: true, errors }));
   } finally {
     await browser?.close();
