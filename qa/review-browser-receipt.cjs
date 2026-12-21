@@ -5,6 +5,7 @@
 const { createHash } = require('node:crypto');
 const { closeSync, constants, fstatSync, openSync, readFileSync, realpathSync } = require('node:fs');
 const { dirname, isAbsolute, relative, resolve, sep } = require('node:path');
+const timing = require('./first-player-timing-receipt.cjs');
 
 const schema = 'overtone-browser-review-v1';
 const suffix = 'This checks supplied Linux/browser software receipts, not device, learner, teaching, degree or AAA quality.';
@@ -53,8 +54,8 @@ function normalize(input) {
 function observe(raw) {
   const headers = [], diagnostic = [], problems = [];
   const tagged = { footer:[], rooms:[], provenance:[] };
-  raw.split('\n').forEach((line, i) => {
-    if (line.endsWith('\r')) line = line.slice(0, -1);
+  const lines = raw.split('\n').map(line => line.endsWith('\r') ? line.slice(0,-1) : line);
+  lines.forEach((line, i) => {
     for (const [k, prefix] of Object.entries(prefixes)) {
       if (line.startsWith(prefix.trimEnd())) tagged[k].push({ value:line.slice(prefix.length), line:i + 1 });
     }
@@ -62,12 +63,12 @@ function observe(raw) {
     if (header) headers.push({name:header[1], line:i + 1});
     if (line.startsWith('Browser fixture ') && !line.startsWith('Browser fixture receipt:') &&
         !line.startsWith('Browser fixture provenance:')) {
-      const red = /^Browser fixture (timeout|error|signal|failed): ([a-z0-9][a-z0-9-]*\.cjs) \(([^\r\n()]*)\)$/.exec(line);
+      const red = /^Browser fixture (timeout|error|signal|failed|incomplete): ([a-z0-9][a-z0-9-]*\.cjs) \(([^\r\n()]*)\)$/.exec(line);
       if (red) diagnostic.push({outcome:red[1], name:red[2], detail:red[3], line:i + 1});
       else problems.push('malformed fixture diagnostic at line ' + (i + 1));
     }
   });
-  return { headers, diagnostic, problems, tagged };
+  return { headers, diagnostic, problems, tagged, lines };
 }
 
 function validateProvenance(a, o) {
@@ -92,7 +93,7 @@ function validateProvenance(a, o) {
   return {kind:'runner-checkout', tree:p.tree, plannedFixtures:plan, planVerified:false};
 }
 
-function verifyRows(footer, o) {
+function verifyRows(footer, o, a) {
   expect(Array.isArray(footer.checks) && Array.isArray(footer.notRun) && footer.checks.length > 0,
     'missing checks or notRun list');
   const checks = footer.checks;
@@ -101,7 +102,7 @@ function verifyRows(footer, o) {
     'duplicate or invalid fixture names or missing campus smoke start');
   expect(o.headers.length === checks.length && checks.every((row, i) => row.name === o.headers[i].name),
     'fixture headers do not match ordered checks');
-  const doNotAccept = new Set(['error','timeout','signal','failed']);
+  const doNotAccept = new Set(['error','timeout','signal','failed','incomplete']);
   const seen = new Set();
   for (const [i, row] of checks.entries()) {
     expect(plain(row) && (row.outcome === 'passed' || doNotAccept.has(row.outcome)), 'unknown fixture outcome');
@@ -109,7 +110,8 @@ function verifyRows(footer, o) {
       expect(!has(row,'detail'), 'successful fixture has unexpected problem detail');
       continue;
     }
-    const detailMatches = row.outcome === 'failed' ? count(row.detail) && row.detail > 0 && row.detail <= 255 :
+    const detailMatches = row.outcome === 'incomplete' ? row.name === timing.fixture && row.detail === 2 && a.scope === 'all' :
+      row.outcome === 'failed' ? count(row.detail) && row.detail > 0 && row.detail <= 255 :
       row.outcome === 'timeout' ? row.detail === 'ETIMEDOUT' :
       typeof row.detail === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(row.detail);
     expect(detailMatches, 'missing or invalid detail for ' + row.name);
@@ -118,6 +120,10 @@ function verifyRows(footer, o) {
     expect(candidates.length === 1 && red.outcome === row.outcome && red.detail === String(row.detail) &&
       red.line > o.headers[i].line && (i + 1 === checks.length || red.line < o.headers[i + 1].line),
       'diagnostic does not match footer for ' + row.name);
+    if (row.outcome === 'incomplete') {
+      const fixtureOutput = o.lines.slice(o.headers[i].line,red.line-1).join('\n') + '\n';
+      expect(timing.hasTimingMarker(fixtureOutput,a.engine), 'missing or invalid timing witness for ' + row.name);
+    }
     seen.add(red.name);
   }
   expect(o.diagnostic.every(d => seen.has(d.name)), 'extra or contradictory fixture diagnostics');
@@ -148,13 +154,13 @@ function parseAttempt(a, bytes) {
     expect(rooms.length === 1 && rooms[0].value === f.passedRooms + '/' + f.requiredRooms &&
       rooms[0].line < footer[0].line && [...o.headers, ...o.diagnostic].every(x => x.line < rooms[0].line),
       'missing or inconsistent terminal room-count line');
-    const planned = verifyRows(f, o);
+    const planned = verifyRows(f, o, a);
     const declaredPlan = out.provenance.plannedFixtures;
     expect(declaredPlan === null || (declaredPlan.length === planned.length &&
       declaredPlan.every((name,i) => planned[i] === name)), 'footer coverage disagrees with provenance plan');
     out.provenance.planVerified = declaredPlan !== null;
     const outcomes = Object.fromEntries(['passed','failed','timeout','error','signal'].map(k => [k,0]));
-    for (const row of f.checks) outcomes[row.outcome]++;
+    for (const row of f.checks) outcomes[row.outcome] = (outcomes[row.outcome] ?? 0) + 1;
     const runnablePasses = outcomes.passed - (f.checks[0].outcome === 'passed' ? 1 : 0);
     expect(planned.length >= f.requiredRooms + 1 && f.passedRooms <= runnablePasses, 'rooms cannot outnumber fixture evidence');
     const computedOK = !f.notRun.length && outcomes.passed === planned.length;
@@ -166,7 +172,11 @@ function parseAttempt(a, bytes) {
     if (a.exitCode === null) {
       out.result = 'not-tested';
       out.reason = 'process exit status unavailable; receipt is not a confirmed completion';
-    } else out.result = computedOK ? 'passed' : outcomes.failed ? 'failed' : 'blocked';
+    } else {
+      out.result = computedOK ? 'passed' : outcomes.failed ? 'failed' :
+        outcomes.timeout || outcomes.error || outcomes.signal ? 'blocked' : 'not-tested';
+      if (outcomes.incomplete && out.result === 'not-tested') out.reason = 'native input timing witness incomplete';
+    }
   } catch (e) { out.reason = e.message; }
   return out;
 }
@@ -190,14 +200,14 @@ function compare(manifest, readLog) {
   });
   return { schema, limitation:suffix, history:'Supplied captures only; omitted attempts cannot be determined.', attempts,
     cohorts:[...cohorts.values()].map(({rows,...scope}) => {
-      const red = rows.find(r => r.diagnostics.length > 0);
+      const red = rows.find(r => r.diagnostics.some(d => d.outcome !== 'incomplete'));
       const result = rows.every(r => r.result === 'passed') ? 'passed' :
         rows.some(r => r.result === 'invalid') ? 'invalid' : rows.some(r => r.result === 'failed') ? 'failed' :
           rows.some(r => r.result === 'blocked') ? 'blocked' : 'not-tested';
       const full = rows.filter(r => r.scope === 'all' && r.result === 'passed');
       const pass = result === 'passed' && full.length > 0;
       return { ...scope, result, attempts:rows.map(r => r.id),
-        firstRed:red ? {attempt:red.id, diagnostic:red.diagnostics[0]} : null,
+        firstRed:red ? {attempt:red.id, diagnostic:red.diagnostics.find(d => d.outcome !== 'incomplete')} : null,
         firstNonPass:rows.find(r => r.result !== 'passed')?.id ?? null,
         fullPassReceipts:full.map(r => r.id), unbrokenDeclaredFullPass:pass,
         fullPassWithRunnerProvenance:pass && full.some(r => r.provenance?.kind === 'runner-checkout'),

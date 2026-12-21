@@ -3,6 +3,7 @@
 const { spawnSync } = require('node:child_process');
 const { fixtureDeadline } = require('./browser-suite-deadline.cjs');
 const { runFixtures } = require('./browser-suite-results.cjs');
+const timing = require('./first-player-timing-receipt.cjs');
 const { access } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -79,7 +80,9 @@ const { pathToFileURL } = require('node:url');
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : ['timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
+  // First-player starts at Academy and visits two rooms. Test it once in the
+  // unfiltered plan, not as another room or a standalone pass of either room.
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
   if (listFixtures) {
     if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
     console.log(JSON.stringify({
@@ -98,9 +101,15 @@ const { pathToFileURL } = require('node:url');
     const entry = resolve(__dirname, name);
     console.log('\n=== ' + name + ' ===');
     await access(entry);
-    return spawnSync(process.execPath, [entry], {
-      cwd: root, stdio: 'inherit', timeout: fixtureDeadline(name, FIELD_STUDIES.length)
-    });
+    const options = {cwd:root, timeout:fixtureDeadline(name, FIELD_STUDIES.length)};
+    if (name !== timing.fixture) return spawnSync(process.execPath, [entry], {...options,stdio:'inherit'});
+    const result = spawnSync(process.execPath, [entry], {...options,stdio:['ignore','pipe','pipe']});
+    // Preserve both raw streams and their source, while examining only this
+    // fixture's terminal marker paired with its actual wait status.
+    const {stdout,stderr} = result;
+    if (stdout?.length) process.stdout.write(stdout);
+    if (stderr?.length) process.stderr.write(stderr);
+    return {...result,engine:process.env.QA_BROWSER||'chromium',raw:Buffer.concat([stdout??Buffer.alloc(0),stderr??Buffer.alloc(0)])};
   }, (row) => {
     if (row.outcome !== 'passed') console.error('Browser fixture ' + row.outcome + ': ' + row.name + ' (' + row.detail + ')');
   }, keepGoing);

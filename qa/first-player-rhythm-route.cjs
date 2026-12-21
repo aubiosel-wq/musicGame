@@ -3,10 +3,10 @@
 // Run directly and serially in a quiet test environment.
 const A=require('node:assert/strict'),pw=require('playwright'),{spawn}=require('node:child_process');
 const PT=require('node:path'),net=require('node:net'),{readSchedule,signedActions}=require('./first-player-clock-ledger.cjs');
+const {BUDGET_MS,TIMING_MARKER,TimingUnavailable,neutralLeadMs,waitForDispatch,observedErrorMs,timingWithinBudget}=require('./first-player-native-driver.cjs');
 const root=PT.resolve(process.env.QA_APP_ROOT||PT.join(__dirname,'..')),engine=process.env.QA_BROWSER||'chromium';
 const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
 const free=()=>new Promise((ok,no)=>{const p=net.createServer();p.once('error',no);p.listen(0,'127.0.0.1',()=>{const port=p.address().port;p.close(()=>ok(port));});});
-class TimingUnavailable extends Error{}
 const wireKey={KeyF:'f',KeyJ:'j',Space:'Space'};
 function instrument(){
  const q=window.__firstRouteProbe={starts:[],created:0,keys:[],probes:[],renders:[],endAt:null,arm:false,ctx:null};
@@ -41,8 +41,17 @@ function instrument(){
  let browser,server;
  try{
   const port=Number(process.env.QA_PORT||await free()),origin='http://127.0.0.1:'+port;
-  server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
-  for(let i=0;i<=100;i++){if(await fetch(origin+'/').then(r=>r.ok).catch(()=>false))break;if(i===100)throw Error('local first-session app did not start');await sleep(45);}
+  A.ok(Number.isInteger(port)&&port>0&&port<=65535,'invalid local first-session port');
+  let banner='',serverError;
+  server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','ignore']});
+  server.stdout.on('data',part=>{banner=(banner+part).slice(-1024);});
+  server.on('error',error=>{serverError=error;});
+  for(let i=0;!banner.split('\n').includes('Overtone is ready at '+origin);i++){
+   if(serverError)throw serverError;
+   if(server.exitCode!==null||server.signalCode!==null||i===100)throw Error('local first-session app did not announce its own port');
+   await sleep(45);
+  }
+  A.ok(server.exitCode===null&&server.signalCode===null&&await fetch(origin+'/').then(r=>r.ok),'local first-session app not ready');
   browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'}),network=[],errors=[],tideReferrers=[];
   p.on('pageerror',e=>errors.push(e.message));
@@ -114,29 +123,49 @@ function instrument(){
    A.equal(await p.evaluate(()=>!!document.activeElement?.closest?.('[data-pad]')),true);
    return round;
   }
+  const driverEvidence=[];
+  const unavailable=(message,evidence)=>{
+   const error=new TimingUnavailable(message);error.evidence={engine,...evidence};return error;
+  };
   async function scored(r,type,kind){
    const actions=signedActions(r,type);
-   const observeAt=at=>p.waitForFunction(t=>{const now=__firstRouteProbe.coordinate();return now!==null&&now>=t;},at,{polling:4,timeout:5500});
-   // KeyZ has no production binding. During the intro, measure latency of the
-   // actual remote key-driving path relative to the same real AudioContext clock.
+   const readAudio=()=>p.evaluate(()=>__firstRouteProbe.coordinate());
+   // KeyZ has no production binding. During the intro, measure latency of
+   // real trusted browser keys on the same AudioContext clock, before any
+   // scored key or result is observed.
    const delay=[];
    for(let i=0;i<5;i++){
     const expect=r.origin+.46+.28*i;
-    try{await observeAt(expect);}catch{throw new TimingUnavailable('native driver probe clock unavailable');}
+    const probe={kind,type,slot:i,driverLeadMs:null,errorMs:null};
+    try{await waitForDispatch(readAudio,expect,0);}
+    catch(error){
+     if(!(error instanceof TimingUnavailable))throw error;
+     throw unavailable(error.message,{reason:'neutral-clock-unavailable',...probe});
+    }
     await p.keyboard.press('z');
-    const since=await p.evaluate(()=>__firstRouteProbe.probes.at(-1));
-    if(!Number.isFinite(since))throw new TimingUnavailable('missing trusted neutral key probe');
-    delay.push(since-expect);
+    const got=await p.evaluate(i=>({count:__firstRouteProbe.probes.length,time:__firstRouteProbe.probes[i]}),i);
+    if(got.count!==i+1||!Number.isFinite(got.time))throw unavailable('missing trusted neutral key probe',{reason:'neutral-key-unavailable',...probe});
+    delay.push(observedErrorMs(expect,got.time));
    }
-   const lead=Math.max(0,Math.min(.05,delay.toSorted((a,b)=>a-b)[2]));
+   const leadMs=neutralLeadMs(delay),errors=[];
    for(const [i,want] of actions.entries()){
-    try{await observeAt(want.at-lead);}
-    catch{throw new TimingUnavailable('native audio target did not become observable');}
+    let estimate;
+    const target={kind,type,slot:i,driverLeadMs:leadMs,errorMs:null};
+    try{estimate=await waitForDispatch(readAudio,want.at,leadMs);}
+    catch(error){
+     if(!(error instanceof TimingUnavailable))throw error;
+     throw unavailable(error.message,{reason:'target-clock-unavailable',...target});
+    }
     await p.keyboard.press(wireKey[want.key]);
-    const got=await p.evaluate(()=>__firstRouteProbe.keys.at(-1));
-    A.ok(got?.trusted&&got.owner&&!got.repeat&&got.code===want.key,'untrusted/lost/misdirected user input');
-    if(got.time===null||Math.abs(got.time-want.at)>.022)throw new TimingUnavailable('native key scheduling missed the 22ms audit budget: '+JSON.stringify({engine,kind,type,slot:i,driverLeadMs:Math.round(lead*1000),errorMs:got.time===null?null:Math.round((got.time-want.at)*1000)}));
+    const {key:got,count}=await p.evaluate(i=>({count:__firstRouteProbe.keys.length,key:__firstRouteProbe.keys[i]}),i);
+    A.ok(count===i+1&&got?.trusted&&got.owner&&!got.repeat&&got.code===want.key,'untrusted/lost/misdirected user input');
+    const errorMs=observedErrorMs(want.at,got.time);
+    if(!timingWithinBudget(want.at,got.time))throw unavailable(
+     'native key scheduling missed the '+BUDGET_MS+'ms audit budget: '+JSON.stringify(estimate),
+     {reason:'native-input-budget',...target,errorMs});
+    errors.push(Math.abs(errorMs));
    }
+   driverEvidence.push({kind,type,driverLeadMs:leadMs,maxObservedErrorMs:Math.max(...errors)});
    await feedback.waitFor({state:'visible',timeout:6000});
    const result=await p.evaluate(()=>{
     const q=__firstRouteProbe;q.arm=false;return {keys:q.keys,endAt:q.endAt,renders:q.renders};
@@ -216,10 +245,14 @@ function instrument(){
   A.deepEqual(errors,[]);A.deepEqual(network,[]);
   console.log(JSON.stringify({engine,version:browser.version(),initialSameMixDifferentRoutings:true,rounds,firstBlindStep:r.step,
    beatInput:'trusted real browser keys, real AudioContext only; driver derives held-out pattern from native source schedule',
-   firstBlindActionCount:transfer.keys.length,continuationFullyVisibleOnResult,resultBox,continuationExplicitNoAutoplay:true,tideStartedCold:true,tideWrongThenPassed:true,
+   driverBudgetMs:BUDGET_MS,driverEvidence,firstBlindActionCount:transfer.keys.length,continuationFullyVisibleOnResult,resultBox,continuationExplicitNoAutoplay:true,tideStartedCold:true,tideWrongThenPassed:true,
    physicalOrHumanLearningVerified:false}));
  } finally {try{await browser?.close();}finally{server?.kill();}}
 })().catch(e=>{
- if(e instanceof TimingUnavailable){console.error(e.message);process.exitCode=2;}
+ if(e instanceof TimingUnavailable&&e.evidence){
+  console.error(e.message);
+  console.error('First-player timing evidence: '+JSON.stringify(e.evidence));
+  console.error(TIMING_MARKER);process.exitCode=2;
+ }
  else{console.error(e);process.exitCode=1;}
 });

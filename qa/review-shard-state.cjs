@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
+const timing = require('./first-player-timing-receipt.cjs');
 
 const schema = 'overtone-review-shards-v1';
 const planName = 'plan.json';
@@ -98,18 +99,21 @@ function readRegular(dir, name, limit, read, durable = false, sealedLog = durabl
 function readJSON(dir, name) {
   return readRegular(dir, name, maxJson, fd => JSON.parse(fs.readFileSync(fd, 'utf8')));
 }
-function inspectLog(dir, name, durable = true) {
+function inspectLog(dir, name, durable = true, timingEngine = null) {
   return readRegular(dir, name, maxLog, (fd, size) => {
     const hash = createHash('sha256');
     const chunk = Buffer.allocUnsafe(65536);
+    const timingBytes = timingEngine && size <= timing.timingLogLimit ? Buffer.allocUnsafe(size) : null;
     let left = size;
     while (left > 0) {
       const read = fs.readSync(fd, chunk, 0, Math.min(chunk.length, left), null);
       check(read > 0, 'Evidence truncated while reading: ' + name);
       hash.update(chunk.subarray(0, read));
+      if (timingBytes) chunk.copy(timingBytes,size-left,0,read);
       left -= read;
     }
-    return { name, bytes:size, sha256:hash.digest('hex') };
+    return { name, bytes:size, sha256:hash.digest('hex'), ...(timingEngine ?
+      { timingMarker:timing.hasTimingMarker(timingBytes,timingEngine) } : {}) };
   }, durable, true);
 }
 
@@ -175,7 +179,7 @@ function acquire(dir) {
   throw Error('Concurrent review writers did not settle');
 }
 
-function validateOutcome(status, exitCode, signal, detail) {
+function validateOutcome(status, exitCode, signal, detail, fixture) {
   check(outcomes.includes(status) &&
     (exitCode === null || (Number.isSafeInteger(exitCode) && exitCode >= 0 && exitCode <= 255)) &&
     (signal === null || matches(signal, /^SIG[A-Z0-9]{1,20}$/)) &&
@@ -183,12 +187,13 @@ function validateOutcome(status, exitCode, signal, detail) {
   check((status !== 'passed' || (exitCode === 0 && signal === null)) &&
     (status !== 'failed' || (exitCode > 0 && signal === null)) &&
     (status !== 'signal' || (exitCode === null && signal !== null)) &&
-    (status !== 'incomplete' || (exitCode === null && signal === null)) &&
+    (status !== 'incomplete' || signal === null && (exitCode === null ||
+      (fixture === timing.fixture && exitCode === 2 && detail === timing.marker))) &&
     (status !== 'timeout' || exitCode === null) && (status !== 'error' || exitCode !== 0),
     'Fixture status disagrees with process receipt');
 }
 
-function load(dir, plan, manifestHash, {readRow = readJSON, readLog = inspectLog} = {}) {
+function load(dir, plan, manifestHash, {readRow = readJSON, durable = true} = {}) {
   const saved = new Set(fs.readdirSync(dir).filter(name => name !== planName &&
     !stagePattern.test(name) && !ownerPattern.test(name) && !releasePattern.test(name)));
   const results = [];
@@ -206,9 +211,15 @@ function load(dir, plan, manifestHash, {readRow = readJSON, readLog = inspectLog
       break;
     }
     const result = readRow(dir,name.result);
-    validateOutcome(result.status,result.exitCode,result.signal,result.detail);
-    const log = result.status === 'incomplete' && result.log === null ? null :
-      (check(raw, 'Fixture receipt has no raw log: ' + name.result), readLog(dir,name.log));
+    validateOutcome(result.status,result.exitCode,result.signal,result.detail,fixture);
+    const declaredTiming = result.status === 'incomplete' && result.exitCode === 2;
+    let log = null;
+    if (declaredTiming || result.status !== 'incomplete' || result.log !== null) {
+      check(raw, 'Fixture receipt has no raw log: ' + name.result);
+      const {timingMarker,...digest} = inspectLog(dir,name.log,durable,declaredTiming ? plan.engine : null);
+      check(!declaredTiming || timingMarker, 'Fixture receipt has no valid timing evidence: ' + name.result);
+      log = digest;
+    }
     check(agrees(result, { ...expected, status:result.status,exitCode:result.exitCode,
       signal:result.signal, detail:result.detail, log }), 'Fixture receipt or raw log changed: ' + name.result);
     results.push(result);
@@ -241,7 +252,7 @@ function readRun(directory, expectedManifestHash) {
   check(expectedManifestHash === undefined || expectedManifestHash === manifestHash, 'Manifest SHA-256 does not match the supplied pin');
   const {results,pending} = load(dir,plan,manifestHash,{
     readRow:readCanonicalJSON,
-    readLog:(base,name) => inspectLog(base,name,false),
+    durable:false,
   });
   const after = fs.lstatSync(dir);
   check(before.dev === after.dev && before.ino === after.ino && before.mtimeMs === after.mtimeMs &&
@@ -275,11 +286,25 @@ function openRun(directory, immutablePlan) {
     let pending = orphan;
     function finalize({index,status,exitCode,signal = null,detail = null}, interrupted) {
       check(!closed && pending && index === pending.index, 'No matching active fixture for receipt');
-      validateOutcome(status,exitCode,signal,detail);
+      validateOutcome(status,exitCode,signal,detail,pending.fixture);
       const name = names(index);
       // A prior invocation killed before a terminal receipt may leave a live
       // orphan writing its old log. Never attach its digest as settled evidence.
-      const log = interrupted ? null : inspectLog(dir,name.log);
+      let log = null;
+      if (!interrupted) {
+        const checkTiming = pending.fixture === timing.fixture && exitCode === 2 && signal === null;
+        const {timingMarker,...digest} = inspectLog(dir,name.log,true,checkTiming ? plan.engine : null);
+        check(!checkTiming || status !== 'incomplete' || timingMarker,
+          'Fixture receipt has no valid timing evidence: ' + name.result);
+        // Worker status and its actual numeric code come over supervisor IPC.
+        // Only then may a literal marker in the sealed bytes refine failure to
+        // incomplete; never promote a pass or alter a signal/timeout.
+        if (checkTiming && status === 'failed' && timingMarker) {
+          status = 'incomplete';
+          detail = timing.marker;
+        }
+        log = digest;
+      }
       const row = {...pending,status,exitCode,signal,detail,log};
       publish(dir,name.result,row);
       results.push(row);

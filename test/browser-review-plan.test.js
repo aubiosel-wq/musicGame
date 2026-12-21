@@ -17,6 +17,10 @@ test('canonical review plan lists every room and fixture without starting a brow
   });
   assert.deepEqual(plannedFixtures.slice(0, roomScripts.length + 1), ['smoke-field-studies.cjs', ...roomScripts]);
   assert.ok(plannedFixtures.includes('rehearsal-rubric-pcm.cjs'), 'include non-room fixtures at the end');
+  const firstPlayer = 'first-player-rhythm-route.cjs';
+  assert.equal(plannedFixtures.filter(name => name === firstPlayer).length,1);
+  assert.ok(plannedFixtures.indexOf(firstPlayer) > roomScripts.length);
+  assert.ok(!roomScripts.includes(firstPlayer),'first session crosses rooms but is not an extra room');
   assert.equal(new Set(plannedFixtures).size, plannedFixtures.length);
   for (const fixture of plannedFixtures) {
     assert.match(fixture, /^[a-z0-9][a-z0-9-]*\.cjs$/);
