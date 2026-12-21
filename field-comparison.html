@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112221">
+<meta name="description" content="走进立体田野录音架，按记录条件接成两组可比较的原声样本。">
+<title>田野录音配对室 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/field-comparison.css">
+<script type="module" src="./src/field-comparison.js"></script>
+</head>
+<body>
+<a class="fc-skip" href="#fc-controls">跳到原生操作台</a>
+<header class="fc-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / RESEARCH WING</span></header>
+<main id="fc-main" data-case="guide">
+  <header class="fc-hero">
+    <div><p class="fc-kicker" lang="en">FIELD NOTES <span>/</span> MATCHED COMPARISONS</p><h1>田野录音配对室</h1>
+    <p>听得出有差别，不等于知道差别从哪里来。先读四张录音记录、接成两组，再决定这些证据最多支持怎样的说法。</p></div>
+    <nav class="fc-actions fc-rounds" aria-label="工作任务">
+      <button type="button" id="fc-round-guide" aria-pressed="true"><small>01</small> 引导调查</button>
+      <button type="button" id="fc-round-transfer" aria-pressed="false"><small>02</small> 独立换例</button>
+    </nav>
+  </header>
+  <section class="fc-brief" aria-labelledby="fc-case-title">
+    <div><p class="fc-kicker" lang="en">CASE FILE / QUESTION</p><h2 id="fc-case-title">调查工单</h2></div>
+    <div>
+      <p id="fc-goal"></p>
+      <p id="fc-constants" class="fc-muted"></p>
+      <details id="fc-hint"><summary>引导：什么叫配对？</summary><p>每条线都应该穿过「被比较条件」的两个取值，同时让另一项保持一致。两条线用到的四份录音不能重叠。听起来最不一样的录音也可能同时换了场地和演奏者。</p></details>
+    </div>
+  </section>
+  <div class="fc-grid">
+    <section class="fc-panel" aria-labelledby="fc-shelf-title">
+      <p class="fc-kicker" lang="en">01 / RECORDING RACK</p><h2 id="fc-shelf-title">立体录音架</h2>
+      <p id="fc-description" class="fc-muted">架位只是库存位置。选一盒录音看标签，用接线按钮固定起点和终点。画出的线只代表你的草稿。</p>
+      <div id="fc-projection">
+        <canvas id="fc-stage" aria-hidden="true"></canvas>
+        <p id="fc-fallback" class="fc-notice" hidden>立体录音架不可用。下面的四个按钮检查同样的录音，所有接线和提交动作都可以在原生操作台完成。</p>
+      </div>
+      <div id="fc-controls" tabindex="-1">
+        <div id="fc-inspect" class="fc-actions fc-record-buttons" role="group" aria-label="按记录编号检查录音">
+          <button type="button" id="fc-inspect-a" aria-pressed="true">记录 A</button>
+          <button type="button" id="fc-inspect-b" aria-pressed="false">记录 B</button>
+          <button type="button" id="fc-inspect-c" aria-pressed="false">记录 C</button>
+          <button type="button" id="fc-inspect-d" aria-pressed="false">记录 D</button>
+        </div>
+      <button type="button" id="fc-link" aria-describedby="fc-status">把当前记录作为起点</button>
+      <p id="fc-status" class="fc-notice" role="status" data-pending="">先选一份录音，固定为起点；再选另一份，接成一对。</p>
+        <section id="fc-record" class="fc-console" aria-labelledby="fc-record-title" data-record="">
+          <h3 id="fc-record-title">当前录音</h3>
+          <dl class="fc-meta">
+            <div><dt>演奏者</dt><dd id="fc-performer"></dd></div><div><dt>场地</dt><dd id="fc-room"></dd></div>
+            <div><dt>乐句</dt><dd id="fc-phrase"></dd></div><div><dt>场次</dt><dd id="fc-session"></dd></div>
+            <div><dt>录音设备</dt><dd id="fc-recorder"></dd></div>
+          </dl>
+          <div class="fc-actions"><button type="button" id="fc-listen" aria-pressed="false">试听当前录音</button><button type="button" id="fc-stop" disabled>停止试听</button></div>
+          <p id="fc-heard" class="fc-muted">本案自然播完：0 / 4</p>
+          <p id="fc-playback" class="fc-muted" role="status" data-state="idle" data-record="">主动按下试听才播放。</p>
+          <details id="fc-timing">
+            <summary>查看起音记录（毫秒）</summary>
+            <p class="fc-muted">从录音起点计时；这些数值是合成片段的原始事件，不是听感评分。</p>
+            <table><thead><tr><th scope="col">音序</th><th scope="col">起音</th><th scope="col">时长</th></tr></thead><tbody id="fc-events"></tbody></table>
+          </details>
+        </section>
+      </div>
+    </section>
+    <section class="fc-panel fc-desk" aria-labelledby="fc-desk-title">
+      <p class="fc-kicker" lang="en">02 / PATCH &amp; CLAIM</p><h2 id="fc-desk-title">接线与签发台</h2>
+      <ol class="fc-pairs">
+        <li><span id="fc-pair-0" data-first="" data-second="">配对 1 · 空</span><button type="button" id="fc-clear-pair-0" aria-label="撤销配对 1" disabled>撤销</button></li>
+        <li><span id="fc-pair-1" data-first="" data-second="">配对 2 · 空</span><button type="button" id="fc-clear-pair-1" aria-label="撤销配对 2" disabled>撤销</button></li>
+      </ol>
+      <fieldset id="fc-claim-desk" tabindex="-1">
+        <legend>这些记录最多支持哪一种说法？</legend>
+        <div class="fc-claims">
+          <button type="button" id="fc-claim-local" aria-pressed="false"></button>
+          <button type="button" id="fc-claim-causal" aria-pressed="false"></button>
+          <button type="button" id="fc-claim-generalized" aria-pressed="false"></button>
+        </div>
+      </fieldset>
+      <div class="fc-actions fc-sign">
+        <button type="button" id="fc-review" disabled>核对调查工单</button>
+        <button type="button" id="fc-reset-draft">重置当前草稿</button>
+      </div>
+      <section id="fc-result" class="fc-console" aria-labelledby="fc-result-title" data-passed="" data-comparison="" data-claim="" data-state="unsubmitted">
+        <h3 id="fc-result-title">本案回执</h3>
+        <p id="fc-feedback" role="status">完成两条接线和范围判断后再核对。</p>
+        <p id="fc-first" class="fc-muted" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="fc-footer">
+    <p>场地、演奏者与声音均为虚构。配对是一种比较设计，不使两个观察自动成为因果证据。本关不处理实地授权、采样代表性或真人表演的分析。</p>
+    <p>记录方法参考：<a href="https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/70/28/2019667028/2019667028.pdf#page=37" lang="en">Library of Congress · Folklife and Fieldwork</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
