@@ -100,7 +100,9 @@ export function createHarpTransport(onInterrupted = () => {}) {
       if (active?.source !== source) return;
       active = null;
       bus.disconnect();
-      if (context.state === 'running' && context.currentTime + 1 / context.sampleRate >= endTime) onEnded();
+      // Explicit stop invalidates this source before calling stop(). A
+      // currentTime reading in the native ended callback can lag playback.
+      if (context.state === 'running') onEnded();
       else onInterrupted();
     }, { once: true });
     return { start, end: endTime };

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182522">
+  <meta name="description" content="给七根连续的竖琴弦设定踏板，在同一弦架写出向上或向下的扫奏路径，区分等音、实体弦和起音。">
+  <title>竖琴七弦扫奏台 · Overtone</title>
+  <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/harp-string-sweep.css">
+  <script type="module" src="./src/harp-string-sweep-game.js"></script>
+</head>
+<body>
+<a class="hss-skip" href="#hss-controls">跳到扫奏操作台</a>
+<main class="hss-shell" id="hss-main" data-case="guide">
+  <header class="hss-header">
+    <a href="./index.html"><span aria-hidden="true">←</span> 返回学院</a>
+    <p class="hss-wordmark" lang="en">OVERTONE <span>◆</span> STRING WORKSHOP</p>
+  </header>
+  <section class="hss-intro" aria-labelledby="hss-title">
+    <div><p class="hss-kicker" lang="en">INSTRUMENTATION LAB · SEVEN STRINGS</p>
+      <h1 id="hss-title">竖琴七弦扫奏台</h1>
+      <p>一次扫奏经过每根相邻的弦。同一个实音可以来自不同的弦，也应该听到两次独立起音。</p>
+    </div>
+    <div class="hss-buttons" role="group" aria-label="选择配器工单">
+      <button type="button" data-hss-case="guide" aria-pressed="true">01 · 上行导引</button>
+      <button type="button" data-hss-case="transfer" aria-pressed="false">02 · 下行迁移</button>
+    </div>
+  </section>
+  <section class="hss-order" aria-labelledby="hss-order-title">
+    <div><p class="hss-kicker" lang="en">SCORE / TARGET</p><h2 id="hss-order-title">给同一段弦架配出目标音级</h2></div>
+    <p id="hss-target" class="hss-target"></p>
+    <p id="hss-brief" class="hss-note"></p>
+    <details id="hss-guide-help"><summary>展开上行工单提示</summary><p>先看一个位置：D 弦升半音、E 弦降半音会发出相同的实音。相邻扫过这两根弦时，不要略过其中之一。其余弦也请在三个档位中寻找符合这张工单的实音。</p></details>
+  </section>
+  <div class="hss-workbench">
+    <section class="hss-panel hss-stage" aria-labelledby="hss-stage-title">
+      <p class="hss-kicker" lang="en">STRING RACK / STRIKE ORDER</p>
+      <h2 id="hss-stage-title">在弦架上写出七个起音</h2>
+      <p id="hss-direction" class="hss-direction"></p>
+      <canvas id="hss-canvas" aria-hidden="true"></canvas>
+      <p id="hss-fallback" class="hss-notice" hidden>画布不可用或已启用强制配色。用下方原生弦牌写入同一草稿，试听和核对不变。</p>
+      <p class="hss-note">依次点击弦牌，每次仅写入一次起音，不会自动扫过其余弦。铜色连线记录你写下的顺序；同音的弦仍有各自的弦牌。</p>
+      <div class="hss-route-readout">
+        <p id="hss-route" data-route="" role="status">尚未写入起音。</p>
+        <ol id="hss-strikes" class="hss-strikes" aria-label="按起音顺序记录实体弦"></ol>
+      </div>
+    </section>
+    <section class="hss-panel hss-controls" id="hss-controls" tabindex="-1" aria-labelledby="hss-controls-title">
+      <p class="hss-kicker" lang="en">TUNE / STRIKE / VERIFY</p>
+      <h2 id="hss-controls-title">设定踏板，逐根写入</h2>
+      <p class="hss-note">为七个字母各选降、还原或升。此处的踏板配置在整个扫奏中保持不变。</p>
+      <div id="hss-pedals" class="hss-pedals"></div>
+      <p id="hss-pedal-count" class="hss-count"></p>
+      <div class="hss-native">
+        <h3>原生弦牌</h3>
+        <p class="hss-note">用 Tab 到弦牌，按 Enter 或空格写入这根弦。</p>
+        <div id="hss-strings" class="hss-strings" role="group" aria-label="七根实体弦"></div>
+      </div>
+      <div class="hss-buttons">
+        <button type="button" id="hss-undo" disabled>撤销末次起音</button>
+        <button type="button" id="hss-clear" disabled>清空弦序</button>
+        <button type="button" id="hss-reset">重置本工单</button>
+        <button type="button" id="hss-check" class="hss-primary">核对扫奏</button>
+      </div>
+      <div class="hss-notice" id="hss-result" data-state="unsubmitted" role="status">
+        <p id="hss-verdict">先设踏板并写入实体弦，再核对音级、实体弦和弦序。</p>
+        <ul id="hss-grades" hidden>
+          <li data-grade="pitch" id="hss-grade-pitch"></li>
+          <li data-grade="coverage" id="hss-grade-coverage"></li>
+          <li data-grade="order" id="hss-grade-order"></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <section class="hss-panel hss-listen" aria-labelledby="hss-listen-title">
+    <div><p class="hss-kicker" lang="en">LISTEN / COMPARE</p><h2 id="hss-listen-title">听见重复音的不同起点</h2>
+      <p class="hss-note">只奏四个音级留下了同样的音级集合，却少了三根弦的起音。错踏板反例仍逐根扫过，但混入了额外的音级。试听不提交工单。</p>
+    </div>
+    <div>
+      <div class="hss-buttons" role="group" aria-label="比较试听">
+        <button type="button" id="hss-reference" aria-pressed="false">听目标扫奏</button>
+        <button type="button" id="hss-dedup" aria-pressed="false">听四次去重反例</button>
+        <button type="button" id="hss-foil" aria-pressed="false">听错踏板反例</button>
+        <button type="button" id="hss-order-foil" aria-pressed="false">听错弦序反例</button>
+        <button type="button" id="hss-preview" aria-pressed="false" disabled>听当前草稿</button>
+        <button type="button" id="hss-stop" disabled>停止</button>
+      </div>
+      <p id="hss-audio" data-state="idle" data-kind="" role="status" class="hss-notice">没有播放。主动选择试听才会发声。</p>
+    </div>
+  </section>
+  <footer class="hss-footer">
+    <a href="./learning-atlas.html">↶ 返回学习图谱</a>
+    <a href="./harp-pedal-banks.html">双层踏板配弦台</a>
+    <p>参考：Felice Pomeranz 的 <a href="https://www.berklee.edu/news/writing-harp" lang="en">Writing for the Harp</a> 与 Mark Gotham 的 <a href="https://mtosmt.org/issues/mto.16.22.4/mto.16.22.4.gotham.html" lang="en">Pitch Properties of the Pedal Harp</a>。这是双动踏板竖琴的中央七弦简化模型，使用合成音，不验证真琴音色、手法、速度或完整音域。</p>
+  </footer>
+</main>
+</body>
+</html>

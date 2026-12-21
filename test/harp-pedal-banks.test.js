@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CASES, POSITIONS, STRING_BANK, makeDraft, setPedal, setString, readString, gradeDraft,
   makePreview } from '../src/harp-pedal-banks-model.js';
-import { renderHarpBuffer, scheduleHarpPreview } from '../src/harp-pedal-banks-audio.js';
+import { createHarpTransport, renderHarpBuffer, scheduleHarpPreview } from '../src/harp-pedal-banks-audio.js';
 
 const examples = [
   { id: 'guide', letters: ['C', 'D'], low: 'C4', wrong: 'C5', good: 'D5',
@@ -211,4 +211,52 @@ test('scheduler uses native source once; corrupt plans and invalid time do not s
   assert.throws(() => renderHarpBuffer(context, { ...plan,
     events: [{ ...plan.events[0], endMs: 910 }, plan.events[1]] }), /pluck/);
   assert.equal(made.length, 1);
+});
+
+test('M366 transport completes a current native source despite a lagging clock, never a stopped or stale source', async t => {
+  const nodes = [], outcomes = [];
+  let audio;
+  class Source extends EventTarget {
+    connect() {}
+    disconnect() {}
+    start() {}
+    stop() {
+      if (!this.deferStop) this.dispatchEvent(new Event('ended'));
+    }
+  }
+  class Audio extends EventTarget {
+    constructor() {
+      super();
+      Object.assign(this, sampleContext(44100), { currentTime: 2, state: 'running', destination: {} });
+      audio = this;
+    }
+    createGain() { return { connect() {}, disconnect() {}, gain: { value: 0 } }; }
+    createBufferSource() { const source = new Source(); nodes.push(source); return source; }
+  }
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'AudioContext');
+  Object.defineProperty(globalThis, 'AudioContext', { configurable: true, value: Audio });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'AudioContext', original);
+    else delete globalThis.AudioContext;
+  });
+
+  const transport = createHarpTransport(() => outcomes.push('interrupted'));
+  const plan = planFor(examples[0], 'target');
+  const timing = await transport.play(plan, () => outcomes.push('natural'));
+  // This emulates the event-time readout lag observed on WebKit, not a claim
+  // that the pitch buffer stopped rendering early.
+  audio.currentTime = timing.end - 128 / audio.sampleRate;
+  nodes[0].dispatchEvent(new Event('ended'));
+
+  await transport.play(plan, () => outcomes.push('false explicit stop'));
+  transport.stop(); // synchronous ended during explicit stop
+  await transport.play(plan, () => outcomes.push('false stale source'));
+  nodes[2].deferStop = true;
+  await transport.play(plan, () => outcomes.push('false suspended source'));
+  nodes[2].dispatchEvent(new Event('ended')); // replaced source dispatches while current source is live
+  audio.state = 'suspended';
+  audio.dispatchEvent(new Event('statechange'));
+
+  assert.equal(nodes.length, 4);
+  assert.deepEqual(outcomes, ['natural', 'interrupted']);
 });
