@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2028">
+<meta name="description" content="在三维换轨桥比较两种拍单位的实际时长，保留同一脉冲并推算新速度。">
+<title>节拍换轨桥 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/metric-pivot-deck.css">
+<script type="module" src="./src/metric-pivot-deck-game.js"></script>
+</head>
+<body>
+<a class="mpd-skip" href="#mpd-controls">跳到原生操作台</a>
+<header class="mpd-top">
+  <a href="./index.html">← 返回音乐学院</a>
+  <span lang="en">OVERTONE / RHYTHM ENGINEERING</span>
+</header>
+<main id="mpd-main" data-case="guide" data-picked="" data-pivot="" data-bpm="">
+  <header class="mpd-intro">
+    <div><p class="mpd-kicker" lang="en">RHYTHM ENGINEERING / TEMPO INTERCHANGE</p>
+    <h1>节拍换轨桥</h1>
+    <p>从旧节拍中认出一个可以传给新乐段的时值。让这段实际时长变成新四分音符：记谱名称可以变，桥前后的脉冲间距不能变。</p></div>
+    <nav class="mpd-actions mpd-actions-2" aria-label="选择工单">
+      <button type="button" data-mpd-case="guide" aria-pressed="true">01 · 引导工单</button>
+      <button type="button" data-mpd-case="transfer" aria-pressed="false">02 · 独立换例</button>
+    </nav>
+  </header>
+  <section class="mpd-brief" aria-labelledby="mpd-brief-title">
+    <div><p class="mpd-kicker" lang="en">WORK ORDER</p><h2 id="mpd-brief-title">交接任务</h2></div>
+    <div>
+      <p id="mpd-case-summary"></p>
+      <p>桥头的同一次起音只是共同的时间原点。核对时要比较相邻起音的间隔，不是看某一个点是否对齐。</p>
+      <details id="mpd-guide-help">
+        <summary>展开引导提示</summary>
+        <p>一分钟有 60 秒。旧四分音符的秒数是 60 除以旧速度；附点四分音符是它的 3/2。四分三连音中的一音是它的 2/3，因为三个这样的音正好占两个旧四分音符。</p>
+      </details>
+    </div>
+  </section>
+  <div class="mpd-grid">
+    <section class="mpd-panel mpd-stage" aria-labelledby="mpd-stage-title">
+      <p class="mpd-kicker" lang="en">SIGNAL DECK / TIME RUNS LEFT TO RIGHT</p>
+      <h2 id="mpd-stage-title">旧拍、交接脉冲、新拍</h2>
+      <div class="mpd-key" aria-hidden="true"><span><i></i>旧四分拍</span><span><i></i>原工单交接脉冲</span><span><i></i>草稿交接</span><span><i></i>新四分拍</span></div>
+      <canvas id="mpd-canvas" aria-hidden="true"></canvas>
+      <p id="mpd-fallback" hidden>当前不使用画布；下方的时间读数、时值选择、速度、试听和核对仍然可用。</p>
+      <p class="mpd-note">点画布上的时值牌只选候选，再按「装入候选」。同一纵线是桥头；横向位置表示真实时间，纵深用于分开各轨。</p>
+      <div class="mpd-readout">
+        <p id="mpd-source-timing"></p>
+        <p id="mpd-draft-timing"></p>
+      </div>
+    </section>
+    <section class="mpd-panel mpd-controls" id="mpd-controls" tabindex="-1" aria-labelledby="mpd-controls-title">
+      <p class="mpd-kicker" lang="en">PIVOT / PRINT / VERIFY</p>
+      <h2 id="mpd-controls-title">选时值，再写新速度</h2>
+      <fieldset>
+        <legend>1 · 选旧侧交接时值</legend>
+        <p class="mpd-note">三块牌分别是旧四分拍的 1 倍、2/3 倍和 3/2 倍。</p>
+        <div class="mpd-actions mpd-actions-3">
+          <button type="button" data-mpd-pivot="quarter" aria-pressed="false">四分音符</button>
+          <button type="button" data-mpd-pivot="triplet-quarter" aria-pressed="false">四分三连音的一音</button>
+          <button type="button" data-mpd-pivot="dotted-quarter" aria-pressed="false">附点四分音符</button>
+        </div>
+        <div class="mpd-actions mpd-actions-2 mpd-command">
+          <button type="button" id="mpd-apply" disabled>装入候选</button>
+        </div>
+        <p id="mpd-draft" role="status">尚未装入旧时值。</p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 写新四分拍的每分钟拍数</legend>
+        <div class="mpd-actions mpd-actions-3" id="mpd-bpm-options"></div>
+        <div class="mpd-actions mpd-actions-2 mpd-command">
+          <button type="button" id="mpd-check" disabled>核对工单</button>
+        </div>
+      </fieldset>
+      <section id="mpd-receipt" class="mpd-receipt" aria-labelledby="mpd-receipt-title" data-state="unsubmitted" data-pivot="" data-bpm="">
+        <h3 id="mpd-receipt-title">工单回执</h3>
+        <p id="mpd-feedback" role="status">填两项再核对。试听不提交。</p>
+        <p id="mpd-explanation" hidden></p>
+        <p id="mpd-first" class="mpd-note" data-pivot="" data-bpm="" hidden></p>
+      </section>
+    </section>
+  </div>
+  <section class="mpd-listen mpd-panel" aria-labelledby="mpd-listen-title">
+    <div>
+      <p class="mpd-kicker" lang="en">REFERENCE AND DRAFT</p>
+      <h2 id="mpd-listen-title">监听台</h2>
+      <p class="mpd-note">原工单只播旧四分拍和实际交接脉冲。草稿另有新四分拍，并将旧侧交接换成已装入的时值；它不会改动原工单。</p>
+    </div>
+    <div>
+      <div class="mpd-actions mpd-actions-3">
+        <button type="button" id="mpd-source" aria-pressed="false">试听原工单</button>
+        <button type="button" id="mpd-preview" aria-pressed="false" disabled>试听当前草稿</button>
+        <button type="button" id="mpd-stop" disabled>停止试听</button>
+      </div>
+      <p id="mpd-audio" role="status" data-state="idle" data-kind="">只在主动按下试听时播放声音。</p>
+    </div>
+  </section>
+  <footer class="mpd-footer">
+    <p>这是有固定旧速度的原创脉冲比较，不是渐快练习、既有曲目的转录或纯听觉测验。点击、文字和声音都只验证本题的换算，不代表实际合奏或演出能力。</p>
+    <p>记谱和分析参照：<a href="https://music.arts.uci.edu/dobrian/Music150-F11/documents/RhythmAndMeter.pdf#page=3" lang="en">UC Irvine · Rhythm and Meter</a>。</p>
+    <p>接续练习：<a href="./tempo-trajectory.html">速度航道</a>、<a href="./rhythmic-scaling.html">时值伸缩工坊</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
