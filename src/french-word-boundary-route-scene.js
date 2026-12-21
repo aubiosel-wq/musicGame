@@ -16,11 +16,12 @@ function pitchOf(n,base,top){
 }
 export function printedFrenchBoundary(meta,lane='a'){
  if(!meta)return {svg:null,description:[]};
+ const heading={before:'词轨 '+name(lane)+' · ',phrase:lab(meta,lane),after:'。两条轨道使用相同的固定音符与时点。'};
  const description=[
-  '词轨 '+name(lane)+' · '+lab(meta,lane)+'。两条轨道使用相同的固定音符与时点。',
+  heading.before+heading.phrase+heading.after,
   ...['nucleus','piano'].flatMap((s,i)=>(meta[s]??[]).map(n=>(i?'钢琴':'音核')+' '+n.note+' · '+n.startMs+'–'+n.endMs+' ms，持续 '+(n.endMs-n.startMs)+' ms。'))
  ];
- if(typeof document==='undefined')return {svg:null,description};
+ if(typeof document==='undefined')return {svg:null,description,heading};
  const doc=document,root=node(doc,'svg',{viewBox:'0 0 350 183','aria-hidden':'true'}),x=t=>55+278*t/meta.durationMs;
  const a=(tag,v,t)=>root.appendChild(node(doc,tag,v,t));
  const L=(x1,y1,x2,y2,w=1)=>a('line',{x1,y1,x2,y2,stroke:'currentColor','stroke-width':w});
@@ -51,7 +52,7 @@ export function printedFrenchBoundary(meta,lane='a'){
  for(const t of [0,meta.durationMs/2,meta.durationMs]){
   L(x(t),158,x(t),164);T(x(t),175,t.toFixed(0)+(t===meta.durationMs?' ms':''),9.4,'700',{'text-anchor':t===meta.durationMs?'end':'middle'});
  }
- return {svg:root,description};
+ return {svg:root,description,heading};
 }
 export function projectFrenchBoundaryControls(w,h,view){
  if(!view?.meta||w<244||h<446)return {controls:[],project:()=>null};
@@ -180,10 +181,10 @@ export function mountFrenchBoundary(canvas,{onPick,onPreview}={}){
  }
  function preview(c){
   if(!c)return;
-  focused=c;const p=action(c),id=c.lane??view.lane,t=name(id)+' · '+lab(view.meta,id);
-  const text=c.kind==='lane'?t+' · 回车选择词轨':c.kind==='decision'?t+' · '+c.label+'（回车只选择）':
-   t+' · '+c.startMs+'–'+(c.startMs+view.meta.markerMs)+' ms（回车只选起点）';
-  onPreview?.({...p,text});draw();
+  focused=c;const p=action(c),id=c.lane??view.lane;
+  const before=name(id)+' · ',phrase=lab(view.meta,id),after=c.kind==='lane'?' · 回车选择词轨':
+   c.kind==='decision'?' · '+c.label+'（回车只选择）':' · '+c.startMs+'–'+(c.startMs+view.meta.markerMs)+' ms（回车只选起点）';
+  onPreview?.({...p,text:before+phrase+after,notice:{before,phrase,after}});draw();
  }
  function clearPreview(){
   if(focused)onPreview?.({kind:'clear',text:''});

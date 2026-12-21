@@ -37,6 +37,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'opera-pit-handoff') return ['opera-pit-first-play.cjs', 'opera-pit-handoff.cjs', 'opera-pit-handoff-pcm.cjs'];
     if (id === 'french-word-boundary-route') return ['french-word-boundary-route.cjs','french-word-boundary-route-pcm.cjs','french-weak-e.cjs','french-weak-e-pcm.cjs'];
     if (id === 'vowel-resonance-bridge') return ['vowel-resonance-bridge.cjs','vowel-resonance-bridge-pcm.cjs'];
+    if (id === 'german-lyric-bridge') return ['german-lyric-bridge.cjs','german-lyric-bridge-pcm.cjs'];
     if (id === 'italian-stop-diction-studio') return ['italian-stop-diction-studio.cjs','italian-stop-diction-studio-pcm.cjs'];
     if (id === 'orchestra-stage') return ['orchestra-stage.cjs','percussion-change-walk.cjs','percussion-change-walk-pcm.cjs'];
     if (id === 'hemiola-bridge') return ['m344-hemiola-ui.cjs','m344-hemiola-pcm.cjs','m344-hemiola-live.cjs'];
@@ -88,7 +89,7 @@ const { pathToFileURL } = require('node:url');
   // First-player starts at Academy and visits two rooms. Test it once in the
   // unfiltered plan, not as another room or a standalone pass of either room.
   // Academy save concurrency is also a campus-wide check, not another room.
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
   if (listFixtures) {
     if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
     console.log(JSON.stringify({

@@ -10,7 +10,7 @@ const sign=[
  {id:'transfer',index:1,ms:157,at:5,tie:12,next:20,marker:18,midi:67}
 ];
 (async()=>{
- const browser=await PW[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{});
+ const browser=await PW[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
  const p=await browser.newPage(),outside=[];
  try {
   await p.route('**/*',r=>{

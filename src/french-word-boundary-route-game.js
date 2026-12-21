@@ -4,7 +4,17 @@ import {frenchBoundaryAudio} from './french-word-boundary-route-audio.js';
 
 const $=id=>document.getElementById('fwr-'+id);
 const el=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n;};
-const text=(id,t)=>{const n=$(id);if(n.textContent!==t)n.textContent=t;};
+const french=t=>{const n=el('span',t);n.lang='fr';return n;};
+const withPhrase=(before,phrase,after)=>({before,phrase,after});
+function writePhrase(n,{before,phrase,after}){
+ // Keep the live-region node itself and its children when nothing was changed.
+ if(n.textContent!==before+phrase+after)n.replaceChildren(before,french(phrase),after);
+}
+function text(id,t){
+ const n=$(id);
+ if(typeof t!=='string')writePhrase(n,t);
+ else if(n.textContent!==t)n.textContent=t;
+}
 const option=(v,t)=>{const n=el('option',t);n.value=v;return n;};
 const forced=matchMedia('(forced-colors: active)'),audio=frenchBoundaryAudio();
 const words={link:'连诵标记','no-link':'明确不连诵'}, modes={bare:'固定底轨',reference:'合成参照',draft:'我的安排'};
@@ -27,16 +37,17 @@ function reflect(){
  $('commit').disabled=!s.decision||(s.decision==='link'&&s.startMs==null);
  $('lexical-toggle').setAttribute('aria-expanded',String(lexicalShown));$('lexical-panel').hidden=!lexicalShown;
  const t=s.decision==='no-link'?'不写入标记':s.startMs==null?'未定标记位置':s.startMs+'–'+(s.startMs+meta.markerMs)+' ms';
- text('selection',phrase(s.lane)+' · '+(words[s.decision]??'尚未选择')+' · '+t+'。必须点击写入才更改草稿。');
+ text('selection',withPhrase('',phrase(s.lane),' · '+(words[s.decision]??'尚未选择')+' · '+t+'。必须点击写入才更改草稿。'));
  if(lastLane!==s.lane){
   const shown=printedFrenchBoundary(meta,s.lane);
-  $('score').replaceChildren(shown.svg);$('score-text').replaceChildren(...shown.description.map(v=>el('li',v)));
+  const line=el('li');writePhrase(line,shown.heading);
+  $('score').replaceChildren(shown.svg);$('score-text').replaceChildren(line,...shown.description.slice(1).map(v=>el('li',v)));
   lastLane=s.lane;
  }
  if(draft!==lastDrawn){
   $('rows').replaceChildren(...meta.lanes.map(l=>{
    const n=draft.rows[l.id],w=n.startMs==null?'':n.startMs+'–'+(n.startMs+meta.markerMs)+' ms';
-   const e=el('li',l.text+' · '+(words[n.decision]??'未写')+(w?' · '+w:''));e.dataset.lane=l.id;
+   const e=el('li');e.append(french(l.text),' · '+(words[n.decision]??'未写')+(w?' · '+w:''));e.dataset.lane=l.id;
    if(n.startMs!=null)e.dataset.start=String(n.startMs);return e;
   }));
   lastDrawn=draft;
@@ -54,7 +65,7 @@ function setup(){
  const first=meta.lanes[0].id;
  selection={lane:first,...draft.rows[first]};part='all';lexicalShown=false;heard.clear();
  lastLane=null;
- $('lane').replaceChildren(...meta.lanes.map(l=>option(l.id,l.text)));
+ $('lane').replaceChildren(...meta.lanes.map(l=>{const n=option(l.id,l.text);n.lang='fr';return n;}));
  $('decision').replaceChildren(option('','选择连接或明确不连接'),...Object.entries(words).map(([a,b])=>option(a,b)));
  $('placement').replaceChildren(option('','选择标记开始时间'),...meta.detents.map(n=>option(String(n),n+' ms')));
  $('part').replaceChildren(...Object.entries(tracks).map(([a,b])=>option(a,b)));
@@ -104,13 +115,14 @@ async function hear(mode,button){
  const lane=selection.lane,track=part;
  const plan=auditionPlan(score,draft,{mode,lane,part:track});
  if(!plan.events.length){text('audio','这个路由里没有声响。没有标记不等于已经完成比较。');return;}
- const epoch=rev,label=modes[mode]+' · '+phrase(lane)+' · '+tracks[track];active=true;owner=button;$('stop').disabled=false;
- text('audio','正在启动：'+label+'。');
+ const epoch=rev,chosenPhrase=phrase(lane),before=modes[mode]+' · ',after=' · '+tracks[track];
+ active=true;owner=button;$('stop').disabled=false;
+ text('audio',withPhrase('正在启动：'+before,chosenPhrase,after+'。'));
  try{if(await audio.play(plan,({completed})=>{
   if(epoch!==rev)return;
   if(completed)heard.add(lane+':'+mode+':'+track);
-  stop(completed?label+'播放完毕。':'声音中断，未记为完整试听。',true);
- })&&epoch===rev)text('audio','正在试听：'+label+'。');}
+  stop(completed?withPhrase(before,chosenPhrase,after+'播放完毕。'):'声音中断，未记为完整试听。',true);
+ })&&epoch===rev)text('audio',withPhrase('正在试听：'+before,chosenPhrase,after+'。'));}
  catch{if(epoch===rev)stop('无法启动本地声音；可选择明确的词法核对。',true);}
 }
 for(const k of Object.keys(modes))$('play-'+k).addEventListener('click',e=>hear(k,e.currentTarget));
@@ -121,7 +133,9 @@ $('lexical-toggle').addEventListener('click',()=>{
  if(lexicalShown){
   const facts=lexicalEvidence(score);
   $('lexical-data').replaceChildren(...facts.lanes.map(x=>{
-   const n=el('li',x.text+'：'+(x.class==='h-muet'?'h muet，允许本题的 '+words.link:'h aspiré，'+words['no-link']+'，也不发 [h]')+'。');
+   const n=el('li'),soft=x.class==='h-muet';
+   n.append(french(x.text),'：',french(soft?'h muet':'h aspiré'),
+    (soft?'，允许本题的 '+words.link:'，'+words['no-link']+'，也不发 [h]')+'。');
    const a=el('a','原词核对');a.href=x.dictionary;a.rel='noreferrer';n.append(' ',a);return n;
   }));
   exposure.add(id);try{sessionStorage.setItem('fwr-lexical:'+id,'yes');}catch{/* page-local evidence retained */}
@@ -143,7 +157,7 @@ $('check').addEventListener('click',()=>{
  $('errors').replaceChildren(...Object.entries(r.checks).map(([k,v])=>el('li',(errors[k]??k)+'：'+(v?'符合':'请再核对'))));
  if(r.pass&&id==='guide'){unlocked=true;reflect();}
 });
-stage=mountFrenchBoundary($('canvas'),{onPreview:v=>text('preview',v?.text||'键盘预览：1 时间，2 决定。'),onPick:v=>{
+stage=mountFrenchBoundary($('canvas'),{onPreview:v=>text('preview',v?.notice||v?.text||'键盘预览：1 时间，2 决定。'),onPick:v=>{
  if(v.kind==='lane')chooseLane(v.lane);
  else if(v.kind==='decision'){if(v.lane&&selection.lane!==v.lane)chooseLane(v.lane);chooseDecision(v.decision);}
  else if(v.kind==='place'){if(v.lane&&selection.lane!==v.lane)chooseLane(v.lane);chooseTick(v.startMs);}

@@ -11,7 +11,8 @@
 <div class="ids-actions" role="group" aria-label="练习谱面"><button id="ids-guide" type="button" aria-pressed="true">导练</button><button id="ids-transfer" type="button" aria-pressed="false" disabled>独立换词</button></div>
 </header>
 <section class="ids-controls" id="ids-controls" tabindex="-1" aria-label="元音和闭塞时点">
-<div class="ids-inputs"><label>写入版本<select id="ids-take"></select></label><label>前元音结束<select id="ids-cut"></select></label><label>释放次数<select id="ids-release"></select></label><label>下一元音开始<select id="ids-next"></select></label></div>
+<p id="ids-take-key" class="ids-small">A 短闭塞，B 长闭塞。</p>
+<div class="ids-inputs"><label>写入版本<select id="ids-take" aria-describedby="ids-take-key"></select></label><label>前元音结束<select id="ids-cut"></select></label><label>释放次数<select id="ids-release"></select></label><label>下一元音开始<select id="ids-next"></select></label></div>
 <div class="ids-actions"><button type="button" id="ids-commit" class="ids-primary" disabled>写入这版时点</button><button type="button" id="ids-clear" disabled>清除此版</button><button type="button" id="ids-reference">听固定谱钟</button><button type="button" id="ids-play-a">听 A 短闭塞</button><button type="button" id="ids-play-b">听 B 长闭塞</button><button type="button" id="ids-stop" disabled>停止</button><label class="ids-mute"><input type="checkbox" id="ids-mute">静音</label></div>
 <p id="ids-selection" role="status"></p>
 </section>

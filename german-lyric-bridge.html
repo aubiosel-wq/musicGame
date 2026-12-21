@@ -18,9 +18,10 @@
 <div class="glb-row" role="group" aria-label="选择练习材料"><button type="button" id="glb-guide" aria-pressed="true">四拍导练</button><button type="button" id="glb-transfer" aria-pressed="false" disabled>三拍独立题</button></div>
 </header>
 <section class="glb-dock" id="glb-controls" tabindex="-1" aria-label="写入草稿与试听">
-<div class="glb-fields"><label>词语<select id="glb-word"></select></label>
+<div class="glb-fields"><label>词语<select id="glb-word" aria-describedby="glb-word-gloss"></select></label>
 <label>操作<select id="glb-kind"><option value="ipa">首元音</option><option value="carry">跨线方式</option><option value="bridge">辅音入口</option></select></label>
 <label>草稿候选<select id="glb-choice"></select></label></div>
+<p id="glb-word-gloss" class="glb-small"></p>
 <div class="glb-row"><button id="glb-commit" type="button">写入</button><button id="glb-source" type="button">听固定原谱</button><button id="glb-preview" type="button">听稿件时点</button><button id="glb-stop" type="button" disabled>停止</button></div>
 <p id="glb-selection" class="glb-status" aria-live="polite"></p><p id="glb-hover" class="glb-small" role="status"></p>
 </section>

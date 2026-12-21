@@ -22,6 +22,14 @@ const bankFor=(list,t)=>Math.floor(Math.max(0,list.indexOf(t))/DICTION_BANK_SIZE
 const tick=t=>t===null?'未写':'t'+t+' · '+t*study.tickMs+' ms';
 const numeral=s=>s===''?null:Number(s);
 const option=(label,value)=>new Option(label,value??'');
+const italianWord=value=>{
+ const word=document.createElement('span');word.lang='it';word.textContent=value;return word;
+};
+const takeOption=take=>{
+ // A and B are neutral lane IDs. Chinese role descriptions are kept on the
+ // surrounding field, so the native plain-text options can be tagged Italian.
+ const word=option(take.toUpperCase()+' · '+study.words[take].text,take);word.lang='it';return word;
+};
 const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' ms';
 const same=(a,b)=>Object.values(fields).every(k=>a[k]===b[k]);
 const started=r=>Object.values(fields).some(k=>r[k]!==null);
@@ -99,7 +107,7 @@ function showCharts(){
  }
 }
 function setup(){
- $('take').replaceChildren(...['a','b'].map(v=>option(names[v]+' · '+study.words[v].text,v)));
+ $('take').replaceChildren(...['a','b'].map(takeOption));
  $('cut').replaceChildren(option('未写',null),...study.endSlots.map(t=>option(tick(t),t)));
  $('next').replaceChildren(option('未写',null),...study.onsetSlots.map(t=>option(tick(t),t)));
  $('release').replaceChildren(option('未写',null),...study.releaseOptions.map(r=>option(r.label,r.id)));
@@ -112,11 +120,14 @@ function setup(){
  $('source').replaceChildren(...notes,piano);
  cards=Object.fromEntries(['a','b'].map(a=>{
   const wrap=document.createElement('section'),h=document.createElement('h3'),plot=document.createElement('div'),copy=document.createElement('p');
-  put(wrap,'take',a);say(h,names[a]+' · '+study.words[a].text);copy.className='ids-event-row';wrap.append(h,plot,copy);return [a,{wrap,plot,copy,row:null}];
+  put(wrap,'take',a);h.append(names[a]+' · ',italianWord(study.words[a].text));copy.className='ids-event-row';wrap.append(h,plot,copy);return [a,{wrap,plot,copy,row:null}];
  }));
  $('trajectories').replaceChildren(cards.a.wrap,cards.b.wrap);
  const short=study.rubric.short,long=study.rubric.long;
- say($('brief'),study.title+' · '+study.meter+'，每格 '+study.tickMs+' ms。'+study.words.a.text+'（'+study.words.a.meaning+'）和 '+study.words.b.text+'（'+study.words.b.meaning+'）是词例标记。仅本题：短 '+short.minMs+'–'+short.maxMs+' ms，长 '+long.minMs+'–'+long.maxMs+' ms；下一元音落在固定谱定时点，合成释放紧贴它之前。');
+ $('brief').replaceChildren(study.title+' · '+study.meter+'，每格 '+study.tickMs+' ms。',
+  italianWord(study.words.a.text),'（'+study.words.a.meaning+'）和 ',italianWord(study.words.b.text),
+  '（'+study.words.b.meaning+'）是词例标记。仅本题：短 '+short.minMs+'–'+short.maxMs+' ms，长 '+long.minMs+'–'+long.maxMs+
+  ' ms；下一元音落在固定谱定时点，合成释放紧贴它之前。');
 }
 function reflect(){
  for(const [control,key] of Object.entries(fields))$(control).value=pending[key]??'';
