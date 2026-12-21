@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111c2a">
+<meta name="description" content="在两条三维声源轨上设置模拟早期反射，区分同时到达的声音、相减后静默，以及没有任何声响到达。">
+<title>回声叠合实验台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/impulse-overlap-bench.css">
+<script type="module" src="./src/impulse-overlap-bench-game.js"></script>
+</head>
+<body>
+<a class="iob-skip" href="#iob-controls">跳到原生操作台</a>
+<header class="iob-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / ACOUSTIC RESEARCH</span></header>
+<main id="iob-main" data-case="guide" data-tap="early">
+  <header class="iob-intro">
+    <div><p class="iob-kicker" lang="en">ACOUSTIC LAB · 07 / ARRIVAL</p><h1>回声叠合实验台</h1>
+    <p>在两条声源轨上移动反射的到达点。两路声音在同一时刻相遇，不能只数有几路：把每路的有符号系数相加，才知道这里会增强还是抵消。</p></div>
+    <div class="iob-actions" role="group" aria-label="选择工单">
+      <button type="button" id="iob-guide" data-iob-case="guide" aria-pressed="true">01 · 引导</button>
+      <button type="button" id="iob-transfer" data-iob-case="transfer" aria-pressed="false">02 · 独立换例</button>
+    </div>
+  </header>
+  <section class="iob-order" aria-labelledby="iob-order-title">
+    <div><p class="iob-kicker" lang="en">SCORE / TWO INPUT PULSES</p><h2 id="iob-order-title">双脉冲与核对点</h2></div>
+    <div><p id="iob-brief"></p><p id="iob-sources" class="iob-data"></p><p id="iob-room-landmarks" class="iob-data"></p><p id="iob-target" class="iob-data"></p>
+      <details id="iob-guide-help"><summary>展开引导提示</summary>
+      <p>每个反射都作用于两次输入。从脉冲出发，到达时刻等于它的出发时刻加反射延迟；到达的有符号系数等于输入系数乘反射系数。再找哪些到达落在同一个核对窗。</p></details>
+    </div>
+  </section>
+  <div class="iob-workbench">
+    <section class="iob-panel iob-stage" aria-labelledby="iob-stage-title">
+      <p class="iob-kicker" lang="en">RAY DECK / TIME AND POLARITY</p>
+      <h2 id="iob-stage-title">两条时间轨 · 同一条核对线</h2>
+      <canvas id="iob-canvas" aria-hidden="true"></canvas>
+      <p id="iob-fallback" hidden>当前不使用画布。下方的到达记录与原生按钮仍能进行相同的预测、核对和试听。</p>
+      <p class="iob-note">两条纵深不同的轨道是两次输入。横向为毫秒，柱高随系数大小改变；向下表示负极性，不是音量为负。点画布上的「早反射」或「晚反射」只预选位置，不改写工单。</p>
+      <p id="iob-scene-note" class="iob-small" role="status"></p>
+      <div class="iob-arrivals" role="group" aria-label="当前草稿各路到达">
+        <p id="iob-arrival-first"></p><p id="iob-arrival-second"></p><p id="iob-empty" data-count="0"></p>
+      </div>
+    </section>
+    <section class="iob-panel iob-controls" id="iob-controls" tabindex="-1" aria-labelledby="iob-controls-title">
+      <p class="iob-kicker" lang="en">ROUTE / PREDICT / VERIFY</p>
+      <h2 id="iob-controls-title">设置延迟，再预测叠合</h2>
+      <p class="iob-note">直达路径固定为 0 ms、系数 +1。各反射的系数固定，只改延迟。重建目标后，预测该目标在核对点的合计系数。</p>
+      <div id="iob-taps" class="iob-controls-stack"></div>
+      <fieldset><legend>预测目标在核对点的合计系数</legend><div id="iob-choice-prediction" class="iob-options"></div></fieldset>
+      <div class="iob-actions">
+        <button type="button" id="iob-check" class="iob-primary">核对工单</button>
+        <button type="button" id="iob-reset">清空本工单</button>
+      </div>
+      <p id="iob-result" role="status" data-state="unsubmitted">写入两条反射延迟和一项预测，再核对。</p>
+      <p id="iob-witness" class="iob-note" hidden></p>
+    </section>
+  </div>
+  <section class="iob-panel iob-listen" aria-labelledby="iob-listen-title">
+    <div><p class="iob-kicker" lang="en">AURAL WITNESS / SYNTHETIC</p><h2 id="iob-listen-title">把同一段输入送进不同路径</h2>
+      <p class="iob-note">目标、同数错位反例与当前草稿都是合成声。反例有相同数量的反射，时间不同。试听不提交或计分。</p></div>
+    <div><div class="iob-actions" role="group" aria-label="试听选项">
+      <button type="button" id="iob-dry" aria-pressed="false">听原始双脉冲</button>
+      <button type="button" id="iob-room" aria-pressed="false">听首脉冲室内响应</button>
+      <button type="button" id="iob-target-audio" aria-pressed="false">听目标</button>
+      <button type="button" id="iob-foil" aria-pressed="false">听同数错位反例</button>
+      <button type="button" id="iob-preview" aria-pressed="false" disabled>听当前草稿</button>
+      <button type="button" id="iob-stop" disabled>停止</button>
+    </div><p id="iob-audio" data-state="idle" data-kind="" role="status">主动按下试听才播放声音。</p></div>
+  </section>
+  <footer class="iob-footer">
+    <a href="./learning-atlas.html#impulse-overlap-bench">↶ 返回学习图谱</a>
+    <a href="./early-field.html">早期声场练习</a>
+    <p>技术参考：<a href="https://ocw.mit.edu/courses/21m-361-composing-with-computers-i-electronic-music-composition-spring-2008/8ee1a8079cda2a8f24d79cd429d097db_lab3_1.pdf#page=15" lang="en">MIT 21M.361 · Audio Lab 3</a>。本科课程背景：<a href="https://college.berklee.edu/courses/ep-320" lang="en">Berklee EP-320 · Mixing Techniques for Electronic Music</a>。这里是有限、单声道的线性卷积教学模型，不是实测空间、混响器校准或历史录音。</p>
+  </footer>
+</main>
+</body>
+</html>
