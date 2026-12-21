@@ -27,6 +27,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'shakuhachi-notation-room') return ['shakuhachi-notation-room.cjs','shakuhachi-pitch-gesture.cjs','shakuhachi-pitch-gesture-pcm.cjs'];
     if (id === 'compressor-studio') return ['compressor-studio.cjs','sidechain-ducking.cjs','sidechain-ducking-pcm.cjs'];
     if (id === 'functional-keyboard') return ['functional-keyboard.cjs','functional-keyboard-anticipation.cjs'];
+    if (id === 'timpani-change-deck') return ['timpani-change-deck.cjs','timpani-gliss.cjs'];
     if (id === 'adaptive-score') return ['adaptive-score.cjs','adaptive-score-commitment.cjs'];
     if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs'];
     if (id === 'agbadza-response-court') return ['agbadza-response-court.cjs','agbadza-response-court-pcm.cjs'];

@@ -4,7 +4,9 @@
 <title>定音鼓换音工作台 · Overtone Music Academy</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/timpani-change-deck.css">
+<link rel="stylesheet" href="./src/timpani-gliss.css">
 <script type="module" src="./src/timpani-change-deck-game.js"></script>
+<script type="module" src="./src/timpani-gliss-game.js"></script>
 </head><body>
 <a class="tcd-skip" href="#tcd-editor">跳到原生鼓位与调音窗</a>
 <header class="tcd-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#timpani-change-deck">返回学院图谱</a></header>
@@ -18,6 +20,67 @@
 <button id="tcd-transfer" type="button" aria-pressed="false">独立换例</button>
 </div>
 </header>
+<div class="tgl-entry">
+<button id="tgl-open" type="button" aria-expanded="false" aria-controls="tgl-exercise">打开进阶 · 滑音踏板</button>
+<p>同样的两个端点，可以是一击滑过、止音后重击，或突然跳音。</p>
+</div>
+<section id="tgl-exercise" class="tcd-card tgl-room" aria-labelledby="tgl-title" hidden>
+<header class="tgl-head">
+<div><p class="tcd-kicker">TIMBRE LAB / PEDAL GLISSANDO</p><h2 id="tgl-title" tabindex="-1">滑音踏板台</h2></div>
+<button type="button" id="tgl-close">关闭进阶</button>
+</header>
+<p class="tgl-intro">这张工单只用一只鼓。先击鼓，再在规定时间扳动踏板；听鼓在踏板移动时是否一直发声。原来的无声换定音练习仍在下方。</p>
+<div class="tcd-actions" id="tgl-cases" role="group" aria-label="滑音方向">
+<button type="button" data-tgl-case="guide" aria-pressed="true">01 上行导练</button>
+<button type="button" data-tgl-case="transfer" aria-pressed="false">02 下行换例</button>
+</div>
+<div class="tgl-layout">
+<section class="tgl-stage" aria-labelledby="tgl-bowl">
+<div class="tgl-stage-head"><strong id="tgl-bowl"></strong><span id="tgl-clock">等候试听</span></div>
+<canvas id="tgl-canvas" aria-hidden="true"></canvas>
+<p id="tgl-fallback" hidden>透视鼓台不可用。以下时间、终音与试听控件可完成同一练习。</p>
+<p class="tgl-note">铜色线对应有声段，白点是单独的起音。虚线表示踏板移动而没有发声。点击踏板条设置终音；点击时间牌写入当前选中的窗沿。</p>
+<div class="tcd-actions" id="tgl-arms" role="group" aria-label="时间牌写入端点">
+<button type="button" data-tgl-arm="start" aria-pressed="true">时间牌设起点</button>
+<button type="button" data-tgl-arm="end" aria-pressed="false">时间牌设终点</button>
+</div>
+</section>
+<section class="tgl-work" aria-labelledby="tgl-case">
+<h3 id="tgl-case"></h3><p id="tgl-brief"></p>
+<fieldset><legend>1 · 鼓声怎样跨过踏板窗</legend>
+<div class="tcd-actions" id="tgl-modes">
+<button type="button" data-tgl-mode="gliss" aria-pressed="false">一击连滑</button>
+<button type="button" data-tgl-mode="silent" aria-pressed="false">止音 · 移动 · 重击</button>
+<button type="button" data-tgl-mode="step" aria-pressed="false">一击跳音</button>
+</div></fieldset>
+<fieldset><legend>2 · 写入踏板行程</legend>
+<div class="tgl-fields">
+<label for="tgl-start">移动起点<select id="tgl-start"></select></label>
+<label for="tgl-end">移动终点<select id="tgl-end"></select></label>
+<label for="tgl-pitch">终点定音<select id="tgl-pitch"></select></label>
+</div></fieldset>
+<p class="tgl-read" id="tgl-written" aria-live="polite" aria-atomic="true"></p>
+<div class="tcd-actions" role="group" aria-label="滑音草稿试听">
+<button id="tgl-play" class="tcd-primary" type="button" aria-pressed="false">试听当前草稿</button>
+<button id="tgl-stop" type="button" disabled>停止滑音试听（Esc）</button>
+</div>
+<div class="tgl-demos" id="tgl-demos">
+<p class="tgl-note">导练对照使用相同窗沿和终音。听示例不会改你的草稿。</p>
+<div class="tcd-actions" role="group" aria-label="同端点对照案例">
+<button type="button" data-tgl-demo="gliss" aria-pressed="false">听连续滑音</button>
+<button type="button" data-tgl-demo="silent" aria-pressed="false">听止音重击</button>
+<button type="button" data-tgl-demo="step" aria-pressed="false">听突然跳音</button>
+</div></div>
+<p id="tgl-status" class="tgl-note" role="status">播放的是简化合成鼓声。</p>
+<div class="tcd-actions">
+<button id="tgl-check" class="tcd-primary" type="button" disabled>核对行程</button>
+<button id="tgl-reset" type="button">清空这一轮</button>
+</div>
+<p id="tgl-result" tabindex="-1" role="status">核对草稿不等于验证真人演奏。</p><ul id="tgl-checks"></ul>
+</section>
+</div>
+<p class="tgl-note">这里的踏板速度、音区及响音衰减是两套原创工单的规定。剪切、跳音或滑音示意均不模拟真实踏板行程、脚法、鼓膜或所处空间。</p>
+</section>
 <div class="tcd-deck">
 <section id="tcd-stage" class="tcd-card tcd-stage" tabindex="-1" aria-labelledby="tcd-title">
 <div class="tcd-stage-head"><div><p class="tcd-kicker">BOWL DECK / FIXED SCORE</p><h2 id="tcd-title">四只鼓与不可移动的原谱</h2></div><p id="tcd-location">等待选鼓与原谱事件。</p></div>

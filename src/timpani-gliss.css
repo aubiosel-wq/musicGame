@@ -1,0 +1,24 @@
+.tgl-entry{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .75rem;margin:0 0 .9rem;padding:.65rem .76rem;border:1px solid #8a877a;border-radius:.68rem;background:#2b3b45}
+.tgl-entry p{margin:0;color:var(--quiet);font-size:.9rem}
+.tgl-room{margin:0 0 1rem;background:radial-gradient(ellipse 48% 38% at 24% 10%,#6c584d55,transparent),linear-gradient(145deg,#35424a,#263a46);overflow-wrap:anywhere}
+.tgl-head,.tgl-stage-head{display:flex;justify-content:space-between;align-items:center;gap:.36rem .7rem;flex-wrap:wrap}
+.tgl-head h2{margin:.22rem 0 .15rem}
+.tgl-intro{max-width:49rem;margin:.48rem 0 .72rem}
+.tgl-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.72rem;margin:.65rem 0 .5rem}
+.tgl-stage,.tgl-work{min-width:0;padding:.6rem;border:1px solid #859798;border-radius:.62rem;background:#263944}
+.tgl-stage-head{margin:.1rem 0 .47rem}.tgl-stage-head span{font-size:.78rem;color:var(--mint)}
+#tgl-canvas{height:clamp(300px,39vw,468px);background:#253945;border-color:#94a099}
+.tgl-note{margin:.45rem 0;font-size:.84rem}.tgl-read,#tgl-result{margin:.45rem 0 .35rem;min-height:1.35em}
+.tgl-work h3{font-size:1.12rem;margin:.12rem 0}
+.tgl-work fieldset{min-width:0;margin:.48rem 0;padding:.38rem .48rem .5rem;border:1px solid #839297;border-radius:.45rem}
+.tgl-work legend{font-size:.86rem;padding:0 .22rem;color:#f8d3aa}
+.tgl-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem}
+.tgl-fields label{font-size:.82rem;display:grid;min-width:0;gap:.18rem}.tgl-fields select{width:100%;padding:.38rem .25rem}
+.tgl-demos{margin:.55rem 0 .25rem;border:1px solid #788d94;border-radius:.42rem;padding:.34rem .42rem}
+#tgl-result[data-pass=true],#tgl-checks [data-pass=true]{color:#ccf1da}
+#tgl-result[data-pass=false],#tgl-checks [data-pass=false]{color:#ffe0bd}
+#tgl-checks{padding-inline-start:1.34rem;margin:.36rem 0;font-size:.85rem}
+.tgl-room button,.tgl-entry button{min-width:44px;min-height:44px}
+@media(max-width:840px){.tgl-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:365px){.tgl-stage,.tgl-work{padding:.47rem}.tgl-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.tgl-fields label:last-child{grid-column:1/-1}}
+@media(forced-colors:active){.tgl-room,.tgl-stage,.tgl-work,.tgl-demos,.tgl-work fieldset{border-color:CanvasText}}
