@@ -64,6 +64,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'harp-string-sweep') return ['harp-string-sweep.cjs','harp-string-sweep-pcm.cjs'];
     if (id === 'crossfade-power-deck') return ['crossfade-power-deck.cjs','crossfade-power-deck-pcm.cjs'];
     if (id === 'ring-sideband') return ['ring-sideband.cjs','ring-sideband-pcm.cjs'];
+    if (id === 'sequence-staircase') return ['sequence-staircase.cjs','sequence-staircase-pcm.cjs'];
     if (id === 'metric-pivot-deck') return ['metric-pivot-deck.cjs','metric-pivot-deck-pcm.cjs'];
     if (id === 'harp-pedal-banks') return ['harp-pedal-banks.cjs','harp-pedal-banks-pcm.cjs'];
     if (id === 'diminished-voice-route') return ['diminished-voice-route.cjs','diminished-voice-route-pcm.cjs'];

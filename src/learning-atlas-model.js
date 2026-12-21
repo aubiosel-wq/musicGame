@@ -11,6 +11,7 @@ export const DISTRICTS = Object.freeze([
 
 const DESCRIPTIONS = Object.freeze({
   'metric-pivot-deck': { area:'score', focus:'在节拍调制中让旧时值等于新的四分拍，比较四分三连音、附点四分音符和换速后的实际间距。', before:['tempo-trajectory','rhythmic-scaling'] },
+  'sequence-staircase': { area:'score', focus:'同一动机在调内模进和精确模进下可能不同；锁定新起点，分别核对半音关系和记谱。', before:['motif-studio','spelling-studio'] },
   'ring-sideband': { area:'sound', focus:'把两路正弦波送进相加或相乘的信号节点，从频谱验证原频率、和频与差频。', before:['mix-control-room','crossfade-power-deck'] },
   'crossfade-power-deck': { area:'sound', focus:'在双轨间切换线性淡化与等功率淡化，判断同相或零相关信号在中点的功率。', before:['mix-control-room','impulse-overlap-bench'] },
   'harp-string-sweep': { area:'stage', focus:'设置竖琴七踏板，从指定方向扫过七根实体弦，区分等音、音级集合和实际起音次数。', before:['harp-pedal-banks','orchestration-desk'] },

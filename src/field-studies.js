@@ -199,6 +199,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'harp-string-sweep', file: 'harp-string-sweep.html', title: '竖琴七弦扫奏台', icon: 'pitch', area: 'stage' }),
   Object.freeze({ id: 'crossfade-power-deck', file: 'crossfade-power-deck.html', title: '交叉淡化台', icon: 'studio', area: 'sound' }),
   Object.freeze({ id: 'ring-sideband', file: 'ring-sideband.html', title: '环形调制实验台', icon: 'studio', area: 'sound' }),
+  Object.freeze({ id: 'sequence-staircase', file: 'sequence-staircase.html', title: '模进阶梯工坊', icon: 'layers', area: 'score' }),
   Object.freeze({ id: 'metric-pivot-deck', file: 'metric-pivot-deck.html', title: '节拍换轨桥', icon: 'rhythm', area: 'score' }),
 ]);
 

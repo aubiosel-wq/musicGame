@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c29">
+<meta name="description" content="在立体引导轨上移动三音动机，比较调内模进与精确模进。">
+<title>模进阶梯工坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/sequence-staircase.css">
+<script type="module" src="./src/sequence-staircase-game.js"></script>
+</head>
+<body>
+<a class="seq-skip" href="#seq-controls">跳到原生操作台</a>
+<header class="seq-top">
+  <a href="./index.html">← 返回音乐学院</a>
+  <span lang="en">OVERTONE / MOTIF WORKSHOP</span>
+</header>
+<main id="seq-main" data-case="guide" data-rule="" data-note0="" data-note1="">
+  <header class="seq-hero">
+    <div>
+      <p class="seq-kicker" lang="en">COMPOSITION STUDIO <span>/</span> SEQUENCE</p>
+      <h1>模进阶梯工坊</h1>
+      <p>同一个动机换了起点：是让每一步留在原调的音阶里，还是让半音间距原样移动？选一条轨，再安放剩下两张音牌。</p>
+    </div>
+    <nav class="seq-buttons seq-cases" aria-label="工单">
+      <button type="button" data-seq-case="guide" aria-pressed="true"><small>01</small> 引导工单</button>
+      <button type="button" data-seq-case="transfer" aria-pressed="false"><small>02</small> 独立换例</button>
+    </nav>
+  </header>
+  <section class="seq-brief" aria-labelledby="seq-brief-title">
+    <div>
+      <p class="seq-kicker" lang="en">MOTIF / WORK ORDER</p>
+      <h2 id="seq-brief-title">搬运工单</h2>
+    </div>
+    <div>
+      <p id="seq-case-summary"></p>
+      <p id="seq-case-task"></p>
+      <details id="seq-guide-help">
+        <summary>展开引导提示</summary>
+        <p>把每个音都按原来在音阶中的相对级数搬高，音名依序向上三度。本题是 C 大调，只用自然音；某一步的半音数可以变化。另一条轨会保留半音间距，而不保证所有音都留在本调。</p>
+      </details>
+    </div>
+  </section>
+  <div class="seq-grid">
+    <section class="seq-panel seq-stage" aria-labelledby="seq-stage-title">
+      <p class="seq-kicker" lang="en">SOURCE / SHIFT / LANDING</p>
+      <h2 id="seq-stage-title">动机站台 · 模进阶梯</h2>
+      <div class="seq-key" aria-hidden="true"><span><i></i>原动机</span><span><i></i>固定起点</span><span><i></i>草稿音牌</span></div>
+      <canvas id="seq-canvas" aria-hidden="true"></canvas>
+      <p id="seq-fallback" class="seq-readout" hidden>画布不可用或屏幕过窄。可使用下面的文字与原生按钮完成同一工单；声音是否可用另行提示。</p>
+      <p class="seq-note seq-stage-note">横向是原来的起音次序，纵向每格相差一个半音。点按轨道和音牌写入草稿；轨道不会替你填音。同音高的异名音位于同一高度，但记谱另行核对。</p>
+      <p id="seq-draft" class="seq-readout" role="status">尚未选轨或安放音牌。</p>
+      <section class="seq-listen" aria-labelledby="seq-listen-title">
+        <p class="seq-kicker" lang="en">MONITOR / A–B</p>
+        <h3 id="seq-listen-title">监听台</h3>
+        <p class="seq-note">原动机与已安放的草稿保留同一组三个起音。选择轨道不会改变你草稿里的声音。</p>
+        <div class="seq-buttons seq-auditions">
+          <button type="button" id="seq-source" aria-pressed="false">试听原动机</button>
+          <button type="button" id="seq-preview" aria-pressed="false" disabled>试听已安放草稿</button>
+          <button type="button" id="seq-stop" disabled>停止试听</button>
+        </div>
+        <p id="seq-audio" role="status" data-state="idle" data-kind="">只在主动按下试听时播放。</p>
+      </section>
+    </section>
+    <section id="seq-controls" class="seq-panel seq-controls" tabindex="-1" aria-labelledby="seq-controls-title">
+      <p class="seq-kicker" lang="en">ROUTE / NOTES / REVIEW</p>
+      <h2 id="seq-controls-title">操作台</h2>
+      <p id="seq-anchor" class="seq-note"></p>
+      <fieldset>
+        <legend>1 · 选择搬运轨道</legend>
+        <div class="seq-buttons">
+          <button type="button" data-seq-rule="tonal" aria-pressed="false">调内模进</button>
+          <button type="button" data-seq-rule="real" aria-pressed="false">精确模进</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · 安放第 2 音</legend>
+        <div id="seq-note0" class="seq-buttons seq-choices"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · 安放第 3 音</legend>
+        <div id="seq-note1" class="seq-buttons seq-choices"></div>
+      </fieldset>
+      <button type="button" id="seq-check" class="seq-check" disabled>核对工单</button>
+      <section id="seq-receipt" class="seq-receipt" aria-labelledby="seq-receipt-title" data-state="unsubmitted" data-rule="" data-pitch0="" data-spelling0="" data-pitch1="" data-spelling1="">
+        <h3 id="seq-receipt-title">工单回执</h3>
+        <p id="seq-feedback" role="status">选择轨道和两张音牌后再核对。</p>
+        <p id="seq-explanation" hidden></p>
+        <p id="seq-first" class="seq-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="seq-footer">
+    <p>两段动机为原创，用于区分这两类移位。调内处理不等于转调；此工单的规定写法不等于所有音乐语境的唯一写法。</p>
+    <p>术语参考：<a href="https://myweb.fsu.edu/nrogers/Handouts/Diatonic_Sequence_Handout.pdf" lang="en">Florida State University · Diatonic Sequence</a>。接续练习：<a href="./motif-studio.html">动机工坊</a>、<a href="./fugue-answer-atelier.html">赋格应答工房</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
