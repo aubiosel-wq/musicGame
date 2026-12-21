@@ -1,0 +1,61 @@
+:root {
+  color-scheme:dark; --ink:#f7efff; --muted:#e0d3e3; --bright:#f9dcad;
+  --card:#241f31; --alt:#342940; --line:#887292; --aqua:#9eead9;
+  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#151521; color:var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; min-inline-size:0; background:radial-gradient(ellipse at 45% 0,#30243c 0,#1b1927 49%,#151521 88%)}
+main{max-inline-size:1220px;margin:auto;padding:clamp(12px,3vw,35px);overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.55rem);letter-spacing:.04em;color:#f7e5fb;margin:3px 0}
+h2{font-size:1.17rem;margin-bottom:.3rem}
+h3{font-size:1rem;margin-bottom:.25rem}
+a{color:var(--aqua)}
+a:focus-visible,button:focus-visible,summary:focus-visible,#rt-controls:focus-visible{outline:3px solid #f9dcad;outline-offset:2px}
+.rt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px clamp(12px,3vw,34px);min-block-size:56px;border-bottom:1px solid var(--line)}
+.rt-top a{display:inline-flex;align-items:center;min-block-size:44px}
+.rt-top span,.rt-kicker{font-size:.68rem;letter-spacing:.12em;font-weight:700;color:var(--bright)}
+.rt-top span{text-align:right}
+.rt-skip{position:absolute;inset:4px auto auto 4px;z-index:4;transform:translateY(-160%);padding:12px;background:#271f37;color:var(--ink)}
+.rt-skip:focus{transform:none}
+.rt-hero,.rt-brief,.rt-layout,.rt-action{display:grid;gap:12px;align-items:start;min-inline-size:0}
+.rt-hero{grid-template-columns:minmax(0,1.6fr) minmax(240px,.75fr);margin-block-end:14px;align-items:center}
+.rt-hero .rt-cases{align-self:end}
+.rt-action{gap:7px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.rt-brief{grid-template-columns:minmax(125px,.65fr) minmax(0,1.85fr);background:#292137;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-block-end:13px}
+#rt-announced{font-size:.9rem;font-weight:720;color:#f8ddad}
+.rt-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.rt-panel{padding:clamp(8px,2vw,19px);background:var(--card);border:1px solid var(--line);border-radius:11px;min-inline-size:0}
+fieldset{margin:12px 0;border:1px solid var(--line);padding:6px 8px 8px;border-radius:7px;min-inline-size:0}
+legend{padding:0 4px;color:var(--bright);font-size:.87rem;font-weight:700}
+button{cursor:pointer;min-block-size:44px;min-inline-size:44px;padding:6px 8px;border:1px solid #aa93af;border-radius:6px;color:var(--ink);background:#382d46;font:inherit;line-height:1.24;font-size:.86rem}
+button:hover:not(:disabled){background:#654b69}
+button[aria-pressed="true"]{background:#30524f;border-color:#aaf0d1;color:#f4fff9;font-weight:750}
+button:disabled{cursor:not-allowed;opacity:.7}
+#rt-submit:not(:disabled){background:#754a38;border-color:#f6cb93}
+#rt-stage{display:block;width:100%;height:365px;max-width:100%;margin:10px 0;background:#1b1928;border:1px solid var(--line);border-radius:8px;touch-action:manipulation;cursor:pointer}
+details{min-inline-size:0}
+summary{cursor:pointer;min-block-size:44px;display:list-item;padding-block:10px;color:#f4d4ab;font-weight:700}
+summary+p,caption{font-size:.83rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.83rem;table-layout:fixed}
+caption{text-align:start;padding-bottom:.35rem}
+th,td{text-align:start;vertical-align:top;border:1px solid #6c586f;padding:4px;overflow-wrap:anywhere}
+td:last-child{font-variant-numeric:tabular-nums}
+th{font-weight:700;background:#352942}
+.rt-note{font-size:.86rem;color:var(--muted)}
+.rt-draft,.rt-receipt{border:1px solid var(--line);border-radius:7px;background:#2e263b;padding:8px;margin:10px 0}
+.rt-receipt[data-state="pass"]{border-color:var(--aqua)}
+.rt-receipt[data-state="retry"]{border-color:#ffd495}
+#rt-feedback{font-weight:650}
+#rt-explanation,#rt-first{margin-top:.4rem}
+footer{padding-block-start:15px}
+[hidden]{display:none!important}
+@media(max-width:790px){.rt-hero,.rt-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.rt-brief{grid-template-columns:1fr;gap:5px}.rt-top span{max-inline-size:46%}}
+@media(forced-colors:active){
+  :root{background:Canvas;color:CanvasText}
+  .rt-panel,.rt-brief,.rt-receipt,.rt-draft,button{border-color:ButtonText}
+  button[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-4px}
+  :focus-visible{outline-color:Highlight!important}
+}

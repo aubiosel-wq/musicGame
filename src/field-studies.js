@@ -203,6 +203,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'field-comparison', file: 'field-comparison.html', title: '田野录音配对室', icon: 'library', area: 'culture' }),
   Object.freeze({ id: 'response-design', file: 'response-design.html', title: '回应方式设计台', icon: 'layers', area: 'stage' }),
   Object.freeze({ id: 'sample-fold', file: 'sample-fold.html', title: '采样折返实验台', icon: 'layers', area: 'sound' }),
+  Object.freeze({ id: 'release-timeline', file: 'release-timeline.html', title: '发片倒排调度台', icon: 'layers', area: 'field' }),
   Object.freeze({ id: 'metric-pivot-deck', file: 'metric-pivot-deck.html', title: '节拍换轨桥', icon: 'rhythm', area: 'score' }),
 ]);
 

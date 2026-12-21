@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171923">
+<meta name="description" content="沿立体发片时间轴并行安排母带与封面，核对交付边界。">
+<title>发片倒排调度台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/release-timeline.css">
+<script type="module" src="./src/release-timeline.js"></script>
+</head>
+<body>
+<a class="rt-skip" href="#rt-controls">跳到原生排程台</a>
+<header class="rt-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / RELEASE OPERATIONS</span></header>
+<main id="rt-main" data-case="guide">
+  <header class="rt-hero">
+    <div><p class="rt-kicker" lang="en">STATION 08 / RELEASE PLANNING</p><h1>发片倒排调度台</h1>
+      <p>从公开日期往前倒排。母带和封面可以同时制作，但只有两版材料都完成，质检才能开工。接收完成后才可发片。</p></div>
+    <nav class="rt-action rt-cases" aria-label="切换工单"><button type="button" id="rt-guide" aria-pressed="true">01 · 引导</button><button type="button" id="rt-transfer" aria-pressed="false">02 · 独立换例</button></nav>
+  </header>
+  <section class="rt-brief" aria-labelledby="rt-case-title">
+    <div><p class="rt-kicker" lang="en">BRIEF / DATE PROMISE</p><h2 id="rt-case-title">发片工单</h2><p id="rt-announced"></p></div>
+    <div><p id="rt-goal"></p><details id="rt-help"><summary>展开引导：如何读工期？</summary><p>第 0 日是模拟项目起点。「第 0 日开始，耗时 3 日」占用第 0、1、2 日，第 3 日可无缝交接。母带、封面独立排，后续两步不能抢跑。</p></details></div>
+  </section>
+  <div class="rt-layout">
+    <section class="rt-panel" aria-labelledby="rt-wall-title">
+      <p class="rt-kicker" lang="en">01 / PRODUCTION WALL</p><h2 id="rt-wall-title">立体排程墙</h2>
+      <p class="rt-note">点一个工序轨道，再点下排日标写入开工日。条块的长度就是这项工序的工期；针线表示材料交接，虚线表示所选发片日。</p>
+      <canvas id="rt-stage" aria-hidden="true" data-targets="[]"></canvas>
+      <p id="rt-fallback" class="rt-note" hidden>画布不可用。原生排程台与下方时间账本保留同一工单、工期和判分。</p>
+      <details id="rt-ledger" open>
+        <summary>查看排程账本</summary>
+        <table><caption>时间窗为左闭右开；完成日不再占用。提交前，账本只显示草稿。</caption>
+          <thead><tr><th scope="col">工序</th><th scope="col">最早／工期</th><th scope="col">开始 → 完成</th></tr></thead>
+          <tbody id="rt-rows"></tbody>
+        </table>
+      </details>
+    </section>
+    <section class="rt-panel" id="rt-controls" tabindex="-1" aria-labelledby="rt-controls-title">
+      <p class="rt-kicker" lang="en">02 / EDIT AND SIGN</p><h2 id="rt-controls-title">原生排程台</h2>
+      <fieldset><legend>先选要安排的工序</legend><div id="rt-tasks" class="rt-action rt-choices"></div></fieldset>
+      <fieldset><legend id="rt-days-legend">为当前工序写入开工日</legend><div id="rt-days" class="rt-action rt-choices"></div></fieldset>
+      <fieldset><legend>选择发片日</legend><div id="rt-dates" class="rt-action rt-choices"></div></fieldset>
+      <fieldset id="rt-ack"><legend>独立登记日期决定</legend><div class="rt-action rt-choices">
+        <button type="button" id="rt-keep" aria-pressed="false">保留原日期</button>
+        <button type="button" id="rt-move" aria-pressed="false">登记改期</button>
+      </div></fieldset>
+      <p id="rt-draft" class="rt-draft" data-master="" data-art="" data-validation="" data-intake="" data-release="" data-decision=""></p>
+      <div class="rt-action rt-submit-row"><button type="button" id="rt-submit" disabled>核对调度工单</button><button type="button" id="rt-reset">重置草稿</button></div>
+      <section class="rt-receipt" id="rt-receipt" aria-labelledby="rt-receipt-title" data-state="idle" data-first="" data-readiness="" data-dependencies="" data-frontier="" data-decision="">
+        <h3 id="rt-receipt-title">调度回执</h3>
+        <p id="rt-feedback" role="status">排完四项工序，再选择发片日并明确登记决定。</p>
+        <p id="rt-explanation" hidden></p>
+        <p id="rt-first" class="rt-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <footer class="rt-note">
+    <p>所有日期、材料与工期均为虚构。此处不试听、不发片、不接触平台，也不估计实际发行商处理时长。</p>
+    <p>课程背景：<a href="https://online.berklee.edu/courses/project-management-for-musicians" lang="en">Berklee Online · Project Management for Musicians</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
