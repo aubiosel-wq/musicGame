@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#201b24">
+<meta name="description" content="在三维乐句轨道比较相同起音数量、不同单位长度的延续，让乐句在终止前真正缩短。">
+<title>乐句碎片工坊 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/sentence-fragmentation.css">
+<script type="module" src="./src/sentence-fragmentation-game.js"></script>
+</head>
+<body>
+<a class="sf-skip" href="#sf-controls">跳到原生操作台</a>
+<header class="sf-top"><a href="./index.html">← 返回音乐学院</a><span>OVERTONE / COMPOSITION</span></header>
+<main id="sf-main" data-case="guide">
+<header class="sf-intro">
+<p class="sf-label"><span>FORM WORKSHOP</span><span>02 → 01</span></p>
+<h1>乐句碎片工坊</h1>
+<p>两个两小节的单位先建立基本乐思。进到延续，抽取其中可认出的材料，写成更短的单位，再让固定终止接手。音符变多或和弦换快，不自动等于乐思分成了两段。</p>
+</header>
+<div class="sf-modes" role="group" aria-label="练习卷">
+<button id="sf-guide" type="button" aria-pressed="true">01 · 导练</button>
+<button id="sf-transfer" type="button" aria-pressed="false">02 · 独立新卷</button>
+</div>
+<div class="sf-body">
+<section class="sf-panel sf-scene" aria-labelledby="sf-scene-title">
+<p class="sf-label">PRESENTATION / CONTINUATION / CADENCE</p>
+<h2 id="sf-scene-title">从两小节跨度走向一小节跨度</h2>
+<canvas id="sf-canvas" aria-hidden="true"></canvas>
+<p id="sf-fallback" hidden class="sf-note">三维画面不可用。工位按钮、时间表和试听使用同一份草稿。</p>
+<p class="sf-scene-help">点 05 或 06 工位只选中目标；不会放入乐思或开始试听。舞台上每块平台的边界代表一个单位的起止。</p>
+<ol id="sf-timeline" class="sf-timeline" aria-label="八小节乐句的单位跨度"></ol>
+</section>
+<section class="sf-panel sf-controls" id="sf-controls" tabindex="-1" aria-labelledby="sf-controls-title">
+<p class="sf-label">BUILD THE CONTINUATION</p>
+<h2 id="sf-controls-title">延续段装配台</h2>
+<p id="sf-case-note"></p>
+<p id="sf-coach" class="sf-note"></p>
+<div class="sf-tools" role="group" aria-label="选择目标小节">
+<button id="sf-slot-1" data-bar="5" type="button" aria-pressed="true">工位 05</button>
+<button id="sf-slot-2" data-bar="6" type="button" aria-pressed="false">工位 06</button>
+</div>
+<label for="sf-span">选择跨幅</label>
+<select id="sf-span"></select>
+<label for="sf-piece">候选乐思</label>
+<select id="sf-piece"></select>
+<p id="sf-piece-readout" class="sf-note">选择一块乐思，查看它的长度和记谱线索。</p>
+<div class="sf-tools">
+<button id="sf-assign" type="button" class="sf-primary" disabled>放入选中工位</button>
+<button id="sf-check" type="button">核对延续</button>
+<button id="sf-clear" type="button">清空本卷</button>
+</div>
+<p id="sf-action" class="sf-note" role="status"></p>
+<p id="sf-result" role="status"></p>
+<ul id="sf-feedback" hidden></ul>
+</section>
+</div>
+<section class="sf-panel sf-listening" aria-labelledby="sf-listening-title">
+<div>
+<p class="sf-label">HEAR THE DIFFERENCE</p>
+<h2 id="sf-listening-title">试听固定外框与自己的版本</h2>
+<p>试听不提交答案。外框只播放呈示和终止，中间两个工位留空。草稿试听原样播放已放入的材料，便于对比同样音符数却不同的组织方式。</p>
+</div>
+<div>
+<div class="sf-tools" role="group" aria-label="试听控制">
+<button id="sf-reference" type="button" aria-pressed="false">听固定外框</button>
+<button id="sf-draft" type="button" aria-pressed="false">听当前草稿</button>
+<button id="sf-stop" type="button" disabled>停止</button>
+</div>
+<p id="sf-audio" data-state="idle" data-kind="" role="status">声音须主动点按后启用。正常播完与主动停止分别记录。</p>
+<details id="sf-score">
+<summary>读记谱线索（不算试听）</summary>
+<ul id="sf-note-list"></ul>
+</details>
+</div>
+</section>
+<footer class="sf-footer"><a href="./form-archive.html">↶ 回到曲式档案馆</a><p>这里只检验两道原创八小节练习，不规定所有乐句的长度，也不代替真实作品分析或作曲教师判断。</p></footer>
+</main>
+</body>
+</html>

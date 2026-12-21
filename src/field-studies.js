@@ -192,6 +192,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'bound-part-spread', file: 'bound-part-spread.html', title: '双页谱架排练台', icon: 'layers', area: 'score' }),
   Object.freeze({ id: 'adi-tala-entry-court', file: 'adi-tala-entry-court.html', title: '阿迪塔拉入拍庭', icon: 'rhythm', area: 'culture' }),
   Object.freeze({ id: 'agbadza-response-court', file: 'agbadza-response-court.html', title: '应鼓时间庭', icon: 'rhythm', area: 'culture' }),
+  Object.freeze({ id: 'sentence-fragmentation', file: 'sentence-fragmentation.html', title: '乐句碎片工坊', icon: 'layers', area: 'score' }),
 ]);
 
 export const FIELD_STUDY_FILES = Object.freeze(FIELD_STUDIES.map(({ file }) => file));
