@@ -18,7 +18,8 @@ const {pathToFileURL}=require('node:url');
   let browser;
   try{
     await once(host.stdout,'data');
-    browser=await playwright[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+    browser=await playwright[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+      ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{}),});
     const p=await browser.newPage({viewport:{width:1440,height:950},hasTouch:true,reducedMotion:'reduce'});
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.addInitScript(()=>{

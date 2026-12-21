@@ -4,7 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#24313e">
 <title>功能低音琴台 · Overtone Music Academy</title>
 <link rel="icon" href="/assets/overtone.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/functional-keyboard.css">
+<link rel="stylesheet" href="/src/functional-keyboard-anticipation.css">
 <script type="module" src="/src/functional-keyboard-game.js"></script>
+<script type="module" src="/src/functional-keyboard-anticipation-game.js"></script>
 </head>
 <body class="fk-page">
 <a class="fk-skip" href="#fk-editor">跳到低音编写板</a>
@@ -12,6 +14,78 @@
 <main class="fk-main">
 <header class="fk-intro"><p class="fk-tag">低音配写 / ACCOMPANIMENT DESK</p><h1>功能低音琴台</h1>
 <p>右手旋律已经写好。给和声找稳第一拍，再用第三拍和一枚接近音，把低音自然地送入下一小节。</p></header>
+<div class="fka-entry">
+  <button type="button" id="fka-open" aria-expanded="false" aria-controls="fka-exercise">打开进阶 · 预现音琴桥</button>
+  <p class="fk-detail">让下一个和弦的音先出现，再听跨过小节线时是否有第二次起音。</p>
+</div>
+<section class="fka-room" id="fka-exercise" aria-labelledby="fka-title" hidden>
+  <div class="fka-head">
+    <div><p class="fk-tag">键盘工单 / ANTICIPATION</p><h2 id="fka-title" tabindex="-1">预现音琴桥</h2></div>
+    <button type="button" id="fka-close">关闭进阶</button>
+  </div>
+  <div class="fka-intro">
+    <p>这里把预现音练成一种明确写法：用下一和弦的音提前入键，换和弦时以同音再起一次。也可演奏连住或只在换和弦时起音，三种声音不要混为一谈。</p>
+    <div class="fka-actions" role="group" aria-label="预现音工单">
+      <button type="button" data-fka-case="guided" aria-pressed="true">01 导练</button>
+      <button type="button" data-fka-case="transfer" aria-pressed="false">02 独立换例</button>
+    </div>
+  </div>
+  <div class="fka-layout">
+    <div class="fka-stage">
+      <header class="fka-stage-head"><strong id="fka-piece"></strong><span id="fka-clock">待试听</span></header>
+      <canvas id="fka-canvas" aria-hidden="true"></canvas>
+      <p id="fka-fallback" hidden>立体琴桥不可用。全部拍点、音高、连法与试听可使用下方原生控件。</p>
+      <dl class="fka-legend">
+        <div><dt>原和弦</dt><dd id="fka-prior">—</dd></div>
+        <div><dt>下一和弦</dt><dd id="fka-next">—</dd></div>
+      </dl>
+      <p class="fka-caption">琴桥的两侧是和声交接。点早键或边界键选择写入对象，再点琴键。连续音跨过交接线；重新起音会在边界另留一个起音点。</p>
+    </div>
+    <div class="fka-work">
+      <p id="fka-brief"></p>
+      <fieldset><legend>1 · 桥口连法</legend>
+        <div class="fka-actions" id="fka-joins">
+          <button type="button" data-fka-join="rearticulate" aria-pressed="false">提前 · 边界重弹</button>
+          <button type="button" data-fka-join="hold" aria-pressed="false">提前 · 连过边界</button>
+          <button type="button" data-fka-join="late" aria-pressed="false">只在边界起音</button>
+        </div>
+      </fieldset>
+      <fieldset id="fka-entry-field"><legend>2 · 提前起音的拍点</legend>
+        <div class="fka-actions" id="fka-entry-beats"></div>
+        <p class="fka-caption" id="fka-entry-note">换和弦的位置固定在下一小节第 1 拍。</p>
+      </fieldset>
+      <fieldset><legend>3 · 选写谱格，再弹琴键</legend>
+        <div class="fka-actions fka-slots">
+          <button type="button" data-fka-slot="entry" aria-pressed="true">早键 <span>未写</span></button>
+          <button type="button" data-fka-slot="landing" aria-pressed="false">边界键 <span>未写</span></button>
+        </div>
+        <div class="fka-keys" id="fka-pitches" role="group" aria-label="琴键"></div>
+      </fieldset>
+      <div class="fka-written" aria-live="polite" aria-atomic="true" id="fka-written"></div>
+      <div class="fka-actions" role="group" aria-label="播放当前草稿">
+        <button type="button" data-fka-play="draft" class="fk-primary">连同和声试听</button>
+        <button type="button" data-fka-play="line">只听写入的音</button>
+        <button type="button" data-fka-play="harmony">只听底下和声</button>
+        <button type="button" id="fka-stop">停止试听</button>
+      </div>
+      <div class="fka-demo" id="fka-demos">
+        <p class="fka-caption">导练对照：保持主音高与结束位置，试听三种安排；不改写草稿。</p>
+        <div class="fka-actions" role="group" aria-label="导练对照样例">
+          <button type="button" data-fka-demo="rearticulate">听重弹例</button>
+          <button type="button" data-fka-demo="hold">听连住例</button>
+          <button type="button" data-fka-demo="late">听边界起音例</button>
+        </div>
+      </div>
+      <p class="fka-status" id="fka-status" role="status">完成写入后可以试听，再核对。</p>
+      <div class="fka-actions">
+        <button type="button" id="fka-submit" class="fk-primary">核对本工单</button>
+        <button type="button" id="fka-reset">清空本轮</button>
+      </div>
+      <p class="fka-result" id="fka-result" role="status">等待核对。练习判定基于写入的音与拍点，不判定你是否听见。</p>
+      <ul id="fka-checks" class="fka-checks"></ul>
+    </div>
+  </div>
+</section>
 <div class="fk-layout">
 <section class="fk-stage" aria-labelledby="fk-stage-title">
   <div class="fk-stage-head"><h2 id="fk-stage-title">共鸣琴台</h2><span id="fk-stage-piece"></span></div>
