@@ -1,8 +1,10 @@
 'use strict';
 // Independent voice-leading and native stereo PCM fixture; no media, dependency install or files written.
-// Requires existing Playwright. QA_TREE sets source/built project root, QA_BROWSER and BROWSER_EXECUTABLE optional.
+// QA_STATIC_DIR selects a production build. QA_TREE keeps the older project/src override.
+// QA_BROWSER and BROWSER_EXECUTABLE can select the installed engine and its executable.
 const PW=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{once}=require('node:events'),{createHash}=require('node:crypto'),assert=require('node:assert/strict');
-const E=process.env.QA_BROWSER||'chromium',root=path.resolve(process.env.QA_TREE||path.join(__dirname,'..')),src=path.basename(root)==='src'?root:path.join(root,'src');
+const E=process.env.QA_BROWSER||'chromium',built=process.env.QA_STATIC_DIR||null,tree=process.env.QA_TREE||null;
+const moduleRoot=value=>{const root=path.resolve(value);return path.basename(root)==='src'?root:path.join(root,'src');};
 const files=new Set(['augmented-sixth-junction-audio.js','augmented-sixth-junction-model.js']);
 const originals={
  guide:{
@@ -39,21 +41,30 @@ const corpus={
  },pair:'alto',other:'tenor'},
 };
 (async()=>{
- const server=createServer(async(q,r)=>{
+ assert.ok(['chromium','webkit','firefox'].includes(E),'Unsupported QA_BROWSER');
+ const src=await fs.realpath(moduleRoot(built||tree||path.join(__dirname,'..')));
+ if(built&&tree)assert.equal(await fs.realpath(moduleRoot(tree)),src,'QA_STATIC_DIR and QA_TREE disagree');
+ // Hash the same frozen module bytes actually delivered to the two imports.
+ const modules=new Map(await Promise.all([...files].map(async file=>[file,await fs.readFile(path.join(src,file))])));
+ const sha=Object.fromEntries([...modules].map(([file,bytes])=>[file,createHash('sha256').update(bytes).digest('hex')]));
+ const server=createServer((q,r)=>{
   const name=new URL(q.url,'http://127.0.0.1').pathname.slice(1);
   if(q.method!=='GET')return r.writeHead(405).end();
   if(!name)return r.writeHead(200,{'content-type':'text/html'}).end('<!doctype html><title>Local augmented-sixth native sample test</title>');
-  if(!files.has(name))return r.writeHead(404).end();
-  try{const x=await fs.readFile(path.join(src,name));r.writeHead(200,{'content-type':'text/javascript'}).end(x);}catch{r.writeHead(404).end();}
+  const bytes=modules.get(name);
+  if(!bytes)return r.writeHead(404).end();
+  r.writeHead(200,{'content-type':'text/javascript','content-length':bytes.length,'cache-control':'no-store'}).end(bytes);
  });
  server.listen(0,'127.0.0.1');await once(server,'listening');const host='http://127.0.0.1:'+server.address().port;let b;
  try{
-  b=await PW[E].launch(E==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await PW[E].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(E==='chromium'?{args:['--disable-dev-shm-usage']}:{}),
+  });
   const p=await b.newPage(),offsite=[],requests=[];
   p.on('request',r=>requests.push(r.url()));
   await p.route(/^https?:\/\//,r=>{if(r.request().url().startsWith(host+'/'))return r.continue();offsite.push(r.request().url());return r.abort();});
   await p.goto(host+'/');
-  const result=await p.evaluate(async({bank,originals})=>{
+  const {results,native}=await p.evaluate(async({bank,originals})=>{
    const {renderAugmented}=await import('/augmented-sixth-junction-audio.js');
    const {CASES,VOICES,draft,grade,auditionPlan,pitchOptions}=await import('/augmented-sixth-junction-model.js');
 const restrict=(b,m)=>{if(!b)throw Error(m);};
@@ -78,6 +89,7 @@ function factory(id,key){
 }
 
    const sr=48000,origin=.043,tail=.072, voices=['bass','tenor','alto','soprano'],pan=[-.30,-.10,.10,.30];
+   const native={buffers:0,stereoSampleWords:0};
    const ok=(on,label,data)=>{if(!on)throw Error(label+(data===undefined?'':': '+JSON.stringify(data)));};
    const eq=(x,y,label)=>ok(JSON.stringify(x)===JSON.stringify(y),label,[x,y]);
    const near=(x,y,t,l)=>ok(Math.abs(x-y)<=t,l,[x,y,t]);
@@ -97,8 +109,12 @@ function factory(id,key){
    }
    function project(plan,list=voices){return {seconds:plan.seconds,events:plan.events.filter(e=>list.includes(e.voice))};}
    async function render(plan){
-    const ctx=new OfflineAudioContext(2,Math.ceil(sr*(origin+plan.seconds+tail)),sr),g=renderAugmented(ctx,plan,origin);
-    const b=await ctx.startRendering();g.release();return [b.getChannelData(0),b.getChannelData(1)];
+    const frames=Math.ceil(sr*(origin+plan.seconds+tail));
+    const ctx=new OfflineAudioContext(2,frames,sr),g=renderAugmented(ctx,plan,origin);
+    const b=await ctx.startRendering();g.release();
+    eq([b.sampleRate,b.numberOfChannels,b.length],[sr,2,frames],'actual native offline output format');
+    native.buffers++;native.stereoSampleWords+=b.numberOfChannels*b.length;
+    return [b.getChannelData(0),b.getChannelData(1)];
    }
    function delta(a,rest){
     let s=0,max=0;
@@ -205,10 +221,18 @@ function factory(id,key){
      analyze.push({id,variant,seconds:ref.seconds,events:[ref.events.length,direct.events.length],actualMidi:[n0,n1,n2],actualComparisonMidi:[d0,d1,d2],outerMoves,outerSpans,outerError,fullError,compareError,amplitude,ps,aliasEvidence,realFifth});
     }
    }
-   return analyze;
+   return {results:analyze,native};
   },{bank:corpus,originals});
   assert.deepEqual(offsite,[]);assert.ok(requests.every(u=>u.startsWith(host+'/')&&!/\.(wav|mp3|flac|ogg)(?:[?#]|$)/.test(u)));
-  const sha={};for(const f of files)sha[f]=createHash('sha256').update(await fs.readFile(path.join(src,f))).digest('hex');
-  console.log(JSON.stringify({engine:E,version:b.version(),sha,sampleRate:48000,results:result},null,2));
+  assert.ok([...files].every(file=>requests.includes(host+'/'+file)),'both hashed modules must be used');
+  const aliases=results.flatMap(x=>x.aliasEvidence?[x.aliasEvidence]:[]);
+  assert.equal(aliases.length,results.length,'each accepted draft must have a rejected spelling foil');
+  const summary={...native,cases:results.length,spellingFoils:aliases.length,
+   parallelFifthFoils:results.filter(x=>x.realFifth).length,
+   maxMixResidual:Math.max(...results.flatMap(x=>[x.fullError[0],x.compareError[0]])),
+   maxSpellingResidual:Math.max(...aliases.flatMap(x=>[x.stereoDifference[0],x.wholeAlias[0]])),
+  };
+  assert.ok(Object.values(summary).every(Number.isFinite),'non-finite PCM receipt');
+  console.log(JSON.stringify({engine:E,version:b.version(),built:Boolean(built),sha,sampleRate:48000,summary,results},null,2));
  }finally{if(b)await b.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);})

@@ -75,6 +75,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'six-four-fork') return ['six-four-fork.cjs','six-four-fork-audio.cjs'];
     if (id === 'spanish-rhotic') return ['spanish-rhotic.cjs','spanish-rhotic-audio.cjs'];
     if (id === 'phrygian-half') return ['phrygian-half.cjs','phrygian-half-audio.cjs'];
+    if (id === 'augmented-sixth-junction') return ['augmented-sixth-junction.cjs','augmented-sixth-junction-pcm.cjs'];
     if (id === 'enharmonic-pivot') return ['enharmonic-pivot.cjs','enharmonic-pivot-entry.cjs'];
     if (id === 'neapolitan-bridge') return ['neapolitan-bridge.cjs','neapolitan-bridge-entry.cjs'];
     if (id === 'horn-stop-studio') return ['horn-stop-studio.cjs','horn-stop-studio-entry.cjs'];
