@@ -2,6 +2,7 @@ import {
   SAMPLE_FOLD_CASES, createSampleFoldDraft, gradeSampleFold, getSampleFoldSamples,
   getSampleFoldMonitorHz, renderSampleFold,
 } from './sample-fold-model.js';
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
 
 const element=id=>document.getElementById('sf-'+id);
 const text=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -10,9 +11,9 @@ const caseIds=['guide','transfer'];
 const kinds=['source','base','proposed'];
 const names={source:'原输入',base:'原时钟模型',proposed:'拟换时钟模型'};
 const rounds=Object.fromEntries(caseIds.map(id=>[id,{draft:createSampleFoldDraft(),receipt:null,first:null,heard:0,evidence:false}]));
-let caseId='guide', context=null, source=null, token=0, audioState='idle', audioKind='', targets=[];
-const canvas=element('stage');
-let painter=null;
+let caseId='guide', context=null, source=null, token=0, audioState='idle', audioKind='', sceneHits=null;
+const canvas=element('stage'),fallback=element('fallback');
+let painter=null,frame=0;
 try{painter=canvas.getContext('2d');}catch{/* the native projection is equivalent */}
 const forced=matchMedia('(forced-colors: active)');
 const current=()=>rounds[caseId];
@@ -112,20 +113,31 @@ function module(g,{x,y,w,h,value,kind},selected){
   label(g,String(value)+' Hz',x,y-1,'#f3f8ff','700 12px system-ui','center');
   if(selected)label(g,'●',l+7,t+7,'#d1fff4','700 6px system-ui');
 }
+function showNative(){
+  canvas.dataset.targets='[]';canvas.hidden=true;fallback.hidden=false;
+}
 function draw(){
-  if(!painter||forced.matches){
-    targets=[];canvas.dataset.targets='[]';canvas.hidden=true;element('fallback').hidden=false;
-    return;
-  }
-  canvas.hidden=false;element('fallback').hidden=true;
-  const g=painter, w=canvas.clientWidth, h=canvas.clientHeight;
-  if(w<158||h<300){
-    targets=[];canvas.dataset.targets='[]';canvas.hidden=true;element('fallback').hidden=false;return;
-  }
+  sceneHits=null;
+  if(!painter||forced.matches)return showNative();
+  canvas.hidden=false;
+  // The stage has an outline, not a border. Its CSS rect is the painted box.
+  const {width:w,height:h}=canvas.getBoundingClientRect();
+  const slot=(w-26)/3,targetW=Math.min(112,slot-7),fy=225,cy=h-29;
+  if(targetW<44||h<300)return showNative();
+  const g=painter,s=scenario(),d=current().draft;
+  const rows=[['frequency',s.frequencyChoices,fy],['clock',s.clockChoices,cy]];
+  const targets=rows.flatMap(([kind,choices,y])=>choices.map((value,i)=>({
+    kind,value,x:13+(i+.5)*slot,y,w:targetW,h:48,
+  })));
+  const idFor=t=>t.kind+':'+t.value;
+  const regions=prepareSceneHitRegions(targets.map(t=>({...t,id:idFor(t)})),{width:w,height:h,origin:'center'});
+  if(!regions)return showNative();
+  fallback.hidden=true;
   const scale=Math.min(window.devicePixelRatio||1,2.5);
-  if(canvas.width!==Math.round(w*scale))canvas.width=Math.round(w*scale);
-  if(canvas.height!==Math.round(h*scale))canvas.height=Math.round(h*scale);
-  g.setTransform(scale,0,0,scale,0,0);
+  const px=Math.round(w*scale),py=Math.round(h*scale);
+  if(canvas.width!==px)canvas.width=px;
+  if(canvas.height!==py)canvas.height=py;
+  g.setTransform(px/w,0,0,py/h,0,0);
   g.clearRect(0,0,w,h);
   const sky=g.createLinearGradient(0,0,w,h);
   sky.addColorStop(0,'#10253b');sky.addColorStop(.64,'#101b32');sky.addColorStop(1,'#231b36');
@@ -134,7 +146,6 @@ function draw(){
   const left=16,right=w-16,top=39,bottom=134,mid=(top+bottom)/2;
   path(g,[[left-5,top-6],[right-7,top-6],[right+1,bottom+13],[left-2,bottom+13]],'#112840','#55718f');
   path(g,[[left-2,bottom+13],[right+1,bottom+13],[right-9,bottom+19],[left+7,bottom+19]],'#172438','#486181');
-  const s=scenario(),d=current().draft;
   const samples=getSampleFoldSamples(caseId,s.baseClockHz,s.inputHz);
   const end=samples.at(-1).timeMs;
   const X=t=>left+t*(right-left-7)/end, Y=v=>mid-v*36;
@@ -165,19 +176,15 @@ function draw(){
     }
   }
   label(g,f===null?'拟换时钟 · 尚未安装':'新时钟采样率 · '+f+' Hz',left,176,'#ecd7fd');
-  const slot=(w-26)/3, targetW=Math.min(112,slot-7), fy=225, cy=h-29;
   label(g,'01  原时钟的候选频率',left,192,'#c0d7ed');
   label(g,'02  拟换时钟',left,cy-31,'#ecd7fd');
-  targets=[];
-  for(const [kind,choices,y] of [['frequency',s.frequencyChoices,fy],['clock',s.clockChoices,cy]]){
+  for(const [kind,,y] of rows){
     const leftX=13+slot/2,endX=13+2.5*slot;
     line(g,leftX,y+25,endX,y+25,kind==='frequency'?'#486786':'#665588',2);
-    for(const [i,value] of choices.entries()){
-      const shape={kind,value,x:13+(i+.5)*slot,y,w:targetW,h:48};
-      targets.push(shape);
-      module(g,shape,(kind==='frequency'?d.frequencyHz:d.clockHz)===value);
-    }
+    for(const shape of targets.filter(t=>t.kind===kind))
+      module(g,shape,(kind==='frequency'?d.frequencyHz:d.clockHz)===shape.value);
   }
+  sceneHits={width:w,height:h,regions,options:new Map(targets.map(t=>[idFor(t),t]))};
   canvas.dataset.targets=JSON.stringify(targets);
 }
 function renderSamples(){
@@ -290,13 +297,23 @@ element('evidence').addEventListener('toggle',event=>{
   else element('samples').tBodies[0].replaceChildren();
 });
 canvas.addEventListener('click',event=>{
+  if(!sceneHits||canvas.hidden||forced.matches)return;
   const rect=canvas.getBoundingClientRect();
-  const x=event.clientX-rect.left,y=event.clientY-rect.top;
-  const hit=targets.find(t=>Math.abs(x-t.x)<=t.w/2&&Math.abs(y-t.y)<=t.h/2);
+  if(rect.width!==sceneHits.width||rect.height!==sceneHits.height)return;
+  const id=sceneHits.regions.pick(event.clientX-rect.left,event.clientY-rect.top);
+  const hit=sceneHits.options.get(id);
   if(hit)choose(hit.kind,hit.value);
 });
-if(globalThis.ResizeObserver)new ResizeObserver(draw).observe(canvas.parentElement);
-else addEventListener('resize',draw);
+// Switching to or from the native view changes observed layout. Do that in a
+// frame, not during ResizeObserver delivery.
+const queueDraw=()=>{
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});
+};
+if(globalThis.ResizeObserver){
+  const observer=new ResizeObserver(queueDraw);
+  observer.observe(canvas.parentElement);
+  observer.observe(canvas);
+}else addEventListener('resize',queueDraw);
 forced.addEventListener?.('change',draw);
 addEventListener('pagehide',()=>interrupt('已离开页面，试听中断。'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt('页面不可见，试听中断。');});

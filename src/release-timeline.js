@@ -1,6 +1,7 @@
 import {
   RELEASE_TIMELINE_CASES, createReleaseTimelineDraft, gradeReleaseTimeline, getReleaseTimelinePlan,
 } from './release-timeline-model.js';
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
 
 const el = id => document.getElementById('rt-'+id);
 const set = (node, text) => { if (node.textContent !== text) node.textContent = text; };
@@ -20,7 +21,7 @@ const current=()=>drafts[caseId];
 const selectedTask=()=>item().tasks.find(t=>t.id===current().selected);
 const stage=el('stage');
 const forced=matchMedia('(forced-colors: active)');
-let context=null, targets=[];
+let context=null, hitRegions=null, pickWidth=0, pickHeight=0;
 try { context=stage.getContext('2d'); } catch { /* Native controls are independent. */ }
 
 function button(id, label, parent, action) {
@@ -64,14 +65,21 @@ function prism(g,x,y,w,h,{face,light,depth,edge='#ab97ba',lift=6}){
 function outline(g,x,y,w,h,color){
   g.lineWidth=2;g.strokeStyle=color;g.strokeRect(x,y,w,h);
 }
+function showStage(ok){
+  stage.hidden=!ok;el('fallback').hidden=ok;
+}
 function scene(){
-  const fallback=!context || forced.matches;
-  stage.hidden=fallback;el('fallback').hidden=!fallback;
-  targets=[];stage.dataset.targets='[]';stage.dataset.selected=current().selected;
-  if(fallback)return;
+  hitRegions=null;stage.dataset.targets='[]';stage.dataset.selected=current().selected;
+  const available=Boolean(context)&&!forced.matches;
+  showStage(available);
+  if(!available)return;
   const b=stage.getBoundingClientRect();
   const w=b.width,h=b.height;
-  if(w<1||h<1)return;
+  const offered=selectedTask().startChoices;
+  const cols=w<345?3:Math.min(5,offered.length);
+  const tileW=(w-2*10-(cols-1)*6)/cols;
+  if(!Number.isFinite(w)||!Number.isFinite(h)||tileW<44||h<1){showStage(false);return;}
+  const targets=[];
   const d=Math.max(1,Math.min(2,devicePixelRatio||1));
   const sw=Math.round(w*d),sh=Math.round(h*d);
   if(stage.width!==sw)stage.width=sw;
@@ -129,9 +137,6 @@ function scene(){
     label(g,'发片 '+release+' 日',right,239,'#a8efda','800 11px system-ui','right');
   }
   label(g,shortNames[current().selected]+' · 写入开工日',13,251,'#fbddad','750 12px system-ui');
-  const offered=selectedTask().startChoices;
-  const cols=w<345?3:Math.min(5,offered.length);
-  const tileW=(w-2*10-(cols-1)*6)/cols;
   offered.forEach((day,i)=>{
     const x=10+(i%cols)*(tileW+6),y=265+Math.floor(i/cols)*48, tileH=44;
     const yes=current().value.starts[current().selected]===day;
@@ -140,6 +145,9 @@ function scene(){
     label(g,'第 '+day+' 日',x+tileW/2,y+tileH/2,'#fbf5ff','700 13px system-ui','center');
     targets.push({id:'day-'+day,x:x+tileW/2,y:y+tileH/2,w:tileW,h:tileH});
   });
+  hitRegions=prepareSceneHitRegions(targets,{width:w,height:h,origin:'center'});
+  if(!hitRegions){showStage(false);return;}
+  pickWidth=w;pickHeight=h;
   stage.dataset.targets=JSON.stringify(targets);
 }
 
@@ -229,12 +237,24 @@ for(const id of Object.keys(drafts))el(id).addEventListener('click',()=>{
   caseId=id;el('help').open=false;update();
 });
 stage.addEventListener('click',event=>{
-  const r=stage.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;
-  const hit=targets.find(t=>Math.abs(t.x-x)<=t.w/2&&Math.abs(t.y-y)<=t.h/2);
-  if(!hit)return;
-  if(hit.id.startsWith('task-'))chooseTask(hit.id.slice(5));else chooseDay(Number(hit.id.slice(4)));
+  if(!hitRegions||stage.hidden||forced.matches)return;
+  const r=stage.getBoundingClientRect();
+  // A responsive change can land during the click before ResizeObserver
+  // redraws. Do not use the previous wall's coordinates to write a draft.
+  if(r.width!==pickWidth||r.height!==pickHeight)return;
+  const id=hitRegions.pick(event.clientX-r.left,event.clientY-r.top);
+  if(!id)return;
+  if(id.startsWith('task-'))chooseTask(id.slice(5));else chooseDay(Number(id.slice(4)));
 });
-if(globalThis.ResizeObserver)new ResizeObserver(scene).observe(stage.parentElement);
-else addEventListener('resize',scene);
+if(globalThis.ResizeObserver){
+  let nextDraw=0;
+  const observer=new ResizeObserver(()=>{
+    // Visibility may change on undersize fallback. Do not resize an
+    // observed box within ResizeObserver's current delivery.
+    if(!nextDraw)nextDraw=requestAnimationFrame(()=>{nextDraw=0;scene();});
+  });
+  observer.observe(stage.parentElement);
+  observer.observe(stage,{box:'border-box'});
+}else addEventListener('resize',scene);
 forced.addEventListener?.('change',scene);
 update();
