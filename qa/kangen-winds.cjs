@@ -99,7 +99,7 @@ async function fallback(p){
  const cw=require('node:path').resolve(__dirname,'..'),host=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:cw});let b;
  try{
   await once(host.stdout,'data');
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
   const jobs=[{w:320,fn:live},{w:1440,fn:fallback}];
   const proof=await Promise.all(jobs.map(async ({w,fn})=>{
    const p=await b.newPage({viewport:{width:w,height:780},hasTouch:w===320,reducedMotion:'reduce'});

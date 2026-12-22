@@ -27,7 +27,7 @@ const SIGNED_CASES={
  });
  s.listen(0,'127.0.0.1');await once(s,'listening');let browser;
  try{
-  browser=await installed[browserName].launch(browserName==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  browser=await installed[browserName].launch(browserName==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
   const p=await browser.newPage(),root='http://127.0.0.1:'+s.address().port,blocked=[],requests=[];
   p.on('request',r=>requests.push(r.url()));
   await p.route(/^https?:\/\//,r=>{if(r.request().url().startsWith(root+'/'))return r.continue();blocked.push(r.request().url());return r.abort();});

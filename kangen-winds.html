@@ -4,7 +4,9 @@
 <title>雅乐三管听位台 · Overtone Music Academy</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/kangen-winds.css">
+<link rel="stylesheet" href="./src/kangen-watashimono.css">
 <script type="module" src="./src/kangen-winds-game.js"></script>
+<script type="module" src="./src/kangen-watashimono-game.js"></script>
 </head><body>
 <a class="kw-skip" href="#kw-editor">跳到原生听位与写入工具</a>
 <header class="kw-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#kangen-winds">返回学院图谱</a></header>
@@ -79,6 +81,69 @@
 </div>
 <p id="kw-result" class="kw-status" role="status"></p><ul id="kw-errors"></ul>
 </section>
+<details id="kw-watashimono" class="kw-card kw-wt">
+<summary>选练：渡物 · 音高对照廊</summary>
+<div class="kw-wt-intro">
+<p class="kw-kicker">WATASHIMONO / PITCH COMPARISON</p>
+<h2>哪些音按同一距离移动？</h2>
+<p>沿两条透视音高轨比较同一序号。两条线即使同升同降，对应的音也不一定都挪了相同的距离。这里用无声的原创数字短例观察音高，不模拟雅乐，也不是听辨题。</p>
+<div class="kw-actions" role="group" aria-label="音高对照案例">
+<button id="kw-wt-case-guide" type="button" aria-pressed="true">导练</button>
+<button id="kw-wt-case-transfer" type="button" aria-pressed="false">换例</button>
+<button id="kw-wt-case-control" type="button" aria-pressed="false">对照例</button>
+</div>
+<p id="kw-wt-prompt"></p>
+</div>
+<div class="kw-wt-deck">
+<section class="kw-wt-panel" aria-labelledby="kw-wt-rail-title">
+<h3 id="kw-wt-rail-title">① 沿音高轨放置标记</h3>
+<p class="kw-wt-legend"><span><b aria-hidden="true">●</b> 原线</span><span><b aria-hidden="true">◆</b> 对照线</span></p>
+<canvas id="kw-wt-canvas" aria-hidden="true" hidden></canvas>
+<p id="kw-wt-fallback" class="kw-subtle" hidden>透视视图未使用。以下音高表与原生标记提供同样的证据。</p>
+<p class="kw-subtle">在图中点序号，或用下方原生按钮标记。斜向深度只分隔两条轨，不改变音高读数；若没有例外，请选「无例外」。</p>
+<div class="kw-wt-markers" role="group" aria-label="标记例外音的位置">
+<button id="kw-wt-mark-1" type="button" aria-label="标记音 1" aria-pressed="false">1</button>
+<button id="kw-wt-mark-2" type="button" aria-label="标记音 2" aria-pressed="false">2</button>
+<button id="kw-wt-mark-3" type="button" aria-label="标记音 3" aria-pressed="false">3</button>
+<button id="kw-wt-mark-4" type="button" aria-label="标记音 4" aria-pressed="false">4</button>
+<button id="kw-wt-mark-5" type="button" aria-label="标记音 5" aria-pressed="false">5</button>
+<button id="kw-wt-mark-6" type="button" aria-label="标记音 6" aria-pressed="false">6</button>
+<button id="kw-wt-mark-none" type="button" aria-pressed="false">无例外</button>
+</div>
+<p id="kw-wt-evidence" class="kw-status" role="status"></p>
+<table id="kw-wt-readings">
+<caption>对应音高（MIDI 数字，差值以半音计）</caption>
+<thead><tr><th scope="col">序号</th><th scope="col">原线</th><th scope="col">对照线</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<section class="kw-wt-panel" aria-labelledby="kw-wt-desk-title">
+<h3 id="kw-wt-desk-title">② 在资料席分别判断</h3>
+<label class="kw-wt-field" for="kw-wt-shift">
+<span>最多音对公用的移位量（对照线减原线）</span>
+<select id="kw-wt-shift"></select>
+</label>
+<div class="kw-wt-source">
+<h4>核查两份资料</h4>
+<p>日本艺术文化振兴会把吕内、律内的换调描述为渡物的通常做法，并说明音在旋律中的角色可能影响它怎样转换，不是逐音固定平移。</p>
+<p>《越天乐》的盘涉调与黄钟调可按通常渡物关系解释；平调的旋律差异较大。资料没有确定这些版本的先后或确切起源。</p>
+<ul id="kw-wt-sources"></ul>
+</div>
+<label class="kw-wt-field" for="kw-wt-claim">
+<span id="kw-wt-claim-prompt">选择适用的证据结论</span>
+<select id="kw-wt-claim" aria-describedby="kw-wt-claim-options"></select>
+</label>
+<ol id="kw-wt-claim-options"></ol>
+<div class="kw-actions kw-wt-actions">
+<button id="kw-wt-check" class="kw-primary" type="button">检查标记、移位与结论</button>
+<button id="kw-wt-reset" type="button">清空本例</button>
+</div>
+<p id="kw-wt-result" class="kw-status" role="status"></p>
+<ul id="kw-wt-feedback"></ul>
+<p id="kw-wt-scope" class="kw-subtle"></p>
+</section>
+</div>
+</details>
 <footer><p>本室是唐乐管絃部分常见现象的原创课堂模型，只比较龙笛、篳篥、笙三种管乐角色；不模拟真实雅乐演奏、音律、座次、历史场馆或完整乐队。不把此短例的规则推广到不同曲种。</p></footer>
 </main>
 </body></html>
