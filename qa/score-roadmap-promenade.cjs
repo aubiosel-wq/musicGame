@@ -88,7 +88,7 @@ async function fallback(p){
  const cwd=require('node:path').resolve(__dirname,'..'),host=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd});let b;
  try{
   await once(host.stdout,'data');
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined});
   const cases=[{w:320,fn:live},{w:1440,fn:fallback}];
   const results=await Promise.all(cases.map(async({w,fn})=>{
    const p=await b.newPage({viewport:{width:w,height:840},hasTouch:w===320,reducedMotion:w===320?'no-preference':'reduce'});

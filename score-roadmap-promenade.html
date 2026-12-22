@@ -4,7 +4,9 @@
 <title>反复谱廊 · Overtone Music Academy</title>
 <link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/score-roadmap-promenade.css">
+<link rel="stylesheet" href="./src/pickup-loop.css">
 <script type="module" src="./src/score-roadmap-promenade-game.js"></script>
+<script type="module" src="./src/pickup-loop-game.js"></script>
 </head><body>
 <a class="srp-skip" href="#srp-editor">跳到当前乐谱与路线</a>
 <header class="srp-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#score-roadmap-promenade">返回学院图谱</a></header>
@@ -65,6 +67,51 @@
 </div>
 <p id="srp-result" class="srp-status" role="status"></p><ul id="srp-errors"></ul>
 </section>
+<details class="srp-card srp-pl" id="srp-pickup-loop">
+<summary>选练：弱起回环 · 接拍桥</summary>
+<p class="srp-kicker">ANACRUSIS / REPEAT SEAM</p>
+<h2>让反复后的弱起回到原来的拍位</h2>
+<p>这里的原创谱例都印着回到弱起的反复指令。走法决定尾段占多少时间；首个完整小节的第一拍、开头怎样数拍，以及反复时留下多长的尾段，分别核对。</p>
+<div class="srp-actions" role="group" aria-label="弱起接拍短例">
+<button id="srp-pl-case-guide" type="button" aria-pressed="true">四拍导练</button>
+<button id="srp-pl-case-transfer" type="button" aria-pressed="false">三拍换例</button>
+</div>
+<div class="srp-pl-deck">
+<section class="srp-pl-panel" aria-labelledby="srp-pl-rail-title">
+<h3 id="srp-pl-rail-title">从尾段跨回入口</h3>
+<p class="srp-subtle">点桥前的尾段标牌，或用原生选单。选择只写入草稿。预演后才画出草稿怎样绕回入口，并显示偏了几格。</p>
+<canvas id="srp-pl-canvas" aria-hidden="true" hidden></canvas>
+<p id="srp-pl-fallback" hidden>立体桥不可用，原生选单和文字轨迹提供同样的选择与预演。</p>
+<p id="srp-pl-selection" role="status">尚未选择尾段长度。</p>
+</section>
+<section class="srp-pl-panel" aria-labelledby="srp-pl-reading-title">
+<h3 id="srp-pl-reading-title">读取短谱，写入三项判断</h3>
+<p id="srp-pl-prompt"></p>
+<table id="srp-pl-score">
+<caption>原创节奏短谱，每格为一个八分音符</caption>
+<thead><tr><th scope="col">印刷谱段</th><th scope="col">短谱读数</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="srp-subtle">● 表示音的开始，━ 表示同一音延续一格；文字读数提供同样信息。尾端可以试走较长或较短的版本；多等的格不是原谱写的休止。</p>
+<label class="srp-pl-field" for="srp-pl-boundary">第一个完整小节的第一拍：开始后过了几格？
+<select id="srp-pl-boundary"></select></label>
+<label class="srp-pl-field" for="srp-pl-cue">弱起的第一个音该怎样数？
+<select id="srp-pl-cue"></select></label>
+<label class="srp-pl-field" for="srp-pl-tail">反复前让尾段走几格？
+<select id="srp-pl-tail"></select></label>
+<div class="srp-actions">
+<button id="srp-pl-preview" type="button">无声预演草稿</button>
+<button id="srp-pl-check" class="srp-primary" type="button">核对三项判断</button>
+<button id="srp-pl-reset" type="button">清空草稿</button>
+</div>
+<p id="srp-pl-trace" class="srp-status" role="status"></p>
+<p id="srp-pl-result" class="srp-status" role="status"></p>
+<ul id="srp-pl-feedback"></ul>
+</section>
+</div>
+<p id="srp-pl-scope" class="srp-subtle"></p>
+<p><a id="srp-pl-source" href="https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/">Open Music Theory：单拍子的拍位计数</a></p>
+</details>
 <footer><p>原创建模谱例与合成音。本室只检查该谱明确印刷的反复、结尾与返行约定，不衡量真实乐器视奏速度或演奏能力。</p></footer>
 </main>
 </body></html>
