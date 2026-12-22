@@ -1,7 +1,7 @@
 /*
  * Overtone / bronze, ink and lacquer finish.
  * Optional layer: load after styles.css (and after learning-atlas.css on Atlas).
- * Only Campaign-specific markup and .atlas-page are styled. CSS-only light and
+ * Scope the shared finish to the Academy and Atlas pages. CSS-only light and
  * grain replace the landing illustration; no extra image, script, or font.
  */
 .campaign-hero,
@@ -353,8 +353,20 @@
 }
 
 @media (max-width: 740px) {
+  /* Reflow the Academy shell without changing the score/sequence grid floors. */
+  body.academy-page {
+    min-width: 0;
+  }
+  .academy-page .topbar :is(.mobile-nav-button, .top-sound, .xp-chip) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    justify-content: center;
+  }
   .campaign-hero {
     border-radius: 13px;
+  }
+  .campaign-hero .hero-record {
+    min-inline-size: 0;
   }
   .campaign-hero .hero-art::before {
     left: 45%;
@@ -394,6 +406,27 @@
   .atlas-page .atlas-intro p:last-child {
     font-size: .93rem;
     line-height: 1.46;
+  }
+}
+@media (max-width: 320px) {
+  .academy-page .topbar {
+    gap: 8px;
+  }
+  .academy-page .breadcrumbs,
+  .academy-page .breadcrumbs strong {
+    min-inline-size: 0;
+  }
+  .academy-page .breadcrumbs strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .campaign-hero :is(.campaign-start, .grad-campaign-entry),
+  .dashboard[data-lab="campaign"] .finale-card .button {
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -33,7 +33,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'adaptive-score') return ['adaptive-score.cjs','adaptive-score-commitment.cjs','m415-adaptive-threshold-route.cjs'];
     if (id === 'kangen-winds') return ['kangen-winds.cjs','kangen-watashimono.cjs'];
     if (id === 'score-roadmap-promenade') return ['score-roadmap-promenade.cjs','pickup-loop.cjs'];
-    if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs','m408-curriculum-vocabulary.cjs'];
+    if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs','m408-curriculum-vocabulary.cjs','m417-atlas-search-return.cjs'];
     if (id === 'agbadza-response-court') return ['agbadza-response-court.cjs','agbadza-response-court-pcm.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
@@ -118,7 +118,7 @@ const { pathToFileURL } = require('node:url');
   // Both first-player variants start at Academy and span rooms. Run each
   // once in the unfiltered plan, apart from the designated room checks.
   // Academy drawer reachability and save concurrency are campus-wide checks, not more rooms.
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs',timing.continuousFixture])];
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'm417-academy-reflow.cjs', 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs',timing.continuousFixture])];
   if (listFixtures) {
     if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
     console.log(JSON.stringify({

@@ -4,6 +4,7 @@ import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 import { mountAtlasReceipts } from './practice-receipt-ui.js';
 import { attachedPractices, searchAtlasWithAttachments } from './atlas-attached-practices.js';
+import { ATLAS_SEARCH_PAGE_SIZE, createAtlasSearchReturnPolicy, sameTabAtlasActivation } from './atlas-search-return-model.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
 const practiceReceipts=mountAtlasReceipts({panel:$('practice-receipts'),list:$('practice-list'),status:$('practice-status'),clear:$('practice-clear')});
@@ -22,7 +23,10 @@ const districtById=new Map(courts.map((court)=>[court.id,court]));
 const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
 const districtSelection=new Map();
 const courtButtons=new Map();
-let searchLimit=6;
+const searchableRooms=[...byId.values()];
+const find=(query)=>searchAtlasWithAttachments(searchableRooms,query);
+const searchReturn=createAtlasSearchReturnPolicy(searchableRooms,find);
+let searchLimit=ATLAS_SEARCH_PAGE_SIZE,renderedSearch='';
 let storageFailed=false,saved,activeSpread=null,displayedSelection,displayedBookmarks;
 try{saved=localStorage.getItem(ATLAS_STORAGE);}catch{storageFailed=true;}
 let state=readAtlas(saved,rooms);
@@ -91,8 +95,9 @@ function createPicker(){
   }
 }
 function updateSearch(added=false) {
-  const query=el.search.value.trim(),results=searchAtlasWithAttachments([...byId.values()],query);
+  const query=el.search.value.trim(),results=find(query);
   const visible=results.slice(0,searchLimit);
+  renderedSearch=query;
   el.searchHelp.hidden=el.searchClear.hidden=!query;
   el.searchResults.hidden=!visible.length;
   el.searchMore.hidden=visible.length>=results.length;
@@ -109,11 +114,17 @@ function updateSearch(added=false) {
     row.append(preview,link,desc);el.searchResults.append(row);
   }
 }
-el.search.addEventListener('input',()=>{searchLimit=6;updateSearch();});
-el.searchClear.addEventListener('click',()=>{el.search.value='';searchLimit=6;updateSearch();el.search.focus();});
+function replaceSearchReturn(value){
+  if(value===undefined)return;
+  try{history.replaceState(value,'');}catch{/* Native navigation still works. */}
+}
+function clearSearchReturn(){replaceSearchReturn(searchReturn.clear(history.state));}
+el.search.addEventListener('input',()=>{clearSearchReturn();searchLimit=ATLAS_SEARCH_PAGE_SIZE;updateSearch();});
+el.searchClear.addEventListener('click',()=>{clearSearchReturn();el.search.value='';searchLimit=ATLAS_SEARCH_PAGE_SIZE;updateSearch();el.search.focus();});
 el.searchMore.addEventListener('click',()=>{
+  clearSearchReturn();
   const next=el.searchResults.children.length;
-  searchLimit+=6;updateSearch(true);
+  searchLimit+=ATLAS_SEARCH_PAGE_SIZE;updateSearch(true);
   el.searchResults.children[next]?.querySelector('button')?.focus();
 });
 function createSpread(district,spread){
@@ -243,7 +254,8 @@ function render(){
 function select(id){
   if(!byId.has(id)||id===selected)return false;
   selected=id;
-  try{history.replaceState(null,'','#'+id);}catch{/* user can still navigate */}
+  const cleared=searchReturn.clear(history.state);
+  try{history.replaceState(cleared===undefined?history.state:cleared,'','#'+id);}catch{/* user can still navigate */}
   render();
   const room=byId.get(id),district=districtById.get(room.area);
   announce(district.name+'，分区 '+(room.page+1)+' / '+district.pages.length+'。已预览 '+room.title+'，未记录为打开。');
@@ -280,10 +292,22 @@ document.addEventListener('click',(event)=>{
     const changed=select(preview.dataset.preview);
     if((changed&&moved)||preview.dataset.searchPreview||preview.dataset.specialistPreview)el.room.focus();
   }
-  const open=event.target.closest?.('a[data-open]');
-  if(open&&byId.has(open.dataset.open)&&!event.defaultPrevented){
-    persist('opened',open.dataset.open);
-    announceDeparture(open,byId.get(open.dataset.open),event);
+  const link=event.target.closest?.('a[href]');
+  // Only a genuine same-tab activation of a visible result sets a Back target.
+  // Do not change the link, add a history entry, or touch the persisted visit rules.
+  if(link&&sameTabAtlasActivation(event,link)){
+    if(el.searchResults.contains(link)&&!el.searchResults.hidden){
+      const captured=searchReturn.capture(history.state,{
+        href:location.href,destination:link.href,id:link.dataset.open,
+        query:el.search.value,limit:searchLimit,selection:selected,
+      });
+      if(captured!==undefined)replaceSearchReturn(captured);
+      else clearSearchReturn();
+    }else clearSearchReturn();
+  }
+  if(link&&byId.has(link.dataset.open)&&!event.defaultPrevented){
+    persist('opened',link.dataset.open);
+    announceDeparture(link,byId.get(link.dataset.open),event);
     // Keep the current link in the DOM and let native navigation start immediately.
   }
 });
@@ -291,9 +315,47 @@ window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
 window.addEventListener('pagehide',clearDeparture);
 window.addEventListener('pageshow',(event)=>{
   clearDeparture();
-  if(!event.persisted)return;
-  try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
-  render();
+  if(event.persisted){
+    try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
+    render();
+  }
+  if(!event.isTrusted)return;
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+    clearSearchReturn(); // Reload, explicit room return and direct visits are fresh entries.
+    return;
+  }
+  const href=location.href;
+  if(!searchReturn.restore(history.state,href))return;
+  const guard=new AbortController();
+  let interacted=false;
+  const cancel=(input)=>{if(input.isTrusted)interacted=true;};
+  for(const type of ['pointerdown','keydown','click','input','change','wheel'])
+    document.addEventListener(type,cancel,{capture:true,signal:guard.signal});
+  // Defer until the browser has restored the entry's own scroll/form state.
+  setTimeout(()=>{
+    guard.abort();
+    if(interacted||location.href!==href)return;
+    const memo=searchReturn.restore(history.state,href);
+    if(!memo)return;
+    selected=memo.selection;render();
+    el.search.value=memo.query;searchLimit=memo.limit;
+    // A warm Back can keep the actual link and focus; rebuild only if needed.
+    const query=memo.query.trim();
+    if(renderedSearch!==query||el.searchResults.children.length!==Math.min(memo.limit,find(query).length))updateSearch();
+    const link=el.searchResults.querySelector('a[data-open="'+memo.id+'"]');
+    if(!link||el.searchResults.hidden)return;
+    link.focus({preventScroll:true});
+    // Keep the prior scroll when its focus ring fits; nearest alone can pin
+    // the link to a viewport edge and cut off the keyboard focus outline.
+    const reveal=()=>{
+      if(document.activeElement!==link)return;
+      const bounds=link.getBoundingClientRect(),gutter=8;
+      if(bounds.top<gutter||bounds.bottom>window.innerHeight-gutter)
+        link.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    };
+    reveal();
+    requestAnimationFrame(reveal);
+  },0);
 });
 function restorePracticeReturn(){
   const url=new URL(location.href);
