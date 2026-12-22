@@ -18,6 +18,27 @@ const cases = [
   ['METRIC　modulation', 'metric-pivot-deck', 'score'],
   ['ALÍASING', 'sample-fold', 'sound'],
 ];
+const vocabulary = [
+  ['信号检测', 'masking-control', 'sound'],
+  ['信号检测论', 'masking-control', 'sound'],
+  ['信號偵測理論', 'masking-control', 'sound'],
+  ['signal detection', 'masking-control', 'sound'],
+  ['signal detection theory', 'masking-control', 'sound'],
+  ['signal detection criterion', 'masking-control', 'sound'],
+  ['同时掩蔽', 'masking-control', 'sound'],
+  ['simultaneous masking', 'masking-control', 'sound'],
+  ['预现音', 'functional-keyboard', 'score'],
+  ['先现音', 'functional-keyboard', 'score'],
+  ['anticipation', 'functional-keyboard', 'score'],
+  ['时值扩张', 'rhythmic-scaling', 'score'],
+  ['时值缩减', 'rhythmic-scaling', 'score'],
+  ['节奏增值', 'rhythmic-scaling', 'score'],
+  ['节奏减值', 'rhythmic-scaling', 'score'],
+  ['節奏增值', 'rhythmic-scaling', 'score'],
+  ['節奏減值', 'rhythmic-scaling', 'score'],
+  ['rhythmic augmentation', 'rhythmic-scaling', 'score'],
+  ['rhythmic diminution', 'rhythmic-scaling', 'score'],
+];
 const ids = rooms => rooms.map(({ id }) => id);
 const catalog = ids(FIELD_STUDIES);
 const rooms = placeRooms(atlasRooms(FIELD_STUDIES));
@@ -45,6 +66,59 @@ test('curated course phrases reach the same registered door in Atlas and Academy
       assert.equal(result.active, true);
       assert.deepEqual([...result.ids], district === area ? [id] : [], query + ': ' + area);
     }
+  }
+});
+
+test('M408 syllabus vocabulary reaches one existing room in both indexes', () => {
+  const indexed = createAtlasSearchIndex(rooms);
+  const academy = createAcademyStudyMatcher(FIELD_STUDIES);
+  for (const [query, id, district] of [
+    ...vocabulary,
+    ['  ＳＩＧＮＡＬ　ＤＥＴＥＣＴＩＯＮ—ＴＨＥＯＲＹ  ', 'masking-control', 'sound'],
+    ['ＡＮＴＩＣＩＰＡＴＩＯＮ', 'functional-keyboard', 'score'],
+    ['Rhythmic-DIMINUTION', 'rhythmic-scaling', 'score'],
+  ]) {
+    const target = rooms.find(room => room.id === id);
+    assert.equal(target.area, district, query);
+    assert.equal(target.file, id + '.html', query);
+    assert.equal(FIELD_STUDIES.filter(room => room.id === id).length, 1, query);
+    assert.deepEqual(searchAtlas(rooms, query), [target], query);
+    assert.deepEqual(indexed(query), [target], query);
+    assert.equal(indexed(query)[0], target, query);
+    assert.deepEqual([...academy(query).ids], [id], query);
+    for (const { id: area } of DISTRICTS) {
+      assert.deepEqual([...academy(query, area).ids], area === district ? [id] : [], query + ': ' + area);
+    }
+  }
+});
+
+test('M408 keeps full-roster title, route and legacy query order on both surfaces', () => {
+  const newIds = new Set(vocabulary.map(([, id]) => id));
+  const existingFields = room => {
+    const copy = { ...room };
+    if (newIds.has(room.id)) delete copy.searchAliases;
+    return copy;
+  };
+  const originalAtlas = createAtlasSearchIndex(rooms.map(existingFields), { lazy: true });
+  const currentAtlas = createAtlasSearchIndex(rooms, { lazy: true });
+  const atlas = FIELD_STUDIES.find(room => room.id === 'learning-atlas');
+  const originalRooms = new Map(atlasRooms(FIELD_STUDIES).map(room => [room.id, existingFields(room)]));
+  originalRooms.set(atlas.id, { id: atlas.id, file: atlas.file, title: atlas.title });
+  const originalAcademy = createAtlasSearchIndex(FIELD_STUDIES.map(({ id }) => ({
+    ...originalRooms.get(id), rank: '  ',
+  })), { ranked: false, lazy: true });
+  const currentAcademy = createAcademyStudyMatcher(FIELD_STUDIES);
+  const originals = new Set([
+    ...FIELD_STUDIES.flatMap(({ id, title }) => [id, title]),
+    ...cases.map(([query]) => query),
+    '信号','判决','掩蔽','和声','切分','采样','持续音','终止','时值','节奏',
+    'masking','signal','detection','detection theory','signal detection score','signal augmentation',
+    'anticipation score','augmentation','diminution','rhythmic augmentation score','rhythmic diminution 谱作廊',
+  ]);
+  assert.ok(originals.size > 440);
+  for (const query of originals) {
+    assert.deepEqual(ids(currentAtlas(query)), ids(originalAtlas(query)), 'Atlas: ' + query);
+    assert.deepEqual([...currentAcademy(query).ids], ids(originalAcademy(query)), 'Academy: ' + query);
   }
 });
 

@@ -14,9 +14,11 @@ const directory=Object.freeze({
   '固定基本指位，在持续音里写相对升降与回程，再与中途重新起音对照。',['meri','kari','メリ','カリ','尺八姿态','尺八升降'])]),
  'compressor-studio':Object.freeze([item('compressor-studio.html','sdc-open','外部侧链避让台',
   '让独立控制轨给固定前景让位，核对实际混音的避让时段和恢复。',['侧链','外部侧链','ducking','sidechain','外部键控'])]),
+ 'functional-keyboard':Object.freeze([precise(['functional-keyboard.html','fka-open','预现音琴桥',
+  '把下一和弦的音提前写入，比较换和弦时同音重弹、持续与只在边界起音。',['anticipation bridge']])]),
  'masking-control':Object.freeze([Object.freeze({
   ...precise(['masking-control.html','signal-decision','信号判决台',
-   '在同一批证物上比较判决门槛，分别核对漏报、误报及其代价。',['判决门槛','判决准则','signal decision criterion']]),
+   '信号检测论选练：在同一批证物上比较判决门槛，分别核对漏报、误报及其代价。',['判决门槛','判决准则','signal decision criterion']]),
   openDirect:true,
  })]),
  'compound-tide':Object.freeze([precise(['compound-tide.html','ct-blind-open','听组法对照',

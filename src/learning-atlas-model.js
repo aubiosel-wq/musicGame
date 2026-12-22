@@ -157,6 +157,14 @@ const SEARCH_ALIASES = Object.freeze({
   'metric-pivot-deck': Object.freeze(['metric modulation']),
   'ring-sideband': Object.freeze(['ring modulation']),
   'sample-fold': Object.freeze(['aliasing','奈奎斯特']),
+  'masking-control': Object.freeze([
+    '信号检测','信号检测论','信號偵測理論','signal detection','signal detection theory',
+    'signal detection criterion','同时掩蔽','simultaneous masking',
+  ]),
+  'functional-keyboard': Object.freeze(['预现音','先现音','anticipation']),
+  'rhythmic-scaling': Object.freeze([
+    '时值扩张','时值缩减','节奏增值','节奏减值','節奏增值','節奏減值','rhythmic augmentation','rhythmic diminution',
+  ]),
 });
 
 const AREA_IDS=new Set(DISTRICTS.map(({id})=>id));

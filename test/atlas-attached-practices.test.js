@@ -13,6 +13,7 @@ const expected={
 };
 const added=[
  ['compound-tide','compound-tide.html','ct-blind-open','ctb-root','section','听组法对照',['盲听组法','６／８与３／４','6/8 与 3/4']],
+ ['functional-keyboard','functional-keyboard.html','fka-open','fka-exercise','section','预现音琴桥',['anticipation bridge','  ＡＮＴＩＣＩＰＡＴＩＯＮ ＢＲＩＤＧＥ  ']],
  ['trumpet-lip-slur-atelier','trumpet-lip-slur-atelier.html','btb-open','btb-root','main','铜管连接对照桥',['铜管接法对照','管路与分音','接缝重起']],
  ['trumpet-lip-slur-atelier','trumpet-lip-slur-atelier.html','tmb-open','tmb-root','main','小号弱音器准备台',['弱音器换装','休止内换弱音器','弱音器准备提示']],
 ];
@@ -47,6 +48,7 @@ test('signal decision deep-opens only an authored optional panel within the cano
  a.ok(Object.isFrozen(routes)&&Object.isFrozen(route)&&Object.isFrozen(route.aliases));
  a.deepEqual([route.title,route.launcher,route.href,route.openDirect,route.exactTerms],
   ['信号判决台','signal-decision','/masking-control.html#signal-decision',true,true]);
+ a.match(route.summary,/^信号检测论选练：/);
  a.equal(FIELD_STUDIES.filter(x=>x.id===id).length,1);
  a.ok(!FIELD_STUDIES.some(x=>x.id===route.launcher||x.file===route.launcher+'.html'));
  const html=text(file),panel=html.match(/<details\b(?=[^>]*id="signal-decision")[^>]*>/g);
@@ -107,7 +109,7 @@ test('fallback aliases point to existing parent objects without replacing ordina
  a.deepEqual(dataset,saved);
 });
 
-test('three new practice launchers have their exact element type; brass has two and one room record',()=>{
+test('additional practice launchers have their exact element type; brass has two and one room record',()=>{
  const brass=dataset.find(r=>r.id==='trumpet-lip-slur-atelier');
  a.equal(FIELD_STUDIES.filter(r=>r.id===brass.id).length,1);
  a.deepEqual(attachedPractices(brass).map(x=>x.launcher),['btb-open','tmb-open']);
@@ -129,4 +131,30 @@ test('three new practice launchers have their exact element type; brass has two 
  for(const phrase of ['铜管','小号','六八拍','分音','滑音','弱音器','盲听','接缝']){
   a.deepEqual(searchAtlasWithAttachments(dataset,phrase),searchAtlas(dataset,phrase),phrase);
  }
+});
+
+test('anticipation bridge is an exact launcher-only attachment, not an extra room or an ordinary ranked result',()=>{
+ const id='functional-keyboard',file='functional-keyboard.html',phrase='anticipation bridge';
+ const room=dataset.find(x=>x.id===id),routes=attachedPractices(room),route=routes[0];
+ a.equal(routes.length,1);
+ a.ok(Object.isFrozen(routes)&&Object.isFrozen(route)&&Object.isFrozen(route.aliases));
+ a.deepEqual([route.title,route.launcher,route.href,route.exactTerms,route.openDirect],
+  ['预现音琴桥','fka-open','/functional-keyboard.html#fka-open',true,undefined]);
+ a.equal(FIELD_STUDIES.filter(x=>x.id===id).length,1);
+ a.ok(!FIELD_STUDIES.some(x=>x.id==='anticipation-bridge'||x.file==='anticipation-bridge.html'));
+ a.equal(attachedPractice({id,file,href:'https://example.invalid/',launcher:'fka-exercise',openDirect:true}),route);
+ for(const value of [file+'#fka-exercise',file+'?practice=fka-open','/functional-keyboard.html','masking-control.html'])
+  a.equal(attachedPractice({id,file:value}),null);
+ for(const query of [route.title,phrase,'  ＡＮＴＩＣＩＰＡＴＩＯＮ ＢＲＩＤＧＥ  ']){
+  a.deepEqual(searchAtlas(dataset,query),[],query);
+  a.deepEqual(searchAtlasWithAttachments(dataset,query),[room],query);
+  a.deepEqual(searchAtlasWithAttachments(dataset.filter(x=>x!==room),query),[],query);
+ }
+ for(const query of ['预现音 琴桥','anticipation-bridge','anticipation bridge exercise','bridge'])
+  a.deepEqual(searchAtlasWithAttachments(dataset,query),searchAtlas(dataset,query),query);
+ const ordinary=[
+  {id:'annex-ordinary-three',title:phrase,file:'ordinary-three.html',rank:3},
+  {id:'annex-ordinary-one',title:phrase,file:'ordinary-one.html',rank:1},
+ ];
+ a.deepEqual(searchAtlasWithAttachments([room,...ordinary],phrase),ordinary.slice().reverse());
 });
