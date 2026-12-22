@@ -33,6 +33,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'adaptive-score') return ['adaptive-score.cjs','adaptive-score-commitment.cjs','m415-adaptive-threshold-route.cjs'];
     if (id === 'kangen-winds') return ['kangen-winds.cjs','kangen-watashimono.cjs'];
     if (id === 'score-roadmap-promenade') return ['score-roadmap-promenade.cjs','pickup-loop.cjs'];
+    if (id === 'large-form-rehearsal') return ['large-form-rehearsal.cjs','m419-large-form-draft.cjs'];
     if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs','m408-curriculum-vocabulary.cjs','m417-atlas-search-return.cjs'];
     if (id === 'agbadza-response-court') return ['agbadza-response-court.cjs','agbadza-response-court-pcm.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];

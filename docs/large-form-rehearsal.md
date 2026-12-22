@@ -10,4 +10,4 @@
 每个局部 A→B 在同一个时钟上播放 8 刻 A、2 刻静默间隔、8 刻 B，固定要核查同一小节。真实播完才能记录该局部判断；单独试听全曲并不冒充局部 A/B。相反，只判断局部也不会通过旋律身份检查（检查真实整曲事件）。学习者可以停下、修改配器、再听，不设强迫收听两整曲的门槛。停止前或修改之前不产生陈旧试听证据；转到另一题或隐藏退出取消所有旧节点，连尚未发声的节点也会撤销。
 
 ## 复核
-node --test test/large-form-rehearsal.test.js；node qa/large-form-rehearsal.cjs。QA_STATIC_DIR 指向真实构建，QA_BROWSER=webkit 或 BROWSER_EXECUTABLE 指定测试引擎。证据来自实际 Web Audio 起止调度、离线音频帧或范围核查，不是实体声卡或真人听辨结果。没有外部音频、网页上传或浏览器存档。
+node --test test/large-form-rehearsal.test.js；node qa/large-form-rehearsal.cjs。QA_STATIC_DIR 指向真实构建，QA_BROWSER=webkit 或 BROWSER_EXECUTABLE 指定测试引擎。证据来自实际 Web Audio 起止调度、离线音频帧或范围核查，不是实体声卡或真人听辨结果。没有外部音频或网页上传。M419 增加了[显式保存在本机浏览器的 A/B 配器草稿](m419-large-form-draft.md)，不保存试听、答案、回执或过关记录。

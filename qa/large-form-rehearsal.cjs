@@ -12,7 +12,7 @@ const server=spawn('python3',['-m','http.server',String(port),'--bind',host],{cw
   let ready=false;for(let i=0;i<55;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}
   assert.ok(ready,'room not served');
   const engine=process.env.QA_BROWSER==='webkit'?'webkit':'chromium';
-  browser=await(engine==='webkit'?webkit.launch():chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}));
+  browser=await(engine==='webkit'?webkit.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined}):chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}));
   const p=await browser.newPage({viewport:{width:1280,height:860}});
   const bad=[],urls=[];
   p.on('pageerror',e=>bad.push(e.message));

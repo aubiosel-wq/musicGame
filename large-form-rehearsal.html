@@ -27,6 +27,21 @@
 <label>伴奏密度<select id="lf-density"><option value="space">每小节一次 · 稀疏</option><option value="pulse">每小节四次 · 脉冲</option></select></label>
 <label>支撑音色<select id="lf-support"></select></label></div>
 <p id="lf-edit-label" class="lf-small"></p>
+<section class="lf-draft" aria-labelledby="lf-draft-title">
+<p class="lf-kicker">LOCAL DRAFT / 草稿匣</p><h3 id="lf-draft-title">把这份配器留到下次</h3>
+<p class="lf-small" id="lf-draft-note">每道题在这个浏览器各留一份 A/B 草稿。保存会覆盖本题旧档；恢复会替换两版配器。试听、答题、回执和迁移解锁不保存。</p>
+<div class="lf-actions">
+<button type="button" id="lf-draft-save" aria-describedby="lf-draft-note">保存本题草稿</button>
+<button type="button" id="lf-draft-load" aria-describedby="lf-draft-note">恢复本题草稿</button>
+</div>
+<p class="lf-small" id="lf-draft-status" role="status" aria-atomic="true" data-state="idle">草稿不会自动保存或恢复。</p>
+<div class="lf-draft-confirmation" id="lf-draft-confirmation" hidden>
+<p id="lf-draft-warning">确认用本地草稿替换当前未保存的 A/B 配器？</p>
+<div class="lf-actions">
+<button type="button" id="lf-draft-confirm" aria-describedby="lf-draft-warning">替换并恢复</button>
+<button type="button" id="lf-draft-cancel" aria-describedby="lf-draft-warning">保留当前配器</button>
+</div></div>
+</section>
 <details><summary>固定结构与和声锚点</summary><p id="lf-anchor"></p>
 <ol id="lf-harmony" class="lf-harmony"></ol></details>
 </section></div>

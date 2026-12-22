@@ -21,5 +21,14 @@
 .lf-windows{margin-top:.85rem;align-items:stretch}.lf-pair{border-top:1px solid var(--edge);padding:.59rem 0}.lf-pair label{display:block;color:var(--muted);font-size:.83rem;margin:.4rem 0}.lf-pair .lf-small{margin:.35rem 0}
 #lf-result[data-state=pass]{color:var(--ice)}#lf-result[data-state=retry]{color:var(--bad)}
 #lf-receipt{padding-inline-start:1.35rem;font-size:.86rem;color:var(--muted)}
+.lf-draft{margin-top:.8rem;padding:.7rem;border:1px solid var(--edge);border-inline-start:3px solid var(--gold);border-radius:10px;background:#243640;overflow-wrap:anywhere}
+.lf-draft .lf-kicker{margin-top:0}.lf-draft h3{line-height:1.3}
+.lf-draft button{min-width:44px;white-space:normal;text-align:start}
+.lf-draft .lf-actions{align-items:stretch}
+#lf-draft-status[data-state=saved],#lf-draft-status[data-state=restored]{color:var(--ice)}
+#lf-draft-status[data-state=confirm],#lf-draft-status[data-state=invalid],#lf-draft-status[data-state=unavailable],#lf-draft-status[data-state=changed]{color:var(--bad)}
+.lf-draft-confirmation{margin-top:.6rem;padding:.6rem;border:1px solid var(--gold);border-radius:7px;background:#3e3939}
+.lf-draft-confirmation p{margin-top:0;color:var(--ink)}
+@media(forced-colors:active){.lf-draft,.lf-draft-confirmation{border-color:CanvasText}.lf-draft :focus-visible{outline-color:Highlight}}
 @media(max-width:850px){.lf-grid{grid-template-columns:1fr}}
 @media(max-width:360px){.lf-top{letter-spacing:.045em}.lf-field-grid{gap:.35rem}}

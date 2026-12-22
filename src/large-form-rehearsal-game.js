@@ -1,11 +1,13 @@
 import {BRIEFS,BLOCKS,CARRIERS,SUPPORT,DECISIONS,BAR,END,freshDraft,whole,excerpts,grade,seconds} from './large-form-rehearsal-model.js';
 import {playScore} from './large-form-rehearsal-audio.js';
 import {mountForm} from './large-form-rehearsal-scene.js';
+import {largeFormDraftKey,encodeLargeFormDraft,decodeLargeFormDraft} from './large-form-draft-archive.js';
 
 const $=id=>document.getElementById(id),audio=$('lf-audio'),clock=$('lf-clock'),clockText=document.createTextNode('');
 clock.append(clockText);
 let brief=BRIEFS.guide,draft=freshDraft(),selected={v:'a',block:0},heard=[false,false],answers=['',''],wholeMarks={a:false,b:false};
 let unlocked=false,scene=null,ctx=null,active=null,raf=null,epoch=0,revision=0,loading=false,cursor='';
+let cleanArchive=null,pendingArchive=null;
 const pairs=[];
 function msg(state,text){audio.dataset.state=state;audio.textContent=text;}
 function setClock(s){if(clockText.data!==s)clockText.data=s;}
@@ -30,6 +32,65 @@ function refresh(){
 function dismiss(){
  revision++;heard=[false,false];answers=['',''];wholeMarks={a:false,b:false};
  $('lf-receipt').replaceChildren();proof('ready','');refresh();
+}
+function archiveStatus(state,text){
+ const label=$('lf-draft-status');label.dataset.state=state;label.textContent=text;
+}
+function closeArchiveConfirmation(returnFocus=false){
+ const box=$('lf-draft-confirmation');
+ const wasOpen=!box.hidden;
+ pendingArchive=null;
+ box.hidden=true;
+ if(wasOpen&&returnFocus)$('lf-draft-load').focus();
+}
+function saveArchive(){
+ closeArchiveConfirmation();
+ const payload=encodeLargeFormDraft(brief.id,draft);
+ if(payload===null){archiveStatus('invalid','当前配器不是可保存的草稿。旧档未被改动。');return;}
+ try{window.localStorage.setItem(largeFormDraftKey(brief.id),payload);}
+ catch{archiveStatus('unavailable','这个浏览器无法写入本地草稿。当前配器仍在本页。');return;}
+ cleanArchive=payload;
+ archiveStatus('saved','已保存本题的 A/B 配器。试听、答案和回执未保存。');
+}
+function restoreArchive(confirm=false){
+ let raw;
+ try{raw=window.localStorage.getItem(largeFormDraftKey(brief.id));}
+ catch{
+  closeArchiveConfirmation(true);
+  archiveStatus('unavailable','这个浏览器无法读取本地草稿。当前配器未改动。');return;
+ }
+ if(raw===null){
+  closeArchiveConfirmation(true);
+  archiveStatus('missing','本题还没有本地草稿。当前配器未改动。');return;
+ }
+ const stored=decodeLargeFormDraft(brief.id,raw);
+ if(stored===null){
+  closeArchiveConfirmation(true);
+  archiveStatus('invalid','本地草稿内容不符或属于不同题目。当前配器未改动。');return;
+ }
+ if(confirm&&(!pendingArchive||pendingArchive.caseId!==brief.id||pendingArchive.raw!==raw||
+             pendingArchive.live!==encodeLargeFormDraft(brief.id,draft))){
+  closeArchiveConfirmation(true);
+  archiveStatus('changed','待恢复的草稿或当前配器已变化。请重新发起恢复。');return;
+ }
+ const current=encodeLargeFormDraft(brief.id,draft),next=encodeLargeFormDraft(brief.id,stored);
+ if(!confirm&&current!==cleanArchive&&current!==next){
+  pendingArchive={caseId:brief.id,raw,live:current};
+  $('lf-draft-confirmation').hidden=false;
+  archiveStatus('confirm','当前配器有未保存修改，尚未恢复本地草稿。');
+  $('lf-draft-cancel').focus();
+  return;
+ }
+ closeArchiveConfirmation(true);
+ stop('已恢复配器。请重新试听 A/B，再核验本次决定。');
+ draft=stored;cleanArchive=next;
+ dismiss();
+ choose(selected.v,selected.block);
+ archiveStatus('restored','已恢复本题的 A/B 配器。需要重新试听与作答，原回执未恢复。');
+}
+function cancelArchive(){
+ closeArchiveConfirmation(true);
+ archiveStatus('idle','已保留当前配器，没有载入本地草稿。');
 }
 function stop(reason='已停止，本次未完成的试听不留证据。',finish=false){
  epoch++;loading=false;
@@ -99,6 +160,9 @@ function enter(id){
  $('lf-harmony').replaceChildren(...brief.harmony.map((h,i)=>{
   const li=document.createElement('li');li.textContent=(i+1)+' · '+h.key;if(brief.anchor.includes(i))li.dataset.anchor='true';return li;
  }));
+ cleanArchive=encodeLargeFormDraft(brief.id,draft);
+ closeArchiveConfirmation();
+ archiveStatus('idle','草稿不会自动保存或恢复。');
  makePairs();dismiss();choose('a',0);msg('idle','等待试听。');
 }
 scene=mountForm($('lf-scene'),choose);if(!scene)$('lf-fallback').hidden=false;
@@ -110,8 +174,15 @@ $('lf-block').addEventListener('change',()=>choose(selected.v,Number($('lf-block
 for(const k of ['carrier','density','support','octave'])$('lf-'+k).addEventListener('change',()=>{
  if(active||loading)stop('设置已改，旧试听停止。');
  draft[selected.v][selected.block][k]=k==='octave'?Number($('lf-'+k).value):$('lf-'+k).value;
+ closeArchiveConfirmation();
+ archiveStatus('idle','当前配器已编辑，除非点保存，否则不会写入草稿匣。');
  dismiss();redraw();
 });
+$('lf-draft-save').addEventListener('click',saveArchive);
+$('lf-draft-load').addEventListener('click',()=>restoreArchive());
+$('lf-draft-confirm').addEventListener('click',()=>{if(pendingArchive)restoreArchive(true);});
+$('lf-draft-cancel').addEventListener('click',cancelArchive);
+$('lf-draft-confirmation').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();cancelArchive();}});
 for(const b of document.querySelectorAll('[data-case]'))b.addEventListener('click',()=>enter(b.dataset.case));
 for(const b of document.querySelectorAll('[data-whole]'))b.addEventListener('click',()=>listen('whole',b.dataset.whole));
 $('lf-stop').addEventListener('click',()=>stop());
