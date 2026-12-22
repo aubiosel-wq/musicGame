@@ -88,7 +88,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'harp-pedal-banks') return ['harp-pedal-banks.cjs','harp-pedal-banks-pcm.cjs'];
     if (id === 'diminished-voice-route') return ['diminished-voice-route.cjs','diminished-voice-route-pcm.cjs'];
     if (id === 'sentence-fragmentation') return ['sentence-fragmentation.cjs','sentence-fragmentation-pcm.cjs'];
-    if (id === 'japanese-genre-cue-archive') return ['japanese-genre-cue-archive.cjs','m360-genre-evidence.cjs','m404-genre-source-notes.cjs','m414-jiuta-interlude.cjs'];
+    if (id === 'japanese-genre-cue-archive') return ['japanese-genre-cue-archive.cjs','m360-genre-evidence.cjs','m404-genre-source-notes.cjs','m414-jiuta-interlude.cjs','m418-genre-role.cjs'];
     if (id === 'organ-stop-coupler') return ['organ-stop-coupler-ui.cjs','organ-stop-coupler-pcm.cjs','organ-octave-coupler.cjs'];
     if (id === 'picture-recut-alignment') return ['picture-recut-alignment-ui.cjs','picture-recut-alignment-pcm.cjs'];
     if (id === 'archive-revision-dispatch') return ['archive-revision-dispatch.cjs','archive-revision-dispatch-pcm.cjs'];
