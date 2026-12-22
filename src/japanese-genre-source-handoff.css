@@ -7,6 +7,11 @@
 #m360 button:focus-visible, #m360 select:focus-visible, #m360 summary:focus-visible, #m360 a:focus-visible {outline:3px solid #f2bc5e; outline-offset:3px}
 #m360 li {padding-block:.3rem; overflow-wrap:anywhere}
 #m360-records summary {cursor:pointer; display:list-item; align-content:center}
+#m360 .m360-source-cases {margin-block-start:.45rem}
+#m360 .m360-source-cases button {max-width:100%; white-space:normal; overflow-wrap:anywhere}
+#m360 .m360-source-note {font-size:.9rem; color:#f7dfb0}
+#m360 .m360-board:not([hidden]) {padding:.7rem .8rem; border:1px solid #638990; border-radius:.55rem; color:#fff2d2; background:#152f38; overflow-wrap:anywhere}
+#m360 .m360-source-jump:not([hidden]) a {display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere}
 @media(max-width:720px) {.m360-desk {grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px) {#m360 .m360-form {grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active) {#m360 button[aria-pressed="true"] {border:3px solid Highlight} #m360 :focus-visible {outline-color:Highlight}}

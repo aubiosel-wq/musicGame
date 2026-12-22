@@ -80,6 +80,11 @@
 <button id="m360-guide" aria-pressed="true" type="button">管絃案卷 · 导练</button>
 <button id="m360-transfer" aria-pressed="false" type="button">箏曲与尺八案卷 · 迁移</button>
 </div>
+<div class="jg-actions m360-source-cases" role="group" aria-label="可选具名史料案卷">
+<button id="m360-marks" aria-pressed="false" type="button">《<span lang="ja">越天楽</span>》· 谱记考证</button>
+<button id="m360-lineups" aria-pressed="false" type="button">《<span lang="ja">八重衣</span>》· 阵容与截段</button>
+</div>
+<p class="m360-source-note">新增案卷只核对原页上的记载。带出去的链接不等于播放授权；本案卷不播放实录，也不记作听辨通过。</p>
 <p id="m360-case"></p>
 <div class="m360-desk">
 <div>
@@ -87,6 +92,7 @@
 <p id="m360-fallback" class="jg-note" hidden>三维画面不可用。用下方工位按钮或工位列表可完成同一归档。</p>
 <div id="m360-stations" class="jg-actions" role="group" aria-label="选择归档工位"></div>
 <p id="m360-route" class="jg-note" role="status"></p>
+<p id="m360-board" class="m360-board" hidden></p>
 </div>
 <div>
 <div id="m360-rows" class="jg-actions" role="group" aria-label="选择待核主张"></div>
@@ -97,6 +103,7 @@
 <label for="m360-verdict">裁定范围</label><select id="m360-verdict"></select>
 </div>
 <p id="m360-preview" class="jg-note">选一张证物查看馆件编号和摘记。</p>
+<p id="m360-source-jump" class="m360-source-jump" hidden><a id="m360-source-link" target="_blank" rel="noopener noreferrer">打开所选证物的原机构页（新标签）</a></p>
 <div class="jg-actions"><button id="m360-file" class="jg-primary" type="button">封签并送出当前档案</button><button id="m360-check" type="button">核对案卷</button></div>
 </div>
 </div>

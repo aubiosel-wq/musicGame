@@ -82,7 +82,56 @@ const transfer = {
   ],
 };
 
-const cases = freeze({guide: {...guide, stations, verdicts}, transfer: {...transfer, stations, verdicts}});
+const marks = {
+  id: 'marks',
+  label: '附卷 · 《越天楽》的谱面与课堂笔记',
+  brief: '同一页可能同时出现读谱线索、指法和后加的课堂笔记。先核查每一种记号来自哪里，再决定能否把同名馆件也算进去。',
+  cards: [
+    card('score-za04207', 'score', '小泉资料室 · 同名五线谱馆件', 'za04207',
+      '馆目著录《平調越天楽残楽三返》：已出版五线谱的复印件，B4 四页。这张馆目不展示页内记号，也没有将它与教材示例逐项对照。',
+      'https://koizumi.geidai.ac.jp/db/zatsu/za04207/'),
+    card('event-2002', 'event', '国立剧场 · 东京乐所演出记录', '第 53 回雅乐公演 · 2002-11-08',
+      '管絃《越天楽》残楽三返；出演东京乐所，地点是国立剧场小剧场。此页的演出识别信息不等于读谱时使用的谱页。',
+      'https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/sakuhin/kangen/s1.html'),
+    card('hichiriki-lesson', 'commentary', '国立剧场 · 篳篥唱歌教材示例', '文化数字图书馆 · 《越天楽》篳篥说明',
+      '教材用《越天楽》的一个篳篥谱例解释：大号片假名记唱歌，左侧记指法；右侧横线和斜线标换气，是学习者听过老师的示范后加的笔记。',
+      'https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/butai/column.html'),
+  ],
+  rows: [
+    row('a', '一号单 · 区分读谱层', '在教材说明的篳篥谱例里，大号片假名用于唱歌；左侧的另一组记号用于指法。'),
+    row('b', '二号单 · 判断换气线来源', '既然在这张教学示例上看得到右侧换气线，它们就是这一谱例原来已有的谱面记号。'),
+    row('c', '三号单 · 对照另一谱件', '小泉资料室 za04207 的五线谱复印件，保留了这个篳篥教材示例中同一组换气笔记。', 'hichiriki-lesson'),
+  ],
+};
+
+const lineups = {
+  id: 'lineups',
+  label: '附卷 · 地歌《八重衣》的阵容与范围',
+  brief: '先认清所指的演出、磁带或三絃谱。阵容与档案范围由各自的出处支持，不从同一曲名或一份更晚发行的谱推回去。',
+  cards: [
+    card('archive-1966', 'event', '小泉资料室 · 《八重衣》磁带条目', 'or027905 · 1966 年 3 月',
+      '条目正文注明曲名与录音年月；说明把作品分为前歌、手事和后歌，另转记关联材料中有到手事为止的字样。目录记载不是对该磁带内容的实听。',
+      'https://koizumi.geidai.ac.jp/db/opentape/or027905/'),
+    card('event-2017', 'event', '国立剧场 · 《八重衣》演出资料', '第 180 回邦乐公演 · 2017 年 1 月',
+      '机构页面为这一演出资料标注：第二代米川文子（箏）、第二代富山清琴（三絃）、第三代川瀬順輔（尺八）。本活动用的是人员著录，并不播放该页录像。',
+      'https://www2.ntj.jac.go.jp/dglib/contents/learn/edc29/kiku/genre/sankyoku/index.html'),
+    card('edition-m4241', 'score', '出版社 · 《八重衣》三絃谱 M4241', 'ISMN 979-0-65003-840-9 · 2025 年 4 月 1 日版',
+      '出版社著录宫城道雄著、宫城宗家监修；这是三絃单谱，不带唱片。说明提及旧版三絃古典谱的传承，但这不是某次录音所用谱件的证明。',
+      'https://onlineshop.mother-earth-publishing.com/items/103011814'),
+    card('event-1990', 'event', '国会图书馆 · 《八重衣》发行记录', '《三曲：江户的室内乐》· King Records · 1990 年 9 月',
+      '馆目为 1990 年发行的第 1 轨列出米川敏子（唱、箏）、井上道子（唱、三絃）、山口五郎（尺八），时长 28 分 50 秒。发行年不是录音年。',
+      'https://ndlsearch.ndl.go.jp/books/R100000001-I01213004000003395'),
+  ],
+  rows: [
+    row('c', '一号单 · 区分两套阵容', '国立剧场 2017 年演出资料上列的箏、三絃和尺八乐手，就是 1990 年发行记录所列的米川敏子、井上道子和山口五郎。', 'event-1990'),
+    row('a', '二号单 · 确认这件录音的范围', 'or027905 这件 1966 年磁带实际录到了手事之后的后歌。'),
+    row('b', '三号单 · 核对具体谱版', '1990 年发行的这一录音所用的谱件，可确切对应 M4241 这一版的某一张谱页。', 'event-1990'),
+  ],
+};
+
+const cases = freeze(Object.fromEntries([guide, transfer, marks, lineups].map(
+  item => [item.id, {...item, stations, verdicts}],
+)));
 const answer = (card, station, verdict, feedback) => ({ card, station, verdict, feedback });
 // The supplied cards are a bounded set: an undocumented relation is not a
 // refutation. We only contradict a claim if the exact item's fields exclude it.
@@ -102,6 +151,22 @@ const answers = freeze({
       '唱片注明一位尺八演奏者，谱页也确有都山流唱谱，但这两个字段不能锁定同一份所用谱本。'),
     c: answer('event-15545', 'event', 'contradicted',
       '15545 是 NDL PID 1313924，A488 是 NDL PID 2913325，发行方也不同。题目说的是同一件馆藏录音，不是同一曲名。'),
+  },
+  marks: {
+    a: answer('hichiriki-lesson', 'score', 'documented',
+      '教材直接区分唱歌的片假名和左侧指法。这说明这个谱例上的两层信息，并不意味着其他谱式沿用相同符号。'),
+    b: answer('hichiriki-lesson', 'score', 'contradicted',
+      '教材明确说，右侧换气线原不在谱中，是听了老师的唱歌后由学习者补写的。换气位置可以有教学用途，但画在同一页上不等于同一来源。'),
+    c: answer('score-za04207', 'pair', 'unestablished',
+      '一项是教材对篳篥谱例的解释，另一项是同名五线谱复印件的馆目。没看到对应叶面或页内对照，不能认定换气笔记相同，也不能断言一定不同。'),
+  },
+  lineups: {
+    a: answer('archive-1966', 'event', 'unestablished',
+      '条目描述的是作品段落，并转记关联资料中有到手事为止的字样。它提醒我们别把整曲结构套在这件录音上：这里没有试听或核对实际收录边界。'),
+    b: answer('edition-m4241', 'pair', 'unestablished',
+      '唱片馆目和现代三絃单谱著录各有对象，但两者没有写明所用谱件和对应谱页。发行日期不等于录制日期；这不排除使用同谱系的旧版。'),
+    c: answer('event-2017', 'event', 'contradicted',
+      '2017 演出资料明确列第二代米川文子、第二代富山清琴及第三代川瀬順輔。1990 年发行记录所列乐手不同；同曲同编制不能互换人员。'),
   },
 });
 
