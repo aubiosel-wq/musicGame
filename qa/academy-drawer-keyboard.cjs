@@ -193,8 +193,8 @@ async function exercise(browser, url, studyHrefs, width) {
     }
     assert.equal(Object.keys(counts).length, common.size, `${width}px missing controls: ${JSON.stringify(counts)}`);
     if (!baseline) {
-      assert.deepEqual(counts, { localSave: 6, audioCredits: 7, rhythm: 8 });
-      assert.deepEqual(visited.slice(1, 7), ['#campaign', '#graduate', 'nav-jump-studies', '#studio', './portable-save.html', './assets/third-party-audio.html']);
+      assert.deepEqual(counts, { localSave: 7, audioCredits: 8, rhythm: 9 });
+      assert.deepEqual(visited.slice(1, 8), ['nav-find-studies', '#campaign', '#graduate', 'nav-jump-studies', '#studio', './portable-save.html', './assets/third-party-audio.html']);
       assert.equal(await page.getByRole('button', { name: 'Jump to 3D Field Studies', exact: true }).count(), 1);
     }
 
@@ -209,7 +209,7 @@ async function exercise(browser, url, studyHrefs, width) {
         await checkFocus(page, '#sidebar [data-action="open-help"]');
         await press('Tab');
         await checkFocus(page, close);
-        for (let i = 0; i < 4; i++) await press('Tab');
+        for (let i = 0; i < 5; i++) await press('Tab');
         await checkFocus(page, jump);
         await press(key);
         await checkDrawer(page, true);
@@ -245,7 +245,7 @@ async function exercise(browser, url, studyHrefs, width) {
       await press('Tab');
       await press('Tab');
       await open();
-      for (let i = 0; i < 4; i++) await press('Tab');
+      for (let i = 0; i < 5; i++) await press('Tab');
       await checkFocus(page, jump);
       await press('Enter');
       if (destination === hall) await press('Tab');

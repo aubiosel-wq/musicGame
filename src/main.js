@@ -364,7 +364,11 @@ function renderChrome() {
       <div><strong>OVERTONE</strong><span>MUSIC ACADEMY</span></div>
     </a>
     <nav class="navigation" aria-label="Academy routes">
-      <div class="nav-group campaign-nav">${navItem('campaign')}${navItem('graduate')}
+      <div class="nav-group campaign-nav">
+        <button type="button" class="nav-item nav-study-find" data-action="nav-find-studies" aria-controls="academy-study-filter-query">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg><span>Search 3D Field Studies</span>
+        </button>
+        ${navItem('campaign')}${navItem('graduate')}
         <button type="button" class="nav-item nav-study-jump" data-action="nav-jump-studies" aria-controls="field-study-nav">
           ${icon('down', 18)}<span>Jump to 3D Field Studies</span>
         </button>
@@ -625,6 +629,7 @@ function action(name, value, element, event) {
       return;
     case 'nav-toggle': return setDrawer(!drawerOpen);
     case 'nav-hide': setDrawer(false); return topbar.querySelector('[data-action="nav-toggle"]').focus();
+    case 'nav-find-studies': return focusSidebarControl(sidebar.querySelector('#academy-study-filter-query'));
     case 'nav-jump-studies': {
       const studies = sidebar.querySelector('#field-study-nav');
       const firstRoom = visibleStudy();

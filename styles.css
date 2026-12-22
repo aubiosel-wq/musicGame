@@ -986,6 +986,26 @@ dialog::backdrop { background: #08090bc9; backdrop-filter: blur(5px); }
 .campaign-nav a.nav-item { border-color: #343a30; background: #1b1f1b; }
 .campaign-nav a.nav-item:hover { border-color: #576340; }
 .campaign-nav a.nav-item.selected { border-color: #50603a; }
+.nav-study-find {
+  height: auto;
+  min-height: 44px;
+  width: 100%;
+  padding-block: 6px;
+  gap: 8px;
+  text-align: start;
+  line-height: 1.25;
+  color: #dcecf2;
+  border-color: #517681;
+  background: #22343d;
+}
+.nav-study-find span { min-width: 0; overflow-wrap: anywhere; }
+.nav-study-find svg { color: #acdbe5; }
+.nav-study-find:hover { color: #f1fbff; border-color: #79a2ac; background: #2c424d; }
+@media (forced-colors: active) {
+  .nav-study-find, .nav-study-find:hover { color: CanvasText; border-color: CanvasText; background: Canvas; }
+  .nav-study-find svg { color: currentColor; }
+  .nav-study-find:focus-visible { outline-color: Highlight; }
+}
 .nav-study-jump { height: auto; min-height: 44px; gap: 8px; text-align: left; color: #dce7d3; border-color: #465447; background: #242e27; }
 .nav-study-jump svg { color: #bad39a; }
 .nav-study-jump:hover { border-color: #657d58; }
