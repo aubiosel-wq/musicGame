@@ -210,6 +210,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'six-four-fork', file: 'six-four-fork.html', title: '终止与经过四六桥', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'spanish-rhotic', file: 'spanish-rhotic.html', title: '西语颤音咬字台', icon: 'ear', area: 'stage' }),
   Object.freeze({ id: 'phrygian-half', file: 'phrygian-half.html', title: '弗里吉亚半终止门', icon: 'harmony', area: 'score' }),
+  Object.freeze({ id: 'enharmonic-pivot', file: 'enharmonic-pivot.html', title: '等音转调岔路台', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'neapolitan-bridge', file: 'neapolitan-bridge.html', title: '那不勒斯六和弦桥', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'horn-stop-studio', file: 'horn-stop-studio.html', title: 'F 圆号手塞补偿台', icon: 'studio', area: 'stage' }),
   Object.freeze({ id: 'shamisen-tuning-studio', file: 'shamisen-tuning-studio.html', title: '三味线换调弦台', icon: 'pitch', area: 'culture' }),

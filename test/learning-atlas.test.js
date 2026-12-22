@@ -271,3 +271,13 @@ test('relative shamisen tuning is separately discoverable in S04 without gating 
   assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
   for(const q of ['二上り','三下り','niagari'])assert.ok(searchAtlas(rooms,q).some(r=>r.id===id),q);
 });
+
+test('enharmonic pivot is discoverable by Mandarin and English without gating by prior rooms',()=>{
+  const rooms=atlasRooms(FIELD_STUDIES),id='enharmonic-pivot',route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,'enharmonic-pivot.html');
+  assert.equal(route.area,'score');
+  assert.deepEqual(route.before,['neapolitan-bridge','augmented-sixth-junction']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
+  for(const query of ['同音异名转调','德国增六转调','Enharmonic modulation'])
+    assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
+});

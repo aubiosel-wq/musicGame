@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141b31">
+<meta name="description" content="在立体和声岔路台，对照同一组实音、各声部去向和新调的终止证据。">
+<title>等音转调岔路台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/enharmonic-pivot.css">
+<script type="module" src="./src/enharmonic-pivot.js"></script>
+</head><body>
+<a class="ep-skip" href="#ep-station-desk">跳到工作台</a>
+<header class="ep-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / HARMONY WING</span></header>
+<main id="ep-app" data-case="guide" data-station="spelling" data-spelling="" data-path="" data-confirmation="">
+ <header class="ep-hero">
+  <div><p class="ep-kicker" lang="en">HARMONY FIELD STUDY <span> / </span> ENHARMONIC PIVOT</p><h1>等音转调岔路台</h1>
+   <p>同一组四声部实音，可以是原调的德国增六，也可以是新调的属七。先换谱签，再铺轨，最后接上能说明新调站稳的乐句。</p></div>
+  <nav class="ep-modes" aria-label="选择曲例">
+   <button type="button" id="ep-guide" aria-pressed="true">01 引导</button>
+   <button type="button" id="ep-transfer" aria-pressed="false">02 独立换例</button>
+  </nav>
+ </header>
+ <div class="ep-workroom">
+  <section class="ep-panel ep-atrium" aria-labelledby="ep-bridge-title">
+   <p class="ep-kicker" lang="en">01 / BUILD THE JUNCTION</p><h2 id="ep-bridge-title">架起两条不同的去路</h2>
+   <p class="ep-muted">先选择场景工位，再踩写入踏板。换谱签不会挪动四个实音柱；铺轨和延长终止才会改动后半段。也可以用下方的原生按钮操作。</p>
+   <div id="ep-frame"><canvas id="ep-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
+   <p id="ep-fallback" class="ep-fallback" hidden>画布不可用。下方工位与选项仍可用于编辑、试听和核对。</p>
+   <nav class="ep-stations" aria-label="岔路台三处工位">
+    <button id="ep-station-spelling" type="button" aria-pressed="true">等音谱签</button>
+    <button id="ep-station-path" type="button" aria-pressed="false">四声部轨道</button>
+    <button id="ep-station-confirmation" type="button" aria-pressed="false">终止栈桥</button>
+   </nav>
+  </section>
+  <section class="ep-panel ep-console" aria-labelledby="ep-desk-title">
+   <p class="ep-kicker" lang="en">02 / WRITE AND CHECK</p>
+   <div id="ep-station-desk" tabindex="-1"><h2 id="ep-desk-title">等音谱签</h2><p id="ep-case-title" class="ep-case"></p><p id="ep-task" class="ep-muted"></p></div>
+   <details id="ep-hint"><summary>打开引导：如何证明调性已经改变</summary>
+     <p>读作德国增六时，原例的降六级与升四级外扩至属音；读作另一调的属七时，先核对属七的三音、七音如何解决。到达新调一次还不够，本练习再用新调内的终止确认。<a href="https://musictheory.pugetsound.edu/mt21c/TheV7andGer6asPivotChords.html">课程参考：属七与德国增六作为枢纽</a></p>
+   </details>
+   <fieldset id="ep-choice-set"><legend id="ep-choice-title">决定枢纽的谱面拼写</legend><p id="ep-prompt" class="ep-muted"></p><div id="ep-choices"></div></fieldset>
+   <dl class="ep-draft" aria-label="当前草稿">
+    <div><dt>等音谱签</dt><dd id="ep-draft-spelling"></dd></div>
+    <div><dt>四声部轨道</dt><dd id="ep-draft-path"></dd></div>
+    <div><dt>终止确认</dt><dd id="ep-draft-confirmation"></dd></div>
+   </dl>
+   <div class="ep-actions"><button type="button" id="ep-assess" disabled>核对当前草稿</button><button type="button" id="ep-reset">清空本例</button></div>
+   <section id="ep-receipt" class="ep-receipt" data-state="idle" data-first="" aria-labelledby="ep-receipt-title">
+    <h3 id="ep-receipt-title">核对回执</h3><p id="ep-feedback" role="status">三处填完后，才可核对当前曲例。</p>
+    <ul id="ep-grades" hidden><li id="ep-grade-spelling"></li><li id="ep-grade-path"></li><li id="ep-grade-confirmation"></li></ul>
+    <p id="ep-first" class="ep-muted" hidden></p>
+   </section>
+  </section>
+ </div>
+ <section class="ep-panel ep-listen" aria-labelledby="ep-audio-title">
+  <p class="ep-kicker" lang="en">03 / HEAR THE PIVOT</p><h2 id="ep-audio-title">先听不变的枢纽，再听你写出的后续</h2>
+  <p class="ep-muted">枢纽对照只播相同的四个实音。三处写完后，整条草稿依照你选的后续播放；试听本身不计分。</p>
+  <div class="ep-playback" aria-label="试听草稿">
+   <button id="ep-play-pivot" type="button" aria-pressed="false">只听枢纽</button>
+   <button id="ep-play-draft" type="button" aria-pressed="false" disabled>听完整草稿</button>
+   <button id="ep-stop" type="button" disabled>停止</button>
+   <label class="ep-mute"><input type="checkbox" id="ep-mute"> 静音</label>
+  </div>
+  <p id="ep-audio" class="ep-muted ep-transport" role="status" data-state="idle" data-scope="" data-heard="0" data-heard-pivot="0" data-heard-draft="0">可以先只听枢纽。</p>
+  <div class="ep-score"><h3 class="ep-result-title">草稿核对后，可查看实际四声部</h3><p id="ep-score-empty" class="ep-muted">还没有可显示的提交；播放器仍不提供标准答案。</p>
+   <div id="ep-result" hidden><p class="ep-evidence">下表只显示你提交的拼写和实际音列，不显示另一条路线的答案。没有接续的拍位会保持无声。</p><ol id="ep-trace" class="ep-trace"></ol></div>
+  </div>
+ </section>
+ <footer class="ep-footer">两套原创、十二平均律合成曲例。原调由工单给出；孤立枢纽不能证明书面拼写或调性；这里只核对这两套谱例，未测实奏或完整转调写作。<nav aria-label="拓展练习"><a href="./augmented-sixth-junction.html">相关练习：增六和弦引力台</a><a href="./neapolitan-bridge.html">相关练习：那不勒斯六和弦桥</a><a href="./learning-atlas.html#enharmonic-pivot">返回学院图谱</a></nav></footer>
+</main></body></html>
