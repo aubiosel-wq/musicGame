@@ -11,6 +11,7 @@ export const DISTRICTS = Object.freeze([
 
 const DESCRIPTIONS = Object.freeze({
   'field-comparison': { area:'culture', focus:'在立体录音架配出两组可比较的录音，固定另一个条件，把结论限定在这组模拟材料。', before:['provenance-independence-archive','archive-revision-dispatch'] },
+  'movement-percussion-handoff': { area:'stage', focus:'在共用步点上切换动作示范与课堂打击声，重建节奏并核对示范是否真正退出。', before:['rote-to-note-classroom','response-design'] },
   'response-design': { area:'stage', focus:'给两个模拟课堂席位接入不同的作答方式，保持节奏目标和独立作答证据。', before:['classroom-evidence-lab','rote-to-note-classroom'] },
   'sample-fold': { area:'sound', focus:'在投影波轨比较不同纯音为何落在同一批采样点，用更快时钟区分原音和采样混叠。', before:['acoustics-lab','ring-sideband'] },
   'media-identity': { area:'field', focus:'比较共用同一声轨的纯音频与音乐视频；凭证确认后再分别关联作品、媒体类型和档案身份。', before:['catalog-identity','release-timeline'] },

@@ -281,3 +281,14 @@ test('enharmonic pivot is discoverable by Mandarin and English without gating by
   for(const query of ['同音异名转调','德国增六转调','Enharmonic modulation'])
     assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
 });
+
+test('movement-to-percussion handoff has an S07 route and no locked prerequisites',()=>{
+  const id='movement-percussion-handoff',rooms=atlasRooms(FIELD_STUDIES),route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,id+'.html');
+  assert.equal(route.area,'stage');
+  assert.equal(route.specialist.id,'S07');
+  assert.deepEqual(route.before,['rote-to-note-classroom','response-design']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(x=>x.id===id))[0].before,[]);
+  for(const q of ['步点换奏','ME-212','movement percussion handoff'])
+    assert.ok(searchAtlas(rooms,q).some(x=>x.id===id),q);
+});

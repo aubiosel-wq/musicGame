@@ -77,6 +77,7 @@ export const SPECIALIST_PATHS=f([
   ['branch-score-studio','编配乐事件的量化和优先级，验证转场、取消与一次性短句。','互动 选择 动态配乐 分支 短句 量化'],
  ]),
  path('S07','音乐教育与社区','反馈从实际音乐片段出发，复核不能让学习者只记答案。',[
+  ['movement-percussion-handoff','在课堂动作与小打击之间移交节奏，区分共同拍点和独立作答。','课堂 动作 步点 打击乐 示范退出 ME-212 movement percussion handoff'],
   ['evidence-rehearsal-desk','判读虚构乐句的错误证据，选等价的新复核。','教学 反馈 无障碍 证据 再教'],
   ['pop-band-rehearsal','修订两段真实调度低音，比较准备示范和在目标段同步示范的区别。','音乐教育 流行 乐队 低音 示范 独立 合奏 ME-326'],
   ['rehearsal-equity','制作两套等价谱并分配给不同小组，保留未确认偏好。','教学 等价材料 双谱 多组 无障碍'],

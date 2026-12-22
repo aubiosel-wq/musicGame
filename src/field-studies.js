@@ -18,6 +18,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'school-choir-release-room', file: 'school-choir-release-room.html', title: '合唱句尾排练室', icon: 'studio' }),
   Object.freeze({ id: 'teaching-loop-studio', file: 'teaching-loop-studio.html', title: '教学循环素材台', icon: 'studio' }),
   Object.freeze({ id: 'echo-answer-teaching-studio', file: 'echo-answer-teaching-studio.html', title: '回声答句教案台', icon: 'studio' }),
+  Object.freeze({ id: 'movement-percussion-handoff', file: 'movement-percussion-handoff.html', title: '步点换奏排练台', icon: 'rhythm', area: 'stage' }),
   Object.freeze({ id: 'rote-to-note-classroom', file: 'rote-to-note-classroom.html', title: '听奏读谱教室', icon: 'rhythm' }),
   Object.freeze({ id: 'orchestra-score-foundry', file: 'orchestra-score-foundry.html', title: '交响总谱工房', icon: 'studio' }),
   Object.freeze({ id: 'historical-phrase-observatory', file: 'historical-phrase-observatory.html', title: '曲句证据观测厅', icon: 'library' }),

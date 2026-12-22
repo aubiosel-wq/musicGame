@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172632">
+<meta name="description" content="把教室地面的步点示范交给打击乐席位；分开验证接手时点、击奏谱和独立作答。">
+<title>步点换奏排练台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/movement-percussion-handoff.css">
+<script type="module" src="./src/movement-percussion-handoff.js"></script>
+</head><body>
+<a class="mp-skip" href="#mp-station-desk">跳到写入工作台</a>
+<header class="mp-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / TEACHING COURT</span></header>
+<main id="mp-app" data-case="guide" data-station="handoff" data-handoff="" data-pattern="" data-support="">
+ <header class="mp-hero">
+  <div><p class="mp-kicker" lang="en">CLASSROOM METHODS &nbsp;/&nbsp; MOVE, THEN PLAY</p><h1>步点换奏排练台</h1>
+   <p>先走出一拍一拍的脚步，再把节奏交给打击乐席位。摆好换手踏板、击点卡和示范轨，听听换手以后究竟是哪个席位在响。</p></div>
+  <nav class="mp-modes" aria-label="选择课堂工单">
+   <button type="button" id="mp-guide" aria-pressed="true">01 引导</button>
+   <button type="button" id="mp-transfer" aria-pressed="false">02 独立换例</button>
+  </nav>
+ </header>
+ <div class="mp-workroom">
+  <section class="mp-panel mp-atrium" aria-labelledby="mp-floor-title">
+   <p class="mp-kicker" lang="en">01 / WALK THE FLOOR</p><h2 id="mp-floor-title">踏步不是每个分格都要敲</h2>
+   <p class="mp-muted">在立体教室点选工位，再踩踏板写入草稿。浏览另一站不改变试听。也可以直接用下方的原生按钮。</p>
+   <p id="mp-reference-grid" class="mp-muted mp-reference-grid"></p>
+   <div id="mp-frame"><canvas id="mp-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
+   <p id="mp-fallback" class="mp-fallback" hidden>画布不可用。原生工位和写入按钮仍可用于编辑、试听和核对。</p>
+   <nav class="mp-stations" aria-label="三处课堂工位">
+    <button id="mp-station-handoff" type="button" aria-pressed="true">交接踏板</button>
+    <button id="mp-station-pattern" type="button" aria-pressed="false">学生击点</button>
+    <button id="mp-station-support" type="button" aria-pressed="false">示范退场</button>
+   </nav>
+  </section>
+  <section class="mp-panel mp-console" aria-labelledby="mp-desk-title">
+   <p class="mp-kicker" lang="en">02 / PLAN THE HANDOFF</p>
+   <div id="mp-station-desk" tabindex="-1"><h2 id="mp-desk-title">交接踏板</h2><p id="mp-case-title" class="mp-case"></p><p id="mp-task" class="mp-muted"></p></div>
+   <details id="mp-hint"><summary>打开引导：怎样保留独立作答？</summary>
+     <p>先分清每拍脚步和拍内分格，再在工单指定的交接点接手。击打数相同也可能落错分格。要单独核对学生轨，交接后不能用示范声填补学生的空位。</p>
+   </details>
+   <fieldset id="mp-choice-set"><legend id="mp-choice-title">摆放交接踏板</legend><p id="mp-prompt" class="mp-muted"></p><div id="mp-choices"></div></fieldset>
+   <dl class="mp-draft" aria-label="当前草稿">
+    <div><dt>交接踏板</dt><dd id="mp-draft-handoff"></dd></div>
+    <div><dt>学生击点</dt><dd id="mp-draft-pattern"></dd></div>
+    <div><dt>示范退场</dt><dd id="mp-draft-support"></dd></div>
+   </dl>
+   <div class="mp-actions"><button type="button" id="mp-assess" disabled>核对当前草稿</button><button type="button" id="mp-reset">清空本例</button></div>
+   <section id="mp-receipt" class="mp-receipt" data-state="idle" data-first="" aria-labelledby="mp-receipt-title">
+    <h3 id="mp-receipt-title">核对回执</h3><p id="mp-feedback" role="status">三处写完后，才可核对当前工单。</p>
+    <ul id="mp-grades" hidden><li id="mp-grade-handoff"></li><li id="mp-grade-pattern"></li><li id="mp-grade-support"></li></ul>
+    <p id="mp-first" class="mp-muted" hidden></p>
+   </section>
+  </section>
+ </div>
+ <section class="mp-panel mp-listen" aria-labelledby="mp-audio-title">
+  <p class="mp-kicker" lang="en">03 / LISTEN BY ROLE</p><h2 id="mp-audio-title">混合与分听：哪条轨在帮忙？</h2>
+  <p class="mp-muted">完成草稿后可比较全班与不同声部；分听不改变节拍和工单，试听不计分。</p>
+  <div id="mp-playback" class="mp-playback" aria-label="试听草稿"></div>
+  <p id="mp-audio" class="mp-muted mp-transport" role="status" data-state="idle" data-scope="" data-heard="0">可以先写草稿。</p>
+  <div class="mp-score"><h3>提交后的草稿轨迹</h3><p id="mp-score-empty" class="mp-muted">还没有可显示的提交；播放器不会公布标准答案。</p>
+   <div id="mp-result" hidden><p class="mp-evidence">这些是你实际提交的动作与声音位置，不是答案。分格从数字 1 开始显示。</p><ol id="mp-trace" class="mp-trace"></ol></div>
+  </div>
+ </section>
+ <footer class="mp-footer">两个原创课堂工单和合成声音；只核对本练习的动作与分工，不评估真实学生或特定教学法。<nav aria-label="拓展练习"><a href="./rote-to-note-classroom.html">相关练习：听奏读谱教室</a><a href="./learning-atlas.html#movement-percussion-handoff">返回学院图谱</a><a href="https://college.berklee.edu/courses/me-212">课程依据：课堂音乐教学方法</a></nav></footer>
+</main></body></html>

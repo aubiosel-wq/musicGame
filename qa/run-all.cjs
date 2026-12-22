@@ -47,6 +47,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'school-choir-release-room') return ['school-choir-release-room.cjs', 'school-choir-release-room-pcm.cjs'];
     if (id === 'teaching-loop-studio') return ['teaching-loop-studio.cjs', 'teaching-loop-studio-pcm.cjs'];
     if (id === 'echo-answer-teaching-studio') return ['echo-answer-teaching-studio.cjs', 'echo-answer-teaching-studio-pcm.cjs'];
+    if (id === 'movement-percussion-handoff') return ['movement-percussion-handoff.cjs','movement-percussion-handoff-entry.cjs'];
     if (id === 'rote-to-note-classroom') return ['rote-to-note-classroom.cjs', 'rote-to-note-classroom-pcm.cjs'];
     if (id === 'orchestra-score-foundry') return ['orchestra-score-foundry.cjs', 'orchestra-score-foundry-pcm.cjs'];
     if (id === 'historical-phrase-observatory') return ['historical-phrase-observatory.cjs', 'historical-phrase-observatory-pcm.cjs','historical-phrase-observatory-carry.cjs','historical-phrase-observatory-view.cjs'];
