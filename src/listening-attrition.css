@@ -1,0 +1,160 @@
+/* Listening-attrition annex. The listening experiment above does not use these classes. */
+.le-main .lat {
+  --lat-ink: #f0f6f3;
+  --lat-muted: #d0e0dd;
+  --lat-mint: #bbf1de;
+  --lat-gold: #ffe0a6;
+  --lat-border: #8ba6a4;
+  margin-top: 1rem;
+  padding: 0 clamp(9px, 2vw, 22px);
+  border: 1px solid var(--lat-border);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 80% -40%, #577271, #2b5054 44%, #1a323b 100%);
+  color: var(--lat-ink);
+  overflow-wrap: anywhere;
+}
+.lat > summary {
+  min-height: 48px;
+  padding: .68rem .06rem;
+  color: var(--lat-mint);
+  font-weight: 720;
+  cursor: pointer;
+}
+.lat[open] > summary {
+  margin-bottom: .9rem;
+  border-bottom: 1px solid var(--lat-border);
+}
+.lat #lat-host { padding-bottom: 1rem; }
+.lat h2 { margin: .1rem 0 .38rem; font-size: clamp(1.28rem, 3.2vw, 2rem); line-height: 1.24; }
+.lat h3 { margin: .13rem 0 .42rem; font-size: 1.03rem; line-height: 1.35; }
+.lat p { margin: .24rem 0 .55rem; }
+.lat .lat-kicker {
+  color: var(--lat-gold);
+  font: 760 .73rem/1.45 ui-monospace, monospace;
+  letter-spacing: .10em;
+}
+.lat :is(.lat-note, .lat-brief, .lat-desk, .lat-receipt) {
+  min-width: 0;
+  padding: .62rem .7rem;
+  border: 1px solid var(--lat-border);
+  border-radius: 8px;
+  background: #203a45;
+}
+.lat .lat-brief { margin: .65rem 0 .82rem; border-inline-start: 3px solid var(--lat-mint); }
+.lat .lat-note { border-inline-start: 3px solid var(--lat-gold); color: var(--lat-muted); }
+.lat .lat-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.65rem, 1.7vw, 1.15rem);
+}
+.lat .lat-stage { min-width: 0; }
+.lat #lat-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(316px, 46vw, 430px);
+  border-radius: 8px;
+  background: #182f3b;
+  box-shadow: 0 0 0 1px var(--lat-border), 0 8px 24px #0c1e2966;
+  touch-action: manipulation;
+}
+.lat .lat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .53rem;
+  min-width: 0;
+}
+.lat .lat-row > label { flex: 1 0 100%; }
+.lat :is(select,button) {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #b0c6bb;
+  border-radius: 7px;
+  padding: .37rem .55rem;
+  background: #39585d;
+  color: var(--lat-ink);
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lat select { flex: 1 1 8rem; width: auto; }
+.lat :is(#lat-go,#lat-write,#lat-check):enabled {
+  border-color: #fff2c9;
+  background: #efd8a7;
+  color: #192e37;
+  font-weight: 780;
+}
+.lat :is(#lat-go,#lat-write,#lat-check):enabled:hover { background: #ffe6b7; }
+.lat button:disabled { opacity: 1; background: #2b454e; color: #cfddda; }
+.lat :is(summary,a,select,button):focus-visible,.lat #lat-arrival:focus {
+  outline: 2px solid #ffe6aa;
+  outline-offset: 2px;
+}
+.lat #lat-arrival { scroll-margin-block-start: .75rem; }
+.lat .lat-help { color: var(--lat-muted); font-size: .89rem; }
+.lat #lat-status:empty { display: none; }
+.lat #lat-draft {
+  margin: .58rem 0;
+  padding: .4rem .2rem .4rem 1.62rem;
+  border-block: 1px solid var(--lat-border);
+  font-size: .91rem;
+}
+.lat #lat-draft li + li,.lat .lat-receipt li + li { margin-top: .28rem; }
+.lat #lat-options { display: grid; list-style: none; gap: .43rem; margin: .55rem 0 .65rem; padding: 0; }
+.lat #lat-options > li { padding: .35rem .47rem; border: 1px solid var(--lat-border); border-radius: 7px; background: #2a4752; }
+.lat #lat-options p { margin: .18rem 0 0; color: var(--lat-muted); font-size: .9rem; }
+.lat .lat-receipt { margin-top: .55rem; border-inline-start: 4px solid var(--lat-gold); }
+.lat .lat-receipt[data-outcome=pass] { border-inline-start-color: var(--lat-mint); }
+.lat .lat-receipt ol { margin: .38rem 0 0; padding-inline-start: 1.42rem; }
+.lat .lat-receipt [data-ok=true] { color: #c9f4e2; }
+.lat .lat-receipt [data-ok=false] { color: #ffe0a8; }
+.lat .lat-ledger-box {
+  min-width: 0;
+  margin: .9rem 0;
+  border: 1px solid var(--lat-border);
+  border-radius: 8px;
+  padding: .53rem;
+  background: #213c47;
+}
+.lat #lat-ledger-title { color: var(--lat-mint); }
+.lat #lat-ledger { width: 100%; table-layout: fixed; border-collapse: collapse; color: inherit; font-size: .84rem; }
+.lat #lat-ledger caption { text-align: start; caption-side: top; margin: .3rem 0 .44rem; }
+.lat #lat-ledger :is(th,td) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: .31rem .26rem;
+  border-bottom: 1px solid #8ba6a46c;
+  text-align: start;
+  vertical-align: top;
+}
+.lat #lat-ledger thead th { background: #304e55; }
+.lat #lat-ledger th:nth-child(1) { width: 19%; }
+.lat #lat-ledger th:nth-child(2),.lat #lat-ledger th:nth-child(3) { width: 15%; }
+.lat #lat-ledger td small { display: block; color: var(--lat-muted); font-size: inherit; }
+.lat .lat-source { margin: .95rem 0 0; border-top: 1px solid var(--lat-border); padding-top: .55rem; font-size: .88rem; }
+.lat .lat-source ul { margin: .25rem 0 0; padding-inline-start: 1.4rem; }
+.lat .lat-source a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--lat-mint); }
+@media (max-width: 740px) { .lat .lat-board { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 365px) {
+  .lat .lat-row > :is(select,button) { flex: 1 1 100%; }
+  .lat #lat-ledger { font-size: .80rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lat *,.lat *::before,.lat *::after { animation: none; transition: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .le-main .lat,.lat :is(.lat-note,.lat-brief,.lat-desk,.lat-receipt,#lat-options > li,.lat-ledger-box,#lat-ledger thead th) {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .lat :is(.lat-help,.lat-kicker,#lat-options p,#lat-ledger td small,.lat-receipt [data-ok]) { color: CanvasText; }
+  .lat > summary,.lat .lat-source a { color: LinkText; }
+  .lat #lat-ledger-title { color: CanvasText; }
+  .lat :is(select,button) { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+  .lat button:disabled { color: GrayText; }
+  .lat :is(#lat-go,#lat-write,#lat-check):enabled { color: HighlightText; background: Highlight; border-color: Highlight; }
+  .lat :is(summary,a,select,button):focus-visible,.lat #lat-arrival:focus { outline-color: Highlight; }
+}

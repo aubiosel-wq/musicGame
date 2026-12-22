@@ -1,16 +1,23 @@
-// LISTENING_STATIC_QA=1 runs the unregistered page first.
+// QA_STATIC_DIR runs the built room; LISTENING_STATIC_QA=1 keeps direct source mode.
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process'),{resolve}=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
-const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4296),base='http://127.0.0.1:'+port,url=base+'/listening-experiment.html';
-const server=process.env.LISTENING_STATIC_QA?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root,stdio:'ignore'}):spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
+const {spawn}=require('node:child_process'),{resolve}=require('node:path'),{pathToFileURL}=require('node:url'),{chromium,webkit}=require('playwright');
+const root=resolve(process.env.QA_APP_ROOT||resolve(__dirname,'..'));
+const staticDir=process.env.QA_STATIC_DIR||(process.env.LISTENING_STATIC_QA?root:null);
+const engine=process.env.QA_ENGINE||process.env.QA_BROWSER||'chromium';
+assert.ok(['chromium','webkit'].includes(engine),'unsupported browser');
+const port=Number(process.env.QA_PORT||4296),base='http://127.0.0.1:'+port,url=base+'/listening-experiment.html';
+const server=staticDir?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',resolve(staticDir)],{cwd:root,stdio:'ignore'}):spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function hash(x){let s=2166136261;for(const n of new Uint32Array(x.buffer,x.byteOffset,x.length))s=Math.imul(s^n,16777619);return s>>>0;}
 (async()=>{
  let b;
  try{
   let ready=false;for(let i=0;i<60;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}assert.ok(ready,'Listening Experiment route missing');
-  const {RATE,GAP,CASES,orderedPair,orderedPreview}=await import(pathToFileURL(resolve(root,'src/listening-experiment-model.js')));
-  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  const {RATE,GAP,CASES,orderedPair,orderedPreview}=await import(pathToFileURL(resolve(staticDir||root,'src/listening-experiment-model.js')));
+  b=await ({chromium,webkit})[engine].launch({
+   executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})
+  });
   const p=await b.newPage({viewport:{width:1440,height:955},reducedMotion:'reduce'});
   const errors=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});p.on('request',r=>requests.push(r.url()));
   await p.addInitScript(()=>{
@@ -23,7 +30,7 @@ function hash(x){let s=2166136261;for(const n of new Uint32Array(x.buffer,x.byte
     leAudio.push({at,hash:s>>>0,rate:buf.sampleRate,length:buf.length});return start.call(this,at);
    };
   });
-  if(process.env.LISTENING_STATIC_QA)await p.goto(url);else{await p.goto(base);await p.locator('a[href$="listening-experiment.html"]').first().click();}
+  if(staticDir)assert.equal((await p.goto(url)).status(),200);else{await p.goto(base);await p.locator('a[href$="listening-experiment.html"]').first().click();}
   const el=(page,k)=>page.locator('#le-'+k),canvas=p.locator('#le-canvas[data-le-renderer=perspective]');
   await canvas.waitFor();assert.equal(await canvas.getAttribute('data-le-motion'),'reduced');assert.ok(await el(p,'transfer').isDisabled());
   const widths=[];for(const w of [1440,950,720,390,320]){await p.setViewportSize({width:w,height:955});await p.waitForTimeout(45);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w);widths.push(w);}
@@ -82,6 +89,6 @@ function hash(x){let s=2166136261;for(const n of new Uint32Array(x.buffer,x.byte
   for(let i=1;i<=4;i++)await el(f,'seat-'+i).selectOption(i%2?'AB':'BA');
   await labels(f,old);await el(f,'check').tap();assert.equal(await el(f,'result').getAttribute('data-state'),'pass');
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({widths,projectedPatchAndSeat:true,realPcmHashesAndScheduledOrders:['BA','AB'],nuisanceAndImbalanceRejected:true,oldTargetAndConfoundedArchiveRejected:true,twoValidCounterbalances:true,reducedMotionStatic:true,projectedTouch:true,nativeKeyboardTouchNoCanvas:true,micRequests:0,externalRequests:0,errors}));
+  console.log(JSON.stringify({engine,version:b.version(),serve:staticDir?'static':'source',widths,projectedPatchAndSeat:true,realPcmHashesAndScheduledOrders:['BA','AB'],nuisanceAndImbalanceRejected:true,oldTargetAndConfoundedArchiveRejected:true,twoValidCounterbalances:true,reducedMotionStatic:true,projectedTouch:true,nativeKeyboardTouchNoCanvas:true,micRequests:0,externalRequests:0,errors}));
  }finally{await b?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
