@@ -47,7 +47,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'italian-stop-diction-studio') return ['italian-stop-diction-studio.cjs','italian-stop-diction-studio-pcm.cjs'];
     if (id === 'orchestra-stage') return ['orchestra-stage.cjs','percussion-change-walk.cjs','percussion-change-walk-pcm.cjs'];
     if (id === 'hemiola-bridge') return ['m344-hemiola-ui.cjs','m344-hemiola-pcm.cjs','m344-hemiola-live.cjs'];
-    if (id === 'compound-tide') return ['compound-tide.cjs','compound-tide-metric-contrast.cjs','compound-tide-metric-contrast-pcm.cjs','tide-learning-handoff.cjs','tide-native-completion.cjs','rhythm-third-room.cjs'];
+    if (id === 'compound-tide') return ['compound-tide.cjs','compound-tide-metric-contrast.cjs','compound-tide-metric-contrast-pcm.cjs','tide-learning-handoff.cjs','tide-native-completion.cjs','rhythm-third-room.cjs','m428-tide-shared-mute.cjs'];
     if (id === 'orchestral-part-prep') return ['orchestral-part-prep.cjs','clarinet-section-articulation.cjs','clarinet-section-articulation-pcm.cjs','clarinet-section-clock.cjs'];
     if (id === 'clarinet-register-bridge') return ['clarinet-register-bridge.cjs', 'clarinet-register-bridge-pcm.cjs'];
     if (id === 'school-choir-release-room') return ['school-choir-release-room.cjs', 'school-choir-release-room-pcm.cjs'];

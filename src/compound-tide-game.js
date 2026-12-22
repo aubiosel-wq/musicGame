@@ -16,7 +16,9 @@ for(let row=0;row<2;row++){
  }
  field.append(legend,grid);$('grids').append(field);
 }
-try{$('mute').checked=JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true;}catch{/* storage unavailable */}
+let roomMuted=false;
+try{roomMuted=JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}')?.muted===true;}catch{/* storage unavailable */}
+$('mute').checked=roomMuted;
 const say=t=>{$('audio').textContent=t;};
 function stop(t){
  const ticket=active;active=null;
@@ -36,7 +38,7 @@ function stop(t){
 }
 const interrupted='声音已中断，本次试听不计。';
 async function listen(kind){
- stop();if($('mute').checked){say('本厅已静音；没有计入试听。');return;}
+ stop();if(roomMuted){say('本厅已静音；没有计入试听。');return;}
  if(document.hidden||$('base').hidden)return;
  const ticket=active={index,ctx:null,clock:null,nodes:[]};
  $('stop').disabled=false;say('正在准备播放。');
@@ -55,7 +57,7 @@ async function listen(kind){
   const ctx=ticket.ctx=audio;
   if(ctx.state!=='running')await ctx.resume();
   if(active!==ticket)return;
-  if(ctx.state!=='running'||document.hidden||$('base').hidden||$('mute').checked){stop(interrupted);return;}
+  if(ctx.state!=='running'||document.hidden||$('base').hidden||roomMuted){stop(interrupted);return;}
   const score=CASES[ticket.index],t0=ctx.currentTime+.079,end=t0+TICKS*tickSec(score);
   for(const n of take(score,kind,[...marks])){
    const when=t0+n.at,o=ctx.createOscillator(),g=ctx.createGain();ticket.nodes.push({o,g});
@@ -67,7 +69,7 @@ async function listen(kind){
   clock.offset.value=0;clock.connect(main);
   clock.onended=event=>{
    if(active!==ticket||!event.isTrusted)return;
-   if(index!==ticket.index||document.hidden||$('base').hidden||$('mute').checked||ctx.state!=='running'||
+   if(index!==ticket.index||document.hidden||$('base').hidden||roomMuted||ctx.state!=='running'||
       ctx.currentTime+128/ctx.sampleRate<end){stop(interrupted);return;}
    stop('播放结束。');
    if(kind==='phrase'){heard=true;draw();}
@@ -95,7 +97,7 @@ function reset(i){
 }
 for(const [id,mode] of [['phrase','phrase'],['marked','marked'],['grid','grid'],['triple','triple'],['duple','compound']])$(id).addEventListener('click',()=>listen(mode));
 $('stop').addEventListener('click',()=>stop('已停止，未播完的素材不计入。'));
-$('mute').addEventListener('change',()=>stop($('mute').checked?'已静音。':'已取消静音。'));
+$('mute').addEventListener('change',()=>setRoomMute($('mute').checked));
 $('clear').addEventListener('click',()=>{marks.clear();clearReview();draw();});$('coach').addEventListener('click',()=>{if(index)reset(0);});
 $('transfer').addEventListener('click',()=>{if(!index&&unlocked)reset(1);});$('next').addEventListener('click',()=>{if(passed&&index<CASES.length-1){reset(index+1);$('case').focus({preventScroll:true});}});
 const why={correct:'第 1、4 个八分位置是两个附点四分拍的起点。',triple:'这一排是 2+2+2，共三个四分拍，和 3/4 比较一致。',subdivision:'你标了六个细分；六个八分音不等于六个大拍。',count:'这一小节必须只有两个大拍标记。',phase:'数量对了，但落点需要在两个三格组的开头。'};
@@ -114,9 +116,18 @@ const blindEntry=$('blind-open'), blindContinue=$('blind-continue'), blindArea=d
 const skipLink=document.querySelector('.ct-skip');
 let blindBench=null, openingBlind=null, blindOpener=null;
 const canOpenBlind=opener=>opener===blindEntry||(opener===blindContinue&&readyForContrast());
+// The two workspaces are one room. Copy its initial Academy preference once;
+// subsequent choices stay in this document without changing Academy storage.
+function setRoomMute(value){
+ if(value===roomMuted)return;
+ roomMuted=value;
+ $('mute').checked=roomMuted;
+ stop(roomMuted?'本厅已静音；没有计入试听。':'本厅已取消静音；需要时请主动播放。');
+ blindBench?.syncMute();
+}
 function restoreBase(restoreFocus=false){
  const opener=blindOpener;
- blindOpener=null;baseView.hidden=false;oldTag.hidden=false;
+ blindOpener=null;baseView.hidden=false;oldTag.hidden=false;$('mute').checked=roomMuted;
  for(const button of [blindEntry,blindContinue])button.setAttribute('aria-expanded','false');
  skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
  if(restoreFocus&&opener)(canOpenBlind(opener)?opener:blindEntry).focus();
@@ -134,7 +145,9 @@ async function openBlind(event){
   if(!blindBench){
    const {mountTideMetricContrast}=await import('./compound-tide-metric-contrast-game.js');
    if(openingBlind!==request||document.hidden||!canOpenBlind(opener))return;
-   blindBench=mountTideMetricContrast(blindArea,{leave:()=>closeBlind(true)});
+   blindBench=mountTideMetricContrast(blindArea,{
+    leave:()=>closeBlind(true),isMuted:()=>roomMuted,setMuted:setRoomMute,
+   });
   }
   if(document.hidden)return;
   stop();baseView.hidden=true;oldTag.hidden=true;
@@ -150,4 +163,4 @@ async function openBlind(event){
 blindEntry.addEventListener('click',openBlind);blindContinue.addEventListener('click',openBlind);
 function coldBlind(){openingBlind=null;closeBlind();blindBench?.resetVisit();}
 window.addEventListener('pagehide',coldBlind);
-window.addEventListener('pageshow',event=>{if(event.persisted)coldBlind();});
+window.addEventListener('pageshow',event=>{if(event.persisted)coldBlind();$('mute').checked=roomMuted;});

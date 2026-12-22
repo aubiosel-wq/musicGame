@@ -6,7 +6,7 @@ const takes=['a','b'];
 const why={exact:'落点吻合',unmarked:'没有标记',subdivisions:'把所有细分当成大拍',count:'数量不符',placement:'数量吻合，位置不同'};
 const order=()=>Math.random()<.5?0:1;
 const upper=key=>key.toUpperCase();
-export function mountTideMetricContrast(root,{leave=()=>{}}={}){
+export function mountTideMetricContrast(root,{leave,isMuted,setMuted}){
  const ids=['back','controls','play','stop','new','quiet','status','grids','commit','clear','compare','own','feedback','canvas','stage-caption','fallback'];
  const ui=Object.fromEntries(ids.map(k=>[k,root.querySelector('#ctb-'+k)]));
  if(Object.values(ui).some(n=>!n))throw Error('Tide contrast controls unavailable');
@@ -15,6 +15,7 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  try{ctx=ui.canvas.getContext('2d');}catch{/* The same public grid is available. */}
  const transport=createTideMetricContrastTransport({interrupted:()=>stop('声音中断，未登记为完整试听。')});
  const say=text=>{if(ui.status.textContent!==text)ui.status.textContent=text;};
+ const quietNotice='本厅已静音。可以标记，但不产生试听回执。';
  const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
  let gridButtons=[];
  for(let row=0;row<2;row++){
@@ -63,11 +64,11 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  }
  async function play(){
   stop();
-  if(ui.quiet.checked){say('本次静音。可以标记，但不产生试听回执。');return;}
+  if(isMuted()){say(quietNotice);return;}
   const ticket=session.start(take);
   if(!ticket)return;
   attempt=ticket;say('准备播放当前匿名片段。');render();
-  const owns=()=>attempt===ticket&&visible&&!document.hidden&&!ui.quiet.checked;
+  const owns=()=>attempt===ticket&&visible&&!document.hidden&&!isMuted();
   const complete=witness=>{
    if(attempt!==ticket)return;
    if(!owns()){stop('播放已取消，本次不计。');return;}
@@ -92,7 +93,7 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  };
  ui.play.onclick=()=>void play();
  ui.stop.onclick=()=>stop('已停止，未听完整不计。');
- ui.quiet.onchange=()=>stop(ui.quiet.checked?'静音已开启，试播不计为试听。':'需要时请主动播放。');
+ ui.quiet.onchange=()=>setMuted(ui.quiet.checked);
  ui.new.onclick=()=>{
   stop();const id=session.view().study.id==='guide'?'transfer':'guide';
   session.reset(id,order());take='a';focus=0;
@@ -139,8 +140,19 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  if(globalThis.ResizeObserver)new ResizeObserver(paint).observe(ui.canvas.parentElement);
  else window.addEventListener('resize',paint);
  return Object.freeze({
-  show(){visible=true;root.hidden=false;render();ui.controls.focus();},
+  syncMute(){
+   ui.quiet.checked=isMuted();
+   stop(ui.quiet.checked?quietNotice:'本厅已取消静音；需要时请主动播放。');
+  },
+  show(){
+   visible=true;root.hidden=false;ui.quiet.checked=isMuted();
+   if(ui.quiet.checked)say(quietNotice);
+   render();ui.controls.focus();
+  },
   hide(){visible=false;stop();ui.feedback.querySelector('.ctb-route-next')?.remove();root.hidden=true;},
-  resetVisit(){visible=false;stop();session.reset('guide',order());take='a';focus=0;ui.quiet.checked=false;root.hidden=true;render();},
+  resetVisit(){
+   visible=false;stop();session.reset('guide',order());take='a';focus=0;root.hidden=true;
+   ui.quiet.checked=isMuted();say(ui.quiet.checked?quietNotice:'先完整听一次片段，再写入拍头。');render();
+  },
  });
 }
