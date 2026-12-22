@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17201e">
+<meta name="description" content="在三站排练里比较西语元音间的两种 r，听接触间的开口，守住第二个元音的落点。">
+<title>西语颤音咬字台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/spanish-rhotic.css">
+<script type="module" src="./src/spanish-rhotic.js"></script>
+</head><body>
+<a class="sr-skip" href="#sr-desk">跳到排练操作台</a>
+<header class="sr-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / VOCAL WING</span></header>
+<main id="sr-app" data-case="guide" data-word="tap" data-station="word">
+  <header class="sr-hero">
+    <div><p class="sr-kicker" lang="en">FIELD STUDY / DICTION REHEARSAL</p><h1>西语颤音咬字台</h1>
+    <p>分清一次接触和连续几次接触。两种咬字听起来不同，第二个元音仍得落在谱上。</p></div>
+    <nav class="sr-buttons sr-modes" aria-label="排练曲例">
+      <button id="sr-guide" type="button" aria-pressed="true"><span>01</span> 引导</button>
+      <button id="sr-transfer" type="button" aria-pressed="false"><span>02</span> 独立换例</button>
+    </nav>
+  </header>
+  <div class="sr-grid">
+    <section class="sr-panel sr-atelier" aria-labelledby="sr-stage-title">
+      <p class="sr-kicker" lang="en">01 / THREE STATIONS</p><h2 id="sr-stage-title">穿过排练台</h2>
+      <p class="sr-muted">选择舞台上的站位，或用下方同名按钮。选站不填答案，也不播放。</p>
+      <canvas id="sr-stage" data-targets="[]" aria-hidden="true" hidden></canvas>
+      <p id="sr-fallback" class="sr-fallback" hidden>画布不可用。用下方三个站点按钮操作同一份排练谱。</p>
+      <div class="sr-buttons sr-nav" aria-label="排练站位">
+        <button id="sr-word" type="button" aria-pressed="true">词牌席</button>
+        <button id="sr-contacts" type="button" aria-pressed="false">接触舱</button>
+        <button id="sr-anchor" type="button" aria-pressed="false">元音谱灯</button>
+      </div>
+      <div class="sr-buttons sr-words" aria-label="切换要排练的词">
+        <button id="sr-a" type="button" aria-pressed="true" lang="es">pero</button>
+        <button id="sr-b" type="button" aria-pressed="false" lang="es">perro</button>
+      </div>
+    </section>
+    <section class="sr-panel sr-console" aria-labelledby="sr-desk-title">
+      <p class="sr-kicker" lang="en">02 / REHEARSE THE CONTRAST</p>
+      <div id="sr-desk" tabindex="-1">
+        <h2 id="sr-desk-title">词牌席</h2>
+        <p id="sr-prompt" class="sr-muted"></p>
+        <div id="sr-trace" class="sr-trace"></div>
+      </div>
+      <details id="sr-hint"><summary>打开引导：看接触之间有没有重新打开</summary>
+        <p>这一对元音间的 r 用两类示意。<span lang="es">pero</span> 的词中 r 只迅速接触一次，<span lang="es">perro</span> 示意为几次接触，中间有开口。把一次接触拖长，不能得到这几次开合。先保住谱面的第二个元音时点，再改前面的接触。</p>
+      </details>
+      <fieldset id="sr-editor">
+        <legend id="sr-legend">本词排练稿</legend>
+        <label for="sr-choice-kind">词中的 r 属于哪类？<select id="sr-choice-kind"></select></label>
+        <label for="sr-choice-pattern" hidden>放上哪组接触？<select id="sr-choice-pattern"></select></label>
+        <label for="sr-choice-vowel" hidden>第二个元音何时落下？<select id="sr-choice-vowel"></select></label>
+      </fieldset>
+      <section class="sr-readout" aria-labelledby="sr-take-title"><h3 id="sr-take-title">两词记录</h3>
+        <p id="sr-draft-tap"></p><p id="sr-draft-trill"></p>
+      </section>
+      <div class="sr-buttons sr-action"><button id="sr-assess" type="button">核对两词</button><button id="sr-reset" type="button">清空本例</button></div>
+      <section id="sr-receipt" class="sr-receipt" data-state="idle" data-first="" aria-labelledby="sr-receipt-title">
+        <h3 id="sr-receipt-title">排练回执</h3>
+        <p id="sr-feedback" role="status">两词都记录完三站，再核对。</p>
+        <ul id="sr-grades" hidden><li id="sr-grade-tap"></li><li id="sr-grade-trill"></li></ul>
+        <p id="sr-first" class="sr-muted" hidden></p>
+      </section>
+    </section>
+  </div>
+  <section class="sr-panel sr-listen" aria-labelledby="sr-audio-title">
+    <p class="sr-kicker" lang="en">03 / LISTEN CLOSELY</p><h2 id="sr-audio-title">听接触，不追着改拍</h2>
+    <p class="sr-muted">这些合成声音只示意接触时序和固定伴奏，不是真人发音。先选词，再分别试听；排练稿至少要填上接触与元音时点。</p>
+    <div class="sr-buttons sr-audio-buttons" aria-label="合成试听">
+      <button id="sr-play-reference" type="button" aria-pressed="false">听本词参照</button>
+      <button id="sr-play-draft" type="button" aria-pressed="false">听本词排练稿</button>
+      <button id="sr-play-accompaniment" type="button" aria-pressed="false">只听伴奏</button>
+      <button id="sr-stop" type="button" disabled>停止</button>
+    </div>
+    <p id="sr-audio" class="sr-muted sr-transport" role="status" data-state="idle" data-heard="0" data-draft-heard="0" data-scope="">点试听才发声。</p>
+  </section>
+  <footer class="sr-footer">仅比较指定词中两个元音之间的一次与多次接触。本关所有声音原创；不判断口音、真实演唱或发声能力。参阅 <a href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=106240&amp;section=_unit5.6.1">Open University 的元音间舌尖音说明</a>。</footer>
+</main>
+</body></html>
