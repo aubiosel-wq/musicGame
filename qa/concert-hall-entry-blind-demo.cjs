@@ -11,7 +11,7 @@ const exp=(step,kind)=>{const rows=[],push=(i,notes)=>{for(const hz of notes)row
  try{
  for(let i=0;i<125;i++){if(await fetch(host+'/').then(x=>x.ok).catch(()=>false))break;if(i===124)throw Error('server not ready');await new Promise(r=>setTimeout(r,50));}
  const {polyPlan}=await import(pathToFileURL(resolve(root,'src/concert-hall-poly.js')));
- b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']} : {});
+ b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
  async function setup(fallback){
  const p=await b.newPage({viewport:{width:320,height:568},hasTouch:!fallback,reducedMotion:fallback?'reduce':'no-preference'}),errors=[],external=[];
  p.on('pageerror',e=>errors.push(e.message));

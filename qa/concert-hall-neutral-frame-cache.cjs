@@ -29,9 +29,10 @@ const poly = (step, blind) => events(24, i => [
       if (i === 124) throw Error('server not ready');
       await new Promise(r => setTimeout(r, 50));
     }
-    browser = await pw[engine].launch(engine === 'chromium' ? {
-      executablePath: process.env.BROWSER_EXECUTABLE || undefined, args: ['--no-sandbox'],
-    } : {});
+    browser = await pw[engine].launch({
+      executablePath: process.env.BROWSER_EXECUTABLE || undefined,
+      ...(engine === 'chromium' ? { args: ['--no-sandbox'] } : {}),
+    });
     const p = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'no-preference' });
     const errors = [], external = [];
     p.on('pageerror', e => errors.push(e.message));

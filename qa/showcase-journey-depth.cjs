@@ -73,7 +73,8 @@ async function actualGpu(p){
  const srv=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port)},stdio:'ignore'});let b;
  try{
   for(let i=0;i<125;i++){if(await fetch(origin).then(r=>r.ok).catch(()=>false))break;if(i===124)throw Error('server not ready');await new Promise(r=>setTimeout(r,50));}
-  b=await P[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{});
+  b=await P[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}:{})});
   const result={engine,version:b.version(),nativeWebgl:false,optionalFallbacks:[],physicalVerified:false};
   for(const option of [{reduce:true},{forced:true},{noCanvas:true},{noGl:true}]){
    const {p,clean}=await open(b,{compact:true,...option});

@@ -10,7 +10,7 @@ const expect=(recipe,blind)=>Array.from({length:21},(_,i)=>{
 const targets=(recipe)=>[7,14].flatMap(start=>recipe.accents.map(i=>(start+i)*recipe.step));
 (async()=>{const server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port)},stdio:'ignore'});let browser;try{
  for(let i=0;i<125;i++){if(await fetch(host+'/').then(r=>r.ok).catch(()=>false))break;if(i===124)throw Error('test server not ready');await new Promise(r=>setTimeout(r,50));}
- browser=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']} : {});
+ browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
  const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true}),errors=[],external=[];
  p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==host){external.push(u.href);return r.abort();}

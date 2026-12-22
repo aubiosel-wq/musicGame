@@ -37,7 +37,7 @@ const worklet = `class HallTrace extends AudioWorkletProcessor {
    if(i===119)throw Error('server not ready');
    await new Promise(r=>setTimeout(r,50));
   }
-  browser=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']}:{});
+  browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   const page=await browser.newPage({viewport:{width:320,height:568},reducedMotion:'reduce'}), errors=[], external=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>{

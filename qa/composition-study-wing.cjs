@@ -23,7 +23,8 @@ const titles={structure:'结构与对位',orchestration:'音色与配器',portfo
   const copied=await readFile(resolve(root,'dist',path),'utf8').catch(()=>null);
   if(process.env.QA_STATIC_BUILT==='1')A.equal(copied,authored);
   const data=JSON.parse(authored);
-  b=await P[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']}:{});
+  b=await P[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   const allOutside=[],errors=[];
   async function open(opts={}){
    const p=await b.newPage({viewport:{width:320,height:670},hasTouch:true,reducedMotion:'reduce',forcedColors:opts.noCanvas?'active':'none',...(opts.missing?{extraHTTPHeaders:{'x-wing-fixture':'redirect'}}:{})});

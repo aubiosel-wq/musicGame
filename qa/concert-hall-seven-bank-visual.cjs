@@ -324,8 +324,10 @@ export function mountConcertHall(canvas) {
   let browser;
   try {
     await ready();
-    browser = await pw[engine].launch(engine === 'chromium' ?
-      { executablePath: process.env.BROWSER_EXECUTABLE || undefined, args: ['--no-sandbox'] } : {});
+    browser = await pw[engine].launch({
+      executablePath: process.env.BROWSER_EXECUTABLE || undefined,
+      ...(engine === 'chromium' ? { args: ['--no-sandbox'] } : {}),
+    });
     const configs = [
       { name: 'normal' }, { name: 'reduced', reducedMotion: 'reduce' }, { name: 'forced', forcedColors: 'active' },
       { name: 'no-canvas', noCanvas: true },
