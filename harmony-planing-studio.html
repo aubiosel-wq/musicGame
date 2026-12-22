@@ -7,6 +7,8 @@
 <title>和弦平移台 · Overtone 音乐学院</title>
 <link rel="stylesheet" href="./src/harmony-planing-studio.css">
 <script type="module" src="./src/harmony-planing-studio-game.js"></script>
+<link rel="stylesheet" href="./src/common-tone-bridge.css">
+<script type="module" src="./src/common-tone-bridge-game.js"></script>
 </head>
 <body>
 <a class="hps-skip" href="#hps-controls">跳到和弦写入</a>
@@ -83,6 +85,55 @@
     <div id="hps-result" tabindex="-1">尚未核对。</div>
   </section>
 </div>
+<details class="hps-panel ctb" id="ctb-annex">
+  <summary>打开共同音桥 · 写两道真实延续的接缝</summary>
+  <div class="ctb-body">
+    <header>
+      <p class="hps-kicker">COMMON TONE / 声部连桥</p>
+      <h2 id="ctb-title">让一枚实音穿过每道门</h2>
+      <p>首站固定。给第 2、3 站各装一张三音配置，再为两道接缝分别选择「持续」或「重起」。每道接缝只允许一个完全相同的实音继续，另两音更换；同名但高八度不算原音。</p>
+      <p class="ctb-note">有多条可行路线。这个限制只属于两套原创短练，不是通用作曲规则；合成试听也不证明真实聆听或完整课程成果。</p>
+    </header>
+    <div class="ctb-grid">
+      <section class="ctb-stage" aria-labelledby="ctb-stage-title">
+        <h3 id="ctb-stage-title">三站透视谱 · 两道接缝</h3>
+        <canvas id="ctb-canvas" tabindex="0" aria-label="共同音桥的三站与两道接缝" aria-describedby="ctb-stage-help"></canvas>
+        <p class="ctb-note" id="ctb-stage-help">点站牌或接缝只定位，不会写入。聚焦画布后，左右箭头也可沿路线换位置。</p>
+        <p class="ctb-note" id="ctb-fallback" hidden>此处不显示画布。用「待写位置」列表操作，下面的文字谱读回每一站与接缝。</p>
+        <p id="ctb-start" class="ctb-note"></p>
+      </section>
+      <section class="ctb-editor" aria-labelledby="ctb-edit-title">
+        <h3 id="ctb-edit-title">先取卡，再写入</h3>
+        <label>案例<select id="ctb-case"><option value="guide">引导</option><option value="transfer">迁移</option></select></label>
+        <p id="ctb-prompt" class="ctb-note"></p>
+        <label>待写位置<select id="ctb-slot"></select></label>
+        <label id="ctb-option-label">候选卡<select id="ctb-option"></select></label>
+        <div class="ctb-actions">
+          <button type="button" class="ctb-primary" id="ctb-commit" disabled>写入当前位置</button>
+          <button type="button" id="ctb-reset">重置本题</button>
+        </div>
+        <p class="ctb-note" id="ctb-status" role="status">选择一处位置，再挑候选卡。</p>
+      </section>
+    </div>
+    <div class="ctb-lower">
+      <section aria-labelledby="ctb-draft-title">
+        <h3 id="ctb-draft-title">文字谱 · 实际写入</h3>
+        <ol id="ctb-draft"></ol>
+      </section>
+      <section aria-labelledby="ctb-preview-label">
+        <h3 id="ctb-preview-label">试听与核对，互不代替</h3>
+        <p class="ctb-note">试听只按已写草稿发声。核对分别看相同实音的数目、以及接缝是否真的延续。</p>
+        <div class="ctb-actions">
+          <button type="button" id="ctb-preview" disabled>试听三站</button>
+          <button type="button" id="ctb-stop" disabled>停止</button>
+          <button type="button" class="ctb-primary" id="ctb-check" disabled>核对两道接缝</button>
+        </div>
+        <p class="ctb-note" id="ctb-audio-state" role="status" data-state="idle">试听待命。</p>
+        <div id="ctb-result" data-state="ready" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+  </div>
+</details>
 <footer>本页是原创谱面与合成声音的局部练习，不是作品录音、谱本重现，也不判定实际写作的调性功能。 <a href="./learning-atlas.html#harmony-planing-studio">回学院图谱</a></footer>
 </main>
 </body>

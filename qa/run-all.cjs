@@ -56,7 +56,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'rote-to-note-classroom') return ['rote-to-note-classroom.cjs', 'rote-to-note-classroom-pcm.cjs'];
     if (id === 'orchestra-score-foundry') return ['orchestra-score-foundry.cjs', 'orchestra-score-foundry-pcm.cjs'];
     if (id === 'historical-phrase-observatory') return ['historical-phrase-observatory.cjs', 'historical-phrase-observatory-pcm.cjs','historical-phrase-observatory-carry.cjs','historical-phrase-observatory-view.cjs'];
-    if (id === 'harmony-planing-studio') return ['harmony-planing-studio.cjs', 'harmony-planing-studio-pcm.cjs','harmony-planing-studio-witness.cjs'];
+    if (id === 'harmony-planing-studio') return ['harmony-planing-studio.cjs', 'harmony-planing-studio-pcm.cjs','harmony-planing-studio-witness.cjs','m420-common-tone-bridge.cjs','m420-common-tone-pcm.cjs'];
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
     if (id === 'spectral-voicing-studio') return ['spectral-voicing-studio.cjs', 'spectral-voicing-studio-pcm.cjs'];
     if (id === 'phase-walk-studio') return ['phase-walk-baseline.cjs', 'phase-walk-studio.cjs', 'phase-walk-studio-pcm.cjs'];

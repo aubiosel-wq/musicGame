@@ -4,6 +4,10 @@ const A=require('node:assert/strict'),http=require('node:http'),fs=require('node
 const root=path.resolve(process.env.QA_TREE||path.join(__dirname,'..')),name='harmony-planing-studio';
 const file=n=>fs.readFileSync(path.join(root,n));
 const keys=['/'+name+'.html',...['model','scene','game','audio'].map(f=>'/src/'+name+'-'+f+'.js'),'/src/'+name+'.css'];
+// The original-room regression also serves the closed annex assets on the
+// integrated page. Prior snapshots without this annex remain rerunnable.
+if(file(keys[0]).includes('src/common-tone-bridge-game.js'))
+ keys.push('/src/common-tone-bridge-game.js','/src/common-tone-bridge-model.js','/src/common-tone-bridge.css');
 const src=new Map(keys.map(n=>[n,file(n)]));
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const s=http.createServer((req,res)=>{
