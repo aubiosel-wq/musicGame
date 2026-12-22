@@ -2,7 +2,7 @@
 'use strict';
 const A=require('node:assert/strict'),P=require('playwright'),{createServer}=require('node:http'),
  {readFile}=require('node:fs/promises'),{resolve}=require('node:path');
-const engine=process.env.QA_BROWSER||'chromium',base=process.env.QA_TREE||resolve(__dirname,'..');
+const engine=process.env.QA_BROWSER||'chromium',base=process.env.QA_STATIC_DIR||process.env.QA_TREE||resolve(__dirname,'..');
 const allowed=['guitar-sustain-atelier-model.js','guitar-sustain-atelier-audio.js','guitar-voicing-workshop-model.js','guitar-voicing-workshop-audio.js'];
 (async()=>{
  const s=createServer(async(req,res)=>{
@@ -13,7 +13,7 @@ const allowed=['guitar-sustain-atelier-model.js','guitar-sustain-atelier-audio.j
  });
  await new Promise(r=>s.listen(0,'127.0.0.1',r));let b;
  try{
-  b=await P[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{});
+  b=await P[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})});
   const p=await b.newPage();await p.goto('http://127.0.0.1:'+s.address().port+'/');
   const result=await p.evaluate(async()=>{
    const {emptyDraft,update,grade,auditionPlan}=await import('/guitar-sustain-atelier-model.js');
@@ -62,6 +62,6 @@ const allowed=['guitar-sustain-atelier-model.js','guitar-sustain-atelier-audio.j
   const v=result.pcm;
   for(const k of ['preGuide','preTransfer','nearClipTail','afterClip','afterWrittenRelease','afterAllRelease'])A.ok(v[k]<1e-8,JSON.stringify(v));
   for(const k of ['earlyClipped','justBeforeClip','soundHold','fixedHold','heldFundamental'])A.ok(v[k]>.005,JSON.stringify(v));
-  console.log(JSON.stringify({engine,version:b.version(),result}));
+  console.log(JSON.stringify({engine,version:b.version(),serve:process.env.QA_STATIC_DIR?'static':'source',result}));
  }finally{await b?.close();s.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

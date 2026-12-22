@@ -4,6 +4,7 @@ const A=require('node:assert/strict'),P=require('playwright'),{spawn}=require('n
  {once}=require('node:events'),{resolve}=require('node:path');
 const engine=process.env.QA_BROWSER||'chromium',port=+(process.env.QA_PORT||5977),
  origin='http://127.0.0.1:'+port,root=process.env.QA_TREE||resolve(__dirname,'..');
+const staticDir=process.env.QA_STATIC_DIR;
 const q=p=>k=>p.locator('#gsa-'+k);
 const guide=[[5,3,6],[4,2,4],[4,3,6],[3,0,8]],transfer=[[5,10,5],[4,8,3],[4,7,5],[3,7,9]];
 async function put(p,i,entry){
@@ -122,12 +123,15 @@ async function trial(b,opt={}){
  }finally{await p.close();}
 }
 (async()=>{
- const s=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','inherit']});let b;
+ const s=staticDir
+  ?spawn('python3',['-u','-m','http.server',String(port),'--bind','127.0.0.1','--directory',resolve(staticDir)],{cwd:root,stdio:['ignore','pipe','inherit']})
+  :spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','inherit']});
+ let b;
  try{
   await Promise.race([once(s.stdout,'data'),once(s,'exit').then(()=>{throw Error('Local QA server exited');})]);
-  b=await P[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{});
+  b=await P[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})});
   const cases=[{}, {compact:true},{compact:true,deny:true},...(engine==='chromium'?[{compact:true,forced:true}]:[])],results=[];
   for(const v of cases)results.push(await trial(b,v));
-  console.log(JSON.stringify({engine,version:b.version(),results}));
+  console.log(JSON.stringify({engine,version:b.version(),serve:staticDir?"static":"source",results}));
  }finally{await b?.close();s.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

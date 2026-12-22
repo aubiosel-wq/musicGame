@@ -1,0 +1,145 @@
+/* Scoped visual skin for the optional guitar harmonic-node annex. */
+main .ghn {
+  --ghn-ink: #fff1e3;
+  --ghn-muted: #ead9d1;
+  --ghn-mint: #adf0e0;
+  --ghn-gold: #ffd497;
+  --ghn-border: #b29092;
+  margin-top: 1rem;
+  padding: 0 clamp(9px, 2vw, 22px);
+  border: 1px solid var(--ghn-border);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 80% -40%, #784e4c, #423642 44%, #242f3a 100%);
+  color: var(--ghn-ink);
+  overflow-wrap: anywhere;
+}
+.ghn > summary {
+  min-height: 48px;
+  padding: .68rem .06rem;
+  color: var(--ghn-mint);
+  font-weight: 720;
+  cursor: pointer;
+}
+.ghn[open] > summary {
+  margin-bottom: .9rem;
+  border-bottom: 1px solid var(--ghn-border);
+}
+.ghn #ghn-host { padding-bottom: 1rem; }
+.ghn h2 { margin: .1rem 0 .38rem; font-size: clamp(1.28rem, 3.2vw, 2rem); line-height: 1.24; }
+.ghn h3 { margin: .13rem 0 .42rem; font-size: 1.03rem; line-height: 1.35; }
+.ghn p { margin: .24rem 0 .55rem; }
+.ghn .ghn-kicker {
+  color: var(--ghn-gold);
+  font: 760 .73rem/1.45 ui-monospace, monospace;
+  letter-spacing: .10em;
+}
+.ghn :is(.ghn-note, .ghn-brief, .ghn-desk, .ghn-receipt) {
+  min-width: 0;
+  padding: .62rem .7rem;
+  border: 1px solid var(--ghn-border);
+  border-radius: 8px;
+  background: #303844;
+}
+.ghn .ghn-brief { margin: .65rem 0 .82rem; border-inline-start: 3px solid var(--ghn-mint); }
+.ghn .ghn-note { border-inline-start: 3px solid var(--ghn-gold); color: var(--ghn-muted); }
+.ghn .ghn-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.65rem, 1.7vw, 1.15rem);
+}
+.ghn .ghn-stage { min-width: 0; }
+.ghn #ghn-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(348px, 49vw, 440px);
+  border-radius: 8px;
+  background: #251f29;
+  box-shadow: 0 0 0 1px var(--ghn-border), 0 8px 24px #0c1e2966;
+  touch-action: manipulation;
+}
+.ghn .ghn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .53rem;
+  min-width: 0;
+}
+.ghn .ghn-row > label { flex: 1 0 100%; }
+.ghn :is(select,button) {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #b0c6bb;
+  border-radius: 7px;
+  padding: .37rem .55rem;
+  background: #434957;
+  color: var(--ghn-ink);
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ghn select { flex: 1 1 8rem; width: auto; }
+.ghn :is(#ghn-go,#ghn-write,#ghn-check,#ghn-play):enabled {
+  border-color: #fff2c9;
+  background: #efd8a7;
+  color: #192e37;
+  font-weight: 780;
+}
+.ghn :is(#ghn-go,#ghn-write,#ghn-check,#ghn-play):enabled:hover { background: #ffe6b7; }
+.ghn button:disabled { opacity: 1; background: #343e4c; color: #cfddda; }
+.ghn :is(summary,a,select,button):focus-visible,.ghn #ghn-arrival:focus {
+  outline: 2px solid #ffe6aa;
+  outline-offset: 2px;
+}
+.ghn #ghn-arrival { scroll-margin-block-start: .75rem; }
+.ghn .ghn-help { color: var(--ghn-muted); font-size: .89rem; }
+.ghn #ghn-status:empty { display: none; }
+.ghn #ghn-draft {
+  margin: .58rem 0;
+  padding: .4rem .2rem .4rem 1.62rem;
+  border-block: 1px solid var(--ghn-border);
+  font-size: .91rem;
+}
+.ghn #ghn-draft li + li,.ghn .ghn-receipt li + li { margin-top: .28rem; }
+.ghn #ghn-options { display: grid; list-style: none; gap: .43rem; margin: .55rem 0 .65rem; padding: 0; }
+.ghn #ghn-options > li { padding: .35rem .47rem; border: 1px solid var(--ghn-border); border-radius: 7px; background: #3c4150; }
+.ghn #ghn-options p { margin: .18rem 0 0; color: var(--ghn-muted); font-size: .9rem; }
+.ghn .ghn-receipt { margin-top: .55rem; border-inline-start: 4px solid var(--ghn-gold); }
+.ghn .ghn-receipt[data-outcome=pass] { border-inline-start-color: var(--ghn-mint); }
+.ghn .ghn-receipt ol { margin: .38rem 0 0; padding-inline-start: 1.42rem; }
+.ghn .ghn-receipt [data-ok=true] { color: #c9f4e2; }
+.ghn .ghn-receipt [data-ok=false] { color: #ffe0a8; }
+.ghn .ghn-audition {
+  min-width: 0;
+  margin: .85rem 0 0;
+  border: 1px solid var(--ghn-border);
+  border-radius: 8px;
+  padding: .59rem;
+  background: #333c49;
+}
+.ghn #ghn-audio { color: var(--ghn-mint); }
+.ghn #ghn-audio[data-active=true]::before { content: "● "; }
+.ghn .ghn-source { margin: .95rem 0 0; border-top: 1px solid var(--ghn-border); padding-top: .55rem; font-size: .88rem; }
+.ghn .ghn-source ul { margin: .25rem 0 0; padding-inline-start: 1.4rem; }
+.ghn .ghn-source a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--ghn-mint); }
+@media (max-width: 740px) { .ghn .ghn-board { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 365px) {
+  .ghn .ghn-row > :is(select,button) { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghn *,.ghn *::before,.ghn *::after { animation: none; transition: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  main .ghn,.ghn :is(.ghn-note,.ghn-brief,.ghn-desk,.ghn-receipt,#ghn-options > li,.ghn-audition) {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .ghn :is(.ghn-help,.ghn-kicker,#ghn-options p,#ghn-audio,.ghn-receipt [data-ok]) { color: CanvasText; }
+  .ghn > summary,.ghn .ghn-source a { color: LinkText; }
+  .ghn :is(select,button) { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+  .ghn button:disabled { color: GrayText; }
+  .ghn :is(#ghn-go,#ghn-write,#ghn-check,#ghn-play):enabled { color: HighlightText; background: Highlight; border-color: Highlight; }
+  .ghn :is(summary,a,select,button):focus-visible,.ghn #ghn-arrival:focus { outline-color: Highlight; }
+}
