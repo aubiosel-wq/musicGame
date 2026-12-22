@@ -1,5 +1,5 @@
 // Optional integration smoke (Chromium by default; QA_BROWSER=webkit also supported). Install playwright outside the app and run:
-// NODE_PATH=/path/to/node_modules BROWSER_EXECUTABLE=/path/to/chromium node qa/smoke-field-studies.cjs
+// NODE_PATH=/path/to/node_modules BROWSER_EXECUTABLE=/path/to/selected-browser node qa/smoke-field-studies.cjs
 const pw = require('playwright');
 const engine = process.env.QA_BROWSER || 'chromium';
 const assert = require('node:assert/strict');
@@ -22,10 +22,10 @@ const { resolve } = require('node:path');
       once(server, 'exit').then(() => false),
     ]);
     assert.ok(ready, 'local server failed to start');
-    browser = await pw[engine].launch(engine==='chromium'?{
+    browser = await pw[engine].launch({
       executablePath: process.env.BROWSER_EXECUTABLE || undefined,
-      args: ['--disable-dev-shm-usage'],
-    }:{});
+      ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{}),
+    });
     const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const errors = [];
     p.on('pageerror', (e) => errors.push(String(e)));
@@ -73,7 +73,7 @@ const { resolve } = require('node:path');
       legacy++;
     }
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ scenes, legacyGraduateRoutes: legacy, pageErrors: errors }, null, 2));
+    console.log(JSON.stringify({ engine, engineVersion:browser.version(), scenes, legacyGraduateRoutes: legacy, pageErrors: errors }, null, 2));
   } finally {
     await browser?.close();
     server.kill();
