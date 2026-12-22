@@ -50,6 +50,7 @@ const DESCRIPTIONS = Object.freeze({
   'shamisen-resonance-witness': { area:'culture', focus:'比较三味线背景下原创合成样本的共同基音、较亮起音与持续后段成分，按自己选中的窗写证据。', before:['shakuhachi-notation-room','japanese-genre-cue-archive'] },
   'live-settlement-exchange': { area:'stage', focus:'到票务、入场和费用柜台取原凭据，把持有的记录分别入栏，再核对同额但不同的结算分支。', before:['festival-workshop','royalty-reconciliation-room'] },
   'trumpet-lip-slur-atelier': { area:'stage', focus:'在同一阀组的模型管路上换分音；用两组谱例区分离散换层、重新起音和连续滑音。', before:['trombone-slide-studio','brass-breath-studio','transposition-theatre'] },
+  'horn-stop-studio': { area:'stage', focus:'在 F 管侧模型对照普通、半塞与全塞，调节指法补偿，核对写定音与实际发声。', before:['transposition-theatre','trumpet-lip-slur-atelier'] },
   'agbadza-response-court': { area:'culture', focus:'固定钟线与步点模型，听变化的领鼓提示，再写两种实际应鼓关系。Ewe Agbadza 为文化背景，声音与谱例为原创合成。', before:['rhythm-crossroads','adi-tala-entry-court'] },
   'adi-tala-entry-court': { area:'culture', focus:'在卡纳提克 Ādi tāḷa 八拍环标手势，再分辨乐句入拍与跨环后的新起音。', before:['rhythm-crossroads','balinese-three-tone-interlock'] },
   'violin-unison-handoff': { area:'stage', focus:'在两桌四席之间排分奏到归齐，听出一条延音与三位新起奏；指挥提示不改变声音时间。', before:['violin-divisi-studio','tie-engraving'] },
@@ -144,6 +145,7 @@ const DESCRIPTIONS = Object.freeze({
 const SEARCH_ALIASES = Object.freeze({
   'six-four-fork': Object.freeze(['终止四六','经过四六','cadential six four','passing six four']),
   'neapolitan-bridge': Object.freeze(['拿坡里六和弦','降二级大三和弦','neapolitan sixth','neapolitan chord']),
+  'horn-stop-studio': Object.freeze(['hand stopping','stopped horn','echo horn','圆号闭塞','圆号半塞']),
   'metric-pivot-deck': Object.freeze(['metric modulation']),
   'ring-sideband': Object.freeze(['ring modulation']),
   'sample-fold': Object.freeze(['aliasing','奈奎斯特']),

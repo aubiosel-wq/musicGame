@@ -3,6 +3,7 @@ const f=Object.freeze;
 const path=(id,title,aim,rooms)=>f({id,title,aim,rooms:f(rooms.map(([id,focus,terms])=>f({id,focus,terms})))});
 export const SPECIALIST_PATHS=f([
  path('S01','键盘与合奏','先分辨各声部，再在不中断的排练中处理不同入口。',[
+  ['horn-stop-studio','用手位与相对指法补偿保持写定实音，分开核对音色和音高。','圆号 F 圆号 手塞 半塞 全塞 移调 实音 偏高 偏低 stopped horn echo horn'],
   ['vibraphone-damping-studio','比较槌头只止一条音与全局清音，保持其他音条的和声延音。','颤音琴 打击乐 槌头 止音 踏板 共鸣 延音 Vibraphone'],
   ['guitar-sustain-atelier','在同一段实际播的谱中写弦、品和停止点，让按谱留响的低音不被后来的同弦起音切断。','吉他 余音 延音 留响 止音 弦占用 复调 低音 同弦'],
   ['guitar-voicing-workshop','用不同弦和品位得到同一配位，分开检查可发声、八度和最低音转位。','吉他 指板 弦 品位 配位 和弦 转位 实音 EADGBE'],

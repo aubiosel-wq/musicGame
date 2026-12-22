@@ -251,3 +251,13 @@ test('Neapolitan sixth is searchable by localized and English names without a pr
   for(const query of ['那不勒斯六和弦','拿坡里六和弦','Neapolitan sixth'])
     assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
 });
+
+test('F horn stopping is discoverable in S01 without blocking direct access behind other rooms',()=>{
+  const rooms=atlasRooms(FIELD_STUDIES),id='horn-stop-studio',route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,'horn-stop-studio.html');
+  assert.equal(route.area,'stage');
+  assert.equal(route.specialist?.id,'S01');
+  assert.deepEqual(route.before,['transposition-theatre','trumpet-lip-slur-atelier']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
+  for(const query of ['F 圆号','圆号闭塞','stopped horn'])assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
+});

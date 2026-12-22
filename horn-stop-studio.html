@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e1f">
+<meta name="description" content="在 F 圆号排练台模拟喇叭口手位、音高补偿和实际发声。">
+<title>F 圆号手塞补偿台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/horn-stop-studio.css">
+<script type="module" src="./src/horn-stop-studio.js"></script>
+</head>
+<body>
+<a class="hs-skip" href="#hs-desk">跳到工作台</a>
+<header class="hs-mast"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / BRASS GALLERY</span></header>
+<main id="hs-app" data-case="guide" data-station="hand" data-hand="" data-finger="" data-prediction="">
+ <header class="hs-hero">
+  <div><p class="hs-kicker" lang="en">PERFORMANCE LAB <i></i> F HORN</p><h1>F 圆号手塞补偿台</h1>
+   <p>同一谱音，可以用不同的右手位置演奏。改变喇叭口的遮挡时，也要调整指法对应的音高，才能既换音色又回到目标音。</p>
+  </div>
+  <nav class="hs-cases" aria-label="排练工单">
+   <button type="button" id="hs-guide" aria-pressed="true"><small lang="en">01</small> 引导</button>
+   <button type="button" id="hs-transfer" aria-pressed="false"><small lang="en">02</small> 独立换例</button>
+  </nav>
+ </header>
+ <div class="hs-workroom">
+  <section class="hs-panel" aria-labelledby="hs-scene-title">
+   <p class="hs-kicker" lang="en">01 / BELL STAGE</p>
+   <h2 id="hs-scene-title">三处工位，一条对音线</h2>
+   <p class="hs-muted">点工位牌切换操作，点台下踏板才改写草稿。场景只显示你的预测，不用颜色暗示答案。</p>
+   <div id="hs-frame"><canvas id="hs-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
+   <p id="hs-fallback" class="hs-fallback" hidden>可以用下方原生工位和选项完成同样的操作。</p>
+   <nav class="hs-stations" aria-label="模拟排练台三个工位">
+    <button type="button" id="hs-station-hand" aria-pressed="true">喇叭口手位</button>
+    <button type="button" id="hs-station-finger" aria-pressed="false">指法升降台</button>
+    <button type="button" id="hs-station-prediction" aria-pressed="false">预测发声</button>
+   </nav>
+  </section>
+  <section class="hs-panel" aria-labelledby="hs-desk-title">
+   <p class="hs-kicker" lang="en">02 / REHEARSE</p>
+   <div id="hs-desk" tabindex="-1">
+    <h2 id="hs-desk-title">喇叭口手位</h2>
+    <p id="hs-case-title" class="hs-case"></p>
+    <p id="hs-task" class="hs-muted"></p>
+   </div>
+   <dl class="hs-score" aria-label="工单音高">
+    <div><dt>写在 F 圆号谱上</dt><dd id="hs-written"></dd></div>
+    <div><dt>希望实际响起</dt><dd id="hs-target"></dd></div>
+   </dl>
+   <details id="hs-hint">
+    <summary>打开引导：先把谱音和实音分开</summary>
+    <p>在此 F 调中音区示意中，正常音比谱面低纯五度。常规开音也保留通常的右手位置，不是把手完全移出号口。本课把半塞看作比通常指法实音低半音、全塞看作高半音。选反方向的指法音抵消，不要移动工单的目标实音。</p>
+   </details>
+   <fieldset>
+    <legend id="hs-choice-title">选喇叭口手位</legend>
+    <p id="hs-prompt" class="hs-muted"></p>
+    <div id="hs-choices"></div>
+   </fieldset>
+   <dl class="hs-draft" aria-label="当前草稿">
+    <div><dt>喇叭口</dt><dd id="hs-draft-hand"></dd></div>
+    <div><dt>指法对应谱音</dt><dd id="hs-draft-finger"></dd></div>
+    <div><dt>你预测的实音</dt><dd id="hs-draft-prediction"></dd></div>
+   </dl>
+   <div class="hs-actions">
+    <button type="button" id="hs-assess" disabled>核对当前草稿</button>
+    <button type="button" id="hs-reset">清空本例</button>
+   </div>
+   <section id="hs-receipt" class="hs-receipt" data-state="idle" data-first="" aria-labelledby="hs-receipt-title">
+    <h3 id="hs-receipt-title">核对回执</h3>
+    <p id="hs-feedback" role="status">三处选完后，可核对草稿。</p>
+    <ul id="hs-grades" hidden><li id="hs-grade-hand"></li><li id="hs-grade-finger"></li><li id="hs-grade-prediction"></li></ul>
+    <p id="hs-result" hidden></p>
+    <p id="hs-first" class="hs-muted" hidden></p>
+   </section>
+  </section>
+ </div>
+ <section class="hs-panel hs-listen" aria-labelledby="hs-audio-title">
+  <p class="hs-kicker" lang="en">03 / LISTEN</p>
+  <h2 id="hs-audio-title">先听目标，再比较你搭出的音</h2>
+  <p class="hs-muted">比较依次播参考和草稿发声。只听参考时，第二段留白。把音高是否对齐与声音的明暗分开判断；音色是合成提示，不是圆号实录。试听不计分。</p>
+  <div class="hs-playback" aria-label="试听控制">
+   <button type="button" id="hs-play-reference" aria-pressed="false">听目标实音</button>
+   <button type="button" id="hs-play-draft" aria-pressed="false" disabled>参考 → 草稿</button>
+   <button type="button" id="hs-stop" disabled>停止</button>
+   <label class="hs-mute"><input type="checkbox" id="hs-mute"> 静音</label>
+  </div>
+  <p id="hs-audio" class="hs-muted hs-transport" role="status" data-state="idle" data-scope="" data-heard="0" data-heard-reference="0" data-heard-draft="0">点试听才发声。</p>
+ </section>
+ <footer class="hs-footer">本台只模拟 F 圆号指定音区的两张排练工单，不规定实际阀门组合，不涵盖双圆号 B♭ 侧和其他音区；实奏音准与手形由教师示范。
+  <nav aria-label="资料及关联练习">
+   <a href="./trumpet-lip-slur-atelier.html">关联练习：小号弱音器</a>
+   <a href="https://timbreandorchestration.org/isfee/extreme-orchestration/brass/horn-family">教材参考：圆号技法</a>
+  </nav>
+ </footer>
+</main>
+</body>
+</html>
