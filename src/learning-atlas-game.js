@@ -187,8 +187,14 @@ function renderAttached(room){
     name.textContent=practice.title;brief.textContent=practice.summary;
     link.className='atlas-button';link.href=practice.href;link.rel='noreferrer';
     link.dataset.atlasAttachment=practice.launcher;
-    link.textContent='定位到附室入口 →';
-    link.setAttribute('aria-label','定位到'+practice.title+'的入口');
+    if(practice.openDirect === true){
+      link.dataset.atlasOpenDirect='true';
+      link.textContent='打开选练 →';
+      link.setAttribute('aria-label','打开选练：'+practice.title);
+    }else{
+      link.textContent='定位到附室入口 →';
+      link.setAttribute('aria-label','定位到'+practice.title+'的入口');
+    }
     link.setAttribute('aria-describedby','atlas-attached-note');
     // Deliberately no data-open: the signpost never credits a visit.
     row.append(name,brief,link);return row;
@@ -289,4 +295,17 @@ window.addEventListener('pageshow',(event)=>{
   try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
   render();
 });
-createPicker();mountSpecialistPanel([...byId.values()]);render();
+function restorePracticeReturn(){
+  const url=new URL(location.href);
+  const originPractice=url.searchParams.getAll('return-practice');
+  if(originPractice.length!==1)return;
+  // Only an explicitly requested, registered direct-open practice may restore
+  // focus. Other fragments (including the skip link) retain native behavior.
+  const room=byId.get(url.hash.slice(1));
+  if(!attachedPractices(room).some(p=>p.openDirect === true&&p.launcher===originPractice[0]))return;
+  url.searchParams.delete('return-practice');
+  try{history.replaceState(history.state,'',url);}catch{/* focus still works without history access */}
+  el.room.focus({preventScroll:true});
+  el.room.scrollIntoView({block:'center',behavior:'instant'});
+}
+createPicker();mountSpecialistPanel([...byId.values()]);render();restorePracticeReturn();

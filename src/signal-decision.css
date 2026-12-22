@@ -27,6 +27,9 @@
   container-type:inline-size;
 }
 .sd-intro { display:grid; gap:5px; }
+#sd-title { scroll-margin-block-start:12px; }
+#sd-title:focus { outline:2px solid var(--sd-gold); outline-offset:3px; border-radius:3px; }
+#sd-atlas-return { justify-self:start; }
 .sd-mode p { color:var(--sd-dim); }
 .sd-mode .sd-status,.sd-mode #sd-status { min-height:1.5em; color:var(--sd-mint); }
 .sd-cases,.sd-actions { display:flex; flex-wrap:wrap; gap:7px; }

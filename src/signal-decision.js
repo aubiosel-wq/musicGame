@@ -278,13 +278,22 @@ function mount(mode) {
     if (!mounted) { mounted=true; reset(study.id); }
     drawMode();
   };
+  const isDeepLink=()=>location.hash==='#signal-decision';
   const openFromHash=()=>{
-    if (location.hash!=='#signal-decision') return;
+    if (!isDeepLink()) return false;
     mode.open=true;
     initialize();
+    return true;
   };
+  const focusDeepLink=()=>{
+    if (!isDeepLink() || !mode.open || document.activeElement!==document.body) return;
+    const title=$('title');
+    title.focus({preventScroll:true});
+    title.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  const queueDeepLinkFocus=()=>requestAnimationFrame(focusDeepLink);
   mode.addEventListener('toggle',initialize);
-  window.addEventListener('hashchange',openFromHash);
+  window.addEventListener('hashchange',()=>{ if (openFromHash()) queueDeepLinkFocus(); });
   forcedColors.addEventListener('change',drawMode);
   if (typeof ResizeObserver === 'function') new ResizeObserver(draw).observe(canvas);
   else window.addEventListener('resize',draw);
@@ -312,6 +321,11 @@ function mount(mode) {
     // Transfer focus after synthesized touch/mousedown focus defaults.
     if (t && getHit(event)===t) chooseThreshold(t,true);
   });
-  openFromHash();
+  if (openFromHash()) {
+    // Initial browser fragment processing can blur focus set by a deferred
+    // module before load. Hand off once after this navigation settles.
+    if (document.readyState==='complete') queueDeepLinkFocus();
+    else window.addEventListener('pageshow',queueDeepLinkFocus,{once:true});
+  }
   initialize();
 }

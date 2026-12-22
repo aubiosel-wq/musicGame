@@ -18,11 +18,12 @@ const added=[
 ];
 const text=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dataset=atlasRooms(FIELD_STUDIES);
+const directRoom=dataset.find(x=>x.id==='masking-control');
 
 test('preserve four legacy routes and only link to known existing parent rooms',()=>{
  a.equal(FIELD_STUDIES.filter(x=>x.id==='learning-atlas').length,1);
  a.equal(dataset.length,FIELD_STUDIES.length-1);
- a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set(added.map(x=>x[0]))].sort());
+ a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set(added.map(x=>x[0])),directRoom.id].sort());
  for(const [id,[file,launcher,panel,title]] of Object.entries(expected)){
   const rooms=FIELD_STUDIES.filter(x=>x.id===id);
   a.equal(rooms.length,1);a.equal(rooms[0].file,file);
@@ -37,6 +38,46 @@ test('preserve four legacy routes and only link to known existing parent rooms',
   const target=html.match(new RegExp('<section\\b(?=[^>]*id="'+panel+'")[^>]+>'))?.[0];a.ok(/\shidden\b/.test(target));
   a.ok(html.indexOf(button)<html.indexOf(target),'launcher must precede and be outside the hidden annex');
  }
+});
+
+test('signal decision deep-opens only an authored optional panel within the canonical parent room',()=>{
+ const {id,file}=directRoom;
+ const routes=attachedPractices(directRoom),route=routes[0];
+ a.equal(routes.length,1);
+ a.ok(Object.isFrozen(routes)&&Object.isFrozen(route)&&Object.isFrozen(route.aliases));
+ a.deepEqual([route.title,route.launcher,route.href,route.openDirect,route.exactTerms],
+  ['信号判决台','signal-decision','/masking-control.html#signal-decision',true,true]);
+ a.equal(FIELD_STUDIES.filter(x=>x.id===id).length,1);
+ a.ok(!FIELD_STUDIES.some(x=>x.id===route.launcher||x.file===route.launcher+'.html'));
+ const html=text(file),panel=html.match(/<details\b(?=[^>]*id="signal-decision")[^>]*>/g);
+ a.equal(panel?.length,1);
+ a.ok(!/\s(?:open|hidden|inert)(?:\s|=|>)/.test(panel[0]),'direct annex stays closed by default');
+ a.ok(html.slice(html.indexOf(panel[0])+panel[0].length).trimStart().startsWith('<summary id="sd-toggle">'));
+ for(const invalid of [
+  {id:route.launcher,file},{id:'new-room',file},{id,file:'signal-decision.html'},{id,file:'/'+file},
+  {id,file:file+'#'+route.launcher},{id,file:file+'?redirect=1'},{id,file:'https://example.invalid/'+file},
+ ]) a.equal(attachedPractice(invalid),null);
+ a.equal(attachedPractice({id,file,href:'https://example.invalid/',launcher:'sd-toggle',openDirect:false}),route);
+ a.deepEqual(dataset.flatMap(attachedPractices).filter(x=>Object.hasOwn(x,'openDirect')),[route]);
+});
+
+test('signal decision attachment aliases are exact, normalized, and cannot displace an ordinary rank',()=>{
+ const query='signal decision criterion';
+ const exact=['信号判决台','判决门槛','判决准则',query,'  ＳＩＧＮＡＬ ＤＥＣＩＳＩＯＮ ＣＲＩＴＥＲＩＯＮ  '];
+ const withoutRoom=dataset.filter(x=>x!==directRoom);
+ for(const name of exact){
+  a.deepEqual(searchAtlas(dataset,name),[],name);
+  a.deepEqual(searchAtlasWithAttachments(dataset,name),[directRoom],name);
+  a.deepEqual(searchAtlasWithAttachments(withoutRoom,name),[],name);
+ }
+ for(const term of ['信号判决','判决','门槛','信号','掩蔽','decision criterion','signal decision','criterion','signal-decision-criterion','判决门槛 台']){
+  a.deepEqual(searchAtlasWithAttachments(dataset,term),searchAtlas(dataset,term),term);
+ }
+ const ordinary=[
+  {id:'rank-three',title:query,file:'rank-three.html',rank:3},
+  {id:'rank-one',title:query,file:'rank-one.html',rank:1},
+ ];
+ a.deepEqual(searchAtlasWithAttachments([directRoom,...ordinary],query),ordinary.slice().reverse());
 });
 
 test('unregistered, mismatched and caller-controlled URLs cannot add an attached practice',()=>{

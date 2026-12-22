@@ -30,7 +30,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'functional-keyboard') return ['functional-keyboard.cjs','functional-keyboard-anticipation.cjs'];
     if (id === 'timpani-change-deck') return ['timpani-change-deck.cjs','timpani-gliss.cjs'];
     if (id === 'adaptive-score') return ['adaptive-score.cjs','adaptive-score-commitment.cjs'];
-    if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs'];
+    if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs'];
     if (id === 'agbadza-response-court') return ['agbadza-response-court.cjs','agbadza-response-court-pcm.cjs'];
     if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
