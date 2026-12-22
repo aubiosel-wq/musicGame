@@ -28,6 +28,7 @@ const searchableRooms=[...byId.values()];
 const find=(query)=>searchAtlasWithAttachments(searchableRooms,query);
 const searchReturn=createAtlasSearchReturnPolicy(searchableRooms,find);
 let searchLimit=ATLAS_SEARCH_PAGE_SIZE,renderedSearch='';
+let previewLaunch=null,returnGuard;
 const local=()=>{try{return localStorage;}catch{return null;}};
 let {state,storageFailed}=loadAtlasRecords(local(),rooms);
 let activeSpread=null,displayedSelection,displayedBookmarks;
@@ -119,8 +120,21 @@ function replaceSearchReturn(value){
   if(value===undefined)return;
   try{history.replaceState(value,'');}catch{/* Native navigation still works. */}
 }
-function clearSearchReturn(){replaceSearchReturn(searchReturn.clear(history.state));}
-el.search.addEventListener('input',()=>{clearSearchReturn();searchLimit=ATLAS_SEARCH_PAGE_SIZE;updateSearch();});
+function clearSearchReturn(cancelPreview=true){
+  if(cancelPreview)previewLaunch=null;
+  replaceSearchReturn(searchReturn.clear(history.state));
+}
+function rememberSearchPreview(id){
+  const href=location.href;
+  const token=searchReturn.rememberPreview({href,id,query:el.search.value,limit:searchLimit,selection:selected});
+  previewLaunch=token?{token,href}:null;
+}
+el.search.addEventListener('input',(event)=>{
+  // A redundant synthetic event is not an edit; it cannot collapse the
+  // expanded results that an actual preview is waiting to open from.
+  if(!event.isTrusted&&renderedSearch===el.search.value.trim())return;
+  clearSearchReturn(event.isTrusted);searchLimit=ATLAS_SEARCH_PAGE_SIZE;updateSearch();
+});
 el.searchClear.addEventListener('click',()=>{clearSearchReturn();el.search.value='';searchLimit=ATLAS_SEARCH_PAGE_SIZE;updateSearch();el.search.focus();});
 el.searchMore.addEventListener('click',()=>{
   clearSearchReturn();
@@ -280,8 +294,15 @@ function render(){
   }
   renderRecordsAndMap(room,spread,district.color);
 }
-function select(id){
-  if(!byId.has(id)||id===selected)return false;
+function select(id,{syncHash=false}={}){
+  // A separate room-selection action supersedes a preview route, even when
+  // the visitor selects that same room again from the map or chooser.
+  if(syncHash&&id===selected&&(!previewLaunch||previewLaunch.href===location.href))return false;
+  previewLaunch=null;
+  if(!byId.has(id)||id===selected){
+    if(!syncHash&&searchReturn.restore(history.state,location.href)?.focus==='room-enter')clearSearchReturn();
+    return false;
+  }
   selected=id;
   const cleared=searchReturn.clear(history.state);
   try{history.replaceState(cleared===undefined?history.state:cleared,'','#'+id);}catch{/* user can still navigate */}
@@ -330,21 +351,31 @@ document.addEventListener('click',(event)=>{
   const preview=event.target.closest?.('[data-preview]');
   if(preview){
     const moved=el.prereq.contains(preview);
-    const changed=select(preview.dataset.preview);
+    const id=preview.dataset.preview;
+    const searchPreview=preview.dataset.searchPreview==='true'&&el.searchResults.contains(preview)&&
+      !el.searchResults.hidden&&!preview.hidden;
+    const changed=select(id);
+    if(searchPreview&&event.isTrusted&&!event.defaultPrevented&&event.button===0&&
+      !event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){
+      rememberSearchPreview(id);
+    }
     if((changed&&moved)||preview.dataset.searchPreview||preview.dataset.specialistPreview)el.room.focus();
   }
   const link=event.target.closest?.('a[href]');
-  // Only a genuine same-tab activation of a visible result sets a Back target.
+  // Only a genuine same-tab result entry, or the CTA reached through a
+  // verified search preview, sets a Back target.
   // Do not change the link, add a history entry, or touch the persisted visit rules.
   if(link&&sameTabAtlasActivation(event,link)){
-    if(el.searchResults.contains(link)&&!el.searchResults.hidden){
-      const captured=searchReturn.capture(history.state,{
-        href:location.href,destination:link.href,id:link.dataset.open,
-        query:el.search.value,limit:searchLimit,selection:selected,
-      });
-      if(captured!==undefined)replaceSearchReturn(captured);
-      else clearSearchReturn();
-    }else clearSearchReturn();
+    const details={href:location.href,destination:link.href,id:link.dataset.open,
+      query:el.search.value,limit:searchLimit,selection:selected};
+    const captured=el.searchResults.contains(link)&&!el.searchResults.hidden
+      ? searchReturn.capture(history.state,details)
+      : link===el.enter&&!link.hidden&&previewLaunch
+        ? searchReturn.capturePreviewLaunch(history.state,previewLaunch.token,details)
+        : undefined;
+    previewLaunch=null;
+    if(captured!==undefined)replaceSearchReturn(captured);
+    else clearSearchReturn();
   }
   if(link&&byId.has(link.dataset.open)&&!event.defaultPrevented){
     persist('opened',link.dataset.open);
@@ -352,8 +383,13 @@ document.addEventListener('click',(event)=>{
     // Keep the current link in the DOM and let native navigation start immediately.
   }
 });
-window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
-window.addEventListener('pagehide',clearDeparture);
+window.addEventListener('hashchange',(event)=>{
+  if(event.newURL===location.href)select(location.hash.slice(1),{syncHash:true});
+});
+window.addEventListener('pagehide',(event)=>{
+  clearDeparture();
+  if(event.isTrusted){previewLaunch=null;returnGuard?.abort();}
+});
 window.addEventListener('storage',(event)=>{
   if(!event.isTrusted||(event.key!==ATLAS_STORAGE&&event.key!==null))return;
   const storage=local();
@@ -372,19 +408,22 @@ window.addEventListener('pageshow',(event)=>{
   }
   if(!event.isTrusted)return;
   if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
-    clearSearchReturn(); // Reload, explicit room return and direct visits are fresh entries.
+    clearSearchReturn(false); // Fresh entries cannot import a prior memo; an early live preview is independent.
     return;
   }
   const href=location.href;
   if(!searchReturn.restore(history.state,href))return;
-  const guard=new AbortController();
+  returnGuard?.abort();
+  const guard=returnGuard=new AbortController();
   let interacted=false;
   const cancel=(input)=>{if(input.isTrusted)interacted=true;};
   for(const type of ['pointerdown','keydown','click','input','change','wheel'])
     document.addEventListener(type,cancel,{capture:true,signal:guard.signal});
   // Defer until the browser has restored the entry's own scroll/form state.
   setTimeout(()=>{
+    if(guard.signal.aborted)return;
     guard.abort();
+    returnGuard=null;
     if(interacted||location.href!==href)return;
     const memo=searchReturn.restore(history.state,href);
     if(!memo)return;
@@ -393,8 +432,12 @@ window.addEventListener('pageshow',(event)=>{
     // A warm Back can keep the actual link and focus; rebuild only if needed.
     const query=memo.query.trim();
     if(renderedSearch!==query||el.searchResults.children.length!==Math.min(memo.limit,find(query).length))updateSearch();
-    const link=el.searchResults.querySelector('a[data-open="'+memo.id+'"]');
+    const focusRoom=memo.focus==='room-enter';
+    const link=focusRoom?el.enter:el.searchResults.querySelector('a[data-open="'+memo.id+'"]');
     if(!link||el.searchResults.hidden)return;
+    if(focusRoom&&(link.closest('[hidden]')||!link.getClientRects().length||link.dataset.open!==memo.id||
+      link.href!==new URL('/'+byId.get(memo.id).file,href).href))return;
+    if(focusRoom)rememberSearchPreview(memo.id);
     link.focus({preventScroll:true});
     // Keep the prior scroll when its focus ring fits; nearest alone can pin
     // the link to a viewport edge and cut off the keyboard focus outline.

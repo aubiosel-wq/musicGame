@@ -8,6 +8,8 @@ const policy=createAtlasSearchReturnPolicy(rooms,find);
 const href='https://academy.test/learning-atlas.html?local=1#room-0';
 const draft={href,destination:'https://academy.test/room-7.html',id:'room-7',query:' 合奏 ',limit:12,selection:'room-0'};
 const capture=(next={},state=null)=>policy.capture(state,{...draft,...next});
+const launch={...draft,href:href.replace('#room-0','#room-7'),selection:'room-7'};
+const remember=(next={})=>policy.rememberPreview({...launch,...next});
 
 test('Atlas Back retains the exact query, more-page budget, map selection and activated search result',()=>{
   const saved=capture();
@@ -76,4 +78,70 @@ test('Only genuine same-tab, non-download anchor activations capture Back contex
     {ownerDocument:{querySelector:()=>({target:'_blank'})}}]){
     assert.equal(sameTabAtlasActivation(event,{...link,...rejected}),false);
   }
+});
+
+test('A visible search preview commits Back context only when that same room is launched',()=>{
+  const original={unrelated:{stable:true}};
+  const token=remember();
+  assert.ok(token);
+  assert.deepEqual(Object.keys(token),[],'the in-page token contains no restorable history data');
+  assert.equal(policy.restore(original,launch.href),null,'mere preview did not capture a visit');
+  const saved=policy.capturePreviewLaunch(original,token,launch);
+  const intent={id:'room-7',query:' 合奏 ',limit:12,selection:'room-7',focus:'room-enter'};
+  assert.deepEqual(policy.restore(saved,launch.href),intent);
+  assert.deepEqual(policy.restore(structuredClone(saved),launch.href),intent,'a cold Back restores the same entry');
+  assert.deepEqual(policy.restore(saved,launch.href),intent,'Forward then Back can restore again');
+  assert.deepEqual(policy.clear(saved),original);
+  assert.equal(policy.capturePreviewLaunch(original,token,launch),undefined,'live evidence is single-use');
+});
+
+test('Preview requires a visible matching result and the live selected room',()=>{
+  for(const detail of [{id:'unknown',selection:'unknown'},{selection:'room-0'},
+    {href:href},{href:'https://academy.test/other.html'},{href:'data:text/html,a'},
+    {limit:6},{limit:7},{query:'演奏'},{query:''}]){
+    assert.equal(remember(detail),null);
+  }
+  for(const previewHref of [launch.href.split('#')[0],launch.href.replace('#room-7','#atlas-jump')]){
+    const details={...launch,href:previewHref};
+    const saved=policy.capturePreviewLaunch(null,remember({href:previewHref}),details);
+    assert.equal(policy.restore(saved,previewHref)?.focus,'room-enter',
+      'a genuine same-selected preview need not add or change a fragment');
+    assert.equal(policy.clear(saved),null);
+  }
+});
+
+test('The CTA cannot infer preview provenance from the selected room or ambient query',()=>{
+  for(const token of [undefined,null,{},structuredClone(remember()),
+    createAtlasSearchReturnPolicy(rooms,find).rememberPreview(launch)]){
+    assert.equal(policy.capturePreviewLaunch(null,token,launch),undefined);
+  }
+  const saved=policy.capture(null,{...launch,focus:'room-enter'});
+  assert.deepEqual(policy.restore(saved,launch.href),{
+    id:launch.id,query:launch.query,limit:launch.limit,selection:launch.selection,
+  },'the original search-row route cannot silently change focus target');
+});
+
+test('Preview evidence from a different entry, edit or target cannot be replayed',()=>{
+  const changes=[{href:launch.href.replace('?local=1','')},{selection:'room-0'},
+    {query:'合奏'},{limit:6},{id:'room-6',destination:'https://academy.test/room-6.html'},
+    {destination:launch.destination+'#different'},{destination:launch.destination+'?different=1'},
+    {destination:'https://elsewhere.test/room-7.html'}];
+  for(const edit of changes){
+    const token=remember();
+    assert.equal(policy.capturePreviewLaunch(null,token,{...launch,...edit}),undefined);
+    assert.equal(policy.capturePreviewLaunch(null,token,launch),undefined,'a failed attempt discards stale provenance');
+  }
+});
+
+test('A stored preview marker is versioned and cannot restore against another room or invalid address',()=>{
+  const saved=policy.capturePreviewLaunch(null,remember(),launch);
+  assert.equal(policy.restore(saved,launch.href.replace('#room-7','#room-0')),null);
+  const raw=saved[key];
+  for(const patch of [{version:1},{selection:'room-0'},{focus:'unrelated'},
+    {limit:6},{destination:'https://elsewhere.test/room-7.html'},
+    {emptyBefore:'true'},{unexpected:true}]){
+    assert.equal(policy.restore({[key]:{...raw,...patch}},launch.href),null);
+  }
+  assert.equal(policy.clear(policy.capturePreviewLaunch(saved,remember(),launch)),null,
+    'repeated restoration does not leave an empty replacement object');
 });
