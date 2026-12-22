@@ -1,9 +1,11 @@
 'use strict';
 
-// This one automation fixture reserves exit 2 for a missed native input-time
+// These two named first-player fixtures reserve exit 2 for a missed native input-time
 // witness. A marker never overrides the real exit/signal. Keep a narrow, fixed
 // terminal protocol; arbitrary diagnostic sentences are not evidence.
 const fixture = 'first-player-rhythm-route.cjs';
+const continuousFixture = 'first-player-three-room.cjs';
+const isTimingFixture = name => name === fixture || name === continuousFixture;
 const marker = 'FIRST_PLAYER_ROUTE_TIMING_INCONCLUSIVE_V1';
 const diagnostic = 'First-player timing evidence: ';
 const timingLogLimit = 64 * 1024;
@@ -37,4 +39,4 @@ function hasTimingMarker(raw, expectedEngine) {
   return reason === 'native-input-budget' && (errorMs === null || Number.isFinite(errorMs) && Math.abs(errorMs) > 22);
 }
 
-module.exports = { fixture, marker, diagnostic, timingLogLimit, hasTimingMarker };
+module.exports = { fixture, continuousFixture, isTimingFixture, marker, diagnostic, timingLogLimit, hasTimingMarker };

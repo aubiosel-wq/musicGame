@@ -11,6 +11,27 @@ const free=()=>new Promise((ok,no)=>{const p=net.createServer();p.once('error',n
 const wireKey={KeyF:'f',KeyJ:'j',Space:'Space'};
 const traceRows=[],tracePrefix='FIRST_PLAYER_CLOCK_TRACE_V1 ',traceMaxBytes=24*1024;
 let actionsObserved=0,browserVersion,latestNeutral;
+// The opt-in continuation can run against a frozen dist. Keep the original
+// source-server route unchanged when this fixture is invoked on its own.
+async function serveStatic(directory,port,origin){
+ const {createServer}=require('node:http'),{readFile,realpath}=require('node:fs/promises');
+ const dir=await realpath(directory);
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
+  '.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.json':'application/json'};
+ const server=createServer(async(req,res)=>{
+  try{
+   if(!['GET','HEAD'].includes(req.method))return res.writeHead(405).end();
+   const path=decodeURIComponent(new URL(req.url,origin).pathname);
+   const file=await realpath(PT.resolve(dir,path==='/'?'index.html':'.'+path));
+   if(!file.startsWith(dir+PT.sep))return res.writeHead(404).end();
+   const bytes=await readFile(file);
+   res.writeHead(200,{'Content-Type':mime[PT.extname(file)]||'application/octet-stream',
+    'Content-Length':bytes.length,'Cache-Control':'no-store'}).end(req.method==='HEAD'?undefined:bytes);
+  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
+ });
+ await new Promise((ok,no)=>server.once('error',no).listen(port,'127.0.0.1',ok));
+ return ()=>new Promise((ok,no)=>server.close(err=>err?no(err):ok()));
+}
 function emitClockTrace(outcome){
  const data={engine,version:browserVersion??null,outcome,budgetMs:BUDGET_MS,actionsObserved,
   scope:'QA-only; observed resume promise, not application mark or physical output latency',rows:[]};
@@ -101,28 +122,41 @@ function instrument(){
   const result=document.getElementById('hall-feedback');if(q.arm&&q.endAt===null&&result&&!result.hidden)q.endAt=q.coordinate();
  }).observe(document,{subtree:true,attributes:true,attributeFilter:['hidden']});
 }
-(async()=>{
- let browser,server;
+async function run({continuation}={}){
+ let browser,server,closeStatic;
+ const staticDir=continuation&&process.env.QA_STATIC_DIR;
+ const report=stage=>{if(continuation)console.log('FIRST_PLAYER_CONTINUOUS_CHECKPOINT_V1 '+JSON.stringify({engine,stage}));};
  try{
   const port=Number(process.env.QA_PORT||await free()),origin='http://127.0.0.1:'+port;
   A.ok(Number.isInteger(port)&&port>0&&port<=65535,'invalid local first-session port');
-  let banner='',serverError;
-  server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','ignore']});
-  server.stdout.on('data',part=>{banner=(banner+part).slice(-1024);});
-  server.on('error',error=>{serverError=error;});
-  for(let i=0;!banner.split('\n').includes('Overtone is ready at '+origin);i++){
-   if(serverError)throw serverError;
-   if(server.exitCode!==null||server.signalCode!==null||i===100)throw Error('local first-session app did not announce its own port');
-   await sleep(45);
+  if(staticDir){
+   closeStatic=await serveStatic(staticDir,port,origin);
+   A.ok(await fetch(origin+'/').then(r=>r.ok),'built first-session Academy not ready');
+  }else{
+   let banner='',serverError;
+   server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','ignore']});
+   server.stdout.on('data',part=>{banner=(banner+part).slice(-1024);});
+   server.on('error',error=>{serverError=error;});
+   for(let i=0;!banner.split('\n').includes('Overtone is ready at '+origin);i++){
+    if(serverError)throw serverError;
+    if(server.exitCode!==null||server.signalCode!==null||i===100)throw Error('local first-session app did not announce its own port');
+    await sleep(45);
+   }
+   A.ok(server.exitCode===null&&server.signalCode===null&&await fetch(origin+'/').then(r=>r.ok),'local first-session app not ready');
   }
-  A.ok(server.exitCode===null&&server.signalCode===null&&await fetch(origin+'/').then(r=>r.ok),'local first-session app not ready');
   browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
   browserVersion=browser.version();
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'}),network=[],errors=[],tideReferrers=[];
   p.on('pageerror',e=>errors.push(e.message));
+  const originalContext=p.context(),documents=[],additionalPages=[];
+  if(continuation){
+   originalContext.on('page',page=>additionalPages.push(page));
+   p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname);});
+  }
   await p.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url());
    if(url.origin!==origin||req.method()!=='GET'){network.push('outside-or-non-GET');return route.abort();}
+   if(continuation&&req.isNavigationRequest())documents.push(url.pathname+url.search);
    if(req.isNavigationRequest()&&url.pathname==='/compound-tide.html')tideReferrers.push(req.headers()['referer']??null);
    if(url.pathname!=='/src/concert-hall-scene.js')return route.continue();
    // Same technique as existing blind-demo QA: observe actual scene render
@@ -219,6 +253,9 @@ function instrument(){
   }
   async function scored(r,type,kind){
    const actions=signedActions(r,type);
+   // Continuous QA opts in to a bounded cooperative final host wake. The
+   // app, trusted-event witness, lead calibration and 22 ms verdict stay alike.
+   const dispatchOptions=continuation?{cooperativeFinalWake:true}:undefined;
    // KeyZ has no production binding. During the intro, measure latency of
    // real trusted browser keys on the same AudioContext clock, before any
    // scored key or result is observed.
@@ -228,7 +265,7 @@ function instrument(){
     const probe={kind,type,slot:i,driverLeadMs:null,errorMs:null};
     const action=observeAction('neutral',probe,expect);
     let estimate;
-    try{estimate=await waitForDispatch(action.readAudio,expect,0);}
+    try{estimate=await waitForDispatch(action.readAudio,expect,0,dispatchOptions);}
     catch(error){
      if(!(error instanceof TimingUnavailable))throw error;
      action.save(await captureAfterBracketFailure(),null,{reason:'neutral-clock-unavailable'});
@@ -249,7 +286,7 @@ function instrument(){
     let estimate;
     const target={kind,type,slot:i,driverLeadMs:leadMs,errorMs:null};
     const action=observeAction('target',target,want.at);
-    try{estimate=await waitForDispatch(action.readAudio,want.at,leadMs);}
+    try{estimate=await waitForDispatch(action.readAudio,want.at,leadMs,dispatchOptions);}
     catch(error){
      if(!(error instanceof TimingUnavailable))throw error;
      action.save(await captureAfterBracketFailure(),null,{reason:'target-clock-unavailable'});
@@ -315,6 +352,10 @@ function instrument(){
   // Navigation is a new deliberate action, not auto continuation after scoring.
   const afterTransfer=await count();await settle();await sleep(240);A.deepEqual(await count(),afterTransfer);
   A.equal(new URL(p.url()).pathname,'/concert-hall.html');
+  if(continuation){
+   report('hall-native-transfer-validated');
+   await continuation.installRhythmContinuationProbe(p,origin);
+  }
   await p.keyboard.press('Enter');await p.waitForURL(origin+'/compound-tide.html');
   await ct('case').waitFor();await settle();await sleep(240);
   A.deepEqual(await count(),[0,0]);A.equal(await ct('coach').getAttribute('aria-pressed'),'true');
@@ -347,18 +388,29 @@ function instrument(){
   await ct('clear').press('Enter');await marks([0,3,6,9]);await ct('submit').press('Enter');
   A.match(await ct('result').textContent(),/两小节都找到 3\+3/);A.equal(await ct('transfer').isDisabled(),false);
   A.deepEqual(errors,[]);A.deepEqual(network,[]);
+  let extension;
+  if(continuation){
+   report('tide-guided-correction-validated');
+   const tail=await continuation.continueRhythmRooms({p,origin});
+   A.deepEqual(documents,['/','/concert-hall.html','/compound-tide.html','/hemiola-bridge.html','/compound-tide.html']);
+   A.deepEqual(originalContext.pages(),[p]);A.deepEqual(additionalPages,[]);
+   A.deepEqual(browser.contexts(),[originalContext]);
+   A.deepEqual(errors,[]);A.deepEqual(network,[]);
+   extension={continuousRoute:{package:staticDir?'static':'source',samePageAndContext:true,documentRequests:documents,tail}};
+  }
   emitClockTrace('passed');
   console.log(JSON.stringify({engine,version:browser.version(),initialSameMixDifferentRoutings:true,rounds,firstBlindStep:r.step,
    beatInput:'trusted real browser keys, real AudioContext only; driver derives held-out pattern from native source schedule',
    driverBudgetMs:BUDGET_MS,driverEvidence,firstBlindActionCount:transfer.keys.length,continuationFullyVisibleOnResult,resultBox,continuationExplicitNoAutoplay:true,tideStartedCold:true,tideWrongThenPassed:true,
-   physicalOrHumanLearningVerified:false}));
- } finally {try{await browser?.close();}finally{server?.kill();}}
-})().catch(e=>{
- if(e instanceof TimingUnavailable&&e.evidence){
+   physicalOrHumanLearningVerified:false,...extension}));
+ }catch(e){if(e instanceof TimingUnavailable&&e.evidence){
   emitClockTrace('incomplete');
   console.error(e.message);
   console.error('First-player timing evidence: '+JSON.stringify(e.evidence));
   console.error(TIMING_MARKER);process.exitCode=2;
  }
- else{emitClockTrace('failed');console.error(e);process.exitCode=1;}
-});
+ else{emitClockTrace('failed');console.error(e);process.exitCode=1;}}
+ finally{try{await browser?.close();}finally{if(closeStatic)await closeStatic();else server?.kill();}}
+}
+if(require.main===module)void run();
+module.exports={run};

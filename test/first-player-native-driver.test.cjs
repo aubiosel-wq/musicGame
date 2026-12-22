@@ -73,3 +73,41 @@ test('a narrow measurement showing an actual time discontinuity supersedes older
  assert.equal(result.clockRttMs,4);
  assert.ok(Math.abs(clock.opts.now()-210)<=1.01);
 });
+test('opt-in prewake absorbs a coarse timer overrun and yields until the unchanged deadline',async()=>{
+ async function run(cooperativeFinalWake){
+  let tick=0;
+  const sleeps=[], yields=[];
+  const result=await waitForDispatch(async()=>{
+   tick+=4;
+   return 15+(tick-2)/1000;
+  },15.044,4,{
+   cooperativeFinalWake,now:()=>tick,
+   sleep:async ms=>{sleeps.push(ms);tick+=ms+10;},
+   yieldTurn:async()=>{yields.push(tick);tick+=1;},
+  });
+  return {result,sleeps,yields,tick};
+ }
+ const legacy=await run(false),cooperative=await run(true);
+ assert.ok(Math.abs(legacy.result.dispatchDriftMs-8)<.001);
+ assert.deepEqual(legacy.yields,[]);
+ assert.equal(cooperative.sleeps.length,1);
+ assert.ok(Math.abs(cooperative.sleeps[0]-24)<.001);
+ assert.equal(cooperative.yields.length,2);
+ assert.ok(Math.abs(cooperative.yields[0]-38)<.001);
+ assert.ok(cooperative.result.dispatchDriftMs>=0 && cooperative.result.dispatchDriftMs<=1);
+ assert.ok(Math.abs(cooperative.tick-40)<.001);
+});
+test('opt-in yielding neither conceals a live stall nor rescues an expired clock bracket',async()=>{
+ async function run(stall){
+  let tick=0,n=0;
+  return waitForDispatch(async()=>{tick+=4;return 15+(tick-2)/1000;},15.042,0,{
+   cooperativeFinalWake:true,now:()=>tick,
+   sleep:async ms=>{tick+=ms;},
+   yieldTurn:async()=>{tick+=n++===0?stall:1;},
+  });
+ }
+ const result=await run(40);
+ assert.ok(Math.abs(result.dispatchDriftMs-28)<.001);
+ assert.equal(timingWithinBudget(0,result.dispatchDriftMs/1000),false);
+ await assert.rejects(()=>run(200),/bracket expired/);
+});

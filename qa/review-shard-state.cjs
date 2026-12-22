@@ -188,7 +188,7 @@ function validateOutcome(status, exitCode, signal, detail, fixture) {
     (status !== 'failed' || (exitCode > 0 && signal === null)) &&
     (status !== 'signal' || (exitCode === null && signal !== null)) &&
     (status !== 'incomplete' || signal === null && (exitCode === null ||
-      (fixture === timing.fixture && exitCode === 2 && detail === timing.marker))) &&
+      (timing.isTimingFixture(fixture) && exitCode === 2 && detail === timing.marker))) &&
     (status !== 'timeout' || exitCode === null) && (status !== 'error' || exitCode !== 0),
     'Fixture status disagrees with process receipt');
 }
@@ -292,7 +292,7 @@ function openRun(directory, immutablePlan) {
       // orphan writing its old log. Never attach its digest as settled evidence.
       let log = null;
       if (!interrupted) {
-        const checkTiming = pending.fixture === timing.fixture && exitCode === 2 && signal === null;
+        const checkTiming = timing.isTimingFixture(pending.fixture) && exitCode === 2 && signal === null;
         const {timingMarker,...digest} = inspectLog(dir,name.log,true,checkTiming ? plan.engine : null);
         check(!checkTiming || status !== 'incomplete' || timingMarker,
           'Fixture receipt has no valid timing evidence: ' + name.result);

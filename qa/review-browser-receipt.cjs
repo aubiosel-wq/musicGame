@@ -110,7 +110,7 @@ function verifyRows(footer, o, a) {
       expect(!has(row,'detail'), 'successful fixture has unexpected problem detail');
       continue;
     }
-    const detailMatches = row.outcome === 'incomplete' ? row.name === timing.fixture && row.detail === 2 && a.scope === 'all' :
+    const detailMatches = row.outcome === 'incomplete' ? timing.isTimingFixture(row.name) && row.detail === 2 && a.scope === 'all' :
       row.outcome === 'failed' ? count(row.detail) && row.detail > 0 && row.detail <= 255 :
       row.outcome === 'timeout' ? row.detail === 'ETIMEDOUT' :
       typeof row.detail === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(row.detail);

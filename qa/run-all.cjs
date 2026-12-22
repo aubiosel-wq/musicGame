@@ -114,10 +114,10 @@ const { pathToFileURL } = require('node:url');
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);
-  // First-player starts at Academy and visits two rooms. Test it once in the
-  // unfiltered plan, not as another room or a standalone pass of either room.
+  // Both first-player variants start at Academy and span rooms. Run each
+  // once in the unfiltered plan, apart from the designated room checks.
   // Academy drawer reachability and save concurrency are campus-wide checks, not more rooms.
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs'])];
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs',timing.continuousFixture])];
   if (listFixtures) {
     if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
     console.log(JSON.stringify({
@@ -137,7 +137,7 @@ const { pathToFileURL } = require('node:url');
     console.log('\n=== ' + name + ' ===');
     await access(entry);
     const options = {cwd:root, timeout:fixtureDeadline(name, FIELD_STUDIES.length)};
-    if (name !== timing.fixture) return spawnSync(process.execPath, [entry], {...options,stdio:'inherit'});
+    if (!timing.isTimingFixture(name)) return spawnSync(process.execPath, [entry], {...options,stdio:'inherit'});
     const result = spawnSync(process.execPath, [entry], {...options,stdio:['ignore','pipe','pipe']});
     // Preserve both raw streams and their source, while examining only this
     // fixture's terminal marker paired with its actual wait status.

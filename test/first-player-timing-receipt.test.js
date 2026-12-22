@@ -9,7 +9,7 @@ import outcomes from '../qa/browser-suite-results.cjs';
 import shard from '../qa/review-shard-state.cjs';
 import receipts from '../qa/review-browser-receipt.cjs';
 
-const {fixture,marker,diagnostic,hasTimingMarker} = timing;
+const {fixture,continuousFixture,isTimingFixture,marker,diagnostic,hasTimingMarker} = timing;
 const fields = {engine:'chromium',reason:'native-input-budget',kind:'guide',type:'late-together',
   slot:9,driverLeadMs:5.125,errorMs:-22.0001};
 const testimony = (overrides={}) => diagnostic + JSON.stringify({...fields,...overrides}) + '\n' + marker + '\n';
@@ -23,6 +23,15 @@ function workspace(t){
   t.after(() => fs.rmSync(parent,{recursive:true,force:true}));
   return path.join(parent,'receipt');
 }
+
+test('only the exact old and continuous first-player fixture names reserve timing exit 2', () => {
+  assert.equal(fixture,'first-player-rhythm-route.cjs');
+  assert.equal(continuousFixture,'first-player-three-room.cjs');
+  for (const known of [fixture,continuousFixture]) assert.equal(isTimingFixture(known),true);
+  for (const unknown of ['other-fixture.cjs','first-player-three-room-copy.cjs',
+    './'+continuousFixture,'qa/'+fixture,continuousFixture.toUpperCase(),null,undefined])
+    assert.equal(isTimingFixture(unknown),false);
+});
 
 test('literal final timing marker requires a valid native witness on the matching engine', () => {
   assert.equal(hasTimingMarker(Buffer.from(valid),'chromium'),true);
@@ -41,12 +50,14 @@ test('literal final timing marker requires a valid native witness on the matchin
 
 test('actual code 2 and named route are both necessary; another exit, signal, or fake marker cannot downgrade', () => {
   const result = {status:2,raw:valid,engine:'chromium'};
-  assert.deepEqual(outcomes.classifyFixture(result,fixture),{outcome:'incomplete',detail:2});
+  for (const name of [fixture,continuousFixture]) {
+    assert.deepEqual(outcomes.classifyFixture(result,name),{outcome:'incomplete',detail:2});
+    assert.deepEqual(outcomes.classifyFixture({...result,status:1},name),{outcome:'failed',detail:1});
+    assert.deepEqual(outcomes.classifyFixture({...result,raw:fake},name),{outcome:'failed',detail:2});
+    assert.deepEqual(outcomes.classifyFixture({...result,signal:'SIGTERM'},name),{outcome:'signal',detail:'SIGTERM'});
+    assert.deepEqual(outcomes.classifyFixture({...result,error:{code:'ETIMEDOUT'}},name),{outcome:'timeout',detail:'ETIMEDOUT'});
+  }
   assert.deepEqual(outcomes.classifyFixture(result,'other-fixture.cjs'),{outcome:'failed',detail:2});
-  assert.deepEqual(outcomes.classifyFixture({...result,status:1},fixture),{outcome:'failed',detail:1});
-  assert.deepEqual(outcomes.classifyFixture({...result,raw:fake},fixture),{outcome:'failed',detail:2});
-  assert.deepEqual(outcomes.classifyFixture({...result,signal:'SIGTERM'},fixture),{outcome:'signal',detail:'SIGTERM'});
-  assert.deepEqual(outcomes.classifyFixture({...result,error:{code:'ETIMEDOUT'}},fixture),{outcome:'timeout',detail:'ETIMEDOUT'});
 });
 
 test('strict settlement stores numeric child exit and raw digest, not a pass or first red', t => {
@@ -67,6 +78,18 @@ test('strict settlement stores numeric child exit and raw digest, not a pass or 
   const candidate = shard.openRun(directory,plan);
   assert.equal(candidate.begin(),null,'no re-run of the old receipt');
   candidate.close();
+});
+
+test('strict receipt applies the same validated timing witness to the continuous fixture', t => {
+  const directory = workspace(t), run = shard.openRun(directory,{...plan,fixtures:[continuousFixture]});
+  const {index,logPath} = run.begin();
+  fs.writeFileSync(logPath,valid);
+  const row = run.finish({index,status:'failed',exitCode:2});
+  assert.deepEqual({fixture:row.fixture,status:row.status,exitCode:row.exitCode,detail:row.detail},
+    {fixture:continuousFixture,status:'incomplete',exitCode:2,detail:marker});
+  assert.equal(run.state.firstRed,null);
+  run.close();
+  assert.deepEqual(shard.readRun(directory,row.manifestHash).results,[row]);
 });
 
 test('strict offline reader demands raw timing evidence even if a fake archive recomputes its log hash', t => {
@@ -109,12 +132,14 @@ test('cumulative direct receipts preserve incompleteness as separate from pass a
   const attempt = {id:'a',commit:plan.head,engine:plan.engine,engineVersion:plan.engineVersion,
     scope:'all',exitCode:1,log:'a.log'};
   const compare = bytes => receipts.compare({attempts:[attempt]},() => Buffer.from(bytes));
-  const read = compare(runAllCapture(valid));
-  assert.equal(read.attempts[0].result,'not-tested');
-  assert.equal(read.attempts[0].summary.outcomes.incomplete,1);
-  assert.equal(read.cohorts[0].firstRed,null);
-  assert.equal(read.cohorts[0].unbrokenDeclaredFullPass,false);
-  for (const raw of [runAllCapture(fake),runAllCapture(valid,'other.cjs'),runAllCapture(valid,fixture,1),
+  for (const name of [fixture,continuousFixture]) {
+    const read = compare(runAllCapture(valid,name));
+    assert.equal(read.attempts[0].result,'not-tested');
+    assert.equal(read.attempts[0].summary.outcomes.incomplete,1);
+    assert.equal(read.cohorts[0].firstRed,null);
+    assert.equal(read.cohorts[0].unbrokenDeclaredFullPass,false);
+  }
+  for (const raw of [runAllCapture(fake),runAllCapture(fake,continuousFixture),runAllCapture(valid,'other.cjs'),runAllCapture(valid,fixture,1),
     runAllCapture(testimony({engine:'webkit'})),runAllCapture(valid+'extraneous output\n')])
     assert.equal(compare(raw).attempts[0].result,'invalid');
 });

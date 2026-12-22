@@ -10,7 +10,7 @@ function classifyFixture(result, name) {
       detail: result.error.code || 'unknown' };
   }
   if (result.signal) return { outcome: 'signal', detail: result.signal };
-  if (name === timing.fixture && result.status === 2 && timing.hasTimingMarker(result.raw,result.engine))
+  if (timing.isTimingFixture(name) && result.status === 2 && timing.hasTimingMarker(result.raw,result.engine))
     return { outcome: 'incomplete', detail: 2 };
   if (result.status !== 0) return { outcome: 'failed', detail: result.status };
   return { outcome: 'passed' };

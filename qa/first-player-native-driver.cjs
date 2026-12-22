@@ -4,6 +4,7 @@
 // checks the actual trusted event's independently observed time after dispatch.
 const { performance }=require('node:perf_hooks');
 const sleepDefault=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const yieldDefault=()=>new Promise(resolve=>setImmediate(resolve));
 const nowDefault=()=>performance.now();
 const BUDGET_MS=22;
 const TIMING_MARKER='FIRST_PLAYER_ROUTE_TIMING_INCONCLUSIVE_V1';
@@ -18,11 +19,14 @@ function neutralLeadMs(delay){
 const ANCHOR_MAX_AGE_MS=180;
 const ANCHOR_MAX_RTT_MS=32;
 const COMMIT_WINDOW_MS=52;
+const COOPERATIVE_WAKE_WINDOW_MS=12;
 // Fixed plus very short extrapolation tolerance for browser clock/quantum
 // noise. This selects a driver clock witness, not the actual input budget.
 const clockSlack=age=>3+Math.max(0,age)*.02;
 
-async function waitForDispatch(readAudio, at, leadMs, {now=nowDefault,sleep=sleepDefault}={}){
+async function waitForDispatch(readAudio, at, leadMs, {
+ now=nowDefault,sleep=sleepDefault,cooperativeFinalWake=false,yieldTurn=yieldDefault,
+}={}){
  const stop=now()+5500;
  let anchors=[],lastRttMs=null;
  const projected=anchor=>anchor.offset+at*1000-leadMs;
@@ -33,7 +37,18 @@ async function waitForDispatch(readAudio, at, leadMs, {now=nowDefault,sleep=slee
  }
  async function waitShort(anchor){
   const deadline=projected(anchor);
-  while(deadline-now()>.6)await sleep(Math.max(1,deadline-now()-2));
+  if(cooperativeFinalWake){
+   // Wake the coarse timer before the final 12 ms. In that bounded interval
+   // yield whole event-loop turns, avoiding a synchronous busy wait and a
+   // coarse timer expiry right at the dispatch deadline.
+   let remaining;
+   while((remaining=deadline-now())>0){
+    if(remaining>COOPERATIVE_WAKE_WINDOW_MS)await sleep(Math.max(1,remaining-COOPERATIVE_WAKE_WINDOW_MS));
+    else await yieldTurn();
+   }
+  }else{
+   while(deadline-now()>.6)await sleep(Math.max(1,deadline-now()-2));
+  }
   const dispatch=now(),age=dispatch-anchor.mid;
   if(age>ANCHOR_MAX_AGE_MS)throw new TimingUnavailable('native audio clock bracket expired during the final wait');
   return {clockRttMs:anchor.rtt,lastClockRttMs:lastRttMs,anchorAgeMs:age,dispatchDriftMs:dispatch-deadline};
