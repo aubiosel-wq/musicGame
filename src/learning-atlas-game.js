@@ -1,5 +1,6 @@
 import { FIELD_STUDIES } from './field-studies.js';
-import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts, readAtlas, updateAtlas } from './learning-atlas-model.js';
+import { ATLAS_STORAGE, atlasRooms, makeAtlasDistricts } from './learning-atlas-model.js';
+import { loadAtlasRecords, writeAtlasRecord } from './atlas-local-records-model.js';
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 import { mountAtlasReceipts } from './practice-receipt-ui.js';
@@ -13,7 +14,7 @@ const el={
   search:$('search'),searchResults:$('search-results'),searchHelp:$('search-help'),searchClear:$('search-clear'),searchMore:$('search-more'),
   picker:$('map-districts'),jump:$('jump'),prev:$('prev'),next:$('next'),trail:$('trail'),sector:$('sector'),
   room:$('room'),objective:$('objective'),prereq:$('prereq'),enter:$('enter'),bookmark:$('bookmark'),
-  rehearsal:$('rehearsal'),record:$('record'),resume:$('resume'),empty:$('empty'),status:$('status'),
+  rehearsal:$('rehearsal'),record:$('record'),resume:$('resume'),resumeHeading:$('resume-heading'),empty:$('empty'),status:$('status'),
   list:$('districts'),marks:$('bookmarks'),noBookmarks:$('no-bookmarks'),clear:$('clear'),
 };
 const rooms=atlasRooms(FIELD_STUDIES),courts=makeAtlasDistricts(rooms);
@@ -27,9 +28,9 @@ const searchableRooms=[...byId.values()];
 const find=(query)=>searchAtlasWithAttachments(searchableRooms,query);
 const searchReturn=createAtlasSearchReturnPolicy(searchableRooms,find);
 let searchLimit=ATLAS_SEARCH_PAGE_SIZE,renderedSearch='';
-let storageFailed=false,saved,activeSpread=null,displayedSelection,displayedBookmarks;
-try{saved=localStorage.getItem(ATLAS_STORAGE);}catch{storageFailed=true;}
-let state=readAtlas(saved,rooms);
+const local=()=>{try{return localStorage;}catch{return null;}};
+let {state,storageFailed}=loadAtlasRecords(local(),rooms);
+let activeSpread=null,displayedSelection,displayedBookmarks;
 let selected=byId.has(location.hash.slice(1))?location.hash.slice(1):state.last??courts[0]?.pages[0][0].id;
 const announce=(message)=>{el.status.textContent=message;};
 const scene=mountLearningAtlas(document.querySelector('.atlas-canvas'),(id)=>select(id));
@@ -141,12 +142,7 @@ function createSpread(district,spread){
   el.list.replaceChildren(list);
 }
 function persist(action,id) {
-  state=updateAtlas(state,action,id,rooms);
-  try {
-    if(action==='clear')localStorage.removeItem(ATLAS_STORAGE);
-    else localStorage.setItem(ATLAS_STORAGE,JSON.stringify(state));
-    storageFailed=false;
-  }catch{storageFailed=true;}
+  ({state,storageFailed}=writeAtlasRecord(local(),rooms,state,action,id));
 }
 function renderPrerequisites(room){
   const caption=document.createElement('p');
@@ -160,7 +156,35 @@ function renderPrerequisites(room){
   }
   el.prereq.append(list);
 }
+function updateBookmarkList(ids){
+  const current=new Map([...el.marks.children].map(item=>[item.firstElementChild.dataset.open,item]));
+  const active=document.activeElement;
+  const focused=el.marks.contains(active)?active.closest('li'):null;
+  const desired=ids.map(id=>{
+    if(current.has(id)){
+      const item=current.get(id);current.delete(id);return item;
+    }
+    const item=document.createElement('li'),favorite=byId.get(id);
+    item.append(makeLink(favorite,favorite.title));return item;
+  });
+  for(const item of current.values())item.remove();
+  // Reorder the other nodes around a retained focused bookmark. Moving that
+  // node itself can blur it, even if it still points at the same room.
+  const pinned=desired.indexOf(focused);
+  function place(start,end,before){
+    for(let i=end-1;i>=start;i--){
+      const item=desired[i];
+      if(item.parentNode!==el.marks||item.nextElementSibling!==before)el.marks.insertBefore(item,before);
+      before=item;
+    }
+  }
+  place(pinned+1,desired.length,null);
+  if(pinned>=0)place(0,pinned,focused);
+  return Boolean(focused&&pinned<0);
+}
 function records(room){
+  const resumeFocused=document.activeElement===el.resume;
+  const priorResume=el.resume.dataset.open;
   const mark=state.bookmarks.includes(room.id),rehearsal=state.rehearsals.includes(room.id);
   el.bookmark.textContent=mark?'取消收藏':'收藏';
   el.bookmark.setAttribute('aria-pressed',String(mark));
@@ -179,14 +203,20 @@ function records(room){
     el.resume.textContent='重新打开：'+last.title;
   }
   const bookmarkKey=state.bookmarks.join('/');
+  let bookmarkFocusLost=false;
   if(bookmarkKey!==displayedBookmarks){
     displayedBookmarks=bookmarkKey;
     el.noBookmarks.hidden=Boolean(state.bookmarks.length);
-    el.marks.replaceChildren(...state.bookmarks.map((id)=>{
-      const item=document.createElement('li'),favorite=byId.get(id);
-      item.append(makeLink(favorite,favorite.title));return item;
-    }));
+    bookmarkFocusLost=updateBookmarkList(state.bookmarks);
   }
+  if(bookmarkFocusLost||(resumeFocused&&last?.id!==priorResume)){
+    el.resumeHeading.tabIndex=-1;
+    el.resumeHeading.focus();
+  }
+}
+function renderRecordsAndMap(room,spread,color){
+  records(room);
+  scene.render({rooms:spread,selected,state,suggestions:el.trail.checked,color});
 }
 function renderAttached(room){
   const practices=attachedPractices(room);
@@ -248,8 +278,7 @@ function render(){
     for(const button of el.list.querySelectorAll('[data-preview]'))
       button.setAttribute('aria-pressed',String(button.dataset.preview===selected));
   }
-  records(room);
-  scene.render({rooms:spread,selected,state,suggestions:el.trail.checked,color:district.color});
+  renderRecordsAndMap(room,spread,district.color);
 }
 function select(id){
   if(!byId.has(id)||id===selected)return false;
@@ -282,9 +311,21 @@ el.prev.parentElement.addEventListener('keydown',(event)=>{
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();step(event.key==='ArrowLeft'?-1:1);}
 });
 el.trail.addEventListener('change',()=>render());
-el.bookmark.addEventListener('click',()=>{persist('bookmark',selected);render();announce(state.bookmarks.includes(selected)?'已收藏。':'已取消收藏。');});
-el.rehearsal.addEventListener('click',()=>{persist('rehearsal',selected);render();announce(state.rehearsals.includes(selected)?'已自记排练，不是通过记录。':'已取消自记排练。');});
-el.clear.addEventListener('click',()=>{persist('clear');render();announce('已清除本页图谱记录，不影响场景成绩。');});
+el.bookmark.addEventListener('click',()=>{
+  persist('bookmark',selected);render();
+  const changed=state.bookmarks.includes(selected)?'已收藏。':'已取消收藏。';
+  announce(changed+(storageFailed?'更改仅在此页临时保留。':''));
+});
+el.rehearsal.addEventListener('click',()=>{
+  persist('rehearsal',selected);render();
+  const changed=state.rehearsals.includes(selected)?'已自记排练，不是通过记录。':'已取消自记排练。';
+  announce(changed+(storageFailed?'更改仅在此页临时保留。':''));
+});
+el.clear.addEventListener('click',()=>{
+  persist('clear');render();
+  announce(storageFailed?'只清除了此页的临时记录；浏览器存储暂不可用，无法确认本地记录已清除。':
+    '已清除本页图谱记录，不影响场景成绩。');
+});
 document.addEventListener('click',(event)=>{
   const preview=event.target.closest?.('[data-preview]');
   if(preview){
@@ -313,10 +354,20 @@ document.addEventListener('click',(event)=>{
 });
 window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
 window.addEventListener('pagehide',clearDeparture);
+window.addEventListener('storage',(event)=>{
+  if(!event.isTrusted||(event.key!==ATLAS_STORAGE&&event.key!==null))return;
+  const storage=local();
+  if(!storage||event.storageArea!==storage)return;
+  // One or more changes can already be queued; never replay an older event
+  // value over a newer write. The page's search and navigation stay local.
+  ({state,storageFailed}=loadAtlasRecords(storage,rooms,state));
+  const room=byId.get(selected),district=room&&districtById.get(room.area);
+  if(district)renderRecordsAndMap(room,district.pages[room.page],district.color);
+});
 window.addEventListener('pageshow',(event)=>{
   clearDeparture();
   if(event.persisted){
-    try{state=readAtlas(localStorage.getItem(ATLAS_STORAGE),rooms);}catch{storageFailed=true;}
+    ({state,storageFailed}=loadAtlasRecords(local(),rooms,state));
     render();
   }
   if(!event.isTrusted)return;
