@@ -13,6 +13,7 @@ const DESCRIPTIONS = Object.freeze({
   'field-comparison': { area:'culture', focus:'在立体录音架配出两组可比较的录音，固定另一个条件，把结论限定在这组模拟材料。', before:['provenance-independence-archive','archive-revision-dispatch'] },
   'response-design': { area:'stage', focus:'给两个模拟课堂席位接入不同的作答方式，保持节奏目标和独立作答证据。', before:['classroom-evidence-lab','rote-to-note-classroom'] },
   'sample-fold': { area:'sound', focus:'在投影波轨比较不同纯音为何落在同一批采样点，用更快时钟区分原音和采样混叠。', before:['acoustics-lab','ring-sideband'] },
+  'media-identity': { area:'field', focus:'比较共用同一声轨的纯音频与音乐视频；凭证确认后再分别关联作品、媒体类型和档案身份。', before:['catalog-identity','release-timeline'] },
   'catalog-identity': { area:'field', focus:'把作品线索与录音版本分别送往编目柜；同一个包裹的一条证据已确认时，另一条仍可以待核。', before:['royalty-reconciliation-room','release-timeline'] },
   'release-timeline': { area:'field', focus:'从虚构发片日倒排母带、封面、验收和入库；实际推迟关键工序后须显式改期。', before:['release-handoff','live-settlement-exchange'] },
   'snare-grace': { area:'stage', focus:'在两条鼓槌轨上写入单倚击和双倚击，分开核对拍前起音、手序与轻重。', before:['pulse-chamber','timpani-change-deck'] },

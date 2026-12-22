@@ -68,6 +68,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'field-comparison') return ['field-comparison.cjs','field-comparison-audio.cjs'];
     if (id === 'response-design') return ['response-design.cjs','response-design-audio.cjs'];
     if (id === 'sample-fold') return ['sample-fold.cjs','sample-fold-audio.cjs'];
+    if (id === 'media-identity') return ['media-identity.cjs'];
     if (id === 'catalog-identity') return ['catalog-identity.cjs'];
     if (id === 'release-timeline') return ['release-timeline.cjs'];
     if (id === 'snare-grace') return ['snare-grace.cjs','snare-grace-audio.cjs'];

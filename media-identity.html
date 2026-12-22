@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112026">
+<meta name="description" content="同一段声音不一定对应同一个录音档案，把作品、媒体类型和录音标识分开核对。">
+<title>同声异档编目台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/media-identity.css">
+<script type="module" src="./src/media-identity.js"></script>
+</head>
+<body>
+<a class="mi-skip" href="#mi-controls">跳到键盘编目台</a>
+<header class="mi-top"><a href="./catalog-identity.html">← 作品与录音编目台</a><span lang="en">OVERTONE / RECORDING ARCHIVE</span></header>
+<main id="mi-main" data-case="guide" data-packet="">
+<header class="mi-hero">
+  <div><p class="mi-kicker" lang="en">ARCHIVE 08 / SAME SOUND, SEPARATE RECORDS</p>
+  <h1>同声异档编目台</h1>
+  <p class="mi-intro">同一段声音，可以进音频档案，也可以是另一份音乐录像的声轨。先看来历，再把同一份来件的三条证据分开入柜。</p></div>
+  <nav class="mi-cases" aria-label="切换工单"><button id="mi-guide" type="button" aria-pressed="true">01 · 引导工单</button><button id="mi-transfer" type="button" aria-pressed="false">02 · 独立换例</button></nav>
+</header>
+<section class="mi-brief" aria-labelledby="mi-case-title">
+  <div><p class="mi-kicker" lang="en">CURRENT SHIFT</p><h2 id="mi-case-title">当前工单</h2></div>
+  <div><p id="mi-case-brief"></p>
+  <details id="mi-help"><summary>引导：三层证据各在判断什么？</summary>
+    <p>作品看的是作曲与著作资料；分流看这份已证实的材料是哪一类；录音档案则看它与哪个已核记录对应。便于读题的预览不是交付文件，不能用它判定录音档案。</p>
+  </details></div>
+</section>
+<div class="mi-layout">
+<section class="mi-panel mi-pavilion" aria-labelledby="mi-wall-title">
+  <p class="mi-kicker" lang="en">01 / THREE-AXIS JUNCTION</p><h2 id="mi-wall-title">三轨档案廊</h2>
+  <p class="mi-muted">在上层选来件，再沿三条轨分别写草稿。发光的线路只表示你已写入，不提示对错。</p>
+  <div class="mi-projection"><canvas id="mi-stage" aria-hidden="true" data-targets="[]"></canvas>
+    <p id="mi-fallback" class="mi-muted" hidden>当前不显示画布。下方键盘编目台可完成相同操作。</p></div>
+  <section class="mi-dossier" aria-labelledby="mi-packet-title">
+    <p class="mi-kicker" lang="en">SELECTED DOSSIER</p><h3 id="mi-packet-title">来件证据</h3>
+    <p id="mi-packet-file" class="mi-file"></p>
+    <dl>
+      <div><dt>作品关联 <span lang="en">WORK</span></dt><dd id="mi-work-evidence"></dd></div>
+      <div><dt>媒体凭据 <span lang="en">MEDIA</span></dt><dd id="mi-media-evidence"></dd></div>
+      <div><dt>档案身份 <span lang="en">RECORD</span></dt><dd id="mi-identity-evidence"></dd></div>
+    </dl>
+  </section>
+</section>
+<div class="mi-side">
+<section class="mi-panel mi-preview" aria-labelledby="mi-screen-title">
+  <p class="mi-kicker" lang="en">REFERENCE / COMMON SOUND BED</p><h2 id="mi-screen-title">同声预览</h2>
+  <figure class="mi-screen">
+    <svg class="mi-art" viewBox="0 0 360 92" aria-hidden="true">
+      <defs>
+        <linearGradient id="mi-screen-gradient" x2="1" y2="1"><stop stop-color="#193a3f"/><stop offset="1" stop-color="#10222b"/></linearGradient>
+        <pattern id="mi-screen-hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#b3e9df" stroke-opacity=".12" fill="none"/></pattern>
+      </defs>
+      <rect width="360" height="92" fill="url(#mi-screen-gradient)"/>
+      <path d="M0 73 92 22 172 66 218 27 360 76v16H0z" fill="#407778" opacity=".27"/>
+      <path d="M104 0h152v92H104z" fill="url(#mi-screen-hatch)"/>
+      <path d="M10 46h60l11-12 9 24 8-12h40l8 6 10-24 11 38 9-20h30l10-8 8 22 10-14h30l9 9 9-22 9 13h64" stroke="#b2f4e4" stroke-width="2" fill="none"/>
+      <path d="M8 23V8h15m314 0h15v15M8 69v15h15m314 0h15V69" stroke="#f8d397" fill="none"/>
+    </svg>
+    <figcaption>示意分镜，所有来件使用同一画面标记；不是可据此识别的音乐录像。</figcaption>
+  </figure>
+  <div class="mi-actions"><button id="mi-play" type="button">听公共合成声轨</button><button id="mi-stop" type="button" disabled>停止预览</button></div>
+  <p id="mi-audio" class="mi-muted" role="status" data-state="idle" data-case="" data-packet="">预览尚未播放，不影响判断或判分。</p>
+</section>
+<section class="mi-panel" id="mi-controls" tabindex="-1" aria-labelledby="mi-controls-title">
+  <p class="mi-kicker" lang="en">02 / KEYBOARD WORKBENCH</p><h2 id="mi-controls-title">键盘编目台</h2>
+  <p class="mi-muted">共用左侧草稿。A / V 只是虚构的两个档案标签，不是真实识别码。</p>
+  <fieldset><legend>收件 · 选择凭条</legend><div class="mi-actions" id="mi-packets"></div></fieldset>
+  <fieldset><legend>第一轨 · 作品关联</legend><div class="mi-actions" id="mi-work-options"></div></fieldset>
+  <fieldset><legend>第二轨 · 媒体类型</legend><div class="mi-actions" id="mi-media-options"></div></fieldset>
+  <fieldset><legend>第三轨 · 录音档案</legend><div class="mi-actions" id="mi-identity-options"></div></fieldset>
+  <div class="mi-actions"><button id="mi-submit" type="button" disabled>提交核对</button><button id="mi-reset" type="button">清空本工单草稿</button></div>
+  <section class="mi-receipt" id="mi-receipt" aria-labelledby="mi-receipt-title" data-state="idle" data-first="" data-work="" data-media="" data-identity="">
+    <h3 id="mi-receipt-title">核对回执</h3>
+    <p id="mi-feedback" role="status">每份来件都要独立写入三栏，缺证时可明确选择「待核」。</p>
+    <ul id="mi-explanation" hidden></ul><p id="mi-first" class="mi-muted" hidden></p>
+  </section>
+</section>
+</div>
+</div>
+<section class="mi-panel mi-ledger" aria-labelledby="mi-ledger-title">
+  <p class="mi-kicker" lang="en">03 / EVIDENCE LEDGER</p><h2 id="mi-ledger-title">三轨账本</h2>
+  <table id="mi-drafts"><caption>这里显示玩家自己的草稿；「未写」不等于已明确写入「待核」。</caption>
+  <thead><tr><th scope="col">来件</th><th scope="col">作品</th><th scope="col">媒体</th><th scope="col">档案</th></tr></thead><tbody></tbody></table>
+</section>
+<footer class="mi-muted">
+  <p>全部案卷、画面与声音都是教学模拟。这里只选既有档案的去向，不建立真实编号，不作权属、支付或发行判断。未经类型核验的任意视频不适用此比较。</p>
+  <p>规则背景：<a href="https://isrc.ifpi.org/faqs" lang="en">IFPI · FAQ 11–13</a>；<a href="https://www.iswc.org/iswc" lang="en">CISAC · The ISWC</a>。</p>
+</footer>
+</main>
+</body>
+</html>
