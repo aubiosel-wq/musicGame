@@ -13,7 +13,11 @@ const cases={
 const F=ms=>4800+48*ms,hz=m=>440*2**((m-69)/12);
 const near=(x,y,eps,label)=>a.ok(Math.abs(x-y)<=eps,JSON.stringify({x,y,eps,label}));
 (async()=>{
- const server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd,stdio:'ignore'});let b;
+ const staticDir=process.env.QA_STATIC_DIR;
+ const server=staticDir
+  ?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',resolve(staticDir)],{cwd,stdio:'ignore'})
+  :spawn(process.execPath,['server.mjs','--port',String(port)],{cwd,stdio:'ignore'});
+ let b;
  try{
   for(let i=0;;i++){if((await fetch(base).catch(()=>null))?.ok)break;if(i>=145)throw Error('No local server');await new Promise(r=>setTimeout(r,45));}
   b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
@@ -90,7 +94,7 @@ const near=(x,y,eps,label)=>a.ok(Math.abs(x-y)<=eps,JSON.stringify({x,y,eps,labe
    }
    if(r.flat)r.flat.forEach(x=>near(x.amp,.1,.001,'same pitch and gain when both are sustaining'));
   }
-  console.log(JSON.stringify({engine,version:b.version(),nativeSampleRate:48000,guideSamePitchExtraAttacks:true,
+  console.log(JSON.stringify({engine,version:b.version(),serve:staticDir?"static":"source",nativeSampleRate:48000,guideSamePitchExtraAttacks:true,
    heldSpecificReleaseDeficits:true,studyOnlyAudio:true,freshWorkedAnswerNotPlayerAudio:true,noRealLearnerAssessment:true,physical:false,data}));
  }finally{if(b)await b.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

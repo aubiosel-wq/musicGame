@@ -120,7 +120,11 @@ async function playOnly(p,k){
  a.deepEqual(await data(p),before);
 }
 (async()=>{
- const server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd,stdio:'ignore'});let b;
+ const staticDir=process.env.QA_STATIC_DIR;
+ const server=staticDir
+  ?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',resolve(staticDir)],{cwd,stdio:'ignore'})
+  :spawn(process.execPath,['server.mjs','--port',String(port)],{cwd,stdio:'ignore'});
+ let b;
  try{
   for(let i=0;;i++){if((await fetch(base).catch(()=>null))?.ok)break;if(i>=145)throw Error('No local server');await new Promise(r=>setTimeout(r,45));}
   b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
@@ -183,7 +187,7 @@ async function playOnly(p,k){
    await setUp(h,id,id==='guide'?1:5);await responses(h,answers[id]);await check(h,true);
    await noEffect(h,saved,0);a.deepEqual(issues,[]);await h.close();
   }
-  console.log(JSON.stringify({engine,version:b.version(),firstFoldWidth320:true,trustedTickAndStationSelection:true,
+  console.log(JSON.stringify({engine,version:b.version(),serve:staticDir?"static":"source",firstFoldWidth320:true,trustedTickAndStationSelection:true,
    sameAggregateDifferentLocalCauses:true,replayAndMismatchedRemedyRejected:true,independentPromptAndWorkedExampleSeparated:true,
    editsInvalidatePriorVerdict:true,assistanceCannotBeLaunderedByResetOrRevisit:true,transferDoesNotInheritSamePromptAssistance:true,
    nativeKeyboardForcedAndNoCanvas:true,zeroStoredAnalytics:true,physical:false}));
