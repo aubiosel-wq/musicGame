@@ -91,6 +91,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'shamisen-resonance-witness', file: 'shamisen-resonance-witness.html', title: '三味线余响观察室', icon: 'book', area: 'culture' }),
   Object.freeze({ id: 'shakuhachi-notation-room', file: 'shakuhachi-notation-room.html', title: '尺八谱读谱室', icon: 'pitch' }),
   Object.freeze({ id: 'showcase-journey', file: 'showcase-journey.html', title: '音乐会登台路线', icon: 'route' }),
+  Object.freeze({ id: 'masking-control', file: 'masking-control.html', title: '掩蔽控制舱', icon: 'ear', area: 'sound' }),
   Object.freeze({ id: 'listening-experiment', file: 'listening-experiment.html', title: '听辨实验设计舱', icon: 'ear' }),
   Object.freeze({ id: 'spotting-room', file: 'spotting-room.html', title: '分镜配乐台', icon: 'studio' }),
   Object.freeze({ id: 'screen-motif-atelier', file: 'screen-motif-atelier.html', title: '银幕动机配乐台', icon: 'studio' }),

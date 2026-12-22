@@ -302,3 +302,14 @@ test('Bunraku cue evidence is in S04, reachable in Chinese and English without r
   assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(x=>x.id===id))[0].before,[]);
   for(const q of ['文乐接场','ソナエ','Bunraku cue'])assert.ok(searchAtlas(rooms,q).some(x=>x.id===id),q);
 });
+
+test('masking control links controlled spectral separation without a prerequisite lock',()=>{
+  const catalog=placeRooms(atlasRooms(FIELD_STUDIES));
+  const room=searchAtlas(catalog,'掩蔽控制舱')[0];
+  assert.equal(room?.id,'masking-control');
+  assert.equal(room.file,'masking-control.html');
+  assert.equal(room.area,'sound');
+  assert.deepEqual(room.before,['acoustics-lab','listening-experiment']);
+  assert.match(room.focus,/数字电平/);
+  assert.notEqual(room.file,catalog.find(row=>row.id==='listening-experiment').file);
+});

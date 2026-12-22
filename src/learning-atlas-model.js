@@ -10,6 +10,7 @@ export const DISTRICTS = Object.freeze([
 ]);
 
 const DESCRIPTIONS = Object.freeze({
+  'masking-control': { area:'sound', focus:'固定探测音与掩蔽声的数字电平，只移动掩蔽频带；区分受控比较、改变音量和主观可听度。', before:['acoustics-lab','listening-experiment'] },
   'field-comparison': { area:'culture', focus:'在立体录音架配出两组可比较的录音，固定另一个条件，把结论限定在这组模拟材料。', before:['provenance-independence-archive','archive-revision-dispatch'] },
   'movement-percussion-handoff': { area:'stage', focus:'在共用步点上切换动作示范与课堂打击声，重建节奏并核对示范是否真正退出。', before:['rote-to-note-classroom','response-design'] },
   'response-design': { area:'stage', focus:'给两个模拟课堂席位接入不同的作答方式，保持节奏目标和独立作答证据。', before:['classroom-evidence-lab','rote-to-note-classroom'] },

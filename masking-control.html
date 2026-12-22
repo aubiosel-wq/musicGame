@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1725">
+  <title>掩蔽控制舱 · Overtone Music Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/masking-control.css">
+  <script type="module" src="/src/masking-control.js"></script>
+</head>
+<body class="mc-page">
+  <a class="mc-skip" href="#mc-work">跳到控制台</a>
+  <main class="mc-main">
+    <header class="mc-hero">
+      <div>
+        <p class="mc-kicker">OVERTONE / AUDITORY PERCEPTION LAB</p>
+        <h1>掩蔽控制舱</h1>
+        <p>同一个探测音旁有一团窄带干扰声。走过三座舱位，比较频率位置对同时掩蔽的影响。</p>
+      </div>
+      <a href="/learning-atlas.html#masking-control">返回学习图谱 <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="mc-row" aria-label="选择实验">
+      <button type="button" data-mc-case="guide" aria-pressed="true">01 · 引导案</button>
+      <button type="button" data-mc-case="transfer" aria-pressed="false">02 · 迁移案</button>
+    </nav>
+    <div class="mc-layout">
+      <figure class="mc-stage" id="mc-stage" data-ready="false" data-renderer="pending" data-station="target">
+        <header>
+          <div><p class="mc-kicker">REFERENCE LOCK / VARIABLE BAY</p><h2>双轨频带舱</h2></div>
+          <span class="mc-badge" id="mc-stage-label">探测音单独舱</span>
+        </header>
+        <canvas id="mc-canvas" hidden aria-hidden="true"></canvas>
+        <figcaption>
+          <p class="mc-legend"><span>○ 探测音</span><span>▰ 干扰带</span></p>
+          <p id="mc-fallback" hidden>当前使用下方原生控制台。三个按钮与画面中的舱位一一对应，规则不变。</p>
+          <p>点击舱位只切换到对应操作台，不自动发声。轨道的左右表示较低和较高的模型频率，不是扬声器位置。</p>
+          <a href="#mc-work">打开控制台 <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+      <section class="mc-work" id="mc-work" tabindex="-1" aria-labelledby="mc-work-title">
+        <header>
+          <p class="mc-kicker">ISOLATE · COMPARE · JUSTIFY</p>
+          <h2 id="mc-work-title">实验控制台</h2>
+          <p id="mc-brief">先查看探测音单独舱和 A 参照舱，再为 B 搭建对照。</p>
+        </header>
+        <section class="mc-panel" aria-labelledby="mc-observe-title">
+          <h3 id="mc-observe-title">01 · 选择舱位，呈现样本</h3>
+          <div class="mc-stations" role="group" aria-label="实验舱位">
+            <button type="button" data-mc-station="target" aria-pressed="true">探测音单独舱</button>
+            <button type="button" data-mc-station="reference" aria-pressed="false">A 参照舱</button>
+            <button type="button" data-mc-station="candidate" aria-pressed="false">B 调试舱</button>
+          </div>
+          <label class="mc-mode"><input type="checkbox" id="mc-visual">仅看模型数据，不发声</label>
+          <p class="mc-tip">可先用文字模式；听样本前请调低设备音量。不必调高音量来找探测音。</p>
+          <div class="mc-row">
+            <button type="button" class="mc-primary" id="mc-play">呈现探测音单独舱</button>
+            <button type="button" id="mc-stop" disabled>停止播放</button>
+          </div>
+          <p id="mc-media" class="mc-status" role="status" aria-atomic="true"></p>
+          <ul id="mc-receipts" class="mc-receipts" aria-label="三舱呈现记录"></ul>
+        </section>
+        <section class="mc-panel" aria-labelledby="mc-edit-title">
+          <h3 id="mc-edit-title">02 · 设置 B 调试舱</h3>
+          <p id="mc-edit-hint">先在同一种模式呈现探测音和 A。进入 B 后，选择要动的参数，再呈现 B 核对。</p>
+          <div class="mc-fields">
+            <label>干扰带位置<select id="mc-band" disabled>
+              <option value="">尚未选择</option><option value="near">靠近探测音</option>
+              <option value="far">远离探测音</option><option value="off">关闭干扰带</option>
+            </select></label>
+            <label>干扰带数字电平<select id="mc-masker-level" disabled>
+              <option value="">尚未选择</option><option value="reference">与 A 相同</option><option value="lower">调低</option>
+            </select></label>
+            <label>探测音数字电平<select id="mc-target-level" disabled>
+              <option value="">尚未选择</option><option value="reference">与 A 相同</option><option value="raise">调高</option>
+            </select></label>
+          </div>
+          <p id="mc-evidence-empty">尚无呈现数据。</p>
+          <table id="mc-evidence" hidden>
+            <caption>合成器设定值，不是听力读数</caption>
+            <thead><tr><th scope="col">舱位</th><th scope="col">探测音<br>频率 / 峰值</th><th scope="col">干扰带<br>中心 / 电平</th></tr></thead>
+            <tbody id="mc-evidence-rows"></tbody>
+          </table>
+        </section>
+        <section class="mc-panel" aria-labelledby="mc-review-title">
+          <h3 id="mc-review-title">03 · 核对实验设计</h3>
+          <label class="mc-claim">这组比较能说明什么？
+            <select id="mc-claim" disabled>
+              <option value="">尚未选择</option>
+              <option value="design">只考察频带位置，不判定实际听阈</option>
+              <option value="erased">听不清就说明探测音已从文件删除</option>
+              <option value="threshold">一次试听就能测出个人听阈</option>
+            </select>
+          </label>
+          <div class="mc-row">
+            <button type="button" class="mc-primary" id="mc-check" disabled>核对设计</button>
+            <button type="button" id="mc-reset">重置本案</button>
+          </div>
+          <p id="mc-status" class="mc-status" role="status" aria-atomic="true"></p>
+          <section id="mc-result" aria-label="设计核对结果" hidden></section>
+        </section>
+      </section>
+    </div>
+    <footer class="mc-source" aria-labelledby="mc-source-title">
+      <p class="mc-kicker">SCOPE / PROVENANCE</p>
+      <h2 id="mc-source-title">听着不清楚，不等于文件里没有</h2>
+      <p>同时掩蔽是一个声音让另一个同时出现的声音更难察觉。这里用原创窄带合成声隔离频率间距；频带位置与数字电平不是同一个变量。合成器给出的是输入条件，不测实际听感、耳机音量或听阈，也没有固定的「听得见」分界。</p>
+      <p>课程依据：<a href="https://college.berklee.edu/introduction-psychoacoustics">Berklee · LMSC-307 心理声学导论</a>；练习参照：<a href="https://www.seas.upenn.edu/~ese1500/spring2022/labs/ESE150_Lab05-PsychoAcoustics.pdf#page=9">宾夕法尼亚大学 ESE 150 心理声学实验 · 第 2 节</a>。</p>
+    </footer>
+  </main>
+  <noscript><p>这个实验台需要 JavaScript。</p></noscript>
+</body>
+</html>
