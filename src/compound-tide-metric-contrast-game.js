@@ -11,7 +11,7 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  const ui=Object.fromEntries(ids.map(k=>[k,root.querySelector('#ctb-'+k)]));
  if(Object.values(ui).some(n=>!n))throw Error('Tide contrast controls unavailable');
  const forced=matchMedia('(forced-colors: active)');const session=createTideMetricContrastSession('guide',order());
- let visible=false, take='a', focus=0, pending=null, run=null, frame=0,ctx;
+ let visible=false, take='a', focus=0, attempt=null,ctx;
  try{ctx=ui.canvas.getContext('2d');}catch{/* The same public grid is available. */}
  const transport=createTideMetricContrastTransport({interrupted:()=>stop('声音中断，未登记为完整试听。')});
  const say=text=>{if(ui.status.textContent!==text)ui.status.textContent=text;};
@@ -51,40 +51,36 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
   for(const b of root.querySelectorAll('[data-ctb-take]'))b.setAttribute('aria-pressed',String(b.dataset.ctbTake===take));
   for(const [i,b] of gridButtons.entries())b.setAttribute('aria-pressed',String(row.marks.includes(i)));
   ui.commit.disabled=!s.audibleReceipts.includes(take)||row.committed||s.busy;
-  ui.compare.disabled=!s.ready;ui.stop.disabled=!pending&&!run;
+  ui.compare.disabled=!s.ready;ui.stop.disabled=!attempt;
   ui.own.textContent=takes.map(key=>'片段 '+upper(key)+' · '+(s.audibleReceipts.includes(key)?'已完整播放':'尚无完整试听')+
    ' · '+(s.draft[key].committed?'已提交标记':'尚未提交')).join('；')+'。';
   if(!s.revealed){ui.feedback.hidden=true;ui.feedback.replaceChildren();}
   paint();
  }
  function stop(message=''){
-  transport.stop();session.cancel();cancelAnimationFrame(frame);pending=null;run=null;
+  attempt=null;session.cancel();transport.stop();
   if(message)say(message);render();
- }
- function finishEventually(){
-  const active=run;if(!active)return;
-  if(!visible||document.hidden){stop('播放已取消，本次不计。');return;}
-  const t=active.handle.elapsedMs();
-  if(!Number.isFinite(t)){stop('声音时钟已停止，本次不计。');return;}
-  if(t>=active.ticket.plan.durationMs){
-   const ok=session.finish(active.ticket,{natural:true,nativeClock:true,elapsedMs:t,eventsScheduled:active.handle.eventsScheduled});
-   run=null;transport.stop();say(ok?'当前片段已完整播放，可提交自己听到的标记。':'没有取得新的完整试听。');render();return;
-  }
-  frame=requestAnimationFrame(finishEventually);
  }
  async function play(){
   stop();
   if(ui.quiet.checked){say('本次静音。可以标记，但不产生试听回执。');return;}
   const ticket=session.start(take);
   if(!ticket)return;
-  pending=ticket;say('准备播放当前匿名片段。');render();
+  attempt=ticket;say('准备播放当前匿名片段。');render();
+  const owns=()=>attempt===ticket&&visible&&!document.hidden&&!ui.quiet.checked;
+  const complete=witness=>{
+   if(attempt!==ticket)return;
+   if(!owns()){stop('播放已取消，本次不计。');return;}
+   attempt=null;
+   const ok=session.finish(ticket,witness);
+   say(ok?'当前片段已完整播放，可提交自己听到的标记。':'没有取得新的完整试听。');render();
+  };
   try{
-   const handle=await transport.start(ticket.plan,()=>visible&&pending===ticket&&!document.hidden);
-   if(pending!==ticket||!visible)return;
-   if(!handle){stop('未启动声音，本次不计。');return;}
-   pending=null;run={ticket,handle};say('正在播放。潮闸只显示你放下的标记。');render();
-   frame=requestAnimationFrame(finishEventually);
-  }catch{if(pending===ticket)stop('无法播放声音；可继续标记，但本次不计为试听。');}
+   const handle=await transport.start(ticket.plan,owns,complete);
+   if(attempt!==ticket)return;
+   if(!handle||!owns()){stop('未启动声音，本次不计。');return;}
+   say('正在播放。潮闸只显示你放下的标记。');render();
+  }catch{if(attempt===ticket)stop('无法播放声音；可继续标记，但本次不计为试听。');}
  }
  function mark(i){
   if(!session.action('toggle',take,i))return;

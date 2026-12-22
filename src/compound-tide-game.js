@@ -1,7 +1,7 @@
 import {CASES,TICKS,take,grade,slotLabel,tickSec} from './compound-tide-model.js';
 import {mountTide} from './compound-tide-scene.js';
 const $=id=>document.getElementById('ct-'+id),make=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n;};
-let index=0,marks=new Set(),heard=false,reviewed=false,passed=false,unlocked=false,audio,main,run=0,frame=0,nodes=[];
+let index=0,marks=new Set(),heard=false,reviewed=false,passed=false,unlocked=false,audio,main,active=null;
 const c=()=>CASES[index];
 const stage=mountTide($('canvas'),$('fallback'),toggle);
 const buttons=[];
@@ -19,35 +19,63 @@ for(let row=0;row<2;row++){
 try{$('mute').checked=JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true;}catch{/* storage unavailable */}
 const say=t=>{$('audio').textContent=t;};
 function stop(t){
- run++;cancelAnimationFrame(frame);
- for(const {o,g} of nodes){try{o.stop(audio?.currentTime||0);}catch{/* ended */}try{o.disconnect();g.disconnect();}catch{/* partial */}}
- nodes=[];$('stop').disabled=true;if(t)say(t);
+ const ticket=active;active=null;
+ if(ticket){
+  const {clock,ctx,nodes}=ticket;
+  // stop() also dispatches ended; release ownership and detach before cutting sound.
+  if(clock){
+   clock.onended=null;clock.disconnect();
+   try{clock.stop(ctx.currentTime);}catch{/* not started or already ended */}
+  }
+  for(const {o,g} of nodes){
+   try{o.disconnect();g.disconnect();}catch{/* partially connected */}
+   try{o.stop(ctx.currentTime);}catch{/* not started or already ended */}
+  }
+ }
+ $('stop').disabled=true;if(t)say(t);
 }
+const interrupted='声音已中断，本次试听不计。';
 async function listen(kind){
  stop();if($('mute').checked){say('本厅已静音；没有计入试听。');return;}
- const v=run;
+ if(document.hidden||$('base').hidden)return;
+ const ticket=active={index,ctx:null,clock:null,nodes:[]};
+ $('stop').disabled=false;say('正在准备播放。');
  try{
-  const C=window.AudioContext||window.webkitAudioContext;
-  if(!audio||audio.state==='closed'){audio=new C();main=audio.createGain();main.gain.value=.78;main.connect(audio.destination);}
-  if(audio.state!=='running')await audio.resume();
-  if(v!==run)return;
-  const t0=audio.currentTime+.079;
-  for(const n of take(c(),kind,[...marks])){
-   const when=t0+n.at,o=audio.createOscillator(),g=audio.createGain();
+  if(!audio||audio.state==='closed'){
+   const C=window.AudioContext||window.webkitAudioContext;
+   const ctx=new C();
+   try{
+    const output=ctx.createGain();output.gain.value=.78;output.connect(ctx.destination);
+    ctx.addEventListener('statechange',()=>{
+     if(active?.ctx===ctx&&active.clock&&ctx.state!=='running')stop(interrupted);
+    });
+    audio=ctx;main=output;
+   }catch(error){void ctx.close().catch(()=>{});throw error;}
+  }
+  const ctx=ticket.ctx=audio;
+  if(ctx.state!=='running')await ctx.resume();
+  if(active!==ticket)return;
+  if(ctx.state!=='running'||document.hidden||$('base').hidden||$('mute').checked){stop(interrupted);return;}
+  const score=CASES[ticket.index],t0=ctx.currentTime+.079,end=t0+TICKS*tickSec(score);
+  for(const n of take(score,kind,[...marks])){
+   const when=t0+n.at,o=ctx.createOscillator(),g=ctx.createGain();ticket.nodes.push({o,g});
    o.type=n.type;o.frequency.value=n.hz;g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(n.amp,when+.010);
-   g.gain.exponentialRampToValueAtTime(.0001,when+n.dur);o.connect(g);g.connect(main);nodes.push({o,g});o.start(when);o.stop(when+n.dur+.004);
+   g.gain.exponentialRampToValueAtTime(.0001,when+n.dur);o.connect(g);g.connect(main);o.start(when);o.stop(when+n.dur+.004);
   }
+  // Grade at the original full two-bar boundary, not at the last audible note.
+  const clock=ticket.clock=ctx.createConstantSource();
+  clock.offset.value=0;clock.connect(main);
+  clock.onended=event=>{
+   if(active!==ticket||!event.isTrusted)return;
+   if(index!==ticket.index||document.hidden||$('base').hidden||$('mute').checked||ctx.state!=='running'||
+      ctx.currentTime+128/ctx.sampleRate<end){stop(interrupted);return;}
+   stop('播放结束。');
+   if(kind==='phrase'){heard=true;draw();}
+  };
+  clock.start(t0);clock.stop(end);
   const msg={phrase:'素材：低层脉搏与旋律一起响。',marked:'原来的高声部叠上你的大拍；没有替你补点。',grid:'每小节六个完全均匀的细分，没有大拍标记。',triple:'同样六个细分，比较 3/4 的三个四分拍。',compound:'同样六个细分，比较 6/8 的两个附点四分拍。'};
-  say(msg[kind]);$('stop').disabled=false;
-  function tick(){if(v!==run)return;
-   if(audio.currentTime>=t0+TICKS*tickSec(c())){
-    if(kind==='phrase'){heard=true;draw();}
-    stop('播放结束。');return;
-   }
-   frame=requestAnimationFrame(tick);
-  }
-  frame=requestAnimationFrame(tick);
- }catch{if(v===run)stop('无法播放音频；原生标记仍可使用。');}
+  say(msg[kind]);
+ }catch{if(active===ticket)stop('无法播放音频；原生标记仍可使用。');}
 }
 const readyForContrast=()=>passed&&index>0&&index===CASES.length-1;
 function clearReview(){passed=false;$('feedback').hidden=true;$('next').hidden=true;$('contrast-handoff').hidden=true;}

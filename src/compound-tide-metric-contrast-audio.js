@@ -26,17 +26,28 @@ export function createTideMetricContrastTransport({
   audio=()=>globalThis.AudioContext??globalThis.webkitAudioContext, interrupted=()=>{},
 }={}) {
   let ctx, live=null, epoch=0;
-  function stop() {
+  function release(cut) {
     epoch++;
     const run=live;live=null;
     if(!run)return;
+    const marker=run.marker;
+    // stop() also dispatches 'ended': detach completion before aborting the graph.
+    if(marker)marker.onended=null;
     try{run.master.disconnect();}catch{/* the output is already detached */}
-    for (const node of run.nodes)try{node.stop();}catch{/* ended or not started */}
+    if(marker){
+      marker.disconnect();
+      if(cut)try{marker.stop();}catch{/* ended or not started */}
+    }
+    for(const {o,g} of run.nodes){
+      if(cut)try{o.stop();}catch{/* ended or not started */}
+      o.disconnect();g.disconnect();
+    }
   }
-  async function start(plan,owns=()=>true) {
+  const stop=()=>release(true);
+  async function start(plan,owns=()=>true,onNaturalEnd=null) {
     stop();
     const token=epoch, events=snapshot(plan);
-    if(!events || !owns())return null;
+    if(!events||!owns()||(onNaturalEnd!==null&&typeof onNaturalEnd!=='function'))return null;
     if(!ctx||ctx.state==='closed'){
       const Audio=audio();
       if(typeof Audio!=='function')throw Error('Audio unavailable');
@@ -52,10 +63,10 @@ export function createTideMetricContrastTransport({
     if(token!==epoch||c!==ctx||!owns())return null;
     if(c.state!=='running')throw Error('Audio unavailable');
     const master=c.createGain();master.gain.value=.70;master.connect(c.destination);
-    const run=live={master,nodes:[],origin:c.currentTime+.10};
+    const run=live={master,nodes:[],origin:c.currentTime+.10,marker:null};
     try {
       for(const e of events){
-        const o=c.createOscillator(), g=c.createGain();run.nodes.push(o);
+        const o=c.createOscillator(), g=c.createGain();run.nodes.push({o,g});
         o.type=e.wave;o.frequency.value=e.hz;
         const a=run.origin+e.startMs/1000,b=run.origin+e.endMs/1000;
         g.gain.setValueAtTime(0,a);
@@ -65,6 +76,27 @@ export function createTideMetricContrastTransport({
         o.connect(g);
         g.connect(master);
         o.start(a);o.stop(b);
+      }
+      if(onNaturalEnd){
+        // The last audible voice stops before 3 s. A zero source on the same
+        // clock covers the silent tail without adding a note or counting as one.
+        const marker=run.marker=c.createBufferSource(),end=run.origin+DURATION_MS/1000;
+        marker.buffer=c.createBuffer(1,1,c.sampleRate);marker.loop=true;
+        marker.connect(master);
+        marker.onended=event=>{
+          if(!event.isTrusted||live!==run||ctx!==c||epoch!==token)return;
+          const now=c.currentTime;
+          // A trusted end is delivered at the stop frame; the observable
+          // context time can still be at that render quantum's leading edge.
+          if(c.state!=='running'||!Number.isFinite(now)||!Number.isFinite(c.sampleRate)||
+             c.sampleRate<=0||now+128/c.sampleRate<end){stop();interrupted();return;}
+          const witness=Object.freeze({natural:true,nativeClock:true,
+            // The owned native end witnesses the full 3 s even if the
+            // control-thread clock is still reporting its leading edge.
+            elapsedMs:Math.max(DURATION_MS,(now-run.origin)*1000),eventsScheduled:run.nodes.length});
+          release(false);onNaturalEnd(witness);
+        };
+        marker.start(run.origin);marker.stop(end);
       }
       return Object.freeze({
         eventsScheduled:run.nodes.length,

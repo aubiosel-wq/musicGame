@@ -17,7 +17,7 @@ function residual(a,b,lo,hi){let max=0;for(let i=first(lo);i<first(hi);i++)max=M
   browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});const p=await browser.newPage();
   await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   await p.goto(origin+'/portable-save.html');
-  const expected=new Set(Object.keys(layouts).flatMap(id=>['a','b'].flatMap(take=>['mix','lower'].map(k=>id+':'+take+':'+k))));
+  const expected=new Set(Object.keys(layouts).flatMap(id=>['a','b'].flatMap(take=>['mix','lower'].flatMap(k=>[false,true].map(witness=>id+':'+take+':'+k+(witness?':end':''))))));
   const raw=new Map(),sizes=new Map();
   await p.exposeBinding('copyTideContrast',({page,frame},key,ch,offset,data)=>{
    a.ok(page===p&&frame===p.mainFrame()&&expected.has(key)&&[0,1].includes(ch));
@@ -33,14 +33,18 @@ function residual(a,b,lo,hi){let max=0;for(let i=first(lo);i<first(hi);i++)max=M
    const m=await import('/src/compound-tide-metric-contrast-model.js');
    const {createTideMetricContrastTransport}=await import('/src/compound-tide-metric-contrast-audio.js');
    const Native=window.OfflineAudioContext??window.webkitOfflineAudioContext;if(!Native)throw Error('Native offline unavailable');
-   async function one(key,plan){
-    const c=new Native(2,frames,48000),graph=[];
+   async function one(key,plan,witness){
+    const c=new Native(2,frames,48000),graph=[];let markers=0;
     class ActualNative {
      get state(){return 'running';}
      get currentTime(){return c.currentTime;}
      get destination(){return c.destination;}
      addEventListener(){}
+     get sampleRate(){return c.sampleRate;}
      createGain(){return c.createGain();}
+     createBuffer(...args){return c.createBuffer(...args);}
+     createBufferSource(){markers++;return c.createBufferSource();}
+     createConstantSource(){markers++;return c.createConstantSource();}
      createOscillator(){
       const o=c.createOscillator(),begin=o.start.bind(o),end=o.stop.bind(o),record=[];
       graph.push(record);o.start=t=>{record.push(Math.round(t*48000),o.frequency.value,o.type);return begin(t);};
@@ -48,7 +52,7 @@ function residual(a,b,lo,hi){let max=0;for(let i=first(lo);i<first(hi);i++)max=M
       return o;
      }
     }
-    const t=createTideMetricContrastTransport({audio:()=>ActualNative}),h=await t.start(plan);
+    const t=createTideMetricContrastTransport({audio:()=>ActualNative}),h=await t.start(plan,()=>true,witness?()=>{}:undefined);
     if(!h)throw Error('Rejected actual audition plan');
     const b=await c.startRendering();
     if(b.length!==frames||b.sampleRate!==48000||b.numberOfChannels!==2)throw Error('Unsupported native buffer');
@@ -58,18 +62,40 @@ function residual(a,b,lo,hi){let max=0;for(let i=first(lo);i<first(hi);i++)max=M
      for(let i=0;i<bytes.length;i+=4096)encoded+=String.fromCharCode(...bytes.subarray(i,i+4096));
      await window.copyTideContrast(key,ch,start,btoa(encoded));
     }
-    return {graph,count:h.eventsScheduled};
+    return {graph,count:h.eventsScheduled,markers};
    }
    const out={};for(const [id,order] of Object.entries(orders)){
     const trial=m.createTrial(id,order);
     for(const take of ['a','b'])for(const scope of ['mix','lower']){
-     const key=id+':'+take+':'+scope;out[key]=await one(key,m.auditionPlan(trial,{take,scope}));
+     const key=id+':'+take+':'+scope,plan=m.auditionPlan(trial,{take,scope});
+     for(const witness of [false,true]){
+      const tag=key+(witness?':end':'');out[tag]=await one(tag,plan,witness);
+     }
     }
    }
    return out;
   },{frames,chunk,orders:{guide:0,transfer:1}});
   a.deepEqual(new Set(Object.keys(reports)),expected);
   for(const key of expected)for(const i of [0,1])a.equal(sizes.get(key+'#'+i),frames);
+  let exactMarkerSamples=0,differentZeroSignSamples=0;
+  for(const key of expected)if(!key.endsWith(':end')){
+   const plain=reports[key],marked=reports[key+':end'];
+   a.equal(plain.markers,0);a.equal(marked.markers,1);
+   a.deepEqual(marked.graph,plain.graph);a.equal(marked.count,plain.count);
+   for(const channel of [0,1]){
+    const original=raw.get(key+'#'+channel),withMarker=raw.get(key+':end#'+channel);
+    for(let i=0;i<frames;i++){
+     const x=original.readUInt32LE(i*4),y=withMarker.readUInt32LE(i*4);
+     if(x===y)continue;
+     // A silent sum can turn IEEE-754 -0 into +0 on WPE. Require identical
+     // bits for every nonzero sample; zero sign is not an amplitude change.
+     if((x&0x7fffffff)!==0||(y&0x7fffffff)!==0)
+      a.fail('natural end marker changed nonzero PCM: '+key+'#'+channel+' @'+i);
+     differentZeroSignSamples++;
+    }
+    exactMarkerSamples+=frames;
+   }
+  }
   const proofs=[];
   for(const [id,rule] of Object.entries(layouts)){
    const lower=t=>reports[id+':'+t+':lower'],mix=t=>reports[id+':'+t+':mix'];
@@ -99,6 +125,6 @@ function residual(a,b,lo,hi){let max=0;for(let i=first(lo);i<first(hi);i++)max=M
     proofs.push({id,channel,eA,eB,phase,unchangedUpperResidual:residual(A,B,...rule.solo)});
    }
   }
-  console.log(JSON.stringify({engine,version:browser.version(),nativeOffline48k:true,rolesShareClock:true,equalLowDigitalEnergy:true,proofs,physical:false}));
+  console.log(JSON.stringify({engine,version:browser.version(),nativeOffline48k:true,rolesShareClock:true,equalLowDigitalEnergy:true,exactMarkerSamples,differentZeroSignSamples,allNonzeroSamplesBitIdentical:true,proofs,physical:false}));
  }finally{await browser?.close();srv.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
