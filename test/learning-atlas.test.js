@@ -261,3 +261,13 @@ test('F horn stopping is discoverable in S01 without blocking direct access behi
   assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
   for(const query of ['F 圆号','圆号闭塞','stopped horn'])assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
 });
+
+test('relative shamisen tuning is separately discoverable in S04 without gating by other Japanese rooms',()=>{
+  const rooms=atlasRooms(FIELD_STUDIES),id='shamisen-tuning-studio',route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,'shamisen-tuning-studio.html');
+  assert.equal(route.area,'culture');
+  assert.equal(route.specialist?.id,'S04');
+  assert.deepEqual(route.before,['shamisen-resonance-witness','japanese-genre-cue-archive']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
+  for(const q of ['二上り','三下り','niagari'])assert.ok(searchAtlas(rooms,q).some(r=>r.id===id),q);
+});
