@@ -29,6 +29,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'compressor-studio') return ['compressor-studio.cjs','sidechain-ducking.cjs','sidechain-ducking-pcm.cjs'];
     if (id === 'functional-keyboard') return ['functional-keyboard.cjs','functional-keyboard-anticipation.cjs'];
     if (id === 'timpani-change-deck') return ['timpani-change-deck.cjs','timpani-gliss.cjs'];
+    if (id === 'bowing-rail-studio') return ['bowing-rail-studio.cjs','m416-bow-distribution.cjs'];
     if (id === 'adaptive-score') return ['adaptive-score.cjs','adaptive-score-commitment.cjs','m415-adaptive-threshold-route.cjs'];
     if (id === 'kangen-winds') return ['kangen-winds.cjs','kangen-watashimono.cjs'];
     if (id === 'score-roadmap-promenade') return ['score-roadmap-promenade.cjs','pickup-loop.cjs'];
