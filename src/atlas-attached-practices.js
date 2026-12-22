@@ -1,5 +1,5 @@
 // Attached practices are doors inside existing rooms, not field study records.
-import {searchAtlas} from './learning-atlas-model.js';
+import {exactAnnexSearchRoom, searchAtlas} from './learning-atlas-model.js';
 
 const item=(file,launcher,title,summary,aliases)=>Object.freeze({
  file,launcher,title,summary,href:'/'+file+'#'+launcher,aliases:Object.freeze(aliases),
@@ -23,6 +23,10 @@ const directory=Object.freeze({
  })]),
  'compound-tide':Object.freeze([precise(['compound-tide.html','ct-blind-open','听组法对照',
   '同旋律、同细分，盲听两种大拍分组并标出拍头。',['盲听组法','盲听组法对照','六格分组盲听','6/8与3/4','6/8 与 3/4','六八拍与四分之三拍']])]),
+ 'lyric-prosody-stage':Object.freeze([precise(['lyric-prosody-stage.html','edt-entry','双元音尾滑音轨',
+  '同一字跨过换音点，保留主元音，直到尾部才滑向第二元音。',[]])]),
+ 'reed-clef-rehearsal':Object.freeze([precise(['reed-clef-rehearsal.html','rhh-entry','双簧换管桥',
+  '在休止内从双簧管换到英国管，同时核对移调后的记谱与实音。',[]])]),
  'trumpet-lip-slur-atelier':Object.freeze([
   precise(['trumpet-lip-slur-atelier.html','btb-open','铜管连接对照桥',
    '听滑音、换分音与重起，分别辨管路与起音。',['铜管接法对照','管路与分音','接缝重起','铜管包络对照']]),
@@ -37,6 +41,11 @@ export function attachedPractices(room){
  return room.file===practices[0].file?practices:none;
 }
 export const attachedPractice=room=>attachedPractices(room)[0]??null;
+// Result captions use the same whole-query rule as both room searches.
+export function searchMatchedAnnex(query){
+ const roomId=exactAnnexSearchRoom(query),practice=directory[roomId]?.[0];
+ return practice?{roomId,title:practice.title}:null;
+}
 const normalize=value=>value.normalize('NFKC').toLocaleLowerCase('en-US').trim();
 export function searchAtlasWithAttachments(rooms,query){
  const ordinary=searchAtlas(rooms,query);

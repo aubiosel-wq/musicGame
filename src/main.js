@@ -1,6 +1,7 @@
 import { openAcademySave } from './academy-save.js';
 import { ACADEMY_STUDY_DISTRICTS, createAcademyStudyMatcher } from './academy-study-filter-model.js';
 import { createAcademyStudyReturnPolicy } from './academy-study-return-model.js';
+import { searchMatchedAnnex } from './atlas-attached-practices.js';
 import { SoundEngine } from './audio.js';
 import { CAMPAIGN, createCampaign, labNavigation, lessonBanner } from './campaign.js';
 import { CAMPAIGN_LESSONS, initCampaign, restoreFinaleSections } from './campaign-model.js';
@@ -226,6 +227,7 @@ function installStudyFilter() {
   let previousDistrict;
   let enterPending = false;
   let imeEnter = false;
+  let displayedElective;
 
   function filter({ invalidateReturn = true } = {}) {
     // A select change must not accidentally commit in-progress IME text.
@@ -235,9 +237,22 @@ function installStudyFilter() {
     previousQuery = phrase;
     previousDistrict = district.value;
     const { active, ids } = matchStudies(previousQuery, previousDistrict);
+    const elective = searchMatchedAnnex(phrase);
+    if (displayedElective) displayedElective.hidden = true;
+    displayedElective = undefined;
     for (const entry of entries) {
       const hide = active && !ids.has(entry.dataset.studyId);
       if (entry.hidden !== hide) entry.hidden = hide;
+      if (!hide && elective?.roomId === entry.dataset.studyId) {
+        displayedElective = entry.querySelector('[data-study-elective]');
+        if (!displayedElective) {
+          displayedElective = document.createElement('small');
+          displayedElective.dataset.studyElective = '';
+          displayedElective.textContent = '室内选练：' + elective.title;
+          entry.querySelector('span[lang]').append(displayedElective);
+        }
+        displayedElective.hidden = false;
+      }
     }
     form.toggleAttribute('data-filter-active', active);
     clear.hidden = !previousQuery;

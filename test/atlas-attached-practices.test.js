@@ -3,7 +3,7 @@ import a from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {FIELD_STUDIES} from '../src/field-studies.js';
 import {atlasRooms,searchAtlas} from '../src/learning-atlas-model.js';
-import {attachedPractice,attachedPractices,searchAtlasWithAttachments} from '../src/atlas-attached-practices.js';
+import {attachedPractice,attachedPractices,searchAtlasWithAttachments,searchMatchedAnnex} from '../src/atlas-attached-practices.js';
 
 const expected={
  'foreground-reduction-desk':['foreground-reduction-desk.html','nvl-open','nvl-root','声部层级连线台',['层级连线','邻音组']],
@@ -17,6 +17,10 @@ const added=[
  ['trumpet-lip-slur-atelier','trumpet-lip-slur-atelier.html','btb-open','btb-root','main','铜管连接对照桥',['铜管接法对照','管路与分音','接缝重起']],
  ['trumpet-lip-slur-atelier','trumpet-lip-slur-atelier.html','tmb-open','tmb-root','main','小号弱音器准备台',['弱音器换装','休止内换弱音器','弱音器准备提示']],
 ];
+const detailLaunchers=[
+ ['lyric-prosody-stage','lyric-prosody-stage.html','edt-entry','edt-room','双元音尾滑音轨','English diphthong'],
+ ['reed-clef-rehearsal','reed-clef-rehearsal.html','rhh-entry','rhh-room','双簧换管桥','cor anglais'],
+];
 const text=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dataset=atlasRooms(FIELD_STUDIES);
 const directRoom=dataset.find(x=>x.id==='masking-control');
@@ -24,7 +28,7 @@ const directRoom=dataset.find(x=>x.id==='masking-control');
 test('preserve four legacy routes and only link to known existing parent rooms',()=>{
  a.equal(FIELD_STUDIES.filter(x=>x.id==='learning-atlas').length,1);
  a.equal(dataset.length,FIELD_STUDIES.length-1);
- a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set(added.map(x=>x[0])),directRoom.id].sort());
+ a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set([...added,...detailLaunchers].map(x=>x[0])),directRoom.id].sort());
  for(const [id,[file,launcher,panel,title]] of Object.entries(expected)){
   const rooms=FIELD_STUDIES.filter(x=>x.id===id);
   a.equal(rooms.length,1);a.equal(rooms[0].file,file);
@@ -39,6 +43,30 @@ test('preserve four legacy routes and only link to known existing parent rooms',
   const target=html.match(new RegExp('<section\\b(?=[^>]*id="'+panel+'")[^>]+>'))?.[0];a.ok(/\shidden\b/.test(target));
   a.ok(html.indexOf(button)<html.indexOf(target),'launcher must precede and be outside the hidden annex');
  }
+});
+
+test('new elective signs target the visible summary of an initially closed practice without a separate room',()=>{
+ for(const [id,file,launcher,details,title,term] of detailLaunchers){
+  const room=dataset.find(x=>x.id===id),route=attachedPractice(room);
+  a.deepEqual([route.title,route.launcher,route.href,route.openDirect],[title,launcher,'/'+file+'#'+launcher,undefined]);
+  a.equal(FIELD_STUDIES.filter(x=>x.id===id&&x.file===file).length,1);
+  a.ok(!FIELD_STUDIES.some(x=>x.id===launcher||x.file===launcher+'.html'));
+  a.equal(attachedPractice({...room,file:file+'#'+launcher}),null);
+  a.equal(attachedPractice({id:launcher,file}),null);
+  const html=text(file);
+  const targets=html.match(new RegExp('id="'+launcher+'"','g'));
+  a.equal(targets?.length,1);
+  const closed=html.match(new RegExp('<details\\b(?=[^>]*id="'+details+'")[^>]*>'));
+  a.ok(closed&&!/\s(?:open|hidden|inert)(?:\s|=|>)/.test(closed[0]));
+  const summary=html.slice(closed.index+closed[0].length).trimStart();
+  a.ok(summary.startsWith('<summary id="'+launcher+'">'+title+' · 选练</summary>'));
+  for(const query of [title,term]){
+   a.deepEqual(searchAtlasWithAttachments(dataset,query),[room]);
+   a.deepEqual(searchMatchedAnnex(query),{roomId:id,title});
+  }
+ }
+ for(const query of ['','元音','horn','换管','english','diphthong extra','英国管 音色','melisma','预现音琴桥'])
+  a.equal(searchMatchedAnnex(query),null,query);
 });
 
 test('signal decision deep-opens only an authored optional panel within the canonical parent room',()=>{

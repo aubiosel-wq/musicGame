@@ -9,6 +9,7 @@ body.lp-page{min-width:0}
 .edt-annex *, .edt-annex *::before, .edt-annex *::after{box-sizing:border-box}
 .edt-annex [hidden]{display:none!important}
 .lp-page .edt-annex > summary{padding:12px clamp(10px,2vw,21px);color:var(--edt-gold);font-weight:790;cursor:pointer;min-width:44px;min-height:44px}
+#edt-entry{scroll-margin-block-start:8px}
 .edt-annex[open] > summary{border-bottom:1px solid var(--edt-line)}
 #edt-host{padding:clamp(7px,1.9vw,20px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:13px;overflow-wrap:anywhere}
 #edt-host :is(h2,h3,h4,p,ul,ol){margin:0}

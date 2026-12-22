@@ -6,6 +6,7 @@
 .rhh-annex *, .rhh-annex *::before,.rhh-annex *::after{box-sizing:border-box}
 .rhh-annex [hidden]{display:none!important}
 .rhh-annex > summary{min-height:44px;padding:10px clamp(8px,2vw,20px);color:var(--brass);cursor:pointer;font-weight:780}
+#rhh-entry{scroll-margin-block-start:8px}
 .rhh-annex[open] > summary{border-bottom:1px solid #56756c}
 #rhh-host{padding:clamp(7px,1.8vw,19px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
 #rhh-host :is(h2,h3,h4,p,ol,ul){margin:0}

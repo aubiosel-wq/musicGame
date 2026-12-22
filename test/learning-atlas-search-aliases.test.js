@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FIELD_STUDIES } from '../src/field-studies.js';
 import { createAcademyStudyMatcher } from '../src/academy-study-filter-model.js';
-import { DISTRICTS, atlasRooms, createAtlasSearchIndex, placeRooms, searchAtlas } from '../src/learning-atlas-model.js';
+import { DISTRICTS, atlasRooms, createAtlasSearchIndex, exactAnnexSearchRoom, placeRooms, searchAtlas } from '../src/learning-atlas-model.js';
 
 const cases = [
   ['终止四六', 'six-four-fork', 'score'],
@@ -191,5 +191,88 @@ test('alias hits retain district-first lazy normalization and warm cache reuse',
     check('ring modulation', 'all', ['ring-sideband'], 2);
   } finally {
     spy.mock.restore();
+  }
+});
+
+const attachedVocabulary = [
+  ['lyric-prosody-stage', [
+    '双元音尾滑音轨', '双元音', '英语双元音', '英文双元音', '雙元音', '英語雙元音', '英文雙元音',
+    'diphthong', 'diphthongs', 'english diphthong', 'english diphthongs',
+    '  ＥＮＧＬＩＳＨ　ＤＩＰＨＴＨＯＮＧＳ  ',
+  ]],
+  ['reed-clef-rehearsal', [
+    '双簧换管桥', '英国管', '英國管', '英国管换管', '双簧管换英国管',
+    'english horn', 'english horn doubling', 'cor anglais', 'ＥＮＧＬＩＳＨ—ＨＯＲＮ',
+  ]],
+];
+
+test('M430 exact optional-practice names and terms find their existing New Studios doors', () => {
+  const searches = [
+    createAtlasSearchIndex(rooms),
+    createAtlasSearchIndex(rooms, { lazy: true }),
+    createAtlasSearchIndex(rooms, { ranked: false, lazy: true }),
+  ];
+  const academy = createAcademyStudyMatcher(FIELD_STUDIES);
+
+  for (const [id, queries] of attachedVocabulary) {
+    const target = rooms.find(room => room.id === id);
+    assert.equal(target.area, 'field');
+    assert.equal(target.file, id + '.html');
+    assert.equal(FIELD_STUDIES.filter(room => room.id === id).length, 1);
+    for (const query of queries) {
+      assert.equal(exactAnnexSearchRoom(query), id, query);
+      assert.deepEqual(searchAtlas(rooms, query), [target], query);
+      for (const search of searches) {
+        const result = search(query);
+        assert.equal(result[0], target, query);
+        assert.deepEqual(result, [target], query);
+        for (const { id: area } of DISTRICTS) {
+          assert.deepEqual(search(query, room => room.area === area),
+            area === 'field' ? [target] : [], query + ': ' + area);
+        }
+      }
+      assert.deepEqual([...academy(query).ids], [id], query);
+      for (const { id: area } of DISTRICTS) {
+        assert.deepEqual([...academy(query, area).ids], area === 'field' ? [id] : [], query + ': ' + area);
+      }
+    }
+  }
+});
+
+test('M430 attached-practice phrases do not broaden or reorder existing room, instrument and diction searches', () => {
+  const touched = new Set(attachedVocabulary.map(([id]) => id));
+  const withoutNewAliases = room => {
+    if (!touched.has(room.id)) return room;
+    const { searchAliases, ...prior } = room;
+    return prior;
+  };
+  const originalAtlas = createAtlasSearchIndex(rooms.map(withoutNewAliases), { lazy: true });
+  const currentAtlas = createAtlasSearchIndex(rooms, { lazy: true });
+  const priorRooms = new Map(atlasRooms(FIELD_STUDIES).map(room => [room.id, withoutNewAliases(room)]));
+  const originalAcademy = createAtlasSearchIndex(FIELD_STUDIES.map(({ id, file, title }) => ({
+    ...(priorRooms.get(id) ?? { id, file, title }), rank: '  ',
+  })), { ranked: false, lazy: true });
+  const currentAcademy = createAcademyStudyMatcher(FIELD_STUDIES);
+  const historical = new Set([
+    ...FIELD_STUDIES.flatMap(({ id, title }) => [id, title]),
+    ...cases.map(([query]) => query),
+    ...vocabulary.map(([query]) => query),
+    '元音', '雙元', '双元', '双簧管', '換管', '换管', 'melisma', 'english', 'horn', 'diph',
+    'anglaise', 'anglais', 'cor', 'double reed', 'anglais doubling', 'english horn studio',
+    'english diphthong lyric', '双元音 新工作室', '双元音英国管', 'diphthong cor anglais',
+  ]);
+
+  assert.ok(historical.size > 448);
+  assert.equal(exactAnnexSearchRoom(null), null);
+  for (const query of historical) {
+    assert.equal(exactAnnexSearchRoom(query), null, 'Exact attachment: ' + query);
+    assert.deepEqual(ids(currentAtlas(query)), ids(originalAtlas(query)), 'Atlas: ' + query);
+    assert.deepEqual([...currentAcademy(query).ids], ids(originalAcademy(query)), 'Academy: ' + query);
+  }
+  for (const [, queries] of attachedVocabulary) {
+    for (const query of queries) {
+      assert.deepEqual(originalAtlas(query), [], 'Atlas prior: ' + query);
+      assert.deepEqual(originalAcademy(query), [], 'Academy prior: ' + query);
+    }
   }
 });

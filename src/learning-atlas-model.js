@@ -147,6 +147,17 @@ const DESCRIPTIONS = Object.freeze({
 
 // Reviewed course vocabulary for registered rooms only. Store these in the
 // search normalizer's canonical form so no alias needs per-room normalization.
+const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
+  'lyric-prosody-stage': Object.freeze([
+    '双元音尾滑音轨','双元音','英语双元音','英文双元音','雙元音','英語雙元音','英文雙元音',
+    'diphthong','diphthongs','english diphthong','english diphthongs',
+  ]),
+  'reed-clef-rehearsal': Object.freeze([
+    '双簧换管桥','英国管','英國管','英国管换管','双簧管换英国管',
+    'english horn','english horn doubling','cor anglais',
+  ]),
+});
+
 const SEARCH_ALIASES = Object.freeze({
   'six-four-fork': Object.freeze(['终止四六','经过四六','cadential six four','passing six four']),
   'enharmonic-pivot': Object.freeze(['同音异名转调','德国增六转调','enharmonic modulation','enharmonic pivot']),
@@ -165,6 +176,7 @@ const SEARCH_ALIASES = Object.freeze({
   'rhythmic-scaling': Object.freeze([
     '时值扩张','时值缩减','节奏增值','节奏减值','節奏增值','節奏減值','rhythmic augmentation','rhythmic diminution',
   ]),
+  ...EXACT_ANNEX_SEARCH_ALIASES,
 });
 
 const AREA_IDS=new Set(DISTRICTS.map(({id})=>id));
@@ -193,6 +205,15 @@ const searchText=(value)=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,
   .toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/[-‐‑–—_/·]+/g,' ').replace(/\s+/g,' ').trim();
 const names=new Map(DISTRICTS.map(({id,name})=>[id,name]));
 const queryPhrase=query=>searchText(String(query??'').slice(0,120));
+
+// An exact optional-practice search can label a matching parent room. This
+// does not select that room, alter district filtering, or add another route.
+export function exactAnnexSearchRoom(query) {
+  if(typeof query!=='string')return null;
+  const phrase=queryPhrase(query);
+  return Object.keys(EXACT_ANNEX_SEARCH_ALIASES)
+    .find(id=>EXACT_ANNEX_SEARCH_ALIASES[id].includes(phrase))??null;
+}
 // A complete alias can locate a room; individual alias words cannot be
 // mixed with another alias or the existing title/ID/focus search fields.
 const matchesQuery=({text,aliases},phrase,terms)=>aliases?.includes(phrase)||terms.every(term=>text.includes(term));

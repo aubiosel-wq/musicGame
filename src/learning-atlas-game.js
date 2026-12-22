@@ -4,7 +4,7 @@ import { loadAtlasRecords, writeAtlasRecord } from './atlas-local-records-model.
 import { mountLearningAtlas } from './learning-atlas-scene.js';
 import { mountSpecialistPanel } from './atlas-specialist-panel.js';
 import { mountAtlasReceipts } from './practice-receipt-ui.js';
-import { attachedPractices, searchAtlasWithAttachments } from './atlas-attached-practices.js';
+import { attachedPractices, searchAtlasWithAttachments, searchMatchedAnnex } from './atlas-attached-practices.js';
 import { ATLAS_SEARCH_PAGE_SIZE, createAtlasSearchReturnPolicy, sameTabAtlasActivation } from './atlas-search-return-model.js';
 
 const $=(name)=>document.getElementById('atlas-'+name);
@@ -98,6 +98,7 @@ function createPicker(){
 }
 function updateSearch(added=false) {
   const query=el.search.value.trim(),results=find(query);
+  const elective=searchMatchedAnnex(query);
   const visible=results.slice(0,searchLimit);
   renderedSearch=query;
   el.searchHelp.hidden=el.searchClear.hidden=!query;
@@ -110,6 +111,12 @@ function updateSearch(added=false) {
   for(const room of visible.slice(added?el.searchResults.children.length:0)){
     const row=document.createElement('li'),preview=makePreview(room);
     const desc=document.createElement('small');desc.textContent=room.focus;
+    if(elective?.roomId===room.id){
+      desc.dataset.atlasElective='';
+      desc.textContent='室内选练：'+elective.title+' · 预览场景可定位入口。';
+      desc.id='atlas-elective-'+room.id;
+      preview.setAttribute('aria-describedby',desc.id);
+    }
     preview.classList.add('atlas-search-preview');preview.dataset.searchPreview='true';
     const link=makeLink(room,'进入');link.className='atlas-button';
     link.setAttribute('aria-label','进入 '+room.title);
