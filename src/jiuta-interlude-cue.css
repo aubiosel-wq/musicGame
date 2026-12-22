@@ -1,0 +1,117 @@
+/* Optional jiuta cue annex; no changes to the original room controls. */
+.jiuta-cue {
+  color: #e8f0fb;
+  padding: clamp(10px, 2.2vw, 22px);
+  isolation: isolate;
+  overflow-wrap: anywhere;
+}
+.jiuta-cue summary {
+  color: #edf5ff;
+  min-block-size: 48px;
+  align-content: center;
+  font-weight: 720;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.jiuta-cue[open] summary { margin-block-end: 12px; }
+.jiuta-cue h2, .jiuta-cue h3 { margin: 0 0 .5em; line-height: 1.3; }
+.jiuta-cue h2 { font-size: clamp(1.2rem, 3.1vw, 1.7rem); }
+.jiuta-cue h3 { font-size: 1rem; }
+.jiuta-cue p { margin: .5rem 0 .8rem; }
+.jiuta-cue-scope { color: #c7d4e6; padding-inline-start: 10px; border-inline-start: 3px solid #9dd6c8; }
+.jiuta-cue-board {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(9px, 2vw, 20px);
+  border-block: 1px solid #60758f;
+  margin-block: 12px;
+  padding-block: 14px;
+}
+.jiuta-cue-desk {
+  padding: clamp(8px, 2vw, 16px);
+  background: #1a273c;
+  border: 1px solid #657b99;
+  min-inline-size: 0;
+  border-radius: 9px;
+}
+#jiuta-cue-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+  max-inline-size: 100%;
+  background: #15243b;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#jiuta-cue-canvas[hidden], .jiuta-cue [hidden] { display: none; }
+.jiuta-cue-row, .jiuta-cue-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 5px;
+  margin-block: 6px;
+}
+.jiuta-cue-ticks { margin-block: 10px 14px; }
+.jiuta-cue button,
+.jiuta-cue select {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  font: inherit;
+  border: 1px solid #92a8c1;
+  border-radius: 5px;
+  color: #f1f6ff;
+  background: #283e58;
+}
+.jiuta-cue button {
+  cursor: pointer;
+  white-space: normal;
+  padding: 4px 9px;
+}
+.jiuta-cue select { display: block; width: 100%; padding: 4px; margin-block: 5px 8px; }
+.jiuta-cue button[aria-pressed="true"] {
+  border: 2px solid #b4f0dd;
+  color: #132438;
+  background: #b4e7db;
+  font-weight: 680;
+}
+.jiuta-cue button:disabled {
+  opacity: 1;
+  color: #b9c9db;
+  background: #263343;
+  cursor: default;
+}
+.jiuta-cue :is(summary, button, select, a):focus-visible {
+  outline: 2px solid #f9dcab;
+  outline-offset: 2px;
+}
+.jiuta-cue-score {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 9px;
+  margin: 8px 0;
+  border-block-start: 1px solid #6a819c;
+  padding-block-start: 9px;
+}
+.jiuta-cue-score dt { font-weight: 680; }
+.jiuta-cue-score dd { margin: 0; min-inline-size: 0; }
+#jiuta-cue-feedback {
+  margin-top: 10px;
+  border: 1px solid #9cacc2;
+  border-radius: 6px;
+  padding: 8px;
+}
+#jiuta-cue-feedback[data-passed="true"] { border-inline-start: 4px solid #b4f0dd; }
+#jiuta-cue-feedback[data-passed="false"] { border-inline-start: 4px solid #f4bfab; }
+#jiuta-cue-feedback ul { margin: .5rem 0 0; padding-inline-start: 1.3rem; }
+.jiuta-cue-sources a { color: #c7e1ff; }
+@media (max-width: 800px) {
+  .jiuta-cue-board { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .jiuta-cue button[aria-pressed="true"] { border-color: Highlight; }
+  .jiuta-cue :is(summary, button, select, a):focus-visible { outline-color: Highlight; }
+  #jiuta-cue-feedback[data-passed] { border-inline-start-color: CanvasText; }
+}
