@@ -3,33 +3,97 @@
 // Run directly and serially in a quiet test environment.
 const A=require('node:assert/strict'),pw=require('playwright'),{spawn}=require('node:child_process');
 const PT=require('node:path'),net=require('node:net'),{readSchedule,signedActions}=require('./first-player-clock-ledger.cjs');
+const {performance:hostClock}=require('node:perf_hooks'),{traceAudioClock}=require('./first-player-clock-trace.cjs');
 const {BUDGET_MS,TIMING_MARKER,TimingUnavailable,neutralLeadMs,waitForDispatch,observedErrorMs,timingWithinBudget}=require('./first-player-native-driver.cjs');
 const root=PT.resolve(process.env.QA_APP_ROOT||PT.join(__dirname,'..')),engine=process.env.QA_BROWSER||'chromium';
 const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
 const free=()=>new Promise((ok,no)=>{const p=net.createServer();p.once('error',no);p.listen(0,'127.0.0.1',()=>{const port=p.address().port;p.close(()=>ok(port));});});
 const wireKey={KeyF:'f',KeyJ:'j',Space:'Space'};
+const traceRows=[],tracePrefix='FIRST_PLAYER_CLOCK_TRACE_V1 ',traceMaxBytes=24*1024;
+let actionsObserved=0,browserVersion,latestNeutral;
+function emitClockTrace(outcome){
+ const data={engine,version:browserVersion??null,outcome,budgetMs:BUDGET_MS,actionsObserved,
+  scope:'QA-only; observed resume promise, not application mark or physical output latency',rows:[]};
+ try{
+  const reading=raw=>raw===null||raw===undefined?null:{
+   sampledSource:raw.source,sampledSeconds:raw.seconds,sampledStampMs:raw.stampMs,
+   ...traceAudioClock({state:raw.state,currentSeconds:raw.currentSeconds,nowMs:raw.nowMs,stampMs:raw.rawStampMs,
+    pair:raw.pair,resumedAtMs:raw.resumedAtMs,pairRead:raw.pairRead}),
+  };
+  const ordered=latestNeutral&&!traceRows.includes(latestNeutral)?[...traceRows,latestNeutral].sort((a,b)=>a.ordinal-b.ordinal):traceRows;
+  data.rows=ordered.map(({page,...action})=>({
+   ...action,browserReadCount:page?.driverReads??null,firstDriverRead:reading(page?.first),
+   recentDriverReads:(page?.recent??[]).map(reading),keyRead:reading(page?.key),
+  }));
+  const byteCount=()=>Buffer.byteLength(tracePrefix+JSON.stringify(data)+'\n');
+  // Keep the opening calibration, most recent neutral action and terminal action.
+  while(byteCount()>traceMaxBytes){
+   const i=data.rows.findIndex((row,i)=>i>0&&i<data.rows.length-1&&row.ordinal!==latestNeutral?.ordinal);
+   if(i<0)break;
+   data.rows.splice(i,1);
+  }
+  if(byteCount()>traceMaxBytes)for(const row of data.rows)row.recentDriverReads=[];
+  if(byteCount()>traceMaxBytes)data.rows=data.rows.slice(-1).map(({firstDriverRead,recentDriverReads,keyRead,...action})=>action);
+  if(byteCount()>traceMaxBytes)data.rows=[];
+ }catch{data.rows=[];data.traceUnavailable=true;} // diagnostics must not determine the fixture verdict
+ console.error(tracePrefix+JSON.stringify(data));
+}
 function instrument(){
  const q=window.__firstRouteProbe={starts:[],created:0,keys:[],probes:[],renders:[],endAt:null,arm:false,ctx:null};
+ const resumeObserved=new WeakMap();
+ let driverReads=0,first=null,recent=[],key=null;
+ q.takeClockTrace=()=>{
+  const row={driverReads,first,recent,key};
+  driverReads=0;first=null;recent=[];key=null;
+  return row;
+ };
+ function capture(stage,source,seconds,c,state,currentSeconds,nowMs,rawStampMs,stampMs,pair,pairRead){
+  const sample={source,seconds,state:state??null,currentSeconds:currentSeconds??null,nowMs,rawStampMs,stampMs,
+   pair:pair?{contextTime:pair.contextTime,performanceTime:pair.performanceTime}:null,pairRead,
+   resumedAtMs:c?resumeObserved.get(c)??null:null};
+  if(stage==='driver'){
+   if(driverReads++===0)first=sample;
+   else{if(recent.length===4)recent.shift();recent.push(sample);}
+  }else key=sample;
+ }
  const AC=window.AudioContext??window.webkitAudioContext;
- if(AC)window.AudioContext=class extends AC{constructor(...a){super(...a);q.created++;}};
+ if(AC)window.AudioContext=class extends AC{
+  constructor(...a){super(...a);q.created++;}
+  resume(...a){
+   const wasRunning=this.state==='running',promise=super.resume(...a);
+   if(!wasRunning)void promise.then(()=>{
+    if(this.state==='running')resumeObserved.set(this,performance.now());
+   },()=>{});
+   return promise;
+  }
+ };
  const u=OscillatorNode.prototype.start;
  OscillatorNode.prototype.start=function(when=0,...args){
   const r=u.call(this,when,...args);q.ctx=this.context;q.starts.push({when,hz:this.frequency.value});return r;
  };
  // Read the same clock domains; never set a timestamp or clock, never
  // synthesize a DOM event or pass a cue into the application.
- q.coordinate=(stamp=performance.now())=>{
-  const c=q.ctx,now=performance.now(),current=c?.currentTime;if(c?.state!=='running'||!Number.isFinite(current))return null;
+ q.coordinate=(stamp=performance.now(),traceStage)=>{
+  const c=q.ctx,now=performance.now(),current=c?.currentTime,state=c?.state,rawStampMs=stamp;
+  if(state!=='running'||!Number.isFinite(current)){
+   if(traceStage)capture(traceStage,'unavailable',null,c,state,current,now,rawStampMs,stamp);
+   return null;
+  }
   if(!Number.isFinite(stamp)||stamp<=0||Math.abs(stamp-now)>=1000)stamp=now;
-  let pair;try{pair=c.getOutputTimestamp?.();}catch{/* CLI mirrors application fallback */}
-  if(pair?.contextTime>0&&pair.performanceTime>0&&Math.abs(now-pair.performanceTime)<1000&&pair.contextTime<=current+.125)
-   return pair.contextTime+(stamp-pair.performanceTime)/1000;
-  return current+(stamp-now)/1000;
+  let pair,pairRead;try{pair=c.getOutputTimestamp?.();}catch{pairRead='threw';}
+  if(pair?.contextTime>0&&pair.performanceTime>0&&Math.abs(now-pair.performanceTime)<1000&&pair.contextTime<=current+.125){
+   const seconds=pair.contextTime+(stamp-pair.performanceTime)/1000;
+   if(traceStage)capture(traceStage,'output',seconds,c,state,current,now,rawStampMs,stamp,pair,pairRead);
+   return seconds;
+  }
+  const seconds=current+(stamp-now)/1000;
+  if(traceStage)capture(traceStage,'fallback',seconds,c,state,current,now,rawStampMs,stamp,pair,pairRead);
+  return seconds;
  };
  document.addEventListener('keydown',e=>{
-  if(q.arm&&e.code==='KeyZ'&&e.isTrusted&&!e.repeat)q.probes.push(q.coordinate(e.timeStamp));
+  if(q.arm&&e.code==='KeyZ'&&e.isTrusted&&!e.repeat)q.probes.push(q.coordinate(e.timeStamp,'neutral-key'));
   if(q.arm&&['KeyF','KeyJ','Space'].includes(e.code)){
-   q.keys.push({code:e.code,time:q.coordinate(e.timeStamp),trusted:e.isTrusted,repeat:e.repeat,
+   q.keys.push({code:e.code,time:q.coordinate(e.timeStamp,'target-key'),trusted:e.isTrusted,repeat:e.repeat,
     owner:e.target===document.body||!!e.target?.closest?.('[data-pad]')});
   }
  },true);
@@ -53,6 +117,7 @@ function instrument(){
   }
   A.ok(server.exitCode===null&&server.signalCode===null&&await fetch(origin+'/').then(r=>r.ok),'local first-session app not ready');
   browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...engine==='chromium'?{args:['--no-sandbox']}:{}});
+  browserVersion=browser.version();
   const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'}),network=[],errors=[],tideReferrers=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',async route=>{
@@ -111,7 +176,7 @@ function instrument(){
   let rounds=0;
   async function arm(kind){
    const offset=await p.evaluate(()=>{
-    const r=__firstRouteProbe;r.arm=true;r.keys=[];r.probes=[];r.renders=[];r.endAt=null;return r.starts.length;
+    const r=__firstRouteProbe;r.arm=true;r.keys=[];r.probes=[];r.renders=[];r.endAt=null;r.takeClockTrace();return r.starts.length;
    });
    await play.press('Enter');
    const expected=kind==='guide'?64:44;
@@ -127,9 +192,33 @@ function instrument(){
   const unavailable=(message,evidence)=>{
    const error=new TimingUnavailable(message);error.evidence={engine,...evidence};return error;
   };
+  function observeAction(phase,meta,targetSeconds){
+   let count=0,minMs=null,lastMs=null;
+   return {
+    async readAudio(){
+     const start=hostClock.now(),seconds=await p.evaluate(()=>__firstRouteProbe.coordinate(undefined,'driver'));
+     lastMs=hostClock.now()-start;minMs=minMs===null?lastMs:Math.min(lastMs,minMs);count++;
+     return seconds;
+    },
+    save(page,estimate,{keyRpcMs=null,nativeKey=null,errorMs=null,reason=null}={}){
+     if(traceRows.length===5)traceRows.splice(1,1);
+     const row={ordinal:++actionsObserved,phase,...meta,targetSeconds,errorMs,reason,nativeKey,
+      host:{clockReads:count,minReadRttMs:minMs,lastReadRttMs:lastMs,estimate:estimate??null,keyRpcMs},page};
+     if(phase==='neutral')latestNeutral=row;
+     traceRows.push(row);
+    },
+   };
+  }
+  const captureAfterBracketFailure=()=>Promise.race([
+   p.evaluate(()=>__firstRouteProbe.takeClockTrace()).catch(()=>null),sleep(250).then(()=>null),
+  ]);
+  async function pressWithTiming(key){
+   const start=hostClock.now();
+   await p.keyboard.press(key);
+   return hostClock.now()-start;
+  }
   async function scored(r,type,kind){
    const actions=signedActions(r,type);
-   const readAudio=()=>p.evaluate(()=>__firstRouteProbe.coordinate());
    // KeyZ has no production binding. During the intro, measure latency of
    // real trusted browser keys on the same AudioContext clock, before any
    // scored key or result is observed.
@@ -137,30 +226,45 @@ function instrument(){
    for(let i=0;i<5;i++){
     const expect=r.origin+.46+.28*i;
     const probe={kind,type,slot:i,driverLeadMs:null,errorMs:null};
-    try{await waitForDispatch(readAudio,expect,0);}
+    const action=observeAction('neutral',probe,expect);
+    let estimate;
+    try{estimate=await waitForDispatch(action.readAudio,expect,0);}
     catch(error){
      if(!(error instanceof TimingUnavailable))throw error;
+     action.save(await captureAfterBracketFailure(),null,{reason:'neutral-clock-unavailable'});
      throw unavailable(error.message,{reason:'neutral-clock-unavailable',...probe});
     }
-    await p.keyboard.press('z');
-    const got=await p.evaluate(i=>({count:__firstRouteProbe.probes.length,time:__firstRouteProbe.probes[i]}),i);
+    const keyRpcMs=await pressWithTiming('z');
+    const got=await p.evaluate(i=>{
+     const q=__firstRouteProbe;return {count:q.probes.length,time:q.probes[i],clock:q.takeClockTrace()};
+    },i);
+    const errorMs=observedErrorMs(expect,got.time),reason=got.count===i+1&&Number.isFinite(got.time)?null:'neutral-key-unavailable';
+    const nativeKey=got.count===i+1&&got.clock.key?{code:'KeyZ',trusted:true,repeat:false,time:got.time}:null;
+    action.save(got.clock,estimate,{keyRpcMs,errorMs,reason,nativeKey});
     if(got.count!==i+1||!Number.isFinite(got.time))throw unavailable('missing trusted neutral key probe',{reason:'neutral-key-unavailable',...probe});
-    delay.push(observedErrorMs(expect,got.time));
+    delay.push(errorMs);
    }
    const leadMs=neutralLeadMs(delay),errors=[];
    for(const [i,want] of actions.entries()){
     let estimate;
     const target={kind,type,slot:i,driverLeadMs:leadMs,errorMs:null};
-    try{estimate=await waitForDispatch(readAudio,want.at,leadMs);}
+    const action=observeAction('target',target,want.at);
+    try{estimate=await waitForDispatch(action.readAudio,want.at,leadMs);}
     catch(error){
      if(!(error instanceof TimingUnavailable))throw error;
+     action.save(await captureAfterBracketFailure(),null,{reason:'target-clock-unavailable'});
      throw unavailable(error.message,{reason:'target-clock-unavailable',...target});
     }
-    await p.keyboard.press(wireKey[want.key]);
-    const {key:got,count}=await p.evaluate(i=>({count:__firstRouteProbe.keys.length,key:__firstRouteProbe.keys[i]}),i);
-    A.ok(count===i+1&&got?.trusted&&got.owner&&!got.repeat&&got.code===want.key,'untrusted/lost/misdirected user input');
-    const errorMs=observedErrorMs(want.at,got.time);
-    if(!timingWithinBudget(want.at,got.time))throw unavailable(
+    const keyRpcMs=await pressWithTiming(wireKey[want.key]);
+    const {key:got,count,clock}=await p.evaluate(i=>{
+     const q=__firstRouteProbe;return {count:q.keys.length,key:q.keys[i],clock:q.takeClockTrace()};
+    },i);
+    const witness=count===i+1&&got?.trusted&&got.owner&&!got.repeat&&got.code===want.key;
+    if(!witness)action.save(clock,estimate,{keyRpcMs,nativeKey:got??null,reason:'untrusted-lost-misdirected'});
+    A.ok(witness,'untrusted/lost/misdirected user input');
+    const errorMs=observedErrorMs(want.at,got.time),inBudget=timingWithinBudget(want.at,got.time);
+    action.save(clock,estimate,{keyRpcMs,nativeKey:got,errorMs,reason:inBudget?null:'native-input-budget'});
+    if(!inBudget)throw unavailable(
      'native key scheduling missed the '+BUDGET_MS+'ms audit budget: '+JSON.stringify(estimate),
      {reason:'native-input-budget',...target,errorMs});
     errors.push(Math.abs(errorMs));
@@ -243,6 +347,7 @@ function instrument(){
   await ct('clear').press('Enter');await marks([0,3,6,9]);await ct('submit').press('Enter');
   A.match(await ct('result').textContent(),/两小节都找到 3\+3/);A.equal(await ct('transfer').isDisabled(),false);
   A.deepEqual(errors,[]);A.deepEqual(network,[]);
+  emitClockTrace('passed');
   console.log(JSON.stringify({engine,version:browser.version(),initialSameMixDifferentRoutings:true,rounds,firstBlindStep:r.step,
    beatInput:'trusted real browser keys, real AudioContext only; driver derives held-out pattern from native source schedule',
    driverBudgetMs:BUDGET_MS,driverEvidence,firstBlindActionCount:transfer.keys.length,continuationFullyVisibleOnResult,resultBox,continuationExplicitNoAutoplay:true,tideStartedCold:true,tideWrongThenPassed:true,
@@ -250,9 +355,10 @@ function instrument(){
  } finally {try{await browser?.close();}finally{server?.kill();}}
 })().catch(e=>{
  if(e instanceof TimingUnavailable&&e.evidence){
+  emitClockTrace('incomplete');
   console.error(e.message);
   console.error('First-player timing evidence: '+JSON.stringify(e.evidence));
   console.error(TIMING_MARKER);process.exitCode=2;
  }
- else{console.error(e);process.exitCode=1;}
+ else{emitClockTrace('failed');console.error(e);process.exitCode=1;}
 });
