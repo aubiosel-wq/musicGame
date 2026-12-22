@@ -1,0 +1,107 @@
+/* A self-contained silent practice. The live transport remains untouched. */
+.ath {
+  --ath-ink: #edf4fc;
+  --ath-muted: #c9d7e6;
+  --ath-water: #abdcca;
+  --ath-gold: #f5d1a3;
+  margin-block: 15px 0;
+  padding: clamp(10px, 2vw, 23px);
+  min-inline-size: 0;
+  border: 1px solid #748c9f;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #243849, #203344);
+  color: var(--ath-ink);
+  overflow-wrap: anywhere;
+}
+.ath summary {
+  min-block-size: 48px;
+  align-content: center;
+  padding-inline: 4px;
+  border-radius: 5px;
+  color: var(--ath-gold);
+  cursor: pointer;
+  font-weight: 740;
+}
+.ath[open] summary { margin-block-end: 10px; }
+.ath p { margin: 0 0 8px; }
+.ath h2, .ath h3, .ath h4 { margin: 0 0 .42em; line-height: 1.25; }
+.ath h2 { font-size: clamp(1.22rem, 3vw, 1.65rem); }
+.ath h3 { font-size: 1.03rem; }
+.ath h4 { font-size: .96rem; }
+.ath-kicker { color: var(--ath-gold); font: 720 .76rem/1.45 var(--mono, monospace); letter-spacing: .07em; }
+.ath-intro, .ath-scope, .ath #ath-brief, .ath-draft { color: var(--ath-muted); line-height: 1.48; font-size: .86rem; }
+.ath-scope { border-inline-start: 3px solid var(--ath-water); padding-inline-start: 9px; }
+.ath-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 7px; }
+.ath-actions button { min-inline-size: 44px; max-inline-size: 100%; }
+.ath-workspace { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: 12px; align-items: start; margin-block-start: 10px; }
+.ath-panel { padding: clamp(8px, 1.2vw, 15px); min-inline-size: 0; border: 1px solid #71889f; border-radius: 8px; background: #1d3044; }
+.ath-map { margin: 9px 0; }
+#ath-canvas {
+  display: block;
+  width: 100%;
+  height: 333px;
+  max-inline-size: 100%;
+  border-radius: 7px;
+  background: #132941;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#ath-fallback { color: var(--ath-muted); line-height: 1.48; font-size: .86rem; }
+.ath-current {
+  padding: 7px 8px;
+  border: 1px solid #90a8ba;
+  border-radius: 5px;
+  background: #30485d;
+  color: #f2f7ff;
+  line-height: 1.42;
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+}
+.ath-step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 5px; }
+.ath-step-grid button { padding-inline: 3px; white-space: nowrap; }
+.ath-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 7px; margin: 7px 0 11px; }
+.ath-predictions { grid-template-columns: minmax(0,1fr); }
+.ath-fields label { display: grid; gap: 4px; align-content: start; min-inline-size: 0; color: var(--ath-ink); font-size: .88rem; line-height: 1.36; }
+.ath-fields select {
+  appearance: auto;
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  width: 100%;
+  padding-inline: 5px;
+  border: 1px solid #90a8ba;
+  border-radius: 5px;
+  background: #30485d;
+  color: #f1f7ff;
+  font: inherit;
+}
+.ath :is(summary, button, select):focus-visible { outline: 2px solid #ffe0b2; outline-offset: 2px; }
+.ath-feedback, .ath-trace {
+  padding: 8px;
+  margin-block: 9px 0;
+  border: 1px solid #86a0b6;
+  border-radius: 6px;
+  line-height: 1.42;
+  background: #263c51;
+}
+.ath-feedback[data-passed="true"] { border-inline-start: 4px solid #9fe0c7; }
+.ath-feedback[data-passed="false"] { border-inline-start: 4px solid #ffcb96; }
+.ath-feedback ul, .ath-trace ol { padding-inline-start: 1.3em; margin: 4px 0 0; font-size: .86rem; }
+.ath-trace li { padding-block: 2px; }
+.ath-trace p { font-size: .86rem; }
+@media (max-width: 820px) {
+  .ath-workspace { grid-template-columns: minmax(0, 1fr); }
+  #ath-canvas { height: 360px; }
+}
+@media (max-width: 385px) {
+  #ath-canvas { height: 405px; }
+}
+@media (max-width: 285px) {
+  #ath-canvas { height: 430px; }
+}
+@media (forced-colors: active) {
+  .ath :is(summary, button, select):focus-visible { outline-color: Highlight; }
+  .ath button[aria-pressed="true"] { border: 2px solid Highlight; }
+  .ath-feedback[data-passed] { border-inline-start-color: CanvasText; }
+}
