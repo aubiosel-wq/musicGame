@@ -207,6 +207,7 @@ export const FIELD_STUDIES = Object.freeze([
   Object.freeze({ id: 'snare-grace', file: 'snare-grace.html', title: '小鼓倚击排练台', icon: 'rhythm', area: 'stage' }),
   Object.freeze({ id: 'six-four-fork', file: 'six-four-fork.html', title: '终止与经过四六桥', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'spanish-rhotic', file: 'spanish-rhotic.html', title: '西语颤音咬字台', icon: 'ear', area: 'stage' }),
+  Object.freeze({ id: 'phrygian-half', file: 'phrygian-half.html', title: '弗里吉亚半终止门', icon: 'harmony', area: 'score' }),
   Object.freeze({ id: 'metric-pivot-deck', file: 'metric-pivot-deck.html', title: '节拍换轨桥', icon: 'rhythm', area: 'score' }),
 ]);
 

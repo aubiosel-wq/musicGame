@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11192a">
+<meta name="description" content="在三处空间证据台分开查看低音、四声部及谱面句界，辨认小调的弗里吉亚半终止。">
+<title>弗里吉亚半终止门 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/phrygian-half.css">
+<script type="module" src="./src/phrygian-half.js"></script>
+</head><body>
+<a class="ph-skip" href="#ph-desk">跳到核对台</a>
+<header class="ph-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / HARMONY WING</span></header>
+<main id="ph-app" data-case="guide" data-route="a" data-station="bass">
+  <header class="ph-hero">
+    <div><p class="ph-kicker" lang="en">FIELD STUDY / PHRASE GATE</p><h1>弗里吉亚半终止门</h1>
+    <p>三条路线的低音都走得很近。除了听那一步，还要查清是哪组声部先到，以及乐句是否真停在属和弦。</p></div>
+    <nav class="ph-buttons ph-modes" aria-label="选择曲例">
+      <button id="ph-guide" type="button" aria-pressed="true"><span>01</span> 引导</button>
+      <button id="ph-transfer" type="button" aria-pressed="false"><span>02</span> 独立换例</button>
+    </nav>
+  </header>
+
+  <div class="ph-grid">
+    <section class="ph-panel ph-atelier" aria-labelledby="ph-walk-title">
+      <p class="ph-kicker" lang="en">01 / INSPECT THREE STATIONS</p><h2 id="ph-walk-title">进门前，查三处证据</h2>
+      <p class="ph-muted">点选立体景中的站位，或用同名按钮。选站不填答案，也不自动发声。</p>
+      <canvas id="ph-stage" data-targets="[]" aria-hidden="true" hidden></canvas>
+      <p id="ph-fallback" class="ph-fallback" hidden>画布不可用。三个站点按钮提供同一份谱面证据和判定。</p>
+      <nav class="ph-buttons ph-nav" aria-label="证据站点">
+        <button id="ph-bass" type="button" aria-pressed="true">低音坡道</button>
+        <button id="ph-voicing" type="button" aria-pressed="false">四声部架</button>
+        <button id="ph-phrase" type="button" aria-pressed="false">乐句门</button>
+      </nav>
+      <div class="ph-buttons ph-routes" role="group" aria-label="选择谱面路线">
+        <button id="ph-a" type="button" aria-pressed="true">路线 A</button>
+        <button id="ph-b" type="button" aria-pressed="false">路线 B</button>
+        <button id="ph-c" type="button" aria-pressed="false">路线 C</button>
+      </div>
+    </section>
+
+    <section class="ph-panel ph-console" aria-labelledby="ph-desk-title">
+      <p class="ph-kicker" lang="en">02 / READ AND DECIDE</p>
+      <div id="ph-desk" tabindex="-1">
+        <h2 id="ph-desk-title">低音坡道</h2>
+        <p id="ph-prompt" class="ph-muted"></p>
+        <div id="ph-trace" class="ph-trace" aria-label="当前谱面证据"></div>
+      </div>
+      <details id="ph-hint"><summary>打开引导：到属和弦，不一定就是句尾</summary>
+        <p>先查第二格到第三格的低音：下行半音只是第一条线索。再从四个音辨认第二格是小下属第一转位，还是别的和弦。最后读谱面乐句括号：结束在属和弦与在同一乐句内继续到主和弦不是一回事。休止可作本题的对照，但不能单独证明句界。</p>
+      </details>
+      <fieldset>
+        <legend id="ph-legend">路线 A · 记录判读</legend>
+        <label for="ph-choice-bass">第二格到第三格的低音怎么走？<select id="ph-choice-bass"></select></label>
+        <label for="ph-choice-voicing" hidden>第二格的和弦和转位是什么？<select id="ph-choice-voicing"></select></label>
+        <label for="ph-choice-phrase" hidden>第三格的属和弦是这个乐句的末尾吗？<select id="ph-choice-phrase"></select></label>
+      </fieldset>
+      <section class="ph-readout" aria-labelledby="ph-draft-title"><h3 id="ph-draft-title">三条路线的判读</h3>
+        <p id="ph-draft-a"></p><p id="ph-draft-b"></p><p id="ph-draft-c"></p>
+      </section>
+      <div class="ph-buttons ph-action"><button id="ph-assess" type="button">核对三条路线</button><button id="ph-reset" type="button">清空本例</button></div>
+      <section id="ph-receipt" class="ph-receipt" data-state="idle" data-first="" aria-labelledby="ph-receipt-title">
+        <h3 id="ph-receipt-title">判读回执</h3>
+        <p id="ph-feedback" role="status">逐条路线检查三处证据，再核对。</p>
+        <ul id="ph-grades" hidden><li id="ph-grade-a"></li><li id="ph-grade-b"></li><li id="ph-grade-c"></li></ul>
+        <p id="ph-first" class="ph-muted" hidden></p>
+      </section>
+    </section>
+  </div>
+
+  <section class="ph-panel ph-listen" aria-labelledby="ph-audio-title">
+    <p class="ph-kicker" lang="en">03 / AUDITION THE SAME SCORE</p><h2 id="ph-audio-title">先听四部，再分离低音</h2>
+    <p class="ph-muted">两条路线可以共享开头与属和弦。听完整，再对照谱上括号。低音独听只是隔离已写音符，不改节拍。</p>
+    <div class="ph-buttons ph-audio-buttons" aria-label="合成试听">
+      <button id="ph-play-route" type="button" aria-pressed="false">听本路线四声部</button>
+      <button id="ph-play-bass" type="button" aria-pressed="false">只听本路线低音</button>
+      <button id="ph-stop" type="button" disabled>停止</button>
+    </div>
+    <p id="ph-audio" class="ph-muted ph-transport" role="status" data-state="idle" data-heard="0" data-heard-route="0" data-heard-bass="0" data-scope="">点试听才发声。</p>
+  </section>
+  <footer class="ph-footer">两套原创小调谱面与合成声音，只练习指定的和声条件；不是任意曲目的自动终止识别，也不判断作品体裁或时代。<a href="https://musictheorymaterials.utk.edu/wp-content/uploads/2018/09/Cadences.pdf#page=3">田纳西大学乐理：终止分类</a></footer>
+</main>
+</body></html>
