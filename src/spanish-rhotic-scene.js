@@ -1,3 +1,5 @@
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
+
 const boards=[
   {id:'word',label:'词牌席',x:-1.32,z:3.31,tint:'#abdcc8',index:'01'},
   {id:'contacts',label:'接触舱',x:0,z:1.5,tint:'#ffdca4',index:'02'},
@@ -67,17 +69,17 @@ function instrument(g,w,h,state){
 }
 export function createSpanishRhoticScene(canvas,{choose,onMode}){
   const monochrome=matchMedia('(forced-colors: active)');
-  let ctx=null,state,targets=[],lastMode,frame=0;
+  let ctx=null,state,hitRegions=null,pickWidth=0,pickHeight=0,lastMode,frame=0;
   try{ctx=canvas.getContext('2d');}catch{/* native route stays available */}
   function draw(){
     if(!state)return;
-    targets=[];canvas.dataset.targets='[]';
+    hitRegions=null;canvas.dataset.targets='[]';
+    const targets=[];
     const base=Boolean(ctx)&&!monochrome.matches;
     canvas.hidden=!base;
     const w=canvas.clientWidth,h=canvas.clientHeight,ok=base&&w>=204&&h>=240;
     canvas.hidden=!ok;
-    if(ok!==lastMode){lastMode=ok;onMode(ok);}
-    if(!ok)return;
+    if(!ok){reportMode(false);return;}
     const dpr=Math.min(2.5,devicePixelRatio||1),px=Math.round(w*dpr),py=Math.round(h*dpr);
     if(canvas.width!==px)canvas.width=px;if(canvas.height!==py)canvas.height=py;
     const g=ctx;
@@ -99,13 +101,18 @@ export function createSpanishRhoticScene(canvas,{choose,onMode}){
     }
     instrument(g,w,h,state);
     canvas.dataset.station=state.station;
+    hitRegions=prepareSceneHitRegions(targets,{width:w,height:h,origin:'center'});
+    pickWidth=w;pickHeight=h;
+    reportMode(Boolean(hitRegions));
     canvas.dataset.targets=JSON.stringify(targets);
   }
+  function reportMode(ok){if(ok!==lastMode){lastMode=ok;onMode(ok);}}
   canvas.addEventListener('click',event=>{
+    if(!hitRegions||canvas.hidden||monochrome.matches||canvas.clientWidth!==pickWidth||canvas.clientHeight!==pickHeight)return;
     const box=canvas.getBoundingClientRect();
     const x=event.clientX-box.left-canvas.clientLeft,y=event.clientY-box.top-canvas.clientTop;
-    const target=targets.find(t=>Math.abs(t.x-x)<=t.w/2&&Math.abs(t.y-y)<=t.h/2);
-    if(target)choose(target.id);
+    const id=hitRegions.pick(x,y);
+    if(id)choose(id);
   });
   function deferred(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
   if(typeof ResizeObserver==='function')new ResizeObserver(deferred).observe(canvas.parentElement);

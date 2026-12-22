@@ -1,3 +1,5 @@
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
+
 const colors = {
   paper:'#e0eeec', dim:'#a8c6c8', gold:'#ffdfa7', brass:'#b89065', sea:'#8dd3c7', rose:'#e4b1ae',
   floor:'#16252e', slate:'#31444d', asphalt:'#172630', lighter:'#37515a',
@@ -86,19 +88,19 @@ function trace(g,w,h,state){
 
 export function createSixFourScene(canvas,{choose,onMode}){
   const forced=matchMedia('(forced-colors: active)');
-  let g=null,state,targets=[],frame=0,lastMode;
+  let g=null,state,hitRegions=null,pickWidth=0,pickHeight=0,frame=0,lastMode;
   try{g=canvas.getContext('2d');}catch{/* native desk remains available */}
   function draw(){
     if(!state)return;
-    targets=[];canvas.dataset.targets='[]';
+    hitRegions=null;canvas.dataset.targets='[]';
+    const targets=[];
     const supported=Boolean(g)&&!forced.matches;
     canvas.hidden=!supported;
     const box=canvas.getBoundingClientRect();
     const w=box.width,h=box.height;
     const resolved=supported&&w>=230&&h>=254;
     canvas.hidden=!resolved;
-    if(resolved!==lastMode){lastMode=resolved;onMode(resolved);}
-    if(!resolved)return;
+    if(!resolved){reportMode(false);return;}
     const scale=Math.min(2.5,globalThis.devicePixelRatio||1);
     const px=Math.round(w*scale),py=Math.round(h*scale);
     if(canvas.width!==px)canvas.width=px;
@@ -133,15 +135,21 @@ export function createSixFourScene(canvas,{choose,onMode}){
       const target={id:stop.id,x,y,w:bw,h:44};
       targets.push(target);button(g,target,stop.name,state.station===stop.id,'stop');
     }
+    hitRegions=prepareSceneHitRegions(targets,{width:w,height:h,origin:'center'});
+    pickWidth=w;pickHeight=h;
+    reportMode(Boolean(hitRegions));
     canvas.dataset.targets=JSON.stringify(targets);
     canvas.dataset.route=state.route.id;
     canvas.dataset.station=state.station;
   }
+  function reportMode(ok){if(ok!==lastMode){lastMode=ok;onMode(ok);}}
   canvas.addEventListener('click',event=>{
+    if(!hitRegions||canvas.hidden||forced.matches)return;
     const box=canvas.getBoundingClientRect();
+    if(box.width!==pickWidth||box.height!==pickHeight)return;
     const x=event.clientX-box.left,y=event.clientY-box.top;
-    const hit=targets.find(t=>Math.abs(t.x-x)<=t.w/2&&Math.abs(t.y-y)<=t.h/2);
-    if(hit) choose(hit.id);
+    const id=hitRegions.pick(x,y);
+    if(id)choose(id);
   });
   const deferred=()=>{
     if(frame)return;

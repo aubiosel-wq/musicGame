@@ -1,3 +1,5 @@
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
+
 const stations=[
   {id:'bass',title:'低音坡道',index:'01',x:-1.67,z:3.25,tint:'#a9d8eb'},
   {id:'voicing',title:'四声部架',index:'02',x:0,z:1.24,tint:'#e1c7ff'},
@@ -81,17 +83,17 @@ function evidence(g,w,h,state){
 export function createPhrygianScene(canvas,{choose,onMode}){
   const forced=matchMedia('(forced-colors: active)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let ctx=null,state,targets=[],lastMode,resized=0,motion=0,lastPosition=null,transition=null;
+  let ctx=null,state,hitRegions=null,pickWidth=0,pickHeight=0,lastMode,resized=0,motion=0,lastPosition=null,transition=null;
   try{ctx=canvas.getContext('2d');}catch{/* Keep the equivalent native controls. */}
   function draw(now=performance.now()){
     if(!state)return;
-    targets=[];canvas.dataset.targets='[]';
+    hitRegions=null;canvas.dataset.targets='[]';
+    const targets=[];
     const base=Boolean(ctx)&&!forced.matches;
     canvas.hidden=!base;
     const w=canvas.clientWidth,h=canvas.clientHeight,ok=base&&w>=205&&h>=245;
     canvas.hidden=!ok;
-    if(ok!==lastMode){lastMode=ok;onMode(ok);}
-    if(!ok)return;
+    if(!ok){reportMode(false);return;}
     const dpr=Math.min(2.5,window.devicePixelRatio||1),px=Math.round(w*dpr),py=Math.round(h*dpr);
     if(canvas.width!==px)canvas.width=px;if(canvas.height!==py)canvas.height=py;
     const g=ctx;g.setTransform(px/w,0,0,py/h,0,0);
@@ -122,6 +124,9 @@ export function createPhrygianScene(canvas,{choose,onMode}){
       targets.push({id:s.id,x:a,y:top,w:width,h:height});
     }
     evidence(g,w,h,state);
+    hitRegions=prepareSceneHitRegions(targets,{width:w,height:h,origin:'top-left'});
+    pickWidth=w;pickHeight=h;
+    reportMode(Boolean(hitRegions));
     canvas.dataset.targets=JSON.stringify(targets);
   }
   function repaint(ts){
@@ -134,10 +139,12 @@ export function createPhrygianScene(canvas,{choose,onMode}){
   }
   const watcher=new ResizeObserver(layout);watcher.observe(canvas);
   forced.addEventListener('change',layout);reduced.addEventListener('change',layout);
+  function reportMode(ok){if(ok!==lastMode){lastMode=ok;onMode(ok);}}
   canvas.addEventListener('click',e=>{
+    if(!hitRegions||canvas.hidden||forced.matches||canvas.clientWidth!==pickWidth||canvas.clientHeight!==pickHeight)return;
     const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left-canvas.clientLeft,y=e.clientY-rect.top-canvas.clientTop;
-    const match=targets.find(q=>x>=q.x&&x<q.x+q.w&&y>=q.y&&y<q.y+q.h);
-    if(match)choose(match.id);
+    const id=hitRegions.pick(x,y);
+    if(id)choose(id);
   });
   return {render(next){
     if(state&&next.station!==state.station&&lastPosition&&!reduced.matches){

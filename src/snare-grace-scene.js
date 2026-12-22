@@ -1,3 +1,5 @@
+import { prepareSceneHitRegions } from './scene-hit-regions.js';
+
 const slots = ['early', 'late', 'main'];
 const hands = ['L', 'R'];
 const ink = { warm:'#ffe5b9', silver:'#f8e7ec', muted:'#e6cbd1', left:'#adddcc', right:'#f1bcac' };
@@ -72,24 +74,22 @@ function snare(g, x, y) {
 
 export function createSnareGraceScene(canvas, { choose, onMode }) {
   const forced = matchMedia('(forced-colors: active)');
-  let g = null, current, targets = [], resized, hasCanvas;
+  let g = null, current, hitRegions = null, pickWidth = 0, pickHeight = 0, targetById = new Map(), resized, hasCanvas;
   try { g = canvas.getContext('2d'); } catch { /* native fallback */ }
 
   function paint() {
     if (!current) return;
     const available = Boolean(g) && !forced.matches;
     // Clear hit areas whenever the graphic cannot honestly depict them.
-    targets = [];
+    hitRegions = null;
+    targetById.clear();
+    const targets = [];
     canvas.dataset.targets = '[]';
     canvas.hidden = !available;
     const box = canvas.getBoundingClientRect(), w = box.width, h = box.height;
     const visible = available && w>=220 && h>=245;
     canvas.hidden = !visible;
-    if (hasCanvas !== visible) {
-      hasCanvas = visible;
-      onMode(visible);
-    }
-    if (!visible) return;
+    if (!visible) { reportMode(false); return; }
     const scale = Math.min(2.5, globalThis.devicePixelRatio || 1);
     const pixelsW = Math.round(w*scale), pixelsH = Math.round(h*scale);
     if (canvas.width !== pixelsW) canvas.width = pixelsW;
@@ -134,18 +134,27 @@ export function createSnareGraceScene(canvas, { choose, onMode }) {
     for (const hand of hands) for (const [i, slot] of slots.entries()) {
       const t = {id:slot+'-'+hand,slot,hand,x:(hand==='L'?far:near)[i],y:hand==='L'?111:186,w:targetW,h:44};
       targets.push(t);
+      targetById.set(t.id,t);
       tile(g,t,current.values[i],current.slot===slot && current.hand===hand);
     }
     segment(g,[18,232],[w-18,232],'#735963');
     label(g,'L / 左手　R / 右手',14,253,ink.silver,11);
     snare(g,w-36,251);
+    hitRegions = prepareSceneHitRegions(targets,{width:w,height:h,origin:'center'});
+    pickWidth=w;pickHeight=h;
+    reportMode(Boolean(hitRegions));
     canvas.dataset.targets = JSON.stringify(targets);
     canvas.dataset.selected = current.slot+'-'+current.hand;
   }
+  function reportMode(ok) {
+    if (hasCanvas !== ok) { hasCanvas = ok; onMode(ok); }
+  }
   canvas.addEventListener('click', event => {
+    if (!hitRegions || canvas.hidden || forced.matches) return;
     const bounds = canvas.getBoundingClientRect();
+    if (bounds.width!==pickWidth || bounds.height!==pickHeight) return;
     const x = event.clientX-bounds.left, y = event.clientY-bounds.top;
-    const hit = targets.find(t=>Math.abs(t.x-x)<=t.w/2&&Math.abs(t.y-y)<=t.h/2);
+    const hit = targetById.get(hitRegions.pick(x,y));
     if (hit) choose(hit.slot,hit.hand);
   });
   const defer = () => {
