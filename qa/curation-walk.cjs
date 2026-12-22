@@ -1,6 +1,10 @@
 const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{once}=require('node:events'),{resolve}=require('node:path');
 const {chromium,webkit}=require('playwright');
-const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4795),url='http://127.0.0.1:'+port+'/curation-walk.html';
+const root=resolve(process.env.QA_APP_ROOT||resolve(__dirname,'..'));
+const staticDir=process.env.QA_STATIC_DIR||((process.env.CW_STATIC)?root:null);
+const engine=process.env.QA_ENGINE||process.env.QA_BROWSER||'chromium';
+assert.ok(['chromium','webkit'].includes(engine),'unsupported browser');
+const port=Number(process.env.QA_PORT||4795),url='http://127.0.0.1:'+port+'/curation-walk.html';
 const q=(p,x)=>p.locator('#cw-'+x);
 const node=(p,id)=>p.locator('button[data-node="'+id+'"]');
 const choose=(p,id)=>p.locator('#cw-support [value="'+id+'"]');
@@ -8,16 +12,20 @@ const add=async(p,...ids)=>{for(const id of ids)await node(p,id).press('Enter');
 const check=async(p,yes)=>{await q(p,'check').press('Enter');assert.equal(await q(p,'report').getAttribute('data-accepted'),String(yes));};
 const wait=async(p,want)=>{await p.waitForFunction(w=>document.querySelector('#cw-traveler').dataset.outcome===w,want);};
 (async()=>{
- const server=process.env.CW_STATIC
-  ?spawn('python',['-u','-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root})
+ const server=staticDir
+  ?spawn('python3',['-u','-m','http.server',String(port),'--bind','127.0.0.1','--directory',resolve(staticDir)],{cwd:root})
   :spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});
  let b;
  try{
-  await once(server.stdout,'data');
-  b=process.env.QA_ENGINE==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  const started=await Promise.race([once(server.stdout,'data').then(()=>true),once(server,'exit').then(()=>false)]);
+  assert.ok(started,'fixture loopback server exited before readiness');
+  b=await ({chromium,webkit})[engine].launch({
+   executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})
+  });
   const p=await b.newPage({viewport:{width:320,height:820},hasTouch:true,isMobile:true,deviceScaleFactor:1});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(url);const cv=q(p,'map');assert.equal(await cv.getAttribute('data-renderer'),'curation-perspective');
+  assert.equal((await p.goto(url)).status(),200);const cv=q(p,'map');assert.equal(await cv.getAttribute('data-renderer'),'curation-perspective');
   let points=await p.evaluate(async()=>{
    const {mapGeometry}=await import('/src/curation-walk-scene.js'),c=document.querySelector('canvas');
    return mapGeometry(c.clientWidth,c.clientHeight);
@@ -46,7 +54,7 @@ const wait=async(p,want)=>{await p.waitForFunction(w=>document.querySelector('#c
   const other=await b.newPage({viewport:{width:320,height:810},reducedMotion:'reduce'});
   other.on('pageerror',e=>errors.push(e.message));
   await other.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
-  await other.goto(url);await q(other,'map').waitFor({state:'hidden'});
+  assert.equal((await other.goto(url)).status(),200);await q(other,'map').waitFor({state:'hidden'});
   await q(other,'evening').press('Enter');await add(other,'ramp','arcade','stage');
   await q(other,'backup').press('Enter');await add(other,'lift','rest','stage');
   await choose(other,'stream').check();await check(other,false);
@@ -57,6 +65,6 @@ const wait=async(p,want)=>{await p.waitForFunction(w=>document.querySelector('#c
   assert.equal(await q(other,'traveler').getAttribute('data-outcome'),null);
   assert.equal(await other.evaluate(()=>document.documentElement.scrollWidth),320);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({caseCount:2,actualProjectedTouch:true,observedStops:['lift','rest','stage'],closedAndNoiseBlocked:true,resourceBudgetNegative:true,resolvedWithIndependentFallback:true,nativeKeyboard:true,errors:errors.length}));
+  console.log(JSON.stringify({engine,version:b.version(),serve:staticDir?"static":"source",caseCount:2,actualProjectedTouch:true,observedStops:['lift','rest','stage'],closedAndNoiseBlocked:true,resourceBudgetNegative:true,resolvedWithIndependentFallback:true,nativeKeyboard:true,errors:errors.length}));
  }finally{await b?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
