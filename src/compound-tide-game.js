@@ -49,7 +49,8 @@ async function listen(kind){
   frame=requestAnimationFrame(tick);
  }catch{if(v===run)stop('无法播放音频；原生标记仍可使用。');}
 }
-function clearReview(){passed=false;$('feedback').hidden=true;$('next').hidden=true;}
+const readyForContrast=()=>passed&&index>0&&index===CASES.length-1;
+function clearReview(){passed=false;$('feedback').hidden=true;$('next').hidden=true;$('contrast-handoff').hidden=true;}
 function toggle(k){if(marks.has(k))marks.delete(k);else marks.add(k);clearReview();draw();}
 function draw(){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(marks.has(i))));
@@ -75,38 +76,50 @@ $('submit').addEventListener('click',()=>{
  if(!index&&passed){unlocked=true;$('transfer').disabled=false;}
  $('result').textContent=passed?'两小节都找到 3+3':'细分、拍号与重音再分开听';
  $('proof').replaceChildren(...s.bars.map((x,i)=>make('li','第 '+(i+1)+' 小节：'+why[x.code])));
- $('feedback').hidden=false;$('next').hidden=!(passed&&index>0&&index<CASES.length-1);draw();$('result').focus({preventScroll:true});
+ $('feedback').hidden=false;$('next').hidden=!(passed&&index>0&&index<CASES.length-1);
+ $('contrast-handoff').hidden=!readyForContrast();draw();$('result').focus({preventScroll:true});
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',()=>stop());reset(0);
 
-const blindEntry=$('blind-open'), blindArea=document.querySelector('#ctb-root'), baseView=$('base'), oldTag=$('original-tag');
+const blindEntry=$('blind-open'), blindContinue=$('blind-continue'), blindArea=document.querySelector('#ctb-root'), baseView=$('base'), oldTag=$('original-tag');
 const skipLink=document.querySelector('.ct-skip');
-let blindBench=null, openingBlind=false;
+let blindBench=null, openingBlind=null, blindOpener=null;
+const canOpenBlind=opener=>opener===blindEntry||(opener===blindContinue&&readyForContrast());
+function restoreBase(restoreFocus=false){
+ const opener=blindOpener;
+ blindOpener=null;baseView.hidden=false;oldTag.hidden=false;
+ for(const button of [blindEntry,blindContinue])button.setAttribute('aria-expanded','false');
+ skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
+ if(restoreFocus&&opener)(canOpenBlind(opener)?opener:blindEntry).focus();
+ draw();
+}
 function closeBlind(restoreFocus=false){
  if(!blindBench||blindArea.hidden)return;
- blindBench.hide();baseView.hidden=false;oldTag.hidden=false;
- blindEntry.setAttribute('aria-expanded','false');skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
- if(restoreFocus)blindEntry.focus();draw();
+ blindBench.hide();restoreBase(restoreFocus);
 }
-blindEntry.addEventListener('click',async()=>{
- if(openingBlind||!blindArea.hidden)return;
- openingBlind=true;stop('已停止播放。');
+async function openBlind(event){
+ const opener=event.currentTarget;
+ if(openingBlind||!blindArea.hidden||!canOpenBlind(opener))return;
+ const request={};openingBlind=request;stop('已停止播放。');
  try{
   if(!blindBench){
    const {mountTideMetricContrast}=await import('./compound-tide-metric-contrast-game.js');
+   if(openingBlind!==request||document.hidden||!canOpenBlind(opener))return;
    blindBench=mountTideMetricContrast(blindArea,{leave:()=>closeBlind(true)});
   }
   if(document.hidden)return;
   stop();baseView.hidden=true;oldTag.hidden=true;
-  blindEntry.setAttribute('aria-expanded','true');skipLink.href='#ctb-controls';skipLink.textContent='跳到盲听试听与标记';
+  blindOpener=opener;opener.setAttribute('aria-expanded','true');
+  skipLink.href='#ctb-controls';skipLink.textContent='跳到盲听试听与标记';
   blindBench.show();
  }catch {
-  blindBench?.hide();baseView.hidden=false;oldTag.hidden=false;
-  blindEntry.setAttribute('aria-expanded','false');skipLink.href='#ct-transport';skipLink.textContent='跳到试听与标记';
+  if(openingBlind!==request)return;
+  blindBench?.hide();restoreBase();
   say('暂时不能打开盲听台；原练习仍可继续。');
- }finally{openingBlind=false;}
-});
-function coldBlind(){closeBlind(false);blindBench?.resetVisit();}
+ }finally{if(openingBlind===request)openingBlind=null;}
+}
+blindEntry.addEventListener('click',openBlind);blindContinue.addEventListener('click',openBlind);
+function coldBlind(){openingBlind=null;closeBlind();blindBench?.resetVisit();}
 window.addEventListener('pagehide',coldBlind);
 window.addEventListener('pageshow',event=>{if(event.persisted)coldBlind();});
