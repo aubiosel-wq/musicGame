@@ -45,10 +45,12 @@ function observe(noCanvas){
  const q=window.shamisenQA={touch:[],click:[],key:[],starts:[],stops:[],ends:[],contexts:0,
   race:null,paint:null};
  if(noCanvas)HTMLCanvasElement.prototype.getContext=()=>null;
+ // An inline language span may be the hit node inside the native button.
+ const controlId=e=>e.target.matches('button > span[lang="ja"]')?e.target.parentElement.id:e.target.id;
  document.addEventListener('pointerdown',e=>{
-  if(e.isTrusted&&e.pointerType==='touch')q.touch.push(e.target.id);
+  if(e.isTrusted&&e.pointerType==='touch')q.touch.push(controlId(e));
  },true);
- document.addEventListener('click',e=>{if(e.isTrusted)q.click.push(e.target.id);},true);
+ document.addEventListener('click',e=>{if(e.isTrusted)q.click.push(controlId(e));},true);
  document.addEventListener('keydown',e=>{if(e.isTrusted)q.key.push([e.key,e.code,e.target.id]);},true);
  for(const key of ['AudioContext','webkitAudioContext']){
   const Native=window[key];

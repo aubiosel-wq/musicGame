@@ -16,7 +16,7 @@
 <main id="st-app" data-case="guide" data-station="middle" data-middle="" data-upper="" data-probe="">
  <header class="st-hero">
   <div><p class="st-kicker" lang="en">PERFORMANCE LAB <i></i> SHAMISEN</p><h1>三味线换调弦台</h1>
-   <p>把最低的一の糸作为基准。逐条调整其他两弦，再找出能证明这次换调的一条开弦。</p>
+   <p>把最低的<span lang="ja">一の糸</span>作为基准。逐条调整其他两弦，再找出能证明这次换调的一条开弦。</p>
   </div>
   <nav class="st-cases" aria-label="调弦练习">
    <button type="button" id="st-guide" aria-pressed="true"><small lang="en">01</small> 引导</button>
@@ -31,25 +31,25 @@
    <div id="st-frame"><canvas id="st-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
    <p id="st-fallback" class="st-fallback" hidden>可用下列原生工位和选项完成同样的操作。</p>
    <nav class="st-stations" aria-label="调弦台三个工位">
-    <button type="button" id="st-station-middle" aria-pressed="true">二の糸 · 中弦</button>
-    <button type="button" id="st-station-upper" aria-pressed="false">三の糸 · 高弦</button>
+    <button type="button" id="st-station-middle" aria-pressed="true"><span lang="ja">二の糸</span> · 中弦</button>
+    <button type="button" id="st-station-upper" aria-pressed="false"><span lang="ja">三の糸</span> · 高弦</button>
     <button type="button" id="st-station-probe" aria-pressed="false">挑一条证据弦</button>
    </nav>
   </section>
   <section class="st-panel" aria-labelledby="st-desk-title">
    <p class="st-kicker" lang="en">02 / SET AND VERIFY</p>
    <div id="st-desk" tabindex="-1">
-    <h2 id="st-desk-title">二の糸 · 中弦</h2>
+    <h2 id="st-desk-title"><span lang="ja">二の糸</span> · 中弦</h2>
     <p id="st-case-title" class="st-case"></p>
     <p id="st-task" class="st-muted"></p>
    </div>
    <dl class="st-score" aria-label="参考线索">
-    <div><dt>固定 · 一の糸</dt><dd id="st-anchor"></dd></div>
-    <div><dt>起点</dt><dd>本調子</dd></div>
+    <div><dt>固定 · <span lang="ja">一の糸</span></dt><dd id="st-anchor"></dd></div>
+    <div><dt>起点</dt><dd><span lang="ja">本調子</span></dd></div>
    </dl>
    <details id="st-hint">
-    <summary>打开引导：从本調子出发</summary>
-    <p>一の糸到二の糸为纯四度，二の糸到三の糸为纯五度。二上り只把二の糸升高一个全音，不动最高或最低弦。要只听一条证据弦时，找出前后音高真正改变的是哪条。</p>
+    <summary>打开引导：从<span lang="ja">本調子</span>出发</summary>
+    <p><span lang="ja">一の糸</span>到<span lang="ja">二の糸</span>为纯四度，<span lang="ja">二の糸</span>到<span lang="ja">三の糸</span>为纯五度。<span lang="ja">二上り</span>只把<span lang="ja">二の糸</span>升高一个全音，不动最高或最低弦。要只听一条证据弦时，找出前后音高真正改变的是哪条。</p>
    </details>
    <fieldset>
     <legend id="st-choice-title">调整中弦</legend>
@@ -57,8 +57,8 @@
     <div id="st-choices"></div>
    </fieldset>
    <dl class="st-draft" aria-label="当前草稿">
-    <div><dt>二の糸</dt><dd id="st-draft-middle"></dd></div>
-    <div><dt>三の糸</dt><dd id="st-draft-upper"></dd></div>
+    <div><dt><span lang="ja">二の糸</span></dt><dd id="st-draft-middle"></dd></div>
+    <div><dt><span lang="ja">三の糸</span></dt><dd id="st-draft-upper"></dd></div>
     <div><dt>拟用证据弦</dt><dd id="st-draft-probe"></dd></div>
    </dl>
    <div class="st-actions">
@@ -79,7 +79,7 @@
   <h2 id="st-audio-title">从三条开弦听到一条证据</h2>
   <p class="st-muted">参考与草稿均从低弦到高弦依次发声；比较先播参考，再播草稿。单弦比较只播所选弦的前后两音。试听本身不计分。</p>
   <div class="st-playback" aria-label="试听控制">
-   <button type="button" id="st-play-reference" aria-pressed="false">听本調子</button>
+   <button type="button" id="st-play-reference" aria-pressed="false">听<span lang="ja">本調子</span></button>
    <button type="button" id="st-play-draft" aria-pressed="false" disabled>比较三条弦</button>
    <button type="button" id="st-play-probe" aria-pressed="false" disabled>只听所选弦</button>
    <button type="button" id="st-stop" disabled>停止</button>

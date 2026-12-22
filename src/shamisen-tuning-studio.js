@@ -4,6 +4,22 @@ import {createShamisenScene} from './shamisen-tuning-studio-scene.js';
 const el=id=>document.getElementById('st-'+id);
 const root=el('app'),status=el('audio');
 const press=(node,yes)=>node.setAttribute('aria-pressed',String(yes));
+// Only these rendered Japanese terms change language; neighboring Chinese stays inherited.
+const japaneseTerms=/(?:一の糸|二の糸|三の糸|本調子|二上り|三下り)/gu;
+function setMixedText(node,value){
+ const parts=document.createDocumentFragment();
+ let cursor=0;
+ for(const match of value.matchAll(japaneseTerms)){
+  const start=match.index;
+  if(start>cursor)parts.append(document.createTextNode(value.slice(cursor,start)));
+  const term=document.createElement('span');
+  term.lang='ja';term.textContent=match[0];parts.append(term);
+  cursor=start+match[0].length;
+ }
+ if(cursor===0){node.textContent=value;return;}
+ if(cursor<value.length)parts.append(document.createTextNode(value.slice(cursor)));
+ node.replaceChildren(parts);
+}
 const stations={
  middle:{name:'二の糸 · 中弦',label:'调整中弦',lead:'选二の糸相对于本調子的改动。改动只作用在这一条弦。',grade:'二の糸改动'},
  upper:{name:'三の糸 · 高弦',label:'调整高弦',lead:'选三の糸相对于本調子的改动。一の糸仍锁在工单基准。',grade:'三の糸改动'},
@@ -91,7 +107,7 @@ function renderChoices(){
    group.setAttribute('role','group');group.setAttribute('aria-label',stations[axis].label);
    for(const choice of row.item.choices[axis]){
     const b=document.createElement('button');b.type='button';
-    b.id='st-choice-'+axis+'-'+choice.id;b.textContent=choice.label;
+    b.id='st-choice-'+axis+'-'+choice.id;setMixedText(b,choice.label);
     b.dataset.stAxis=axis;b.dataset.stValue=choice.id;
     b.addEventListener('click',()=>selectChoice(axis,choice.id));group.append(b);
    }
@@ -113,7 +129,7 @@ function renderGrades(){
  for(const a of AXES){
   const field=el('grade-'+a),ok=report?.axes[a];
   field.dataset.correct=ok===undefined?'':ok?'1':'0';
-  field.textContent=report?stations[a].grade+' · '+(ok?'相符':'请复核')+'。'+report.feedback[a]:'';
+  setMixedText(field,report?stations[a].grade+' · '+(ok?'相符':'请复核')+'。'+report.feedback[a]:'');
  }
  const after=el('result');after.hidden=!report;
  if(report){
@@ -124,9 +140,9 @@ function renderGrades(){
  }else{
   delete after.dataset.midi;delete after.dataset.intervals;after.textContent='';
  }
- el('feedback').textContent=report?(report.passed?'两处弦轴和证据弦都符合工单。换低音基准时，仍从本調子核对指定的相对改动。':
+ setMixedText(el('feedback'),report?(report.passed?'两处弦轴和证据弦都符合工单。换低音基准时，仍从本調子核对指定的相对改动。':
   '回到标为「请复核」的工位。把两处弦轴和用来区分的证据分开核对。'):
-  AXES.every(a=>draft[a])?'三处已填完，等待核对。':'三处选完后，可核对草稿。';
+  AXES.every(a=>draft[a])?'三处已填完，等待核对。':'三处选完后，可核对草稿。');
  el('first').hidden=!first;
  el('first').textContent=first?'首次完整提交：'+(first.passed?'通过':'需复核')+'。改动草稿不会改写首次结果。':'';
 }
@@ -135,13 +151,13 @@ function render(){
  draftPlan=makePlan(caseId,draft);
  Object.assign(root.dataset,{case:caseId,station},Object.fromEntries(AXES.map(a=>[a,draft[a]||''])));
  for(const key of rooms.keys())press(el(key),key===caseId);
- el('case-title').textContent=item.title;el('task').textContent=item.task;
+ setMixedText(el('case-title'),item.title);setMixedText(el('task'),item.task);
  el('anchor').textContent=item.fixed.note;el('hint').hidden=caseId!=='guide';
- el('desk-title').textContent=stations[station].name;
+ setMixedText(el('desk-title'),stations[station].name);
  el('choice-title').textContent=stations[station].label;
- el('prompt').textContent=stations[station].lead;
+ setMixedText(el('prompt'),stations[station].lead);
  renderChoices();
- for(const a of AXES)el('draft-'+a).textContent=item.choices[a].find(c=>c.id===draft[a])?.label||'未设置';
+ for(const a of AXES)setMixedText(el('draft-'+a),item.choices[a].find(c=>c.id===draft[a])?.label||'未设置');
  el('assess').disabled=!AXES.every(a=>draft[a]);
  el('play-draft').disabled=!draftPlan;
  el('play-probe').disabled=!draftPlan||!draft.probe;
@@ -160,7 +176,7 @@ function showAudio(next,message,scope=''){
   const target=el('play-'+(scope||'reference'));
   (target.disabled?el('play-reference'):target).focus({preventScroll:true});
  }
- stop.disabled=!busy();status.textContent=message;
+ stop.disabled=!busy();setMixedText(status,message);
 }
 function syncAudio(){
  const quiet=el('mute').checked;

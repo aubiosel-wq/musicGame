@@ -95,7 +95,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'choral-repertoire-hall') return ['choral-repertoire-hall.cjs', 'choral-repertoire-hall-pcm.cjs', 'choir-register-contrast.cjs', 'choir-register-contrast-pcm.cjs'];
     if (id === 'occlusion-routing-corridor') return ['occlusion-routing-corridor.cjs', 'occlusion-routing-corridor-pcm.cjs'];
     if (id === 'shamisen-resonance-witness') return ['shamisen-resonance-witness.cjs','shamisen-resonance-witness-pcm.cjs'];
-    if (id === 'shamisen-tuning-studio') return ['shamisen-tuning-studio.cjs','shamisen-tuning-studio-entry.cjs'];
+    if (id === 'shamisen-tuning-studio') return ['shamisen-tuning-studio.cjs','shamisen-tuning-studio-entry.cjs','m396-language-parts.cjs'];
     if (id === 'trumpet-lip-slur-atelier') return ['trumpet-lip-slur-atelier.cjs','trumpet-lip-slur-atelier-pcm.cjs','brass-trajectory-bridge.cjs','brass-trajectory-bridge-pcm.cjs','trumpet-mute-prep.cjs','trumpet-mute-prep-pcm.cjs'];
     if (id === 'trombone-slide-studio') return ['trombone-slide-studio.cjs', 'trombone-slide-studio-pcm.cjs','trombone-clef-seam.cjs','trombone-clef-seam-pcm.cjs'];
     if (id === 'row-mirror-gallery') return ['row-mirror-gallery.cjs', 'row-mirror-gallery-pcm.cjs'];
