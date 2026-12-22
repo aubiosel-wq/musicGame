@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<meta name="description" content="在立体和声桥搭出那不勒斯六和弦，分开检查和弦、低音和上声部到属和弦的路线。">
+<title>那不勒斯六和弦桥 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/neapolitan-bridge.css">
+<script type="module" src="./src/neapolitan-bridge.js"></script>
+</head><body>
+<a class="nb-skip" href="#nb-desk">跳到工作台</a>
+<header class="nb-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / HARMONY WING</span></header>
+<main id="nb-app" data-case="guide" data-station="structure" data-structure="" data-seat="" data-path="">
+ <header class="nb-hero">
+  <div><p class="nb-kicker" lang="en">HARMONY FIELD STUDY <span> / </span> N⁶</p><h1>那不勒斯六和弦桥</h1>
+   <p>先配和弦的三个音，再决定哪个音落在最低处。最后让最高声部走到属和弦：两条正确的走法，适用的谱面要求并不一样。</p></div>
+  <nav class="nb-modes" aria-label="选择曲例">
+   <button type="button" id="nb-guide" aria-pressed="true"><small lang="en">01</small> 引导</button>
+   <button type="button" id="nb-transfer" aria-pressed="false"><small lang="en">02</small> 独立换例</button>
+  </nav>
+ </header>
+ <div class="nb-workroom">
+  <section class="nb-panel nb-atrium" aria-labelledby="nb-bridge-title">
+   <p class="nb-kicker" lang="en">01 / WALK THE BRIDGE</p><h2 id="nb-bridge-title">在三处工位搭出路线</h2>
+   <p class="nb-muted">点景中的工位切换视角，点下方踏板才落笔。景下的按钮能做同样的操作，不会自动发声。</p>
+   <div id="nb-frame"><canvas id="nb-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
+   <p id="nb-fallback" class="nb-fallback" hidden>画布不可用时，照常用下方站点与选项操作、试听和提交。</p>
+   <nav class="nb-stations" aria-label="桥上三处工位">
+    <button id="nb-station-structure" type="button" aria-pressed="true">和弦工位</button>
+    <button id="nb-station-seat" type="button" aria-pressed="false">低音升降台</button>
+    <button id="nb-station-path" type="button" aria-pressed="false">上声部岔道</button>
+   </nav>
+  </section>
+  <section class="nb-panel nb-console" aria-labelledby="nb-desk-title">
+   <p class="nb-kicker" lang="en">02 / WRITE AND CHECK</p>
+   <div id="nb-desk" tabindex="-1"><h2 id="nb-desk-title">和弦工位</h2><p id="nb-case-title" class="nb-case"></p><p id="nb-task" class="nb-muted"></p></div>
+   <details id="nb-hint"><summary>打开引导：和弦的根音不等于低音</summary>
+     <p>先从降二级往上拼一个大三和弦，再把和弦三音放到底。这样得到第一转位。根据当前谱面的要求，让降二级直接下到导音，或先经过主音，再下到导音。</p>
+   </details>
+   <fieldset id="nb-choice-set"><legend id="nb-choice-title">选择和弦拼写</legend><p id="nb-prompt" class="nb-muted"></p><div id="nb-choices"></div></fieldset>
+   <dl class="nb-draft" aria-label="当前草稿">
+    <div><dt>和弦拼写</dt><dd id="nb-draft-structure"></dd></div>
+    <div><dt>最低声部</dt><dd id="nb-draft-seat"></dd></div>
+    <div><dt>上声部</dt><dd id="nb-draft-path"></dd></div>
+   </dl>
+   <div class="nb-actions"><button type="button" id="nb-assess" disabled>核对当前草稿</button><button type="button" id="nb-reset">清空本例</button></div>
+   <section id="nb-receipt" class="nb-receipt" data-state="idle" data-first="" aria-labelledby="nb-receipt-title">
+    <h3 id="nb-receipt-title">核对回执</h3><p id="nb-feedback" role="status">三处填完后，才可核对当前曲例。</p>
+    <ul id="nb-grades" hidden><li id="nb-grade-structure"></li><li id="nb-grade-seat"></li><li id="nb-grade-path"></li></ul>
+    <p id="nb-first" class="nb-muted" hidden></p>
+   </section>
+  </section>
+ </div>
+ <section class="nb-panel nb-listen" aria-labelledby="nb-audio-title">
+  <p class="nb-kicker" lang="en">03 / HEAR YOUR DRAFT</p><h2 id="nb-audio-title">先听全桥，再只听最高声部</h2>
+  <p class="nb-muted">试听和下方的音名均来自你搭出的路线。必需的三处还没填完时不播放；试听本身不计分。</p>
+  <div class="nb-playback" aria-label="试听草稿">
+   <button id="nb-play-mix" type="button" aria-pressed="false" disabled>听四声部</button>
+   <button id="nb-play-upper" type="button" aria-pressed="false" disabled>只听最高声部</button>
+   <button id="nb-stop" type="button" disabled>停止</button>
+   <label class="nb-mute"><input type="checkbox" id="nb-mute"> 静音</label>
+  </div>
+  <p id="nb-audio" class="nb-muted nb-transport" role="status" data-state="idle" data-scope="" data-heard="0" data-heard-mix="0" data-heard-upper="0">三处填完后可试听。</p>
+  <div class="nb-score"><h3>你写出的实际音名</h3><p id="nb-score-empty" class="nb-muted">草稿尚不完整，无完整音列可以展示。</p><ol id="nb-trace" class="nb-trace" hidden></ol></div>
+ </section>
+ <footer class="nb-footer">两套原创小调曲例与合成试听。这里只核对谱面指定的安排，不是通用和声作业判分器。<nav aria-label="拓展阅读"><a href="./six-four-fork.html">相关练习：终止与经过四六桥</a><a href="https://musictheory.pugetsound.edu/mt21c/NeapolitanIntroduction.html">课程参考：那不勒斯和弦</a></nav></footer>
+</main></body></html>

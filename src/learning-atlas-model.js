@@ -20,6 +20,7 @@ const DESCRIPTIONS = Object.freeze({
   'six-four-fork': { area:'score', focus:'沿两条和声轨对照同一四六和弦，分开观察低音走向、上两声部与终止或经过用法。', before:['figured-bass-workshop','cadence-workshop'] },
   'spanish-rhotic': { area:'stage', focus:'比较西班牙语元音间的单击与多击颤音，核对接触间隙和固定元音落拍；合成时间模型不判真人口音。', before:['italian-stop-diction-studio','lyric-prosody-stage'] },
   'phrygian-half': { area:'score', focus:'比较小调的 iv⁶ 到 V：核对低音下行半音、前置和弦和写定句末，对照同音轨句中延续。', before:['cadence-workshop','six-four-fork'] },
+  'neapolitan-bridge': { area:'score', focus:'分别排出降二级大三和弦、第三音低音和上声部进入属和弦的两条路线，再换调重做。', before:['six-four-fork','phrygian-half'] },
   'metric-pivot-deck': { area:'score', focus:'在节拍调制中让旧时值等于新的四分拍，比较四分三连音、附点四分音符和换速后的实际间距。', before:['tempo-trajectory','rhythmic-scaling'] },
   'sequence-staircase': { area:'score', focus:'同一动机在调内模进和精确模进下可能不同；锁定新起点，分别核对半音关系和记谱。', before:['motif-studio','spelling-studio'] },
   'ring-sideband': { area:'sound', focus:'把两路正弦波送进相加或相乘的信号节点，从频谱验证原频率、和频与差频。', before:['mix-control-room','crossfade-power-deck'] },
@@ -142,6 +143,7 @@ const DESCRIPTIONS = Object.freeze({
 // search normalizer's canonical form so no alias needs per-room normalization.
 const SEARCH_ALIASES = Object.freeze({
   'six-four-fork': Object.freeze(['终止四六','经过四六','cadential six four','passing six four']),
+  'neapolitan-bridge': Object.freeze(['拿坡里六和弦','降二级大三和弦','neapolitan sixth','neapolitan chord']),
   'metric-pivot-deck': Object.freeze(['metric modulation']),
   'ring-sideband': Object.freeze(['ring modulation']),
   'sample-fold': Object.freeze(['aliasing','奈奎斯特']),

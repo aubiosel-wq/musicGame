@@ -241,3 +241,13 @@ test('cross-lesson evidence transfer is discoverable from its registered prepara
   assert.deepEqual(route.before,['rhythmic-scaling','flute-octave','compound-interval']);
   assert.equal(atlasRooms(FIELD_STUDIES.filter(({id})=>id==='evidence-transfer'))[0].before.length,0);
 });
+
+test('Neapolitan sixth is searchable by localized and English names without a prior-room gate',()=>{
+  const rooms=atlasRooms(FIELD_STUDIES),id='neapolitan-bridge',route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,'neapolitan-bridge.html');
+  assert.equal(route.area,'score');
+  assert.deepEqual(route.before,['six-four-fork','phrygian-half']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(r=>r.id===id))[0].before,[]);
+  for(const query of ['那不勒斯六和弦','拿坡里六和弦','Neapolitan sixth'])
+    assert.ok(searchAtlas(rooms,query).some(r=>r.id===id),query);
+});
