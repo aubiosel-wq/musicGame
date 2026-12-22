@@ -25,7 +25,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'foreground-reduction-desk') return ['foreground-reduction-desk.cjs','foreground-reduction-desk-pcm.cjs','foreground-source-preview.cjs','nested-voice-links.cjs','nested-voice-links-pcm.cjs'];
     if (id === 'figured-bass-workshop') return ['figured-bass-workshop.cjs','open-figured-bass.cjs','open-figured-bass-pcm.cjs'];
     if (id === 'shakuhachi-notation-room') return ['shakuhachi-notation-room.cjs','shakuhachi-pitch-gesture.cjs','shakuhachi-pitch-gesture-pcm.cjs'];
-    if (id === 'masking-control') return ['masking-control.cjs'];
+    if (id === 'masking-control') return ['masking-control.cjs','signal-decision.cjs'];
     if (id === 'compressor-studio') return ['compressor-studio.cjs','sidechain-ducking.cjs','sidechain-ducking-pcm.cjs'];
     if (id === 'functional-keyboard') return ['functional-keyboard.cjs','functional-keyboard-anticipation.cjs'];
     if (id === 'timpani-change-deck') return ['timpani-change-deck.cjs','timpani-gliss.cjs'];

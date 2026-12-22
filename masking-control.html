@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/src/masking-control.css">
   <script type="module" src="/src/masking-control.js"></script>
+  <link rel="stylesheet" href="/src/signal-decision.css">
+  <script type="module" src="/src/signal-decision.js"></script>
 </head>
 <body class="mc-page">
   <a class="mc-skip" href="#mc-work">跳到控制台</a>
@@ -107,6 +109,104 @@
       <p>同时掩蔽是一个声音让另一个同时出现的声音更难察觉。这里用原创窄带合成声隔离频率间距；频带位置与数字电平不是同一个变量。合成器给出的是输入条件，不测实际听感、耳机音量或听阈，也没有固定的「听得见」分界。</p>
       <p>课程依据：<a href="https://college.berklee.edu/introduction-psychoacoustics">Berklee · LMSC-307 心理声学导论</a>；练习参照：<a href="https://www.seas.upenn.edu/~ese1500/spring2022/labs/ESE150_Lab05-PsychoAcoustics.pdf#page=9">宾夕法尼亚大学 ESE 150 心理声学实验 · 第 2 节</a>。</p>
     </footer>
+    <details class="sd-mode" id="signal-decision">
+      <summary id="sd-toggle">
+        <span><span class="sd-kicker">OPTIONAL PRACTICE / DETECTION CRITERION</span><strong>选练 · 信号判决台</strong></span>
+        <span class="sd-expand" aria-hidden="true">↗</span>
+      </summary>
+      <div class="sd-content">
+        <header class="sd-intro">
+          <p class="sd-kicker">FIXED EVIDENCE / MOVABLE GATE</p>
+          <h2>信号判决台</h2>
+          <p>掩蔽控制舱改变的是声音；这里证物卡保持不变，只移动报告「有信号」的门槛。不同门槛可能同样准确，但漏报和误报的代价并不一样。</p>
+        </header>
+        <nav class="sd-cases" aria-label="判决练习案卷">
+          <button type="button" data-sd-case="guide" aria-pressed="true">01 · 引导案</button>
+          <button type="button" data-sd-case="transfer" aria-pressed="false">02 · 迁移案</button>
+        </nav>
+        <section class="sd-directive" aria-labelledby="sd-directive-title">
+          <div><h3 id="sd-directive-title">本案委托</h3><p id="sd-brief"></p></div>
+          <dl><div><dt>每次漏报</dt><dd id="sd-miss-cost">—</dd></div><div><dt>每次误报</dt><dd id="sd-false-alarm-cost">—</dd></div></dl>
+        </section>
+        <div class="sd-layout">
+          <figure class="sd-rail" id="sd-rail" data-case="guide" data-threshold="" data-renderer="pending">
+            <header><div><p class="sd-kicker">FIXED TICKETS / LEVEL 1 → 3</p><h3>三刻度分拣轨</h3></div><span id="sd-rail-label" class="sd-chip">门槛未设置</span></header>
+            <canvas id="sd-canvas" hidden aria-hidden="true"></canvas>
+            <figcaption id="sd-rail-description">点轨上任一门位，或用下方原生按钮。相同证据等级的卡片不能拆开；门槛一律包含边界。</figcaption>
+            <p id="sd-fallback" hidden>当前使用原生按钮与表格；规则与空间轨完全一致。</p>
+            <div class="sd-thresholds" role="group" aria-label="选择报告门槛" aria-describedby="sd-rail-description">
+              <button type="button" data-sd-threshold="1" aria-pressed="false">全报有</button>
+              <button type="button" data-sd-threshold="2" aria-pressed="false">≥ 2 报有</button>
+              <button type="button" data-sd-threshold="3" aria-pressed="false">≥ 3 报有</button>
+              <button type="button" data-sd-threshold="4" aria-pressed="false">全报无</button>
+            </div>
+          </figure>
+          <section class="sd-observe" aria-labelledby="sd-observe-title">
+            <p class="sd-kicker">01 / COMPARE TWO GATE SETTINGS</p>
+            <h3 id="sd-observe-title">预览四类判决</h3>
+            <div class="sd-outcomes" aria-label="当前门槛的四类判决">
+              <div data-sd-outcome="hit"><span>○ 命中</span><output aria-label="命中数" aria-live="off">—</output><small>真实有 / 报有</small></div>
+              <div data-sd-outcome="miss"><span>△ 漏报</span><output aria-label="漏报数" aria-live="off">—</output><small>真实有 / 报无</small></div>
+              <div data-sd-outcome="falseAlarm"><span>◇ 误报</span><output aria-label="误报数" aria-live="off">—</output><small>真实无 / 报有</small></div>
+              <div data-sd-outcome="correctRejection"><span>□ 正确拒绝</span><output aria-label="正确拒绝数" aria-live="off">—</output><small>真实无 / 报无</small></div>
+            </div>
+            <p id="sd-comparison-state" class="sd-status" role="status" aria-atomic="true"></p>
+            <table id="sd-comparison">
+              <caption>已观察的门槛与判决次数</caption>
+              <thead><tr>
+                <th scope="col">门槛</th><th scope="col">命中</th><th scope="col">漏报</th>
+                <th scope="col">误报</th><th scope="col">正确<br>拒绝</th><th scope="col">正确<br>总数</th>
+              </tr></thead>
+              <tbody id="sd-comparison-rows"></tbody>
+            </table>
+          </section>
+        </div>
+        <section class="sd-review" aria-labelledby="sd-review-title">
+          <p class="sd-kicker">02 / CHOOSE, CALCULATE, JUSTIFY</p>
+          <h3 id="sd-review-title">交付一条判决规则</h3>
+          <p id="sd-review-hint">先看两个中间门槛。总损失 = 漏报次数 × 每次漏报代价 + 误报次数 × 每次误报代价。</p>
+          <form id="sd-review-form" novalidate>
+            <div class="sd-fields">
+              <label>采用哪道门槛？
+                <select id="sd-policy" disabled>
+                  <option value="">请选择</option><option value="1">全报有</option><option value="2">≥ 2 报有</option><option value="3">≥ 3 报有</option><option value="4">全报无</option>
+                </select>
+              </label>
+              <label>所选规则的总损失
+                <input id="sd-cost" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" disabled>
+              </label>
+              <label>这个变化支持什么结论？
+                <select id="sd-claim" disabled>
+                  <option value="">请选择</option>
+                  <option value="accuracy">正确总数相同，两条规则就没有区别</option>
+                  <option value="sensitivity">新门槛提高了听觉敏锐度</option>
+                  <option value="criterion">只改变报告规则；证物和证据等级不变</option>
+                </select>
+              </label>
+            </div>
+            <div class="sd-actions">
+              <button type="submit" id="sd-check" class="sd-primary" disabled>核对判决</button>
+              <button type="button" id="sd-reset">重置本案</button>
+            </div>
+          </form>
+          <p id="sd-status" role="status" aria-atomic="true"></p>
+          <section id="sd-result" aria-label="判决核对结果" hidden></section>
+        </section>
+        <details class="sd-audit" id="sd-ledger-details">
+          <summary>展开固定证物台账（40 张）</summary>
+          <p>清单始终按同一顺序排列；只改变报告列及其归类，不重抽证物。</p>
+          <table>
+            <caption>模拟证物的编号、证据等级与真值</caption>
+            <thead><tr><th scope="col">编号</th><th scope="col">等级</th><th scope="col">实际信号</th><th scope="col">报告</th><th scope="col">归类</th></tr></thead>
+            <tbody id="sd-ledger"></tbody>
+          </table>
+        </details>
+        <aside class="sd-scope" aria-label="证据范围和课程来源">
+          <p>所有卡片和代价都是编写的示例。这里不播放音频，也不测听阈、听觉敏锐度或受试者表现。</p>
+          <p>课程参照：<a href="https://college.berklee.edu/introduction-psychoacoustics">Berklee LMSC-307</a>；判决模型参照：<a href="https://web.stanford.edu/class/psych205/papers/Swets-etal-1961.pdf">Swets、Tanner、Birdsall 的论文</a>。</p>
+        </aside>
+      </div>
+    </details>
   </main>
   <noscript><p>这个实验台需要 JavaScript。</p></noscript>
 </body>
