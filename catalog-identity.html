@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111922">
+<meta name="description" content="用三座档案柜区分作品、录音与待核证据，同名、同曲和同一录音并不是一回事。">
+<title>作品与录音编目台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/catalog-identity.css">
+<script type="module" src="./src/catalog-identity.js"></script>
+</head>
+<body>
+<a class="ci-skip" href="#ci-controls">跳到原生分流台</a>
+<header class="ci-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / LABEL ARCHIVE</span></header>
+<main id="ci-main" data-case="guide" data-packet="">
+  <header class="ci-hero">
+    <div>
+      <p class="ci-kicker" lang="en">STATION 08 / CATALOG INTAKE</p>
+      <h1>作品与录音编目台</h1>
+      <p class="ci-intro">同一首曲子可以录成两条母带；同一条录音也会装进不同格式。今晚你接管入库台，靠证据而不是靠文件名决定档案走哪条轨。</p>
+    </div>
+    <nav class="ci-actions ci-cases" aria-label="切换工单">
+      <button id="ci-guide" type="button" aria-pressed="true">01 · 引导工单</button>
+      <button id="ci-transfer" type="button" aria-pressed="false">02 · 独立换例</button>
+    </nav>
+  </header>
+  <section class="ci-brief" aria-labelledby="ci-case-title">
+    <div><p class="ci-kicker" lang="en">BRIEF / SHIFT ORDERS</p><h2 id="ci-case-title">当前入库工单</h2></div>
+    <div>
+      <p id="ci-case-brief">请先选择工单并打开入库凭条。</p>
+      <details id="ci-help">
+        <summary>引导：两条档案轨为什么分开？</summary>
+        <p><strong>作品 / <span lang="en">Work (ISWC)</span></strong>：查创作者或作品目录的凭据；名称相同不能证明是同一作品。<strong>录音 / <span lang="en">Recording (ISRC)</span></strong>：查录制来源；换封装不改变录音身份，重新录制可以给同一作品带来一条不同录音。证据不足的轨道可单独送往待核湾。</p>
+      </details>
+    </div>
+  </section>
+  <div class="ci-layout">
+    <section class="ci-panel ci-scene" aria-labelledby="ci-wall-title">
+      <p class="ci-kicker" lang="en">01 / SPATIAL ROUTING BOARD</p><h2 id="ci-wall-title">立体档案轨</h2>
+      <p class="ci-note">在收件层点凭条，再看下方证据。青色作品架、紫色母带库与琥珀色待核湾分别接收相应线路。亮起的轨道只显示你写下的路线，不提示对错。</p>
+      <div class="ci-projection">
+        <canvas id="ci-stage" aria-hidden="true" data-targets="[]"></canvas>
+        <p id="ci-fallback" class="ci-note" hidden>当前不显示画布。原生分流台继续提供相同证据和档案选项。</p>
+      </div>
+      <section class="ci-evidence" aria-labelledby="ci-packet-title">
+        <p class="ci-kicker" lang="en">SELECTED DOSSIER</p>
+        <h3 id="ci-packet-title">凭条证据</h3>
+        <p id="ci-packet-file" class="ci-file"></p>
+        <dl>
+          <div class="ci-work"><dt>作品凭据 <span lang="en">WORK</span></dt><dd id="ci-work-evidence">未选凭条。</dd></div>
+          <div class="ci-recording"><dt>录音凭据 <span lang="en">RECORDING</span></dt><dd id="ci-recording-evidence">未选凭条。</dd></div>
+        </dl>
+      </section>
+    </section>
+    <section class="ci-panel" id="ci-controls" tabindex="-1" aria-labelledby="ci-controls-title">
+      <p class="ci-kicker" lang="en">02 / EDIT AND VERIFY</p><h2 id="ci-controls-title">原生分流台</h2>
+      <p class="ci-note">和立体档案轨共用同一草稿。切换凭条不覆盖其他凭条。</p>
+      <fieldset><legend>收件层 · 选择凭条</legend><div id="ci-packets" class="ci-actions ci-packets"></div></fieldset>
+      <fieldset><legend>作品架 · 处理作品关联</legend><div id="ci-work-options" class="ci-actions ci-choices"></div></fieldset>
+      <fieldset><legend>母带库 · 处理录音标识</legend><div id="ci-recording-options" class="ci-actions ci-choices"></div></fieldset>
+      <div class="ci-actions ci-submit-row"><button id="ci-submit" type="button" disabled>提交核对</button><button id="ci-reset" type="button">清空本工单草稿</button></div>
+      <section class="ci-receipt" id="ci-receipt" aria-labelledby="ci-receipt-title" data-state="idle" data-first="" data-work="" data-recording="">
+        <h3 id="ci-receipt-title">核对回执</h3>
+        <p id="ci-feedback" role="status">每张凭条需完成两条分流，可明确选择「待核」。</p>
+        <ul id="ci-explanation" hidden></ul>
+        <p id="ci-first" class="ci-note" hidden></p>
+      </section>
+    </section>
+  </div>
+  <section class="ci-panel ci-ledger" aria-labelledby="ci-ledger-title">
+    <p class="ci-kicker" lang="en">03 / ROUTE LEDGER</p><h2 id="ci-ledger-title">分流账本</h2>
+    <table id="ci-drafts">
+      <caption>提交前只列出草稿，未写与已送待核湾是两件事。</caption>
+      <thead><tr><th scope="col">收件凭条</th><th scope="col">作品架 / 待核湾</th><th scope="col">母带库 / 待核湾</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <footer class="ci-note">
+    <p>本课只研究虚构材料的身份与证据；没有真实 ISRC／ISWC、注册、权属判断、付款或发布。录音案卷文字是模拟的来源凭据，不是音频指纹核验。</p>
+    <p>本科课程背景：<a href="https://college.berklee.edu/music-publishing" lang="en">Berklee · Music Publishing</a>。术语：<a href="https://www.cisac.org/services/information-services/international-identifiers" lang="en">CISAC · ISWC</a>；<a href="https://isrc.ifpi.org/why-use-isrc/when-not-to-assign" lang="en">IFPI · Same Recording</a>、<a href="https://isrc.ifpi.org/why-use-isrc/when-to-assign" lang="en">IFPI · New Recording</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
