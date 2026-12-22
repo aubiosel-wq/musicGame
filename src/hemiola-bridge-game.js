@@ -254,3 +254,27 @@ if(forced.addEventListener)forced.addEventListener('change',renderer);else force
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel('页面离开前台。这次没有新增对照记录。');});
 window.addEventListener('pagehide',()=>cancel());
 initProof();reset('guide');renderer();
+
+// The route fragment is only an orientation and focus target, not a receipt.
+// Wait until native fragment navigation has settled before focusing on a cold
+// visit; don't move focus a second time when restoring a live history entry.
+const rhythmHeading=document.getElementById('rhythm-route');
+function showRhythmArrival(){
+  const marked=location.hash==='#rhythm-route';
+  $('rhythm-arrival').hidden=!marked;
+  $('return-tide').hidden=!marked;
+  return marked;
+}
+function focusRhythmArrival(){
+  if(location.hash!=='#rhythm-route'||$('rhythm-arrival').hidden)return;
+  if(![null,document.body,rhythmHeading].includes(document.activeElement))return;
+  rhythmHeading.focus({preventScroll:true});
+  rhythmHeading.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+showRhythmArrival();
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted&&showRhythmArrival())requestAnimationFrame(focusRhythmArrival);
+});
+window.addEventListener('hashchange',()=>{
+  if(showRhythmArrival())requestAnimationFrame(focusRhythmArrival);
+});

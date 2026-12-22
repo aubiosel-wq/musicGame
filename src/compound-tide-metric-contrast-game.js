@@ -112,6 +112,12 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
     '第 '+(i+1)+' 小节实际拍头在 '+b.target.map(n=>n+1).join('、')+'；'+why[b.code]).join('。')+'。'));
   }
   ui.feedback.replaceChildren(node('h3',r.passed?'两种听法都标对了':'再对照两个低层的实际拍头'),list);
+  if(r.passed&&visible){
+   const next=node('div',''), link=node('a','继续：去重音跨线桥');
+   next.className='ctb-route-next';link.id='ctb-next-hemiola';link.href='./hemiola-bridge.html#rhythm-route';
+   next.append(node('p','同样六格，你已听过不同的重音组合。下一站重新安排重音，让拍组跨过谱面上固定的 3/4 小节线。'),link);
+   ui.feedback.append(next);
+  }
   ui.feedback.hidden=false;render();ui.feedback.focus();
  };
  ui.canvas.addEventListener('click',event=>{
@@ -134,7 +140,7 @@ export function mountTideMetricContrast(root,{leave=()=>{}}={}){
  else window.addEventListener('resize',paint);
  return Object.freeze({
   show(){visible=true;root.hidden=false;render();ui.controls.focus();},
-  hide(){visible=false;stop();root.hidden=true;},
+  hide(){visible=false;stop();ui.feedback.querySelector('.ctb-route-next')?.remove();root.hidden=true;},
   resetVisit(){visible=false;stop();session.reset('guide',order());take='a';focus=0;ui.quiet.checked=false;root.hidden=true;render();},
  });
 }
