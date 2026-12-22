@@ -292,3 +292,13 @@ test('movement-to-percussion handoff has an S07 route and no locked prerequisite
   for(const q of ['步点换奏','ME-212','movement percussion handoff'])
     assert.ok(searchAtlas(rooms,q).some(x=>x.id===id),q);
 });
+
+test('Bunraku cue evidence is in S04, reachable in Chinese and English without room gates',()=>{
+  const id='bunraku-cue-evidence',rooms=atlasRooms(FIELD_STUDIES),route=rooms.find(r=>r.id===id);
+  assert.equal(route.file,id+'.html');
+  assert.equal(route.area,'culture');
+  assert.equal(route.specialist.id,'S04');
+  assert.deepEqual(route.before,['shamisen-tuning-studio','japanese-genre-cue-archive']);
+  assert.deepEqual(atlasRooms(FIELD_STUDIES.filter(x=>x.id===id))[0].before,[]);
+  for(const q of ['文乐接场','ソナエ','Bunraku cue'])assert.ok(searchAtlas(rooms,q).some(x=>x.id===id),q);
+});

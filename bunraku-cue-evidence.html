@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#261d2b">
+<meta name="description" content="区分文乐前奏和接场的舞台用途，安排原创声音示意，并用档案证据限制称名。">
+<title>文乐引声与接场台 · Overtone Music Academy</title>
+<link rel="icon" href="./assets/overtone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/bunraku-cue-evidence.css">
+<script type="module" src="./src/bunraku-cue-evidence.js"></script>
+</head><body>
+<a class="br-skip" href="#br-station-desk">跳到写入工作台</a>
+<header class="br-top"><a href="./index.html">← 返回音乐学院</a><span lang="en">OVERTONE / CULTURE WING</span></header>
+<main id="br-app" data-case="guide" data-station="role" data-role="" data-placement="" data-provenance="">
+ <header class="br-hero">
+  <div><p class="br-kicker" lang="en">STAGE CUES / ARCHIVE DESK</p><h1>文乐引声与接场台</h1>
+   <p>让同一段拨音在两条舞台线之间找到位置。太夫开始叙述和人物登场不是同一件事；接续剧情也不自动给一段录音定名。</p></div>
+  <nav class="br-modes" aria-label="选择舞台工单">
+   <button type="button" id="br-guide" aria-pressed="true">01 引导</button>
+   <button type="button" id="br-transfer" aria-pressed="false">02 独立换例</button>
+  </nav>
+ </header>
+ <div class="br-workroom">
+  <section class="br-panel br-atrium" aria-labelledby="br-floor-title">
+   <p class="br-kicker" lang="en">01 / CUE THE STAGE</p><h2 id="br-floor-title">太夫轨、拨音轨和人物标记</h2>
+   <p class="br-muted">在场景选择工位，再用台前踏板写入。也可以跳过画布，直接用原生按钮和下列时间线。</p>
+   <div id="br-frame"><canvas id="br-stage" data-targets="[]" aria-hidden="true" hidden></canvas></div>
+   <p id="br-fallback" class="br-fallback" hidden>画布不可用。原生工位、时间线和按钮仍可用于编辑、试听和核对。</p>
+   <nav class="br-stations" aria-label="三处文乐工位">
+    <button id="br-station-role" type="button" aria-pressed="true">舞台用途</button>
+    <button id="br-station-placement" type="button" aria-pressed="false">拨音落位</button>
+    <button id="br-station-provenance" type="button" aria-pressed="false">档案书签</button>
+   </nav>
+   <p id="br-reference-grid" class="br-muted br-reference-grid"></p>
+  </section>
+  <section class="br-panel br-console" aria-labelledby="br-desk-title">
+   <p class="br-kicker" lang="en">02 / MARK THE EVIDENCE</p>
+   <div id="br-station-desk" tabindex="-1"><h2 id="br-desk-title">舞台用途</h2><p id="br-case-title" class="br-case"></p><p id="br-task" class="br-muted"></p></div>
+   <details id="br-hint"><summary>打开引导：先确定太夫何时开始</summary>
+     <p>节目开段时，在太夫开始叙述前仅由三味线演奏的前奏，资料称为<span lang="ja">ソナエ</span>。人物未登场时，太夫却可能已经在叙述<span lang="ja">マクラ</span>。另一个过场例里，<span lang="ja">オクリ</span>承接剧情，但<span lang="ja">三重</span>也可能出现在过场。</p>
+   </details>
+   <div class="br-source-card" id="br-source-card" aria-labelledby="br-source-title">
+    <h3 id="br-source-title">当前工单的资料卡</h3><p id="br-source-text"></p>
+   </div>
+   <fieldset id="br-choice-set"><legend id="br-choice-title">挑选舞台用途</legend><p id="br-prompt" class="br-muted"></p><div id="br-choices"></div></fieldset>
+   <dl class="br-draft" aria-label="当前草稿">
+    <div><dt>舞台用途</dt><dd id="br-draft-role"></dd></div>
+    <div><dt>拨音落位</dt><dd id="br-draft-placement"></dd></div>
+    <div><dt>档案书签</dt><dd id="br-draft-provenance"></dd></div>
+   </dl>
+   <div class="br-actions"><button type="button" id="br-assess" disabled>核对当前草稿</button><button type="button" id="br-reset">清空本例</button></div>
+   <section id="br-receipt" class="br-receipt" data-state="idle" data-first="" aria-labelledby="br-receipt-title">
+    <h3 id="br-receipt-title">核对回执</h3><p id="br-feedback" role="status">三处写完后，才可核对当前工单。</p>
+    <ul id="br-grades" hidden><li id="br-grade-role"></li><li id="br-grade-placement"></li><li id="br-grade-provenance"></li></ul>
+    <p id="br-first" class="br-muted" hidden></p>
+   </section>
+  </section>
+ </div>
+ <section class="br-panel br-listen" aria-labelledby="br-audio-title">
+  <p class="br-kicker" lang="en">03 / LISTEN BY RAIL</p><h2 id="br-audio-title">同一段拨音放在什么位置</h2>
+  <p class="br-muted">太夫轨用中性声音标示发声区间，不是真人叙述；两处候选使用同一段原创拨音，不是义太夫节录音或辨认题。分听保留全段时钟，试听不计分。</p>
+  <div id="br-playback" class="br-playback" aria-label="试听舞台草稿"></div>
+  <p id="br-audio" class="br-muted br-transport" role="status" data-state="idle" data-scope="" data-heard="0">可以先听固定叙述标记。</p>
+  <div class="br-score"><h3>提交后的两条实际声轨</h3><p id="br-score-empty" class="br-muted">还没有可显示的提交；播放器不会公布标准答案。</p>
+   <div id="br-result" hidden><p class="br-evidence">下列时间窗来自实际提交的草稿，不是标准答案。结束点本身不属于该段。</p><ol id="br-trace" class="br-trace"></ol></div>
+  </div>
+ </section>
+ <footer class="br-footer">源站资料只提供文献链接，本练习不嵌入原声和谱页，不认定实际表演、录音或流派掌握。<nav aria-label="资料与关联练习"><a href="./shamisen-tuning-studio.html">相关练习：三味线换调弦台</a><a href="./japanese-genre-cue-archive.html">相关练习：同名档案分流台</a><a href="./learning-atlas.html#bunraku-cue-evidence">返回学院图谱</a><a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/shamisen/shikumi3.html">日本艺术文化振兴会：旋律用途</a><a href="https://www2.ntj.jac.go.jp/dglib/contents/learn/edc21/himotoku/d9/2b.html">同会：九段目导览</a><a href="https://koizumi.geidai.ac.jp/db/opentape/or033904/">东京艺术大学：档案 or033904</a></nav></footer>
+</main></body></html>

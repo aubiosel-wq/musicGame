@@ -46,6 +46,7 @@ export const SPECIALIST_PATHS=f([
   ['large-form-rehearsal','亲自搭两版十六小节配器、保持实音和结构，再复听真实局部对比。','配器 长曲式 再现 十六小节 两版 A/B 局部证据'],
  ]),
  path('S04','邦乐与世界音乐传习','分清具名传统、记谱约定与同样的音高；虚拟乐器不替代实技。',[
+  ['bunraku-cue-evidence','在看得见太夫边界的双轨上安放同一提示音，再区分职能与确切曲牌证据。','文乐 文楽 人形净琉璃 义太夫 ソナエ オクリ 太夫 舞台档案 Bunraku cue Gidayu'],
   ['shamisen-tuning-studio','在具体三弦模型中只改指定弦，并比较相同开放弦不能证明调弦相同。','三味线 三弦 本調子 二上り 三下り 调弦 开放弦 日本 邦乐 shamisen tuning honchoshi niagari sansagari'],
   ['javanese-gong-cycle','在两层环轨区分周期终锣与结构分句，从保留窗判断下一轮的入点。','爪哇 甘美兰 终锣 分句 再入 colotomic gongan Java'],
   ['adi-tala-entry-court','用卡纳提克八拍手势定位循环，再分别找入拍和跨环后的全新起音。','卡纳提克 印度 阿迪 塔拉 循环 细分 入拍 samam eduppu tala'],
