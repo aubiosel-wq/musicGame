@@ -6,7 +6,8 @@ const {createReadStream}=require('node:fs');
 const {stat}=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
-const root=path.resolve(__dirname,'..'),slug='lyric-prosody-stage';
+const source=path.resolve(__dirname,'..'),root=path.resolve(process.env.QA_STATIC_DIR||source),slug='lyric-prosody-stage';
+const staticMode=root!==source||Boolean(process.env.QA_STATIC);
 const port=Number(process.env.QA_PORT||4597),base='http://127.0.0.1:'+port, url=base+'/'+slug+'.html';
 let server;
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -15,13 +16,13 @@ const b=(p,i)=>p.locator('[data-index="'+i+'"]');
 const expected={a:[0,1,2,3,6,9,10],b:[0,1,2,4,5,7,10]};
 const guide={a:[0,3,4,5,7,9,10],b:[0,1,2,3,5,7,10]};
 async function launch(){
- if(!process.env.QA_STATIC){
+ if(!staticMode){
   server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
   return;
  }
  server=createServer(async(req,res)=>{
   const pathname=new URL(req.url,base).pathname;
-  const allowed=pathname==='/'+slug+'.html'||pathname==='/styles.css'||pathname==='/assets/overtone.svg'||pathname.startsWith('/src/'+slug);
+  const allowed=pathname==='/'+slug+'.html'||pathname==='/styles.css'||pathname==='/assets/overtone.svg'||/^\/src\/(?:lyric-prosody-stage|english-diphthong-tail)(?:[-a-z]+)?\.(?:js|css)$/.test(pathname);
   if(!allowed)return void res.writeHead(404).end();
   const abs=path.join(root,pathname);
   try{if(!(await stat(abs)).isFile())throw Error();}catch{return void res.writeHead(404).end();}
@@ -84,7 +85,7 @@ try{
    oscPrototype.start=function(t){const record=byNode.get(this)??{changes:[]};record.start=t;soundProbe.push(record);return originalStart.call(this,t);};
    oscPrototype.stop=function(t){if(typeof t==='number'){const record=byNode.get(this);if(record&&record.stop===undefined)record.stop=t;}return originalStop.call(this,t);};
  });
- if(!process.env.QA_STATIC){
+ if(!staticMode){
    await page.goto(base);
    await page.getByRole('button',{name:'Open navigation'}).tap();
    await page.locator('a[href="./'+slug+'.html"]').first().click();
@@ -131,7 +132,7 @@ try{
  assert.equal(await b(noCanvas,10).evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
  await $(noCanvas,'check').focus();await noCanvas.keyboard.press('Enter');assert.equal(await $(noCanvas,'checks').getAttribute('data-passed'),'true');
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({guidedTwoAlternates:true,projectedMobileStations:10,transferStartsBlank:true,transferWrongFocusRejected:true,
+ console.log(JSON.stringify({engine:'chromium',version:browser.version(),serve:root===source?'source':'static',guidedTwoAlternates:true,projectedMobileStations:10,transferStartsBlank:true,transferWrongFocusRejected:true,
   microtimingAndPitchEvents:{raw:22,a:14,b:14},sameTuneDifferentSyllableEnvelope:true,activeMobileStop:true,reducedIdle:true,noCanvasKeyboard:true,errors}));
 }finally{await browser?.close();if(server?.close)server.close();else server?.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
