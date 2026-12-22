@@ -2,14 +2,14 @@ const assert=require('node:assert/strict'),path=require('node:path');
 const {spawn}=require('node:child_process'),{createServer}=require('node:http'),{once}=require('node:events');
 const {createReadStream}=require('node:fs'),{stat}=require('node:fs/promises');
 const {chromium}=require('playwright');
-const root=path.resolve(__dirname,'..'),slug='reed-clef-rehearsal',port=Number(process.env.QA_PORT||4707);
+const source=path.resolve(__dirname,'..'),root=path.resolve(process.env.QA_STATIC_DIR||source),slug='reed-clef-rehearsal',port=Number(process.env.QA_PORT||4707);
 const base='http://127.0.0.1:'+port,url=base+'/'+slug+'.html';
 let host;
 async function launch(){
- if(!process.env.QA_STATIC){host=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});return;}
+ if(root===source&&!process.env.QA_STATIC){host=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});return;}
  host=createServer(async(req,res)=>{
   const p=new URL(req.url,base).pathname;
-  if(![slug+'.html','assets/overtone.svg'].includes(p.slice(1))&&!p.startsWith('/src/'+slug+'-')&&p!=='/src/'+slug+'.css')return void res.writeHead(404).end();
+  if(![slug+'.html','assets/overtone.svg'].includes(p.slice(1))&&!/^\/src\/(?:reed-clef-rehearsal|reed-horn-handoff)(?:[-a-z]+)?\.(?:js|css)$/.test(p))return void res.writeHead(404).end();
   const abs=path.resolve(root,'.'+p);try{if(!abs.startsWith(root+'/')||!(await stat(abs)).isFile())throw Error();}catch{return void res.writeHead(404).end();}
   res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'})[path.extname(abs)]);
   createReadStream(abs).pipe(res);
@@ -157,6 +157,6 @@ async function proof(page){
   await $(no,'draft').focus();await no.keyboard.press('Enter');
   assert.match(await $(no,'audio').innerText(),/声音不可用.*不是试听/);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({performed,rawWaveforms:waves,projectedTouchDrag320:true,distinctLegibilityFailure:true,twoHeldOutLayouts:true,nativeNoCanvasNoAudio:true,errors}));
+  console.log(JSON.stringify({engine:'chromium',version:browser.version(),serve:root===source?'source':'static',performed,rawWaveforms:waves,projectedTouchDrag320:true,distinctLegibilityFailure:true,twoHeldOutLayouts:true,nativeNoCanvasNoAudio:true,errors}));
  }finally{await browser?.close();if(host?.close)host.close();else host?.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
