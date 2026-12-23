@@ -1,10 +1,35 @@
 'use strict';
-const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{resolve}=require('node:path'),crypto=require('node:crypto'),{chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{resolve}=require('node:path'),crypto=require('node:crypto'),{readFile}=require('node:fs/promises'),pw=require('playwright');
 const root=resolve(__dirname,'..'),host='127.0.0.1',port=Number(process.env.QA_PORT||4977);
-const beforeRoot=process.env.QA_ATLAS_BEFORE,urls={a:'http://'+host+':'+port,b:'http://'+host+':'+(port+1)};
-const servers=[spawn('python3',['-m','http.server',String(port),'--bind',host],{cwd:resolve(root,'dist'),stdio:'ignore'})];
-if(beforeRoot)servers.push(spawn('python3',['-m','http.server',String(port+1),'--bind',host],{cwd:beforeRoot,stdio:'ignore'}));
-const sleep=n=>new Promise(r=>setTimeout(r,n));
+const beforeRoot=process.env.QA_ATLAS_BEFORE,staticRoot=resolve(process.env.QA_STATIC_DIR||resolve(root,'dist'));
+assert.ok(Number.isInteger(port)&&port>0&&port+(beforeRoot?1:0)<=65535,'Invalid Atlas port');
+const urls={a:'http://'+host+':'+port,b:'http://'+host+':'+(port+1)};
+const engine=process.env.QA_BROWSER||process.env.QA_ENGINE||process.env.ENGINE||'chromium';
+assert.ok(['chromium','webkit'].includes(engine),'Unsupported browser: '+engine);
+const servers=[];
+function bindStatic(dir,endpoint){
+ const child=spawn('python3',['-u','-m','http.server',String(endpoint),'--bind',host],{
+  cwd:dir,stdio:['ignore','pipe','pipe'],
+ });
+ servers.push(child);
+ return new Promise((resolveReady,rejectReady)=>{
+  let output='',stderr='',done=false;
+  const finish=error=>{
+   if(done)return;
+   done=true;clearTimeout(timer);
+   if(error)rejectReady(error);else resolveReady();
+  };
+  const timer=setTimeout(()=>finish(new Error('Owned Atlas listener did not announce readiness on '+endpoint+': '+stderr)),5000);
+  child.stdout.on('data',bytes=>{
+   if(done)return;
+   output=(output+bytes).slice(-4096);
+   if(output.split(/\r?\n/).some(line=>line.startsWith('Serving HTTP on '+host+' port '+endpoint+' (')))finish();
+  });
+  child.stderr.on('data',bytes=>{if(!done)stderr=(stderr+bytes).slice(-4096);});
+  child.once('error',finish);
+  child.once('close',(code,signal)=>finish(new Error('Owned Atlas listener exited before binding '+endpoint+' ('+(signal||code)+'): '+stderr)));
+ });
+}
 const initializer=flags=>{
  if(flags.noIntersection)Object.defineProperty(window,'IntersectionObserver',{value:undefined,configurable:true});
  if(flags.noCanvas)HTMLCanvasElement.prototype.getContext=()=>null;
@@ -30,12 +55,20 @@ const initializer=flags=>{
 (async()=>{
  let browser;
  try{
-  for(const site of [urls.a,...(beforeRoot?[urls.b]:[])]){
-   let ok=false;for(let i=0;i<100&&!ok;i++){try{ok=(await fetch(site+'/learning-atlas.html')).ok;}catch{}if(!ok)await sleep(40);}
-   assert.ok(ok,site);
+  const served=[];
+  for(const [site,dir,endpoint] of [[urls.a,staticRoot,port],...(beforeRoot?[[urls.b,beforeRoot,port+1]]:[])]){
+   await bindStatic(dir,endpoint);
+   const response=await fetch(site+'/learning-atlas.html',{signal:AbortSignal.timeout(5000)});
+   assert.equal(response.status,200,site);
+   const bytes=Buffer.from(await response.arrayBuffer());
+   assert.deepEqual(bytes,await readFile(resolve(dir,'learning-atlas.html')),'Served wrong Atlas HTML: '+site);
+   served.push({baseline:site===urls.b,ownedLoopback:true,atlasSha256:crypto.createHash('sha256').update(bytes).digest('hex')});
   }
-  const engine=process.env.ENGINE==='webkit'?'webkit':'chromium';
-  browser=await(engine==='webkit'?webkit.launch():chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}));
+  browser=await pw[engine].launch({
+   executablePath:process.env.BROWSER_EXECUTABLE||process.env.BROWSER_EXECUTABLE_PATH||undefined,
+   ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{}),
+  });
+  assert.equal(browser.browserType().name(),engine);
   const source=await import(resolve(root,'src/field-studies.js'));
   const model=await import(resolve(root,'src/learning-atlas-model.js'));
   const scene=await import(resolve(root,'src/learning-atlas-scene.js'));
@@ -199,7 +232,7 @@ const initializer=flags=>{
    assert.equal(match.length,2);assert.equal(match[0].img,match[1].img,'visible map must retain identical pixels for this fixed region');
   }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({engine,version:browser.version(),rooms:all.length,shots,nativeHitAfterOffscreenUpdate:true,firstRealTapWithActualObserverRecordHeld:true,servedDoorSets,orientations,pinch,nativeZoom,forcedPaints,
+  console.log(JSON.stringify({engine,version:browser.version(),serve:'static',served,rooms:all.length,shots,nativeHitAfterOffscreenUpdate:true,firstRealTapWithActualObserverRecordHeld:true,servedDoorSets,orientations,pinch,nativeZoom,forcedPaints,
    eagerCompatibilityFallback:true,canvasFreeKeyboard:true,storageVerified:true,idleDrawSuppressed:true,errors},null,2));
  }finally{await browser?.close();for(const p of servers)p.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

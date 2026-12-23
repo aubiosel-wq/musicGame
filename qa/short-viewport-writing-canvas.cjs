@@ -7,6 +7,7 @@ const path=require('node:path');
 const playwright=require('playwright');
 const root=path.resolve(process.env.QA_TREE||path.join(__dirname,'..'));
 const engine=process.env.QA_BROWSER||'chromium',port=+(process.env.QA_PORT||5472);
+if(!['chromium','webkit'].includes(engine))throw new Error('Unsupported QA engine '+engine);
 const address='http://127.0.0.1:'+port;
 const rooms=[
  {slug:'root-bass-transcription',prefix:'rbt',pick:'58',attribute:'data-bass',marker:'#rbt-rows [data-slot="1"]'},
@@ -23,6 +24,7 @@ async function open(browser,room,{w=320,h=568,denied=false,forced=false,touch=fa
    document.addEventListener('pointerdown',e=>{if(e.isTrusted)window.roomTouchEvents.push([e.target.id,e.pointerType]);},true);
  },{denied});
  await p.goto(address+'/'+room.slug+'.html');
+ assert.equal(await p.evaluate(()=>matchMedia('(forced-colors: active)').matches),forced);
  const q=id=>p.locator('#'+room.prefix+'-'+id);
  await q('score').locator('svg').waitFor();
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w);
@@ -109,10 +111,9 @@ async function tall(browser,room){
  try{
   const ready=await Promise.race([once(srv.stdout,'data').then(([s])=>String(s)),once(srv,'exit').then(([c])=>{throw Error('Fixture server exited: '+c);})]);
   assert.ok(ready.includes(String(port)));
-  b=await playwright[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']}:{});
+  b=await playwright[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||process.env.BROWSER_EXECUTABLE_PATH||undefined,...(engine==='chromium'?{args:['--no-sandbox','--disable-dev-shm-usage']}:{})});
   const results=[];
-  for(const room of rooms)results.push(await compact(b,room),await fallback(b,room),await tall(b,room),
-   ...(engine==='chromium'?[await fallback(b,room,{forced:true})]:[]));
+  for(const room of rooms)results.push(await compact(b,room),await fallback(b,room),await tall(b,room),await fallback(b,room,{forced:true}));
   console.log(JSON.stringify({engine,version:b.version(),softwareOnly:true,results}));
  }finally{await b?.close();srv.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
