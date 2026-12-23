@@ -104,7 +104,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'guitar-sustain-atelier') return ['guitar-sustain-atelier.cjs', 'guitar-sustain-pcm.cjs', 'guitar-harmonic-nodes.cjs', 'guitar-harmonic-nodes-pcm.cjs'];
     if (id === 'listening-experiment') return ['listening-experiment.cjs', 'listening-attrition.cjs', 'listening-distribution.cjs'];
     if (id === 'curation-walk') return ['curation-walk.cjs', 'curation-relocation.cjs'];
-    if (id === 'classroom-evidence-lab') return ['classroom-evidence-lab.cjs', 'classroom-evidence-lab-pcm.cjs', 'classroom-prompt-fade.cjs'];
+    if (id === 'classroom-evidence-lab') return ['classroom-evidence-lab.cjs', 'classroom-evidence-lab-pcm.cjs', 'classroom-prompt-fade.cjs', 'classroom-delay-audit.cjs'];
     if (id === 'score-coverage-stage') return ['score-coverage-stage.cjs', 'score-coverage-stage-pcm.cjs'];
     if (id === 'choral-repertoire-hall') return ['choral-repertoire-hall.cjs', 'choral-repertoire-hall-pcm.cjs', 'choir-register-contrast.cjs', 'choir-register-contrast-pcm.cjs'];
     if (id === 'occlusion-routing-corridor') return ['occlusion-routing-corridor.cjs', 'occlusion-routing-corridor-pcm.cjs'];

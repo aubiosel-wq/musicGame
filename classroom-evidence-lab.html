@@ -49,6 +49,37 @@
    <summary>扩展工作坊 · 提示撤除观察台</summary>
    <div id="cpf-host"></div>
   </details>
+  <details id="cda-annex" class="cpf cda">
+   <summary>扩展工作坊 · 复测排程台</summary>
+   <div id="cda-host"></div>
+  </details>
+  <script type="module">
+    const annex=document.getElementById('cda-annex'),host=document.getElementById('cda-host');
+    let loading=false;
+    const openAudit=()=>{
+      if(!annex.open||loading)return;
+      loading=true;
+      const status=document.createElement('p');status.setAttribute('role','status');
+      status.textContent='正在打开复测排程台…';host.replaceChildren(status);
+      const css=document.createElement('link');
+      css.rel='stylesheet';css.href='/src/classroom-delay-audit.css';
+      const ready=new Promise((resolve,reject)=>{
+        css.addEventListener('load',resolve,{once:true});
+        css.addEventListener('error',reject,{once:true});
+      });
+      document.head.append(css);
+      Promise.all([ready,import('/src/classroom-delay-audit-game.js')]).then(([,mod])=>{
+        mod.mountDelayAudit(annex,host);
+      }).catch(()=>{
+        css.remove();
+        loading=false;
+        status.textContent='选练暂未加载。原教室仍可使用，可合上再打开，或刷新后重试。';
+        host.replaceChildren(status);
+      });
+    };
+    annex.addEventListener('toggle',openAudit);
+    openAudit();
+  </script>
   <footer class="cel-foot">原谱、声音和课堂回应均为原创示意，不含实际学生或录音。这里核对的是本练习的判断与新谱作答，并非学生能力或正式课程成绩。</footer>
  </main>
 </body></html>
