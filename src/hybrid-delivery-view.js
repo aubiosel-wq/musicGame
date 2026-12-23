@@ -106,7 +106,9 @@ export function mountHybridDelivery(panel,{proof,clockDraft,isCurrent,onClose}) 
       </div>
       <section class="hbd-result" tabindex="-1" aria-label="本地封包核对结果" hidden>
         <h6 class="hbd-outcome"></h6><ul class="hbd-scores"></ul>
+        <button type="button" id="hbd-hybrid-receiving-open" class="hbd-action" aria-controls="hbd-hybrid-receiving-panel" aria-expanded="false" hidden disabled>接续：同源交班包收件核验</button>
       </section>
+      <section id="hbd-hybrid-receiving-panel" aria-label="同源交班包收件核验" hidden></section>
       <p class="hbd-status" role="status" aria-atomic="true"></p>
     </section>`;
 
@@ -201,8 +203,62 @@ export function mountHybridDelivery(panel,{proof,clockDraft,isCurrent,onClose}) 
     win.URL.revokeObjectURL(pending.url);
     if (!disposed) refreshDownload();
   }
+  // A trusted current packaging result leases this optional receiving drill.
+  // Rechecking identical values invalidates both async module and byte work.
+  let receivingEpoch=0,receivingMount=null,receivingModule=null;
+  const receivingGate=q('#hbd-hybrid-receiving-open'),receivingPanel=q('#hbd-hybrid-receiving-panel');
+  function currentReceivingDraft() {
+    return live()&&acceptedDraft===draft ? acceptedDraft : null;
+  }
+  function refreshReceiving() {
+    receivingGate.hidden=receivingGate.disabled=!currentReceivingDraft();
+  }
+  function closeReceiving({focus=false}={}) {
+    receivingEpoch++;
+    const mounted=receivingMount;receivingMount=null;mounted?.dispose();
+    receivingPanel.hidden=true;receivingPanel.removeAttribute('aria-busy');receivingPanel.replaceChildren();
+    receivingGate.setAttribute('aria-expanded','false');refreshReceiving();
+    if(focus&&!receivingGate.hidden)receivingGate.focus();
+  }
+  function loadReceiving() {
+    if(receivingModule)return receivingModule;
+    const css=doc.createElement('link');
+    css.rel='stylesheet';css.href=new URL('./hybrid-receiving-view.css',import.meta.url).href;
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});css.addEventListener('error',reject,{once:true});
+    });
+    doc.head.append(css);
+    receivingModule=Promise.all([styled,import('./hybrid-receiving-model.js'),import('./hybrid-receiving-view.js')])
+      .then(([,model,view])=>({model,view})).catch(error=>{css.remove();receivingModule=null;throw error;});
+    return receivingModule;
+  }
+  async function openReceiving(event) {
+    if(!trusted(event))return;
+    const approved=currentReceivingDraft();
+    if(!approved||!receivingPanel.hidden)return;
+    const opened=++receivingEpoch;
+    const valid=()=>receivingEpoch===opened&&currentReceivingDraft()===approved&&!receivingPanel.hidden&&receivingPanel.isConnected;
+    const title=doc.createElement('h5');title.tabIndex=-1;title.textContent='正在准备收件核验台…';
+    receivingPanel.hidden=false;receivingPanel.setAttribute('aria-busy','true');receivingPanel.replaceChildren(title);
+    receivingGate.setAttribute('aria-expanded','true');title.focus();
+    try {
+      const {model,view}=await loadReceiving();
+      if(!valid())return;
+      const prepared=await model.prepareHybridReceiving(proof,clockDraft,approved);
+      if(!valid())return;
+      if(!prepared)throw new Error('Source package unavailable');
+      receivingPanel.removeAttribute('aria-busy');
+      receivingMount=view.mountHybridReceiving(receivingPanel,{prepared,isCurrent:valid,
+        onClose:()=>{if(valid())closeReceiving({focus:true});}});
+    } catch {
+      if(!valid())return;
+      closeReceiving({focus:true});
+      announce('收件核验暂未加载，当前封包结果未改变，可重试。');
+    }
+  }
   function invalidate() {
     acceptedDraft=null;
+    closeReceiving();
     release();
     result.hidden=true;
     delete result.dataset.hbdOutcome;
@@ -262,9 +318,11 @@ export function mountHybridDelivery(panel,{proof,clockDraft,isCurrent,onClose}) 
     result.dataset.hbdOutcome=grade.passed?'pass':'retry';
     result.hidden=false;
     refreshDownload();
+    refreshReceiving();
     result.focus();
     announce(grade.passed ? '核对通过。下载仍需手动请求。' : '核对未通过，尚不能下载。');
   });
+  listen(receivingGate,'click',event=>{void openReceiving(event);});
   listen(download,'click',event=>{
     if (!trusted(event) || acceptedDraft===null || acceptedDraft!==draft || ticket!==null) return;
     let anchor=null;
