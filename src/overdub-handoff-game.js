@@ -93,6 +93,8 @@ export function mountOverdubHandoff(root, host) {
     </div>
     <button type="button" id="odh-send-patch-open" aria-controls="odh-send-patch-host" aria-expanded="false" hidden disabled>接续：推子前后派送台</button>
     <section id="odh-send-patch-host" aria-labelledby="sdp-title" hidden></section>
+    <button type="button" id="odh-dual-clock-open" aria-controls="odh-dual-clock-panel" aria-expanded="false" hidden disabled>接续：MIDI 与采样双时钟台</button>
+    <section id="odh-dual-clock-panel" aria-label="双时钟交班台" hidden></section>
     <p id="odh-status" role="status" aria-atomic="true"></p>
     <p class="odh-source">教学背景：<a href="https://college.berklee.edu/courses/cw-422" rel="noopener noreferrer" target="_blank">Berklee CW-422</a> 把程序音序与真实乐器加录结合。本关只练习固定音序上的放置、听审和交班核对，不验收棚录、设备、DAW 或真实版权。</p>
   `;
@@ -110,12 +112,59 @@ export function mountOverdubHandoff(root, host) {
   // Receipt textarea contents and DOM state are displays, not trust inputs.
   let patchProof=null, patchMount=null, patchModule=null, patchEpoch=0;
 
+  let clockMount=null, clockModule=null, clockEpoch=0;
+  function closeClock({focus=false}={}) {
+    clockEpoch+=1;
+    const mount=clockMount;clockMount=null;mount?.dispose();
+    const gate=$('dual-clock-open'),panel=$('dual-clock-panel');
+    panel.hidden=true;panel.removeAttribute('aria-busy');panel.replaceChildren();
+    gate.setAttribute('aria-expanded','false');
+    gate.hidden=gate.disabled=!currentPatchProof();
+    if (focus && !gate.hidden) gate.focus();
+  }
+  function loadClock() {
+    if (clockModule) return clockModule;
+    const css=document.createElement('link');
+    css.rel='stylesheet';css.href=new URL('./dual-clock-view.css',import.meta.url).href;
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});
+      css.addEventListener('error',reject,{once:true});
+    });
+    document.head.append(css);
+    clockModule=Promise.all([styled,import('./dual-clock-view.js')])
+      .then(([,mod])=>mod).catch(error=>{css.remove();clockModule=null;throw error;});
+    return clockModule;
+  }
+  async function openClock(event) {
+    if (!event.isTrusted) return;
+    const proof=currentPatchProof(),gate=$('dual-clock-open'),panel=$('dual-clock-panel');
+    if (!proof || !panel.hidden) return;
+    closePatch({revoke:false});
+    const opened=++clockEpoch;
+    const valid=()=>clockEpoch===opened && currentPatchProof()===proof;
+    const title=create('h3','正在打开 MIDI 与采样双时钟台…');
+    title.tabIndex=-1;
+    panel.hidden=false;panel.setAttribute('aria-busy','true');panel.replaceChildren(title);
+    gate.setAttribute('aria-expanded','true');title.focus();
+    try {
+      const mod=await loadClock();
+      if (!valid()) return;
+      panel.removeAttribute('aria-busy');
+      clockMount=mod.mountDualClock(panel,{proof,isCurrent:valid,
+        onClose:()=>{if(valid())closeClock({focus:true});}});
+    } catch {
+      if (!valid()) return;
+      closeClock({focus:true});
+      message('双时钟台暂未加载。加录交班单未改变，可重试。');
+    }
+  }
+
   function currentPatchProof() {
     return root.open && !document.hidden && activePlay==='none' ? patchProof : null;
   }
   function closePatch({revoke=true,focus=false}={}) {
     patchEpoch+=1;
-    if (revoke) patchProof=null;
+    if (revoke) {patchProof=null;closeClock();}
     const mount=patchMount;patchMount=null;mount?.dispose();
     const gate=$('send-patch-open'),panel=$('send-patch-host');
     panel.hidden=true;panel.removeAttribute('aria-busy');panel.replaceChildren();
@@ -140,6 +189,7 @@ export function mountOverdubHandoff(root, host) {
     if (!event.isTrusted) return;
     const proof=currentPatchProof(),gate=$('send-patch-open'),panel=$('send-patch-host');
     if (!proof || !panel.hidden) return;
+    closeClock();
     const opened=++patchEpoch;
     const valid=()=>patchEpoch===opened && currentPatchProof()===proof;
     const title=create('h3','正在打开推子前后派送台…');
@@ -341,6 +391,7 @@ export function mountOverdubHandoff(root, host) {
       if (event.isTrusted && !document.hidden) {
         patchProof=completed;
         $('send-patch-open').hidden=$('send-patch-open').disabled=false;
+        $('dual-clock-open').hidden=$('dual-clock-open').disabled=false;
       }
     }
     result.focus();
@@ -394,6 +445,7 @@ export function mountOverdubHandoff(root, host) {
   });
   $('check').addEventListener('click',check);
   $('send-patch-open').addEventListener('click',openPatch);
+  $('dual-clock-open').addEventListener('click',openClock);
   for (const m of ['audio','silent']) $('mode-'+m).addEventListener('click',()=>chooseMode(m));
   for (const side of ['a','b']) {
     $('play-'+side).addEventListener('click',event=>{if(event.isTrusted)start(side);});
