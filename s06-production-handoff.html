@@ -47,4 +47,35 @@
 </div>
 </div>
 <footer class="hf-quiet hf-limit">两卷名称、时间、事件与 3D 场景均由本应用原创，未用真实或历史媒资。只核对一张模拟交班单：不发送文件，不导入音轨，不记录他课成绩，不标定设备。转交后的配乐与实时指挥仍需另做。</footer>
+<details id="odh-open" class="hf-desk" style="margin:12px 0">
+<summary>扩展工作坊 · 加录交班台</summary>
+<div id="odh-host"></div>
+</details>
+<script type="module">
+  const annex=document.getElementById('odh-open'),host=document.getElementById('odh-host');
+  let loading=false;
+  function openOverdub(){
+    if(!annex.open||loading)return;
+    loading=true;
+    const status=document.createElement('p');
+    status.setAttribute('role','status');
+    status.textContent='正在打开加录交班台…';
+    host.replaceChildren(status);
+    const css=document.createElement('link');
+    css.rel='stylesheet';css.href='./src/overdub-handoff.css';
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});css.addEventListener('error',reject,{once:true});
+    });
+    document.head.append(css);
+    Promise.all([styled,import('./src/overdub-handoff-game.js')]).then(([,mod])=>{
+      mod.mountOverdubHandoff(annex,host);
+    }).catch(()=>{
+      css.remove();loading=false;
+      status.textContent='选练暂未加载。原锁画台仍可使用；可合上重开，或刷新后重试。';
+      host.replaceChildren(status);
+    });
+  }
+  annex.addEventListener('toggle',openOverdub);
+  openOverdub();
+</script>
 </main></body></html>

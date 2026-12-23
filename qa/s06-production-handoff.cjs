@@ -1,7 +1,10 @@
-// Verify the actual room in standalone local Chromium; no registry dependency.
-const assert=require('node:assert/strict'),{chromium}=require('playwright'),{createServer}=require('node:http'),{once}=require('node:events');
+// Verify the original room in either declared local browser; no registry dependency.
+const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright'),{createServer}=require('node:http'),{once}=require('node:events');
 const {readFile,mkdir}=require('node:fs/promises'),{resolve}=require('node:path'),{pathToFileURL}=require('node:url');
-const root=resolve(__dirname,'..'),port=+(process.env.QA_PORT||4681),capture=process.env.CAPTURE_DIR;
+const engine=process.env.QA_BROWSER||'chromium';
+const launcher={chromium,webkit}[engine];
+assert.ok(launcher,'Set QA_BROWSER=chromium or webkit');
+const root=resolve(process.env.QA_STATIC_DIR||resolve(__dirname,'..')),port=+(process.env.QA_PORT||4681),capture=process.env.CAPTURE_DIR;
 const url='http://127.0.0.1:'+port+'/s06-production-handoff.html';
 const MIME={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml'};
 const host=createServer(async(req,res)=>{
@@ -39,7 +42,7 @@ async function score(p,cues,a,b){
  let browser;
  try{
   host.listen(port,'127.0.0.1');await once(host,'listening');
-  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  browser=await launcher.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--disable-dev-shm-usage']}: {})});
   const {deskLayout}=await import(pathToFileURL(resolve(root,'src/s06-production-handoff-scene.js')).href);
   const errors=[],assets=[];
   const p=await browser.newPage({viewport:{width:390,height:650},hasTouch:true,reducedMotion:'reduce'});
@@ -127,7 +130,7 @@ async function score(p,cues,a,b){
   await locator(short,'issue').press('Enter');assert.deepEqual(JSON.parse(await locator(short,'packet').inputValue()),packet);
   await photo(short,'320-native-forced-ready');
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({s06ProductionHandoffMetadataOnly:true,readyCreatesExplicitPacket:true,heldCorrectButNoPacket:true,
+  console.log(JSON.stringify({engine,version:browser.version(),s06ProductionHandoffMetadataOnly:true,readyCreatesExplicitPacket:true,heldCorrectButNoPacket:true,
     oldCZeroCannotMasquerade:true,packetInvalidatesOnEdit:true,receiptDoesNotWriteStoredState:true,projectedTouch390:true,
     nativeNoCanvasForced320:true,desktop1440:true,lockedCuts:packet.cuts,silence:packet.silence,errors},null,2));
  }finally{await browser?.close();host.close();}
