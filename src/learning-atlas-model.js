@@ -156,6 +156,21 @@ const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
     '双簧换管桥','英国管','英國管','英国管换管','双簧管换英国管',
     'english horn','english horn doubling','cor anglais',
   ]),
+  'two-hand-lab': Object.freeze([
+    '多谱号键盘缩编台','多谱号键盘缩编','多譜號鍵盤縮編',
+    'open score keyboard reduction','mixed clef keyboard reduction',
+  ]),
+  'bowing-rail-studio': Object.freeze([
+    '单音震音接力台','单音震音','單音震音','measured tremolo','unmeasured tremolo',
+  ]),
+  'cadence-workshop': Object.freeze([
+    // Both terms locate a comparison exercise, not interchangeable labels.
+    '乐句共享接点台','乐句共享接点','樂句共享接點','phrase overlap','phrase elision',
+  ]),
+  'listening-experiment': Object.freeze([
+    '同均值分布台','同均值分布','相同均值不同分布',
+    'same mean different distribution','onset error distribution',
+  ]),
 });
 
 const SEARCH_ALIASES = Object.freeze({

@@ -2,7 +2,8 @@ import test from 'node:test';
 import a from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {FIELD_STUDIES} from '../src/field-studies.js';
-import {atlasRooms,searchAtlas} from '../src/learning-atlas-model.js';
+import {DISTRICTS,atlasRooms,createAtlasSearchIndex,exactAnnexSearchRoom,searchAtlas} from '../src/learning-atlas-model.js';
+import {createAcademyStudyMatcher} from '../src/academy-study-filter-model.js';
 import {attachedPractice,attachedPractices,searchAtlasWithAttachments,searchMatchedAnnex} from '../src/atlas-attached-practices.js';
 
 const expected={
@@ -21,6 +22,18 @@ const detailLaunchers=[
  ['lyric-prosody-stage','lyric-prosody-stage.html','edt-entry','edt-room','双元音尾滑音轨','English diphthong'],
  ['reed-clef-rehearsal','reed-clef-rehearsal.html','rhh-entry','rhh-room','双簧换管桥','cor anglais'],
 ];
+const recentLaunchers=[
+ ['two-hand-lab','score','osk-entry','osk-room','多谱号键盘缩编台',
+  ['多谱号键盘缩编','多譜號鍵盤縮編','open score keyboard reduction','mixed clef keyboard reduction',
+   '  ＯＰＥＮ　ＳＣＯＲＥ ＫＥＹＢＯＡＲＤ　ＲＥＤＵＣＴＩＯＮ  ']],
+ ['bowing-rail-studio','stage','btr-open','btr-room','单音震音接力台',
+  ['单音震音','單音震音','measured tremolo','unmeasured tremolo','ＭＥＡＳＵＲＥＤ—ＴＲＥＭＯＬＯ']],
+ ['cadence-workshop','score','phg-open','phg-room','乐句共享接点台',
+  ['乐句共享接点','樂句共享接點','phrase overlap','phrase elision','ＰＨＲＡＳＥ　ＥＬＩＳＩＯＮ']],
+ ['listening-experiment','field','ld-open','ld-annex','同均值分布台',
+  ['同均值分布','相同均值不同分布','same mean different distribution','onset error distribution',
+   '  ＯＮＳＥＴ／ＥＲＲＯＲ　ＤＩＳＴＲＩＢＵＴＩＯＮ  ']],
+];
 const text=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dataset=atlasRooms(FIELD_STUDIES);
 const directRoom=dataset.find(x=>x.id==='masking-control');
@@ -28,7 +41,7 @@ const directRoom=dataset.find(x=>x.id==='masking-control');
 test('preserve four legacy routes and only link to known existing parent rooms',()=>{
  a.equal(FIELD_STUDIES.filter(x=>x.id==='learning-atlas').length,1);
  a.equal(dataset.length,FIELD_STUDIES.length-1);
- a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set([...added,...detailLaunchers].map(x=>x[0])),directRoom.id].sort());
+ a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set([...added,...detailLaunchers,...recentLaunchers].map(x=>x[0])),directRoom.id].sort());
  for(const [id,[file,launcher,panel,title]] of Object.entries(expected)){
   const rooms=FIELD_STUDIES.filter(x=>x.id===id);
   a.equal(rooms.length,1);a.equal(rooms[0].file,file);
@@ -42,6 +55,70 @@ test('preserve four legacy routes and only link to known existing parent rooms',
   a.ok(button.includes('aria-expanded="false"'));a.ok(button.includes('aria-controls="'+panel+'"'));
   const target=html.match(new RegExp('<section\\b(?=[^>]*id="'+panel+'")[^>]+>'))?.[0];a.ok(/\shidden\b/.test(target));
   a.ok(html.indexOf(button)<html.indexOf(target),'launcher must precede and be outside the hidden annex');
+ }
+});
+
+test('M435 exact recent practices resolve to visible closed native summaries in the original districts',()=>{
+ const academy=createAcademyStudyMatcher(FIELD_STUDIES);
+ const atlas=createAtlasSearchIndex(dataset,{lazy:true});
+ for(const [id,area,launcher,panel,title,terms] of recentLaunchers){
+  const file=id+'.html',room=dataset.find(x=>x.id===id);
+  a.deepEqual([room.file,room.area],[file,area]);
+  a.equal(FIELD_STUDIES.filter(x=>x.id===id&&x.file===file).length,1);
+  a.ok(!FIELD_STUDIES.some(x=>x.id===launcher||x.file===launcher+'.html'));
+  const [route]=attachedPractices(room);
+  a.equal(attachedPractices(room).length,1);
+  a.deepEqual([route.title,route.launcher,route.href,route.exactTerms,route.openDirect],
+   [title,launcher,'/'+file+'#'+launcher,true,undefined]);
+  a.equal(attachedPractice({...room,file:'/'+file}),null);
+  const html=text(file);
+  a.equal(html.match(new RegExp('id="'+launcher+'"','g'))?.length,1);
+  const closed=html.match(new RegExp('<details\\b(?=[^>]*id="'+panel+'")[^>]*>'));
+  a.ok(closed&&!/\s(?:open|hidden|inert)(?:\s|=|>)/.test(closed[0]),'annex starts closed and available');
+  const summary=html.slice(closed.index+closed[0].length).trimStart();
+  a.match(summary,new RegExp('^<summary\\b(?=[^>]*id="'+launcher+'")[^>]*>'+title+'[^<]*</summary>'));
+  for(const query of [title,...terms]){
+   a.equal(exactAnnexSearchRoom(query),id,query);
+   a.deepEqual(searchMatchedAnnex(query),{roomId:id,title},query);
+   a.deepEqual(searchAtlasWithAttachments(dataset,query),[room],query);
+   a.deepEqual([...academy(query).ids],[id],query);
+   for(const {id:district} of DISTRICTS){
+    a.deepEqual(atlas(query,r=>r.area===district),district===area?[room]:[],query+' Atlas '+district);
+    a.deepEqual([...academy(query,district).ids],district===area?[id]:[],query+' Academy '+district);
+   }
+  }
+ }
+});
+
+test('M435 whole-phrase aliases do not extend partial, combined or historical room search results',()=>{
+ const recent=new Set(recentLaunchers.map(([id])=>id));
+ const prior=room=>{
+  if(!recent.has(room.id))return room;
+  const {searchAliases,...rest}=room;
+  return rest;
+ };
+ const priorAtlas=createAtlasSearchIndex(dataset.map(prior),{lazy:true});
+ const nextAtlas=createAtlasSearchIndex(dataset,{lazy:true});
+ const byId=new Map(dataset.map(x=>[x.id,x]));
+ const oldAcademy=createAtlasSearchIndex(FIELD_STUDIES.map(entry=>({
+  ...prior(byId.get(entry.id)??entry),rank:'  ',
+ })),{ranked:false,lazy:true});
+ const nextAcademy=createAcademyStudyMatcher(FIELD_STUDIES);
+ const ids=rooms=>rooms.map(x=>x.id);
+ const historical=new Set([...FIELD_STUDIES.flatMap(({id,title})=>[id,title]),
+  '键盘','缩编','多谱号','弓','震音','tremolo','open score','mixed clef','phrase','overlap','elision',
+  '均值','分布','onset error','error distribution','phrase overlap study',
+  'measured tremolo 学院','单音震音 同均值分布','多譜號 keyboard reduction',
+  '元音','双元音','英国管','signal detection theory','终止四六','6/8 与 3/4']);
+ a.ok(historical.size>445);
+ for(const query of historical){
+  a.deepEqual(ids(nextAtlas(query)),ids(priorAtlas(query)),query+' Atlas');
+  a.deepEqual([...nextAcademy(query).ids],ids(oldAcademy(query)),query+' Academy');
+  a.ok(!recent.has(searchMatchedAnnex(query)?.roomId),query+' does not select a recent annex');
+ }
+ for(const [,,,,title,terms] of recentLaunchers)for(const query of [title,...terms]){
+  a.deepEqual(priorAtlas(query),[],query+' prior Atlas');
+  a.deepEqual(oldAcademy(query),[],query+' prior Academy');
  }
 });
 
