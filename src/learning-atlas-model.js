@@ -147,6 +147,11 @@ const DESCRIPTIONS = Object.freeze({
 
 // Reviewed course vocabulary for registered rooms only. Store these in the
 // search normalizer's canonical form so no alias needs per-room normalization.
+export const DUAL_CLOCK_ANNEX_ALIASES = Object.freeze([
+  'midi 与采样双时钟台','midi与采样双时钟台','双时钟交班台','midi 與採樣雙時鐘台',
+  'midi audio dual clock','midi sample dual clock','dual clock handoff',
+]);
+
 const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
   'lyric-prosody-stage': Object.freeze([
     '双元音尾滑音轨','双元音','英语双元音','英文双元音','雙元音','英語雙元音','英文雙元音',
@@ -174,6 +179,7 @@ const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
   's06-production-handoff': Object.freeze([
     '原创制作三站','加录交班台','推子前后派送台','同原点分轨交班','同原点分轨交班台',
     'overdub handoff','pre fader send','post fader send','pre post fader send','aligned stem delivery',
+    ...DUAL_CLOCK_ANNEX_ALIASES,
   ]),
 });
 
@@ -224,6 +230,10 @@ const searchText=(value)=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,
   .toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/[-‐‑–—_/·]+/g,' ').replace(/\s+/g,' ').trim();
 const names=new Map(DISTRICTS.map(({id,name})=>[id,name]));
 const queryPhrase=query=>searchText(String(query??'').slice(0,120));
+
+export function isDualClockAnnexQuery(query) {
+  return typeof query==='string' && DUAL_CLOCK_ANNEX_ALIASES.includes(queryPhrase(query));
+}
 
 // An exact optional-practice search can label a matching parent room. This
 // does not select that room, alter district filtering, or add another route.

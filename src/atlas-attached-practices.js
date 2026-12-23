@@ -1,5 +1,7 @@
 // Attached practices are doors inside existing rooms, not field study records.
-import {exactAnnexSearchRoom, searchAtlas} from './learning-atlas-model.js';
+import {exactAnnexSearchRoom, isDualClockAnnexQuery, searchAtlas} from './learning-atlas-model.js';
+
+const dualClockTitle='MIDI 与采样双时钟台';
 
 const item=(file,launcher,title,summary,aliases)=>Object.freeze({
  file,launcher,title,summary,href:'/'+file+'#'+launcher,aliases:Object.freeze(aliases),
@@ -36,7 +38,7 @@ const directory=Object.freeze({
  'listening-experiment':Object.freeze([precise(['listening-experiment.html','ld-open','同均值分布台',
   '在两条立体轨道核对虚构的起音误差样本，比较同一均值下的达阈次数。',[]])]),
  's06-production-handoff':Object.freeze([precise(['s06-production-handoff.html','odh-open','原创制作三站',
-  '先核对加录交班，再接回声派送，最后从同一原点交付分轨。门牌只定位第一站，后两站沿同一份当前制作单接续。',[]])]),
+  '门牌只定位加录交班台。核对通过后，可接回声派送再交付同原点分轨，也可用同一份当前交班单另开 '+dualClockTitle+'。',[]])]),
  'trumpet-lip-slur-atelier':Object.freeze([
   precise(['trumpet-lip-slur-atelier.html','btb-open','铜管连接对照桥',
    '听滑音、换分音与重起，分别辨管路与起音。',['铜管接法对照','管路与分音','接缝重起','铜管包络对照']]),
@@ -54,7 +56,8 @@ export const attachedPractice=room=>attachedPractices(room)[0]??null;
 // Result captions use the same whole-query rule as both room searches.
 export function searchMatchedAnnex(query){
  const roomId=exactAnnexSearchRoom(query),practice=directory[roomId]?.[0];
- return practice?{roomId,title:practice.title}:null;
+ if(!practice)return null;
+ return {roomId,title:roomId==='s06-production-handoff'&&isDualClockAnnexQuery(query)?dualClockTitle:practice.title};
 }
 const normalize=value=>value.normalize('NFKC').toLocaleLowerCase('en-US').trim();
 export function searchAtlasWithAttachments(rooms,query){

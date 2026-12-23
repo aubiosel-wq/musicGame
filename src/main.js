@@ -248,9 +248,11 @@ function installStudyFilter() {
         if (!displayedElective) {
           displayedElective = document.createElement('small');
           displayedElective.dataset.studyElective = '';
-          displayedElective.textContent = '室内选练：' + elective.title;
           entry.querySelector('span[lang]').append(displayedElective);
         }
+        // A room can match multiple exact annex phrases; refresh the caption
+        // even when the prior result used the same existing room node.
+        displayedElective.textContent = '室内选练：' + elective.title;
         displayedElective.hidden = false;
       }
     }

@@ -70,6 +70,26 @@
   font:700 .78rem/1 ui-monospace,monospace
 }
 .hf-route-steps li:first-child .hf-route-number{background:#abd4c6;color:#233733;border-color:#d7eadc}
+.hf-route-branch{
+  display:grid;grid-template-columns:clamp(2.1rem,8vw,6.5rem) minmax(0,1fr);align-items:center;
+  gap:clamp(.45rem,1.45vw,1rem);margin:0 0 .65rem;padding:clamp(8px,1.25vw,14px);
+  border:1px solid #91aaa5;border-radius:9px;background:linear-gradient(132deg,#2e4750,#263948 74%);
+  box-shadow:inset 0 -3px #1c2d39
+}
+.hf-route-branch-copy{min-width:0;overflow-wrap:anywhere}
+.hf-route-branch h3{margin:.1rem 0 .23rem;font-size:clamp(.98rem,1.65vw,1.15rem);line-height:1.3}
+.hf-route-branch-copy p:last-child{color:var(--hf-quiet);margin:0;font-size:.88rem;max-width:57rem}
+.hf-route-branch-rail{position:relative;isolation:isolate;min-height:3.2rem;perspective:160px}
+.hf-route-branch-rail span{
+  position:relative;display:grid;place-items:center;width:1.8rem;min-height:1.35rem;border-radius:4px;
+  color:#1c3539;background:#abd4c6;border:1px solid #d7eadc;
+  font:730 .68rem/1 ui-monospace,monospace
+}
+.hf-route-branch-rail::after{
+  content:"";position:absolute;top:1.37rem;right:2px;bottom:.34rem;left:.85rem;z-index:-1;
+  transform:rotateX(18deg);transform-origin:top left;border-left:2px solid #bbded1;
+  border-bottom:3px double #bbded1;border-bottom-left-radius:9px;box-shadow:0 3px #162632
+}
 .hf-route-entry{display:flex;flex-wrap:wrap;gap:6px 1rem;align-items:center;justify-content:space-between}
 .hf-route-entry p{margin:.16rem 0;color:#e3ece5;font-size:.9rem;flex:1 1 24rem}
 .hf-route-link{
@@ -91,10 +111,14 @@
 @media(prefers-reduced-motion:reduce){.hf-page *, .hf-page *::before,.hf-page *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(forced-colors:active){.hf-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px;border:2px solid Highlight}}
 @media(forced-colors:active){
-  .hf-production-route,.hf-route-steps li,.hf-route-number,.hf-route-steps li:first-child .hf-route-number{
+  .hf-production-route,.hf-route-steps li,.hf-route-number,.hf-route-steps li:first-child .hf-route-number,
+  .hf-route-branch,.hf-route-branch-rail span{
     color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none
   }
-  .hf-route-header p:last-child,.hf-route-steps p,.hf-route-entry p{color:CanvasText}
+  .hf-route-header p:last-child,.hf-route-steps p,.hf-route-entry p,.hf-route-branch-copy .hf-cap,
+  .hf-route-branch-copy p:last-child{color:CanvasText}
+  .hf-route-branch-rail{perspective:none}
+  .hf-route-branch-rail::after{transform:none;border-color:CanvasText;box-shadow:none}
   .hf-page .hf-route-locator,.hf-page .hf-route-locator:hover{color:LinkText;background:Canvas;border-color:LinkText}
   #hf-production-route:target,#odh-open:target{border-color:Highlight}
 }
