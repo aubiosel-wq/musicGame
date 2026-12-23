@@ -16,7 +16,7 @@
   <p class="osf-kicker">配器工房 / 指挥台与谱务桌</p>
   <h1>交响总谱工房</h1>
   <p>把原创十六小节《潮塔》交给一支编号乐队。在 A–D 段之间交接主奏，再核对移调谱音和小号的无声提示谱记。总谱、独立分谱和合成回放共用同一份写谱草稿。</p>
-  <nav class="osf-jumps" aria-label="工房内导航"><a href="#osf-score-controls">读谱</a><a href="#osf-edit">写谱</a><a href="#osf-listen">试排</a><a href="#osf-library">分谱包</a></nav>
+  <nav class="osf-jumps" aria-label="工房内导航"><a href="#osf-score-controls">读谱</a><a href="#osf-edit">写谱</a><a href="#osf-listen">试排</a><a href="#osf-library">分谱包</a><a id="bod-jump" href="#bod-open">低音换席台</a></nav>
 </header>
 <section class="osf-panel osf-stage" aria-labelledby="osf-stage-title">
   <div class="osf-heading"><div><p class="osf-kicker">01 / 指挥台</p><h2 id="osf-stage-title">从席位看总谱</h2></div><span class="osf-tag" aria-label="总谱排练字母 A 至 D">A–D / 潮塔</span></div>
@@ -74,6 +74,42 @@
 </div>
 </div>
 <footer>《潮塔》为本项目原创；只核对本工房的乐谱、发声与分谱一致性，不替代真实乐团试排。 <a href="./learning-atlas.html#orchestra-score-foundry">回学院图谱</a></footer>
+<details id="bod-door" class="osf-panel" style="margin-block:.76rem" tabindex="-1">
+  <summary id="bod-open" style="cursor:pointer;min-height:44px;padding:.62rem .3rem;font-weight:750">室内选练 · 低音换席台</summary>
+  <div id="bod-host"></div>
+</details>
+<script type="module">
+  const door=document.getElementById('bod-door'), trigger=document.getElementById('bod-open'), host=document.getElementById('bod-host');
+  let authorized=false, pending=false, mounted=false, resetDesk=null;
+  function focusDoor(){requestAnimationFrame(()=>{if(location.hash==='#bod-open'&&!document.hidden&&!door.open)trigger.focus({preventScroll:true});});}
+  window.addEventListener('pageshow',e=>{if(!e.persisted)focusDoor();});
+  window.addEventListener('hashchange',focusDoor);
+  document.getElementById('bod-jump').addEventListener('click',e=>{if(e.isTrusted&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)focusDoor();});
+  function loadDesk(){
+    if(mounted||pending||!door.open||!authorized)return;
+    pending=true;
+    const status=Object.assign(document.createElement('p'),{textContent:'正在打开低音换席台…'});
+    status.setAttribute('role','status');host.replaceChildren(status);
+    const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./src/bass-octave-desk.css'});
+    const styled=new Promise((ok,fail)=>{css.addEventListener('load',ok,{once:true});css.addEventListener('error',fail,{once:true});});
+    document.head.append(css);
+    Promise.all([styled,import('./src/bass-octave-desk.js')]).then(([,mod])=>{
+      resetDesk=mod.mountBassOctaveDesk(door,host);mounted=true;pending=false;
+    }).catch(()=>{
+      css.remove();pending=mounted=false;status.textContent='选练暂未加载。合上重试，或刷新后再打开；上方总谱工房不受影响。';host.replaceChildren(status);
+    });
+  }
+  trigger.addEventListener('click',e=>{
+    if(!e.isTrusted){e.preventDefault();return;}
+    e.preventDefault();
+    if(door.open){authorized=false;door.open=false;resetDesk?.();return;}
+    authorized=true;door.open=true;loadDesk();
+  });
+  door.addEventListener('toggle',()=>{
+    if(door.open&&!authorized)door.open=false;
+    if(!door.open)authorized=false;
+  });
+</script>
 </main>
 </body>
 </html>
