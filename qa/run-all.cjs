@@ -57,7 +57,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'echo-answer-teaching-studio') return ['echo-answer-teaching-studio.cjs', 'echo-answer-teaching-studio-pcm.cjs'];
     if (id === 'movement-percussion-handoff') return ['movement-percussion-handoff.cjs','movement-percussion-handoff-entry.cjs'];
     if (id === 'rote-to-note-classroom') return ['rote-to-note-classroom.cjs', 'rote-to-note-classroom-pcm.cjs'];
-    if (id === 'orchestra-score-foundry') return ['orchestra-score-foundry.cjs', 'orchestra-score-foundry-pcm.cjs', 'bass-octave-desk.cjs', 'bass-ledger-bridge.cjs'];
+    if (id === 'orchestra-score-foundry') return ['orchestra-score-foundry.cjs', 'orchestra-score-foundry-pcm.cjs', 'bass-octave-desk.cjs', 'bass-ledger-bridge.cjs', 'orchestra-score-foundry-percussion-end.cjs'];
     if (id === 'historical-phrase-observatory') return ['historical-phrase-observatory.cjs', 'historical-phrase-observatory-pcm.cjs','historical-phrase-observatory-carry.cjs','historical-phrase-observatory-view.cjs'];
     if (id === 'harmony-planing-studio') return ['harmony-planing-studio.cjs', 'harmony-planing-studio-pcm.cjs','harmony-planing-studio-witness.cjs','m420-common-tone-bridge.cjs','m420-common-tone-pcm.cjs'];
     if (id === 'dual-tonic-studio') return ['dual-tonic-studio.cjs', 'dual-tonic-studio-pcm.cjs'];
@@ -123,10 +123,10 @@ const { pathToFileURL } = require('node:url');
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);
-  // Both first-player variants start at Academy and span rooms. Run each
+  // First-player variants start at Academy and span rooms. Run each
   // once in the unfiltered plan, apart from the designated room checks.
   // Academy drawer reachability and save concurrency are campus-wide checks, not more rooms.
-  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'm417-academy-reflow.cjs', 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs',timing.continuousFixture])];
+  const planned = ['smoke-field-studies.cjs', ...scripts, ...(filters.length ? [] : [timing.fixture, 'm417-academy-reflow.cjs', 'academy-drawer-keyboard.cjs', 'm409-academy-search-shortcut.cjs', 'academy-study-filter.cjs', 'academy-study-district.cjs', 'academy-study-return.cjs', 'academy-study-search-index.cjs', 'academy-study-course-aliases.cjs', 'scene-hit-regions.cjs', 'scene-hit-write-race.cjs', 'drawer-focus.cjs', 'academy-stale-tab.cjs', 'third-party-audio.cjs', 'm363-language-parts.cjs', 'timing-calibration.cjs', 'showcase-journey-depth.cjs', 'composition-study-wing.cjs','composition-campus-handoff.cjs','composition-practice-arcade.cjs','arcade-graphic-score.cjs','arcade-graphic-score-pcm.cjs','arcade-graphic-score-perspective.cjs','teacher-preparation-court.cjs','teacher-court-return.cjs','rehearsal-rubric.cjs','rehearsal-rubric-pcm.cjs',timing.continuousFixture, 'first-player-history-continuity.cjs'])];
   if (listFixtures) {
     if (new Set(planned).size !== planned.length) throw Error('Duplicate browser fixture');
     console.log(JSON.stringify({

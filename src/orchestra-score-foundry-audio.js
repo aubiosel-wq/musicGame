@@ -72,7 +72,7 @@ export function createOrchestraScoreTransport(onInterruption=()=>{}){
     const begin=run.origin+e.atMs/1000,len=e.durationMs/1000,end=begin+len;
     const attack=Math.min(len*.24,e.continuesAtStart?.022:percussive?.008:.016);
     const release=Math.min(len*.30,e.continuesAtEnd?.020:.042);
-    let filter=null;
+    let filter=null,cutoff=null;
     if(percussive){
      noiseBuffer??=noise(ctx);o.buffer=noiseBuffer;o.loop=true;
      if(typeof ctx.createBiquadFilter==='function'){
@@ -86,10 +86,18 @@ export function createOrchestraScoreTransport(onInterruption=()=>{}){
     g.gain.exponentialRampToValueAtTime(peak,begin+attack);
     g.gain.exponentialRampToValueAtTime(Math.max(.00011,e.gain*(percussive?.13:.70)),end-release);
     g.gain.exponentialRampToValueAtTime(.0001,end);
-    if(filter)o.connect(filter).connect(g);
-    else o.connect(g);
-    g.connect(run.buses.get(e.partId));run.nodes.push(o);
-    o.addEventListener('ended',()=>{o.disconnect();filter?.disconnect();g.disconnect();},{once:true});o.start(begin);o.stop(end);
+    const bus=run.buses.get(e.partId);
+    if(filter){
+     // A highpass retains energy after its source stops. Mute that residual
+     // on the audio clock; main-thread ended is only graph cleanup.
+     cutoff=ctx.createGain();
+     cutoff.gain.setValueAtTime(0,end);
+     o.connect(filter).connect(g).connect(cutoff).connect(bus);
+    }else{
+     o.connect(g);g.connect(bus);
+    }
+    run.nodes.push(o);
+    o.addEventListener('ended',()=>{o.disconnect();filter?.disconnect();g.disconnect();cutoff?.disconnect();},{once:true});o.start(begin);o.stop(end);
    }
    return {elapsedMs:()=>active===run&&ctx.state==='running'?(ctx.currentTime-run.origin)*1000:null};
   }catch(error){if(active===run)stop();throw error;}
