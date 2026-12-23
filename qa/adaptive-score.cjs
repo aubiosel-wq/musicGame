@@ -1,28 +1,85 @@
-const { chromium } = require('playwright');
-const { spawn } = require('node:child_process');
+'use strict';
+const engines = require('playwright');
+const { createServer } = require('node:http');
+const { createHash } = require('node:crypto');
+const { mkdtemp, readFile, realpath, stat } = require('node:fs/promises');
 const { once } = require('node:events');
-const { resolve } = require('node:path');
+const { tmpdir } = require('node:os');
+const { extname, join, resolve, sep } = require('node:path');
 const assert = require('node:assert/strict');
+
+const ROOT = resolve(__dirname, '..');
+const ROOM = '/adaptive-score.html';
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2',
+};
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+async function serve(port, staticDir) {
+  const dir = await realpath(staticDir || ROOT);
+  const expectedPage = await readFile(join(dir, ROOM.slice(1)));
+  const server = createServer(async (req, res) => {
+    try {
+      if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
+      const name = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+      if (name === '/favicon.ico') return res.writeHead(204).end();
+      const type = TYPES[extname(name)];
+      if (!type) return res.writeHead(404).end();
+      const file = await realpath(resolve(dir, '.' + name));
+      if (!file.startsWith(dir + sep) || !(await stat(file)).isFile()) return res.writeHead(404).end();
+      const data = await readFile(file);
+      res.writeHead(200, {'Content-Type':type, 'Content-Length':data.length, 'Cache-Control':'no-store'});
+      res.end(req.method === 'HEAD' ? undefined : data);
+    } catch {
+      if (!res.headersSent) res.writeHead(404);
+      res.end();
+    }
+  });
+  server.listen(port, '127.0.0.1');
+  await once(server,'listening');
+  return {server, origin:'http://127.0.0.1:' + server.address().port, roomSha256:digest(expectedPage)};
+}
+
 (async () => {
-  const port = Number(process.env.QA_PORT || 4294);
-  const root = resolve(__dirname, '..'), url = 'http://127.0.0.1:' + port + '/adaptive-score.html';
-  const server = process.env.ADAPTIVE_STATIC ?
-    spawn('python',['-u','-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root}) :
-    spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});
+  const engine = process.env.QA_BROWSER || 'chromium';
+  assert.ok(['chromium','webkit'].includes(engine),'QA_BROWSER must be chromium or webkit');
+  const rawPort = process.env.QA_PORT || '0';
+  assert.match(rawPort,/^\d{1,5}$/,'Invalid QA_PORT');
+  const port = Number(rawPort);
+  assert.ok(port <= 65535,'Invalid QA_PORT');
+  const staticDir = process.env.QA_STATIC_DIR || (process.env.ADAPTIVE_STATIC ? join(ROOT,'dist') : null);
+  const {server,origin,roomSha256} = await serve(port,staticDir);
+  const url = origin + ROOM;
   let browser;
   try {
-    await once(server.stdout,'data');
-    browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
-      args:['--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
+    const screenshots = process.env.ADAPTIVE_SCREENSHOTS ? await mkdtemp(join(tmpdir(),'overtone-adaptive-')) : null;
+    browser=await engines[engine].launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+      ...(engine==='chromium'?{args:['--no-sandbox','--disable-dev-shm-usage']}: {})});
+    assert.equal(browser.browserType().name(),engine,'Wrong Playwright browser type');
     const p=await browser.newPage({viewport:{width:1440,height:915},reducedMotion:'reduce'});
     const errors=[];
-    p.on('pageerror',(e)=>errors.push(e.message));
+    const responses=[];
+    const guard=async page=>{
+      page.on('pageerror',(e)=>errors.push(e.message));
+      page.on('response',response=>{if(response.status()>=400)responses.push(response.status()+' '+new URL(response.url()).pathname);});
+      await page.route('**/*',route=>{
+        if(new URL(route.request().url()).origin===origin)return route.continue();
+        errors.push('Unexpected off-origin request');return route.abort();
+      });
+    };
+    await guard(p);
     await p.addInitScript(()=>{
       const start=OscillatorNode.prototype.start,ramp=AudioParam.prototype.linearRampToValueAtTime;
-      OscillatorNode.prototype.start=function(at){(window.m20Notes??=[]).push({at,hz:this.frequency.value,type:this.type});return start.call(this,at);};
-      AudioParam.prototype.linearRampToValueAtTime=function(value,at){(window.m20Fades??=[]).push({value,at});return ramp.call(this,value,at);};
+      OscillatorNode.prototype.start=function(at){const result=start.call(this,at);(window.m20Notes??=[]).push({at,hz:this.frequency.value,type:this.type});return result;};
+      AudioParam.prototype.linearRampToValueAtTime=function(value,at){const result=ramp.call(this,value,at);(window.m20Fades??=[]).push({value,at});return result;};
     });
-    await p.goto(url);
+    const response=await p.goto(url);
+    assert.equal(response?.status(),200,'Adaptive score page not loaded');
+    assert.equal(digest(await response.body()),roomSha256,'Served room bytes mismatch');
+    const agent=await p.evaluate(()=>navigator.userAgent);
+    assert.ok(engine==='chromium'?/\b(?:Headless)?Chrome\//.test(agent):/\bVersion\/[\d.]+.*\bSafari\//.test(agent)&&!/\b(?:Headless)?Chrome\//.test(agent),'Native user agent differs from requested engine');
     const canvas=p.locator('canvas[data-adaptive-renderer=perspective]');
     await canvas.waitFor();
     assert.equal(await p.locator('[data-case=transfer]').isDisabled(),true);
@@ -74,7 +131,7 @@ const assert = require('node:assert/strict');
     }
     await p.locator('#as-submit').click();
     assert.match(await p.locator('#as-result').textContent(),/通过/);
-    if(process.env.ADAPTIVE_SCREENSHOTS)await p.screenshot({path:'/tmp/musicgame-adaptive-desktop.png',fullPage:true});
+    if(screenshots)await p.screenshot({path:join(screenshots,'desktop.png'),fullPage:true});
     await p.setViewportSize({width:390,height:900});
     await p.locator('[data-case=transfer]').click();
     assert.equal(await p.locator('#as-guidance').isVisible(),false);
@@ -83,17 +140,22 @@ const assert = require('node:assert/strict');
     await at('outlook',1,'B');await at('bridge',2,'A');await at('shelter',3,'B');
     await p.locator('#as-submit').click();
     assert.match(await p.locator('#as-result').textContent(),/通过/);
-    if(process.env.ADAPTIVE_SCREENSHOTS)await p.screenshot({path:'/tmp/musicgame-adaptive-mobile.png',fullPage:true});
+    if(screenshots)await p.screenshot({path:join(screenshots,'mobile.png'),fullPage:true});
     for(const width of [1440,390,320]){
       await p.setViewportSize({width,height:910});
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
     }
     const fallback=await browser.newPage();
+    await guard(fallback);
     await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
-    await fallback.goto(url);await fallback.locator('.as-fallback').waitFor();
+    assert.equal((await fallback.goto(url))?.status(),200);await fallback.locator('.as-fallback').waitFor();
     assert.equal(await fallback.locator('[data-zone]').count(),3);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({canvasPick:true,keyboard:true,comparisonModes:true,guidedPassed:true,transferPassed:true,
-      downbeats:down.slice(0,4),actualCrossfadeAtBar:true,canvasFallback:true,widths:[1440,390,320],errors}));
-  } finally {await browser?.close();server.kill();}
+    assert.deepEqual(responses,[]);
+    console.log(JSON.stringify({engine,browserType:browser.browserType().name(),version:browser.version(),
+      package:staticDir?'static':'source',roomSha256,canvasPick:true,keyboard:true,comparisonModes:true,guidedPassed:true,transferPassed:true,
+      downbeats:down.slice(0,4),actualCrossfadeAtBar:true,canvasFallback:true,widths:[1440,390,320],errors,...(screenshots?{screenshots}:{})}));
+  } finally {
+    try{await browser?.close();}finally{await new Promise((yes,no)=>server.close(error=>error?no(error):yes()));}
+  }
 })().catch((error)=>{console.error(error);process.exitCode=1;});

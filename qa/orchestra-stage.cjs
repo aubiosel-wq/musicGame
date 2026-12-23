@@ -1,21 +1,16 @@
-// Optional Chromium orchestra playthrough; see smoke-field-studies.cjs for dependencies.
-const { chromium }=require('playwright');const{spawn}=require('node:child_process');const{once}=require('node:events');const assert=require('node:assert/strict');
+// Native Chromium / WebKit orchestra playthrough.
+const {openRoom}=require('./legacy-room-native.cjs'),assert=require('node:assert/strict');
 (async()=>{
- const port=Number(process.env.QA_PORT||4269);
- const origin='http://127.0.0.1:'+port;
- const root=require('node:path').resolve(__dirname,'..');
- const server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});
- let b;
+ const run=await openRoom('orchestra-stage.html'),{browser:b,url,errors}=run;
  try{
-  await once(server.stdout,'data');b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
   const p=await b.newPage({viewport:{width:1440,height:980},reducedMotion:'reduce'});
-  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+  await run.watch(p);
   await p.addInitScript(()=>{
     const start=OscillatorNode.prototype.start,create=AudioContext.prototype.createStereoPanner;
     OscillatorNode.prototype.start=function(at){(window.orchAudio||=[]).push([this.frequency.value,at]);return start.call(this,at);};
     AudioContext.prototype.createStereoPanner=function(){const node=create.call(this);(window.orchPans||=[]).push(node);return node;};
   });
-  const url=origin+'/orchestra-stage.html';await p.goto(url);
+  const proof=await run.prove(p,await p.goto(url));
   const canvas=p.locator('canvas[data-orch-renderer=perspective]');await canvas.waitFor();
   assert.equal(await p.locator('[data-brief=transfer]').isDisabled(),true);
   await p.locator('#orch-submit').click();assert.match(await p.locator('#orch-result').textContent(),/继续调整/);
@@ -55,10 +50,10 @@ const { chromium }=require('playwright');const{spawn}=require('node:child_proces
     await p.setViewportSize({width:w,height:900});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
   }
   const fpage=await b.newPage();
-  await fpage.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
-  await fpage.goto(url);await fpage.locator('.orch-fallback').waitFor();assert.equal(await fpage.locator('#orch-submit').isEnabled(),true);
+  await run.watch(fpage);await fpage.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
+  await run.prove(fpage,await fpage.goto(url));await fpage.locator('.orch-fallback').waitFor();assert.equal(await fpage.locator('#orch-submit').isEnabled(),true);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({before,after,soloPans:1,originalFailure:true,guidePassed:true,transferPassed:true,
+  console.log(JSON.stringify({...proof,before,after,soloPans:1,originalFailure:true,guidePassed:true,transferPassed:true,
     transferNoReference:true,canvasSeat:true,canvasFallback:true,viewport:[1440,390,320],reducedMotion:true,errors}));
- }finally{await b?.close();server.kill();}
-})().catch(e=>{console.error(e);process.exit(1);});
+ }finally{await run.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

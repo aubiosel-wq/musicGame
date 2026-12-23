@@ -1,20 +1,11 @@
-// Optional Chromium audio/interaction smoke. See smoke-field-studies.cjs for setup.
-const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process'),{resolve}=require('node:path'),{chromium}=require('playwright');
-const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4233);
-const base='http://127.0.0.1:'+port,url=base+'/mix-control-room.html';
-const server=process.env.MIX_STATIC_QA?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root,stdio:'ignore'}):
- spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Native Chromium / WebKit audio and interaction fixture.
+const assert=require('node:assert/strict'),{openRoom}=require('./legacy-room-native.cjs');
 (async()=>{
- let b;
+ const run=await openRoom('mix-control-room.html',{legacyStatic:Boolean(process.env.MIX_STATIC_QA)});
+ const {browser:b,origin,url,errors}=run;
  try{
-  let ready=false;
-  for(let i=0;i<55;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}
-  assert.ok(ready,'Mix Control Room route not served');
-  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
   const p=await b.newPage({viewport:{width:1440,height:980},reducedMotion:'reduce'});
-  const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+  await run.watch(p);
   await p.addInitScript(()=>{
    window.mixAudit={};
    const ctor=window.AudioContext;
@@ -24,7 +15,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
     createDelay(n){return mixAudit.delay=super.createDelay(n);}
    };
   });
-  if(process.env.MIX_STATIC_QA)await p.goto(url);else{await p.goto(base);await p.locator('a[href$="mix-control-room.html"]').first().click();}
+  let response,academyEntry=false;
+  if(run.static)response=await p.goto(url);
+  else{
+   assert.equal((await p.goto(origin+'/'))?.status(),200,'Academy root did not load');
+   [response]=await Promise.all([
+    p.waitForResponse(r=>r.request().isNavigationRequest()&&r.url()===url),
+    p.locator('a[href$="mix-control-room.html"]').first().click()
+   ]);academyEntry=true;
+  }
+  const proof=await run.prove(p,response);
   const canvas=p.locator('#mx-canvas[data-mx-renderer=perspective]');await canvas.waitFor({timeout:5000});
   assert.ok(await p.locator('#mx-transfer').isDisabled());
   const widths=[];
@@ -81,11 +81,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await p.setViewportSize({width:320,height:900});
   if(process.env.MIX_SCREENSHOTS)await p.screenshot({path:'/tmp/musicgame-mix-mobile.png',fullPage:true});
   const fallback=await b.newPage();
-  await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
-  await fallback.goto(url);assert.ok(await fallback.locator('#mx-fallback').isVisible());
+  await run.watch(fallback);await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
+  await run.prove(fallback,await fallback.goto(url));assert.ok(await fallback.locator('#mx-fallback').isVisible());
   const gain=fallback.locator('#mx-gain');await gain.focus();const prior=Number(await gain.inputValue());await fallback.keyboard.press('ArrowRight');
   assert.equal(Number(await gain.inputValue()),prior+.5);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({widths,sceneMovesAudioPosition:true,A,B,digitalFilterAndDelay:graph,realLow,practiceAndNewRoomPass:true,transferNoCoach:true,keyboardAndCanvasFallback:true,errors}));
- }finally{await b?.close();server.kill();}
+  console.log(JSON.stringify({...proof,academyEntry,widths,sceneMovesAudioPosition:true,A,B,digitalFilterAndDelay:graph,realLow,practiceAndNewRoomPass:true,transferNoCoach:true,keyboardAndCanvasFallback:true,errors}));
+ }finally{await run.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
