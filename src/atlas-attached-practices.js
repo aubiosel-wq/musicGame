@@ -1,7 +1,7 @@
 // Attached practices are doors inside existing rooms, not field study records.
-import {exactAnnexSearchRoom, isDualClockAnnexQuery, searchAtlas} from './learning-atlas-model.js';
+import {exactAnnexSearchRoom, PRODUCTION_ANNEX_TITLES, productionAnnexSearchCaption, searchAtlas} from './learning-atlas-model.js';
 
-const dualClockTitle='MIDI 与采样双时钟台';
+const {dualClock,hybridPackage,hybridReceiving}=PRODUCTION_ANNEX_TITLES;
 
 const item=(file,launcher,title,summary,aliases)=>Object.freeze({
  file,launcher,title,summary,href:'/'+file+'#'+launcher,aliases:Object.freeze(aliases),
@@ -38,7 +38,7 @@ const directory=Object.freeze({
  'listening-experiment':Object.freeze([precise(['listening-experiment.html','ld-open','同均值分布台',
   '在两条立体轨道核对虚构的起音误差样本，比较同一均值下的达阈次数。',[]])]),
  's06-production-handoff':Object.freeze([precise(['s06-production-handoff.html','odh-open','原创制作三站',
-  '门牌只定位加录交班台。核对通过后，可接回声派送再交付同原点分轨，也可用同一份当前交班单另开 '+dualClockTitle+'。',[]])]),
+  `门牌只定位加录交班台。核对通过后，可接回声派送再交付同原点分轨；也可用同一份当前交班单依次进入 ${dualClock}、${hybridPackage}、${hybridReceiving}。收件以当前封包核对通过为前提，不必先下载 ZIP。`,[]])]),
  'trumpet-lip-slur-atelier':Object.freeze([
   precise(['trumpet-lip-slur-atelier.html','btb-open','铜管连接对照桥',
    '听滑音、换分音与重起，分别辨管路与起音。',['铜管接法对照','管路与分音','接缝重起','铜管包络对照']]),
@@ -57,7 +57,7 @@ export const attachedPractice=room=>attachedPractices(room)[0]??null;
 export function searchMatchedAnnex(query){
  const roomId=exactAnnexSearchRoom(query),practice=directory[roomId]?.[0];
  if(!practice)return null;
- return {roomId,title:roomId==='s06-production-handoff'&&isDualClockAnnexQuery(query)?dualClockTitle:practice.title};
+ return {roomId,title:(roomId==='s06-production-handoff'?productionAnnexSearchCaption(query):null)??practice.title};
 }
 const normalize=value=>value.normalize('NFKC').toLocaleLowerCase('en-US').trim();
 export function searchAtlasWithAttachments(rooms,query){

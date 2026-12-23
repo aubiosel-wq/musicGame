@@ -45,7 +45,8 @@ test('M455 exact dual-clock queries identify the same existing parent and precis
 });
 
 test('M455 leaves previous captions and ordinary search order intact outside whole new phrases',()=>{
-  assert.deepEqual(room.searchAliases,[...oldAliases,...DUAL_CLOCK_ANNEX_ALIASES]);
+  // Retain the exact M455 prefix; later whole-phrase branches extend this same room.
+  assert.deepEqual(room.searchAliases.slice(0,oldAliases.length+DUAL_CLOCK_ANNEX_ALIASES.length),[...oldAliases,...DUAL_CLOCK_ANNEX_ALIASES]);
   for(const query of [...oldAliases,' pre/post-fader send ']){
     assert.equal(isDualClockAnnexQuery(query),false,query);
     assert.deepEqual(searchMatchedAnnex(query),{roomId:id,title:legacyTitle},query);

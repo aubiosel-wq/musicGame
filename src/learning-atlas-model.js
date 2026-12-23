@@ -152,6 +152,26 @@ export const DUAL_CLOCK_ANNEX_ALIASES = Object.freeze([
   'midi audio dual clock','midi sample dual clock','dual clock handoff',
 ]);
 
+export const PRODUCTION_ANNEX_TITLES = Object.freeze({
+  dualClock:'MIDI 与采样双时钟台',
+  hybridPackage:'MIDI＋PCM 同源交班包',
+  hybridReceiving:'同源交班包收件核验',
+});
+
+// Separate whole-query captions for rooms that share the original public door.
+// Canonical aliases use ASCII +: the search normalizer's NFKD folds fullwidth
+// ＋ to + without splitting it or equating it with a space.
+const PRODUCTION_ANNEX_CAPTIONS = Object.freeze([
+  Object.freeze({title:PRODUCTION_ANNEX_TITLES.dualClock,aliases:DUAL_CLOCK_ANNEX_ALIASES}),
+  Object.freeze({title:PRODUCTION_ANNEX_TITLES.hybridPackage,aliases:Object.freeze([
+    'midi+pcm 同源交班包','midi+pcm同源交班包','midi 与 pcm 同源交班包','同源 midi+pcm 交班台',
+    'midi pcm hybrid delivery','hybrid midi pcm handoff',
+  ])}),
+  Object.freeze({title:PRODUCTION_ANNEX_TITLES.hybridReceiving,aliases:Object.freeze([
+    '同源交班包收件核验','交班包收件核验','hybrid receiving desk','hybrid package receiving',
+  ])}),
+]);
+
 const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
   'lyric-prosody-stage': Object.freeze([
     '双元音尾滑音轨','双元音','英语双元音','英文双元音','雙元音','英語雙元音','英文雙元音',
@@ -179,7 +199,7 @@ const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
   's06-production-handoff': Object.freeze([
     '原创制作三站','加录交班台','推子前后派送台','同原点分轨交班','同原点分轨交班台',
     'overdub handoff','pre fader send','post fader send','pre post fader send','aligned stem delivery',
-    ...DUAL_CLOCK_ANNEX_ALIASES,
+    ...PRODUCTION_ANNEX_CAPTIONS.flatMap(({aliases})=>aliases),
   ]),
 });
 
@@ -233,6 +253,12 @@ const queryPhrase=query=>searchText(String(query??'').slice(0,120));
 
 export function isDualClockAnnexQuery(query) {
   return typeof query==='string' && DUAL_CLOCK_ANNEX_ALIASES.includes(queryPhrase(query));
+}
+
+export function productionAnnexSearchCaption(query) {
+  if(typeof query!=='string')return null;
+  const phrase=queryPhrase(query);
+  return PRODUCTION_ANNEX_CAPTIONS.find(({aliases})=>aliases.includes(phrase))?.title??null;
 }
 
 // An exact optional-practice search can label a matching parent room. This
