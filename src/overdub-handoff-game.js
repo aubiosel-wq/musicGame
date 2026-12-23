@@ -91,6 +91,8 @@ export function mountOverdubHandoff(root, host) {
         </section>
       </section>
     </div>
+    <button type="button" id="odh-send-patch-open" aria-controls="odh-send-patch-host" aria-expanded="false" hidden disabled>接续：推子前后派送台</button>
+    <section id="odh-send-patch-host" aria-labelledby="sdp-title" hidden></section>
     <p id="odh-status" role="status" aria-atomic="true"></p>
     <p class="odh-source">教学背景：<a href="https://college.berklee.edu/courses/cw-422" rel="noopener noreferrer" target="_blank">Berklee CW-422</a> 把程序音序与真实乐器加录结合。本关只练习固定音序上的放置、听审和交班核对，不验收棚录、设备、DAW 或真实版权。</p>
   `;
@@ -104,6 +106,58 @@ export function mountOverdubHandoff(root, host) {
   let heard=freshEvidence(), read=freshEvidence(), generation=0;
   let audio=null, job=null, sequence=0, activePlay='none';
   let geometry=null, hover=null, frame=0;
+  // Only the private result of a current M441 check can lease this continuation.
+  // Receipt textarea contents and DOM state are displays, not trust inputs.
+  let patchProof=null, patchMount=null, patchModule=null, patchEpoch=0;
+
+  function currentPatchProof() {
+    return root.open && !document.hidden && activePlay==='none' ? patchProof : null;
+  }
+  function closePatch({revoke=true,focus=false}={}) {
+    patchEpoch+=1;
+    if (revoke) patchProof=null;
+    const mount=patchMount;patchMount=null;mount?.dispose();
+    const gate=$('send-patch-open'),panel=$('send-patch-host');
+    panel.hidden=true;panel.removeAttribute('aria-busy');panel.replaceChildren();
+    gate.setAttribute('aria-expanded','false');
+    gate.hidden=gate.disabled=!currentPatchProof();
+    if (focus && !gate.hidden) gate.focus();
+  }
+  function loadPatch() {
+    if (patchModule) return patchModule;
+    const css=document.createElement('link');
+    css.rel='stylesheet';css.href=new URL('./send-patch-view.css',import.meta.url).href;
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});
+      css.addEventListener('error',reject,{once:true});
+    });
+    document.head.append(css);
+    patchModule=Promise.all([styled,import('./send-patch-view.js')])
+      .then(([,mod])=>mod).catch(error=>{css.remove();patchModule=null;throw error;});
+    return patchModule;
+  }
+  async function openPatch(event) {
+    if (!event.isTrusted) return;
+    const proof=currentPatchProof(),gate=$('send-patch-open'),panel=$('send-patch-host');
+    if (!proof || !panel.hidden) return;
+    const opened=++patchEpoch;
+    const valid=()=>patchEpoch===opened && currentPatchProof()===proof;
+    const title=create('h3','正在打开推子前后派送台…');
+    title.id='sdp-title';title.tabIndex=-1;
+    panel.hidden=false;panel.setAttribute('aria-busy','true');panel.replaceChildren(title);
+    gate.setAttribute('aria-expanded','true');title.focus();
+    try {
+      const mod=await loadPatch();
+      if (!valid()) return;
+      panel.removeAttribute('aria-busy');
+      patchMount=mod.mountSendPatch(panel,{getProof:()=>valid() ? proof : null,
+        onClose:()=>{if(valid())closePatch({revoke:false,focus:true});}});
+    } catch {
+      if (!valid()) return;
+      closePatch({revoke:false,focus:true});
+      message('派送台暂未加载。加录交班单未改变，可重试。');
+    }
+  }
 
   const message=(s)=>{ $('status').textContent=s; };
   const reference=(side)=>overdubPlan(current.id,draft,side==='a'?'bed':'mix');
@@ -134,6 +188,7 @@ export function mountOverdubHandoff(root, host) {
     schedulePaint();
   }
   function clearResult() {
+    closePatch();
     const r=$('result');r.hidden=true;r.replaceChildren();
     delete r.dataset.outcome;delete r.dataset.mode;
     $('receipt-box').hidden=true;$('receipt').value='';
@@ -259,7 +314,7 @@ export function mountOverdubHandoff(root, host) {
     read[side]=true;refreshMonitor();
     message(phrases[side]+'：已展开当前事件，未播放声音。');
   }
-  function check() {
+  function check(event) {
     if (!root.open) return;
     clearResult();
     const result=$('result'), grade=gradeOverdubDraft(current.id,draft);
@@ -280,8 +335,13 @@ export function mountOverdubHandoff(root, host) {
     result.dataset.outcome=out; result.dataset.mode=mode;result.hidden=false;
     if (out==='pass') {
       const packet=overdubReceipt(current.id,draft);
-      $('receipt').value=JSON.stringify({...packet,method:mode==='audio'?'native-audio':'event-reading'},null,2);
+      const completed=Object.freeze({...packet,method:mode==='audio'?'native-audio':'event-reading'});
+      $('receipt').value=JSON.stringify(completed,null,2);
       $('receipt-box').hidden=false;
+      if (event.isTrusted && !document.hidden) {
+        patchProof=completed;
+        $('send-patch-open').hidden=$('send-patch-open').disabled=false;
+      }
     }
     result.focus();
   }
@@ -333,10 +393,11 @@ export function mountOverdubHandoff(root, host) {
     invalidate();display();message('当前草稿和对照记录已清空。');
   });
   $('check').addEventListener('click',check);
+  $('send-patch-open').addEventListener('click',openPatch);
   for (const m of ['audio','silent']) $('mode-'+m).addEventListener('click',()=>chooseMode(m));
   for (const side of ['a','b']) {
-    $('play-'+side).addEventListener('click',()=>start(side));
-    $('read-'+side).addEventListener('click',()=>readEvents(side));
+    $('play-'+side).addEventListener('click',event=>{if(event.isTrusted)start(side);});
+    $('read-'+side).addEventListener('click',event=>{if(event.isTrusted)readEvents(side);});
   }
   $('stop').addEventListener('click',()=>cancel('已停止；这次中断不新增听审记录。'));
   canvas.addEventListener('click',event=>{
@@ -353,13 +414,17 @@ export function mountOverdubHandoff(root, host) {
   canvas.addEventListener('pointerleave',()=>{if(hover!==null){hover=null;schedulePaint();}});
   root.addEventListener('toggle',()=>{
     if(root.open) schedulePaint();
-    else {geometry=null;hover=null;canvas.style.cursor='';cancel('已关舱；试听停止且未新增听审。');}
+    else {closePatch();geometry=null;hover=null;canvas.style.cursor='';cancel('已关舱；试听停止且未新增听审。');}
   });
-  new MutationObserver(()=>{
+  new MutationObserver(changes=>{
+    if (!root.open || changes.some(change=>change.oldValue!==null)) closePatch();
     if (!root.open && activePlay!=='none') cancel('已关舱；试听停止且未新增听审。');
-  }).observe(root,{attributes:true,attributeFilter:['open']});
+  }).observe(root,{attributes:true,attributeFilter:['open'],attributeOldValue:true});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) cancel('页面离开前台；试听停止且未新增听审。');
+    if(document.hidden) {
+      closePatch();
+      cancel('页面离开前台；试听停止且未新增听审。');
+    }
   });
   window.addEventListener('pagehide',()=>{
     invalidate();
