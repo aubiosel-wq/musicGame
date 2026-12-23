@@ -18,3 +18,8 @@ button{font:inherit;min-height:44px;border:1px solid #73838f;border-radius:8px;b
 @media(max-width:470px){#cd-canvas{aspect-ratio:1.32}.cd-modes button{flex:1 0 42%;font-size:.8rem}.cd-top p{font-size:.68rem}.cd-stage-head,.cd-legend{padding-inline:.61rem}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){button,.cd-stage,.cd-console,.cd-result{border-color:CanvasText}}
+
+.cd-fermata{padding:clamp(.4rem,2vw,1rem)}
+.cd-fermata h2{margin-block:0 .3rem}
+.cd-fermata>[role=status]:empty{display:none}
+.cd-fermata-source a{display:inline-flex;align-items:center;min-height:44px}

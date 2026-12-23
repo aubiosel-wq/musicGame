@@ -101,6 +101,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'sax-octave-linkage') return ['sax-octave-linkage.cjs'];
     if (id === 'clarinet-break-rehearsal') return ['clarinet-break-rehearsal.cjs', 'clarinet-break-rehearsal-pcm.cjs'];
     if (id === 'classroom-adaptation-studio') return ['classroom-adaptation-studio.cjs', 'classroom-adaptation-studio-pcm.cjs'];
+    if (id === 'conducting-lab') return ['conducting-lab.cjs','fermata-bridge.cjs'];
     if (id === 'soundcheck-observatory') return ['soundcheck-observatory.cjs','exposure-evidence.cjs'];
     if (id === 'rights-routing-desk') return ['rights-routing-desk.cjs','permission-window-bench.cjs'];
     if (id === 'string-harmonic-luthier') return ['string-harmonic-luthier.cjs','cello-retune-bench.cjs'];

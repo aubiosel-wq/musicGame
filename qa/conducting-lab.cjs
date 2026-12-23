@@ -1,7 +1,9 @@
-// Optional Chromium playthrough; see smoke-field-studies.cjs for Playwright setup.
+// Optional native Chromium / WebKit playthrough; see smoke-field-studies.cjs for Playwright setup.
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process'),{resolve}=require('node:path'),{chromium}=require('playwright');
+const {spawn}=require('node:child_process'),{resolve}=require('node:path'),playwright=require('playwright');
 const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4239);
+const engine=process.env.QA_BROWSER||process.env.QA_ENGINE||'chromium';
+assert.ok(['chromium','webkit'].includes(engine),'Unsupported QA engine '+engine);
 const base='http://127.0.0.1:'+port,url=base+'/conducting-lab.html';
 const server=process.env.CONDUCTING_STATIC_QA?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root,stdio:'ignore'}):
  spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
@@ -11,7 +13,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  try{
   let ready=false;for(let i=0;i<55;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}
   assert.ok(ready,'Conducting lab route not served');
-  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  b=await playwright[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||process.env.BROWSER_EXECUTABLE_PATH||undefined,args:engine==='chromium'?['--disable-dev-shm-usage']:[]});
   const p=await b.newPage({viewport:{width:1440,height:920},reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   await p.addInitScript(()=>{
@@ -38,8 +40,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    const el=document.querySelector('#cd-canvas'),rect=el.getBoundingClientRect(),cam=gestureCamera(Math.round(rect.width),Math.round(rect.height));
    const context=cdAudit.context,base=cdAudit.starts[0],round=makeRound('guided');
    const now=()=>{
-    const ts=context.getOutputTimestamp(),t=performance.now();
-    return (ts.contextTime>0&&ts.performanceTime>0?ts.contextTime+(t-ts.performanceTime)/1000:context.currentTime)-base;
+    const ts=context.getOutputTimestamp?.(),t=performance.now();
+    return (ts?.contextTime>0&&ts.performanceTime>0&&Math.abs(t-ts.performanceTime)<1000?ts.contextTime+(t-ts.performanceTime)/1000:context.currentTime)-base;
    };
    const send=(name,point)=>{
     const [x,y]=gateScreen(cam,...point);
@@ -78,8 +80,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    let i=0;
    return new Promise(resolve=>{
     function frame(){
-     const ts=context.getOutputTimestamp(),now=performance.now();
-     const elapsed=(ts.contextTime>0&&ts.performanceTime>0?ts.contextTime+(now-ts.performanceTime)/1000:context.currentTime)-base;
+     const ts=context.getOutputTimestamp?.(),now=performance.now();
+     const elapsed=(ts?.contextTime>0&&ts.performanceTime>0&&Math.abs(now-ts.performanceTime)<1000?ts.contextTime+(now-ts.performanceTime)/1000:context.currentTime)-base;
      if(elapsed>=r.times[i]){
       document.dispatchEvent(new KeyboardEvent('keydown',{code:key[r.strokes[i]],bubbles:true}));
       i++;
@@ -100,6 +102,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await fallback.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
   await fallback.goto(url);assert.ok(await fallback.locator('#cd-fallback').isVisible());assert.ok(await fallback.locator('#cd-keys').isVisible());
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({widths,guidedContinuousPointer:first,guideAndEnsembleOscillators:realPointer,transferKeys:summary,transferOscillators:second,neutralTransfer:true,reducedMotion:true,canvasFallback:true,errors}));
+  console.log(JSON.stringify({engine,version:b.version(),widths,guidedContinuousPointer:first,guideAndEnsembleOscillators:realPointer,transferKeys:summary,transferOscillators:second,neutralTransfer:true,reducedMotion:true,canvasFallback:true,errors}));
  }finally{await b?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

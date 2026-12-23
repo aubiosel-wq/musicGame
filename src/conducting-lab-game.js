@@ -9,6 +9,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const errors={order:'经过了顺序外的拍区。',repeat:'重复经过了上一拍。',jump:'轨迹出现大幅跳跃。',direction:'入拍方向或连续采样不符合示例轨迹。',lift:'中途松开了指挥棒。'};
 let mode='guided',method='pointer',unlocked=false,silent=false,scene,context=null,run=null,seq=0,frame=0;
 let position=ANCHOR,trail=[];
+const fadingMasters=new Set();
 const current=()=>run?.round??makeRound(mode);
 function status(message){if($('status').textContent!==message)$('status').textContent=message;}
 function refresh(){
@@ -99,11 +100,24 @@ function resetRun(){
  if(old?.master&&context){
   const at=context.currentTime;old.master.gain.setTargetAtTime(0,at,.025);
   for(const node of old.nodes)try{node.stop(at+.09);}catch{}
-  setTimeout(()=>{old.band?.disconnect();old.master.disconnect();},145);
+  const teardown=()=>{old.band?.disconnect();old.master.disconnect();};
+  const retired={teardown,timer:0};fadingMasters.add(retired);
+  retired.timer=setTimeout(()=>{fadingMasters.delete(retired);teardown();},145);
  }
  position=ANCHOR;trail=[];
  $('start').setAttribute('aria-pressed','false');$('start').textContent='启动排练';$('phase').textContent='待命';
  refresh();
+}
+// Preview uses its own AudioContext; its authorized handoff cannot overlap even the legacy fade.
+export function stopHostForFermata(){
+ const hadRun=Boolean(run);
+ if(hadRun)resetRun();
+ else seq++; // revoke a host start suspended at AudioContext.resume()
+ for(const entry of fadingMasters){
+  clearTimeout(entry.timer);entry.teardown();
+ }
+ fadingMasters.clear();
+ if(hadRun)status('已暂停本轮排练，切换选练试听。');
 }
 function finish(){
  const active=run;if(!active)return;
@@ -132,7 +146,7 @@ async function start(){
    context??=new Audio({latencyHint:'interactive'});
    if(context.state!=='running')await context.resume();
    if(context.state!=='running')throw new Error();
-  }catch{silent=true;$('quiet').setAttribute('aria-pressed','true');$('quiet').textContent='开启声音';}
+  }catch{if(token!==seq||document.hidden)return;silent=true;$('quiet').setAttribute('aria-pressed','true');$('quiet').textContent='开启声音';}
  }
  if(token!==seq||document.hidden)return;
  const master=context?.state==='running'&&!silent?context.createGain():null;

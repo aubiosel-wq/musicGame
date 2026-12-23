@@ -38,6 +38,62 @@
  <p>从指挥者视角，本关对右手四拍采用「下、向内（左）、向外（右）、上」。真正指挥的拍点、反弹、呼吸和身体协同远不止这几个检查区；预备拍传递速度、力度和性格，截音要给乐团准备时间。本关把收拍简化为先回收、再短促截音。</p>
  <p>键盘模式只验收概念顺序和时间；手势模式检查同一指挥棒轨迹的连续移动及方向。两者都不测量实际手势或听觉设备延迟。<a href="https://www.sjsu.edu/people/jeffrey.benson/courses/conducting/s0/Green-Expressive-Gestures.pdf" target="_blank" rel="noopener noreferrer">San José State University 课上参考：Elizabeth A. H. Green，《The Expressive Gestures》</a>。</p>
 </details>
+<section class="cd-notes cd-fermata" aria-labelledby="cd-fermata-title">
+ <h2 id="cd-fermata-title">收棒与再入拍</h2>
+ <p>室内选练：在长截式延长记号之后，排清收声、无声预备和重新入拍。与上方排练的成绩分开。</p>
+ <button type="button" data-open-fermata-bridge aria-expanded="false" aria-controls="cd-fermata-panel">打开收棒与再入拍</button>
+ <div id="cd-fermata-panel" hidden>
+  <div data-fermata-bridge></div>
+  <p class="cd-fermata-source">参考：<a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/cb17cac7-6bc8-454e-8aed-47a4845b5b95/content#page=68" target="_blank" rel="noopener noreferrer">Hanna-Weir，马里兰大学，长截式延长记号</a>。本选练不把一种处理当作所有曲目的规则。</p>
+ </div>
+ <p id="cd-fermata-status" role="status"></p>
+</section>
+<script type="module">
+ import {stopHostForFermata} from './src/conducting-lab-game.js';
+ const trigger=document.querySelector('[data-open-fermata-bridge]'),panel=document.getElementById('cd-fermata-panel');
+ const host=panel.querySelector('[data-fermata-bridge]'), status=document.getElementById('cd-fermata-status');
+ let opened=false,version=0,pending,dispose;
+ function load(){
+  if(pending)return pending;
+  const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./src/fermata-bridge.css'});
+  const style=new Promise((resolve,reject)=>{
+   css.addEventListener('load',resolve,{once:true});css.addEventListener('error',reject,{once:true});
+  });
+  document.head.append(css);
+  pending=Promise.all([style,import('./src/fermata-bridge-view.js')]).then(([,mod])=>mod).catch(error=>{
+   css.remove();pending=null;throw error;
+  });
+  return pending;
+ }
+ function close(){
+  opened=false;version++;trigger.setAttribute('aria-expanded','false');trigger.textContent='打开收棒与再入拍';
+  panel.hidden=true;
+  const end=dispose;dispose=null;
+  try{end?.();}finally{host.replaceChildren();status.textContent='';}
+ }
+ trigger.addEventListener('click',async event=>{
+  if(!event.isTrusted)return;
+  if(opened){close();return;}
+  opened=true;const at=++version;
+  trigger.setAttribute('aria-expanded','true');trigger.textContent='合上收棒与再入拍';status.textContent='正在打开选练…';
+  try{
+   const mod=await load();
+   if(at!==version||!opened)return;
+   let flat=new URLSearchParams(location.search).get('noCanvas')==='1';
+   if(!flat){try{flat=!document.createElement('canvas').getContext('2d');}catch{flat=true;}}
+   panel.hidden=false;
+   dispose=mod.mountFermataBridge(host,{noCanvas:flat,beforePreview:stopHostForFermata});
+   status.textContent='';
+  }catch{
+   if(at!==version)return;
+   close();status.textContent='选练未加载，请重试；原排练台仍可使用。';
+  }
+ });
+ document.getElementById('cd-start').addEventListener('click',event=>{
+  if(event.isTrusted)dispose?.stopPreview?.();
+ },{capture:true});
+ window.addEventListener('pagehide',()=>{if(opened)close();});
+</script>
 </main>
 <noscript>请开启 JavaScript，使用指挥手势台。</noscript>
 </body>
