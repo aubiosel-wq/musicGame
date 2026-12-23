@@ -158,7 +158,9 @@ export function mountSendPatch(host,{getProof,onClose}) {
         <label for="sdp-receipt">当前本地派送单 · 可手动复制</label>
         <textarea id="sdp-receipt" rows="7" readonly spellcheck="false"></textarea>
       </div>
+      <button type="button" id="sdp-mix-exchange-open" aria-controls="sdp-mix-exchange-host" aria-expanded="false" hidden disabled>接续：同原点分轨交班台</button>
     </section>
+    <section id="sdp-mix-exchange-host" aria-labelledby="mxe-title" hidden></section>
     <p id="sdp-status" role="status" aria-atomic="true"></p>
     <p class="sdp-note">课程背景：<a href="https://college.berklee.edu/courses/cw-361" rel="noopener noreferrer" target="_blank">Berklee CW-361</a> 的混音与延迟效果。本练习是单次 150 ms 纯回声，发送系数 0.25，无反馈；不使用麦克风、插件或实际调音台，不验收听感或棚录能力。</p>
   `;
@@ -169,6 +171,7 @@ export function mountSendPatch(host,{getProof,onClose}) {
   let disposed=false,geometry=null,hover=null,frame=0;
   let route=null,mode='audio',active='none',preview=null,epoch=0,sequence=0;
   let evidence={unity:null,half:null},output=null,job=null;
+  let exchangeProof=null,exchangeMount=null,exchangeModule=null,exchangeEpoch=0;
   const events=new AbortController(), signal=events.signal;
   const live=()=>!disposed&&getProof()===proof;
   const announce=text=>{$('status').textContent=text;};
@@ -178,7 +181,57 @@ export function mountSendPatch(host,{getProof,onClose}) {
     ' 帧 · 48 kHz';
   $('brief').textContent=study.brief;
 
+  // The exchange is authorized by this mounted result only, never by DOM
+  // text or a receipt copied from another performance or browser session.
+  function currentExchangeProof() {
+    return live() && !document.hidden && active==='none' ? exchangeProof : null;
+  }
+  function closeExchange({revoke=true,focus=false}={}) {
+    exchangeEpoch+=1;
+    if(revoke)exchangeProof=null;
+    const mount=exchangeMount;exchangeMount=null;mount?.dispose();
+    const gate=$('mix-exchange-open'),panel=$('mix-exchange-host');
+    panel.hidden=true;panel.removeAttribute('aria-busy');panel.replaceChildren();
+    gate.setAttribute('aria-expanded','false');
+    gate.hidden=gate.disabled=!currentExchangeProof();
+    if(focus&&!gate.hidden)gate.focus();
+  }
+  function loadExchange() {
+    if(exchangeModule)return exchangeModule;
+    const css=document.createElement('link');
+    css.rel='stylesheet';css.href=new URL('./mix-exchange-view.css',import.meta.url).href;
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});
+      css.addEventListener('error',reject,{once:true});
+    });
+    document.head.append(css);
+    exchangeModule=Promise.all([styled,import('./mix-exchange-view.js')]).then(([,mod])=>mod)
+      .catch(error=>{css.remove();exchangeModule=null;throw error;});
+    return exchangeModule;
+  }
+  async function openExchange() {
+    const accepted=currentExchangeProof(),gate=$('mix-exchange-open'),panel=$('mix-exchange-host');
+    if(!accepted||!panel.hidden)return;
+    const opening=++exchangeEpoch;
+    const valid=()=>exchangeEpoch===opening&&currentExchangeProof()===accepted;
+    const title=make('h4','正在打开同原点分轨交班台…');
+    title.id='mxe-title';title.tabIndex=-1;
+    panel.replaceChildren(title);panel.setAttribute('aria-busy','true');panel.hidden=false;
+    gate.setAttribute('aria-expanded','true');title.focus();
+    try {
+      const mod=await loadExchange();
+      if(!valid())return;
+      panel.removeAttribute('aria-busy');
+      exchangeMount=mod.mountMixExchange(panel,{getProof:()=>valid()?accepted:null,
+        onClose:()=>{if(valid())closeExchange({revoke:false,focus:true});}});
+    }catch {
+      if(!valid())return;
+      closeExchange({revoke:false,focus:true});
+      announce('交接台暂未加载。派送单未改变，可重试。');
+    }
+  }
   function clearResult() {
+    closeExchange();
     $('result').hidden=true;$('result').replaceChildren();delete $('result').dataset.outcome;delete $('result').dataset.mode;
     $('receipt-box').hidden=true;$('receipt').value='';
   }
@@ -287,6 +340,8 @@ export function mountSendPatch(host,{getProof,onClose}) {
     if(receipt){
       $('receipt').value=JSON.stringify({...receipt,upstreamMethod:proof.method},null,2);
       $('receipt-box').hidden=false;
+      exchangeProof=Object.freeze({overdub:proof,patch:receipt});
+      $('mix-exchange-open').hidden=$('mix-exchange-open').disabled=!currentExchangeProof();
     }
     result.focus();
   }
@@ -325,7 +380,7 @@ export function mountSendPatch(host,{getProof,onClose}) {
   }
   function listen(el,type,cb) {el.addEventListener(type,cb,{signal});}
   function click(id,cb){listen($(id),'click',event=>{if(event.isTrusted&&live())cb();});}
-  click('close',onClose);click('check',check);
+  click('close',onClose);click('check',check);click('mix-exchange-open',openExchange);
   click('stop',()=>stop('已停止；这次中断不新增试听记录。'));
   for(const r of ['pre','post'])click('route-'+r,()=>change(r,mode));
   for(const m of modes)click('mode-'+m,()=>change(route,m));
@@ -353,6 +408,7 @@ export function mountSendPatch(host,{getProof,onClose}) {
   }});
   function disposeAudio(){
     disposed=true;events.abort();observer?.disconnect();if(frame)cancelAnimationFrame(frame);
+    closeExchange();
     stop(null,{refresh:false});const ac=output;output=null;
     if(ac&&ac.state!=='closed')ac.close()?.catch(()=>{});
   }
