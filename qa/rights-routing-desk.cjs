@@ -1,9 +1,11 @@
-// Chromium acceptance. QA_STATIC=1 before registry wiring.
-const {chromium}=require('playwright');
+// Native Chromium and WebKit acceptance for the original single-slot desk.
+const pw=require('playwright');
+const engine=process.env.QA_BROWSER||'chromium';
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const {resolve}=require('node:path');
 (async()=>{
+ assert.ok(['chromium','webkit'].includes(engine),'QA_BROWSER must be chromium or webkit');
  const root=resolve(__dirname,'..'),M=await import(root+'/src/rights-routing-desk-model.js'),R=await import(root+'/src/rights-routing-desk-scene.js');
  const port=Number(process.env.QA_PORT||4368),origin='http://127.0.0.1:'+port,direct=process.env.QA_STATIC==='1';
  const server=direct?spawn('python3',['-u','-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root}):spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root});
@@ -11,7 +13,8 @@ const {resolve}=require('node:path');
  try{
   let ready=false;for(let i=0;i<60;i++){try{if((await fetch(origin+'/')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
   assert.ok(ready);
-  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  browser=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})});
+  assert.equal(browser.browserType().name(),engine);
   const page=await browser.newPage({viewport:{width:390,height:920},hasTouch:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.addInitScript(()=>{
@@ -70,6 +73,8 @@ const {resolve}=require('node:path');
   await fb.locator('#rr-drawer-work-0').focus();await fb.keyboard.press('Enter');assert.match(await fb.locator('#rr-doc-id').textContent(),/W07-1/);
   await fb.locator('#rr-file').tap();assert.equal(await fb.locator('#rr-work-doc').inputValue(),'W07-1');
   await fb.locator('#rr-take-a').tap();assert.match(await fb.locator('#rr-audio').textContent(),/已静音/);
+  console.log(JSON.stringify({suite:'M68 original rights routing',engine,version:browser.version(),browserType:browser.browserType().name(),
+   projectedTouch:true,sourceSchedules:2,transferRequests:3,nativeKeyboard:true,noCanvas320:true}));
   console.log('M68 QA passed: projected archive touch, selected and routed exact sources, native keyboard, two real synthesized take schedules, three independent scope transfers, 320px no-Canvas fallback.');
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

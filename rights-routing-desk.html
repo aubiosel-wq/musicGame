@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#212a35"><title>双层权利调度台 · Overtone Music Academy</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/src/rights-routing-desk.css"><script type="module" src="/src/rights-routing-desk-game.js"></script></head>
 <body class="rr-page"><a class="rr-skip" href="#rr-panel">跳到卷宗与调度单</a><header class="rr-top"><a href="/">← Overtone Music Academy</a><span>PERMISSIONS DESK / 68</span></header>
-<main class="rr-main"><header class="rr-intro"><p class="rr-kicker">C09.04 / TWO DISTINCT LAYERS</p><h1>双层权利调度台</h1><p>同一旋律可以有两份录音，同一个作者也可以写两份不同授权。检查作品与指定母带，请勿把署名、文件交付或另一版本的许可当成这里的权限。</p></header>
+<main class="rr-main"><header class="rr-intro"><p class="rr-kicker">C09.04 / TWO DISTINCT LAYERS</p><h1>双层权利调度台</h1><p>同一旋律可以有两份录音，同一个作者也可以写两份不同授权。检查作品与指定母带，请勿把署名、文件交付或另一版本的许可当成这里的权限。</p><a id="pwb-jump" href="#pwb-open" style="display:inline-flex;align-items:center;min-height:44px">双层许可时窗台</a></header>
 <div class="rr-layout"><section class="rr-scene" aria-labelledby="rr-room"><div class="rr-stage-head"><h2 id="rr-room">双轨资料室</h2><span>04 卷宗位 · 02 调度槽</span></div>
 <canvas id="rr-canvas" aria-hidden="true"></canvas><p id="rr-fallback" class="rr-note" hidden>绘图不可用。下方四个卷宗按钮和两个调度选项功能相同。</p>
 <p class="rr-note">点铜色台面的卷宗可开档，各一层；前方调度槽只记录你的草稿，不会发布音频。</p>
@@ -16,4 +16,41 @@
 <div class="rr-actions"><button id="rr-check" type="submit" class="rr-primary">核对演练调度单</button><button id="rr-clear" type="button">清空调度单</button></div></form>
 <section id="rr-feedback" hidden><h3 id="rr-result" tabindex="-1"></h3><ul id="rr-proof"></ul></section>
 <footer>概念来源：<a href="https://www.copyright.gov/circs/circ56a.pdf#page=1" target="_blank" rel="noopener noreferrer">美国版权局 Circular 56A · 作品与录音是两项不同对象</a>。全部人名、作品、录音、地名与许可均为虚构。练习只比较模拟文本的范围，不判断任何地区的版权状态、例外、登记或第三方权利，不构成法律意见或发布许可。</footer>
-</section></div></main></body></html>
+</section></div><details id="pwb-door" class="rr-panel" style="margin-block:.75rem;min-width:0" tabindex="-1">
+  <summary id="pwb-open" style="cursor:pointer;min-height:44px;padding:.57rem .4rem;font-weight:750">室内选练 · 双层许可时窗台</summary>
+  <div id="pwb-host"></div>
+</details>
+<script type="module">
+  const door=document.getElementById('pwb-door'), trigger=document.getElementById('pwb-open'), host=document.getElementById('pwb-host');
+  let authorized=false, pending=false, resetBench=null;
+  function focusDoor(){requestAnimationFrame(()=>{if(location.hash==='#pwb-open'&&!document.hidden&&!door.open)trigger.focus({preventScroll:true});});}
+  window.addEventListener('pageshow',e=>{if(!e.persisted)focusDoor();});
+  window.addEventListener('hashchange',focusDoor);
+  document.getElementById('pwb-jump').addEventListener('click',e=>{if(e.isTrusted&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)focusDoor();});
+  function mount(){
+    if(resetBench||pending||!authorized||!door.open)return;
+    pending=true;
+    const status=Object.assign(document.createElement('p'),{textContent:'正在打开双层许可时窗台…'});
+    status.setAttribute('role','status');host.replaceChildren(status);
+    const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./src/permission-window-bench.css'});
+    const styled=new Promise((ok,fail)=>{css.addEventListener('load',ok,{once:true});css.addEventListener('error',fail,{once:true});});
+    document.head.append(css);
+    Promise.all([styled,import('./src/permission-window-bench.js')]).then(([,mod])=>{
+      resetBench=mod.mountPermissionWindowBench(door,host);pending=false;
+    }).catch(()=>{
+      css.remove();pending=false;resetBench=null;
+      status.textContent='选练暂未加载。合上重试，或刷新后再打开；原调度台不受影响。';host.replaceChildren(status);
+    });
+  }
+  trigger.addEventListener('click',e=>{
+    if(!e.isTrusted){e.preventDefault();return;}
+    e.preventDefault();
+    if(door.open){authorized=false;door.open=false;resetBench?.();return;}
+    authorized=true;door.open=true;mount();
+  });
+  door.addEventListener('toggle',()=>{
+    if(door.open&&!authorized)door.open=false;
+    if(!door.open)authorized=false;
+  });
+</script>
+</main></body></html>

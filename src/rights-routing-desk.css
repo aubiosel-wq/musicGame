@@ -42,3 +42,6 @@
 @media(max-width:865px){.rr-layout{grid-template-columns:1fr}}
 @media(max-width:360px){#rr-layers{grid-template-columns:1fr}#rr-request-data{gap:.19rem .45rem}}
 @media(prefers-reduced-motion:reduce){.rr-page *{animation:none!important;transition:none!important}}
+/* The shared campus stylesheet keeps most rooms at 320px. This room's
+   single-column cards and equivalent controls also support narrower layouts. */
+@media(max-width:319px){body.rr-page{min-width:0}}
