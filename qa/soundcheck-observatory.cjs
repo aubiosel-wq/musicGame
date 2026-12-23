@@ -1,7 +1,9 @@
-// Chromium integration. Set SOUNDCHECK_STATIC_QA=1 prior to root route registration.
+// Native Chromium / WebKit integration. Set SOUNDCHECK_STATIC_QA=1 prior to root route registration.
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process'),{resolve}=require('node:path'),{chromium}=require('playwright');
+const {spawn}=require('node:child_process'),{resolve}=require('node:path'),playwright=require('playwright');
 const root=resolve(__dirname,'..'),port=Number(process.env.QA_PORT||4267);
+const engine=process.env.QA_BROWSER||process.env.QA_ENGINE||'chromium';
+if(!['chromium','webkit'].includes(engine))throw new Error('Unsupported QA engine '+engine);
 const base='http://127.0.0.1:'+port,url=base+'/soundcheck-observatory.html';
 const server=process.env.SOUNDCHECK_STATIC_QA?spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:root,stdio:'ignore'}):
  spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:'ignore'});
@@ -11,7 +13,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  try{
   let ready=false;for(let i=0;i<55;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await wait(50);}
   assert.ok(ready,'Soundcheck room route not served');
-  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']});
+  b=await playwright[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||process.env.BROWSER_EXECUTABLE_PATH||undefined,args:engine==='chromium'?['--disable-dev-shm-usage']:[]});
   const p=await b.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   await p.addInitScript(()=>{
@@ -92,6 +94,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await f.locator('#sc-bay-b').tap();await f.locator('#sc-record').tap();
   assert.match(await f.locator('#sc-records').textContent(),/67.8 dB SPL/);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({widths,projectedSliderDragAndBayChoice:true,actualPcmPeak:s1.peak,actualTrimFactor:s1.trim,monitorPad:s1.monitor,maximumScheduledMonitorPcmPeak:max.peak*max.trim*max.monitor,roomChoiceDoesNotAffectAudition:true,independentlyArchivedReversedReadings:true,unsafeInferenceRejected:true,firstTransferPreserved:true,shortSoundSeconds:s1.seconds,requestedMic:0,keyboardAndTouchWithoutCanvas:true,errors}));
+  console.log(JSON.stringify({engine,version:b.version(),widths,projectedSliderDragAndBayChoice:true,actualPcmPeak:s1.peak,actualTrimFactor:s1.trim,monitorPad:s1.monitor,maximumScheduledMonitorPcmPeak:max.peak*max.trim*max.monitor,roomChoiceDoesNotAffectAudition:true,independentlyArchivedReversedReadings:true,unsafeInferenceRejected:true,firstTransferPreserved:true,shortSoundSeconds:s1.seconds,requestedMic:0,keyboardAndTouchWithoutCanvas:true,errors}));
  }finally{await b?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

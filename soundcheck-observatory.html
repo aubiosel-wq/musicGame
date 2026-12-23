@@ -53,5 +53,52 @@
  <p>两份假想档案的声级计在情境中已校准，设定为相同的 Z 计权、1 秒等效声压级（L<sub>Zeq,1s</sub>，dB SPL，参考 20 µPa）。距离与外部增益档同时变化，只能比较所记录地点的读数，不能把差异归给其中单一因素。示例不是测量软件，不请求麦克风、不校准、不把 dBFS 换算为实际声压，也不给听力安全或暴露时间结论。</p>
  <p>直接资料：<a href="https://www.itu.int/epublications/publication/itu-t-h-872-2024-10-safe-listening-for-video-gameplay-and-esports">ITU-T H.872 §3.1.6 · 数字满刻度定义</a>；<a href="https://www.who.int/publications/i/item/9789240108028">WHO／ITU · 游戏和电子竞技的全球标准范围</a>；<a href="https://www.cdc.gov/niosh/noise/prevent/understand.html">NIOSH · 声级计测点与校准（职业噪声语境）</a>。</p>
 </details>
+<section class="sc-paper sc-exposure" aria-labelledby="sc-exposure-title">
+ <h2 id="sc-exposure-title">声能证据台</h2>
+ <p>室内选练：在两条时间轨上核对虚构的累计记录。无声，不读取麦克风或系统音量，也不计算个人听力风险。</p>
+ <button type="button" data-open-exposure-evidence aria-expanded="false" aria-controls="sc-exposure-host">打开声能证据台</button>
+ <div id="sc-exposure-host" hidden>
+  <div data-exposure-evidence></div>
+  <p class="sc-exposure-source">概念参考：<a href="https://www.itu.int/rec/dologin_pub.asp?id=T-REC-H.870-202203-I%21%21PDF-E&amp;lang=e&amp;type=items#page=20" target="_blank" rel="noopener noreferrer">ITU-T H.870 §8.1.2</a>。选练仅演示如何累加，不做实际剂量换算。</p>
+ </div>
+ <p id="sc-exposure-status" role="status"></p>
+</section>
+<script type="module">
+ const trigger=document.querySelector('[data-open-exposure-evidence]'),panel=document.getElementById('sc-exposure-host'),host=panel.querySelector('[data-exposure-evidence]'),status=document.getElementById('sc-exposure-status');
+ let opened=false, generation=0, loading, resetView;
+ function load(){
+  if(loading)return loading;
+  const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./src/exposure-evidence.css'});
+  const ready=new Promise((resolve,reject)=>{css.addEventListener('load',resolve,{once:true});css.addEventListener('error',reject,{once:true});});
+  document.head.append(css);
+  loading=Promise.all([ready,import('./src/exposure-evidence-view.js')]).then(([,mod])=>mod).catch(error=>{css.remove();loading=null;throw error;});
+  return loading;
+ }
+ function close(){
+  opened=false;++generation;
+  trigger.setAttribute('aria-expanded','false');trigger.textContent='打开声能证据台';
+  panel.hidden=true;
+  const reset=resetView;resetView=null;
+  try{if(typeof reset==='function')reset();}finally{host.replaceChildren();status.textContent='';}
+ }
+ trigger.addEventListener('click',async event=>{
+  if(!event.isTrusted)return;
+  if(opened){close();return;}
+  opened=true;const cycle=++generation;
+  trigger.setAttribute('aria-expanded','true');trigger.textContent='合上声能证据台';status.textContent='正在打开声能证据台…';
+  try{
+   const mod=await load();
+   if(cycle!==generation||!opened)return;
+   let flat=new URLSearchParams(location.search).get('noCanvas')==='1';
+   if(!flat){try{flat=!document.createElement('canvas').getContext('2d');}catch{flat=true;}}
+   panel.hidden=false;
+   resetView=mod.mountExposureEvidence(host,{noCanvas:flat});status.textContent='';
+  }catch{
+   if(cycle!==generation)return;
+   close();status.textContent='选练未加载，请重试；原试音工作台仍可使用。';
+  }
+ });
+ window.addEventListener('pagehide',()=>{if(opened)close();});
+</script>
 </main><noscript><p>本关需要 JavaScript 计算数字峰值与查阅模拟记录。</p></noscript>
 </body></html>
