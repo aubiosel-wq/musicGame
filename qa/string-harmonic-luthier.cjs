@@ -125,7 +125,8 @@ async function fallback(p){
    await Promise.race([once(host.stdout,'data'),once(host,'exit').then(([code])=>{throw Error('Local fixture server exited: '+code);}),
     new Promise((_,reject)=>{watch=setTimeout(()=>reject(Error('Local fixture server did not start')),8000);})]);
   }finally{clearTimeout(watch);}
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,
+   ...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{})});
   const p=await b.newPage({viewport:{width:320,height:650},hasTouch:true,reducedMotion:'reduce'});
   const a=await projected(p);await p.close();
   const x=await b.newPage({viewport:{width:1280,height:850},reducedMotion:'reduce'});

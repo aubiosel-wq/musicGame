@@ -24,3 +24,6 @@ main,.shl-bar{width:min(1180px,calc(100% - 1.33rem));margin:auto}.shl-bar{displa
 footer{font-size:.87rem;margin:1.12rem 0 2.13rem}
 @media(max-width:850px){.shl-layout{grid-template-columns:minmax(0,1fr);gap:.65rem}}@media(max-width:450px){.shl-kicker{font-size:.70rem;letter-spacing:.072em}.shl-controls{gap:.36rem}#shl-canvas{height:452px}.shl-fields>label{font-size:.86rem}}
 @media(forced-colors:active){.shl-card,.shl-paper,.shl-dock{border-color:CanvasText}.shl-dock,.shl-dock label{background:Canvas;color:CanvasText}.shl-paper,#shl-score svg{background:Canvas;color:CanvasText}#shl-canvas{display:none}button[aria-pressed=true]{border:2px solid Highlight}button:disabled{color:GrayText}:focus-visible{outline-color:Highlight}}
+/* Two native select menus need separate rows at the narrowest viewport:
+   WebKit's selected option may overflow the inner half-width grid track. */
+@media(max-width:300px){.shl-fields{grid-template-columns:minmax(0,1fr)}.shl-fields select{min-width:0}}

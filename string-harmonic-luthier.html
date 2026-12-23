@@ -9,10 +9,11 @@
 <a class="shl-skip" href="#shl-editor">跳到原生弦法表单</a>
 <header class="shl-bar"><a href="./index.html">← Overtone 音乐学院</a><a href="./learning-atlas.html#string-harmonic-luthier">返回学院图谱</a></header>
 <main>
+<div id="shl-core">
 <header class="shl-hero">
 <p class="shl-kicker">LUTHIER WORKSHOP / STRING NODES</p><h1>弦泛音配器台</h1>
 <p>在四条弦上找同一个书面实音。轻触节点与按实同一点，不是同一种发声法。</p>
-<div class="shl-controls" role="group" aria-label="乐器与谱例"><button id="shl-guide" type="button" aria-pressed="true">小提琴导练</button><button id="shl-transfer" type="button" aria-pressed="false" disabled>中提琴换例</button></div>
+<div class="shl-controls" role="group" aria-label="乐器与谱例"><button id="shl-guide" type="button" aria-pressed="true">小提琴导练</button><button id="shl-transfer" type="button" aria-pressed="false" disabled>中提琴换例</button><a class="shl-link" id="crb-jump" href="#crb-open" style="display:inline-flex;align-items:center;min-height:44px">大提琴变格定弦台</a></div>
 </header>
 <div class="shl-dock" role="group" aria-label="当前谱面音符、接触方式和写入">
 <label class="shl-dock-slot">谱面音符<select id="shl-slot" autocomplete="off"></select></label>
@@ -62,4 +63,42 @@
 </section>
 </div>
 <footer>原创数字练习。只评估此模型的弦法和实音分配；不评定真实乐器、个人演奏技术或听辨能力。</footer>
+</div>
+<details id="crb-door" class="shl-card" style="margin-block:.75rem;--shl-dock-fence:1rem" tabindex="-1">
+  <summary id="crb-open" style="cursor:pointer;min-height:44px;padding:.57rem .4rem;font-weight:750">室内选练 · 大提琴变格定弦台</summary>
+  <div id="crb-host"></div>
+</details>
+<script type="module">
+  const door=document.getElementById('crb-door'), trigger=document.getElementById('crb-open'), host=document.getElementById('crb-host');
+  let authorized=false, pending=false, resetBench=null;
+  function focusDoor(){requestAnimationFrame(()=>{if(location.hash==='#crb-open'&&!document.hidden&&!door.open)trigger.focus({preventScroll:true});});}
+  window.addEventListener('pageshow',e=>{if(!e.persisted)focusDoor();});
+  window.addEventListener('hashchange',focusDoor);
+  document.getElementById('crb-jump').addEventListener('click',e=>{if(e.isTrusted&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)focusDoor();});
+  function mount(){
+    if(resetBench||pending||!authorized||!door.open)return;
+    pending=true;
+    const status=Object.assign(document.createElement('p'),{textContent:'正在打开大提琴变格定弦台…'});
+    status.setAttribute('role','status');host.replaceChildren(status);
+    const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./src/cello-retune-bench.css'});
+    const styled=new Promise((ok,fail)=>{css.addEventListener('load',ok,{once:true});css.addEventListener('error',fail,{once:true});});
+    document.head.append(css);
+    Promise.all([styled,import('./src/cello-retune-bench.js')]).then(([,mod])=>{
+      resetBench=mod.mountCelloRetuneBench(door,host);pending=false;
+    }).catch(()=>{
+      css.remove();pending=false;resetBench=null;
+      status.textContent='选练暂未加载。合上重试，或刷新后再打开；原泛音配器不受影响。';host.replaceChildren(status);
+    });
+  }
+  trigger.addEventListener('click',e=>{
+    if(!e.isTrusted){e.preventDefault();return;}
+    e.preventDefault();
+    if(door.open){authorized=false;door.open=false;resetBench?.();return;}
+    authorized=true;door.open=true;mount();
+  });
+  door.addEventListener('toggle',()=>{
+    if(door.open&&!authorized)door.open=false;
+    if(!door.open)authorized=false;
+  });
+</script>
 </main></body></html>
