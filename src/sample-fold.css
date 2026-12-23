@@ -28,3 +28,5 @@ table{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:.85rem;font
 @media(max-width:365px){.sf-listen-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:265px){.sf-top{flex-wrap:wrap}.sf-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(forced-colors:active){.sf-panel,.sf-brief,.sf-top,.sf-draft,.sf-receipt{border-color:CanvasText}button[aria-pressed=true]{border:2px solid Highlight}#sf-stage{outline-color:CanvasText}}
+
+#spw-open{scroll-margin-block-start:8px}

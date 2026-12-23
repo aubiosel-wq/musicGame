@@ -318,3 +318,29 @@ forced.addEventListener?.('change',draw);
 addEventListener('pagehide',()=>interrupt('已离开页面，试听中断。'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt('页面不可见，试听中断。');});
 setCase(caseId);
+
+// Keep the spectrum comparison out of the room's loading and audio paths.
+const windowRoom=document.getElementById('spw-room'),windowHost=document.getElementById('spw-host');
+if(windowRoom&&windowHost){
+ let requested=false;
+ const openWindowLab=()=>{
+  if(!windowRoom.open||requested)return;
+  requested=true;
+  const status=document.createElement('p');status.setAttribute('role','status');
+  status.textContent='正在打开频谱窗观测台…';windowHost.replaceChildren(status);
+  const stylesheet=document.createElement('link');stylesheet.rel='stylesheet';
+  stylesheet.href=new URL('./spectrum-window.css',import.meta.url).href;
+  const ready=new Promise((resolve,reject)=>{
+   stylesheet.addEventListener('load',resolve,{once:true});
+   stylesheet.addEventListener('error',reject,{once:true});
+  });
+  document.head.append(stylesheet);
+  Promise.all([ready,import('./spectrum-window-game.js')]).then(([,lab])=>{
+   lab.mountSpectrumWindow(windowRoom,windowHost);
+  }).catch(()=>{
+   status.textContent='选练暂未加载，可刷新重试。原采样折返实验台仍可使用。';
+   windowHost.replaceChildren(status);
+  });
+ };
+ windowRoom.addEventListener('toggle',openWindowLab);openWindowLab();
+}
