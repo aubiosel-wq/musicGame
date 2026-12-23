@@ -129,3 +129,30 @@ get('stop').addEventListener('click',stopClick);
 media.addEventListener?.('change',paint);window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!get('stop').disabled)stopClick();});
 setup();
+
+// The distribution annex neither loads assets nor touches the parent lesson until opened.
+const distributionRoom=get('main').querySelector('#ld-annex'),distributionHost=distributionRoom?.querySelector('#ld-host');
+if(distributionRoom&&distributionHost){
+ let requested=false;
+ const openDistribution=()=>{
+  if(!distributionRoom.open||requested)return;
+  requested=true;
+  const pending=mk('p','正在打开同均值分布台…');pending.setAttribute('role','status');
+  distributionHost.replaceChildren(pending);
+  const sheet=mk('link');
+  sheet.rel='stylesheet';sheet.href=new URL('./listening-distribution.css',import.meta.url).href;
+  const ready=new Promise((resolve,reject)=>{
+   sheet.addEventListener('load',resolve,{once:true});
+   sheet.addEventListener('error',reject,{once:true});
+  });
+  document.head.append(sheet);
+  Promise.all([ready,import('./listening-distribution-game.js')])
+   .then(([,room])=>room.mountListeningDistribution(distributionRoom,distributionHost))
+   .catch(()=>{
+    const note=mk('p','选练暂未加载，请刷新后重试。原听辨实验仍可使用。');
+    note.setAttribute('role','status');distributionHost.replaceChildren(note);
+   });
+ };
+ distributionRoom.addEventListener('toggle',openDistribution);
+ openDistribution();
+}
