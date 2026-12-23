@@ -17,7 +17,9 @@ const p=(tag,v)=>Object.assign(document.createElement(tag),{textContent:v});
 const t=(id,v)=>{const node=q(id);if(node.textContent!==v)node.textContent=v;};
 const tick=v=>Number.isInteger(v)?('时点 '+v):'未写';
 let study,draft,station,next,opened,boundary,pendingTick,join,mode,heard,camera,cursor,projection,painting=false;
-let context,handle,awaiting=false,serial=0,animation=null,clockTick=null;
+let context,handle,awaiting=false,serial=0,animation=null,clockTick=null,trillPanel;
+const roomMute=q('muted');
+try{roomMute.checked=JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true;}catch{/* Preference is optional. */}
 const allowed=()=>station==='score'?(opened?['divide']:[]):station==='divide'?['score','review']:['divide'];
 const selectedJoin=id=>study.joinOptions.find(x=>x.id===id);
 const validTick=n=>Number.isInteger(n)&&n>=1&&n<=study.ending.start;
@@ -179,18 +181,30 @@ function drawClock(){
  clockTick=phase>=0&&phase<study.ticks*study.tickMs?phase/study.tickMs:null;
  paint();animation=requestAnimationFrame(drawClock);
 }
+function sharedContext(){
+ const A=globalThis.AudioContext??globalThis.webkitAudioContext;
+ if(!A)return null;
+ if(!context||context.state==='closed'){
+  context=new A({latencyHint:'interactive'});const own=context;
+  own.addEventListener?.('statechange',()=>{
+   if(context!==own||own.state==='running')return;
+   if(handle){stop('设备中断播放。');enable();}
+   trillPanel?.interruptActive();
+  });
+ }
+ return context;
+}
 async function play(type){
  if(station!=='review'||!opened||awaiting||handle)return;
  const scope=mode,plan=type==='before'?reference(scope):auditionPlan(study.id,draft,scope);
  const A=globalThis.AudioContext??globalThis.webkitAudioContext,token=++serial;
  if(!A||!plan){phase('unavailable','草稿还不能播放；可先核对顺序。');return;}
+ if(roomMute.checked){phase('muted','本房已静音，仍可核对书面分时。');return;}
+ trillPanel?.stop('已切换到原倚音分时台的试听。');
  awaiting=true;phase('pending','准备回听。');enable();
  try{
-  if(!context||context.state==='closed'){
-   context=new A({latencyHint:'interactive'});const own=context;
-   own.addEventListener?.('statechange',()=>{if(context===own&&handle&&own.state!=='running'){stop('设备中断播放。');enable();}});
-  }
-  if(context.state!=='running')await context.resume();
+  const ctx=sharedContext();
+  if(ctx.state!=='running')await ctx.resume();
   if(token!==serial)return;
   if(context.state!=='running')throw Error('AudioContext not running');
   awaiting=false;handle=scheduleAppoggiaturaTime(context,plan,{onEnd(r){
@@ -205,6 +219,9 @@ async function play(type){
 q('play-before').addEventListener('click',()=>play('before'));
 q('play-draft').addEventListener('click',()=>play('draft'));
 q('stop').addEventListener('click',()=>{stop();enable();});
+roomMute.addEventListener('change',()=>{
+ if(roomMute.checked){if(stop())phase('muted','本房已静音，试听已停止。');enable();}
+});
 q('check').addEventListener('click',()=>{
  if(station!=='review')return;
  const g=grade(study.id,draft),n=q('result');
@@ -219,7 +236,9 @@ q('check').addEventListener('click',()=>{
 q('reset').addEventListener('click',()=>load(study.id));
 canvas.addEventListener('click',e=>{
  if(!projection||!e.isTrusted||e.button!==0)return;
- const rect=canvas.getBoundingClientRect(),h=hitAppoggiaturaTimeAtelier(projection,e.clientX-rect.left-canvas.clientLeft,e.clientY-rect.top-canvas.clientTop);
+ const rect=canvas.getBoundingClientRect();
+ if(rect.width!==projection.w||rect.height!==projection.h)return;
+ const h=hitAppoggiaturaTimeAtelier(projection,e.clientX-rect.left-canvas.clientLeft,e.clientY-rect.top-canvas.clientTop);
  if(h)select(h.kind,h.value);
 });
 canvas.addEventListener('keydown',e=>{
@@ -236,10 +255,50 @@ canvas.addEventListener('focus',paint);canvas.addEventListener('blur',paint);
 for(const n of cases)n.addEventListener('click',()=>{if(n.dataset.ataStudy!==study.id)load(n.dataset.ataStudy);});
 for(const n of cams)n.addEventListener('click',()=>{camera=n.dataset.ataView;for(const b of cams)b.setAttribute('aria-pressed',String(b===n));paint();});
 forced.addEventListener?.('change',paint);reduce.addEventListener?.('change',()=>{if(reduce.matches)stopClock();else paint();});
-if(typeof ResizeObserver==='function')new ResizeObserver(paint).observe(canvas.parentElement);
-else window.addEventListener('resize',paint);
+if(typeof ResizeObserver==='function'){
+ let resizeFrame=null;
+ new ResizeObserver(()=>{
+  // Updating canvas visibility can change the measured stage. Never do that
+  // from inside observer delivery, where WebKit reports a resize cycle.
+  if(resizeFrame===null)resizeFrame=requestAnimationFrame(()=>{resizeFrame=null;paint();});
+ }).observe(canvas.parentElement);
+}else window.addEventListener('resize',paint);
 function quit(){if(stop('页面不在前台，回听已停止。'))enable();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quit();});
 window.addEventListener('pagehide',quit);
 window.addEventListener('pageshow',e=>{if(e.persisted)load('guide');});
 load('guide');
+
+
+// The optional score desk is loaded only when its native disclosure is opened.
+const trillRoom=document.getElementById('trn-room'),trillHost=document.getElementById('trn-host');
+if(trillRoom&&trillHost){
+ let requested=false;
+ const openTrill=()=>{
+  if(!trillRoom.open||requested)return;
+  requested=true;
+  const status=p('p','正在打开双音颤音读谱台…');status.setAttribute('role','status');
+  trillHost.replaceChildren(status);
+  const sheet=document.createElement('link');
+  sheet.rel='stylesheet';sheet.href=new URL('./trill-notation.css',import.meta.url).href;
+  const styled=new Promise((resolve,reject)=>{
+   sheet.addEventListener('load',resolve,{once:true});
+   sheet.addEventListener('error',reject,{once:true});
+  });
+  document.head.append(sheet);
+  Promise.all([styled,import('./trill-notation-game.js')]).then(([,trill])=>{
+   trillPanel=trill.mountTrillNotation(trillRoom,trillHost,{
+    mute:roomMute,context:sharedContext,claim(){
+     const hadFocus=document.activeElement===q('stop');
+     stop('已切换到颤音选练的试听。');enable();
+     if(hadFocus&&q('stop').disabled)q('play-before').focus({preventScroll:true});
+    },
+   });
+  }).catch(()=>{
+   status.textContent='选练暂未加载，可刷新重试。原倚音分时台仍可使用。';
+   trillHost.replaceChildren(status);
+  });
+ };
+ trillRoom.addEventListener('toggle',openTrill);
+ openTrill();
+}

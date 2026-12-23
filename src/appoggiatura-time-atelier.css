@@ -1,4 +1,4 @@
-.ata-page{margin:0;background:#272231;color:#eef4e9;color-scheme:dark;font:1rem/1.55 system-ui,sans-serif}
+.ata-page{margin:0;min-width:0;background:#272231;color:#eef4e9;color-scheme:dark;font:1rem/1.55 system-ui,sans-serif}
 .ata-page *, .ata-page *::before, .ata-page *::after{box-sizing:border-box}
 .ata-page [hidden]{display:none!important}
 .ata{width:min(76rem,100%);margin:0 auto;padding:clamp(10px,2vw,28px);min-width:0}
@@ -49,3 +49,10 @@
 @media(max-width:540px){.ata-hero{display:grid;gap:.2rem}.ata-hero>a{margin-block-start:-.24rem}.ata-stage canvas{height:386px}.ata-row label{min-width:min(7rem,100%)}.ata-output :where(th,td){padding:.18rem}}
 @media(prefers-reduced-motion:reduce){.ata-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.ata-page,.ata-hero,.ata-console,.ata-brief,.ata-stage,.ata-panel,.ata-output,.ata-reference{background:Canvas;color:CanvasText;box-shadow:none;border-color:CanvasText}.ata a,.ata-kicker{color:LinkText}.ata-hero p:not(.ata-kicker),.ata-row label,.ata-muted,.ata-stage figcaption,.ata-reference{color:CanvasText}.ata-page :where(button,select),.ata-jump{background:ButtonFace;color:ButtonText;border-color:ButtonText}.ata-page :where(a,button,select,canvas,[tabindex]):focus{outline-color:Highlight}.ata-page button[aria-pressed="true"],.ata-primary{border-width:2px}}
+
+.ata-mute{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer;padding-inline:.5rem}
+.ata-mute input{margin:0;width:1.2rem;height:1.2rem;accent-color:#e4d89d}
+.ata-mute input:focus-visible{outline:2px solid #fae09a;outline-offset:3px}
+.ata-elective{min-width:0;margin-block-start:1rem;border:1px solid #56706a;border-radius:.7rem;background:#322939;padding:.35rem .65rem}
+.ata-elective>summary{display:list-item;min-height:44px;padding:.57rem .25rem;scroll-margin-block-start:8px;cursor:pointer;font-weight:730}
+@media(forced-colors:active){.ata-elective{background:Canvas;color:CanvasText;border-color:CanvasText}.ata-mute input:focus-visible{outline-color:Highlight}}

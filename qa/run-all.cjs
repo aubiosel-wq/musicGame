@@ -97,7 +97,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'picture-recut-alignment') return ['picture-recut-alignment-ui.cjs','picture-recut-alignment-pcm.cjs'];
     if (id === 'archive-revision-dispatch') return ['archive-revision-dispatch.cjs','archive-revision-dispatch-pcm.cjs'];
     if (id === 'english-source-counterclaim') return ['english-source-counterclaim.cjs','english-source-counterclaim-pcm.cjs'];
-    if (id === 'appoggiatura-time-atelier') return ['archive-style-integrity.cjs', 'appoggiatura-time-atelier.cjs','appoggiatura-time-atelier-pcm.cjs'];
+    if (id === 'appoggiatura-time-atelier') return ['archive-style-integrity.cjs', 'appoggiatura-time-atelier.cjs','appoggiatura-time-atelier-pcm.cjs','m437-trill-notation.cjs','m437-trill-notation-pcm.cjs'];
     if (id === 'sax-octave-linkage') return ['sax-octave-linkage.cjs'];
     if (id === 'clarinet-break-rehearsal') return ['clarinet-break-rehearsal.cjs', 'clarinet-break-rehearsal-pcm.cjs'];
     if (id === 'classroom-adaptation-studio') return ['classroom-adaptation-studio.cjs', 'classroom-adaptation-studio-pcm.cjs'];
