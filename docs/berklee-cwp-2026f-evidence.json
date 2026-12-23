@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "commit": "9eb0488177403333707d5b2a50e94d364f5bed77",
+    "tree": "a9693eaac6cf32c4d6861b5e197374e63a84673c"
+  },
+  "coverage": {
+    "courseEquivalences": 0,
+    "gameplayOutcomeDenominator": null,
+    "academicAccreditation": false
+  },
+  "evidence": [
+    {
+      "requirementId": "ISKB-211",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/iskb-211"
+      ],
+      "activities": [
+        {
+          "room": "jazz-comping-stand",
+          "href": "jazz-comping-stand.html",
+          "fixtures": [
+            "qa/jazz-comping-stand.cjs"
+          ],
+          "takeaway": "按给定主奏时窗写入和弦音、起点及长度；静默窗口约束实际发声时长。"
+        },
+        {
+          "room": "two-hand-lab",
+          "href": "two-hand-lab.html",
+          "fixtures": [
+            "qa/two-hand-lab.cjs"
+          ],
+          "takeaway": "一手固定脉搏，另一手按独立音高及时位读奏；不是钢琴手型或触键测量。"
+        }
+      ],
+      "boundary": "短格伴奏与双手给定任务不覆盖整首标准曲、布鲁斯或现场伴奏能力；官方说明面向非钢琴主项，本表不推定钢琴主项的替代要求。",
+      "next": "给出陌生 AABA 与布鲁斯简化谱，分别测双手同时进入及连续换和弦；真实触键另验。"
+    },
+    {
+      "requirementId": "ISKB-212",
+      "status": "adjacent",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/iskb-212"
+      ],
+      "activities": [
+        {
+          "room": "two-hand-lab",
+          "href": "two-hand-lab.html",
+          "fixtures": [
+            "qa/two-hand-lab.cjs"
+          ],
+          "takeaway": "一手固定脉搏，另一手按独立音高及时位读奏；不是钢琴手型或触键测量。"
+        }
+      ],
+      "boundary": "当前一个原生入口写伴奏、另一个读两手给定谱；没有同一作品中持续弹奏、声部配音与伴奏配合的完整题。",
+      "next": "在陌生短谱内同时维持旋律与不同伴奏配置，听反例并由演奏者判定手上可行性。"
+    },
+    {
+      "requirementId": "CW-191",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-191"
+      ],
+      "activities": [
+        {
+          "room": "motif-studio",
+          "href": "motif-studio.html",
+          "fixtures": [
+            "qa/motif-studio.cjs"
+          ],
+          "takeaway": "编辑原创音高、时刻和时值；试听当前短稿并在本地下载 MIDI。夹具核对下载容器头，不据此推断 DAW 可导入。"
+        }
+      ],
+      "boundary": "浏览器试听和短 MIDI 下载是有限软件证据，不是 MIDI 与实际音轨互导、音频接口或指定商业 DAW 操作。",
+      "next": "增加 MIDI 事件、原创 PCM 及两者共同时间原点的独立解析和错位反例。"
+    },
+    {
+      "requirementId": "ar112-or-ar124",
+      "status": "choice",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/ar-112",
+        "https://college.berklee.edu/courses/ar-124"
+      ],
+      "activities": [],
+      "boundary": "同类室内乐支撑写作也不能代替指定铜管与萨克斯二至五部组合；未给任一选项办抵免。",
+      "next": "同一个原创新旋律分别写二部和五部管乐 soli／背景，独立验移调、配音及节奏组配合。"
+    },
+    {
+      "requirementId": "CW-171",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-171"
+      ],
+      "activities": [
+        {
+          "room": "pop-band-rehearsal",
+          "href": "pop-band-rehearsal.html",
+          "fixtures": [
+            "qa/pop-band-rehearsal.cjs",
+            "qa/pop-band-rehearsal-pcm.cjs"
+          ],
+          "takeaway": "保持鼓与键盘不变，为短节奏组改写贝斯起音、时长及音高并试听；换例改变拍号、速度、音区及配合窗。"
+        }
+      ],
+      "boundary": "只证明两份固定鼓与键盘下的贝斯局部改写；不代表跨风格、吉他、辅助打击乐或真实风格录音分析。",
+      "next": "让玩家从同一乐句写出两套独立节奏组、保留主拍并改伴奏细分，再用授权实例核验风格判断。"
+    },
+    {
+      "requirementId": "CW-261",
+      "status": "adjacent",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-261"
+      ],
+      "activities": [
+        {
+          "room": "screen-motif-atelier",
+          "href": "screen-motif-atelier.html",
+          "fixtures": [
+            "qa/screen-motif-atelier.cjs",
+            "qa/screen-motif-handoff.cjs"
+          ],
+          "takeaway": "为两个原创镜头写不同移调的短动机并对齐动作点；本地导出分轨 MIDI 与提示 JSON，不含实际音频工程。"
+        }
+      ],
+      "boundary": "双镜配乐只覆盖原创短素材、网格和 MIDI/提示交接；没有验证 DAW 声音路由、插件、混合工程或可复开性。",
+      "next": "把同一原创片段的 MIDI、PCM、分轨起点放到统一时基，查错路由、网格与返送。"
+    },
+    {
+      "requirementId": "CW-216",
+      "status": "adjacent",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-216"
+      ],
+      "activities": [
+        {
+          "room": "choral-repertoire-hall",
+          "href": "choral-repertoire-hall.html#crt-open",
+          "fixtures": [
+            "qa/choir-register-contrast.cjs",
+            "qa/choir-register-contrast-pcm.cjs"
+          ],
+          "takeaway": "读两份固定声乐谱，比较各声部在指定声区的发声时长；谱卡、声部及证据数字分开核对。"
+        }
+      ],
+      "boundary": "此处对照固定谱卡；没有写 lead/背景声乐、乐队上与清唱之间的真实对录或录音处理。",
+      "next": "为同一段原创旋律写两份可读声部配置，独立检验整体声区、呼吸窗口和同拍文字；歌手试唱另存。"
+    },
+    {
+      "requirementId": "CW-211",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-211"
+      ],
+      "activities": [
+        {
+          "room": "arrangement-atelier",
+          "href": "arrangement-atelier.html",
+          "fixtures": [
+            "qa/arrangement-atelier.cjs"
+          ],
+          "takeaway": "将同一原创旋律交不同乐手接力，另写独立支撑声部；校验实际音高、时值、音区与不可重用同一席位。"
+        },
+        {
+          "room": "pop-band-rehearsal",
+          "href": "pop-band-rehearsal.html",
+          "fixtures": [
+            "qa/pop-band-rehearsal.cjs",
+            "qa/pop-band-rehearsal-pcm.cjs"
+          ],
+          "takeaway": "保持鼓与键盘不变，为短节奏组改写贝斯起音、时长及音高并试听；换例改变拍号、速度、音区及配合窗。"
+        }
+      ],
+      "boundary": "两座独立房间不是一件成品，短旋律/贝斯改写不等于多层混合写作、实录及整套可排练分谱。",
+      "next": "同一草稿承接旋律、声乐、管乐与节奏组四层；放入后要能追溯相同稿的实音和同编号分谱。"
+    },
+    {
+      "requirementId": "CW-333",
+      "status": "adjacent",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-333"
+      ],
+      "activities": [
+        {
+          "room": "release-handoff",
+          "href": "release-handoff.html",
+          "fixtures": [
+            "qa/release-handoff.cjs"
+          ],
+          "takeaway": "为虚构母带、分组轨及署名排程，保持版本锁并检验备用棚及预算；下载只是模拟清单。"
+        }
+      ],
+      "boundary": "虚构排程能验证版本与预算约束，未调度真实话筒、乐手、重录、录音棚或客户，也没有真实声轨。",
+      "next": "用两版原创素材做写作→录音→混音交班验收，区分文档正确和音频实际通过。"
+    },
+    {
+      "requirementId": "CW-397",
+      "status": "external",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-397"
+      ],
+      "activities": [],
+      "boundary": "脚本化角色、固定排程或一名玩家的分工选择，不能观察真人如何协商、协作、返工以及承担责任。",
+      "next": "游戏可预演分工与分歧处理；真人独立岗位日志、教师观察和共同交付另作为外部证据。"
+    },
+    {
+      "requirementId": "CP-215",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cp-215"
+      ],
+      "activities": [
+        {
+          "room": "fugue-answer-atelier",
+          "href": "fugue-answer-atelier.html",
+          "fixtures": [
+            "qa/fugue-answer-atelier.cjs"
+          ],
+          "takeaway": "在固定主题上写真答题与有局部调性调整的答题，并写、再分配对题；独立校验实际音乐时位。"
+        }
+      ],
+      "boundary": "原创短赋格片段是模仿进入与对题的迁移练习；不是巴赫作品分析证据，不覆盖完整二声部／三声部创意曲写作及风格。",
+      "next": "再分设二声部创意曲与三声部 sinfonia 的主题、经过句和完整手稿评审，不把两体裁或赋格混称。"
+    },
+    {
+      "requirementId": "cw311-or-cw321",
+      "status": "choice",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-311",
+        "https://college.berklee.edu/courses/cw-321"
+      ],
+      "activities": [],
+      "boundary": "铜管、萨克斯与节奏组的分组任务，和弦／木管（可含不同文化乐器）织体及混合制作，不是同一个学术任务；大管弦总谱不能替代任何选项。",
+      "next": "分别为大乐队跨乐组配音及弦／木管小编制设计原创同主题重配；两支分别验收。"
+    },
+    {
+      "requirementId": "CW-361",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-361"
+      ],
+      "activities": [
+        {
+          "room": "mix-control-room",
+          "href": "mix-control-room.html",
+          "fixtures": [
+            "qa/mix-control-room.cjs"
+          ],
+          "takeaway": "在空间中选拾音点并比较合成信号链的高通、延时、声像；夹具检查实际参数和 A/B。"
+        },
+        {
+          "room": "compressor-studio",
+          "href": "compressor-studio.html",
+          "fixtures": [
+            "qa/sidechain-ducking.cjs",
+            "qa/sidechain-ducking-pcm.cjs"
+          ],
+          "takeaway": "把控制、固定前景和节目轨分开，并在保护窗与恢复窗里验证实际减益。"
+        }
+      ],
+      "boundary": "当前高通、延时、声像与侧链是受控软件局部，不证明指定工程项目、全插件配置、实录或混音审美。",
+      "next": "对同一原创多轨稿做电平匹配盲比，再独立评价清晰度、峰值和目标声音，同时保留不作过处理的可行解。"
+    },
+    {
+      "requirementId": "CW-411",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-411"
+      ],
+      "activities": [
+        {
+          "room": "orchestra-score-foundry",
+          "href": "orchestra-score-foundry.html",
+          "fixtures": [
+            "qa/orchestra-score-foundry.cjs",
+            "qa/orchestra-score-foundry-pcm.cjs"
+          ],
+          "takeaway": "为原创 16 小节、23 席草稿分配配器，检查写定/实响音和独立提示音，导出同稿总谱、分谱及清单。"
+        }
+      ],
+      "boundary": "短稿有限移调与提示音支持软件试排；不覆盖录音棚总分谱、真实声压、跨风格配器及完整起承转合。",
+      "next": "对陌生完整乐段保存两套不同编制与引子／结尾，按可读性和真实排练结果分列证据。"
+    },
+    {
+      "requirementId": "CW-422",
+      "status": "none",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-422"
+      ],
+      "activities": [],
+      "boundary": "尚未见可核验的端到端加录路径：对合成轨做时间／极性重建或写交付单都不能替代加录。",
+      "next": "先做两版原创虚构多轨的本地可解析交班与重开校验；真实录音、补录及教师评审仍另验。"
+    },
+    {
+      "requirementId": "advanced-technology",
+      "status": "choice",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-contemporary-writing-and-production"
+      ],
+      "activities": [],
+      "boundary": "技术选项是学校列定的可选路径；不能以既有录音室房间或测验数量替代，未逐项认证。",
+      "next": "只挑一项公开、能有界映射的选项设计试点；其它选项始终保留为独立未验。"
+    },
+    {
+      "requirementId": "CW-497",
+      "status": "external",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-497"
+      ],
+      "activities": [],
+      "boundary": "不将软件生成页面或文件下载替代导师对学生作品、迭代过程和真实制作的指导。",
+      "next": "项目内保留版本、教师反馈与修订的可复核模板；导师监督与作品意见不自动填入。"
+    },
+    {
+      "requirementId": "CW-496",
+      "status": "limited-pilot",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-496"
+      ],
+      "activities": [
+        {
+          "room": "orchestral-part-prep",
+          "href": "orchestral-part-prep.html",
+          "fixtures": [
+            "qa/orchestral-part-prep.cjs"
+          ],
+          "takeaway": "从固定总谱按弱起格与实际休止组织分谱；区分静默提示和自己的首次入场。"
+        },
+        {
+          "room": "orchestra-score-foundry",
+          "href": "orchestra-score-foundry.html",
+          "fixtures": [
+            "qa/orchestra-score-foundry.cjs",
+            "qa/orchestra-score-foundry-pcm.cjs"
+          ],
+          "takeaway": "为原创 16 小节、23 席草稿分配配器，检查写定/实响音和独立提示音，导出同稿总谱、分谱及清单。"
+        }
+      ],
+      "boundary": "可核对部分总谱／分谱源引用，但不是 CW-211 已写并录制主唱、和声、管乐与完整节奏组之后、经评语继续修订的整套谱面；不能替代校方通过成绩。",
+      "next": "提出可重复的版本、缺页、错移调、假提示、翻页与现场试读反例；完整稿专业评审另验。"
+    },
+    {
+      "requirementId": "CW-499",
+      "status": "external",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/courses/cw-499"
+      ],
+      "activities": [],
+      "boundary": "不需单独注册不等于免审；档案收件和格式验证不能代替真实作品集网站以及管弦、广告、声乐合奏、电子曲或配乐、器乐合奏五类成品的正面评审。",
+      "next": "只有在各作品、授权和版本有独立证据时才组卷；作品质量留给审核者，不用通关替代。"
+    },
+    {
+      "requirementId": "major-electives",
+      "status": "choice",
+      "anchors": [
+        "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+        "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-contemporary-writing-and-production"
+      ],
+      "activities": [],
+      "boundary": "开放选池含尚未修过的 CW 课与列定的其它课程；不能把池内每项或同一房间写成必修或抵免。",
+      "next": "把实际选课后的剩余差距另存，保留重复课程不计和未选不等于不及格。"
+    }
+  ]
+}

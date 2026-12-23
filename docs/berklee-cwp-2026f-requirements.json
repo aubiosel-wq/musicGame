@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "institution": "Berklee College of Music",
+  "campus": "Boston",
+  "catalogYear": "2026F",
+  "programCode": "BM4.CWPR",
+  "degree": "Bachelor of Music",
+  "major": "Contemporary Writing and Production",
+  "checkedOn": "2026-12-23",
+  "sources": {
+    "grid": "https://college.berklee.edu/sites/default/files/2026-05/2026f-contemporary-writing-and-production-degree-grid.pdf",
+    "program": "https://college.berklee.edu/academics/undergraduate/majors/bachelor-music-contemporary-writing-and-production"
+  },
+  "curriculum": {
+    "scope": "仅记录官方 2026F 学位规划表第 1 页的当代音乐写作与制作专业本体区块，不是完整学位、逐学期注册计划或代替校方确认的课程承诺。",
+    "majorCredits": 32,
+    "degreeCredits": 120,
+    "excludedLayers": [
+      {
+        "id": "major-specific-core-and-las",
+        "labelZh": "专业指定音乐核心及文理课（包括 LMSC-207 或 LMSC-208 声学），不计入本表 32 学分",
+        "credits": 22
+      },
+      {
+        "id": "core-music",
+        "labelZh": "音乐核心（含主修个别课、器乐实验课和合奏等）",
+        "credits": 35
+      },
+      {
+        "id": "las-and-africana-studies",
+        "labelZh": "文理及非洲裔研究",
+        "credits": 24
+      },
+      {
+        "id": "general-electives",
+        "labelZh": "自由选修",
+        "credits": 7
+      }
+    ],
+    "programPageOtherCredits": {
+      "bmCoreMusic": 41,
+      "liberalArtsAndSciences": 40,
+      "generalElectives": 7
+    },
+    "notesZh": [
+      "规划表的专业外区块为 22＋35＋24＋7；专业网页按 41＋40＋7 汇总。两处都是专业外 88 学分、全学位 120 学分，本表不混加两种分组。",
+      "键盘 1 和 2 在原表同列一行，均须修读，各 1 学分；本数据拆成两个固定条目。原始 19 行因此规范为 20 条。",
+      "CW-496 与 CW-499 在规划表用短横，专业网页确认均为零学分要求。不得把它们算作可跳过的选修。",
+      "本数据的专业选修名单来自有版本的规划表脚注，不从动态目录结果追加选项；选课先修、个别替换、入专业及真实修课条件在范围之外。",
+      "本表只记校方要求，不表示游戏覆盖、学校认可、授予学分或文凭等价。"
+    ]
+  },
+  "requirements": [
+    {"id": "ISKB-211", "kind": "fixed", "credits": 1, "labelZh": "基础键盘 1"},
+    {"id": "ISKB-212", "kind": "fixed", "credits": 1, "labelZh": "基础键盘 2"},
+    {"id": "CW-191", "kind": "fixed", "credits": 2, "labelZh": "音序编排与制作技术"},
+    {
+      "id": "ar112-or-ar124",
+      "kind": "choose-one",
+      "credits": 2,
+      "labelZh": "编曲 2（按入学或续修路径二选一）",
+      "choose": 1,
+      "options": ["AR-112", "AR-124"]
+    },
+    {"id": "CW-171", "kind": "fixed", "credits": 2, "labelZh": "节奏组律动写作"},
+    {"id": "CW-261", "kind": "fixed", "credits": 2, "labelZh": "数字音频工作站写作与制作"},
+    {"id": "CW-216", "kind": "fixed", "credits": 2, "labelZh": "人声写作"},
+    {"id": "CW-211", "kind": "fixed", "credits": 2, "labelZh": "进阶合奏写作"},
+    {"id": "CW-333", "kind": "fixed", "credits": 2, "labelZh": "录音棚写作与制作"},
+    {"id": "CW-397", "kind": "fixed", "credits": 1, "labelZh": "音乐制作协作研习"},
+    {"id": "CP-215", "kind": "fixed", "credits": 2, "labelZh": "对位法 2"},
+    {
+      "id": "cw311-or-cw321",
+      "kind": "choose-one",
+      "credits": 2,
+      "labelZh": "大乐队写作或弦乐与木管合奏写作",
+      "choose": 1,
+      "options": ["CW-311", "CW-321"]
+    },
+    {"id": "CW-361", "kind": "fixed", "credits": 2, "labelZh": "面向音乐写作者的混音原理与应用"},
+    {"id": "CW-411", "kind": "fixed", "credits": 2, "labelZh": "管弦乐队写作"},
+    {"id": "CW-422", "kind": "fixed", "credits": 2, "labelZh": "面向音乐写作者的进阶制作"},
+    {
+      "id": "advanced-technology",
+      "kind": "choose-one",
+      "credits": 2,
+      "labelZh": "进阶技术选修",
+      "choose": 1,
+      "options": ["CW-370", "CW-435", "CW-450", "CW-461", "CW-465", "CW-470", "PW-321"]
+    },
+    {"id": "CW-497", "kind": "fixed", "credits": 1, "labelZh": "当代音乐写作与制作指导研习"},
+    {"id": "CW-496", "kind": "fixed", "credits": 0, "labelZh": "总谱与分谱制备能力考核"},
+    {"id": "CW-499", "kind": "fixed", "credits": 0, "labelZh": "当代音乐写作与制作作品集结项"},
+    {
+      "id": "major-electives",
+      "kind": "credit-pool",
+      "credits": 2,
+      "labelZh": "专业选修学分池",
+      "allowUntakenCw": true,
+      "options": [
+        "AR-201", "CM-231", "COND-351", "COND-361", "CP-361", "ET-351", "ET-441", "FILM-200",
+        "GAIM-265", "HR-241", "HR-335", "IN-495", "MB-211", "MB-335", "MTEC-323", "PST-451",
+        "PSW-341", "PW-361", "PW-365", "SW-211", "SW-231", "SW-241", "SW-273", "SW-345", "SW-362"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@
 
 专项外审补页：[东京艺术大学 2026 声乐课程 M198 历史断面与 M338 软件证据](geidai-voice-m338-evidence.md)。实际注册和可复跑证据不等于校方指定作业或真人演唱验收。
 
+Berklee Boston 另有 [2026F 当代写作与制作专业对照](berklee-cwp-2026f.md)，以当届专业要求为边界，另列局部玩法证据、区别选修与必修，不把图谱标签计为课程或学分。
+
 ## 3. 按 ID 可复查的基线清单
 
 以下活动是现有资产，不逐条计作“本科级已覆盖”。代码以 `src/music.js`、`src/ui.js`、`src/campaign-model.js`、`src/graduate-courses.js` 为准。
