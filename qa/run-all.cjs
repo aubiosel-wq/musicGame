@@ -123,7 +123,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'violin-divisi-studio') return ['violin-divisi-studio.cjs','violin-rehearsal-route.cjs'];
     if (id === 'intersample-peak-lab') return ['intersample-peak-lab.cjs', 'intersample-peak-startup.cjs'];
     if (id === 'provenance-independence-archive') return ['provenance-independence-archive.cjs', 'provenance-independence-startup.cjs'];
-    if (id === 's06-production-handoff') return ['s06-production-handoff.cjs','m441-overdub-handoff.cjs','m442-send-patch.cjs','m443-mix-exchange.cjs','m454-dual-clock.cjs'];
+    if (id === 's06-production-handoff') return ['s06-production-handoff.cjs','m441-overdub-handoff.cjs','m442-send-patch.cjs','m443-mix-exchange.cjs','m454-dual-clock.cjs','m456-hybrid-delivery.cjs'];
     return [id + '.cjs'];
   };
   const scripts = selected.flatMap(filesFor);

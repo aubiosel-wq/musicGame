@@ -141,8 +141,10 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
       <button type="button" class="odc-check odc-action" disabled>核对双时钟草稿</button>
       <section class="odc-receipt" tabindex="-1" aria-label="本地复核结果" hidden>
         <h5 class="odc-outcome"></h5><ul class="odc-scores"></ul>
+        <button type="button" id="odc-hybrid-delivery-open" class="odc-action" aria-controls="odc-hybrid-delivery-panel" aria-expanded="false" hidden disabled>接续：MIDI＋PCM 同源交班包</button>
       </section>
-      <p class="odc-foot">课程背景：<a href="https://college.berklee.edu/courses/cw-261" target="_blank" rel="noopener noreferrer">Berklee CW-261</a> 的 MIDI／音频混合制作与律动量化。本台仅复核两份原创模拟材料的编辑策略；不生成 MIDI 或音频文件，不接入 DAW，也不修改原交班单。</p>
+      <section id="odc-hybrid-delivery-panel" aria-label="MIDI 与 PCM 同源交班包" hidden></section>
+      <p class="odc-foot">课程背景：<a href="https://college.berklee.edu/courses/cw-261" target="_blank" rel="noopener noreferrer">Berklee CW-261</a> 的 MIDI／音频混合制作与律动量化。本台仅复核两份原创模拟材料的编辑策略；核对通过后可另开交班封装，手动下载本地文件。不接入 DAW，也不修改原交班单。</p>
     </section>`;
   const q = selector => root.querySelector(selector), all = selector => [...root.querySelectorAll(selector)];
   const stations = all('.odc-station'), options = all('.odc-option'), writes = all('.odc-write'), editors = all('.odc-editor');
@@ -232,7 +234,58 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
     paintEditor(key);
     if (focus) optionButtons(key)[0].focus();
   }
+  // A current trusted successful check, not displayed result text, leases
+  // packaging. Rechecking the same object also revokes an async child mount.
+  let acceptedClockDraft=null,deliveryMount=null,deliveryModule=null,deliveryEpoch=0;
+  const deliveryGate=q('#odc-hybrid-delivery-open'),deliveryPanel=q('#odc-hybrid-delivery-panel');
+  function currentClockDraft() {
+    return live() && acceptedClockDraft===draft ? acceptedClockDraft : null;
+  }
+  function closeDelivery({revoke=true,focus=false}={}) {
+    deliveryEpoch+=1;
+    if(revoke)acceptedClockDraft=null;
+    const child=deliveryMount;deliveryMount=null;child?.dispose();
+    deliveryPanel.hidden=true;deliveryPanel.removeAttribute('aria-busy');deliveryPanel.replaceChildren();
+    deliveryGate.setAttribute('aria-expanded','false');
+    deliveryGate.hidden=deliveryGate.disabled=!currentClockDraft();
+    if(focus&&!deliveryGate.hidden)deliveryGate.focus();
+  }
+  function loadDelivery() {
+    if(deliveryModule)return deliveryModule;
+    const css=doc.createElement('link');
+    css.rel='stylesheet';css.href=new URL('./hybrid-delivery-view.css',import.meta.url).href;
+    const styled=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});css.addEventListener('error',reject,{once:true});
+    });
+    doc.head.append(css);
+    deliveryModule=Promise.all([styled,import('./hybrid-delivery-view.js')])
+      .then(([,mod])=>mod).catch(error=>{css.remove();deliveryModule=null;throw error;});
+    return deliveryModule;
+  }
+  async function openDelivery(event) {
+    if(!trusted(event))return;
+    const approved=currentClockDraft();
+    if(!approved||!deliveryPanel.hidden)return;
+    cancelAudio('进入交班封装，已停止双时钟试听。');
+    const opened=++deliveryEpoch;
+    const valid=()=>deliveryEpoch===opened&&currentClockDraft()===approved&&!deliveryPanel.hidden&&deliveryPanel.isConnected;
+    const title=make('h4','正在打开同源交班包…');title.tabIndex=-1;
+    deliveryPanel.hidden=false;deliveryPanel.setAttribute('aria-busy','true');deliveryPanel.replaceChildren(title);
+    deliveryGate.setAttribute('aria-expanded','true');title.focus();
+    try {
+      const mod=await loadDelivery();
+      if(!valid())return;
+      deliveryPanel.removeAttribute('aria-busy');
+      deliveryMount=mod.mountHybridDelivery(deliveryPanel,{proof,clockDraft:approved,isCurrent:valid,
+        onClose:()=>{if(valid())closeDelivery({revoke:false,focus:true});}});
+    } catch {
+      if(!valid())return;
+      closeDelivery({revoke:false,focus:true});
+      announce('交班封装暂未加载，双时钟核对结果未改变，可重试。');
+    }
+  }
   function clearResult() {
+    closeDelivery();
     receipt.hidden=true; delete receipt.dataset.odcOutcome; scores.replaceChildren(); caption.textContent='';
   }
   function updateTransport() {
@@ -274,6 +327,7 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
   }
   async function play() {
     if (!live() || playing || reading || !Audio || !plan || !comparison) return;
+    if(!deliveryPanel.hidden)closeDelivery({revoke:false});
     const session={plan, rate:comparison.rate, frames:comparison.frames, context:null,source:null,ended:null,stateChange:null,at:0};
     playing=session;
     audioMessage('pending','正在准备试听…'); updateTransport();
@@ -341,6 +395,7 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
     if (!trusted(event) || !comparison) return;
     const grade=gradeDualClock(proof,draft);
     if (!grade.complete) return;
+    clearResult();
     scores.replaceChildren(...STATIONS.map(({id,title})=>{
       const pass=grade.checks[id]===true;
       const line=make('li',`${title} · ${pass?'通过':'待改'}：${grade.feedback[id]}`);
@@ -349,8 +404,11 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
     }));
     caption.textContent=grade.passed ? '两把时间尺都对齐了' : '还有一项或多项需要改写';
     receipt.dataset.odcOutcome=grade.passed?'pass':'retry';
-    receipt.hidden=false; receipt.focus();
+    receipt.hidden=false;
+    if(grade.passed){acceptedClockDraft=draft;deliveryGate.hidden=deliveryGate.disabled=false;}
+    receipt.focus();
   });
+  listen(deliveryGate,'click',event=>{void openDelivery(event);});
   listen(audition,'click',event=>{ if (trusted(event)) void play(); });
   listen(stop,'click',event=>{ if (trusted(event)) { cancelAudio(); audition.focus(); } });
   listen(readMode,'click',event=>{
@@ -376,9 +434,9 @@ export function mountDualClock(root,{proof,isCurrent,onClose}) {
     if (reduced.matches) hideCursor();
     else if (playing?.source) drawCursor(playing);
   });
-  listen(doc,'visibilitychange',()=>{ if (doc.hidden) cancelAudio('页面不可见，已停止试听。'); });
+  listen(doc,'visibilitychange',()=>{ if (doc.hidden){closeDelivery();cancelAudio('页面不可见，已停止试听。');} });
   listen(win,'blur',()=>cancelAudio('窗口失去焦点，已停止试听。'));
-  listen(win,'pagehide',()=>cancelAudio());
+  listen(win,'pagehide',()=>{closeDelivery();cancelAudio();});
   layout();
   enterStation(field,false);
   redraw();
