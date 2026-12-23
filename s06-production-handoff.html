@@ -7,7 +7,8 @@
 <a class="hf-skip" href="#hf-work">跳到交班工作单</a>
 <header class="hf-bar"><a href="/">← Overtone Music Academy</a><span>POST-PRODUCTION / REFERENCE SLATE</span></header>
 <main class="hf-main">
-<header class="hf-intro"><p class="hf-cap">制作与交互媒体 · S06 / LOCKED PICTURE</p><h1>锁画交班台</h1><p>交班不是把「通过」盖到下一个工位。用同一版锁画的帧号核对留验，写清声音意图，再决定这张工单能不能出去。</p></header>
+<header class="hf-intro"><p class="hf-cap">制作与交互媒体 · S06 / LOCKED PICTURE</p><h1>锁画交班台</h1><p class="hf-intro-copy">交班不是把「通过」盖到下一个工位。用同一版锁画的帧号核对留验，写清声音意图，再决定这张工单能不能出去。</p>
+<a id="hf-production-jump" class="hf-route-link hf-route-jump" href="#hf-production-route">查看室内选练：原创制作三站 <span aria-hidden="true">↓</span></a></header>
 <nav class="hf-actions" aria-label="选择元数据案例"><button id="hf-r07" type="button" aria-pressed="true">01 雨门夜班</button><button id="hf-r11" type="button" aria-pressed="false">02 蓝棚回收</button></nav>
 <div class="hf-layout">
 <section class="hf-stage" aria-labelledby="hf-reel">
@@ -47,10 +48,37 @@
 </div>
 </div>
 <footer class="hf-quiet hf-limit">两卷名称、时间、事件与 3D 场景均由本应用原创，未用真实或历史媒资。只核对一张模拟交班单：不发送文件，不导入音轨，不记录他课成绩，不标定设备。转交后的配乐与实时指挥仍需另做。</footer>
-<details id="odh-open" class="hf-desk" style="margin:12px 0">
-<summary>扩展工作坊 · 加录交班台</summary>
+<section id="hf-production-route" class="hf-production-route" aria-labelledby="hf-production-title" tabindex="-1">
+<header class="hf-route-header"><p class="hf-cap">室内选练 · S06 / ORIGINAL SESSION</p><h2 id="hf-production-title">原创制作三站</h2>
+<p>把同一份原创短作从加录、混音做到分轨交班。这条路线独立于上方的锁画工单。</p></header>
+<ol id="hf-production-steps" class="hf-route-steps" role="list">
+<li data-production-step="1"><span class="hf-route-number" aria-hidden="true">01</span><div><h3>加录交班台</h3><p>把叠录放回原时间轴，核对本案交班单。</p></div></li>
+<li data-production-step="2"><span class="hf-route-number" aria-hidden="true">02</span><div><h3>推子前后派送台</h3><p>比较两种接线中干声和回声如何变化。</p></div></li>
+<li data-production-step="3"><span class="hf-route-number" aria-hidden="true">03</span><div><h3>同原点分轨交班台</h3><p>检验各轨能否还原混音，打包给下一位制作人。</p></div></li>
+</ol>
+<div class="hf-route-entry"><p id="hf-production-sequence">从第 1 站开始。第 2、3 站只在上一站对当前案例的核对通过后出现。</p>
+<a id="hf-production-locator" class="hf-route-link hf-route-locator" href="#odh-open" aria-describedby="hf-production-sequence">定位到第 1 站 <span aria-hidden="true">↓</span></a></div>
+</section>
+<details id="odh-open" class="hf-desk" style="margin:12px 0" tabindex="-1">
+<summary id="hf-production-door">扩展工作坊 · 加录交班台</summary>
 <div id="odh-host"></div>
 </details>
+<script>
+  (() => {
+    const door=document.getElementById('hf-production-door');
+    const locator=document.getElementById('hf-production-locator');
+    function focusProductionDoor(){
+      requestAnimationFrame(()=>{
+        if(location.hash==='#odh-open'&&!document.hidden&&!door.parentElement.open)door.focus({preventScroll:true});
+      });
+    }
+    window.addEventListener('pageshow',event=>{if(!event.persisted)focusProductionDoor();});
+    window.addEventListener('hashchange',focusProductionDoor);
+    locator.addEventListener('click',event=>{
+      if(event.isTrusted&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)focusProductionDoor();
+    });
+  })();
+</script>
 <script type="module">
   const annex=document.getElementById('odh-open'),host=document.getElementById('odh-host');
   let loading=false;

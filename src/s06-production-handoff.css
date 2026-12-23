@@ -11,7 +11,7 @@
 .hf-bar span,.hf-cap{color:#f2d4a4;font:680 .72rem/1.45 ui-monospace,monospace;letter-spacing:.11em;margin:.14rem 0}
 .hf-intro{padding:clamp(14px,2.9vw,36px) 1px 7px}
 .hf-intro h1{font-size:clamp(2rem,5.9vw,4rem);line-height:1.05;letter-spacing:-.05em;margin:.13em 0}
-.hf-intro p:last-child{color:var(--hf-quiet);max-width:52rem;margin:.42em 0}
+.hf-intro-copy{color:var(--hf-quiet);max-width:52rem;margin:.42em 0}
 .hf-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 9px}
 .hf-layout{display:grid;gap:13px;align-items:start}
 .hf-stage,.hf-desk{background:#283a42;min-width:0;border:1px solid var(--hf-rim);border-radius:14px;box-shadow:0 13px 28px #0f172491}
@@ -48,7 +48,53 @@
 #hf-proof li[data-pass=false]{border-inline-start:2px solid #f6bdab;padding-inline-start:5px}
 #hf-packet{min-height:8em;margin-top:5px;border-radius:8px;padding:6px;background:#182831;color:#eef5ed;border:1px solid #9cab9f;font-family:ui-monospace,monospace}
 .hf-limit{padding:12px 0 18px}
+.hf-production-route{
+  margin:14px 0 10px;padding:clamp(10px,2.2vw,24px);scroll-margin-block:12px;
+  background:linear-gradient(128deg,#344f50,#273e49 62%,#243743);
+  border:1px solid #83a49b;border-radius:14px;box-shadow:0 13px 28px #111b2580
+}
+.hf-route-header h2{margin:.14em 0 .24em;font-size:clamp(1.35rem,3vw,2rem);line-height:1.2}
+.hf-route-header p:last-child{margin:.2rem 0;color:var(--hf-quiet);max-width:52rem}
+.hf-route-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.25vw,14px);list-style:none;margin:.82rem 0 .74rem;padding:0}
+.hf-route-steps li{
+  min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;
+  gap:.58rem;padding:clamp(8px,1.25vw,14px);border:1px solid #78958e;border-radius:9px;
+  background:linear-gradient(145deg,#345454,#243946);box-shadow:inset 0 -3px #172f3c
+}
+.hf-route-steps li:first-child{border-color:#9bbcaa}
+.hf-route-steps h3{margin:.14rem 0 .22rem;font-size:clamp(.95rem,1.6vw,1.12rem);line-height:1.26;overflow-wrap:anywhere}
+.hf-route-steps p{margin:0;color:#d3e6e3;font-size:.88rem;overflow-wrap:anywhere}
+.hf-route-number{
+  display:grid;place-items:center;min-width:2rem;min-height:1.75rem;padding:.15rem .3rem;
+  color:#e2f2e7;background:#223443;border:1px solid #86a69f;border-radius:5px;
+  font:700 .78rem/1 ui-monospace,monospace
+}
+.hf-route-steps li:first-child .hf-route-number{background:#abd4c6;color:#233733;border-color:#d7eadc}
+.hf-route-entry{display:flex;flex-wrap:wrap;gap:6px 1rem;align-items:center;justify-content:space-between}
+.hf-route-entry p{margin:.16rem 0;color:#e3ece5;font-size:.9rem;flex:1 1 24rem}
+.hf-route-link{
+  display:inline-flex;align-items:center;gap:.45rem;min-width:44px;min-height:44px;
+  max-width:100%;font-weight:720;font-size:.9rem;text-underline-offset:.19em;overflow-wrap:anywhere
+}
+.hf-route-jump{margin-top:.12rem}
+.hf-page .hf-route-locator{
+  padding:5px 12px;border:1px solid #dfc698;border-radius:8px;background:#283843;color:#ffe4b0;
+  text-decoration:none
+}
+.hf-page .hf-route-locator:hover{background:#455b60;text-decoration:underline}
+#hf-production-route:target,#odh-open:target{border-color:#ffe1ae}
+#hf-production-route:focus-visible,#odh-open:focus-visible{outline-offset:2px}
+#odh-open{scroll-margin-block:12px}
+@media(max-width:680px){.hf-route-steps{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:960px){.hf-layout{grid-template-columns:minmax(0,1.21fr) minmax(0,1fr)}.hf-stage{position:sticky;top:10px}}
 @media(max-width:350px){#hf-desks button{padding-inline:6px}.hf-desk label{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.hf-page *, .hf-page *::before,.hf-page *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(forced-colors:active){.hf-page button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px;border:2px solid Highlight}}
+@media(forced-colors:active){
+  .hf-production-route,.hf-route-steps li,.hf-route-number,.hf-route-steps li:first-child .hf-route-number{
+    color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none
+  }
+  .hf-route-header p:last-child,.hf-route-steps p,.hf-route-entry p{color:CanvasText}
+  .hf-page .hf-route-locator,.hf-page .hf-route-locator:hover{color:LinkText;background:Canvas;border-color:LinkText}
+  #hf-production-route:target,#odh-open:target{border-color:Highlight}
+}

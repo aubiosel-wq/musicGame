@@ -171,6 +171,10 @@ const EXACT_ANNEX_SEARCH_ALIASES = Object.freeze({
     '同均值分布台','同均值分布','相同均值不同分布',
     'same mean different distribution','onset error distribution',
   ]),
+  's06-production-handoff': Object.freeze([
+    '原创制作三站','加录交班台','推子前后派送台','同原点分轨交班','同原点分轨交班台',
+    'overdub handoff','pre fader send','post fader send','pre post fader send','aligned stem delivery',
+  ]),
 });
 
 const SEARCH_ALIASES = Object.freeze({

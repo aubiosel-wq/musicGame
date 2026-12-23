@@ -35,6 +35,8 @@ const directory=Object.freeze({
   '沿旋律与伴奏两轨比较前句收束与后句开始是一音两用还是落在不同起点。',[]])]),
  'listening-experiment':Object.freeze([precise(['listening-experiment.html','ld-open','同均值分布台',
   '在两条立体轨道核对虚构的起音误差样本，比较同一均值下的达阈次数。',[]])]),
+ 's06-production-handoff':Object.freeze([precise(['s06-production-handoff.html','odh-open','原创制作三站',
+  '先核对加录交班，再接回声派送，最后从同一原点交付分轨。门牌只定位第一站，后两站沿同一份当前制作单接续。',[]])]),
  'trumpet-lip-slur-atelier':Object.freeze([
   precise(['trumpet-lip-slur-atelier.html','btb-open','铜管连接对照桥',
    '听滑音、换分音与重起，分别辨管路与起音。',['铜管接法对照','管路与分音','接缝重起','铜管包络对照']]),

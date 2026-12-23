@@ -5,6 +5,7 @@ import {FIELD_STUDIES} from '../src/field-studies.js';
 import {DISTRICTS,atlasRooms,createAtlasSearchIndex,exactAnnexSearchRoom,searchAtlas} from '../src/learning-atlas-model.js';
 import {createAcademyStudyMatcher} from '../src/academy-study-filter-model.js';
 import {attachedPractice,attachedPractices,searchAtlasWithAttachments,searchMatchedAnnex} from '../src/atlas-attached-practices.js';
+import {createAtlasSearchReturnPolicy} from '../src/atlas-search-return-model.js';
 
 const expected={
  'foreground-reduction-desk':['foreground-reduction-desk.html','nvl-open','nvl-root','声部层级连线台',['层级连线','邻音组']],
@@ -37,11 +38,17 @@ const recentLaunchers=[
 const text=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dataset=atlasRooms(FIELD_STUDIES);
 const directRoom=dataset.find(x=>x.id==='masking-control');
+const productionRoom=dataset.find(x=>x.id==='s06-production-handoff');
+const productionQueries=[
+ '原创制作三站','加录交班台','推子前后派送台','同原点分轨交班','同原点分轨交班台',
+ 'overdub handoff','pre-fader send','post-fader send','pre/post-fader send','aligned stem delivery',
+ '  ＰＲＥ／ＰＯＳＴ－ＦＡＤＥＲ　ＳＥＮＤ  ',
+];
 
 test('preserve four legacy routes and only link to known existing parent rooms',()=>{
  a.equal(FIELD_STUDIES.filter(x=>x.id==='learning-atlas').length,1);
  a.equal(dataset.length,FIELD_STUDIES.length-1);
- a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set([...added,...detailLaunchers,...recentLaunchers].map(x=>x[0])),directRoom.id].sort());
+ a.deepEqual(dataset.filter(attachedPractice).map(x=>x.id).sort(),[...Object.keys(expected),...new Set([...added,...detailLaunchers,...recentLaunchers].map(x=>x[0])),directRoom.id,productionRoom.id].sort());
  for(const [id,[file,launcher,panel,title]] of Object.entries(expected)){
   const rooms=FIELD_STUDIES.filter(x=>x.id===id);
   a.equal(rooms.length,1);a.equal(rooms[0].file,file);
@@ -56,6 +63,89 @@ test('preserve four legacy routes and only link to known existing parent rooms',
   const target=html.match(new RegExp('<section\\b(?=[^>]*id="'+panel+'")[^>]+>'))?.[0];a.ok(/\shidden\b/.test(target));
   a.ok(html.indexOf(button)<html.indexOf(target),'launcher must precede and be outside the hidden annex');
  }
+});
+
+test('M444 locates one closed production entrance from all three practice titles without inventing public sub-routes',()=>{
+ const room=productionRoom,{id,file,area}=room, title='原创制作三站';
+ a.deepEqual([file,area,room.title],['s06-production-handoff.html','field','锁画交班台']);
+ const [route]=attachedPractices(room);
+ a.equal(attachedPractices(room).length,1);
+ a.deepEqual([route.title,route.launcher,route.href,route.exactTerms,route.openDirect],
+  [title,'odh-open','/s06-production-handoff.html#odh-open',true,undefined]);
+ a.ok(Object.isFrozen(route));
+ a.equal(FIELD_STUDIES.filter(x=>x.id===id&&x.file===file).length,1);
+ const html=text(file),opening=html.match(/<details\b(?=[^>]*id="odh-open")[^>]*>/);
+ a.ok(opening&&!/\s(?:open|hidden|inert)(?:\s|=|>)/.test(opening[0]),'closed details is the public, visible signpost');
+ a.match(html.slice(opening.index+opening[0].length).trimStart(),/^<summary(?:\s[^>]*)?>/);
+ a.equal((html.match(/\bid="odh-open"/g)??[]).length,1);
+ for(const hiddenId of ['sdp-mix-exchange-open','odh-send-patch-open','mxe-download']){
+  a.equal(attachedPractice({id:hiddenId,file}),null);
+  a.equal(attachedPractice({...room,file:file+'#'+hiddenId}),null);
+  a.ok(!FIELD_STUDIES.some(x=>x.id===hiddenId||x.file.includes('#'+hiddenId)));
+ }
+ const atlas=createAtlasSearchIndex(dataset,{lazy:true}),academy=createAcademyStudyMatcher(FIELD_STUDIES);
+ for(const query of productionQueries){
+  a.equal(exactAnnexSearchRoom(query),id,query);
+  a.deepEqual(searchMatchedAnnex(query),{roomId:id,title},query);
+  a.deepEqual(searchAtlasWithAttachments(dataset,query),[room],query);
+  a.deepEqual(atlas(query),[room],query);
+  a.deepEqual([...academy(query).ids],[id],query);
+  for(const {id:district} of DISTRICTS){
+   a.deepEqual(atlas(query,r=>r.area===district),district===area?[room]:[],query+' Atlas '+district);
+   a.deepEqual([...academy(query,district).ids],district===area?[id]:[],query+' Academy '+district);
+  }
+ }
+});
+
+test('M444 preserves ordinary ranked search, academy order and prior captions outside whole new phrases',()=>{
+ const before=dataset.map(room=>room!==productionRoom?room:{...room,searchAliases:undefined});
+ const beforeById=new Map(before.map(room=>[room.id,room]));
+ const priorAtlas=createAtlasSearchIndex(before,{lazy:true});
+ const priorAcademy=createAtlasSearchIndex(FIELD_STUDIES.map(entry=>({
+  ...(beforeById.get(entry.id)??entry),rank:'  ',
+ })),{ranked:false,lazy:true});
+ const currentAtlas=createAtlasSearchIndex(dataset,{lazy:true});
+ const academy=createAcademyStudyMatcher(FIELD_STUDIES), ids=rooms=>rooms.map(x=>x.id);
+ const old=new Set([...FIELD_STUDIES.flatMap(({id,title})=>[id,title]),
+  '加录','推子','派送','分轨','同原点','制作','锁画','交班','交接','版本','帧位','回声','参考混合',
+  'fader','pre fader','stem delivery','overdub','mix','handoff','a post fader send',
+  'pre fader send extra','加录交班台 推子前后派送台','分轨交班台·试听','同原点 分轨交班',
+  '英国管','onset error distribution','phrase elision','open score keyboard reduction','预现音琴桥']);
+ a.ok(old.size>440);
+ for(const query of old){
+  a.deepEqual(ids(currentAtlas(query)),ids(priorAtlas(query)),query+' Atlas');
+  a.deepEqual([...academy(query).ids],ids(priorAcademy(query)),query+' Academy');
+  a.notEqual(searchMatchedAnnex(query)?.roomId,productionRoom.id,query);
+ }
+ for(const query of productionQueries){
+  a.deepEqual(priorAtlas(query),[],query+' prior Atlas');
+  a.deepEqual(priorAcademy(query),[],query+' prior Academy');
+ }
+});
+
+test('M444 cold-return policy captures only the public production signpost, never a gated workstation',()=>{
+ const room=productionRoom, id=room.id;
+ const query='同原点分轨交班',href='https://academy.example/learning-atlas.html';
+ const preview={id,query,href,limit:6,selection:id};
+ const policy=createAtlasSearchReturnPolicy(dataset,q=>searchAtlasWithAttachments(dataset,q),attachedPractices);
+ const absolute=(path)=>new URL(path,href).href;
+ const launcher='odh-open',destination=absolute(attachedPractice(room).href);
+ const token=policy.rememberPreview(preview);
+ a.ok(token);
+ const saved=policy.capturePracticeLaunch(null,token,{...preview,destination,launcher});
+ a.ok(saved);
+ a.deepEqual(policy.restore(JSON.parse(JSON.stringify(saved)),href),
+  {id,query,limit:6,selection:id,focus:'practice-link',launcher});
+ a.equal(policy.capturePracticeLaunch(null,token,{...preview,destination,launcher}),undefined,'cannot reuse the preview');
+ for(const restricted of ['odh-send-patch-open','sdp-mix-exchange-open','mxe-download']){
+  const next=policy.rememberPreview(preview);
+  a.equal(policy.capturePracticeLaunch(null,next,{
+   ...preview,destination:absolute('/'+room.file+'#'+restricted),launcher:restricted,
+  }),undefined);
+ }
+ a.equal(policy.capturePracticeLaunch(null,policy.rememberPreview(preview),{
+  ...preview,destination:absolute('/'+room.file+'?unlock=1#'+launcher),launcher,
+ }),undefined);
 });
 
 test('M435 exact recent practices resolve to visible closed native summaries in the original districts',()=>{
