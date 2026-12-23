@@ -71,6 +71,7 @@ function tone(frequency,start,length,voice){
 }
 function press(id,value,event){
   if(activeNotes.has(id))return;
+  if(!$('mute').checked)document.dispatchEvent(new Event('th-start-audio'));
   activeNotes.set(id,value);redraw();
   const voice=value==='left'?'left':'right',midi=value==='left'?level.pedal:value;
   if(round?.type==='play'){
@@ -113,7 +114,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture']){
   document.addEventListener(type,event=>up('p'+event.pointerId),true);
 }
 document.addEventListener('keydown',event=>{
-  if(!keyMap.has(event.code)||event.ctrlKey||event.metaKey||event.altKey||event.target?.matches?.('input:not([type="checkbox"]), select, textarea, [contenteditable="true"]'))return;
+  if(!keyMap.has(event.code)||event.target?.closest?.('#osk-room')||event.ctrlKey||event.metaKey||event.altKey||event.target?.matches?.('input:not([type="checkbox"]), select, textarea, [contenteditable="true"]'))return;
   event.preventDefault();
   if(!event.repeat)press('k'+event.code,keyMap.get(event.code),event);
 });
@@ -126,6 +127,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelForFo
 window.addEventListener('pagehide',()=>stop());
 async function begin(type,part='both'){
   if(round||pending||$('mute').checked||(type==='ref'&&index>0&&!attempted))return;
+  document.dispatchEvent(new Event('th-start-audio'));
   if(type==='play'){
     scoreShown(false);won=false;$('next').hidden=true;
   }
@@ -212,6 +214,11 @@ $('coach').addEventListener('click',()=>{if(index)enter(0);});
 $('transfer').addEventListener('click',()=>{if(!index&&unlocked)enter(1);});
 $('next').addEventListener('click',()=>{if(won&&index<EXERCISES.length-1){enter(index+1);$('case').focus({preventScroll:true});}});
 $('start').addEventListener('click',()=>{if($('mute').checked){status('本场已静音，解除静音后可开始计时。');return;}begin('play');});
+// Opening the other monitor or using its editor never starts sound.
+// An explicit audition releases the old pending/active graph before resuming.
+document.addEventListener('osk-start-audio',()=>{
+  if(round||pending||nodes.size||activeNotes.size)stop('已切换到多谱号选练的试听。');
+});
 $('stop').addEventListener('click',()=>stop('已停止。不完整的演奏不计分。'));
 $('mute').addEventListener('change',()=>stop($('mute').checked?'本场已静音。':'已取消本站静音。'));
 for(const [button,part] of [['left-ref','left'],['right-ref','right'],['both-ref','both']])$(button).addEventListener('click',()=>{

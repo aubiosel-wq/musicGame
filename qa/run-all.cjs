@@ -34,6 +34,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'kangen-winds') return ['kangen-winds.cjs','kangen-watashimono.cjs'];
     if (id === 'score-roadmap-promenade') return ['score-roadmap-promenade.cjs','pickup-loop.cjs'];
     if (id === 'large-form-rehearsal') return ['large-form-rehearsal.cjs','m419-large-form-draft.cjs'];
+    if (id === 'two-hand-lab') return ['two-hand-lab.cjs','m431-open-score-keyboard.cjs','m431-open-score-keyboard-pcm.cjs'];
     if (id === 'lyric-prosody-stage') return ['lyric-prosody-stage.cjs','english-diphthong-tail.cjs','english-diphthong-tail-pcm.cjs'];
     if (id === 'reed-clef-rehearsal') return ['reed-clef-rehearsal.cjs','reed-horn-handoff.cjs','reed-horn-handoff-pcm.cjs'];
     if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs','m408-curriculum-vocabulary.cjs','m417-atlas-search-return.cjs','m425-atlas-cross-tab.cjs','m426-atlas-preview-return.cjs','m430-optional-practice-findability.cjs'];
