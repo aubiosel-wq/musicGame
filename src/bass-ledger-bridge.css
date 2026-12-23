@@ -1,0 +1,49 @@
+.blb{--blb-cream:#fff1da;--blb-muted:#d7dedc;--blb-amber:#f6d5a3;--blb-mint:#a6e6d6;--blb-panel:#203843;--blb-edge:#7b9ba1;color:var(--blb-cream);min-width:0;overflow-wrap:anywhere}
+.blb-banner,.blb-panel,.blb-sheet{background:var(--blb-panel);border:1px solid var(--blb-edge);border-radius:9px;min-width:0;padding:clamp(.52rem,1.2vw,.92rem)}
+.blb-banner{margin:.45rem 0 .52rem;background:radial-gradient(52rem 15rem at 5% -100%,#76705e,transparent),linear-gradient(128deg,#35434b,#233644)}
+.blb-top,.blb-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .42rem}.blb-top{justify-content:space-between;align-items:flex-start}
+.blb h2,.blb h3{line-height:1.22}.blb-eyebrow{color:var(--blb-amber);font-size:.7rem;letter-spacing:.12em;font-weight:800}
+.blb-note,#blb-brief{color:var(--blb-muted);font-size:.81rem}
+.blb-sheet-guide{margin:.38rem .22rem .52rem}.blb-foot{margin:.54rem .22rem 0}
+.blb-grid,.blb-sheet-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.56rem;align-items:start}
+.blb-grid{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+.blb-sheet{margin:0;background:linear-gradient(143deg,#3c4a50,#273b44 68%)}
+.blb-sheet figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.19rem .4rem;margin-bottom:.32rem}
+.blb-sheet figcaption span{font-size:.81rem;color:var(--blb-muted)}
+.blb-sheet svg{display:block;width:100%;height:auto;max-height:248px;border-radius:5px;background:#172c38;fill:#213d48;overflow:visible}
+.blb-mat{fill:#f0ddbf;stroke:#b99d76;stroke-width:1}
+.blb-lines{stroke:#4e5450;stroke-width:1.13}
+.blb-clef{fill:#253a43}
+.blb-anchor-label{font:650 9.2px system-ui,sans-serif;fill:#384648}
+.blb-ink{fill:#0e5154;stroke:#0e5154;stroke-width:1.25}
+#blb-source-staff .blb-ink{fill:#273a45;stroke:#273a45}
+.blb-ink .blb-acc-mark{font:700 20px system-ui,sans-serif;stroke:none}
+.blb-ink.blb-stale{opacity:.66}
+.blb-stale ellipse{fill:none;stroke-dasharray:2 2}
+.blb-panel{display:grid;gap:.31rem}
+.blb label{display:grid;gap:.15rem;font-weight:680;font-size:.84rem}
+#blb-scene{display:block;width:100%;height:248px;background:#152b39;border:1px solid #92aab0;border-radius:7px;touch-action:pan-y;cursor:pointer}
+#blb-scene:focus-visible{outline-offset:-4px}
+.blb button,.blb select{min-height:46px;min-width:44px;max-width:100%;font-size:.85rem;white-space:normal}
+.blb select{min-inline-size:0}
+.blb button[aria-disabled=true],.blb button[aria-disabled=true]:hover{opacity:.66;cursor:default;border-color:#bcab96}
+.blb button[aria-pressed=true]:not(:disabled){color:#19393b;background:var(--blb-mint);border-color:var(--blb-mint)}
+.blb .blb-primary:not(:disabled){background:#f2d6a7;border-color:#f8deb2;color:#23343d}
+.blb :focus-visible{outline:3px solid var(--blb-amber);outline-offset:2px}.blb select:focus-visible{outline-offset:-4px}
+.blb-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.blb-pages{justify-content:space-between;margin:.02rem 0 .2rem}.blb-pages span{flex:0 1 auto}
+#blb-result:not([hidden]){border-inline-start:3px solid var(--blb-mint);background:#162a35;border-radius:5px;padding:.46rem .52rem}
+#blb-result ul{margin:.38rem 0;padding-inline-start:1.22rem}#blb-result li{margin:.22rem 0}#blb-result [data-pass=false]{font-weight:770}
+@media(max-width:740px){.blb-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.blb-sheet-pair{grid-template-columns:minmax(0,1fr)}.blb-sheet svg{max-height:200px}}
+@media(max-width:315px){.blb-slots{grid-template-columns:minmax(0,1fr)}.blb button{padding-inline:.36rem}.blb-pages{justify-content:flex-start}}
+@media(forced-colors:active){
+ #blb-scene{display:none}
+ .blb-banner,.blb-panel,.blb-sheet,.blb-sheet svg,#blb-result:not([hidden]){background:Canvas;border-color:CanvasText}
+ .blb-mat{fill:Canvas;stroke:CanvasText}
+ .blb-lines,.blb-ink,#blb-source-staff .blb-ink{stroke:CanvasText;fill:CanvasText}
+ .blb-clef,.blb-anchor-label{fill:CanvasText}
+ .blb-stale ellipse{fill:none}
+ .blb button[aria-pressed=true]:not(:disabled),.blb .blb-primary:not(:disabled){background:Highlight;color:HighlightText}
+ .blb :focus-visible{outline-color:Highlight}
+}
