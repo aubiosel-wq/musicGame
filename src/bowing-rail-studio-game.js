@@ -154,6 +154,7 @@ async function listen(isPlain,button){
  if($('muted').checked){$('audio').textContent='已静音，可读谱和核对轨迹。';return;}
  const p=auditionPlan(c(),q().draft,{mode:isPlain?'plain':'draft',part:q().part});
  if(!p?.segments?.length&&!p?.support?.length){$('audio').textContent='这条声部目前没有可发声的草稿接触。';return;}
+ document.dispatchEvent(new Event('brs-start-audio'));
  const rev=revision,label=(isPlain?'原谱中性示意':'已写弓轨')+' · '+names[q().part];
  busy=true;owner=button;$('stop').disabled=false;$('audio').textContent='正在启动：'+label+'。';
  try{if(await audio.play(p,()=>{if(rev===revision)stop(label+'播放结束。',true);})&&rev===revision)$('audio').textContent='正在试听：'+label+'。';}
@@ -190,6 +191,8 @@ $('play').addEventListener('click',e=>listen(false,e.currentTarget));
 $('voice').addEventListener('change',e=>setPart(e.currentTarget.value));
 $('stop').addEventListener('click',()=>stop('已停止。',true));
 $('muted').addEventListener('change',()=>{if(busy)stop('已停止。');});
+// Only explicit, unmuted auditions transfer ownership; an annex edit does not.
+document.addEventListener('btr-start-audio',()=>{if(busy)stop('已切换到单音震音接力台的试听。',true);});
 const sections={input:'输入',coverage:'原谱时段',notation:'连弓谱面',direction:'弓向',rail:'位置和距离',retake:'静默复位'};
 const problems={
  'draft-input':'草稿字段不完整。','stroke-limit':'弓段数量超过本练习限制。','stroke-input':'这条弓段端点或方向缺失。',
