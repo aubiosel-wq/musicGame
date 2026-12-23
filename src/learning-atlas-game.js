@@ -20,13 +20,14 @@ const el={
 const rooms=atlasRooms(FIELD_STUDIES),courts=makeAtlasDistricts(rooms);
 const attached={panel:$('attached'),list:$('attached-list')};
 let displayedAttachments;
+const displayedLocators=new Map();
 const districtById=new Map(courts.map((court)=>[court.id,court]));
 const byId=new Map(courts.flatMap(({pages})=>pages.flat()).map((room)=>[room.id,room]));
 const districtSelection=new Map();
 const courtButtons=new Map();
 const searchableRooms=[...byId.values()];
 const find=(query)=>searchAtlasWithAttachments(searchableRooms,query);
-const searchReturn=createAtlasSearchReturnPolicy(searchableRooms,find);
+const searchReturn=createAtlasSearchReturnPolicy(searchableRooms,find,attachedPractices);
 let searchLimit=ATLAS_SEARCH_PAGE_SIZE,renderedSearch='';
 let previewLaunch=null,returnGuard;
 const local=()=>{try{return localStorage;}catch{return null;}};
@@ -243,6 +244,7 @@ function renderAttached(room){
   const practices=attachedPractices(room);
   if(practices===displayedAttachments)return;
   displayedAttachments=practices;
+  displayedLocators.clear();
   attached.panel.hidden=practices.length===0;
   attached.list.replaceChildren(...practices.map(practice=>{
     const row=document.createElement('li'),name=document.createElement('h4'),brief=document.createElement('p'),link=document.createElement('a');
@@ -256,11 +258,25 @@ function renderAttached(room){
     }else{
       link.textContent='定位到附室入口 →';
       link.setAttribute('aria-label','定位到'+practice.title+'的入口');
+      displayedLocators.set(practice.launcher,link);
     }
     link.setAttribute('aria-describedby','atlas-attached-note');
     // Deliberately no data-open: the signpost never credits a visit.
     row.append(name,brief,link);return row;
   }));
+}
+function currentLocator(launcher){
+  const link=displayedLocators.get(launcher);
+  const practice=attachedPractices(byId.get(selected)).find(p=>p.launcher===launcher&&p.openDirect!==true);
+  if(!link||!practice||!attached.list.contains(link)||link.dataset.atlasAttachment!==launcher||
+    link.hasAttribute('data-open')||link.hasAttribute('data-atlas-open-direct')||
+    link.closest('[hidden],[inert]')||!link.getClientRects().length||getComputedStyle(link).visibility!=='visible'||
+    link.href!==new URL(practice.href,location.href).href)return null;
+  // Restore only a unique current node made by this room card, not a copied
+  // or stale signpost with the same launcher attribute.
+  const matches=[...attached.list.querySelectorAll('a[data-atlas-attachment]')]
+    .filter(candidate=>candidate.dataset.atlasAttachment===launcher);
+  return matches.length===1?link:null;
 }
 function render(){
   const room=byId.get(selected);
@@ -307,7 +323,7 @@ function select(id,{syncHash=false}={}){
   if(syncHash&&id===selected&&(!previewLaunch||previewLaunch.href===location.href))return false;
   previewLaunch=null;
   if(!byId.has(id)||id===selected){
-    if(!syncHash&&searchReturn.restore(history.state,location.href)?.focus==='room-enter')clearSearchReturn();
+    if(!syncHash&&searchReturn.restore(history.state,location.href)?.focus)clearSearchReturn();
     return false;
   }
   selected=id;
@@ -369,17 +385,20 @@ document.addEventListener('click',(event)=>{
     if((changed&&moved)||preview.dataset.searchPreview||preview.dataset.specialistPreview)el.room.focus();
   }
   const link=event.target.closest?.('a[href]');
-  // Only a genuine same-tab result entry, or the CTA reached through a
-  // verified search preview, sets a Back target.
+  // Only a genuine same-tab result entry, or a room CTA / closed-practice
+  // signpost reached through a verified search preview, sets a Back target.
   // Do not change the link, add a history entry, or touch the persisted visit rules.
   if(link&&sameTabAtlasActivation(event,link)){
     const details={href:location.href,destination:link.href,id:link.dataset.open,
       query:el.search.value,limit:searchLimit,selection:selected};
+    const launcher=link.dataset.atlasAttachment;
     const captured=el.searchResults.contains(link)&&!el.searchResults.hidden
       ? searchReturn.capture(history.state,details)
       : link===el.enter&&!link.hidden&&previewLaunch
         ? searchReturn.capturePreviewLaunch(history.state,previewLaunch.token,details)
-        : undefined;
+        : previewLaunch&&launcher&&link===currentLocator(launcher)
+          ? searchReturn.capturePracticeLaunch(history.state,previewLaunch.token,{...details,id:selected,launcher})
+          : undefined;
     previewLaunch=null;
     if(captured!==undefined)replaceSearchReturn(captured);
     else clearSearchReturn();
@@ -434,17 +453,26 @@ window.addEventListener('pageshow',(event)=>{
     if(interacted||location.href!==href)return;
     const memo=searchReturn.restore(history.state,href);
     if(!memo)return;
+    const focusRoom=memo.focus==='room-enter',focusPractice=memo.focus==='practice-link';
+    const beforeSelection=selected;
     selected=memo.selection;render();
+    const locator=focusPractice?currentLocator(memo.launcher):null;
+    if(focusPractice&&!locator){
+      // A still-valid history record is not a license to restore a foreign
+      // control. Leave the visitor's query and prior selection alone.
+      if(selected!==beforeSelection){selected=beforeSelection;render();}
+      return;
+    }
     el.search.value=memo.query;searchLimit=memo.limit;
     // A warm Back can keep the actual link and focus; rebuild only if needed.
     const query=memo.query.trim();
     if(renderedSearch!==query||el.searchResults.children.length!==Math.min(memo.limit,find(query).length))updateSearch();
-    const focusRoom=memo.focus==='room-enter';
-    const link=focusRoom?el.enter:el.searchResults.querySelector('a[data-open="'+memo.id+'"]');
+    const link=focusRoom?el.enter:focusPractice?locator:
+      el.searchResults.querySelector('a[data-open="'+memo.id+'"]');
     if(!link||el.searchResults.hidden)return;
     if(focusRoom&&(link.closest('[hidden]')||!link.getClientRects().length||link.dataset.open!==memo.id||
       link.href!==new URL('/'+byId.get(memo.id).file,href).href))return;
-    if(focusRoom)rememberSearchPreview(memo.id);
+    if(focusRoom||focusPractice)rememberSearchPreview(memo.id);
     link.focus({preventScroll:true});
     // Keep the prior scroll when its focus ring fits; nearest alone can pin
     // the link to a viewport edge and cut off the keyboard focus outline.

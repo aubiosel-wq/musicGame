@@ -145,3 +145,89 @@ test('A stored preview marker is versioned and cannot restore against another ro
   assert.equal(policy.clear(policy.capturePreviewLaunch(saved,remember(),launch)),null,
     'repeated restoration does not leave an empty replacement object');
 });
+
+const marker=(launcher,options={})=>({
+  file:'room-7.html',launcher,href:'/room-7.html#'+launcher,...options,
+});
+const registered=[marker('phrase-entry'),marker('breathing-open',{openDirect:false}),marker('open-now',{openDirect:true}),
+  marker('wrong-url',{href:'https://elsewhere.test/room-7.html#wrong-url'}),
+  marker('wrong-file',{file:'room-8.html',href:'/room-8.html#wrong-file'}),
+  marker('with-param',{href:'/room-7.html?unknown=1#with-param'})];
+const practicePolicy=createAtlasSearchReturnPolicy(rooms,find,room=>room.id==='room-7'?registered:[]);
+const locator=(launcher='phrase-entry',options={})=>({...launch,destination:launch.destination+'#'+launcher,launcher,...options});
+const forPractice=(details=launch)=>practicePolicy.rememberPreview(details);
+
+test('Practice Back retains the precise locator when one parent offers multiple doors',()=>{
+  const state={outside:{retained:true}};
+  for(const launcher of ['phrase-entry','breathing-open']){
+    const details=locator(launcher),token=forPractice();
+    assert.ok(token);
+    assert.equal(practicePolicy.restore(state,details.href),null,'the preview itself wrote no history');
+    const saved=practicePolicy.capturePracticeLaunch(state,token,details);
+    const restored={id:details.id,query:details.query,limit:details.limit,selection:details.selection,focus:'practice-link',launcher};
+    assert.deepEqual(saved[key],{...details,version:3,focus:'practice-link',emptyBefore:false});
+    assert.deepEqual(practicePolicy.restore(saved,details.href),restored);
+    assert.deepEqual(practicePolicy.restore(structuredClone(saved),details.href),restored,'a new document uses its original entry');
+    assert.deepEqual(practicePolicy.restore(saved,details.href),restored,'Forward then Back can revisit the same receipt');
+    assert.deepEqual(practicePolicy.clear(saved),state);
+    assert.deepEqual(state,{outside:{retained:true}});
+  }
+});
+
+test('Practice capture validates a registered closed locator and the exact live preview snapshot',()=>{
+  const details=locator();
+  const rejected=[
+    {launcher:''},{launcher:'phrase_entry'},{launcher:'PHRASE-ENTRY'},{launcher:['phrase-entry']},
+    locator('unregistered'),locator('open-now'),locator('wrong-url'),locator('wrong-file'),locator('with-param'),
+    {destination:launch.destination},{destination:details.destination+'#extra'},
+    {destination:launch.destination+'?extra#phrase-entry'},{destination:launch.destination+'?#phrase-entry'},
+    {destination:details.destination.replace('#phrase-entry','#%70hrase-entry')},
+    {destination:details.destination.replace('academy.test','elsewhere.test')},
+    {destination:details.destination.replace('room-7.html','room-8.html')},
+    {destination:details.destination.replace('#phrase-entry','#breathing-open')},
+    {href:details.href.replace('?local=1','')},{query:'合奏'},{limit:6},{selection:'room-0'},
+    {id:'room-8',selection:'room-8',destination:details.destination.replace('room-7','room-8')},
+  ];
+  for(const patch of rejected){
+    const token=forPractice();
+    assert.equal(practicePolicy.capturePracticeLaunch(null,token,{...details,...patch}),undefined,JSON.stringify(patch));
+    assert.equal(practicePolicy.capturePracticeLaunch(null,token,details),undefined,'a rejected attempt consumes its evidence');
+  }
+});
+
+test('A valid locator still requires the same-page preview token and shares it with the parent route',()=>{
+  const details=locator(),token=forPractice();
+  for(const unrelated of [undefined,null,{},structuredClone(token),policy.rememberPreview(launch)]){
+    assert.equal(practicePolicy.capturePracticeLaunch(null,unrelated,details),undefined);
+  }
+  assert.equal(practicePolicy.capture(null,details),undefined,'a result link cannot claim attachment provenance');
+  assert.equal(policy.capturePracticeLaunch(null,policy.rememberPreview(launch),details),undefined,'no locator registry');
+  const saved=practicePolicy.capturePracticeLaunch(null,token,details);
+  assert.equal(practicePolicy.capturePracticeLaunch(null,token,details),undefined);
+  assert.equal(practicePolicy.capturePreviewLaunch(null,token,launch),undefined);
+  const parentToken=forPractice();
+  const parentSaved=practicePolicy.capturePreviewLaunch(null,parentToken,launch);
+  assert.equal(practicePolicy.restore(parentSaved,launch.href).focus,'room-enter');
+  assert.equal(practicePolicy.capturePracticeLaunch(null,parentToken,details),undefined);
+  assert.equal(practicePolicy.clear(saved),null);
+  assert.deepEqual(practicePolicy.clear(practicePolicy.capturePracticeLaunch({},forPractice(),details)),{});
+  assert.equal(practicePolicy.clear(practicePolicy.capturePracticeLaunch(saved,forPractice(),details)),null);
+});
+
+test('A stored locator receipt is strict, scoped to its original address and registered at return',()=>{
+  const details=locator(),saved=practicePolicy.capturePracticeLaunch(null,forPractice(),details);
+  assert.equal(practicePolicy.restore(saved,details.href.replace('?local=1','')),null);
+  assert.equal(practicePolicy.restore(saved,details.href.replace('#room-7','#room-0')),null);
+  assert.equal(policy.restore(saved,details.href),null,'a removed registry entry cannot be restored');
+  const raw=saved[key];
+  const invalid=[
+    {...raw,version:1},{...raw,version:2},{...raw,version:4},{...raw,focus:'room-enter'},
+    {...raw,destination:launch.destination},{...raw,launcher:'unregistered'},
+    {...raw,launcher:'open-now',destination:launch.destination+'#open-now'},
+    {...raw,launcher:'breathing-open'},params(raw),{...raw,unrelated:true},{...raw,emptyBefore:'true'},
+    {...raw,selection:'room-0'},{...raw,limit:6},{...raw,query:' '},
+  ];
+  const {launcher,...missing}=raw; invalid.push(missing);
+  for(const malformed of invalid)assert.equal(practicePolicy.restore({[key]:malformed},details.href),null);
+  function params(value){return {...value,destination:launch.destination+'?unknown#phrase-entry'};}
+});
