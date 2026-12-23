@@ -156,6 +156,7 @@ async function play(button,anchor){
   if(anchor&&pin==null)return;
   const range=anchor?{startTick:Math.max(0,pin-2),endTick:Math.min(meta.tickCount,pin+3)}:{};
   const plan=auditionPlan(id,{take,part,...range}),counts=!anchor&&part==='all',token=epoch,seat=state;
+  document.dispatchEvent(new Event('cad-start-audio'));
   active=true;owner=button;q('stop').disabled=false;write('audio','正在启动试听。');
   try{
     if(await audio.play(plan,({completed})=>{
@@ -166,6 +167,9 @@ async function play(button,anchor){
     })&&token===epoch)write('audio','正在试听'+voiceLabels[part]+'。');
   }catch{if(token===epoch)stop('本设备无法启动所选试听；可主动打开谱面。',true);}
 }
+document.addEventListener('phg-start-audio',()=>{
+  if(active)stop('已切换到乐句共享接点台的试听。',true);
+});
 q('play').addEventListener('click',e=>void play(e.currentTarget,null));
 for(const k of ['promised','actual'])q('play-'+k).addEventListener('click',e=>void play(e.currentTarget,k));
 q('check').addEventListener('click',()=>{
@@ -205,3 +209,28 @@ forced.addEventListener?.('change',()=>{present();if(!away)reflect();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();stop('已停止。',true);}});
 try{if(JSON.parse(localStorage.getItem('overtone-academy-v1')||'{}').muted===true)q('muted').checked=true;}catch{}
 present();setup();
+
+// Keep the optional room off the base path and load it on a native disclosure.
+const hingeRoom=document.getElementById('phg-room'),hingeHost=document.getElementById('phg-host');
+if(hingeRoom&&hingeHost){
+  let hingeRequested=false;
+  const openHinge=()=>{
+    if(!hingeRoom.open||hingeRequested)return;
+    hingeRequested=true;
+    hingeHost.replaceChildren(el('p','正在打开乐句共享接点台…'));
+    const sheet=document.createElement('link');
+    sheet.rel='stylesheet';sheet.href=new URL('./phrase-hinge.css',import.meta.url).href;
+    const styleReady=new Promise((done,fail)=>{
+      sheet.addEventListener('load',done,{once:true});
+      sheet.addEventListener('error',fail,{once:true});
+    });
+    document.head.append(sheet);
+    Promise.all([styleReady,import('./phrase-hinge-game.js')]).then(([,hinge])=>hinge.mountPhraseHinge(hingeRoom,hingeHost))
+      .catch(()=>{
+        const status=el('p','选练暂未加载，请刷新后重试。原终止练习仍可使用。');
+        status.setAttribute('role','status');hingeHost.replaceChildren(status);
+      });
+  };
+  hingeRoom.addEventListener('toggle',openHinge);
+  openHinge();
+}

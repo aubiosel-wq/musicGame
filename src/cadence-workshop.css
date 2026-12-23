@@ -67,6 +67,9 @@ footer{padding:.74rem 0 0;font-size:.83rem}
  .cad-transport .cad-actions{gap:.27rem}
  #cad-canvas{height:548px}
 }
+/* A native selected score-position caption retains its intrinsic width on some
+   engines. Give it two-column space without clipping text or keyboard focus. */
+@media(max-width:300px){.cad-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-height:485px){:root{--cad-jump:1rem}.cad-dock{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){

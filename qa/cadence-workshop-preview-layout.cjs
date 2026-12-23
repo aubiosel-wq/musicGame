@@ -108,7 +108,7 @@ async function measure(b,orig,{width,height,mode}){
 (async()=>{
  server.listen(0,'127.0.0.1');await once(server,'listening');let b;
  try {
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch({...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{}),...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{} )});
   const orig='http://127.0.0.1:'+server.address().port,rows=[];
   for(const [width,height] of [[320,568],[390,480]])for(const mode of ['hover','touch','denied','forced'])
    rows.push(await measure(b,orig,{width,height,mode}));

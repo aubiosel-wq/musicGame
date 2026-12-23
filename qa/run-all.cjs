@@ -39,7 +39,7 @@ const { pathToFileURL } = require('node:url');
     if (id === 'reed-clef-rehearsal') return ['reed-clef-rehearsal.cjs','reed-horn-handoff.cjs','reed-horn-handoff-pcm.cjs'];
     if (id === 'learning-atlas') return ['learning-atlas.cjs','atlas-attached-practices.cjs','atlas-signal-decision.cjs','m408-curriculum-vocabulary.cjs','m417-atlas-search-return.cjs','m425-atlas-cross-tab.cjs','m426-atlas-preview-return.cjs','m430-optional-practice-findability.cjs'];
     if (id === 'agbadza-response-court') return ['agbadza-response-court.cjs','agbadza-response-court-pcm.cjs'];
-    if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs'];
+    if (id === 'cadence-workshop') return ['cadence-workshop-frame-readiness.cjs', 'cadence-workshop-preview-layout.cjs', 'cadence-workshop-rows.cjs', 'cadence-workshop.cjs', 'm433-phrase-hinge.cjs', 'm433-phrase-hinge-pcm.cjs'];
     if (id === 'koto-practice-corridor') return ['koto-practice-corridor.cjs', 'koto-practice-corridor-depth.cjs', 'koto-practice-corridor-return.cjs', 'koto-practice-corridor-listening.cjs'];
     if (id === 'sostenuto-select-studio') return ['sostenuto-select-studio.cjs', 'sostenuto-select-studio-pcm.cjs'];
     if (id === 'opera-pit-handoff') return ['opera-pit-first-play.cjs', 'opera-pit-handoff.cjs', 'opera-pit-handoff-pcm.cjs'];

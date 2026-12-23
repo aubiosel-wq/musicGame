@@ -244,8 +244,7 @@ async function alternate(browser,{touch=false,noCanvas=false,forced=false}={}){
  let browser;
  try{
   await Promise.race([once(s.stdout,'data'),once(s,'exit').then(()=>{throw Error('Loopback start failed');})]);
-  browser=await PW[engine].launch(engine==='chromium'&&process.env.BROWSER_EXECUTABLE?
-   {executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}: {});
+  browser=await PW[engine].launch({...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{}),...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{} )});
   const paths=[await desktop(browser),await alternate(browser,{touch:true}),await alternate(browser,{noCanvas:true})];
   if(engine==='chromium')paths.push(await alternate(browser,{forced:true}));
   console.log(JSON.stringify({engine,version:browser.version(),expectedRetention:retained,paths,

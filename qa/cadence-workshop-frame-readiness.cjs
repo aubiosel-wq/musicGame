@@ -10,7 +10,7 @@ const port=+(process.env.QA_PORT||5494),origin='http://127.0.0.1:'+port;
  const server=spawn(process.execPath,['server.mjs','--port',String(port)],{cwd:root,stdio:['ignore','pipe','inherit']});let b;
  try{
   await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Fixture server exited');})]);
-  b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage']}:{});
+  b=await pw[engine].launch({...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{}),...(engine==='chromium'?{args:['--disable-dev-shm-usage']}:{} )});
   const valid=[];
   for(const [size,dpr] of [[{width:320,height:568},1],[{width:390,height:480},2]]){
    const p=await b.newPage({viewport:size,deviceScaleFactor:dpr,reducedMotion:'reduce'});
